@@ -77,9 +77,15 @@ PAINTED = {}
 
 
 def painted(fn):
-    """A floor's picture, drawn once however many grounds show it."""
+    """A floor's picture, calmed, drawn once however many grounds show it; what moves over one is thinner instead."""
+    from elder.drawn.ground import calm, dimmed
     if fn not in PAINTED:
-        PAINTED[fn] = fn()
+        p = fn().copy()
+        if (p[..., 3] < 255).any():
+            p[..., 3] = (p[..., 3] * .6).round()
+        else:
+            p[..., :3] = dimmed(calm(p[..., :3])).round().clip(0, 255)
+        PAINTED[fn] = p
     return PAINTED[fn]
 
 
@@ -144,7 +150,7 @@ def side(sheet, name, body):
     top = pictures(tops[:1])
     shown = lambda f: pictures([sheet.add(looks[k][f][0]) for k in range(n)])
     kept = {}
-    if time:
+    if time or frames == 1:
         body = STIRS.sub("", body)
 
     def aside(q):

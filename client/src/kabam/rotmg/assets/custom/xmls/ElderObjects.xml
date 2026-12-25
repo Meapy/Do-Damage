@@ -19,7 +19,7 @@
 	</Object>
 	<Object type="0xF003" id="Elder Red Wall">
 		<Class>Wall</Class>
-		<RandomTexture><Texture><File>elderTiles16x16</File><Index>5898</Index></Texture><Texture><File>elderTiles16x16</File><Index>5899</Index></Texture><Texture><File>elderTiles16x16</File><Index>5900</Index></Texture><Texture><File>elderTiles16x16</File><Index>5901</Index></Texture><Texture><File>elderTiles16x16</File><Index>5902</Index></Texture><Texture><File>elderTiles16x16</File><Index>5903</Index></Texture></RandomTexture><Animation prob="1" period="1.36" sync="true"><Frame time="0.34"><RandomTexture><Texture><File>elderTiles16x16</File><Index>5898</Index></Texture><Texture><File>elderTiles16x16</File><Index>5899</Index></Texture><Texture><File>elderTiles16x16</File><Index>5900</Index></Texture><Texture><File>elderTiles16x16</File><Index>5901</Index></Texture><Texture><File>elderTiles16x16</File><Index>5902</Index></Texture><Texture><File>elderTiles16x16</File><Index>5903</Index></Texture></RandomTexture></Frame><Frame time="0.34"><RandomTexture><Texture><File>elderTiles16x16</File><Index>5904</Index></Texture><Texture><File>elderTiles16x16</File><Index>5905</Index></Texture><Texture><File>elderTiles16x16</File><Index>5906</Index></Texture><Texture><File>elderTiles16x16</File><Index>5907</Index></Texture><Texture><File>elderTiles16x16</File><Index>5908</Index></Texture><Texture><File>elderTiles16x16</File><Index>5909</Index></Texture></RandomTexture></Frame><Frame time="0.34"><RandomTexture><Texture><File>elderTiles16x16</File><Index>5910</Index></Texture><Texture><File>elderTiles16x16</File><Index>5911</Index></Texture><Texture><File>elderTiles16x16</File><Index>5912</Index></Texture><Texture><File>elderTiles16x16</File><Index>5913</Index></Texture><Texture><File>elderTiles16x16</File><Index>5914</Index></Texture><Texture><File>elderTiles16x16</File><Index>5915</Index></Texture></RandomTexture></Frame><Frame time="0.34"><RandomTexture><Texture><File>elderTiles16x16</File><Index>5904</Index></Texture><Texture><File>elderTiles16x16</File><Index>5905</Index></Texture><Texture><File>elderTiles16x16</File><Index>5906</Index></Texture><Texture><File>elderTiles16x16</File><Index>5907</Index></Texture><Texture><File>elderTiles16x16</File><Index>5908</Index></Texture><Texture><File>elderTiles16x16</File><Index>5909</Index></Texture></RandomTexture></Frame></Animation>
+		<RandomTexture><Texture><File>elderTiles16x16</File><Index>5898</Index></Texture><Texture><File>elderTiles16x16</File><Index>5899</Index></Texture><Texture><File>elderTiles16x16</File><Index>5900</Index></Texture><Texture><File>elderTiles16x16</File><Index>5901</Index></Texture><Texture><File>elderTiles16x16</File><Index>5902</Index></Texture><Texture><File>elderTiles16x16</File><Index>5903</Index></Texture></RandomTexture><Animation prob="1" period="2" sync="true"><Frame time="0.5"><RandomTexture><Texture><File>elderTiles16x16</File><Index>5898</Index></Texture><Texture><File>elderTiles16x16</File><Index>5899</Index></Texture><Texture><File>elderTiles16x16</File><Index>5900</Index></Texture><Texture><File>elderTiles16x16</File><Index>5901</Index></Texture><Texture><File>elderTiles16x16</File><Index>5902</Index></Texture><Texture><File>elderTiles16x16</File><Index>5903</Index></Texture></RandomTexture></Frame><Frame time="0.5"><RandomTexture><Texture><File>elderTiles16x16</File><Index>5904</Index></Texture><Texture><File>elderTiles16x16</File><Index>5905</Index></Texture><Texture><File>elderTiles16x16</File><Index>5906</Index></Texture><Texture><File>elderTiles16x16</File><Index>5907</Index></Texture><Texture><File>elderTiles16x16</File><Index>5908</Index></Texture><Texture><File>elderTiles16x16</File><Index>5909</Index></Texture></RandomTexture></Frame><Frame time="0.5"><RandomTexture><Texture><File>elderTiles16x16</File><Index>5910</Index></Texture><Texture><File>elderTiles16x16</File><Index>5911</Index></Texture><Texture><File>elderTiles16x16</File><Index>5912</Index></Texture><Texture><File>elderTiles16x16</File><Index>5913</Index></Texture><Texture><File>elderTiles16x16</File><Index>5914</Index></Texture><Texture><File>elderTiles16x16</File><Index>5915</Index></Texture></RandomTexture></Frame><Frame time="0.5"><RandomTexture><Texture><File>elderTiles16x16</File><Index>5904</Index></Texture><Texture><File>elderTiles16x16</File><Index>5905</Index></Texture><Texture><File>elderTiles16x16</File><Index>5906</Index></Texture><Texture><File>elderTiles16x16</File><Index>5907</Index></Texture><Texture><File>elderTiles16x16</File><Index>5908</Index></Texture><Texture><File>elderTiles16x16</File><Index>5909</Index></Texture></RandomTexture></Frame></Animation>
 		<Top><RandomTexture><Texture><File>elderTiles16x16</File><Index>5894</Index></Texture><Texture><File>elderTiles16x16</File><Index>5895</Index></Texture><Texture><File>elderTiles16x16</File><Index>5896</Index></Texture><Texture><File>elderTiles16x16</File><Index>5897</Index></Texture></RandomTexture></Top>
 		<HitSound>monster/stone_walls_hit</HitSound>
 		<DeathSound>monster/stone_walls_death</DeathSound>
@@ -1384,7 +1384,7 @@
 	</Object>
 	<Object type="0xF0AF" id="Elder LH Cult Wall">
 		<Class>Wall</Class>
-		<RandomTexture><Texture><File>elderTiles16x16</File><Index>5920</Index></Texture><Texture><File>elderTiles16x16</File><Index>5921</Index></Texture><Texture><File>elderTiles16x16</File><Index>5922</Index></Texture><Texture><File>elderTiles16x16</File><Index>5923</Index></Texture></RandomTexture><Animation prob="1" period="1.36" sync="true"><Frame time="0.34"><RandomTexture><Texture><File>elderTiles16x16</File><Index>5920</Index></Texture><Texture><File>elderTiles16x16</File><Index>5921</Index></Texture><Texture><File>elderTiles16x16</File><Index>5922</Index></Texture><Texture><File>elderTiles16x16</File><Index>5923</Index></Texture></RandomTexture></Frame><Frame time="0.34"><RandomTexture><Texture><File>elderTiles16x16</File><Index>5924</Index></Texture><Texture><File>elderTiles16x16</File><Index>5921</Index></Texture><Texture><File>elderTiles16x16</File><Index>5925</Index></Texture><Texture><File>elderTiles16x16</File><Index>5923</Index></Texture></RandomTexture></Frame><Frame time="0.34"><RandomTexture><Texture><File>elderTiles16x16</File><Index>5926</Index></Texture><Texture><File>elderTiles16x16</File><Index>5921</Index></Texture><Texture><File>elderTiles16x16</File><Index>5927</Index></Texture><Texture><File>elderTiles16x16</File><Index>5923</Index></Texture></RandomTexture></Frame><Frame time="0.34"><RandomTexture><Texture><File>elderTiles16x16</File><Index>5924</Index></Texture><Texture><File>elderTiles16x16</File><Index>5921</Index></Texture><Texture><File>elderTiles16x16</File><Index>5925</Index></Texture><Texture><File>elderTiles16x16</File><Index>5923</Index></Texture></RandomTexture></Frame></Animation>
+		<RandomTexture><Texture><File>elderTiles16x16</File><Index>5920</Index></Texture><Texture><File>elderTiles16x16</File><Index>5921</Index></Texture><Texture><File>elderTiles16x16</File><Index>5922</Index></Texture><Texture><File>elderTiles16x16</File><Index>5923</Index></Texture></RandomTexture>
 		<Top><RandomTexture><Texture><File>elderTiles16x16</File><Index>5916</Index></Texture><Texture><File>elderTiles16x16</File><Index>5917</Index></Texture><Texture><File>elderTiles16x16</File><Index>5918</Index></Texture><Texture><File>elderTiles16x16</File><Index>5919</Index></Texture></RandomTexture></Top>
 		<Static />
 		<FullOccupy />
@@ -2225,8 +2225,8 @@
 	</Object>
 	<Object type="0xF004" id="Elder GhostShip Bookshelf Lf">
 		<Class>Wall</Class>
-		<Texture><File>elderTiles16x16</File><Index>5932</Index></Texture>
-		<Top><RandomTexture><Texture><File>elderTiles16x16</File><Index>5928</Index></Texture><Texture><File>elderTiles16x16</File><Index>5929</Index></Texture><Texture><File>elderTiles16x16</File><Index>5930</Index></Texture><Texture><File>elderTiles16x16</File><Index>5931</Index></Texture></RandomTexture></Top>
+		<Texture><File>elderTiles16x16</File><Index>5928</Index></Texture>
+		<Top><RandomTexture><Texture><File>elderTiles16x16</File><Index>5924</Index></Texture><Texture><File>elderTiles16x16</File><Index>5925</Index></Texture><Texture><File>elderTiles16x16</File><Index>5926</Index></Texture><Texture><File>elderTiles16x16</File><Index>5927</Index></Texture></RandomTexture></Top>
 		<HitSound>monster/wooden_walls_hit</HitSound>
 		<DeathSound>monster/wooden_walls_death</DeathSound>
 		<Static />
@@ -2237,8 +2237,8 @@
 	</Object>
 	<Object type="0xF005" id="Elder GhostShip Bookshelf Rt">
 		<Class>Wall</Class>
-		<Texture><File>elderTiles16x16</File><Index>5933</Index></Texture>
-		<Top><RandomTexture><Texture><File>elderTiles16x16</File><Index>5928</Index></Texture><Texture><File>elderTiles16x16</File><Index>5929</Index></Texture><Texture><File>elderTiles16x16</File><Index>5930</Index></Texture><Texture><File>elderTiles16x16</File><Index>5931</Index></Texture></RandomTexture></Top>
+		<Texture><File>elderTiles16x16</File><Index>5929</Index></Texture>
+		<Top><RandomTexture><Texture><File>elderTiles16x16</File><Index>5924</Index></Texture><Texture><File>elderTiles16x16</File><Index>5925</Index></Texture><Texture><File>elderTiles16x16</File><Index>5926</Index></Texture><Texture><File>elderTiles16x16</File><Index>5927</Index></Texture></RandomTexture></Top>
 		<HitSound>monster/wooden_walls_hit</HitSound>
 		<DeathSound>monster/wooden_walls_death</DeathSound>
 		<Static />
@@ -2249,8 +2249,8 @@
 	</Object>
 	<Object type="0xF006" id="Elder GhostShip Brig">
 		<Class>Wall</Class>
-		<RandomTexture><Texture><File>elderTiles16x16</File><Index>5934</Index></Texture><Texture><File>elderTiles16x16</File><Index>5935</Index></Texture></RandomTexture><Animation prob="1" period="2.8" sync="true"><Frame time="0.7"><RandomTexture><Texture><File>elderTiles16x16</File><Index>5934</Index></Texture><Texture><File>elderTiles16x16</File><Index>5935</Index></Texture></RandomTexture></Frame><Frame time="0.7"><RandomTexture><Texture><File>elderTiles16x16</File><Index>5936</Index></Texture><Texture><File>elderTiles16x16</File><Index>5935</Index></Texture></RandomTexture></Frame><Frame time="0.7"><RandomTexture><Texture><File>elderTiles16x16</File><Index>5936</Index></Texture><Texture><File>elderTiles16x16</File><Index>5935</Index></Texture></RandomTexture></Frame><Frame time="0.7"><RandomTexture><Texture><File>elderTiles16x16</File><Index>5936</Index></Texture><Texture><File>elderTiles16x16</File><Index>5935</Index></Texture></RandomTexture></Frame></Animation>
-		<Top><RandomTexture><Texture><File>elderTiles16x16</File><Index>5928</Index></Texture><Texture><File>elderTiles16x16</File><Index>5929</Index></Texture><Texture><File>elderTiles16x16</File><Index>5930</Index></Texture><Texture><File>elderTiles16x16</File><Index>5931</Index></Texture></RandomTexture></Top>
+		<RandomTexture><Texture><File>elderTiles16x16</File><Index>5930</Index></Texture><Texture><File>elderTiles16x16</File><Index>5931</Index></Texture></RandomTexture><Animation prob="1" period="2.8" sync="true"><Frame time="0.7"><RandomTexture><Texture><File>elderTiles16x16</File><Index>5930</Index></Texture><Texture><File>elderTiles16x16</File><Index>5931</Index></Texture></RandomTexture></Frame><Frame time="0.7"><RandomTexture><Texture><File>elderTiles16x16</File><Index>5932</Index></Texture><Texture><File>elderTiles16x16</File><Index>5931</Index></Texture></RandomTexture></Frame><Frame time="0.7"><RandomTexture><Texture><File>elderTiles16x16</File><Index>5932</Index></Texture><Texture><File>elderTiles16x16</File><Index>5931</Index></Texture></RandomTexture></Frame><Frame time="0.7"><RandomTexture><Texture><File>elderTiles16x16</File><Index>5932</Index></Texture><Texture><File>elderTiles16x16</File><Index>5931</Index></Texture></RandomTexture></Frame></Animation>
+		<Top><RandomTexture><Texture><File>elderTiles16x16</File><Index>5924</Index></Texture><Texture><File>elderTiles16x16</File><Index>5925</Index></Texture><Texture><File>elderTiles16x16</File><Index>5926</Index></Texture><Texture><File>elderTiles16x16</File><Index>5927</Index></Texture></RandomTexture></Top>
 		<HitSound>monster/wooden_walls_hit</HitSound>
 		<DeathSound>monster/wooden_walls_death</DeathSound>
 		<Static />
@@ -2261,8 +2261,8 @@
 	</Object>
 	<Object type="0xF007" id="Elder GhostShip Column">
 		<Class>Wall</Class>
-		<Texture><File>elderTiles16x16</File><Index>5937</Index></Texture>
-		<Top><RandomTexture><Texture><File>elderTiles16x16</File><Index>5928</Index></Texture><Texture><File>elderTiles16x16</File><Index>5929</Index></Texture><Texture><File>elderTiles16x16</File><Index>5930</Index></Texture><Texture><File>elderTiles16x16</File><Index>5931</Index></Texture></RandomTexture></Top>
+		<Texture><File>elderTiles16x16</File><Index>5933</Index></Texture>
+		<Top><RandomTexture><Texture><File>elderTiles16x16</File><Index>5924</Index></Texture><Texture><File>elderTiles16x16</File><Index>5925</Index></Texture><Texture><File>elderTiles16x16</File><Index>5926</Index></Texture><Texture><File>elderTiles16x16</File><Index>5927</Index></Texture></RandomTexture></Top>
 		<HitSound>monster/wooden_walls_hit</HitSound>
 		<DeathSound>monster/wooden_walls_death</DeathSound>
 		<Static />
@@ -2273,8 +2273,8 @@
 	</Object>
 	<Object type="0xF00A" id="Elder GhostShip Map 1">
 		<Class>Wall</Class>
-		<Texture><File>elderTiles16x16</File><Index>5938</Index></Texture>
-		<Top><RandomTexture><Texture><File>elderTiles16x16</File><Index>5928</Index></Texture><Texture><File>elderTiles16x16</File><Index>5929</Index></Texture><Texture><File>elderTiles16x16</File><Index>5930</Index></Texture><Texture><File>elderTiles16x16</File><Index>5931</Index></Texture></RandomTexture></Top>
+		<Texture><File>elderTiles16x16</File><Index>5934</Index></Texture>
+		<Top><RandomTexture><Texture><File>elderTiles16x16</File><Index>5924</Index></Texture><Texture><File>elderTiles16x16</File><Index>5925</Index></Texture><Texture><File>elderTiles16x16</File><Index>5926</Index></Texture><Texture><File>elderTiles16x16</File><Index>5927</Index></Texture></RandomTexture></Top>
 		<HitSound>monster/wooden_walls_hit</HitSound>
 		<DeathSound>monster/wooden_walls_death</DeathSound>
 		<Static />
@@ -2285,8 +2285,8 @@
 	</Object>
 	<Object type="0xF00B" id="Elder GhostShip Map 2">
 		<Class>Wall</Class>
-		<Texture><File>elderTiles16x16</File><Index>5939</Index></Texture>
-		<Top><RandomTexture><Texture><File>elderTiles16x16</File><Index>5928</Index></Texture><Texture><File>elderTiles16x16</File><Index>5929</Index></Texture><Texture><File>elderTiles16x16</File><Index>5930</Index></Texture><Texture><File>elderTiles16x16</File><Index>5931</Index></Texture></RandomTexture></Top>
+		<Texture><File>elderTiles16x16</File><Index>5935</Index></Texture>
+		<Top><RandomTexture><Texture><File>elderTiles16x16</File><Index>5924</Index></Texture><Texture><File>elderTiles16x16</File><Index>5925</Index></Texture><Texture><File>elderTiles16x16</File><Index>5926</Index></Texture><Texture><File>elderTiles16x16</File><Index>5927</Index></Texture></RandomTexture></Top>
 		<HitSound>monster/wooden_walls_hit</HitSound>
 		<DeathSound>monster/wooden_walls_death</DeathSound>
 		<Static />
@@ -2297,8 +2297,8 @@
 	</Object>
 	<Object type="0xF00C" id="Elder GhostShip Panel">
 		<Class>Wall</Class>
-		<Texture><File>elderTiles16x16</File><Index>5940</Index></Texture>
-		<Top><RandomTexture><Texture><File>elderTiles16x16</File><Index>5928</Index></Texture><Texture><File>elderTiles16x16</File><Index>5929</Index></Texture><Texture><File>elderTiles16x16</File><Index>5930</Index></Texture><Texture><File>elderTiles16x16</File><Index>5931</Index></Texture></RandomTexture></Top>
+		<Texture><File>elderTiles16x16</File><Index>5936</Index></Texture>
+		<Top><RandomTexture><Texture><File>elderTiles16x16</File><Index>5924</Index></Texture><Texture><File>elderTiles16x16</File><Index>5925</Index></Texture><Texture><File>elderTiles16x16</File><Index>5926</Index></Texture><Texture><File>elderTiles16x16</File><Index>5927</Index></Texture></RandomTexture></Top>
 		<HitSound>monster/wooden_walls_hit</HitSound>
 		<DeathSound>monster/wooden_walls_death</DeathSound>
 		<Static />
@@ -2309,8 +2309,8 @@
 	</Object>
 	<Object type="0xF011" id="Elder GhostShip Wall">
 		<Class>Wall</Class>
-		<RandomTexture><Texture><File>elderTiles16x16</File><Index>5941</Index></Texture><Texture><File>elderTiles16x16</File><Index>5942</Index></Texture><Texture><File>elderTiles16x16</File><Index>5943</Index></Texture><Texture><File>elderTiles16x16</File><Index>5944</Index></Texture><Texture><File>elderTiles16x16</File><Index>5945</Index></Texture><Texture><File>elderTiles16x16</File><Index>5946</Index></Texture></RandomTexture><Animation prob="1" period="1.36" sync="true"><Frame time="0.34"><RandomTexture><Texture><File>elderTiles16x16</File><Index>5941</Index></Texture><Texture><File>elderTiles16x16</File><Index>5942</Index></Texture><Texture><File>elderTiles16x16</File><Index>5943</Index></Texture><Texture><File>elderTiles16x16</File><Index>5944</Index></Texture><Texture><File>elderTiles16x16</File><Index>5945</Index></Texture><Texture><File>elderTiles16x16</File><Index>5946</Index></Texture></RandomTexture></Frame><Frame time="0.34"><RandomTexture><Texture><File>elderTiles16x16</File><Index>5947</Index></Texture><Texture><File>elderTiles16x16</File><Index>5942</Index></Texture><Texture><File>elderTiles16x16</File><Index>5948</Index></Texture><Texture><File>elderTiles16x16</File><Index>5944</Index></Texture><Texture><File>elderTiles16x16</File><Index>5949</Index></Texture><Texture><File>elderTiles16x16</File><Index>5946</Index></Texture></RandomTexture></Frame><Frame time="0.34"><RandomTexture><Texture><File>elderTiles16x16</File><Index>5950</Index></Texture><Texture><File>elderTiles16x16</File><Index>5942</Index></Texture><Texture><File>elderTiles16x16</File><Index>5951</Index></Texture><Texture><File>elderTiles16x16</File><Index>5944</Index></Texture><Texture><File>elderTiles16x16</File><Index>5952</Index></Texture><Texture><File>elderTiles16x16</File><Index>5946</Index></Texture></RandomTexture></Frame><Frame time="0.34"><RandomTexture><Texture><File>elderTiles16x16</File><Index>5947</Index></Texture><Texture><File>elderTiles16x16</File><Index>5942</Index></Texture><Texture><File>elderTiles16x16</File><Index>5948</Index></Texture><Texture><File>elderTiles16x16</File><Index>5944</Index></Texture><Texture><File>elderTiles16x16</File><Index>5949</Index></Texture><Texture><File>elderTiles16x16</File><Index>5946</Index></Texture></RandomTexture></Frame></Animation>
-		<Top><RandomTexture><Texture><File>elderTiles16x16</File><Index>5928</Index></Texture><Texture><File>elderTiles16x16</File><Index>5929</Index></Texture><Texture><File>elderTiles16x16</File><Index>5930</Index></Texture><Texture><File>elderTiles16x16</File><Index>5931</Index></Texture></RandomTexture></Top>
+		<RandomTexture><Texture><File>elderTiles16x16</File><Index>5937</Index></Texture><Texture><File>elderTiles16x16</File><Index>5938</Index></Texture><Texture><File>elderTiles16x16</File><Index>5939</Index></Texture><Texture><File>elderTiles16x16</File><Index>5940</Index></Texture><Texture><File>elderTiles16x16</File><Index>5941</Index></Texture><Texture><File>elderTiles16x16</File><Index>5942</Index></Texture></RandomTexture>
+		<Top><RandomTexture><Texture><File>elderTiles16x16</File><Index>5924</Index></Texture><Texture><File>elderTiles16x16</File><Index>5925</Index></Texture><Texture><File>elderTiles16x16</File><Index>5926</Index></Texture><Texture><File>elderTiles16x16</File><Index>5927</Index></Texture></RandomTexture></Top>
 		<HitSound>monster/wooden_walls_hit</HitSound>
 		<DeathSound>monster/wooden_walls_death</DeathSound>
 		<Static />
@@ -2321,8 +2321,8 @@
 	</Object>
 	<Object type="0xF012" id="Elder GhostShip Window">
 		<Class>Wall</Class>
-		<Texture><File>elderTiles16x16</File><Index>5953</Index></Texture><Animation prob="1" period="1.8" sync="true"><Frame time="0.9"><Texture><File>elderTiles16x16</File><Index>5953</Index></Texture></Frame><Frame time="0.9"><Texture><File>elderTiles16x16</File><Index>5954</Index></Texture></Frame></Animation>
-		<Top><RandomTexture><Texture><File>elderTiles16x16</File><Index>5928</Index></Texture><Texture><File>elderTiles16x16</File><Index>5929</Index></Texture><Texture><File>elderTiles16x16</File><Index>5930</Index></Texture><Texture><File>elderTiles16x16</File><Index>5931</Index></Texture></RandomTexture></Top>
+		<Texture><File>elderTiles16x16</File><Index>5943</Index></Texture><Animation prob="1" period="1.8" sync="true"><Frame time="0.9"><Texture><File>elderTiles16x16</File><Index>5943</Index></Texture></Frame><Frame time="0.9"><Texture><File>elderTiles16x16</File><Index>5944</Index></Texture></Frame></Animation>
+		<Top><RandomTexture><Texture><File>elderTiles16x16</File><Index>5924</Index></Texture><Texture><File>elderTiles16x16</File><Index>5925</Index></Texture><Texture><File>elderTiles16x16</File><Index>5926</Index></Texture><Texture><File>elderTiles16x16</File><Index>5927</Index></Texture></RandomTexture></Top>
 		<HitSound>monster/wooden_walls_hit</HitSound>
 		<DeathSound>monster/wooden_walls_death</DeathSound>
 		<Static />
@@ -2481,8 +2481,8 @@
 	</Object>
 	<Object type="0xF035" id="Elder Dragon Wall Blue">
 		<Class>Wall</Class>
-		<RandomTexture><Texture><File>elderTiles16x16</File><Index>5959</Index></Texture><Texture><File>elderTiles16x16</File><Index>5960</Index></Texture><Texture><File>elderTiles16x16</File><Index>5961</Index></Texture><Texture><File>elderTiles16x16</File><Index>5962</Index></Texture><Texture><File>elderTiles16x16</File><Index>5963</Index></Texture></RandomTexture><Animation prob="1" period="3.6" sync="true"><Frame time="0.9"><RandomTexture><Texture><File>elderTiles16x16</File><Index>5959</Index></Texture><Texture><File>elderTiles16x16</File><Index>5960</Index></Texture><Texture><File>elderTiles16x16</File><Index>5961</Index></Texture><Texture><File>elderTiles16x16</File><Index>5962</Index></Texture><Texture><File>elderTiles16x16</File><Index>5963</Index></Texture></RandomTexture></Frame><Frame time="0.9"><RandomTexture><Texture><File>elderTiles16x16</File><Index>5959</Index></Texture><Texture><File>elderTiles16x16</File><Index>5960</Index></Texture><Texture><File>elderTiles16x16</File><Index>5961</Index></Texture><Texture><File>elderTiles16x16</File><Index>5962</Index></Texture><Texture><File>elderTiles16x16</File><Index>5963</Index></Texture></RandomTexture></Frame><Frame time="0.9"><RandomTexture><Texture><File>elderTiles16x16</File><Index>5959</Index></Texture><Texture><File>elderTiles16x16</File><Index>5960</Index></Texture><Texture><File>elderTiles16x16</File><Index>5961</Index></Texture><Texture><File>elderTiles16x16</File><Index>5962</Index></Texture><Texture><File>elderTiles16x16</File><Index>5963</Index></Texture></RandomTexture></Frame><Frame time="0.9"><RandomTexture><Texture><File>elderTiles16x16</File><Index>5959</Index></Texture><Texture><File>elderTiles16x16</File><Index>5960</Index></Texture><Texture><File>elderTiles16x16</File><Index>5964</Index></Texture><Texture><File>elderTiles16x16</File><Index>5962</Index></Texture><Texture><File>elderTiles16x16</File><Index>5963</Index></Texture></RandomTexture></Frame></Animation>
-		<Top><RandomTexture><Texture><File>elderTiles16x16</File><Index>5955</Index></Texture><Texture><File>elderTiles16x16</File><Index>5956</Index></Texture><Texture><File>elderTiles16x16</File><Index>5957</Index></Texture><Texture><File>elderTiles16x16</File><Index>5958</Index></Texture></RandomTexture></Top>
+		<RandomTexture><Texture><File>elderTiles16x16</File><Index>5949</Index></Texture><Texture><File>elderTiles16x16</File><Index>5950</Index></Texture><Texture><File>elderTiles16x16</File><Index>5951</Index></Texture><Texture><File>elderTiles16x16</File><Index>5952</Index></Texture></RandomTexture>
+		<Top><RandomTexture><Texture><File>elderTiles16x16</File><Index>5945</Index></Texture><Texture><File>elderTiles16x16</File><Index>5946</Index></Texture><Texture><File>elderTiles16x16</File><Index>5947</Index></Texture><Texture><File>elderTiles16x16</File><Index>5948</Index></Texture></RandomTexture></Top>
 		<HitSound>monster/stone_walls_hit</HitSound>
 		<DeathSound>monster/stone_walls_death</DeathSound>
 		<Static />
@@ -2493,8 +2493,8 @@
 	</Object>
 	<Object type="0xF036" id="Elder Dragon Wall Gold">
 		<Class>Wall</Class>
-		<RandomTexture><Texture><File>elderTiles16x16</File><Index>5969</Index></Texture><Texture><File>elderTiles16x16</File><Index>5970</Index></Texture><Texture><File>elderTiles16x16</File><Index>5971</Index></Texture><Texture><File>elderTiles16x16</File><Index>5972</Index></Texture></RandomTexture>
-		<Top><RandomTexture><Texture><File>elderTiles16x16</File><Index>5965</Index></Texture><Texture><File>elderTiles16x16</File><Index>5966</Index></Texture><Texture><File>elderTiles16x16</File><Index>5967</Index></Texture><Texture><File>elderTiles16x16</File><Index>5968</Index></Texture></RandomTexture></Top>
+		<RandomTexture><Texture><File>elderTiles16x16</File><Index>5957</Index></Texture><Texture><File>elderTiles16x16</File><Index>5958</Index></Texture><Texture><File>elderTiles16x16</File><Index>5959</Index></Texture><Texture><File>elderTiles16x16</File><Index>5960</Index></Texture></RandomTexture>
+		<Top><RandomTexture><Texture><File>elderTiles16x16</File><Index>5953</Index></Texture><Texture><File>elderTiles16x16</File><Index>5954</Index></Texture><Texture><File>elderTiles16x16</File><Index>5955</Index></Texture><Texture><File>elderTiles16x16</File><Index>5956</Index></Texture></RandomTexture></Top>
 		<HitSound>monster/stone_walls_hit</HitSound>
 		<DeathSound>monster/stone_walls_death</DeathSound>
 		<Static />
@@ -2505,8 +2505,8 @@
 	</Object>
 	<Object type="0xF037" id="Elder Dragon Wall Green">
 		<Class>Wall</Class>
-		<RandomTexture><Texture><File>elderTiles16x16</File><Index>5977</Index></Texture><Texture><File>elderTiles16x16</File><Index>5978</Index></Texture><Texture><File>elderTiles16x16</File><Index>5979</Index></Texture><Texture><File>elderTiles16x16</File><Index>5980</Index></Texture><Texture><File>elderTiles16x16</File><Index>5981</Index></Texture></RandomTexture><Animation prob="1" period="3.6" sync="true"><Frame time="0.9"><RandomTexture><Texture><File>elderTiles16x16</File><Index>5977</Index></Texture><Texture><File>elderTiles16x16</File><Index>5978</Index></Texture><Texture><File>elderTiles16x16</File><Index>5979</Index></Texture><Texture><File>elderTiles16x16</File><Index>5980</Index></Texture><Texture><File>elderTiles16x16</File><Index>5981</Index></Texture></RandomTexture></Frame><Frame time="0.9"><RandomTexture><Texture><File>elderTiles16x16</File><Index>5977</Index></Texture><Texture><File>elderTiles16x16</File><Index>5978</Index></Texture><Texture><File>elderTiles16x16</File><Index>5979</Index></Texture><Texture><File>elderTiles16x16</File><Index>5980</Index></Texture><Texture><File>elderTiles16x16</File><Index>5981</Index></Texture></RandomTexture></Frame><Frame time="0.9"><RandomTexture><Texture><File>elderTiles16x16</File><Index>5977</Index></Texture><Texture><File>elderTiles16x16</File><Index>5978</Index></Texture><Texture><File>elderTiles16x16</File><Index>5979</Index></Texture><Texture><File>elderTiles16x16</File><Index>5980</Index></Texture><Texture><File>elderTiles16x16</File><Index>5981</Index></Texture></RandomTexture></Frame><Frame time="0.9"><RandomTexture><Texture><File>elderTiles16x16</File><Index>5977</Index></Texture><Texture><File>elderTiles16x16</File><Index>5978</Index></Texture><Texture><File>elderTiles16x16</File><Index>5982</Index></Texture><Texture><File>elderTiles16x16</File><Index>5980</Index></Texture><Texture><File>elderTiles16x16</File><Index>5981</Index></Texture></RandomTexture></Frame></Animation>
-		<Top><RandomTexture><Texture><File>elderTiles16x16</File><Index>5973</Index></Texture><Texture><File>elderTiles16x16</File><Index>5974</Index></Texture><Texture><File>elderTiles16x16</File><Index>5975</Index></Texture><Texture><File>elderTiles16x16</File><Index>5976</Index></Texture></RandomTexture></Top>
+		<RandomTexture><Texture><File>elderTiles16x16</File><Index>5965</Index></Texture><Texture><File>elderTiles16x16</File><Index>5966</Index></Texture><Texture><File>elderTiles16x16</File><Index>5967</Index></Texture><Texture><File>elderTiles16x16</File><Index>5968</Index></Texture></RandomTexture>
+		<Top><RandomTexture><Texture><File>elderTiles16x16</File><Index>5961</Index></Texture><Texture><File>elderTiles16x16</File><Index>5962</Index></Texture><Texture><File>elderTiles16x16</File><Index>5963</Index></Texture><Texture><File>elderTiles16x16</File><Index>5964</Index></Texture></RandomTexture></Top>
 		<HitSound>monster/stone_walls_hit</HitSound>
 		<DeathSound>monster/stone_walls_death</DeathSound>
 		<Static />
@@ -2517,8 +2517,8 @@
 	</Object>
 	<Object type="0xF038" id="Elder Dragon Wall Purple">
 		<Class>Wall</Class>
-		<RandomTexture><Texture><File>elderTiles16x16</File><Index>5987</Index></Texture><Texture><File>elderTiles16x16</File><Index>5988</Index></Texture><Texture><File>elderTiles16x16</File><Index>5989</Index></Texture><Texture><File>elderTiles16x16</File><Index>5990</Index></Texture><Texture><File>elderTiles16x16</File><Index>5991</Index></Texture></RandomTexture><Animation prob="1" period="3.6" sync="true"><Frame time="0.9"><RandomTexture><Texture><File>elderTiles16x16</File><Index>5987</Index></Texture><Texture><File>elderTiles16x16</File><Index>5988</Index></Texture><Texture><File>elderTiles16x16</File><Index>5989</Index></Texture><Texture><File>elderTiles16x16</File><Index>5990</Index></Texture><Texture><File>elderTiles16x16</File><Index>5991</Index></Texture></RandomTexture></Frame><Frame time="0.9"><RandomTexture><Texture><File>elderTiles16x16</File><Index>5987</Index></Texture><Texture><File>elderTiles16x16</File><Index>5988</Index></Texture><Texture><File>elderTiles16x16</File><Index>5989</Index></Texture><Texture><File>elderTiles16x16</File><Index>5990</Index></Texture><Texture><File>elderTiles16x16</File><Index>5991</Index></Texture></RandomTexture></Frame><Frame time="0.9"><RandomTexture><Texture><File>elderTiles16x16</File><Index>5987</Index></Texture><Texture><File>elderTiles16x16</File><Index>5988</Index></Texture><Texture><File>elderTiles16x16</File><Index>5989</Index></Texture><Texture><File>elderTiles16x16</File><Index>5990</Index></Texture><Texture><File>elderTiles16x16</File><Index>5991</Index></Texture></RandomTexture></Frame><Frame time="0.9"><RandomTexture><Texture><File>elderTiles16x16</File><Index>5987</Index></Texture><Texture><File>elderTiles16x16</File><Index>5988</Index></Texture><Texture><File>elderTiles16x16</File><Index>5992</Index></Texture><Texture><File>elderTiles16x16</File><Index>5990</Index></Texture><Texture><File>elderTiles16x16</File><Index>5991</Index></Texture></RandomTexture></Frame></Animation>
-		<Top><RandomTexture><Texture><File>elderTiles16x16</File><Index>5983</Index></Texture><Texture><File>elderTiles16x16</File><Index>5984</Index></Texture><Texture><File>elderTiles16x16</File><Index>5985</Index></Texture><Texture><File>elderTiles16x16</File><Index>5986</Index></Texture></RandomTexture></Top>
+		<RandomTexture><Texture><File>elderTiles16x16</File><Index>5973</Index></Texture><Texture><File>elderTiles16x16</File><Index>5974</Index></Texture><Texture><File>elderTiles16x16</File><Index>5975</Index></Texture><Texture><File>elderTiles16x16</File><Index>5976</Index></Texture></RandomTexture>
+		<Top><RandomTexture><Texture><File>elderTiles16x16</File><Index>5969</Index></Texture><Texture><File>elderTiles16x16</File><Index>5970</Index></Texture><Texture><File>elderTiles16x16</File><Index>5971</Index></Texture><Texture><File>elderTiles16x16</File><Index>5972</Index></Texture></RandomTexture></Top>
 		<HitSound>monster/stone_walls_hit</HitSound>
 		<DeathSound>monster/stone_walls_death</DeathSound>
 		<Static />
@@ -2529,8 +2529,8 @@
 	</Object>
 	<Object type="0xF039" id="Elder Dragon Wall Red">
 		<Class>Wall</Class>
-		<RandomTexture><Texture><File>elderTiles16x16</File><Index>5997</Index></Texture><Texture><File>elderTiles16x16</File><Index>5998</Index></Texture><Texture><File>elderTiles16x16</File><Index>5999</Index></Texture><Texture><File>elderTiles16x16</File><Index>6000</Index></Texture><Texture><File>elderTiles16x16</File><Index>6001</Index></Texture></RandomTexture><Animation prob="1" period="3.6" sync="true"><Frame time="0.9"><RandomTexture><Texture><File>elderTiles16x16</File><Index>5997</Index></Texture><Texture><File>elderTiles16x16</File><Index>5998</Index></Texture><Texture><File>elderTiles16x16</File><Index>5999</Index></Texture><Texture><File>elderTiles16x16</File><Index>6000</Index></Texture><Texture><File>elderTiles16x16</File><Index>6001</Index></Texture></RandomTexture></Frame><Frame time="0.9"><RandomTexture><Texture><File>elderTiles16x16</File><Index>5997</Index></Texture><Texture><File>elderTiles16x16</File><Index>5998</Index></Texture><Texture><File>elderTiles16x16</File><Index>5999</Index></Texture><Texture><File>elderTiles16x16</File><Index>6000</Index></Texture><Texture><File>elderTiles16x16</File><Index>6001</Index></Texture></RandomTexture></Frame><Frame time="0.9"><RandomTexture><Texture><File>elderTiles16x16</File><Index>5997</Index></Texture><Texture><File>elderTiles16x16</File><Index>5998</Index></Texture><Texture><File>elderTiles16x16</File><Index>5999</Index></Texture><Texture><File>elderTiles16x16</File><Index>6000</Index></Texture><Texture><File>elderTiles16x16</File><Index>6001</Index></Texture></RandomTexture></Frame><Frame time="0.9"><RandomTexture><Texture><File>elderTiles16x16</File><Index>5997</Index></Texture><Texture><File>elderTiles16x16</File><Index>5998</Index></Texture><Texture><File>elderTiles16x16</File><Index>6002</Index></Texture><Texture><File>elderTiles16x16</File><Index>6000</Index></Texture><Texture><File>elderTiles16x16</File><Index>6001</Index></Texture></RandomTexture></Frame></Animation>
-		<Top><RandomTexture><Texture><File>elderTiles16x16</File><Index>5993</Index></Texture><Texture><File>elderTiles16x16</File><Index>5994</Index></Texture><Texture><File>elderTiles16x16</File><Index>5995</Index></Texture><Texture><File>elderTiles16x16</File><Index>5996</Index></Texture></RandomTexture></Top>
+		<RandomTexture><Texture><File>elderTiles16x16</File><Index>5981</Index></Texture><Texture><File>elderTiles16x16</File><Index>5982</Index></Texture><Texture><File>elderTiles16x16</File><Index>5983</Index></Texture><Texture><File>elderTiles16x16</File><Index>5984</Index></Texture></RandomTexture>
+		<Top><RandomTexture><Texture><File>elderTiles16x16</File><Index>5977</Index></Texture><Texture><File>elderTiles16x16</File><Index>5978</Index></Texture><Texture><File>elderTiles16x16</File><Index>5979</Index></Texture><Texture><File>elderTiles16x16</File><Index>5980</Index></Texture></RandomTexture></Top>
 		<HitSound>monster/stone_walls_hit</HitSound>
 		<DeathSound>monster/stone_walls_death</DeathSound>
 		<Static />
@@ -3308,8 +3308,8 @@
 	</Object>
 	<Object type="0xF157" id="Elder LOD Black Wall">
 		<Class>Wall</Class>
-		<RandomTexture><Texture><File>elderTiles16x16</File><Index>5987</Index></Texture><Texture><File>elderTiles16x16</File><Index>5988</Index></Texture><Texture><File>elderTiles16x16</File><Index>5989</Index></Texture><Texture><File>elderTiles16x16</File><Index>5990</Index></Texture><Texture><File>elderTiles16x16</File><Index>5991</Index></Texture></RandomTexture><Animation prob="1" period="3.6" sync="true"><Frame time="0.9"><RandomTexture><Texture><File>elderTiles16x16</File><Index>5987</Index></Texture><Texture><File>elderTiles16x16</File><Index>5988</Index></Texture><Texture><File>elderTiles16x16</File><Index>5989</Index></Texture><Texture><File>elderTiles16x16</File><Index>5990</Index></Texture><Texture><File>elderTiles16x16</File><Index>5991</Index></Texture></RandomTexture></Frame><Frame time="0.9"><RandomTexture><Texture><File>elderTiles16x16</File><Index>5987</Index></Texture><Texture><File>elderTiles16x16</File><Index>5988</Index></Texture><Texture><File>elderTiles16x16</File><Index>5989</Index></Texture><Texture><File>elderTiles16x16</File><Index>5990</Index></Texture><Texture><File>elderTiles16x16</File><Index>5991</Index></Texture></RandomTexture></Frame><Frame time="0.9"><RandomTexture><Texture><File>elderTiles16x16</File><Index>5987</Index></Texture><Texture><File>elderTiles16x16</File><Index>5988</Index></Texture><Texture><File>elderTiles16x16</File><Index>5989</Index></Texture><Texture><File>elderTiles16x16</File><Index>5990</Index></Texture><Texture><File>elderTiles16x16</File><Index>5991</Index></Texture></RandomTexture></Frame><Frame time="0.9"><RandomTexture><Texture><File>elderTiles16x16</File><Index>5987</Index></Texture><Texture><File>elderTiles16x16</File><Index>5988</Index></Texture><Texture><File>elderTiles16x16</File><Index>5992</Index></Texture><Texture><File>elderTiles16x16</File><Index>5990</Index></Texture><Texture><File>elderTiles16x16</File><Index>5991</Index></Texture></RandomTexture></Frame></Animation>
-		<Top><RandomTexture><Texture><File>elderTiles16x16</File><Index>5983</Index></Texture><Texture><File>elderTiles16x16</File><Index>5984</Index></Texture><Texture><File>elderTiles16x16</File><Index>5985</Index></Texture><Texture><File>elderTiles16x16</File><Index>5986</Index></Texture></RandomTexture></Top>
+		<RandomTexture><Texture><File>elderTiles16x16</File><Index>5973</Index></Texture><Texture><File>elderTiles16x16</File><Index>5974</Index></Texture><Texture><File>elderTiles16x16</File><Index>5975</Index></Texture><Texture><File>elderTiles16x16</File><Index>5976</Index></Texture></RandomTexture>
+		<Top><RandomTexture><Texture><File>elderTiles16x16</File><Index>5969</Index></Texture><Texture><File>elderTiles16x16</File><Index>5970</Index></Texture><Texture><File>elderTiles16x16</File><Index>5971</Index></Texture><Texture><File>elderTiles16x16</File><Index>5972</Index></Texture></RandomTexture></Top>
 		<HitSound>monster/stone_walls_hit</HitSound>
 		<DeathSound>monster/stone_walls_death</DeathSound>
 		<Static />
@@ -3320,8 +3320,8 @@
 	</Object>
 	<Object type="0xF158" id="Elder LOD Blue Wall">
 		<Class>Wall</Class>
-		<RandomTexture><Texture><File>elderTiles16x16</File><Index>5959</Index></Texture><Texture><File>elderTiles16x16</File><Index>5960</Index></Texture><Texture><File>elderTiles16x16</File><Index>5961</Index></Texture><Texture><File>elderTiles16x16</File><Index>5962</Index></Texture><Texture><File>elderTiles16x16</File><Index>5963</Index></Texture></RandomTexture><Animation prob="1" period="3.6" sync="true"><Frame time="0.9"><RandomTexture><Texture><File>elderTiles16x16</File><Index>5959</Index></Texture><Texture><File>elderTiles16x16</File><Index>5960</Index></Texture><Texture><File>elderTiles16x16</File><Index>5961</Index></Texture><Texture><File>elderTiles16x16</File><Index>5962</Index></Texture><Texture><File>elderTiles16x16</File><Index>5963</Index></Texture></RandomTexture></Frame><Frame time="0.9"><RandomTexture><Texture><File>elderTiles16x16</File><Index>5959</Index></Texture><Texture><File>elderTiles16x16</File><Index>5960</Index></Texture><Texture><File>elderTiles16x16</File><Index>5961</Index></Texture><Texture><File>elderTiles16x16</File><Index>5962</Index></Texture><Texture><File>elderTiles16x16</File><Index>5963</Index></Texture></RandomTexture></Frame><Frame time="0.9"><RandomTexture><Texture><File>elderTiles16x16</File><Index>5959</Index></Texture><Texture><File>elderTiles16x16</File><Index>5960</Index></Texture><Texture><File>elderTiles16x16</File><Index>5961</Index></Texture><Texture><File>elderTiles16x16</File><Index>5962</Index></Texture><Texture><File>elderTiles16x16</File><Index>5963</Index></Texture></RandomTexture></Frame><Frame time="0.9"><RandomTexture><Texture><File>elderTiles16x16</File><Index>5959</Index></Texture><Texture><File>elderTiles16x16</File><Index>5960</Index></Texture><Texture><File>elderTiles16x16</File><Index>5964</Index></Texture><Texture><File>elderTiles16x16</File><Index>5962</Index></Texture><Texture><File>elderTiles16x16</File><Index>5963</Index></Texture></RandomTexture></Frame></Animation>
-		<Top><RandomTexture><Texture><File>elderTiles16x16</File><Index>5955</Index></Texture><Texture><File>elderTiles16x16</File><Index>5956</Index></Texture><Texture><File>elderTiles16x16</File><Index>5957</Index></Texture><Texture><File>elderTiles16x16</File><Index>5958</Index></Texture></RandomTexture></Top>
+		<RandomTexture><Texture><File>elderTiles16x16</File><Index>5949</Index></Texture><Texture><File>elderTiles16x16</File><Index>5950</Index></Texture><Texture><File>elderTiles16x16</File><Index>5951</Index></Texture><Texture><File>elderTiles16x16</File><Index>5952</Index></Texture></RandomTexture>
+		<Top><RandomTexture><Texture><File>elderTiles16x16</File><Index>5945</Index></Texture><Texture><File>elderTiles16x16</File><Index>5946</Index></Texture><Texture><File>elderTiles16x16</File><Index>5947</Index></Texture><Texture><File>elderTiles16x16</File><Index>5948</Index></Texture></RandomTexture></Top>
 		<HitSound>monster/stone_walls_hit</HitSound>
 		<DeathSound>monster/stone_walls_death</DeathSound>
 		<Static />
@@ -3332,8 +3332,8 @@
 	</Object>
 	<Object type="0xF159" id="Elder LOD Green Wall">
 		<Class>Wall</Class>
-		<RandomTexture><Texture><File>elderTiles16x16</File><Index>5977</Index></Texture><Texture><File>elderTiles16x16</File><Index>5978</Index></Texture><Texture><File>elderTiles16x16</File><Index>5979</Index></Texture><Texture><File>elderTiles16x16</File><Index>5980</Index></Texture><Texture><File>elderTiles16x16</File><Index>5981</Index></Texture></RandomTexture><Animation prob="1" period="3.6" sync="true"><Frame time="0.9"><RandomTexture><Texture><File>elderTiles16x16</File><Index>5977</Index></Texture><Texture><File>elderTiles16x16</File><Index>5978</Index></Texture><Texture><File>elderTiles16x16</File><Index>5979</Index></Texture><Texture><File>elderTiles16x16</File><Index>5980</Index></Texture><Texture><File>elderTiles16x16</File><Index>5981</Index></Texture></RandomTexture></Frame><Frame time="0.9"><RandomTexture><Texture><File>elderTiles16x16</File><Index>5977</Index></Texture><Texture><File>elderTiles16x16</File><Index>5978</Index></Texture><Texture><File>elderTiles16x16</File><Index>5979</Index></Texture><Texture><File>elderTiles16x16</File><Index>5980</Index></Texture><Texture><File>elderTiles16x16</File><Index>5981</Index></Texture></RandomTexture></Frame><Frame time="0.9"><RandomTexture><Texture><File>elderTiles16x16</File><Index>5977</Index></Texture><Texture><File>elderTiles16x16</File><Index>5978</Index></Texture><Texture><File>elderTiles16x16</File><Index>5979</Index></Texture><Texture><File>elderTiles16x16</File><Index>5980</Index></Texture><Texture><File>elderTiles16x16</File><Index>5981</Index></Texture></RandomTexture></Frame><Frame time="0.9"><RandomTexture><Texture><File>elderTiles16x16</File><Index>5977</Index></Texture><Texture><File>elderTiles16x16</File><Index>5978</Index></Texture><Texture><File>elderTiles16x16</File><Index>5982</Index></Texture><Texture><File>elderTiles16x16</File><Index>5980</Index></Texture><Texture><File>elderTiles16x16</File><Index>5981</Index></Texture></RandomTexture></Frame></Animation>
-		<Top><RandomTexture><Texture><File>elderTiles16x16</File><Index>5973</Index></Texture><Texture><File>elderTiles16x16</File><Index>5974</Index></Texture><Texture><File>elderTiles16x16</File><Index>5975</Index></Texture><Texture><File>elderTiles16x16</File><Index>5976</Index></Texture></RandomTexture></Top>
+		<RandomTexture><Texture><File>elderTiles16x16</File><Index>5965</Index></Texture><Texture><File>elderTiles16x16</File><Index>5966</Index></Texture><Texture><File>elderTiles16x16</File><Index>5967</Index></Texture><Texture><File>elderTiles16x16</File><Index>5968</Index></Texture></RandomTexture>
+		<Top><RandomTexture><Texture><File>elderTiles16x16</File><Index>5961</Index></Texture><Texture><File>elderTiles16x16</File><Index>5962</Index></Texture><Texture><File>elderTiles16x16</File><Index>5963</Index></Texture><Texture><File>elderTiles16x16</File><Index>5964</Index></Texture></RandomTexture></Top>
 		<HitSound>monster/stone_walls_hit</HitSound>
 		<DeathSound>monster/stone_walls_death</DeathSound>
 		<Static />
@@ -3344,8 +3344,8 @@
 	</Object>
 	<Object type="0xF15A" id="Elder LOD Red Wall">
 		<Class>Wall</Class>
-		<RandomTexture><Texture><File>elderTiles16x16</File><Index>5997</Index></Texture><Texture><File>elderTiles16x16</File><Index>5998</Index></Texture><Texture><File>elderTiles16x16</File><Index>5999</Index></Texture><Texture><File>elderTiles16x16</File><Index>6000</Index></Texture><Texture><File>elderTiles16x16</File><Index>6001</Index></Texture></RandomTexture><Animation prob="1" period="3.6" sync="true"><Frame time="0.9"><RandomTexture><Texture><File>elderTiles16x16</File><Index>5997</Index></Texture><Texture><File>elderTiles16x16</File><Index>5998</Index></Texture><Texture><File>elderTiles16x16</File><Index>5999</Index></Texture><Texture><File>elderTiles16x16</File><Index>6000</Index></Texture><Texture><File>elderTiles16x16</File><Index>6001</Index></Texture></RandomTexture></Frame><Frame time="0.9"><RandomTexture><Texture><File>elderTiles16x16</File><Index>5997</Index></Texture><Texture><File>elderTiles16x16</File><Index>5998</Index></Texture><Texture><File>elderTiles16x16</File><Index>5999</Index></Texture><Texture><File>elderTiles16x16</File><Index>6000</Index></Texture><Texture><File>elderTiles16x16</File><Index>6001</Index></Texture></RandomTexture></Frame><Frame time="0.9"><RandomTexture><Texture><File>elderTiles16x16</File><Index>5997</Index></Texture><Texture><File>elderTiles16x16</File><Index>5998</Index></Texture><Texture><File>elderTiles16x16</File><Index>5999</Index></Texture><Texture><File>elderTiles16x16</File><Index>6000</Index></Texture><Texture><File>elderTiles16x16</File><Index>6001</Index></Texture></RandomTexture></Frame><Frame time="0.9"><RandomTexture><Texture><File>elderTiles16x16</File><Index>5997</Index></Texture><Texture><File>elderTiles16x16</File><Index>5998</Index></Texture><Texture><File>elderTiles16x16</File><Index>6002</Index></Texture><Texture><File>elderTiles16x16</File><Index>6000</Index></Texture><Texture><File>elderTiles16x16</File><Index>6001</Index></Texture></RandomTexture></Frame></Animation>
-		<Top><RandomTexture><Texture><File>elderTiles16x16</File><Index>5993</Index></Texture><Texture><File>elderTiles16x16</File><Index>5994</Index></Texture><Texture><File>elderTiles16x16</File><Index>5995</Index></Texture><Texture><File>elderTiles16x16</File><Index>5996</Index></Texture></RandomTexture></Top>
+		<RandomTexture><Texture><File>elderTiles16x16</File><Index>5981</Index></Texture><Texture><File>elderTiles16x16</File><Index>5982</Index></Texture><Texture><File>elderTiles16x16</File><Index>5983</Index></Texture><Texture><File>elderTiles16x16</File><Index>5984</Index></Texture></RandomTexture>
+		<Top><RandomTexture><Texture><File>elderTiles16x16</File><Index>5977</Index></Texture><Texture><File>elderTiles16x16</File><Index>5978</Index></Texture><Texture><File>elderTiles16x16</File><Index>5979</Index></Texture><Texture><File>elderTiles16x16</File><Index>5980</Index></Texture></RandomTexture></Top>
 		<HitSound>monster/stone_walls_hit</HitSound>
 		<DeathSound>monster/stone_walls_death</DeathSound>
 		<Static />
@@ -3356,8 +3356,8 @@
 	</Object>
 	<Object type="0xF15B" id="Elder LOD White Wall">
 		<Class>Wall</Class>
-		<RandomTexture><Texture><File>elderTiles16x16</File><Index>6007</Index></Texture><Texture><File>elderTiles16x16</File><Index>6008</Index></Texture><Texture><File>elderTiles16x16</File><Index>6009</Index></Texture><Texture><File>elderTiles16x16</File><Index>6010</Index></Texture><Texture><File>elderTiles16x16</File><Index>6011</Index></Texture></RandomTexture><Animation prob="1" period="3.6" sync="true"><Frame time="0.9"><RandomTexture><Texture><File>elderTiles16x16</File><Index>6007</Index></Texture><Texture><File>elderTiles16x16</File><Index>6008</Index></Texture><Texture><File>elderTiles16x16</File><Index>6009</Index></Texture><Texture><File>elderTiles16x16</File><Index>6010</Index></Texture><Texture><File>elderTiles16x16</File><Index>6011</Index></Texture></RandomTexture></Frame><Frame time="0.9"><RandomTexture><Texture><File>elderTiles16x16</File><Index>6007</Index></Texture><Texture><File>elderTiles16x16</File><Index>6008</Index></Texture><Texture><File>elderTiles16x16</File><Index>6009</Index></Texture><Texture><File>elderTiles16x16</File><Index>6010</Index></Texture><Texture><File>elderTiles16x16</File><Index>6011</Index></Texture></RandomTexture></Frame><Frame time="0.9"><RandomTexture><Texture><File>elderTiles16x16</File><Index>6007</Index></Texture><Texture><File>elderTiles16x16</File><Index>6008</Index></Texture><Texture><File>elderTiles16x16</File><Index>6009</Index></Texture><Texture><File>elderTiles16x16</File><Index>6010</Index></Texture><Texture><File>elderTiles16x16</File><Index>6011</Index></Texture></RandomTexture></Frame><Frame time="0.9"><RandomTexture><Texture><File>elderTiles16x16</File><Index>6007</Index></Texture><Texture><File>elderTiles16x16</File><Index>6008</Index></Texture><Texture><File>elderTiles16x16</File><Index>6012</Index></Texture><Texture><File>elderTiles16x16</File><Index>6010</Index></Texture><Texture><File>elderTiles16x16</File><Index>6011</Index></Texture></RandomTexture></Frame></Animation>
-		<Top><RandomTexture><Texture><File>elderTiles16x16</File><Index>6003</Index></Texture><Texture><File>elderTiles16x16</File><Index>6004</Index></Texture><Texture><File>elderTiles16x16</File><Index>6005</Index></Texture><Texture><File>elderTiles16x16</File><Index>6006</Index></Texture></RandomTexture></Top>
+		<RandomTexture><Texture><File>elderTiles16x16</File><Index>5989</Index></Texture><Texture><File>elderTiles16x16</File><Index>5990</Index></Texture><Texture><File>elderTiles16x16</File><Index>5991</Index></Texture><Texture><File>elderTiles16x16</File><Index>5992</Index></Texture></RandomTexture>
+		<Top><RandomTexture><Texture><File>elderTiles16x16</File><Index>5985</Index></Texture><Texture><File>elderTiles16x16</File><Index>5986</Index></Texture><Texture><File>elderTiles16x16</File><Index>5987</Index></Texture><Texture><File>elderTiles16x16</File><Index>5988</Index></Texture></RandomTexture></Top>
 		<HitSound>monster/stone_walls_hit</HitSound>
 		<DeathSound>monster/stone_walls_death</DeathSound>
 		<Static />
@@ -6192,8 +6192,8 @@
 	</Object>
 	<Object type="0xF145" id="Elder Ice Destructible Wall">
 		<Class>Wall</Class>
-		<Texture><File>elderTiles16x16</File><Index>6017</Index></Texture><Animation prob="1" period="0.88" sync="true"><Frame time="0.22"><Texture><File>elderTiles16x16</File><Index>6017</Index></Texture></Frame><Frame time="0.22"><Texture><File>elderTiles16x16</File><Index>6018</Index></Texture></Frame><Frame time="0.22"><Texture><File>elderTiles16x16</File><Index>6019</Index></Texture></Frame><Frame time="0.22"><Texture><File>elderTiles16x16</File><Index>6020</Index></Texture></Frame></Animation>
-		<Top><RandomTexture><Texture><File>elderTiles16x16</File><Index>6013</Index></Texture><Texture><File>elderTiles16x16</File><Index>6014</Index></Texture><Texture><File>elderTiles16x16</File><Index>6015</Index></Texture><Texture><File>elderTiles16x16</File><Index>6016</Index></Texture></RandomTexture></Top>
+		<Texture><File>elderTiles16x16</File><Index>5997</Index></Texture>
+		<Top><RandomTexture><Texture><File>elderTiles16x16</File><Index>5993</Index></Texture><Texture><File>elderTiles16x16</File><Index>5994</Index></Texture><Texture><File>elderTiles16x16</File><Index>5995</Index></Texture><Texture><File>elderTiles16x16</File><Index>5996</Index></Texture></RandomTexture></Top>
 		<HitSound>monster/stone_walls_hit</HitSound>
 		<DeathSound>monster/stone_walls_death</DeathSound>
 		<MaxHitPoints>5000</MaxHitPoints>
@@ -6226,8 +6226,8 @@
 	</Object>
 	<Object type="0xF057" id="Elder Brown Wall">
 		<Class>Wall</Class>
-		<RandomTexture><Texture><File>elderTiles16x16</File><Index>6025</Index></Texture><Texture><File>elderTiles16x16</File><Index>6026</Index></Texture><Texture><File>elderTiles16x16</File><Index>6027</Index></Texture><Texture><File>elderTiles16x16</File><Index>6028</Index></Texture><Texture><File>elderTiles16x16</File><Index>6029</Index></Texture></RandomTexture><Animation prob="1" period="3.2" sync="true"><Frame time="0.8"><RandomTexture><Texture><File>elderTiles16x16</File><Index>6025</Index></Texture><Texture><File>elderTiles16x16</File><Index>6026</Index></Texture><Texture><File>elderTiles16x16</File><Index>6027</Index></Texture><Texture><File>elderTiles16x16</File><Index>6028</Index></Texture><Texture><File>elderTiles16x16</File><Index>6029</Index></Texture></RandomTexture></Frame><Frame time="0.8"><RandomTexture><Texture><File>elderTiles16x16</File><Index>6030</Index></Texture><Texture><File>elderTiles16x16</File><Index>6026</Index></Texture><Texture><File>elderTiles16x16</File><Index>6027</Index></Texture><Texture><File>elderTiles16x16</File><Index>6028</Index></Texture><Texture><File>elderTiles16x16</File><Index>6029</Index></Texture></RandomTexture></Frame><Frame time="0.8"><RandomTexture><Texture><File>elderTiles16x16</File><Index>6030</Index></Texture><Texture><File>elderTiles16x16</File><Index>6026</Index></Texture><Texture><File>elderTiles16x16</File><Index>6027</Index></Texture><Texture><File>elderTiles16x16</File><Index>6028</Index></Texture><Texture><File>elderTiles16x16</File><Index>6029</Index></Texture></RandomTexture></Frame><Frame time="0.8"><RandomTexture><Texture><File>elderTiles16x16</File><Index>6030</Index></Texture><Texture><File>elderTiles16x16</File><Index>6026</Index></Texture><Texture><File>elderTiles16x16</File><Index>6027</Index></Texture><Texture><File>elderTiles16x16</File><Index>6028</Index></Texture><Texture><File>elderTiles16x16</File><Index>6029</Index></Texture></RandomTexture></Frame></Animation>
-		<Top><RandomTexture><Texture><File>elderTiles16x16</File><Index>6021</Index></Texture><Texture><File>elderTiles16x16</File><Index>6022</Index></Texture><Texture><File>elderTiles16x16</File><Index>6023</Index></Texture><Texture><File>elderTiles16x16</File><Index>6024</Index></Texture></RandomTexture></Top>
+		<RandomTexture><Texture><File>elderTiles16x16</File><Index>6002</Index></Texture><Texture><File>elderTiles16x16</File><Index>6003</Index></Texture><Texture><File>elderTiles16x16</File><Index>6004</Index></Texture><Texture><File>elderTiles16x16</File><Index>6005</Index></Texture><Texture><File>elderTiles16x16</File><Index>6006</Index></Texture></RandomTexture>
+		<Top><RandomTexture><Texture><File>elderTiles16x16</File><Index>5998</Index></Texture><Texture><File>elderTiles16x16</File><Index>5999</Index></Texture><Texture><File>elderTiles16x16</File><Index>6000</Index></Texture><Texture><File>elderTiles16x16</File><Index>6001</Index></Texture></RandomTexture></Top>
 		<HitSound>monster/stone_walls_hit</HitSound>
 		<DeathSound>monster/stone_walls_death</DeathSound>
 		<Static />
@@ -7037,8 +7037,8 @@
 	</Object>
 	<Object type="0xF0C8" id="Elder LH Main Wall">
 		<Class>Wall</Class>
-		<RandomTexture><Texture><File>elderTiles16x16</File><Index>6035</Index></Texture><Texture><File>elderTiles16x16</File><Index>6036</Index></Texture><Texture><File>elderTiles16x16</File><Index>6037</Index></Texture></RandomTexture><Animation prob="1" period="1.36" sync="true"><Frame time="0.34"><RandomTexture><Texture><File>elderTiles16x16</File><Index>6035</Index></Texture><Texture><File>elderTiles16x16</File><Index>6036</Index></Texture><Texture><File>elderTiles16x16</File><Index>6037</Index></Texture></RandomTexture></Frame><Frame time="0.34"><RandomTexture><Texture><File>elderTiles16x16</File><Index>6038</Index></Texture><Texture><File>elderTiles16x16</File><Index>6039</Index></Texture><Texture><File>elderTiles16x16</File><Index>6040</Index></Texture></RandomTexture></Frame><Frame time="0.34"><RandomTexture><Texture><File>elderTiles16x16</File><Index>6041</Index></Texture><Texture><File>elderTiles16x16</File><Index>6042</Index></Texture><Texture><File>elderTiles16x16</File><Index>6043</Index></Texture></RandomTexture></Frame><Frame time="0.34"><RandomTexture><Texture><File>elderTiles16x16</File><Index>6044</Index></Texture><Texture><File>elderTiles16x16</File><Index>6045</Index></Texture><Texture><File>elderTiles16x16</File><Index>6046</Index></Texture></RandomTexture></Frame></Animation>
-		<Top><RandomTexture><Texture><File>elderTiles16x16</File><Index>6031</Index></Texture><Texture><File>elderTiles16x16</File><Index>6032</Index></Texture><Texture><File>elderTiles16x16</File><Index>6033</Index></Texture><Texture><File>elderTiles16x16</File><Index>6034</Index></Texture></RandomTexture></Top>
+		<RandomTexture><Texture><File>elderTiles16x16</File><Index>6011</Index></Texture><Texture><File>elderTiles16x16</File><Index>6012</Index></Texture><Texture><File>elderTiles16x16</File><Index>6013</Index></Texture></RandomTexture>
+		<Top><RandomTexture><Texture><File>elderTiles16x16</File><Index>6007</Index></Texture><Texture><File>elderTiles16x16</File><Index>6008</Index></Texture><Texture><File>elderTiles16x16</File><Index>6009</Index></Texture><Texture><File>elderTiles16x16</File><Index>6010</Index></Texture></RandomTexture></Top>
 		<Static />
 		<FullOccupy />
 		<OccupySquare />
@@ -9451,8 +9451,8 @@
 	</Object>
 	<Object type="0xF018" id="Elder Gothic Arch">
 		<Class>Wall</Class>
-		<RandomTexture><Texture><File>elderTiles16x16</File><Index>6051</Index></Texture><Texture><File>elderTiles16x16</File><Index>6052</Index></Texture><Texture><File>elderTiles16x16</File><Index>6053</Index></Texture><Texture><File>elderTiles16x16</File><Index>6054</Index></Texture></RandomTexture><Animation prob="1" period="3.2" sync="true"><Frame time="0.8"><RandomTexture><Texture><File>elderTiles16x16</File><Index>6051</Index></Texture><Texture><File>elderTiles16x16</File><Index>6052</Index></Texture><Texture><File>elderTiles16x16</File><Index>6053</Index></Texture><Texture><File>elderTiles16x16</File><Index>6054</Index></Texture></RandomTexture></Frame><Frame time="0.8"><RandomTexture><Texture><File>elderTiles16x16</File><Index>6055</Index></Texture><Texture><File>elderTiles16x16</File><Index>6052</Index></Texture><Texture><File>elderTiles16x16</File><Index>6053</Index></Texture><Texture><File>elderTiles16x16</File><Index>6054</Index></Texture></RandomTexture></Frame><Frame time="0.8"><RandomTexture><Texture><File>elderTiles16x16</File><Index>6055</Index></Texture><Texture><File>elderTiles16x16</File><Index>6052</Index></Texture><Texture><File>elderTiles16x16</File><Index>6056</Index></Texture><Texture><File>elderTiles16x16</File><Index>6054</Index></Texture></RandomTexture></Frame><Frame time="0.8"><RandomTexture><Texture><File>elderTiles16x16</File><Index>6055</Index></Texture><Texture><File>elderTiles16x16</File><Index>6052</Index></Texture><Texture><File>elderTiles16x16</File><Index>6053</Index></Texture><Texture><File>elderTiles16x16</File><Index>6054</Index></Texture></RandomTexture></Frame></Animation>
-		<Top><RandomTexture><Texture><File>elderTiles16x16</File><Index>6047</Index></Texture><Texture><File>elderTiles16x16</File><Index>6048</Index></Texture><Texture><File>elderTiles16x16</File><Index>6049</Index></Texture><Texture><File>elderTiles16x16</File><Index>6050</Index></Texture></RandomTexture></Top>
+		<RandomTexture><Texture><File>elderTiles16x16</File><Index>6018</Index></Texture><Texture><File>elderTiles16x16</File><Index>6019</Index></Texture><Texture><File>elderTiles16x16</File><Index>6020</Index></Texture><Texture><File>elderTiles16x16</File><Index>6021</Index></Texture></RandomTexture><Animation prob="1" period="3.2" sync="true"><Frame time="0.8"><RandomTexture><Texture><File>elderTiles16x16</File><Index>6018</Index></Texture><Texture><File>elderTiles16x16</File><Index>6019</Index></Texture><Texture><File>elderTiles16x16</File><Index>6020</Index></Texture><Texture><File>elderTiles16x16</File><Index>6021</Index></Texture></RandomTexture></Frame><Frame time="0.8"><RandomTexture><Texture><File>elderTiles16x16</File><Index>6022</Index></Texture><Texture><File>elderTiles16x16</File><Index>6019</Index></Texture><Texture><File>elderTiles16x16</File><Index>6020</Index></Texture><Texture><File>elderTiles16x16</File><Index>6021</Index></Texture></RandomTexture></Frame><Frame time="0.8"><RandomTexture><Texture><File>elderTiles16x16</File><Index>6022</Index></Texture><Texture><File>elderTiles16x16</File><Index>6019</Index></Texture><Texture><File>elderTiles16x16</File><Index>6020</Index></Texture><Texture><File>elderTiles16x16</File><Index>6021</Index></Texture></RandomTexture></Frame><Frame time="0.8"><RandomTexture><Texture><File>elderTiles16x16</File><Index>6022</Index></Texture><Texture><File>elderTiles16x16</File><Index>6019</Index></Texture><Texture><File>elderTiles16x16</File><Index>6020</Index></Texture><Texture><File>elderTiles16x16</File><Index>6021</Index></Texture></RandomTexture></Frame></Animation>
+		<Top><RandomTexture><Texture><File>elderTiles16x16</File><Index>6014</Index></Texture><Texture><File>elderTiles16x16</File><Index>6015</Index></Texture><Texture><File>elderTiles16x16</File><Index>6016</Index></Texture><Texture><File>elderTiles16x16</File><Index>6017</Index></Texture></RandomTexture></Top>
 		<HitSound>monster/stone_walls_hit</HitSound>
 		<DeathSound>monster/stone_walls_death</DeathSound>
 		<Static />
@@ -9463,8 +9463,8 @@
 	</Object>
 	<Object type="0xF019" id="Elder Gothic Bookshelf">
 		<Class>Wall</Class>
-		<RandomTexture><Texture><File>elderTiles16x16</File><Index>6057</Index></Texture><Texture><File>elderTiles16x16</File><Index>6058</Index></Texture><Texture><File>elderTiles16x16</File><Index>6059</Index></Texture><Texture><File>elderTiles16x16</File><Index>6060</Index></Texture></RandomTexture>
-		<Top><RandomTexture><Texture><File>elderTiles16x16</File><Index>6047</Index></Texture><Texture><File>elderTiles16x16</File><Index>6048</Index></Texture><Texture><File>elderTiles16x16</File><Index>6049</Index></Texture><Texture><File>elderTiles16x16</File><Index>6050</Index></Texture></RandomTexture></Top>
+		<RandomTexture><Texture><File>elderTiles16x16</File><Index>6023</Index></Texture><Texture><File>elderTiles16x16</File><Index>6024</Index></Texture><Texture><File>elderTiles16x16</File><Index>6025</Index></Texture><Texture><File>elderTiles16x16</File><Index>6026</Index></Texture></RandomTexture>
+		<Top><RandomTexture><Texture><File>elderTiles16x16</File><Index>6014</Index></Texture><Texture><File>elderTiles16x16</File><Index>6015</Index></Texture><Texture><File>elderTiles16x16</File><Index>6016</Index></Texture><Texture><File>elderTiles16x16</File><Index>6017</Index></Texture></RandomTexture></Top>
 		<Static />
 		<FullOccupy />
 		<OccupySquare />
@@ -9473,8 +9473,8 @@
 	</Object>
 	<Object type="0xF14B" id="Elder Gothic Bricks">
 		<Class>Wall</Class>
-		<RandomTexture><Texture><File>elderTiles16x16</File><Index>6061</Index></Texture><Texture><File>elderTiles16x16</File><Index>6062</Index></Texture><Texture><File>elderTiles16x16</File><Index>6063</Index></Texture><Texture><File>elderTiles16x16</File><Index>6064</Index></Texture><Texture><File>elderTiles16x16</File><Index>6065</Index></Texture><Texture><File>elderTiles16x16</File><Index>6066</Index></Texture></RandomTexture><Animation prob="1" period="3.2" sync="true"><Frame time="0.8"><RandomTexture><Texture><File>elderTiles16x16</File><Index>6061</Index></Texture><Texture><File>elderTiles16x16</File><Index>6062</Index></Texture><Texture><File>elderTiles16x16</File><Index>6063</Index></Texture><Texture><File>elderTiles16x16</File><Index>6064</Index></Texture><Texture><File>elderTiles16x16</File><Index>6065</Index></Texture><Texture><File>elderTiles16x16</File><Index>6066</Index></Texture></RandomTexture></Frame><Frame time="0.8"><RandomTexture><Texture><File>elderTiles16x16</File><Index>6067</Index></Texture><Texture><File>elderTiles16x16</File><Index>6062</Index></Texture><Texture><File>elderTiles16x16</File><Index>6063</Index></Texture><Texture><File>elderTiles16x16</File><Index>6064</Index></Texture><Texture><File>elderTiles16x16</File><Index>6065</Index></Texture><Texture><File>elderTiles16x16</File><Index>6066</Index></Texture></RandomTexture></Frame><Frame time="0.8"><RandomTexture><Texture><File>elderTiles16x16</File><Index>6067</Index></Texture><Texture><File>elderTiles16x16</File><Index>6062</Index></Texture><Texture><File>elderTiles16x16</File><Index>6063</Index></Texture><Texture><File>elderTiles16x16</File><Index>6064</Index></Texture><Texture><File>elderTiles16x16</File><Index>6065</Index></Texture><Texture><File>elderTiles16x16</File><Index>6066</Index></Texture></RandomTexture></Frame><Frame time="0.8"><RandomTexture><Texture><File>elderTiles16x16</File><Index>6067</Index></Texture><Texture><File>elderTiles16x16</File><Index>6062</Index></Texture><Texture><File>elderTiles16x16</File><Index>6063</Index></Texture><Texture><File>elderTiles16x16</File><Index>6064</Index></Texture><Texture><File>elderTiles16x16</File><Index>6065</Index></Texture><Texture><File>elderTiles16x16</File><Index>6066</Index></Texture></RandomTexture></Frame></Animation>
-		<Top><RandomTexture><Texture><File>elderTiles16x16</File><Index>6047</Index></Texture><Texture><File>elderTiles16x16</File><Index>6048</Index></Texture><Texture><File>elderTiles16x16</File><Index>6049</Index></Texture><Texture><File>elderTiles16x16</File><Index>6050</Index></Texture></RandomTexture></Top>
+		<RandomTexture><Texture><File>elderTiles16x16</File><Index>6027</Index></Texture><Texture><File>elderTiles16x16</File><Index>6028</Index></Texture><Texture><File>elderTiles16x16</File><Index>6029</Index></Texture><Texture><File>elderTiles16x16</File><Index>6030</Index></Texture><Texture><File>elderTiles16x16</File><Index>6031</Index></Texture><Texture><File>elderTiles16x16</File><Index>6032</Index></Texture></RandomTexture>
+		<Top><RandomTexture><Texture><File>elderTiles16x16</File><Index>6014</Index></Texture><Texture><File>elderTiles16x16</File><Index>6015</Index></Texture><Texture><File>elderTiles16x16</File><Index>6016</Index></Texture><Texture><File>elderTiles16x16</File><Index>6017</Index></Texture></RandomTexture></Top>
 		<HitSound>monster/stone_walls_hit</HitSound>
 		<DeathSound>monster/stone_walls_death</DeathSound>
 		<Static />
@@ -9485,8 +9485,8 @@
 	</Object>
 	<Object type="0xF14C" id="Elder Gothic Landscape Lf">
 		<Class>Wall</Class>
-		<Texture><File>elderTiles16x16</File><Index>6068</Index></Texture>
-		<Top><RandomTexture><Texture><File>elderTiles16x16</File><Index>6047</Index></Texture><Texture><File>elderTiles16x16</File><Index>6048</Index></Texture><Texture><File>elderTiles16x16</File><Index>6049</Index></Texture><Texture><File>elderTiles16x16</File><Index>6050</Index></Texture></RandomTexture></Top>
+		<Texture><File>elderTiles16x16</File><Index>6033</Index></Texture>
+		<Top><RandomTexture><Texture><File>elderTiles16x16</File><Index>6014</Index></Texture><Texture><File>elderTiles16x16</File><Index>6015</Index></Texture><Texture><File>elderTiles16x16</File><Index>6016</Index></Texture><Texture><File>elderTiles16x16</File><Index>6017</Index></Texture></RandomTexture></Top>
 		<HitSound>monster/stone_walls_hit</HitSound>
 		<DeathSound>monster/stone_walls_death</DeathSound>
 		<Static />
@@ -9497,8 +9497,8 @@
 	</Object>
 	<Object type="0xF14D" id="Elder Gothic Landscape Rt">
 		<Class>Wall</Class>
-		<Texture><File>elderTiles16x16</File><Index>6069</Index></Texture>
-		<Top><RandomTexture><Texture><File>elderTiles16x16</File><Index>6047</Index></Texture><Texture><File>elderTiles16x16</File><Index>6048</Index></Texture><Texture><File>elderTiles16x16</File><Index>6049</Index></Texture><Texture><File>elderTiles16x16</File><Index>6050</Index></Texture></RandomTexture></Top>
+		<Texture><File>elderTiles16x16</File><Index>6034</Index></Texture>
+		<Top><RandomTexture><Texture><File>elderTiles16x16</File><Index>6014</Index></Texture><Texture><File>elderTiles16x16</File><Index>6015</Index></Texture><Texture><File>elderTiles16x16</File><Index>6016</Index></Texture><Texture><File>elderTiles16x16</File><Index>6017</Index></Texture></RandomTexture></Top>
 		<HitSound>monster/stone_walls_hit</HitSound>
 		<DeathSound>monster/stone_walls_death</DeathSound>
 		<Static />
@@ -9509,8 +9509,8 @@
 	</Object>
 	<Object type="0xF01A" id="Elder Gothic Pillar">
 		<Class>Wall</Class>
-		<RandomTexture><Texture><File>elderTiles16x16</File><Index>6070</Index></Texture><Texture><File>elderTiles16x16</File><Index>6071</Index></Texture></RandomTexture>
-		<Top><RandomTexture><Texture><File>elderTiles16x16</File><Index>6047</Index></Texture><Texture><File>elderTiles16x16</File><Index>6048</Index></Texture><Texture><File>elderTiles16x16</File><Index>6049</Index></Texture><Texture><File>elderTiles16x16</File><Index>6050</Index></Texture></RandomTexture></Top>
+		<RandomTexture><Texture><File>elderTiles16x16</File><Index>6035</Index></Texture><Texture><File>elderTiles16x16</File><Index>6036</Index></Texture></RandomTexture>
+		<Top><RandomTexture><Texture><File>elderTiles16x16</File><Index>6014</Index></Texture><Texture><File>elderTiles16x16</File><Index>6015</Index></Texture><Texture><File>elderTiles16x16</File><Index>6016</Index></Texture><Texture><File>elderTiles16x16</File><Index>6017</Index></Texture></RandomTexture></Top>
 		<HitSound>monster/stone_walls_hit</HitSound>
 		<DeathSound>monster/stone_walls_death</DeathSound>
 		<Static />
@@ -9521,8 +9521,8 @@
 	</Object>
 	<Object type="0xF01B" id="Elder Gothic Portrait">
 		<Class>Wall</Class>
-		<RandomTexture><Texture><File>elderTiles16x16</File><Index>6072</Index></Texture><Texture><File>elderTiles16x16</File><Index>6073</Index></Texture></RandomTexture><Animation prob="1" period="3.2" sync="true"><Frame time="0.8"><RandomTexture><Texture><File>elderTiles16x16</File><Index>6072</Index></Texture><Texture><File>elderTiles16x16</File><Index>6073</Index></Texture></RandomTexture></Frame><Frame time="0.8"><RandomTexture><Texture><File>elderTiles16x16</File><Index>6072</Index></Texture><Texture><File>elderTiles16x16</File><Index>6073</Index></Texture></RandomTexture></Frame><Frame time="0.8"><RandomTexture><Texture><File>elderTiles16x16</File><Index>6072</Index></Texture><Texture><File>elderTiles16x16</File><Index>6073</Index></Texture></RandomTexture></Frame><Frame time="0.8"><RandomTexture><Texture><File>elderTiles16x16</File><Index>6074</Index></Texture><Texture><File>elderTiles16x16</File><Index>6075</Index></Texture></RandomTexture></Frame></Animation>
-		<Top><RandomTexture><Texture><File>elderTiles16x16</File><Index>6047</Index></Texture><Texture><File>elderTiles16x16</File><Index>6048</Index></Texture><Texture><File>elderTiles16x16</File><Index>6049</Index></Texture><Texture><File>elderTiles16x16</File><Index>6050</Index></Texture></RandomTexture></Top>
+		<RandomTexture><Texture><File>elderTiles16x16</File><Index>6037</Index></Texture><Texture><File>elderTiles16x16</File><Index>6038</Index></Texture></RandomTexture><Animation prob="1" period="3.2" sync="true"><Frame time="0.8"><RandomTexture><Texture><File>elderTiles16x16</File><Index>6037</Index></Texture><Texture><File>elderTiles16x16</File><Index>6038</Index></Texture></RandomTexture></Frame><Frame time="0.8"><RandomTexture><Texture><File>elderTiles16x16</File><Index>6037</Index></Texture><Texture><File>elderTiles16x16</File><Index>6038</Index></Texture></RandomTexture></Frame><Frame time="0.8"><RandomTexture><Texture><File>elderTiles16x16</File><Index>6037</Index></Texture><Texture><File>elderTiles16x16</File><Index>6038</Index></Texture></RandomTexture></Frame><Frame time="0.8"><RandomTexture><Texture><File>elderTiles16x16</File><Index>6039</Index></Texture><Texture><File>elderTiles16x16</File><Index>6040</Index></Texture></RandomTexture></Frame></Animation>
+		<Top><RandomTexture><Texture><File>elderTiles16x16</File><Index>6014</Index></Texture><Texture><File>elderTiles16x16</File><Index>6015</Index></Texture><Texture><File>elderTiles16x16</File><Index>6016</Index></Texture><Texture><File>elderTiles16x16</File><Index>6017</Index></Texture></RandomTexture></Top>
 		<HitSound>monster/stone_walls_hit</HitSound>
 		<DeathSound>monster/stone_walls_death</DeathSound>
 		<Static />
@@ -9533,20 +9533,20 @@
 	</Object>
 	<Object type="0xF01C" id="Elder Gothic Window 1">
 		<Class>Wall</Class>
-		<Texture><File>elderTiles16x16</File><Index>6076</Index></Texture>
-		<Top><RandomTexture><Texture><File>elderTiles16x16</File><Index>6047</Index></Texture><Texture><File>elderTiles16x16</File><Index>6048</Index></Texture><Texture><File>elderTiles16x16</File><Index>6049</Index></Texture><Texture><File>elderTiles16x16</File><Index>6050</Index></Texture></RandomTexture></Top>
+		<Texture><File>elderTiles16x16</File><Index>6041</Index></Texture>
+		<Top><RandomTexture><Texture><File>elderTiles16x16</File><Index>6014</Index></Texture><Texture><File>elderTiles16x16</File><Index>6015</Index></Texture><Texture><File>elderTiles16x16</File><Index>6016</Index></Texture><Texture><File>elderTiles16x16</File><Index>6017</Index></Texture></RandomTexture></Top>
 		<Animation sync="true" prob="1" period="5.5">
 			<Frame time="4">
-				<Texture><File>elderTiles16x16</File><Index>6076</Index></Texture>
+				<Texture><File>elderTiles16x16</File><Index>6041</Index></Texture>
 			</Frame>
 			<Frame time="0.2">
-				<Texture><File>elderTiles16x16</File><Index>6077</Index></Texture>
+				<Texture><File>elderTiles16x16</File><Index>6042</Index></Texture>
 			</Frame>
 			<Frame time="0.2">
-				<Texture><File>elderTiles16x16</File><Index>6076</Index></Texture>
+				<Texture><File>elderTiles16x16</File><Index>6041</Index></Texture>
 			</Frame>
 			<Frame time="0.4">
-				<Texture><File>elderTiles16x16</File><Index>6077</Index></Texture>
+				<Texture><File>elderTiles16x16</File><Index>6042</Index></Texture>
 			</Frame>
 		</Animation>
 		<HitSound>monster/stone_walls_hit</HitSound>
@@ -9574,8 +9574,8 @@
 	</Object>
 	<Object type="0xF01D" id="Elder Ocean Wall">
 		<Class>Wall</Class>
-		<RandomTexture><Texture><File>elderTiles16x16</File><Index>6082</Index></Texture><Texture><File>elderTiles16x16</File><Index>6083</Index></Texture><Texture><File>elderTiles16x16</File><Index>6084</Index></Texture><Texture><File>elderTiles16x16</File><Index>6085</Index></Texture><Texture><File>elderTiles16x16</File><Index>6086</Index></Texture></RandomTexture><Animation prob="1" period="1.68" sync="true"><Frame time="0.42"><RandomTexture><Texture><File>elderTiles16x16</File><Index>6082</Index></Texture><Texture><File>elderTiles16x16</File><Index>6083</Index></Texture><Texture><File>elderTiles16x16</File><Index>6084</Index></Texture><Texture><File>elderTiles16x16</File><Index>6085</Index></Texture><Texture><File>elderTiles16x16</File><Index>6086</Index></Texture></RandomTexture></Frame><Frame time="0.42"><RandomTexture><Texture><File>elderTiles16x16</File><Index>6087</Index></Texture><Texture><File>elderTiles16x16</File><Index>6088</Index></Texture><Texture><File>elderTiles16x16</File><Index>6089</Index></Texture><Texture><File>elderTiles16x16</File><Index>6090</Index></Texture><Texture><File>elderTiles16x16</File><Index>6091</Index></Texture></RandomTexture></Frame><Frame time="0.42"><RandomTexture><Texture><File>elderTiles16x16</File><Index>6092</Index></Texture><Texture><File>elderTiles16x16</File><Index>6093</Index></Texture><Texture><File>elderTiles16x16</File><Index>6094</Index></Texture><Texture><File>elderTiles16x16</File><Index>6095</Index></Texture><Texture><File>elderTiles16x16</File><Index>6096</Index></Texture></RandomTexture></Frame><Frame time="0.42"><RandomTexture><Texture><File>elderTiles16x16</File><Index>6097</Index></Texture><Texture><File>elderTiles16x16</File><Index>6098</Index></Texture><Texture><File>elderTiles16x16</File><Index>6099</Index></Texture><Texture><File>elderTiles16x16</File><Index>6100</Index></Texture><Texture><File>elderTiles16x16</File><Index>6101</Index></Texture></RandomTexture></Frame></Animation>
-		<Top><RandomTexture><Texture><File>elderTiles16x16</File><Index>6078</Index></Texture><Texture><File>elderTiles16x16</File><Index>6079</Index></Texture><Texture><File>elderTiles16x16</File><Index>6080</Index></Texture><Texture><File>elderTiles16x16</File><Index>6081</Index></Texture></RandomTexture></Top>
+		<RandomTexture><Texture><File>elderTiles16x16</File><Index>6047</Index></Texture><Texture><File>elderTiles16x16</File><Index>6048</Index></Texture><Texture><File>elderTiles16x16</File><Index>6049</Index></Texture><Texture><File>elderTiles16x16</File><Index>6050</Index></Texture><Texture><File>elderTiles16x16</File><Index>6051</Index></Texture></RandomTexture>
+		<Top><RandomTexture><Texture><File>elderTiles16x16</File><Index>6043</Index></Texture><Texture><File>elderTiles16x16</File><Index>6044</Index></Texture><Texture><File>elderTiles16x16</File><Index>6045</Index></Texture><Texture><File>elderTiles16x16</File><Index>6046</Index></Texture></RandomTexture></Top>
 		<HitSound>monster/wooden_walls_hit</HitSound>
 		<DeathSound>monster/wooden_walls_death</DeathSound>
 		<Static />
@@ -9586,8 +9586,8 @@
 	</Object>
 	<Object type="0xF01E" id="Elder Ocean Wall2">
 		<Class>Wall</Class>
-		<RandomTexture><Texture><File>elderTiles16x16</File><Index>6106</Index></Texture><Texture><File>elderTiles16x16</File><Index>6107</Index></Texture><Texture><File>elderTiles16x16</File><Index>6108</Index></Texture><Texture><File>elderTiles16x16</File><Index>6109</Index></Texture></RandomTexture><Animation prob="1" period="3.2" sync="true"><Frame time="0.8"><RandomTexture><Texture><File>elderTiles16x16</File><Index>6106</Index></Texture><Texture><File>elderTiles16x16</File><Index>6107</Index></Texture><Texture><File>elderTiles16x16</File><Index>6108</Index></Texture><Texture><File>elderTiles16x16</File><Index>6109</Index></Texture></RandomTexture></Frame><Frame time="0.8"><RandomTexture><Texture><File>elderTiles16x16</File><Index>6110</Index></Texture><Texture><File>elderTiles16x16</File><Index>6107</Index></Texture><Texture><File>elderTiles16x16</File><Index>6108</Index></Texture><Texture><File>elderTiles16x16</File><Index>6109</Index></Texture></RandomTexture></Frame><Frame time="0.8"><RandomTexture><Texture><File>elderTiles16x16</File><Index>6110</Index></Texture><Texture><File>elderTiles16x16</File><Index>6107</Index></Texture><Texture><File>elderTiles16x16</File><Index>6108</Index></Texture><Texture><File>elderTiles16x16</File><Index>6109</Index></Texture></RandomTexture></Frame><Frame time="0.8"><RandomTexture><Texture><File>elderTiles16x16</File><Index>6110</Index></Texture><Texture><File>elderTiles16x16</File><Index>6107</Index></Texture><Texture><File>elderTiles16x16</File><Index>6108</Index></Texture><Texture><File>elderTiles16x16</File><Index>6109</Index></Texture></RandomTexture></Frame></Animation>
-		<Top><RandomTexture><Texture><File>elderTiles16x16</File><Index>6102</Index></Texture><Texture><File>elderTiles16x16</File><Index>6103</Index></Texture><Texture><File>elderTiles16x16</File><Index>6104</Index></Texture><Texture><File>elderTiles16x16</File><Index>6105</Index></Texture></RandomTexture></Top>
+		<RandomTexture><Texture><File>elderTiles16x16</File><Index>6056</Index></Texture><Texture><File>elderTiles16x16</File><Index>6057</Index></Texture><Texture><File>elderTiles16x16</File><Index>6058</Index></Texture><Texture><File>elderTiles16x16</File><Index>6059</Index></Texture></RandomTexture>
+		<Top><RandomTexture><Texture><File>elderTiles16x16</File><Index>6052</Index></Texture><Texture><File>elderTiles16x16</File><Index>6053</Index></Texture><Texture><File>elderTiles16x16</File><Index>6054</Index></Texture><Texture><File>elderTiles16x16</File><Index>6055</Index></Texture></RandomTexture></Top>
 		<HitSound>monster/wooden_walls_hit</HitSound>
 		<DeathSound>monster/wooden_walls_death</DeathSound>
 		<Static />
@@ -9613,7 +9613,7 @@
 	</Object>
 	<Object type="0xF001" id="Elder Cave Wall">
 		<Class>CaveWall</Class>
-		<Texture><File>elderTiles16x16</File><Index>6115</Index></Texture>
+		<Texture><File>elderTiles16x16</File><Index>6064</Index></Texture>
 		<ShadowSize>0</ShadowSize>
 		<Static />
 		<FullOccupy />
@@ -9624,8 +9624,8 @@
 	</Object>
 	<Object type="0xF063" id="Elder Grey Wall Crack">
 		<Class>Wall</Class>
-		<RandomTexture><Texture><File>elderTiles16x16</File><Index>6120</Index></Texture><Texture><File>elderTiles16x16</File><Index>6121</Index></Texture><Texture><File>elderTiles16x16</File><Index>6122</Index></Texture><Texture><File>elderTiles16x16</File><Index>6123</Index></Texture><Texture><File>elderTiles16x16</File><Index>6124</Index></Texture><Texture><File>elderTiles16x16</File><Index>6125</Index></Texture></RandomTexture><Animation prob="1" period="1.36" sync="true"><Frame time="0.34"><RandomTexture><Texture><File>elderTiles16x16</File><Index>6120</Index></Texture><Texture><File>elderTiles16x16</File><Index>6121</Index></Texture><Texture><File>elderTiles16x16</File><Index>6122</Index></Texture><Texture><File>elderTiles16x16</File><Index>6123</Index></Texture><Texture><File>elderTiles16x16</File><Index>6124</Index></Texture><Texture><File>elderTiles16x16</File><Index>6125</Index></Texture></RandomTexture></Frame><Frame time="0.34"><RandomTexture><Texture><File>elderTiles16x16</File><Index>6126</Index></Texture><Texture><File>elderTiles16x16</File><Index>6127</Index></Texture><Texture><File>elderTiles16x16</File><Index>6122</Index></Texture><Texture><File>elderTiles16x16</File><Index>6128</Index></Texture><Texture><File>elderTiles16x16</File><Index>6129</Index></Texture><Texture><File>elderTiles16x16</File><Index>6130</Index></Texture></RandomTexture></Frame><Frame time="0.34"><RandomTexture><Texture><File>elderTiles16x16</File><Index>6131</Index></Texture><Texture><File>elderTiles16x16</File><Index>6132</Index></Texture><Texture><File>elderTiles16x16</File><Index>6122</Index></Texture><Texture><File>elderTiles16x16</File><Index>6133</Index></Texture><Texture><File>elderTiles16x16</File><Index>6134</Index></Texture><Texture><File>elderTiles16x16</File><Index>6135</Index></Texture></RandomTexture></Frame><Frame time="0.34"><RandomTexture><Texture><File>elderTiles16x16</File><Index>6126</Index></Texture><Texture><File>elderTiles16x16</File><Index>6127</Index></Texture><Texture><File>elderTiles16x16</File><Index>6122</Index></Texture><Texture><File>elderTiles16x16</File><Index>6128</Index></Texture><Texture><File>elderTiles16x16</File><Index>6129</Index></Texture><Texture><File>elderTiles16x16</File><Index>6130</Index></Texture></RandomTexture></Frame></Animation>
-		<Top><RandomTexture><Texture><File>elderTiles16x16</File><Index>6116</Index></Texture><Texture><File>elderTiles16x16</File><Index>6117</Index></Texture><Texture><File>elderTiles16x16</File><Index>6118</Index></Texture><Texture><File>elderTiles16x16</File><Index>6119</Index></Texture></RandomTexture></Top>
+		<RandomTexture><Texture><File>elderTiles16x16</File><Index>6069</Index></Texture><Texture><File>elderTiles16x16</File><Index>6070</Index></Texture><Texture><File>elderTiles16x16</File><Index>6071</Index></Texture><Texture><File>elderTiles16x16</File><Index>6072</Index></Texture><Texture><File>elderTiles16x16</File><Index>6073</Index></Texture><Texture><File>elderTiles16x16</File><Index>6074</Index></Texture></RandomTexture>
+		<Top><RandomTexture><Texture><File>elderTiles16x16</File><Index>6065</Index></Texture><Texture><File>elderTiles16x16</File><Index>6066</Index></Texture><Texture><File>elderTiles16x16</File><Index>6067</Index></Texture><Texture><File>elderTiles16x16</File><Index>6068</Index></Texture></RandomTexture></Top>
 		<HitSound>monster/stone_walls_hit</HitSound>
 		<DeathSound>monster/stone_walls_death</DeathSound>
 		<Static />
@@ -9636,8 +9636,8 @@
 	</Object>
 	<Object type="0xF064" id="Elder Wooden Wall">
 		<Class>Wall</Class>
-		<RandomTexture><Texture><File>elderTiles16x16</File><Index>6140</Index></Texture><Texture><File>elderTiles16x16</File><Index>6141</Index></Texture><Texture><File>elderTiles16x16</File><Index>6142</Index></Texture><Texture><File>elderTiles16x16</File><Index>6143</Index></Texture></RandomTexture>
-		<Top><RandomTexture><Texture><File>elderTiles16x16</File><Index>6136</Index></Texture><Texture><File>elderTiles16x16</File><Index>6137</Index></Texture><Texture><File>elderTiles16x16</File><Index>6138</Index></Texture><Texture><File>elderTiles16x16</File><Index>6139</Index></Texture></RandomTexture></Top>
+		<RandomTexture><Texture><File>elderTiles16x16</File><Index>6079</Index></Texture><Texture><File>elderTiles16x16</File><Index>6080</Index></Texture><Texture><File>elderTiles16x16</File><Index>6081</Index></Texture><Texture><File>elderTiles16x16</File><Index>6082</Index></Texture></RandomTexture>
+		<Top><RandomTexture><Texture><File>elderTiles16x16</File><Index>6075</Index></Texture><Texture><File>elderTiles16x16</File><Index>6076</Index></Texture><Texture><File>elderTiles16x16</File><Index>6077</Index></Texture><Texture><File>elderTiles16x16</File><Index>6078</Index></Texture></RandomTexture></Top>
 		<HitSound>monster/wooden_walls_hit</HitSound>
 		<DeathSound>monster/wooden_walls_death</DeathSound>
 		<Static />
@@ -9648,50 +9648,50 @@
 	</Object>
 	<Object type="0xF065" id="Elder Wooden Wall Torch Tutorial">
 		<Class>Wall</Class>
-		<Texture><File>elderTiles16x16</File><Index>6144</Index></Texture>
+		<Texture><File>elderTiles16x16</File><Index>6083</Index></Texture>
 		<Animation prob="0.5" period=".8">
 			<Frame time="0.2">
-				<Texture><File>elderTiles16x16</File><Index>6144</Index></Texture>
+				<Texture><File>elderTiles16x16</File><Index>6083</Index></Texture>
 			</Frame>
 			<Frame time="0.2">
-				<Texture><File>elderTiles16x16</File><Index>6145</Index></Texture>
+				<Texture><File>elderTiles16x16</File><Index>6084</Index></Texture>
 			</Frame>
 			<Frame time="0.2">
-				<Texture><File>elderTiles16x16</File><Index>6146</Index></Texture>
+				<Texture><File>elderTiles16x16</File><Index>6085</Index></Texture>
 			</Frame>
 			<Frame time="0.2">
-				<Texture><File>elderTiles16x16</File><Index>6144</Index></Texture>
+				<Texture><File>elderTiles16x16</File><Index>6083</Index></Texture>
 			</Frame>
 		</Animation>
 		<Animation prob="0.5" period=".8">
 			<Frame time="0.2">
-				<Texture><File>elderTiles16x16</File><Index>6144</Index></Texture>
+				<Texture><File>elderTiles16x16</File><Index>6083</Index></Texture>
 			</Frame>
 			<Frame time="0.2">
-				<Texture><File>elderTiles16x16</File><Index>6145</Index></Texture>
+				<Texture><File>elderTiles16x16</File><Index>6084</Index></Texture>
 			</Frame>
 			<Frame time="0.2">
-				<Texture><File>elderTiles16x16</File><Index>6146</Index></Texture>
+				<Texture><File>elderTiles16x16</File><Index>6085</Index></Texture>
 			</Frame>
 			<Frame time="0.2">
-				<Texture><File>elderTiles16x16</File><Index>6144</Index></Texture>
+				<Texture><File>elderTiles16x16</File><Index>6083</Index></Texture>
 			</Frame>
 		</Animation>
 		<Animation prob="0.5" period=".8">
 			<Frame time="0.2">
-				<Texture><File>elderTiles16x16</File><Index>6144</Index></Texture>
+				<Texture><File>elderTiles16x16</File><Index>6083</Index></Texture>
 			</Frame>
 			<Frame time="0.2">
-				<Texture><File>elderTiles16x16</File><Index>6145</Index></Texture>
+				<Texture><File>elderTiles16x16</File><Index>6084</Index></Texture>
 			</Frame>
 			<Frame time="0.2">
-				<Texture><File>elderTiles16x16</File><Index>6146</Index></Texture>
+				<Texture><File>elderTiles16x16</File><Index>6085</Index></Texture>
 			</Frame>
 			<Frame time="0.2">
-				<Texture><File>elderTiles16x16</File><Index>6144</Index></Texture>
+				<Texture><File>elderTiles16x16</File><Index>6083</Index></Texture>
 			</Frame>
 		</Animation>
-		<Top><RandomTexture><Texture><File>elderTiles16x16</File><Index>6136</Index></Texture><Texture><File>elderTiles16x16</File><Index>6137</Index></Texture><Texture><File>elderTiles16x16</File><Index>6138</Index></Texture><Texture><File>elderTiles16x16</File><Index>6139</Index></Texture></RandomTexture></Top>
+		<Top><RandomTexture><Texture><File>elderTiles16x16</File><Index>6075</Index></Texture><Texture><File>elderTiles16x16</File><Index>6076</Index></Texture><Texture><File>elderTiles16x16</File><Index>6077</Index></Texture><Texture><File>elderTiles16x16</File><Index>6078</Index></Texture></RandomTexture></Top>
 		<HitSound>monster/wooden_walls_hit</HitSound>
 		<DeathSound>monster/wooden_walls_death</DeathSound>
 		<Static />
@@ -9727,8 +9727,8 @@
 	</Object>
 	<Object type="0xF068" id="Elder shtrs Dirt Wall Destructible">
 		<Class>Wall</Class>
-		<Texture><File>elderTiles16x16</File><Index>6151</Index></Texture>
-		<Top><RandomTexture><Texture><File>elderTiles16x16</File><Index>6147</Index></Texture><Texture><File>elderTiles16x16</File><Index>6148</Index></Texture><Texture><File>elderTiles16x16</File><Index>6149</Index></Texture><Texture><File>elderTiles16x16</File><Index>6150</Index></Texture></RandomTexture></Top>
+		<Texture><File>elderTiles16x16</File><Index>6090</Index></Texture>
+		<Top><RandomTexture><Texture><File>elderTiles16x16</File><Index>6086</Index></Texture><Texture><File>elderTiles16x16</File><Index>6087</Index></Texture><Texture><File>elderTiles16x16</File><Index>6088</Index></Texture><Texture><File>elderTiles16x16</File><Index>6089</Index></Texture></RandomTexture></Top>
 		<HitSound>monster/stone_walls_hit</HitSound>
 		<DeathSound>monster/stone_walls_death</DeathSound>
 		<MaxHitPoints>50</MaxHitPoints>
@@ -9742,8 +9742,8 @@
 	</Object>
 	<Object type="0xF069" id="Elder shtrs Shattered Walls">
 		<Class>Wall</Class>
-		<RandomTexture><Texture><File>elderTiles16x16</File><Index>6156</Index></Texture><Texture><File>elderTiles16x16</File><Index>6157</Index></Texture><Texture><File>elderTiles16x16</File><Index>6158</Index></Texture><Texture><File>elderTiles16x16</File><Index>6159</Index></Texture><Texture><File>elderTiles16x16</File><Index>6160</Index></Texture><Texture><File>elderTiles16x16</File><Index>6161</Index></Texture></RandomTexture><Animation prob="1" period="1.36" sync="true"><Frame time="0.34"><RandomTexture><Texture><File>elderTiles16x16</File><Index>6156</Index></Texture><Texture><File>elderTiles16x16</File><Index>6157</Index></Texture><Texture><File>elderTiles16x16</File><Index>6158</Index></Texture><Texture><File>elderTiles16x16</File><Index>6159</Index></Texture><Texture><File>elderTiles16x16</File><Index>6160</Index></Texture><Texture><File>elderTiles16x16</File><Index>6161</Index></Texture></RandomTexture></Frame><Frame time="0.34"><RandomTexture><Texture><File>elderTiles16x16</File><Index>6162</Index></Texture><Texture><File>elderTiles16x16</File><Index>6163</Index></Texture><Texture><File>elderTiles16x16</File><Index>6158</Index></Texture><Texture><File>elderTiles16x16</File><Index>6164</Index></Texture><Texture><File>elderTiles16x16</File><Index>6165</Index></Texture><Texture><File>elderTiles16x16</File><Index>6166</Index></Texture></RandomTexture></Frame><Frame time="0.34"><RandomTexture><Texture><File>elderTiles16x16</File><Index>6167</Index></Texture><Texture><File>elderTiles16x16</File><Index>6168</Index></Texture><Texture><File>elderTiles16x16</File><Index>6158</Index></Texture><Texture><File>elderTiles16x16</File><Index>6169</Index></Texture><Texture><File>elderTiles16x16</File><Index>6170</Index></Texture><Texture><File>elderTiles16x16</File><Index>6171</Index></Texture></RandomTexture></Frame><Frame time="0.34"><RandomTexture><Texture><File>elderTiles16x16</File><Index>6162</Index></Texture><Texture><File>elderTiles16x16</File><Index>6163</Index></Texture><Texture><File>elderTiles16x16</File><Index>6158</Index></Texture><Texture><File>elderTiles16x16</File><Index>6164</Index></Texture><Texture><File>elderTiles16x16</File><Index>6165</Index></Texture><Texture><File>elderTiles16x16</File><Index>6166</Index></Texture></RandomTexture></Frame></Animation>
-		<Top><RandomTexture><Texture><File>elderTiles16x16</File><Index>6152</Index></Texture><Texture><File>elderTiles16x16</File><Index>6153</Index></Texture><Texture><File>elderTiles16x16</File><Index>6154</Index></Texture><Texture><File>elderTiles16x16</File><Index>6155</Index></Texture></RandomTexture></Top>
+		<RandomTexture><Texture><File>elderTiles16x16</File><Index>6095</Index></Texture><Texture><File>elderTiles16x16</File><Index>6096</Index></Texture><Texture><File>elderTiles16x16</File><Index>6097</Index></Texture><Texture><File>elderTiles16x16</File><Index>6098</Index></Texture><Texture><File>elderTiles16x16</File><Index>6099</Index></Texture><Texture><File>elderTiles16x16</File><Index>6100</Index></Texture></RandomTexture>
+		<Top><RandomTexture><Texture><File>elderTiles16x16</File><Index>6091</Index></Texture><Texture><File>elderTiles16x16</File><Index>6092</Index></Texture><Texture><File>elderTiles16x16</File><Index>6093</Index></Texture><Texture><File>elderTiles16x16</File><Index>6094</Index></Texture></RandomTexture></Top>
 		<HitSound>monster/wooden_walls_hit</HitSound>
 		<DeathSound>monster/wooden_walls_death</DeathSound>
 		<Static />
@@ -9799,8 +9799,8 @@
 	</Object>
 	<Object type="0xF06C" id="Elder shtrs Wooden Gate">
 		<Class>Wall</Class>
-		<Texture><File>elderTiles16x16</File><Index>6176</Index></Texture><Animation prob="1" period="1.36" sync="true"><Frame time="0.34"><Texture><File>elderTiles16x16</File><Index>6176</Index></Texture></Frame><Frame time="0.34"><Texture><File>elderTiles16x16</File><Index>6177</Index></Texture></Frame><Frame time="0.34"><Texture><File>elderTiles16x16</File><Index>6178</Index></Texture></Frame><Frame time="0.34"><Texture><File>elderTiles16x16</File><Index>6177</Index></Texture></Frame></Animation>
-		<Top><RandomTexture><Texture><File>elderTiles16x16</File><Index>6172</Index></Texture><Texture><File>elderTiles16x16</File><Index>6173</Index></Texture><Texture><File>elderTiles16x16</File><Index>6174</Index></Texture><Texture><File>elderTiles16x16</File><Index>6175</Index></Texture></RandomTexture></Top>
+		<Texture><File>elderTiles16x16</File><Index>6105</Index></Texture>
+		<Top><RandomTexture><Texture><File>elderTiles16x16</File><Index>6101</Index></Texture><Texture><File>elderTiles16x16</File><Index>6102</Index></Texture><Texture><File>elderTiles16x16</File><Index>6103</Index></Texture><Texture><File>elderTiles16x16</File><Index>6104</Index></Texture></RandomTexture></Top>
 		<HitSound>monster/wooden_walls_hit</HitSound>
 		<DeathSound>monster/wooden_walls_death</DeathSound>
 		<Static />
@@ -9811,8 +9811,8 @@
 	</Object>
 	<Object type="0xF06D" id="Elder shtrs Wooden Gate 2">
 		<Class>Wall</Class>
-		<Texture><File>elderTiles16x16</File><Index>6176</Index></Texture><Animation prob="1" period="1.36" sync="true"><Frame time="0.34"><Texture><File>elderTiles16x16</File><Index>6176</Index></Texture></Frame><Frame time="0.34"><Texture><File>elderTiles16x16</File><Index>6177</Index></Texture></Frame><Frame time="0.34"><Texture><File>elderTiles16x16</File><Index>6178</Index></Texture></Frame><Frame time="0.34"><Texture><File>elderTiles16x16</File><Index>6177</Index></Texture></Frame></Animation>
-		<Top><RandomTexture><Texture><File>elderTiles16x16</File><Index>6172</Index></Texture><Texture><File>elderTiles16x16</File><Index>6173</Index></Texture><Texture><File>elderTiles16x16</File><Index>6174</Index></Texture><Texture><File>elderTiles16x16</File><Index>6175</Index></Texture></RandomTexture></Top>
+		<Texture><File>elderTiles16x16</File><Index>6105</Index></Texture>
+		<Top><RandomTexture><Texture><File>elderTiles16x16</File><Index>6101</Index></Texture><Texture><File>elderTiles16x16</File><Index>6102</Index></Texture><Texture><File>elderTiles16x16</File><Index>6103</Index></Texture><Texture><File>elderTiles16x16</File><Index>6104</Index></Texture></RandomTexture></Top>
 		<HitSound>monster/wooden_walls_hit</HitSound>
 		<DeathSound>monster/wooden_walls_death</DeathSound>
 		<Static />
@@ -9824,8 +9824,8 @@
 	</Object>
 	<Object type="0xF06E" id="Elder shtrs Wooden Gate 3">
 		<Class>Wall</Class>
-		<Texture><File>elderTiles16x16</File><Index>6176</Index></Texture><Animation prob="1" period="1.36" sync="true"><Frame time="0.34"><Texture><File>elderTiles16x16</File><Index>6176</Index></Texture></Frame><Frame time="0.34"><Texture><File>elderTiles16x16</File><Index>6177</Index></Texture></Frame><Frame time="0.34"><Texture><File>elderTiles16x16</File><Index>6178</Index></Texture></Frame><Frame time="0.34"><Texture><File>elderTiles16x16</File><Index>6177</Index></Texture></Frame></Animation>
-		<Top><RandomTexture><Texture><File>elderTiles16x16</File><Index>6172</Index></Texture><Texture><File>elderTiles16x16</File><Index>6173</Index></Texture><Texture><File>elderTiles16x16</File><Index>6174</Index></Texture><Texture><File>elderTiles16x16</File><Index>6175</Index></Texture></RandomTexture></Top>
+		<Texture><File>elderTiles16x16</File><Index>6105</Index></Texture>
+		<Top><RandomTexture><Texture><File>elderTiles16x16</File><Index>6101</Index></Texture><Texture><File>elderTiles16x16</File><Index>6102</Index></Texture><Texture><File>elderTiles16x16</File><Index>6103</Index></Texture><Texture><File>elderTiles16x16</File><Index>6104</Index></Texture></RandomTexture></Top>
 		<Static />
 		<HitSound>monster/wooden_walls_hit</HitSound>
 		<DeathSound>monster/wooden_walls_death</DeathSound>
@@ -9838,8 +9838,8 @@
 	</Object>
 	<Object type="0xF06F" id="Elder shtrs Wooden Gate 4">
 		<Class>Wall</Class>
-		<Texture><File>elderTiles16x16</File><Index>6176</Index></Texture><Animation prob="1" period="1.36" sync="true"><Frame time="0.34"><Texture><File>elderTiles16x16</File><Index>6176</Index></Texture></Frame><Frame time="0.34"><Texture><File>elderTiles16x16</File><Index>6177</Index></Texture></Frame><Frame time="0.34"><Texture><File>elderTiles16x16</File><Index>6178</Index></Texture></Frame><Frame time="0.34"><Texture><File>elderTiles16x16</File><Index>6177</Index></Texture></Frame></Animation>
-		<Top><RandomTexture><Texture><File>elderTiles16x16</File><Index>6172</Index></Texture><Texture><File>elderTiles16x16</File><Index>6173</Index></Texture><Texture><File>elderTiles16x16</File><Index>6174</Index></Texture><Texture><File>elderTiles16x16</File><Index>6175</Index></Texture></RandomTexture></Top>
+		<Texture><File>elderTiles16x16</File><Index>6105</Index></Texture>
+		<Top><RandomTexture><Texture><File>elderTiles16x16</File><Index>6101</Index></Texture><Texture><File>elderTiles16x16</File><Index>6102</Index></Texture><Texture><File>elderTiles16x16</File><Index>6103</Index></Texture><Texture><File>elderTiles16x16</File><Index>6104</Index></Texture></RandomTexture></Top>
 		<Static />
 		<FullOccupy />
 		<OccupySquare />
@@ -9848,8 +9848,8 @@
 	</Object>
 	<Object type="0xF070" id="Elder shtrs Wooden Gate 5">
 		<Class>Wall</Class>
-		<Texture><File>elderTiles16x16</File><Index>6176</Index></Texture><Animation prob="1" period="1.36" sync="true"><Frame time="0.34"><Texture><File>elderTiles16x16</File><Index>6176</Index></Texture></Frame><Frame time="0.34"><Texture><File>elderTiles16x16</File><Index>6177</Index></Texture></Frame><Frame time="0.34"><Texture><File>elderTiles16x16</File><Index>6178</Index></Texture></Frame><Frame time="0.34"><Texture><File>elderTiles16x16</File><Index>6177</Index></Texture></Frame></Animation>
-		<Top><RandomTexture><Texture><File>elderTiles16x16</File><Index>6172</Index></Texture><Texture><File>elderTiles16x16</File><Index>6173</Index></Texture><Texture><File>elderTiles16x16</File><Index>6174</Index></Texture><Texture><File>elderTiles16x16</File><Index>6175</Index></Texture></RandomTexture></Top>
+		<Texture><File>elderTiles16x16</File><Index>6105</Index></Texture>
+		<Top><RandomTexture><Texture><File>elderTiles16x16</File><Index>6101</Index></Texture><Texture><File>elderTiles16x16</File><Index>6102</Index></Texture><Texture><File>elderTiles16x16</File><Index>6103</Index></Texture><Texture><File>elderTiles16x16</File><Index>6104</Index></Texture></RandomTexture></Top>
 		<Static />
 		<FullOccupy />
 		<OccupySquare />
@@ -11291,41 +11291,41 @@
 	</Object>
 	<Object type="0xF020" id="Elder Brown Wall Candles Light">
 		<Class>Wall</Class>
-		<Texture><File>elderTiles16x16</File><Index>6183</Index></Texture>
+		<Texture><File>elderTiles16x16</File><Index>6110</Index></Texture>
 		<Animation prob="0.5" period=".6">
 			<Frame time="0.2">
-				<Texture><File>elderTiles16x16</File><Index>6183</Index></Texture>
+				<Texture><File>elderTiles16x16</File><Index>6110</Index></Texture>
 			</Frame>
 			<Frame time="0.2">
-				<Texture><File>elderTiles16x16</File><Index>6184</Index></Texture>
+				<Texture><File>elderTiles16x16</File><Index>6111</Index></Texture>
 			</Frame>
 			<Frame time="0.2">
-				<Texture><File>elderTiles16x16</File><Index>6185</Index></Texture>
+				<Texture><File>elderTiles16x16</File><Index>6112</Index></Texture>
 			</Frame>
 		</Animation>
 		<Animation prob="0.5" period=".6">
 			<Frame time="0.2">
-				<Texture><File>elderTiles16x16</File><Index>6183</Index></Texture>
+				<Texture><File>elderTiles16x16</File><Index>6110</Index></Texture>
 			</Frame>
 			<Frame time="0.2">
-				<Texture><File>elderTiles16x16</File><Index>6184</Index></Texture>
+				<Texture><File>elderTiles16x16</File><Index>6111</Index></Texture>
 			</Frame>
 			<Frame time="0.2">
-				<Texture><File>elderTiles16x16</File><Index>6185</Index></Texture>
+				<Texture><File>elderTiles16x16</File><Index>6112</Index></Texture>
 			</Frame>
 		</Animation>
 		<Animation prob="0.5" period=".6">
 			<Frame time="0.2">
-				<Texture><File>elderTiles16x16</File><Index>6183</Index></Texture>
+				<Texture><File>elderTiles16x16</File><Index>6110</Index></Texture>
 			</Frame>
 			<Frame time="0.2">
-				<Texture><File>elderTiles16x16</File><Index>6184</Index></Texture>
+				<Texture><File>elderTiles16x16</File><Index>6111</Index></Texture>
 			</Frame>
 			<Frame time="0.2">
-				<Texture><File>elderTiles16x16</File><Index>6185</Index></Texture>
+				<Texture><File>elderTiles16x16</File><Index>6112</Index></Texture>
 			</Frame>
 		</Animation>
-		<Top><RandomTexture><Texture><File>elderTiles16x16</File><Index>6179</Index></Texture><Texture><File>elderTiles16x16</File><Index>6180</Index></Texture><Texture><File>elderTiles16x16</File><Index>6181</Index></Texture><Texture><File>elderTiles16x16</File><Index>6182</Index></Texture></RandomTexture></Top>
+		<Top><RandomTexture><Texture><File>elderTiles16x16</File><Index>6106</Index></Texture><Texture><File>elderTiles16x16</File><Index>6107</Index></Texture><Texture><File>elderTiles16x16</File><Index>6108</Index></Texture><Texture><File>elderTiles16x16</File><Index>6109</Index></Texture></RandomTexture></Top>
 		<HitSound>monster/stone_walls_hit</HitSound>
 		<DeathSound>monster/stone_walls_death</DeathSound>
 		<Static />
@@ -11336,8 +11336,8 @@
 	</Object>
 	<Object type="0xF021" id="Elder Brown Wall Drawing">
 		<Class>Wall</Class>
-		<RandomTexture><Texture><File>elderTiles16x16</File><Index>6186</Index></Texture><Texture><File>elderTiles16x16</File><Index>6187</Index></Texture><Texture><File>elderTiles16x16</File><Index>6188</Index></Texture><Texture><File>elderTiles16x16</File><Index>6189</Index></Texture><Texture><File>elderTiles16x16</File><Index>6190</Index></Texture><Texture><File>elderTiles16x16</File><Index>6191</Index></Texture></RandomTexture><Animation prob="1" period="1.36" sync="true"><Frame time="0.34"><RandomTexture><Texture><File>elderTiles16x16</File><Index>6186</Index></Texture><Texture><File>elderTiles16x16</File><Index>6187</Index></Texture><Texture><File>elderTiles16x16</File><Index>6188</Index></Texture><Texture><File>elderTiles16x16</File><Index>6189</Index></Texture><Texture><File>elderTiles16x16</File><Index>6190</Index></Texture><Texture><File>elderTiles16x16</File><Index>6191</Index></Texture></RandomTexture></Frame><Frame time="0.34"><RandomTexture><Texture><File>elderTiles16x16</File><Index>6192</Index></Texture><Texture><File>elderTiles16x16</File><Index>6193</Index></Texture><Texture><File>elderTiles16x16</File><Index>6194</Index></Texture><Texture><File>elderTiles16x16</File><Index>6195</Index></Texture><Texture><File>elderTiles16x16</File><Index>6196</Index></Texture><Texture><File>elderTiles16x16</File><Index>6197</Index></Texture></RandomTexture></Frame><Frame time="0.34"><RandomTexture><Texture><File>elderTiles16x16</File><Index>6198</Index></Texture><Texture><File>elderTiles16x16</File><Index>6199</Index></Texture><Texture><File>elderTiles16x16</File><Index>6200</Index></Texture><Texture><File>elderTiles16x16</File><Index>6201</Index></Texture><Texture><File>elderTiles16x16</File><Index>6202</Index></Texture><Texture><File>elderTiles16x16</File><Index>6203</Index></Texture></RandomTexture></Frame><Frame time="0.34"><RandomTexture><Texture><File>elderTiles16x16</File><Index>6192</Index></Texture><Texture><File>elderTiles16x16</File><Index>6193</Index></Texture><Texture><File>elderTiles16x16</File><Index>6194</Index></Texture><Texture><File>elderTiles16x16</File><Index>6195</Index></Texture><Texture><File>elderTiles16x16</File><Index>6196</Index></Texture><Texture><File>elderTiles16x16</File><Index>6197</Index></Texture></RandomTexture></Frame></Animation>
-		<Top><RandomTexture><Texture><File>elderTiles16x16</File><Index>6179</Index></Texture><Texture><File>elderTiles16x16</File><Index>6180</Index></Texture><Texture><File>elderTiles16x16</File><Index>6181</Index></Texture><Texture><File>elderTiles16x16</File><Index>6182</Index></Texture></RandomTexture></Top>
+		<RandomTexture><Texture><File>elderTiles16x16</File><Index>6113</Index></Texture><Texture><File>elderTiles16x16</File><Index>6114</Index></Texture><Texture><File>elderTiles16x16</File><Index>6115</Index></Texture><Texture><File>elderTiles16x16</File><Index>6116</Index></Texture><Texture><File>elderTiles16x16</File><Index>6117</Index></Texture><Texture><File>elderTiles16x16</File><Index>6118</Index></Texture></RandomTexture>
+		<Top><RandomTexture><Texture><File>elderTiles16x16</File><Index>6106</Index></Texture><Texture><File>elderTiles16x16</File><Index>6107</Index></Texture><Texture><File>elderTiles16x16</File><Index>6108</Index></Texture><Texture><File>elderTiles16x16</File><Index>6109</Index></Texture></RandomTexture></Top>
 		<HitSound>monster/stone_walls_hit</HitSound>
 		<DeathSound>monster/stone_walls_death</DeathSound>
 		<Static />
@@ -11348,8 +11348,8 @@
 	</Object>
 	<Object type="0xF022" id="Elder Brown Wall Holes">
 		<Class>Wall</Class>
-		<RandomTexture><Texture><File>elderTiles16x16</File><Index>6204</Index></Texture><Texture><File>elderTiles16x16</File><Index>6205</Index></Texture><Texture><File>elderTiles16x16</File><Index>6206</Index></Texture><Texture><File>elderTiles16x16</File><Index>6207</Index></Texture><Texture><File>elderTiles16x16</File><Index>6208</Index></Texture><Texture><File>elderTiles16x16</File><Index>6209</Index></Texture></RandomTexture><Animation prob="1" period="2.8" sync="true"><Frame time="0.7"><RandomTexture><Texture><File>elderTiles16x16</File><Index>6204</Index></Texture><Texture><File>elderTiles16x16</File><Index>6205</Index></Texture><Texture><File>elderTiles16x16</File><Index>6206</Index></Texture><Texture><File>elderTiles16x16</File><Index>6207</Index></Texture><Texture><File>elderTiles16x16</File><Index>6208</Index></Texture><Texture><File>elderTiles16x16</File><Index>6209</Index></Texture></RandomTexture></Frame><Frame time="0.7"><RandomTexture><Texture><File>elderTiles16x16</File><Index>6210</Index></Texture><Texture><File>elderTiles16x16</File><Index>6205</Index></Texture><Texture><File>elderTiles16x16</File><Index>6206</Index></Texture><Texture><File>elderTiles16x16</File><Index>6211</Index></Texture><Texture><File>elderTiles16x16</File><Index>6212</Index></Texture><Texture><File>elderTiles16x16</File><Index>6209</Index></Texture></RandomTexture></Frame><Frame time="0.7"><RandomTexture><Texture><File>elderTiles16x16</File><Index>6210</Index></Texture><Texture><File>elderTiles16x16</File><Index>6205</Index></Texture><Texture><File>elderTiles16x16</File><Index>6213</Index></Texture><Texture><File>elderTiles16x16</File><Index>6207</Index></Texture><Texture><File>elderTiles16x16</File><Index>6212</Index></Texture><Texture><File>elderTiles16x16</File><Index>6209</Index></Texture></RandomTexture></Frame><Frame time="0.7"><RandomTexture><Texture><File>elderTiles16x16</File><Index>6210</Index></Texture><Texture><File>elderTiles16x16</File><Index>6214</Index></Texture><Texture><File>elderTiles16x16</File><Index>6206</Index></Texture><Texture><File>elderTiles16x16</File><Index>6207</Index></Texture><Texture><File>elderTiles16x16</File><Index>6212</Index></Texture><Texture><File>elderTiles16x16</File><Index>6215</Index></Texture></RandomTexture></Frame></Animation>
-		<Top><RandomTexture><Texture><File>elderTiles16x16</File><Index>6179</Index></Texture><Texture><File>elderTiles16x16</File><Index>6180</Index></Texture><Texture><File>elderTiles16x16</File><Index>6181</Index></Texture><Texture><File>elderTiles16x16</File><Index>6182</Index></Texture></RandomTexture></Top>
+		<RandomTexture><Texture><File>elderTiles16x16</File><Index>6119</Index></Texture><Texture><File>elderTiles16x16</File><Index>6120</Index></Texture><Texture><File>elderTiles16x16</File><Index>6121</Index></Texture><Texture><File>elderTiles16x16</File><Index>6122</Index></Texture><Texture><File>elderTiles16x16</File><Index>6123</Index></Texture><Texture><File>elderTiles16x16</File><Index>6124</Index></Texture></RandomTexture><Animation prob="1" period="3.6" sync="true"><Frame time="0.9"><RandomTexture><Texture><File>elderTiles16x16</File><Index>6119</Index></Texture><Texture><File>elderTiles16x16</File><Index>6120</Index></Texture><Texture><File>elderTiles16x16</File><Index>6121</Index></Texture><Texture><File>elderTiles16x16</File><Index>6122</Index></Texture><Texture><File>elderTiles16x16</File><Index>6123</Index></Texture><Texture><File>elderTiles16x16</File><Index>6124</Index></Texture></RandomTexture></Frame><Frame time="0.9"><RandomTexture><Texture><File>elderTiles16x16</File><Index>6125</Index></Texture><Texture><File>elderTiles16x16</File><Index>6120</Index></Texture><Texture><File>elderTiles16x16</File><Index>6121</Index></Texture><Texture><File>elderTiles16x16</File><Index>6126</Index></Texture><Texture><File>elderTiles16x16</File><Index>6123</Index></Texture><Texture><File>elderTiles16x16</File><Index>6124</Index></Texture></RandomTexture></Frame><Frame time="0.9"><RandomTexture><Texture><File>elderTiles16x16</File><Index>6125</Index></Texture><Texture><File>elderTiles16x16</File><Index>6120</Index></Texture><Texture><File>elderTiles16x16</File><Index>6121</Index></Texture><Texture><File>elderTiles16x16</File><Index>6122</Index></Texture><Texture><File>elderTiles16x16</File><Index>6123</Index></Texture><Texture><File>elderTiles16x16</File><Index>6124</Index></Texture></RandomTexture></Frame><Frame time="0.9"><RandomTexture><Texture><File>elderTiles16x16</File><Index>6125</Index></Texture><Texture><File>elderTiles16x16</File><Index>6120</Index></Texture><Texture><File>elderTiles16x16</File><Index>6121</Index></Texture><Texture><File>elderTiles16x16</File><Index>6122</Index></Texture><Texture><File>elderTiles16x16</File><Index>6123</Index></Texture><Texture><File>elderTiles16x16</File><Index>6124</Index></Texture></RandomTexture></Frame></Animation>
+		<Top><RandomTexture><Texture><File>elderTiles16x16</File><Index>6106</Index></Texture><Texture><File>elderTiles16x16</File><Index>6107</Index></Texture><Texture><File>elderTiles16x16</File><Index>6108</Index></Texture><Texture><File>elderTiles16x16</File><Index>6109</Index></Texture></RandomTexture></Top>
 		<HitSound>monster/stone_walls_hit</HitSound>
 		<DeathSound>monster/stone_walls_death</DeathSound>
 		<Static />
@@ -11360,8 +11360,8 @@
 	</Object>
 	<Object type="0xF023" id="Elder Destructible Brown Wall">
 		<Class>Wall</Class>
-		<Texture><File>elderTiles16x16</File><Index>6216</Index></Texture><Animation prob="1" period="1.36" sync="true"><Frame time="0.34"><Texture><File>elderTiles16x16</File><Index>6216</Index></Texture></Frame><Frame time="0.34"><Texture><File>elderTiles16x16</File><Index>6217</Index></Texture></Frame><Frame time="0.34"><Texture><File>elderTiles16x16</File><Index>6218</Index></Texture></Frame><Frame time="0.34"><Texture><File>elderTiles16x16</File><Index>6217</Index></Texture></Frame></Animation>
-		<Top><RandomTexture><Texture><File>elderTiles16x16</File><Index>6179</Index></Texture><Texture><File>elderTiles16x16</File><Index>6180</Index></Texture><Texture><File>elderTiles16x16</File><Index>6181</Index></Texture><Texture><File>elderTiles16x16</File><Index>6182</Index></Texture></RandomTexture></Top>
+		<Texture><File>elderTiles16x16</File><Index>6127</Index></Texture>
+		<Top><RandomTexture><Texture><File>elderTiles16x16</File><Index>6106</Index></Texture><Texture><File>elderTiles16x16</File><Index>6107</Index></Texture><Texture><File>elderTiles16x16</File><Index>6108</Index></Texture><Texture><File>elderTiles16x16</File><Index>6109</Index></Texture></RandomTexture></Top>
 		<HitSound>monster/stone_walls_hit</HitSound>
 		<DeathSound>monster/stone_walls_death</DeathSound>
 		<MaxHitPoints>100</MaxHitPoints>
@@ -11527,13 +11527,13 @@
 	</Object>
 	<Object type="0xF000" id="Elder Tomb Wall">
 		<Class>ConnectedWall</Class>
-		<RandomTexture><Texture><File>elderTiles16x16</File><Index>6223</Index></Texture><Texture><File>elderTiles16x16</File><Index>6224</Index></Texture><Texture><File>elderTiles16x16</File><Index>6225</Index></Texture><Texture><File>elderTiles16x16</File><Index>6226</Index></Texture><Texture><File>elderTiles16x16</File><Index>6227</Index></Texture><Texture><File>elderTiles16x16</File><Index>6228</Index></Texture><Texture><File>elderTiles16x16</File><Index>6229</Index></Texture><Texture><File>elderTiles16x16</File><Index>6230</Index></Texture><Texture><File>elderTiles16x16</File><Index>6231</Index></Texture><Texture><File>elderTiles16x16</File><Index>6232</Index></Texture><Texture><File>elderTiles16x16</File><Index>6233</Index></Texture><Texture><File>elderTiles16x16</File><Index>6234</Index></Texture></RandomTexture>
-		<DotTexture><File>elderTiles16x16</File><Index>6219</Index></DotTexture>
-		<ShortLineTexture><File>elderTiles16x16</File><Index>6219</Index></ShortLineTexture>
-		<LTexture><File>elderTiles16x16</File><Index>6219</Index></LTexture>
-		<LineTexture><File>elderTiles16x16</File><Index>6219</Index></LineTexture>
-		<TTexture><File>elderTiles16x16</File><Index>6219</Index></TTexture>
-		<CrossTexture><File>elderTiles16x16</File><Index>6219</Index></CrossTexture>
+		<RandomTexture><Texture><File>elderTiles16x16</File><Index>6132</Index></Texture><Texture><File>elderTiles16x16</File><Index>6133</Index></Texture><Texture><File>elderTiles16x16</File><Index>6134</Index></Texture><Texture><File>elderTiles16x16</File><Index>6135</Index></Texture><Texture><File>elderTiles16x16</File><Index>6136</Index></Texture><Texture><File>elderTiles16x16</File><Index>6137</Index></Texture><Texture><File>elderTiles16x16</File><Index>6138</Index></Texture><Texture><File>elderTiles16x16</File><Index>6139</Index></Texture><Texture><File>elderTiles16x16</File><Index>6140</Index></Texture><Texture><File>elderTiles16x16</File><Index>6141</Index></Texture><Texture><File>elderTiles16x16</File><Index>6142</Index></Texture><Texture><File>elderTiles16x16</File><Index>6143</Index></Texture></RandomTexture>
+		<DotTexture><File>elderTiles16x16</File><Index>6128</Index></DotTexture>
+		<ShortLineTexture><File>elderTiles16x16</File><Index>6128</Index></ShortLineTexture>
+		<LTexture><File>elderTiles16x16</File><Index>6128</Index></LTexture>
+		<LineTexture><File>elderTiles16x16</File><Index>6128</Index></LineTexture>
+		<TTexture><File>elderTiles16x16</File><Index>6128</Index></TTexture>
+		<CrossTexture><File>elderTiles16x16</File><Index>6128</Index></CrossTexture>
 		<Static />
 		<FullOccupy />
 		<OccupySquare />
@@ -11544,8 +11544,8 @@
 	</Object>
 	<Object type="0xF02D" id="Elder Grey Wall">
 		<Class>Wall</Class>
-		<RandomTexture><Texture><File>elderTiles16x16</File><Index>6239</Index></Texture><Texture><File>elderTiles16x16</File><Index>6240</Index></Texture><Texture><File>elderTiles16x16</File><Index>6241</Index></Texture><Texture><File>elderTiles16x16</File><Index>6242</Index></Texture></RandomTexture><Animation prob="1" period="1.36" sync="true"><Frame time="0.34"><RandomTexture><Texture><File>elderTiles16x16</File><Index>6239</Index></Texture><Texture><File>elderTiles16x16</File><Index>6240</Index></Texture><Texture><File>elderTiles16x16</File><Index>6241</Index></Texture><Texture><File>elderTiles16x16</File><Index>6242</Index></Texture></RandomTexture></Frame><Frame time="0.34"><RandomTexture><Texture><File>elderTiles16x16</File><Index>6239</Index></Texture><Texture><File>elderTiles16x16</File><Index>6243</Index></Texture><Texture><File>elderTiles16x16</File><Index>6241</Index></Texture><Texture><File>elderTiles16x16</File><Index>6242</Index></Texture></RandomTexture></Frame><Frame time="0.34"><RandomTexture><Texture><File>elderTiles16x16</File><Index>6239</Index></Texture><Texture><File>elderTiles16x16</File><Index>6244</Index></Texture><Texture><File>elderTiles16x16</File><Index>6241</Index></Texture><Texture><File>elderTiles16x16</File><Index>6242</Index></Texture></RandomTexture></Frame><Frame time="0.34"><RandomTexture><Texture><File>elderTiles16x16</File><Index>6239</Index></Texture><Texture><File>elderTiles16x16</File><Index>6243</Index></Texture><Texture><File>elderTiles16x16</File><Index>6241</Index></Texture><Texture><File>elderTiles16x16</File><Index>6242</Index></Texture></RandomTexture></Frame></Animation>
-		<Top><RandomTexture><Texture><File>elderTiles16x16</File><Index>6235</Index></Texture><Texture><File>elderTiles16x16</File><Index>6236</Index></Texture><Texture><File>elderTiles16x16</File><Index>6237</Index></Texture><Texture><File>elderTiles16x16</File><Index>6238</Index></Texture></RandomTexture></Top>
+		<RandomTexture><Texture><File>elderTiles16x16</File><Index>6148</Index></Texture><Texture><File>elderTiles16x16</File><Index>6149</Index></Texture><Texture><File>elderTiles16x16</File><Index>6150</Index></Texture><Texture><File>elderTiles16x16</File><Index>6151</Index></Texture><Texture><File>elderTiles16x16</File><Index>6152</Index></Texture><Texture><File>elderTiles16x16</File><Index>6153</Index></Texture><Texture><File>elderTiles16x16</File><Index>6154</Index></Texture><Texture><File>elderTiles16x16</File><Index>6155</Index></Texture></RandomTexture>
+		<Top><RandomTexture><Texture><File>elderTiles16x16</File><Index>6144</Index></Texture><Texture><File>elderTiles16x16</File><Index>6145</Index></Texture><Texture><File>elderTiles16x16</File><Index>6146</Index></Texture><Texture><File>elderTiles16x16</File><Index>6147</Index></Texture></RandomTexture></Top>
 		<HitSound>monster/stone_walls_hit</HitSound>
 		<DeathSound>monster/stone_walls_death</DeathSound>
 		<Static />
@@ -11556,41 +11556,41 @@
 	</Object>
 	<Object type="0xF02E" id="Elder Grey Wall Candle">
 		<Class>Wall</Class>
-		<Texture><File>elderTiles16x16</File><Index>6245</Index></Texture>
+		<Texture><File>elderTiles16x16</File><Index>6156</Index></Texture>
 		<Animation prob="0.5" period=".6">
 			<Frame time="0.2">
-				<Texture><File>elderTiles16x16</File><Index>6245</Index></Texture>
+				<Texture><File>elderTiles16x16</File><Index>6156</Index></Texture>
 			</Frame>
 			<Frame time="0.2">
-				<Texture><File>elderTiles16x16</File><Index>6246</Index></Texture>
+				<Texture><File>elderTiles16x16</File><Index>6157</Index></Texture>
 			</Frame>
 			<Frame time="0.2">
-				<Texture><File>elderTiles16x16</File><Index>6247</Index></Texture>
+				<Texture><File>elderTiles16x16</File><Index>6158</Index></Texture>
 			</Frame>
 		</Animation>
 		<Animation prob="0.5" period=".6">
 			<Frame time="0.2">
-				<Texture><File>elderTiles16x16</File><Index>6245</Index></Texture>
+				<Texture><File>elderTiles16x16</File><Index>6156</Index></Texture>
 			</Frame>
 			<Frame time="0.2">
-				<Texture><File>elderTiles16x16</File><Index>6246</Index></Texture>
+				<Texture><File>elderTiles16x16</File><Index>6157</Index></Texture>
 			</Frame>
 			<Frame time="0.2">
-				<Texture><File>elderTiles16x16</File><Index>6247</Index></Texture>
+				<Texture><File>elderTiles16x16</File><Index>6158</Index></Texture>
 			</Frame>
 		</Animation>
 		<Animation prob="0.5" period=".6">
 			<Frame time="0.2">
-				<Texture><File>elderTiles16x16</File><Index>6245</Index></Texture>
+				<Texture><File>elderTiles16x16</File><Index>6156</Index></Texture>
 			</Frame>
 			<Frame time="0.2">
-				<Texture><File>elderTiles16x16</File><Index>6246</Index></Texture>
+				<Texture><File>elderTiles16x16</File><Index>6157</Index></Texture>
 			</Frame>
 			<Frame time="0.2">
-				<Texture><File>elderTiles16x16</File><Index>6247</Index></Texture>
+				<Texture><File>elderTiles16x16</File><Index>6158</Index></Texture>
 			</Frame>
 		</Animation>
-		<Top><RandomTexture><Texture><File>elderTiles16x16</File><Index>6116</Index></Texture><Texture><File>elderTiles16x16</File><Index>6117</Index></Texture><Texture><File>elderTiles16x16</File><Index>6118</Index></Texture><Texture><File>elderTiles16x16</File><Index>6119</Index></Texture></RandomTexture></Top>
+		<Top><RandomTexture><Texture><File>elderTiles16x16</File><Index>6065</Index></Texture><Texture><File>elderTiles16x16</File><Index>6066</Index></Texture><Texture><File>elderTiles16x16</File><Index>6067</Index></Texture><Texture><File>elderTiles16x16</File><Index>6068</Index></Texture></RandomTexture></Top>
 		<HitSound>monster/stone_walls_hit</HitSound>
 		<DeathSound>monster/stone_walls_death</DeathSound>
 		<Static />

@@ -600,7 +600,7 @@ def _prism():
 # ------------------------------------------------------------------------------------------------
 
 def flow(dx, dy, kind="Flow"):
-    return '<TopAnimate dx="%g" dy="%g">%s</TopAnimate>' % (dx, dy, kind)
+    return '<TopAnimate dx="%g" dy="%g">%s</TopAnimate>' % (dx * .7, dy * .7, kind)
 
 
 def _sea(deep, mid, light, seed, k=.5, cell=16):

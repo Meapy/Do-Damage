@@ -86,6 +86,24 @@ def roll(a, dx, dy):
     return np.roll(np.roll(a, dx, 1), dy, 0)
 
 
+CALM = .4           # how much of its contrast a floor gives up, so that monsters and shots stand out on it
+
+
+def calm(rgb, k=CALM):
+    """A picture drawn in towards its own blurred self: every edge, crack and light in it softer by `k`."""
+    rgb = np.asarray(rgb, float)
+    soft = ndimage.gaussian_filter(rgb, (5, 5, 0), mode="wrap")
+    return rgb * (1 - k) + soft * k
+
+
+def dimmed(rgb):
+    """Its strong bright colours (gold, a red rug, lava) brought down; what's grey, pale or dark stays."""
+    rgb = np.asarray(rgb, float)
+    top = rgb.max(-1, keepdims=True)
+    vivid = (top - rgb.min(-1, keepdims=True)) / np.maximum(top, 1)
+    return rgb * (1 - .75 * vivid * np.clip(top - 120, 0, None) / np.maximum(top, 1))
+
+
 class Floor:
     def __init__(self, w, h, colours, seed):
         self.w, self.h, self.seed = w * 16, h * 16, seed
@@ -260,9 +278,9 @@ class Floor:
         n, k = mask.shape
         yy, xx = np.mgrid[0:n, 0:k]
         m[(yy + y) % self.h, (xx + x) % self.w] = mask
-        self.L[m] -= deep
-        self.L[m & ~roll(m, 1, 1)] -= .9
-        self.L[roll(m, 1, 1) & ~m & ~self.joint] += 1.4
+        self.L[m] -= deep * .75
+        self.L[m & ~roll(m, 1, 1)] -= .5
+        self.L[roll(m, 1, 1) & ~m & ~self.joint] += .8
         return m
 
     def bake(self, step=.5):
@@ -282,9 +300,9 @@ class Floor:
     def shine(self, m, core, halo, reach=4, strong=.55):
         """Light coming up through it, falling off over the stone beside."""
         d = away(m)
-        f = np.clip(1 - d / reach, 0, 1) ** 1.6 * strong
-        self.lay(d < reach, halo, np.round(f * 6) / 6)
-        self.lay(m, core)
+        f = np.clip(1 - d / reach, 0, 1) ** 1.6 * strong * .5
+        self.lay(d < reach, halo, np.round(f * 8) / 8)
+        self.lay(m, mix(core, halo, .45), .85)
 
     def grow(self, colours, amount, seed=0, hug=.16, big=16, leaf=True, spots=False):
         """Moss and the like, thickest along the joints."""
@@ -353,6 +371,7 @@ class Floor:
     def scatter(self, things, n, seed=0, apart=14):
         """`things`: [(rows, key), ...], `n` of them strewn about."""
         rng = np.random.default_rng(self.seed * 3 + seed + 1)
+        n = (n + 1) // 2
         at = []
         for _ in range(n * 12):
             x, y = int(rng.random() * self.w), int(rng.random() * self.h)

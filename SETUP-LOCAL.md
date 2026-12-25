@@ -2164,7 +2164,8 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   `drawn/shots.py` `THEMES`, `raised()` for the Necromantic one, `custom/ElderShots.xml`: 32x32 in a 48x48 cell,
   with the wake `drawn/charge.py` draws round it), and their floors and walls at 16x16 a square (`tiles.py`;
   `drawn/floors.py` `FLOORS`: pictures up to eight squares wide on `ground.py`'s toolkit; `drawn/walls.py`
-  `WALLS`: looks, frames and the time each is up). Each script draws its sheet and points
+  `WALLS`: looks, frames and the time each is up). They're kept quiet on purpose (a louder version was turned
+  down): `REACH` and `SPREAD` in `charge.py`, `CALM` in `ground.py`, `SOFT` in `walls.py`. Each script draws its sheet and points
   the XML at it; `make_elder.py` and `build_resurrection.py` run them last. A new Elder monster goes in
   `dungeons.json`, and a stock shot its dungeon doesn't have yet in `THEMES` (the build stops and says so).
   The smaller monsters, traps and scenery are `monsters.py`'s, made the same way from their own 8x8 and 16x16

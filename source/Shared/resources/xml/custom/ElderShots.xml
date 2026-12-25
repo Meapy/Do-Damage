@@ -9,8 +9,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>5</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.62">0xFF6E07</Glow>
-		<ParticleTrail intensity="0.16" lifetimeMS="380">0xFF6E07</ParticleTrail>
+		<Glow size="0.9" strength="0.28">0xFF7F0F</Glow>
 	</Object>
 	<Object type="0xD802" id="Elder Shot: Admiral's Dirk">
 		<Class>Projectile</Class>
@@ -21,7 +20,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>8</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.28">0xFFC953</Glow>
+		<Glow size="0.9" strength="0.13">0xFFC64B</Glow>
 		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD803" id="Elder Shot: Amber Fang">
@@ -33,7 +32,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>11</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.26">0xFF9A23</Glow>
+		<Glow size="0.9" strength="0.12">0xFFA72D</Glow>
 	</Object>
 	<Object type="0xD804" id="Elder Shot: Amethyst Shard">
 		<Class>Projectile</Class>
@@ -44,7 +43,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>14</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.40">0xB462FF</Glow>
+		<Glow size="0.9" strength="0.18">0xBE6CFF</Glow>
 	</Object>
 	<Object type="0xD805" id="Elder Shot: Ancestor's Shade">
 		<Class>Projectile</Class>
@@ -55,8 +54,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>17</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.50">0x54FFCF</Glow>
-		<ParticleTrail intensity="0.16" lifetimeMS="380">0x54FFCF</ParticleTrail>
+		<Glow size="0.9" strength="0.23">0x56FFCB</Glow>
 	</Object>
 	<Object type="0xD806" id="Elder Shot: Anemone Spit">
 		<Class>Projectile</Class>
@@ -67,7 +65,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>20</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.40">0x9746FF</Glow>
+		<Glow size="0.9" strength="0.18">0x9D4DFF</Glow>
 	</Object>
 	<Object type="0xD807" id="Elder Shot: Angler's Light">
 		<Class>Projectile</Class>
@@ -78,8 +76,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>23</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.58">0x46DEFF</Glow>
-		<ParticleTrail intensity="0.16" lifetimeMS="380">0x46DEFF</ParticleTrail>
+		<Glow size="0.9" strength="0.26">0x4EE1FF</Glow>
 	</Object>
 	<Object type="0xD808" id="Elder Shot: Angry Flame">
 		<Class>Projectile</Class>
@@ -90,8 +87,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>26</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.62">0xFF473A</Glow>
-		<ParticleTrail intensity="0.16" lifetimeMS="380">0xFF473A</ParticleTrail>
+		<Glow size="0.9" strength="0.28">0xFF5B2A</Glow>
 	</Object>
 	<Object type="0xD809" id="Elder Shot: Angry Mourner">
 		<Class>Projectile</Class>
@@ -102,8 +98,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>29</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.50">0x53BAFF</Glow>
-		<ParticleTrail intensity="0.16" lifetimeMS="380">0x53BAFF</ParticleTrail>
+		<Glow size="0.9" strength="0.23">0x5DC1FF</Glow>
 	</Object>
 	<Object type="0xD80A" id="Elder Shot: Archmage's Blast">
 		<Class>Projectile</Class>
@@ -114,8 +109,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>32</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.62">0xFF7014</Glow>
-		<ParticleTrail intensity="0.16" lifetimeMS="380">0xFF7014</ParticleTrail>
+		<Glow size="0.9" strength="0.28">0xFF8424</Glow>
 	</Object>
 	<Object type="0xD80B" id="Elder Shot: Argus's Hex">
 		<Class>Projectile</Class>
@@ -126,7 +120,7 @@
 			<Frame time="0.12"><Texture><File>elderShots48x48</File><Index>35</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.56">0xB568FF</Glow>
+		<Glow size="0.9" strength="0.25">0xB063FF</Glow>
 	</Object>
 	<Object type="0xD80C" id="Elder Shot: Armourer's Clang">
 		<Class>Projectile</Class>
@@ -137,7 +131,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>38</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.50">0xFFF9DA</Glow>
+		<Glow size="0.9" strength="0.23">0xFFFCE1</Glow>
 	</Object>
 	<Object type="0xD80D" id="Elder Shot: Asp Venom">
 		<Class>Projectile</Class>
@@ -148,7 +142,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>41</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.40">0x9F4FFF</Glow>
+		<Glow size="0.9" strength="0.18">0xA152FF</Glow>
 	</Object>
 	<Object type="0xD80E" id="Elder Shot: Assassin's Cut">
 		<Class>Projectile</Class>
@@ -159,7 +153,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>44</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.42">0xBBD7FF</Glow>
+		<Glow size="0.9" strength="0.19">0xBFD7FF</Glow>
 		<Afterimage>2</Afterimage>
 	</Object>
 	<Object type="0xD80F" id="Elder Shot: Balaam's Blue Eye">
@@ -171,8 +165,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>47</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.58">0x3284FF</Glow>
-		<ParticleTrail intensity="0.16" lifetimeMS="380">0x3284FF</ParticleTrail>
+		<Glow size="0.9" strength="0.26">0x3B8DFF</Glow>
 	</Object>
 	<Object type="0xD810" id="Elder Shot: Balaam's Green Eye">
 		<Class>Projectile</Class>
@@ -183,8 +176,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>50</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.58">0xA9FF34</Glow>
-		<ParticleTrail intensity="0.16" lifetimeMS="380">0xA9FF34</ParticleTrail>
+		<Glow size="0.9" strength="0.26">0xAEFF31</Glow>
 	</Object>
 	<Object type="0xD811" id="Elder Shot: Balaam's Red Eye">
 		<Class>Projectile</Class>
@@ -195,8 +187,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>53</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.58">0xFF3251</Glow>
-		<ParticleTrail intensity="0.16" lifetimeMS="380">0xFF3251</ParticleTrail>
+		<Glow size="0.9" strength="0.26">0xFF405A</Glow>
 	</Object>
 	<Object type="0xD812" id="Elder Shot: Barrow Arrow">
 		<Class>Projectile</Class>
@@ -207,7 +198,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>56</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.22">0x3993FF</Glow>
+		<Glow size="0.9" strength="0.10">0x4199FF</Glow>
 		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD813" id="Elder Shot: Basaran's Rime">
@@ -219,7 +210,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>59</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.40">0x4EBCFF</Glow>
+		<Glow size="0.9" strength="0.18">0x54BFFF</Glow>
 	</Object>
 	<Object type="0xD814" id="Elder Shot: Basilisk Acid Gob">
 		<Class>Projectile</Class>
@@ -230,7 +221,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>62</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.40">0xA3FF2C</Glow>
+		<Glow size="0.9" strength="0.18">0xA8FF2C</Glow>
 	</Object>
 	<Object type="0xD815" id="Elder Shot: Basilisk's Stare">
 		<Class>Projectile</Class>
@@ -241,7 +232,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>65</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.50">0xB3FF40</Glow>
+		<Glow size="0.9" strength="0.23">0xACFF36</Glow>
 	</Object>
 	<Object type="0xD816" id="Elder Shot: Beach Ball">
 		<Class>Projectile</Class>
@@ -253,7 +244,7 @@
 		</Animation>
 		<Rotation>160</Rotation>
 		<Body w="32" back="0" />
-		<Glow size="1.1" strength="0.20">0xFFC39E</Glow>
+		<Glow size="0.9" strength="0.09">0xFFC39E</Glow>
 	</Object>
 	<Object type="0xD817" id="Elder Shot: Beam of the Eye">
 		<Class>Projectile</Class>
@@ -264,7 +255,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>71</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.50">0xFFC92D</Glow>
+		<Glow size="0.9" strength="0.23">0xFFC624</Glow>
 	</Object>
 	<Object type="0xD818" id="Elder Shot: Bilge Glob">
 		<Class>Projectile</Class>
@@ -275,7 +266,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>74</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.40">0xD4FF67</Glow>
+		<Glow size="0.9" strength="0.18">0xE0FF71</Glow>
 	</Object>
 	<Object type="0xD819" id="Elder Shot: Binding Decree">
 		<Class>Projectile</Class>
@@ -286,7 +277,7 @@
 			<Frame time="0.12"><Texture><File>elderShots48x48</File><Index>77</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.56">0xFFCB33</Glow>
+		<Glow size="0.9" strength="0.25">0xFFC823</Glow>
 	</Object>
 	<Object type="0xD81A" id="Elder Shot: Black Icicle">
 		<Class>Projectile</Class>
@@ -297,7 +288,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>80</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.30">0x3790FF</Glow>
+		<Glow size="0.9" strength="0.14">0x3992FF</Glow>
 		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD81B" id="Elder Shot: Blizzard Mote">
@@ -309,8 +300,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>83</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.58">0x4DB2FF</Glow>
-		<ParticleTrail intensity="0.16" lifetimeMS="380">0x4DB2FF</ParticleTrail>
+		<Glow size="0.9" strength="0.26">0x55B4FF</Glow>
 	</Object>
 	<Object type="0xD81C" id="Elder Shot: Blood Drop">
 		<Class>Projectile</Class>
@@ -321,7 +311,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>86</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.40">0xFF192F</Glow>
+		<Glow size="0.9" strength="0.18">0xFF2334</Glow>
 	</Object>
 	<Object type="0xD81D" id="Elder Shot: Bloodbat">
 		<Class>Projectile</Class>
@@ -332,7 +322,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>89</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.34">0xFF142A</Glow>
+		<Glow size="0.9" strength="0.15">0xFF192D</Glow>
 	</Object>
 	<Object type="0xD81E" id="Elder Shot: Blue Confetti">
 		<Class>Projectile</Class>
@@ -344,7 +334,7 @@
 		</Animation>
 		<Rotation>160</Rotation>
 		<Body w="32" back="0" />
-		<Glow size="1.1" strength="0.22">0x7BD2FF</Glow>
+		<Glow size="0.9" strength="0.10">0x6CCAFF</Glow>
 	</Object>
 	<Object type="0xD81F" id="Elder Shot: Blue Krait Venom">
 		<Class>Projectile</Class>
@@ -355,7 +345,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>95</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.40">0x2A7EFF</Glow>
+		<Glow size="0.9" strength="0.18">0x3185FF</Glow>
 	</Object>
 	<Object type="0xD820" id="Elder Shot: Blue Lagoon">
 		<Class>Projectile</Class>
@@ -366,7 +356,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>98</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.30">0x79C6FF</Glow>
+		<Glow size="0.9" strength="0.14">0x82C8FF</Glow>
 	</Object>
 	<Object type="0xD821" id="Elder Shot: Boarding Cutlass">
 		<Class>Projectile</Class>
@@ -377,7 +367,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>101</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.34">0x5FA9FF</Glow>
+		<Glow size="0.9" strength="0.15">0x8EA9FF</Glow>
 	</Object>
 	<Object type="0xD822" id="Elder Shot: Boarding Pike">
 		<Class>Projectile</Class>
@@ -388,7 +378,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>104</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.30">0xFFD99B</Glow>
+		<Glow size="0.9" strength="0.14">0xFFD5A6</Glow>
 		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD823" id="Elder Shot: Bone Star">
@@ -401,7 +391,7 @@
 		</Animation>
 		<Rotation>160</Rotation>
 		<Body w="32" back="0" />
-		<Glow size="1.1" strength="0.44">0xFFEEC9</Glow>
+		<Glow size="0.9" strength="0.20">0xFFEEC8</Glow>
 	</Object>
 	<Object type="0xD824" id="Elder Shot: Bone Swipe Arc">
 		<Class>Projectile</Class>
@@ -412,7 +402,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>110</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.30">0xFFB997</Glow>
+		<Glow size="0.9" strength="0.14">0xFFCBA4</Glow>
 	</Object>
 	<Object type="0xD825" id="Elder Shot: Bride's Wail">
 		<Class>Projectile</Class>
@@ -423,7 +413,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>113</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.50">0xDDD9FF</Glow>
+		<Glow size="0.9" strength="0.23">0xE4DAFF</Glow>
 	</Object>
 	<Object type="0xD826" id="Elder Shot: Bridge Stone">
 		<Class>Projectile</Class>
@@ -446,8 +436,7 @@
 		</Animation>
 		<Rotation>220</Rotation>
 		<Body w="32" back="0" />
-		<Glow size="1.1" strength="0.60">0x76C9FF</Glow>
-		<ParticleTrail intensity="0.16" lifetimeMS="380">0x76C9FF</ParticleTrail>
+		<Glow size="0.9" strength="0.27">0x76CCFF</Glow>
 	</Object>
 	<Object type="0xD828" id="Elder Shot: Brimstone Blade">
 		<Class>Projectile</Class>
@@ -458,7 +447,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>122</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.28">0xFF660C</Glow>
+		<Glow size="0.9" strength="0.13">0xFF6A0D</Glow>
 		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD829" id="Elder Shot: Broken Oath">
@@ -470,7 +459,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>125</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.40">0xCAE0FF</Glow>
+		<Glow size="0.9" strength="0.18">0xCCE1FF</Glow>
 	</Object>
 	<Object type="0xD82A" id="Elder Shot: Burning Scarab">
 		<Class>Projectile</Class>
@@ -481,8 +470,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>128</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.62">0xFFA025</Glow>
-		<ParticleTrail intensity="0.16" lifetimeMS="380">0xFFA025</ParticleTrail>
+		<Glow size="0.9" strength="0.28">0xFF9B19</Glow>
 	</Object>
 	<Object type="0xD82B" id="Elder Shot: Canopic Bile">
 		<Class>Projectile</Class>
@@ -493,7 +481,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>131</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.40">0xA2FF2A</Glow>
+		<Glow size="0.9" strength="0.18">0xA6FF2A</Glow>
 	</Object>
 	<Object type="0xD82C" id="Elder Shot: Champion's Cut">
 		<Class>Projectile</Class>
@@ -504,7 +492,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>134</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.42">0xFF2241</Glow>
+		<Glow size="0.9" strength="0.19">0xFF2649</Glow>
 		<Afterimage>2</Afterimage>
 	</Object>
 	<Object type="0xD82D" id="Elder Shot: Chilled Venom">
@@ -516,7 +504,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>137</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.40">0x297DFF</Glow>
+		<Glow size="0.9" strength="0.18">0x3185FF</Glow>
 	</Object>
 	<Object type="0xD82E" id="Elder Shot: Cinder">
 		<Class>Projectile</Class>
@@ -527,8 +515,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>140</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.62">0xFF6C05</Glow>
-		<ParticleTrail intensity="0.16" lifetimeMS="380">0xFF6C05</ParticleTrail>
+		<Glow size="0.9" strength="0.28">0xFF7A0C</Glow>
 	</Object>
 	<Object type="0xD82F" id="Elder Shot: Coconut">
 		<Class>Projectile</Class>
@@ -551,7 +538,7 @@
 		</Animation>
 		<Rotation>160</Rotation>
 		<Body w="32" back="0" />
-		<Glow size="1.1" strength="0.46">0xBFFF32</Glow>
+		<Glow size="0.9" strength="0.21">0xC5FF32</Glow>
 	</Object>
 	<Object type="0xD831" id="Elder Shot: Cold Hand">
 		<Class>Projectile</Class>
@@ -562,8 +549,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>149</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.56">0x3D8FFF</Glow>
-		<ParticleTrail intensity="0.16" lifetimeMS="380">0x3D8FFF</ParticleTrail>
+		<Glow size="0.9" strength="0.25">0x4296FF</Glow>
 	</Object>
 	<Object type="0xD832" id="Elder Shot: Cold Maw">
 		<Class>Projectile</Class>
@@ -574,7 +560,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>152</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.30">0x38B0FF</Glow>
+		<Glow size="0.9" strength="0.14">0x3CB0FF</Glow>
 	</Object>
 	<Object type="0xD833" id="Elder Shot: Cold Mourner">
 		<Class>Projectile</Class>
@@ -585,8 +571,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>155</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.50">0x54B7FF</Glow>
-		<ParticleTrail intensity="0.16" lifetimeMS="380">0x54B7FF</ParticleTrail>
+		<Glow size="0.9" strength="0.23">0x5EBFFF</Glow>
 	</Object>
 	<Object type="0xD834" id="Elder Shot: Coldfire">
 		<Class>Projectile</Class>
@@ -597,8 +582,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>158</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.62">0x297AFF</Glow>
-		<ParticleTrail intensity="0.16" lifetimeMS="380">0x297AFF</ParticleTrail>
+		<Glow size="0.9" strength="0.28">0x3586FF</Glow>
 	</Object>
 	<Object type="0xD835" id="Elder Shot: Colossal Cut">
 		<Class>Projectile</Class>
@@ -609,7 +593,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>161</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.42">0xFFC45A</Glow>
+		<Glow size="0.9" strength="0.19">0xFFBE4D</Glow>
 		<Afterimage>2</Afterimage>
 	</Object>
 	<Object type="0xD836" id="Elder Shot: Commander's Brand">
@@ -621,8 +605,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>164</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.56">0xFF6C57</Glow>
-		<ParticleTrail intensity="0.16" lifetimeMS="380">0xFF6C57</ParticleTrail>
+		<Glow size="0.9" strength="0.25">0xFF804D</Glow>
 	</Object>
 	<Object type="0xD837" id="Elder Shot: Conga Note">
 		<Class>Projectile</Class>
@@ -633,7 +616,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>167</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.30">0xF2B8FF</Glow>
+		<Glow size="0.9" strength="0.14">0xDDABFF</Glow>
 	</Object>
 	<Object type="0xD838" id="Elder Shot: Coral Shard">
 		<Class>Projectile</Class>
@@ -644,7 +627,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>170</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.40">0xFF795A</Glow>
+		<Glow size="0.9" strength="0.18">0xFF7C5E</Glow>
 	</Object>
 	<Object type="0xD839" id="Elder Shot: Coral Spine">
 		<Class>Projectile</Class>
@@ -655,7 +638,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>173</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.30">0xFF7D5E</Glow>
+		<Glow size="0.9" strength="0.14">0xFF7859</Glow>
 		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD83A" id="Elder Shot: Coral Trident">
@@ -667,8 +650,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>176</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.40">0xFF8766</Glow>
-		<ParticleTrail intensity="0.16" lifetimeMS="380">0xFF8766</ParticleTrail>
+		<Glow size="0.9" strength="0.18">0xFF8362</Glow>
 		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD83B" id="Elder Shot: Corpse-Candle">
@@ -681,7 +663,7 @@
 		</Animation>
 		<Rotation>160</Rotation>
 		<Body w="32" back="0" />
-		<Glow size="1.1" strength="0.44">0xFFAE20</Glow>
+		<Glow size="0.9" strength="0.20">0xFFAB1F</Glow>
 	</Object>
 	<Object type="0xD83C" id="Elder Shot: Corpse-Light">
 		<Class>Projectile</Class>
@@ -692,8 +674,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>182</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.58">0xFF8117</Glow>
-		<ParticleTrail intensity="0.16" lifetimeMS="380">0xFF8117</ParticleTrail>
+		<Glow size="0.9" strength="0.26">0xFF8614</Glow>
 	</Object>
 	<Object type="0xD83D" id="Elder Shot: Count's Rapier">
 		<Class>Projectile</Class>
@@ -704,7 +685,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>185</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.28">0xFFA042</Glow>
+		<Glow size="0.9" strength="0.13">0xFFA73C</Glow>
 		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD83E" id="Elder Shot: Crab Pincer">
@@ -716,7 +697,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>188</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.20">0xFF865E</Glow>
+		<Glow size="0.9" strength="0.09">0xFF8664</Glow>
 	</Object>
 	<Object type="0xD83F" id="Elder Shot: Creeping Ivy">
 		<Class>Projectile</Class>
@@ -727,7 +708,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>191</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.50">0x98FF55</Glow>
+		<Glow size="0.9" strength="0.23">0x97FF38</Glow>
 	</Object>
 	<Object type="0xD840" id="Elder Shot: Crossbow Bolt">
 		<Class>Projectile</Class>
@@ -738,7 +719,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>194</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.22">0xFF453A</Glow>
+		<Glow size="0.9" strength="0.10">0xFF3A31</Glow>
 		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD841" id="Elder Shot: Cult Ice">
@@ -750,7 +731,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>197</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.40">0x4EB8FF</Glow>
+		<Glow size="0.9" strength="0.18">0x52B8FF</Glow>
 	</Object>
 	<Object type="0xD842" id="Elder Shot: Cult Lightning">
 		<Class>Projectile</Class>
@@ -761,8 +742,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>200</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.66">0xB568FF</Glow>
-		<ParticleTrail intensity="0.16" lifetimeMS="380">0xB568FF</ParticleTrail>
+		<Glow size="0.9" strength="0.30">0xBF79FF</Glow>
 		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD843" id="Elder Shot: Cultfire">
@@ -774,8 +754,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>203</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.62">0xFF690B</Glow>
-		<ParticleTrail intensity="0.16" lifetimeMS="380">0xFF690B</ParticleTrail>
+		<Glow size="0.9" strength="0.28">0xFF7515</Glow>
 	</Object>
 	<Object type="0xD844" id="Elder Shot: Cursed Doubloon">
 		<Class>Projectile</Class>
@@ -786,8 +765,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>206</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.40">0xFFBC2C</Glow>
-		<ParticleTrail intensity="0.16" lifetimeMS="380">0xFFBC2C</ParticleTrail>
+		<Glow size="0.9" strength="0.18">0xFFBE2F</Glow>
 	</Object>
 	<Object type="0xD845" id="Elder Shot: Damned Soul">
 		<Class>Projectile</Class>
@@ -798,8 +776,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>209</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.50">0xFF770A</Glow>
-		<ParticleTrail intensity="0.16" lifetimeMS="380">0xFF770A</ParticleTrail>
+		<Glow size="0.9" strength="0.23">0xFF8F10</Glow>
 	</Object>
 	<Object type="0xD846" id="Elder Shot: Dark Prayer">
 		<Class>Projectile</Class>
@@ -810,8 +787,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>212</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.58">0xFF395C</Glow>
-		<ParticleTrail intensity="0.16" lifetimeMS="380">0xFF395C</ParticleTrail>
+		<Glow size="0.9" strength="0.26">0xFF5B7F</Glow>
 	</Object>
 	<Object type="0xD847" id="Elder Shot: Dead Fish Scale">
 		<Class>Projectile</Class>
@@ -822,8 +798,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>215</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.56">0x3FFFFB</Glow>
-		<ParticleTrail intensity="0.16" lifetimeMS="380">0x3FFFFB</ParticleTrail>
+		<Glow size="0.9" strength="0.25">0x3DFCFF</Glow>
 	</Object>
 	<Object type="0xD848" id="Elder Shot: Defender's Spear">
 		<Class>Projectile</Class>
@@ -834,7 +809,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>218</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.30">0xFFD07D</Glow>
+		<Glow size="0.9" strength="0.14">0xFFCE93</Glow>
 		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD849" id="Elder Shot: Demon's Bolt">
@@ -846,8 +821,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>221</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.56">0xFF4256</Glow>
-		<ParticleTrail intensity="0.16" lifetimeMS="380">0xFF4256</ParticleTrail>
+		<Glow size="0.9" strength="0.25">0xFF4459</Glow>
 	</Object>
 	<Object type="0xD84A" id="Elder Shot: Demon's Fire">
 		<Class>Projectile</Class>
@@ -858,8 +832,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>224</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.62">0xFF6E06</Glow>
-		<ParticleTrail intensity="0.16" lifetimeMS="380">0xFF6E06</ParticleTrail>
+		<Glow size="0.9" strength="0.28">0xFF7D0E</Glow>
 	</Object>
 	<Object type="0xD84B" id="Elder Shot: Desert Fire">
 		<Class>Projectile</Class>
@@ -870,8 +843,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>227</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.62">0xFF7306</Glow>
-		<ParticleTrail intensity="0.16" lifetimeMS="380">0xFF7306</ParticleTrail>
+		<Glow size="0.9" strength="0.28">0xFF8208</Glow>
 	</Object>
 	<Object type="0xD84C" id="Elder Shot: Dirge's Light">
 		<Class>Projectile</Class>
@@ -883,7 +855,7 @@
 		</Animation>
 		<Rotation>160</Rotation>
 		<Body w="32" back="0" />
-		<Glow size="1.1" strength="0.44">0xCAE0FF</Glow>
+		<Glow size="0.9" strength="0.20">0xCADEFF</Glow>
 	</Object>
 	<Object type="0xD84D" id="Elder Shot: Dragon Thorn">
 		<Class>Projectile</Class>
@@ -894,7 +866,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>233</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.30">0x9CFF44</Glow>
+		<Glow size="0.9" strength="0.14">0x9DFF42</Glow>
 		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD84E" id="Elder Shot: Dragonfire">
@@ -906,8 +878,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>236</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.62">0xFF6E07</Glow>
-		<ParticleTrail intensity="0.16" lifetimeMS="380">0xFF6E07</ParticleTrail>
+		<Glow size="0.9" strength="0.28">0xFF7D0E</Glow>
 	</Object>
 	<Object type="0xD84F" id="Elder Shot: Dragonscale">
 		<Class>Projectile</Class>
@@ -918,7 +889,7 @@
 			<Frame time="0.12"><Texture><File>elderShots48x48</File><Index>239</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.30">0xB7E3FF</Glow>
+		<Glow size="0.9" strength="0.14">0xB8E3FF</Glow>
 	</Object>
 	<Object type="0xD850" id="Elder Shot: Dream Mote">
 		<Class>Projectile</Class>
@@ -929,8 +900,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>242</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.58">0xA450FF</Glow>
-		<ParticleTrail intensity="0.16" lifetimeMS="380">0xA450FF</ParticleTrail>
+		<Glow size="0.9" strength="0.26">0xB05DFF</Glow>
 	</Object>
 	<Object type="0xD851" id="Elder Shot: Drowned Broadside">
 		<Class>Projectile</Class>
@@ -942,8 +912,7 @@
 		</Animation>
 		<Rotation>220</Rotation>
 		<Body w="32" back="0" />
-		<Glow size="1.1" strength="0.60">0xFF951F</Glow>
-		<ParticleTrail intensity="0.16" lifetimeMS="380">0xFF951F</ParticleTrail>
+		<Glow size="0.9" strength="0.27">0xFFA021</Glow>
 	</Object>
 	<Object type="0xD852" id="Elder Shot: Drowned Grasp">
 		<Class>Projectile</Class>
@@ -954,7 +923,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>248</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.30">0x2DFFCD</Glow>
+		<Glow size="0.9" strength="0.14">0x39FFCD</Glow>
 	</Object>
 	<Object type="0xD853" id="Elder Shot: Drowned Moan">
 		<Class>Projectile</Class>
@@ -965,7 +934,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>251</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.50">0x5AB5FF</Glow>
+		<Glow size="0.9" strength="0.23">0x5CB6FF</Glow>
 	</Object>
 	<Object type="0xD854" id="Elder Shot: Drowned Skull">
 		<Class>Projectile</Class>
@@ -976,8 +945,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>254</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.50">0x57FFCD</Glow>
-		<ParticleTrail intensity="0.16" lifetimeMS="380">0x57FFCD</ParticleTrail>
+		<Glow size="0.9" strength="0.23">0x61FFC9</Glow>
 	</Object>
 	<Object type="0xD855" id="Elder Shot: Dusk Boomerang">
 		<Class>Projectile</Class>
@@ -989,7 +957,7 @@
 		</Animation>
 		<Rotation>110</Rotation>
 		<Body w="32" back="0" />
-		<Glow size="1.1" strength="0.34">0xF497FF</Glow>
+		<Glow size="0.9" strength="0.15">0xFFA1E1</Glow>
 		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD856" id="Elder Shot: Dutchman's Wheel">
@@ -1002,7 +970,7 @@
 		</Animation>
 		<Rotation>160</Rotation>
 		<Body w="32" back="0" />
-		<Glow size="1.1" strength="0.30">0x64FFBE</Glow>
+		<Glow size="0.9" strength="0.14">0x69FFBD</Glow>
 	</Object>
 	<Object type="0xD857" id="Elder Shot: Earth Mote">
 		<Class>Projectile</Class>
@@ -1013,7 +981,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>263</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.40">0x6FFF72</Glow>
+		<Glow size="0.9" strength="0.18">0x6EFF7A</Glow>
 	</Object>
 	<Object type="0xD858" id="Elder Shot: Eclipse Bolt">
 		<Class>Projectile</Class>
@@ -1024,7 +992,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>266</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.40">0xFFB739</Glow>
+		<Glow size="0.9" strength="0.18">0xFFBB61</Glow>
 	</Object>
 	<Object type="0xD859" id="Elder Shot: Eclipse Crescent">
 		<Class>Projectile</Class>
@@ -1036,7 +1004,7 @@
 		</Animation>
 		<Rotation>110</Rotation>
 		<Body w="32" back="0" />
-		<Glow size="1.1" strength="0.34">0xFFB976</Glow>
+		<Glow size="0.9" strength="0.15">0xFFB86E</Glow>
 		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD85A" id="Elder Shot: Egg Sac">
@@ -1048,8 +1016,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>272</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.58">0xA7FF34</Glow>
-		<ParticleTrail intensity="0.16" lifetimeMS="380">0xA7FF34</ParticleTrail>
+		<Glow size="0.9" strength="0.26">0xAAFF2E</Glow>
 	</Object>
 	<Object type="0xD85B" id="Elder Shot: Emerald Ankh">
 		<Class>Projectile</Class>
@@ -1061,7 +1028,7 @@
 		</Animation>
 		<Rotation>160</Rotation>
 		<Body w="32" back="0" />
-		<Glow size="1.1" strength="0.36">0x65FFA0</Glow>
+		<Glow size="0.9" strength="0.16">0x64FF9F</Glow>
 	</Object>
 	<Object type="0xD85C" id="Elder Shot: Emerald Fang">
 		<Class>Projectile</Class>
@@ -1072,7 +1039,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>278</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.26">0xFFDE72</Glow>
+		<Glow size="0.9" strength="0.12">0xFFA980</Glow>
 	</Object>
 	<Object type="0xD85D" id="Elder Shot: Emerald Star">
 		<Class>Projectile</Class>
@@ -1084,7 +1051,7 @@
 		</Animation>
 		<Rotation>160</Rotation>
 		<Body w="32" back="0" />
-		<Glow size="1.1" strength="0.44">0x8AFF9C</Glow>
+		<Glow size="0.9" strength="0.20">0x8CFF9B</Glow>
 	</Object>
 	<Object type="0xD85E" id="Elder Shot: Esben's Howl">
 		<Class>Projectile</Class>
@@ -1095,7 +1062,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>284</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.50">0x5EBDFF</Glow>
+		<Glow size="0.9" strength="0.23">0x67C1FF</Glow>
 	</Object>
 	<Object type="0xD85F" id="Elder Shot: Evil Spirit">
 		<Class>Projectile</Class>
@@ -1106,8 +1073,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>287</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.50">0x9C4BFF</Glow>
-		<ParticleTrail intensity="0.16" lifetimeMS="380">0x9C4BFF</ParticleTrail>
+		<Glow size="0.9" strength="0.23">0xA557FF</Glow>
 	</Object>
 	<Object type="0xD860" id="Elder Shot: Falling Marble">
 		<Class>Projectile</Class>
@@ -1119,8 +1085,7 @@
 		</Animation>
 		<Rotation>220</Rotation>
 		<Body w="32" back="0" />
-		<Glow size="1.1" strength="0.60">0xFFC23F</Glow>
-		<ParticleTrail intensity="0.16" lifetimeMS="380">0xFFC23F</ParticleTrail>
+		<Glow size="0.9" strength="0.27">0xFFBE32</Glow>
 	</Object>
 	<Object type="0xD861" id="Elder Shot: False Dawn">
 		<Class>Projectile</Class>
@@ -1131,8 +1096,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>293</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.56">0xFFD76F</Glow>
-		<ParticleTrail intensity="0.16" lifetimeMS="380">0xFFD76F</ParticleTrail>
+		<Glow size="0.9" strength="0.25">0xFFCA35</Glow>
 	</Object>
 	<Object type="0xD862" id="Elder Shot: Fang Dart">
 		<Class>Projectile</Class>
@@ -1143,7 +1107,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>296</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.22">0xCBFF7D</Glow>
+		<Glow size="0.9" strength="0.10">0xBBFF71</Glow>
 		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD863" id="Elder Shot: Fearful Light">
@@ -1155,8 +1119,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>299</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.58">0xA452FF</Glow>
-		<ParticleTrail intensity="0.16" lifetimeMS="380">0xA452FF</ParticleTrail>
+		<Glow size="0.9" strength="0.26">0xA457FF</Glow>
 	</Object>
 	<Object type="0xD864" id="Elder Shot: Feargus's Ray">
 		<Class>Projectile</Class>
@@ -1167,7 +1130,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>302</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.30">0xA957FF</Glow>
+		<Glow size="0.9" strength="0.14">0xA857FF</Glow>
 		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD865" id="Elder Shot: Fire Asp Spit">
@@ -1179,8 +1142,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>305</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.62">0xFF6D06</Glow>
-		<ParticleTrail intensity="0.16" lifetimeMS="380">0xFF6D06</ParticleTrail>
+		<Glow size="0.9" strength="0.28">0xFF7E0E</Glow>
 	</Object>
 	<Object type="0xD866" id="Elder Shot: Fire-Drill Ember">
 		<Class>Projectile</Class>
@@ -1191,8 +1153,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>308</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.62">0xFF6D06</Glow>
-		<ParticleTrail intensity="0.16" lifetimeMS="380">0xFF6D06</ParticleTrail>
+		<Glow size="0.9" strength="0.28">0xFF7F0E</Glow>
 	</Object>
 	<Object type="0xD867" id="Elder Shot: Firework">
 		<Class>Projectile</Class>
@@ -1203,8 +1164,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>311</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.50">0xFF5435</Glow>
-		<ParticleTrail intensity="0.16" lifetimeMS="380">0xFF5435</ParticleTrail>
+		<Glow size="0.9" strength="0.23">0xFF582E</Glow>
 	</Object>
 	<Object type="0xD868" id="Elder Shot: First Mate's Cut">
 		<Class>Projectile</Class>
@@ -1215,7 +1175,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>314</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.42">0x43B4FF</Glow>
+		<Glow size="0.9" strength="0.19">0x4BB8FF</Glow>
 		<Afterimage>2</Afterimage>
 	</Object>
 	<Object type="0xD869" id="Elder Shot: Flung Mask">
@@ -1227,8 +1187,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>317</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.50">0xFF9724</Glow>
-		<ParticleTrail intensity="0.16" lifetimeMS="380">0xFF9724</ParticleTrail>
+		<Glow size="0.9" strength="0.23">0xFFD041</Glow>
 	</Object>
 	<Object type="0xD86A" id="Elder Shot: Flying Coffin">
 		<Class>Projectile</Class>
@@ -1239,7 +1198,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>320</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.16">0xFF9580</Glow>
+		<Glow size="0.9" strength="0.07">0xFFA630</Glow>
 	</Object>
 	<Object type="0xD86B" id="Elder Shot: Forgotten Name">
 		<Class>Projectile</Class>
@@ -1250,7 +1209,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>323</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.40">0x8842FF</Glow>
+		<Glow size="0.9" strength="0.18">0x9050FF</Glow>
 	</Object>
 	<Object type="0xD86C" id="Elder Shot: Frost Candle">
 		<Class>Projectile</Class>
@@ -1262,7 +1221,7 @@
 		</Animation>
 		<Rotation>160</Rotation>
 		<Body w="32" back="0" />
-		<Glow size="1.1" strength="0.44">0x3D90FF</Glow>
+		<Glow size="0.9" strength="0.20">0x3E91FF</Glow>
 	</Object>
 	<Object type="0xD86D" id="Elder Shot: Frostbitten Cut">
 		<Class>Projectile</Class>
@@ -1273,7 +1232,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>329</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.42">0x3CACFF</Glow>
+		<Glow size="0.9" strength="0.19">0x42AAFF</Glow>
 		<Afterimage>2</Afterimage>
 	</Object>
 	<Object type="0xD86E" id="Elder Shot: Frozen Boulder">
@@ -1297,7 +1256,7 @@
 		</Animation>
 		<Rotation>110</Rotation>
 		<Body w="32" back="0" />
-		<Glow size="1.1" strength="0.34">0x53BDFF</Glow>
+		<Glow size="0.9" strength="0.15">0x4CB9FF</Glow>
 		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD870" id="Elder Shot: Frozen Stiff">
@@ -1309,7 +1268,7 @@
 			<Frame time="0.12"><Texture><File>elderShots48x48</File><Index>338</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.56">0xFFD341</Glow>
+		<Glow size="0.9" strength="0.25">0xFFD237</Glow>
 	</Object>
 	<Object type="0xD871" id="Elder Shot: Frozen Tear">
 		<Class>Projectile</Class>
@@ -1320,7 +1279,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>341</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.40">0x4EB9FF</Glow>
+		<Glow size="0.9" strength="0.18">0x53BAFF</Glow>
 	</Object>
 	<Object type="0xD872" id="Elder Shot: Funeral Pyre">
 		<Class>Projectile</Class>
@@ -1331,8 +1290,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>344</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.62">0xFF6E06</Glow>
-		<ParticleTrail intensity="0.16" lifetimeMS="380">0xFF6E06</ParticleTrail>
+		<Glow size="0.9" strength="0.28">0xFF7E0E</Glow>
 	</Object>
 	<Object type="0xD873" id="Elder Shot: Gaius's Thunder">
 		<Class>Projectile</Class>
@@ -1343,8 +1301,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>347</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.66">0xFFCE3C</Glow>
-		<ParticleTrail intensity="0.16" lifetimeMS="380">0xFFCE3C</ParticleTrail>
+		<Glow size="0.9" strength="0.30">0xFFCC26</Glow>
 		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD874" id="Elder Shot: Gargoyle Shard">
@@ -1356,7 +1313,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>350</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.40">0xFF7691</Glow>
+		<Glow size="0.9" strength="0.18">0xFCE1FF</Glow>
 	</Object>
 	<Object type="0xD875" id="Elder Shot: Geb's Boomerang">
 		<Class>Projectile</Class>
@@ -1368,7 +1325,7 @@
 		</Animation>
 		<Rotation>110</Rotation>
 		<Body w="32" back="0" />
-		<Glow size="1.1" strength="0.34">0xF0FF4F</Glow>
+		<Glow size="0.9" strength="0.15">0xFFF347</Glow>
 		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD876" id="Elder Shot: Gilded Column">
@@ -1380,7 +1337,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>356</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.40">0xFFD57A</Glow>
+		<Glow size="0.9" strength="0.18">0xFFD272</Glow>
 	</Object>
 	<Object type="0xD877" id="Elder Shot: Gilded Star">
 		<Class>Projectile</Class>
@@ -1392,7 +1349,7 @@
 		</Animation>
 		<Rotation>110</Rotation>
 		<Body w="32" back="0" />
-		<Glow size="1.1" strength="0.44">0xFFC23A</Glow>
+		<Glow size="0.9" strength="0.20">0xFFC13A</Glow>
 	</Object>
 	<Object type="0xD878" id="Elder Shot: Glacial Edge">
 		<Class>Projectile</Class>
@@ -1404,7 +1361,7 @@
 		</Animation>
 		<Rotation>110</Rotation>
 		<Body w="32" back="0" />
-		<Glow size="1.1" strength="0.34">0x48AAFF</Glow>
+		<Glow size="0.9" strength="0.15">0x40A2FF</Glow>
 		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD879" id="Elder Shot: Golden Swell">
@@ -1416,7 +1373,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>365</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.50">0xFFCF39</Glow>
+		<Glow size="0.9" strength="0.23">0xFFCD2B</Glow>
 	</Object>
 	<Object type="0xD87A" id="Elder Shot: Golem's Anger">
 		<Class>Projectile</Class>
@@ -1427,8 +1384,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>368</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.62">0xFF690B</Glow>
-		<ParticleTrail intensity="0.16" lifetimeMS="380">0xFF690B</ParticleTrail>
+		<Glow size="0.9" strength="0.28">0xFF7315</Glow>
 	</Object>
 	<Object type="0xD87B" id="Elder Shot: Golem's Fear">
 		<Class>Projectile</Class>
@@ -1439,8 +1395,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>371</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.66">0xB76EFF</Glow>
-		<ParticleTrail intensity="0.16" lifetimeMS="380">0xB76EFF</ParticleTrail>
+		<Glow size="0.9" strength="0.30">0xC07BFF</Glow>
 		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD87C" id="Elder Shot: Golem's Sorrow">
@@ -1452,7 +1407,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>374</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.40">0x297DFF</Glow>
+		<Glow size="0.9" strength="0.18">0x3185FF</Glow>
 	</Object>
 	<Object type="0xD87D" id="Elder Shot: Gorgon's Talon">
 		<Class>Projectile</Class>
@@ -1463,7 +1418,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>377</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.28">0xFFC041</Glow>
+		<Glow size="0.9" strength="0.13">0xFFBF45</Glow>
 		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD87E" id="Elder Shot: Grapeshot">
@@ -1475,8 +1430,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>380</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.30">0xFF6500</Glow>
-		<ParticleTrail intensity="0.16" lifetimeMS="380">0xFF6500</ParticleTrail>
+		<Glow size="0.9" strength="0.14">0xFF7013</Glow>
 	</Object>
 	<Object type="0xD87F" id="Elder Shot: Grave Dirt">
 		<Class>Projectile</Class>
@@ -1498,8 +1452,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>386</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.58">0x3285FF</Glow>
-		<ParticleTrail intensity="0.16" lifetimeMS="380">0x3285FF</ParticleTrail>
+		<Glow size="0.9" strength="0.26">0x3B8DFF</Glow>
 	</Object>
 	<Object type="0xD881" id="Elder Shot: Gravedigger's Arrow">
 		<Class>Projectile</Class>
@@ -1510,7 +1463,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>389</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.22">0x9CFF52</Glow>
+		<Glow size="0.9" strength="0.10">0xACFF55</Glow>
 		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD882" id="Elder Shot: Green Confetti">
@@ -1523,7 +1476,7 @@
 		</Animation>
 		<Rotation>160</Rotation>
 		<Body w="32" back="0" />
-		<Glow size="1.1" strength="0.22">0xC5FF89</Glow>
+		<Glow size="0.9" strength="0.10">0xC7FF8B</Glow>
 	</Object>
 	<Object type="0xD883" id="Elder Shot: Green Mojito">
 		<Class>Projectile</Class>
@@ -1534,7 +1487,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>395</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.30">0xAEFF82</Glow>
+		<Glow size="0.9" strength="0.14">0xB2FF86</Glow>
 	</Object>
 	<Object type="0xD884" id="Elder Shot: Grotto Bat">
 		<Class>Projectile</Class>
@@ -1545,7 +1498,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>398</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.34">0xFF84B5</Glow>
+		<Glow size="0.9" strength="0.15">0xFF75D0</Glow>
 	</Object>
 	<Object type="0xD885" id="Elder Shot: Grotto Slime">
 		<Class>Projectile</Class>
@@ -1557,7 +1510,7 @@
 		</Animation>
 		<Rotation>220</Rotation>
 		<Body w="32" back="0" />
-		<Glow size="1.1" strength="0.30">0xABFF3D</Glow>
+		<Glow size="0.9" strength="0.14">0xA7FF2B</Glow>
 	</Object>
 	<Object type="0xD886" id="Elder Shot: Halberd Sweep">
 		<Class>Projectile</Class>
@@ -1568,7 +1521,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>404</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.42">0xFF6A9D</Glow>
+		<Glow size="0.9" strength="0.19">0xFF71A7</Glow>
 		<Afterimage>2</Afterimage>
 	</Object>
 	<Object type="0xD887" id="Elder Shot: Harpoon">
@@ -1580,7 +1533,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>407</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.30">0xFFF9DB</Glow>
+		<Glow size="0.9" strength="0.14">0xFFE1BD</Glow>
 		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD888" id="Elder Shot: Heart's Blood Bolt">
@@ -1592,8 +1545,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>410</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.56">0xFF54C0</Glow>
-		<ParticleTrail intensity="0.16" lifetimeMS="380">0xFF54C0</ParticleTrail>
+		<Glow size="0.9" strength="0.25">0xFF56BF</Glow>
 	</Object>
 	<Object type="0xD889" id="Elder Shot: Hell-Gate Shield">
 		<Class>Projectile</Class>
@@ -1604,7 +1556,7 @@
 			<Frame time="0.12"><Texture><File>elderShots48x48</File><Index>413</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.30">0xFF7B24</Glow>
+		<Glow size="0.9" strength="0.14">0xFF842B</Glow>
 	</Object>
 	<Object type="0xD88A" id="Elder Shot: Hellfire Bolt">
 		<Class>Projectile</Class>
@@ -1615,8 +1567,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>416</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.56">0xFF8911</Glow>
-		<ParticleTrail intensity="0.16" lifetimeMS="380">0xFF8911</ParticleTrail>
+		<Glow size="0.9" strength="0.25">0xFF8F0B</Glow>
 	</Object>
 	<Object type="0xD88B" id="Elder Shot: Hound's Fire">
 		<Class>Projectile</Class>
@@ -1627,8 +1578,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>419</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.62">0xFF6E07</Glow>
-		<ParticleTrail intensity="0.16" lifetimeMS="380">0xFF6E07</ParticleTrail>
+		<Glow size="0.9" strength="0.28">0xFF7E0E</Glow>
 	</Object>
 	<Object type="0xD88C" id="Elder Shot: Hungry Dark">
 		<Class>Projectile</Class>
@@ -1640,7 +1590,7 @@
 		</Animation>
 		<Rotation>160</Rotation>
 		<Body w="32" back="0" />
-		<Glow size="1.1" strength="0.30">0x9A39FF</Glow>
+		<Glow size="0.9" strength="0.14">0x9B3BFF</Glow>
 	</Object>
 	<Object type="0xD88D" id="Elder Shot: Hurled Torch">
 		<Class>Projectile</Class>
@@ -1651,8 +1601,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>425</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.62">0xFF7204</Glow>
-		<ParticleTrail intensity="0.16" lifetimeMS="380">0xFF7204</ParticleTrail>
+		<Glow size="0.9" strength="0.28">0xFF860A</Glow>
 	</Object>
 	<Object type="0xD88E" id="Elder Shot: Ice Crystal">
 		<Class>Projectile</Class>
@@ -1663,7 +1612,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>428</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.40">0x51BEFF</Glow>
+		<Glow size="0.9" strength="0.18">0x57C1FF</Glow>
 	</Object>
 	<Object type="0xD88F" id="Elder Shot: Ice Cube">
 		<Class>Projectile</Class>
@@ -1675,7 +1624,7 @@
 		</Animation>
 		<Rotation>220</Rotation>
 		<Body w="32" back="0" />
-		<Glow size="1.1" strength="0.30">0x66C8FF</Glow>
+		<Glow size="0.9" strength="0.14">0x66C8FF</Glow>
 	</Object>
 	<Object type="0xD890" id="Elder Shot: Ice Fang">
 		<Class>Projectile</Class>
@@ -1686,7 +1635,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>434</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.40">0x4BB5FF</Glow>
+		<Glow size="0.9" strength="0.18">0x4FB5FF</Glow>
 	</Object>
 	<Object type="0xD891" id="Elder Shot: Ice Stinger">
 		<Class>Projectile</Class>
@@ -1697,7 +1646,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>437</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.30">0x4FC5FF</Glow>
+		<Glow size="0.9" strength="0.14">0x51C8FF</Glow>
 		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD892" id="Elder Shot: Icicle">
@@ -1709,7 +1658,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>440</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.40">0x4EB9FF</Glow>
+		<Glow size="0.9" strength="0.18">0x53BAFF</Glow>
 	</Object>
 	<Object type="0xD893" id="Elder Shot: Idol's Roar">
 		<Class>Projectile</Class>
@@ -1720,7 +1669,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>443</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.50">0xFF8D17</Glow>
+		<Glow size="0.9" strength="0.23">0xFF9413</Glow>
 	</Object>
 	<Object type="0xD894" id="Elder Shot: Idol's Wrath">
 		<Class>Projectile</Class>
@@ -1731,7 +1680,7 @@
 			<Frame time="0.12"><Texture><File>elderShots48x48</File><Index>446</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.56">0xFF9517</Glow>
+		<Glow size="0.9" strength="0.25">0xFF940C</Glow>
 	</Object>
 	<Object type="0xD895" id="Elder Shot: Inferno Bolt">
 		<Class>Projectile</Class>
@@ -1742,8 +1691,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>449</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.56">0xFF8911</Glow>
-		<ParticleTrail intensity="0.16" lifetimeMS="380">0xFF8911</ParticleTrail>
+		<Glow size="0.9" strength="0.25">0xFF8F0B</Glow>
 	</Object>
 	<Object type="0xD896" id="Elder Shot: Inferno Lance">
 		<Class>Projectile</Class>
@@ -1754,7 +1702,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>452</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.40">0xFF8104</Glow>
+		<Glow size="0.9" strength="0.18">0xFF8809</Glow>
 	</Object>
 	<Object type="0xD897" id="Elder Shot: Ink Cloud">
 		<Class>Projectile</Class>
@@ -1766,7 +1714,7 @@
 		</Animation>
 		<Rotation>220</Rotation>
 		<Body w="32" back="0" />
-		<Glow size="1.1" strength="0.30">0xA792FF</Glow>
+		<Glow size="0.9" strength="0.14">0xA97EFF</Glow>
 	</Object>
 	<Object type="0xD898" id="Elder Shot: Inlaid Glaive">
 		<Class>Projectile</Class>
@@ -1778,7 +1726,7 @@
 		</Animation>
 		<Rotation>110</Rotation>
 		<Body w="32" back="0" />
-		<Glow size="1.1" strength="0.42">0xFFD580</Glow>
+		<Glow size="0.9" strength="0.19">0xFFD176</Glow>
 		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD899" id="Elder Shot: Ivory Breath">
@@ -1790,7 +1738,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>461</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.50">0xE7F2FF</Glow>
+		<Glow size="0.9" strength="0.23">0xF6FCFF</Glow>
 	</Object>
 	<Object type="0xD89A" id="Elder Shot: Ivory Fang">
 		<Class>Projectile</Class>
@@ -1801,7 +1749,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>464</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.26">0xD9CBFF</Glow>
+		<Glow size="0.9" strength="0.12">0xFFA4B6</Glow>
 	</Object>
 	<Object type="0xD89B" id="Elder Shot: Ivory Horn">
 		<Class>Projectile</Class>
@@ -1812,7 +1760,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>467</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.40">0xFFE9B6</Glow>
+		<Glow size="0.9" strength="0.18">0xFFEBBA</Glow>
 	</Object>
 	<Object type="0xD89C" id="Elder Shot: Ivory Orb">
 		<Class>Projectile</Class>
@@ -1823,8 +1771,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>470</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.58">0xC8DFFF</Glow>
-		<ParticleTrail intensity="0.16" lifetimeMS="380">0xC8DFFF</ParticleTrail>
+		<Glow size="0.9" strength="0.26">0xC9DFFF</Glow>
 	</Object>
 	<Object type="0xD89D" id="Elder Shot: Jackal's Claw">
 		<Class>Projectile</Class>
@@ -1835,7 +1782,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>473</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.30">0xFFA131</Glow>
+		<Glow size="0.9" strength="0.14">0xFFA637</Glow>
 	</Object>
 	<Object type="0xD89E" id="Elder Shot: Jade Sunwave">
 		<Class>Projectile</Class>
@@ -1846,7 +1793,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>476</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.50">0x8BFF9B</Glow>
+		<Glow size="0.9" strength="0.23">0x98FF90</Glow>
 	</Object>
 	<Object type="0xD89F" id="Elder Shot: Jet Arrow">
 		<Class>Projectile</Class>
@@ -1857,7 +1804,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>479</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.22">0xFFBC41</Glow>
+		<Glow size="0.9" strength="0.10">0xFFCD95</Glow>
 		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD8A0" id="Elder Shot: Jolly Roger">
@@ -1869,8 +1816,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>482</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.50">0xCFB9FF</Glow>
-		<ParticleTrail intensity="0.16" lifetimeMS="380">0xCFB9FF</ParticleTrail>
+		<Glow size="0.9" strength="0.23">0xDED0FF</Glow>
 	</Object>
 	<Object type="0xD8A1" id="Elder Shot: Khopesh">
 		<Class>Projectile</Class>
@@ -1881,7 +1827,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>485</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.28">0xFFB642</Glow>
+		<Glow size="0.9" strength="0.13">0xFFBA46</Glow>
 		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD8A2" id="Elder Shot: King's Ember">
@@ -1893,8 +1839,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>488</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.62">0xFF6E06</Glow>
-		<ParticleTrail intensity="0.16" lifetimeMS="380">0xFF6E06</ParticleTrail>
+		<Glow size="0.9" strength="0.28">0xFF7F0E</Glow>
 	</Object>
 	<Object type="0xD8A3" id="Elder Shot: King's Frost">
 		<Class>Projectile</Class>
@@ -1905,7 +1850,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>491</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.40">0x4DB8FF</Glow>
+		<Glow size="0.9" strength="0.18">0x52B8FF</Glow>
 	</Object>
 	<Object type="0xD8A4" id="Elder Shot: Kingsguard Shield">
 		<Class>Projectile</Class>
@@ -1916,7 +1861,7 @@
 			<Frame time="0.12"><Texture><File>elderShots48x48</File><Index>494</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.30">0xFFC446</Glow>
+		<Glow size="0.9" strength="0.14">0xFFC342</Glow>
 	</Object>
 	<Object type="0xD8A5" id="Elder Shot: Knotted Vipers">
 		<Class>Projectile</Class>
@@ -1928,7 +1873,7 @@
 		</Animation>
 		<Rotation>160</Rotation>
 		<Body w="32" back="0" />
-		<Glow size="1.1" strength="0.46">0xEEFF4C</Glow>
+		<Glow size="0.9" strength="0.21">0xFEFF4C</Glow>
 	</Object>
 	<Object type="0xD8A6" id="Elder Shot: Knucklebone">
 		<Class>Projectile</Class>
@@ -1940,7 +1885,7 @@
 		</Animation>
 		<Rotation>160</Rotation>
 		<Body w="32" back="0" />
-		<Glow size="1.1" strength="0.20">0xFFEEC9</Glow>
+		<Glow size="0.9" strength="0.09">0xFFE9BE</Glow>
 	</Object>
 	<Object type="0xD8A7" id="Elder Shot: Kraken's Cutlass">
 		<Class>Projectile</Class>
@@ -1951,7 +1896,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>503</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.42">0x34FFCE</Glow>
+		<Glow size="0.9" strength="0.19">0x40FFCF</Glow>
 		<Afterimage>2</Afterimage>
 	</Object>
 	<Object type="0xD8A8" id="Elder Shot: Lantern Blast">
@@ -1963,8 +1908,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>506</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.60">0xFF9C38</Glow>
-		<ParticleTrail intensity="0.16" lifetimeMS="380">0xFF9C38</ParticleTrail>
+		<Glow size="0.9" strength="0.27">0xFF9828</Glow>
 	</Object>
 	<Object type="0xD8A9" id="Elder Shot: Lapis Arrow">
 		<Class>Projectile</Class>
@@ -1975,7 +1919,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>509</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.22">0x5F6DFF</Glow>
+		<Glow size="0.9" strength="0.10">0x6D6BFF</Glow>
 		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD8AA" id="Elder Shot: Lapis Shard">
@@ -1987,7 +1931,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>512</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.40">0x5591FF</Glow>
+		<Glow size="0.9" strength="0.18">0x609AFF</Glow>
 	</Object>
 	<Object type="0xD8AB" id="Elder Shot: Lashing Root">
 		<Class>Projectile</Class>
@@ -1998,7 +1942,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>515</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.24">0xFFC963</Glow>
+		<Glow size="0.9" strength="0.11">0xFFCD67</Glow>
 	</Object>
 	<Object type="0xD8AC" id="Elder Shot: Lava Bomb">
 		<Class>Projectile</Class>
@@ -2010,8 +1954,7 @@
 		</Animation>
 		<Rotation>220</Rotation>
 		<Body w="32" back="0" />
-		<Glow size="1.1" strength="0.60">0xFF750F</Glow>
-		<ParticleTrail intensity="0.16" lifetimeMS="380">0xFF750F</ParticleTrail>
+		<Glow size="0.9" strength="0.27">0xFF780D</Glow>
 	</Object>
 	<Object type="0xD8AD" id="Elder Shot: Lava Burst">
 		<Class>Projectile</Class>
@@ -2023,8 +1966,7 @@
 		</Animation>
 		<Rotation>220</Rotation>
 		<Body w="32" back="0" />
-		<Glow size="1.1" strength="0.60">0xFF750F</Glow>
-		<ParticleTrail intensity="0.16" lifetimeMS="380">0xFF750F</ParticleTrail>
+		<Glow size="0.9" strength="0.27">0xFF780D</Glow>
 	</Object>
 	<Object type="0xD8AE" id="Elder Shot: Lich Bolt">
 		<Class>Projectile</Class>
@@ -2035,8 +1977,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>524</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.56">0x51FFCB</Glow>
-		<ParticleTrail intensity="0.16" lifetimeMS="380">0x51FFCB</ParticleTrail>
+		<Glow size="0.9" strength="0.25">0x4FFFC8</Glow>
 	</Object>
 	<Object type="0xD8AF" id="Elder Shot: Lich's Star">
 		<Class>Projectile</Class>
@@ -2048,7 +1989,7 @@
 		</Animation>
 		<Rotation>160</Rotation>
 		<Body w="32" back="0" />
-		<Glow size="1.1" strength="0.44">0x56FFCD</Glow>
+		<Glow size="0.9" strength="0.20">0x57FFCE</Glow>
 	</Object>
 	<Object type="0xD8B0" id="Elder Shot: Lich-Light">
 		<Class>Projectile</Class>
@@ -2059,8 +2000,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>530</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.58">0x4EFFCD</Glow>
-		<ParticleTrail intensity="0.16" lifetimeMS="380">0x4EFFCD</ParticleTrail>
+		<Glow size="0.9" strength="0.26">0x55FFCA</Glow>
 	</Object>
 	<Object type="0xD8B1" id="Elder Shot: Limoz's Quill">
 		<Class>Projectile</Class>
@@ -2071,7 +2011,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>533</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.30">0x9FFF4F</Glow>
+		<Glow size="0.9" strength="0.14">0xA3FF52</Glow>
 	</Object>
 	<Object type="0xD8B2" id="Elder Shot: Limoz's Scale">
 		<Class>Projectile</Class>
@@ -2082,7 +2022,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>536</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.40">0x89FF44</Glow>
+		<Glow size="0.9" strength="0.18">0x8BFF46</Glow>
 	</Object>
 	<Object type="0xD8B3" id="Elder Shot: Lost Arrow">
 		<Class>Projectile</Class>
@@ -2093,7 +2033,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>539</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.22">0xFFD9A3</Glow>
+		<Glow size="0.9" strength="0.10">0xFFD8D3</Glow>
 		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD8B4" id="Elder Shot: Lost Black Spiral">
@@ -2106,7 +2046,7 @@
 		</Animation>
 		<Rotation>160</Rotation>
 		<Body w="32" back="0" />
-		<Glow size="1.1" strength="0.46">0xFFBF66</Glow>
+		<Glow size="0.9" strength="0.21">0xFFBF6C</Glow>
 	</Object>
 	<Object type="0xD8B5" id="Elder Shot: Lost Blue Spiral">
 		<Class>Projectile</Class>
@@ -2118,7 +2058,7 @@
 		</Animation>
 		<Rotation>160</Rotation>
 		<Body w="32" back="0" />
-		<Glow size="1.1" strength="0.46">0x5DA0FF</Glow>
+		<Glow size="0.9" strength="0.21">0x67A6FF</Glow>
 	</Object>
 	<Object type="0xD8B6" id="Elder Shot: Lost Green Spiral">
 		<Class>Projectile</Class>
@@ -2130,7 +2070,7 @@
 		</Animation>
 		<Rotation>160</Rotation>
 		<Body w="32" back="0" />
-		<Glow size="1.1" strength="0.46">0xCAFF31</Glow>
+		<Glow size="0.9" strength="0.21">0xD3FF31</Glow>
 	</Object>
 	<Object type="0xD8B7" id="Elder Shot: Lost Orange Spiral">
 		<Class>Projectile</Class>
@@ -2142,7 +2082,7 @@
 		</Animation>
 		<Rotation>160</Rotation>
 		<Body w="32" back="0" />
-		<Glow size="1.1" strength="0.46">0xFF8B18</Glow>
+		<Glow size="0.9" strength="0.21">0xFF8E1A</Glow>
 	</Object>
 	<Object type="0xD8B8" id="Elder Shot: Lost Pink Spiral">
 		<Class>Projectile</Class>
@@ -2154,7 +2094,7 @@
 		</Animation>
 		<Rotation>160</Rotation>
 		<Body w="32" back="0" />
-		<Glow size="1.1" strength="0.46">0xFF5F96</Glow>
+		<Glow size="0.9" strength="0.21">0xFF638E</Glow>
 	</Object>
 	<Object type="0xD8B9" id="Elder Shot: Lost Purple Spiral">
 		<Class>Projectile</Class>
@@ -2166,7 +2106,7 @@
 		</Animation>
 		<Rotation>160</Rotation>
 		<Body w="32" back="0" />
-		<Glow size="1.1" strength="0.46">0xE988FF</Glow>
+		<Glow size="0.9" strength="0.21">0xEE8AFF</Glow>
 	</Object>
 	<Object type="0xD8BA" id="Elder Shot: Lost Red Spiral">
 		<Class>Projectile</Class>
@@ -2178,7 +2118,7 @@
 		</Animation>
 		<Rotation>160</Rotation>
 		<Body w="32" back="0" />
-		<Glow size="1.1" strength="0.46">0xFF4D44</Glow>
+		<Glow size="0.9" strength="0.21">0xFF4E41</Glow>
 	</Object>
 	<Object type="0xD8BB" id="Elder Shot: Lost Sailor">
 		<Class>Projectile</Class>
@@ -2189,8 +2129,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>563</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.50">0x54FFCF</Glow>
-		<ParticleTrail intensity="0.16" lifetimeMS="380">0x54FFCF</ParticleTrail>
+		<Glow size="0.9" strength="0.23">0x56FFCB</Glow>
 	</Object>
 	<Object type="0xD8BC" id="Elder Shot: Lost Spirit">
 		<Class>Projectile</Class>
@@ -2201,8 +2140,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>566</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.50">0x54FFCF</Glow>
-		<ParticleTrail intensity="0.16" lifetimeMS="380">0x54FFCF</ParticleTrail>
+		<Glow size="0.9" strength="0.23">0x56FFCB</Glow>
 	</Object>
 	<Object type="0xD8BD" id="Elder Shot: Lost White Spiral">
 		<Class>Projectile</Class>
@@ -2214,7 +2152,7 @@
 		</Animation>
 		<Rotation>160</Rotation>
 		<Body w="32" back="0" />
-		<Glow size="1.1" strength="0.46">0xFFD475</Glow>
+		<Glow size="0.9" strength="0.21">0xFFCE66</Glow>
 	</Object>
 	<Object type="0xD8BE" id="Elder Shot: Maddening Star">
 		<Class>Projectile</Class>
@@ -2226,7 +2164,7 @@
 		</Animation>
 		<Rotation>110</Rotation>
 		<Body w="32" back="0" />
-		<Glow size="1.1" strength="0.44">0xFF51CC</Glow>
+		<Glow size="0.9" strength="0.20">0xFF50CE</Glow>
 	</Object>
 	<Object type="0xD8BF" id="Elder Shot: Malus's Sigil">
 		<Class>Projectile</Class>
@@ -2237,7 +2175,7 @@
 			<Frame time="0.12"><Texture><File>elderShots48x48</File><Index>575</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.56">0xFF455A</Glow>
+		<Glow size="0.9" strength="0.25">0xFF425A</Glow>
 	</Object>
 	<Object type="0xD8C0" id="Elder Shot: Marble Crescent">
 		<Class>Projectile</Class>
@@ -2249,7 +2187,7 @@
 		</Animation>
 		<Rotation>110</Rotation>
 		<Body w="32" back="0" />
-		<Glow size="1.1" strength="0.34">0xFFC745</Glow>
+		<Glow size="0.9" strength="0.15">0xFFC43E</Glow>
 		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD8C1" id="Elder Shot: Marble Spike">
@@ -2261,7 +2199,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>581</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.40">0xFFDC87</Glow>
+		<Glow size="0.9" strength="0.18">0xFFF8EC</Glow>
 	</Object>
 	<Object type="0xD8C2" id="Elder Shot: Marble Wheel">
 		<Class>Projectile</Class>
@@ -2273,7 +2211,7 @@
 		</Animation>
 		<Rotation>160</Rotation>
 		<Body w="32" back="0" />
-		<Glow size="1.1" strength="0.30">0xFFD279</Glow>
+		<Glow size="0.9" strength="0.14">0xFFD27A</Glow>
 	</Object>
 	<Object type="0xD8C3" id="Elder Shot: Marsh-Light">
 		<Class>Projectile</Class>
@@ -2284,8 +2222,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>587</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.58">0xFFC429</Glow>
-		<ParticleTrail intensity="0.16" lifetimeMS="380">0xFFC429</ParticleTrail>
+		<Glow size="0.9" strength="0.26">0xFFC827</Glow>
 	</Object>
 	<Object type="0xD8C4" id="Elder Shot: Millstone">
 		<Class>Projectile</Class>
@@ -2297,7 +2234,7 @@
 		</Animation>
 		<Rotation>160</Rotation>
 		<Body w="32" back="0" />
-		<Glow size="1.1" strength="0.30">0xFFD274</Glow>
+		<Glow size="0.9" strength="0.14">0xFFD070</Glow>
 	</Object>
 	<Object type="0xD8C5" id="Elder Shot: Mixcoatl's Star-Arrow">
 		<Class>Projectile</Class>
@@ -2308,7 +2245,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>593</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.30">0xFF8459</Glow>
+		<Glow size="0.9" strength="0.14">0xFFA36F</Glow>
 	</Object>
 	<Object type="0xD8C6" id="Elder Shot: Molek's Stamp">
 		<Class>Projectile</Class>
@@ -2319,7 +2256,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>596</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.50">0xFF9117</Glow>
+		<Glow size="0.9" strength="0.23">0xFF9A14</Glow>
 	</Object>
 	<Object type="0xD8C7" id="Elder Shot: Molten Heart">
 		<Class>Projectile</Class>
@@ -2330,8 +2267,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>599</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.58">0xFF3949</Glow>
-		<ParticleTrail intensity="0.16" lifetimeMS="380">0xFF3949</ParticleTrail>
+		<Glow size="0.9" strength="0.26">0xFF4A49</Glow>
 	</Object>
 	<Object type="0xD8C8" id="Elder Shot: Moon Boomerang">
 		<Class>Projectile</Class>
@@ -2343,7 +2279,7 @@
 		</Animation>
 		<Rotation>110</Rotation>
 		<Body w="32" back="0" />
-		<Glow size="1.1" strength="0.34">0xFFE28B</Glow>
+		<Glow size="0.9" strength="0.15">0xFFDD7E</Glow>
 		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD8C9" id="Elder Shot: Mourner's Light">
@@ -2355,8 +2291,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>605</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.58">0x9D4DFF</Glow>
-		<ParticleTrail intensity="0.16" lifetimeMS="380">0x9D4DFF</ParticleTrail>
+		<Glow size="0.9" strength="0.26">0xA356FF</Glow>
 	</Object>
 	<Object type="0xD8CA" id="Elder Shot: Mourning Spirit">
 		<Class>Projectile</Class>
@@ -2367,8 +2302,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>608</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.50">0xADD2FF</Glow>
-		<ParticleTrail intensity="0.16" lifetimeMS="380">0xADD2FF</ParticleTrail>
+		<Glow size="0.9" strength="0.23">0xB3D8FF</Glow>
 	</Object>
 	<Object type="0xD8CB" id="Elder Shot: Nature Mote">
 		<Class>Projectile</Class>
@@ -2379,8 +2313,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>611</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.58">0xADFF63</Glow>
-		<ParticleTrail intensity="0.16" lifetimeMS="380">0xADFF63</ParticleTrail>
+		<Glow size="0.9" strength="0.26">0xC4FF53</Glow>
 	</Object>
 	<Object type="0xD8CC" id="Elder Shot: Night Boomerang">
 		<Class>Projectile</Class>
@@ -2392,7 +2325,7 @@
 		</Animation>
 		<Rotation>110</Rotation>
 		<Body w="32" back="0" />
-		<Glow size="1.1" strength="0.34">0x8BB9FF</Glow>
+		<Glow size="0.9" strength="0.15">0xADCFFF</Glow>
 		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD8CD" id="Elder Shot: Nightshade Venom">
@@ -2404,7 +2337,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>617</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.40">0x9A47FF</Glow>
+		<Glow size="0.9" strength="0.18">0x9E4DFF</Glow>
 	</Object>
 	<Object type="0xD8CE" id="Elder Shot: Nikao's Breath">
 		<Class>Projectile</Class>
@@ -2415,7 +2348,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>620</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.50">0x54B0FF</Glow>
+		<Glow size="0.9" strength="0.23">0x55B1FF</Glow>
 	</Object>
 	<Object type="0xD8CF" id="Elder Shot: Nikao's Whirlpool">
 		<Class>Projectile</Class>
@@ -2427,7 +2360,7 @@
 		</Animation>
 		<Rotation>160</Rotation>
 		<Body w="32" back="0" />
-		<Glow size="1.1" strength="0.44">0x64FFE8</Glow>
+		<Glow size="0.9" strength="0.20">0x5FFFEC</Glow>
 	</Object>
 	<Object type="0xD8D0" id="Elder Shot: Obelisk Shard">
 		<Class>Projectile</Class>
@@ -2438,7 +2371,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>626</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.40">0xD5A4FF</Glow>
+		<Glow size="0.9" strength="0.18">0xCB9EFF</Glow>
 	</Object>
 	<Object type="0xD8D1" id="Elder Shot: Obsidian Blade">
 		<Class>Projectile</Class>
@@ -2450,7 +2383,7 @@
 		</Animation>
 		<Rotation>110</Rotation>
 		<Body w="32" back="0" />
-		<Glow size="1.1" strength="0.42">0xA657FF</Glow>
+		<Glow size="0.9" strength="0.19">0xA556FF</Glow>
 		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD8D2" id="Elder Shot: Obsidian Spear">
@@ -2462,7 +2395,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>632</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.30">0xFFE4A7</Glow>
+		<Glow size="0.9" strength="0.14">0xFFCA96</Glow>
 		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD8D3" id="Elder Shot: Obsidian Splinter">
@@ -2474,7 +2407,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>635</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.40">0xA452FF</Glow>
+		<Glow size="0.9" strength="0.18">0xA655FF</Glow>
 	</Object>
 	<Object type="0xD8D4" id="Elder Shot: Orb of Blood">
 		<Class>Projectile</Class>
@@ -2485,8 +2418,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>638</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.58">0xFF1B30</Glow>
-		<ParticleTrail intensity="0.16" lifetimeMS="380">0xFF1B30</ParticleTrail>
+		<Glow size="0.9" strength="0.26">0xFF2234</Glow>
 	</Object>
 	<Object type="0xD8D5" id="Elder Shot: Pale Mourner">
 		<Class>Projectile</Class>
@@ -2497,8 +2429,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>641</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.50">0xADD2FF</Glow>
-		<ParticleTrail intensity="0.16" lifetimeMS="380">0xADD2FF</ParticleTrail>
+		<Glow size="0.9" strength="0.23">0xB3D8FF</Glow>
 	</Object>
 	<Object type="0xD8D6" id="Elder Shot: Pediment Blast">
 		<Class>Projectile</Class>
@@ -2509,7 +2440,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>644</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.50">0xFFC239</Glow>
+		<Glow size="0.9" strength="0.23">0xFFC129</Glow>
 	</Object>
 	<Object type="0xD8D7" id="Elder Shot: Pentacle">
 		<Class>Projectile</Class>
@@ -2521,7 +2452,7 @@
 		</Animation>
 		<Rotation>160</Rotation>
 		<Body w="32" back="0" />
-		<Glow size="1.1" strength="0.44">0xFF8A14</Glow>
+		<Glow size="0.9" strength="0.20">0xFF8814</Glow>
 	</Object>
 	<Object type="0xD8D8" id="Elder Shot: Petrifying Glare">
 		<Class>Projectile</Class>
@@ -2532,7 +2463,7 @@
 			<Frame time="0.12"><Texture><File>elderShots48x48</File><Index>650</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.56">0xADFF31</Glow>
+		<Glow size="0.9" strength="0.25">0xABFF2C</Glow>
 	</Object>
 	<Object type="0xD8D9" id="Elder Shot: Phaedra's Kiss">
 		<Class>Projectile</Class>
@@ -2543,8 +2474,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>653</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.56">0xFF57B8</Glow>
-		<ParticleTrail intensity="0.16" lifetimeMS="380">0xFF57B8</ParticleTrail>
+		<Glow size="0.9" strength="0.25">0xFF56BF</Glow>
 	</Object>
 	<Object type="0xD8DA" id="Elder Shot: Piercing Decree">
 		<Class>Projectile</Class>
@@ -2555,7 +2485,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>656</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.30">0xFF3B49</Glow>
+		<Glow size="0.9" strength="0.14">0xFF4149</Glow>
 		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD8DB" id="Elder Shot: Pink Colada">
@@ -2567,7 +2497,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>659</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.30">0xFF9491</Glow>
+		<Glow size="0.9" strength="0.14">0xFF9B91</Glow>
 	</Object>
 	<Object type="0xD8DC" id="Elder Shot: Pink Confetti">
 		<Class>Projectile</Class>
@@ -2579,7 +2509,7 @@
 		</Animation>
 		<Rotation>160</Rotation>
 		<Body w="32" back="0" />
-		<Glow size="1.1" strength="0.22">0xFFA47D</Glow>
+		<Glow size="0.9" strength="0.10">0xFF9E78</Glow>
 	</Object>
 	<Object type="0xD8DD" id="Elder Shot: Pit Venom">
 		<Class>Projectile</Class>
@@ -2590,7 +2520,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>665</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.40">0xA2FF2B</Glow>
+		<Glow size="0.9" strength="0.18">0xA7FF2B</Glow>
 	</Object>
 	<Object type="0xD8DE" id="Elder Shot: Poisoned Urchin Spine">
 		<Class>Projectile</Class>
@@ -2601,7 +2531,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>668</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.30">0xA1FF27</Glow>
+		<Glow size="0.9" strength="0.14">0xA1FF24</Glow>
 		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD8DF" id="Elder Shot: Priest's Crook">
@@ -2614,7 +2544,7 @@
 		</Animation>
 		<Rotation>160</Rotation>
 		<Body w="32" back="0" />
-		<Glow size="1.1" strength="0.20">0xFFB349</Glow>
+		<Glow size="0.9" strength="0.09">0xFFB249</Glow>
 	</Object>
 	<Object type="0xD8E0" id="Elder Shot: Prism Boomerang">
 		<Class>Projectile</Class>
@@ -2626,7 +2556,7 @@
 		</Animation>
 		<Rotation>110</Rotation>
 		<Body w="32" back="0" />
-		<Glow size="1.1" strength="0.34">0xD2B5FF</Glow>
+		<Glow size="0.9" strength="0.15">0xD4B0FF</Glow>
 		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD8E1" id="Elder Shot: Prismfire">
@@ -2638,8 +2568,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>677</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.62">0xF567FF</Glow>
-		<ParticleTrail intensity="0.16" lifetimeMS="380">0xF567FF</ParticleTrail>
+		<Glow size="0.9" strength="0.28">0xC578FF</Glow>
 	</Object>
 	<Object type="0xD8E2" id="Elder Shot: Procession of Skulls">
 		<Class>Projectile</Class>
@@ -2650,8 +2579,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>680</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.50">0x8EFF69</Glow>
-		<ParticleTrail intensity="0.16" lifetimeMS="380">0x8EFF69</ParticleTrail>
+		<Glow size="0.9" strength="0.23">0x94FF69</Glow>
 	</Object>
 	<Object type="0xD8E3" id="Elder Shot: Pyre Bolt">
 		<Class>Projectile</Class>
@@ -2662,8 +2590,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>683</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.56">0xFF8911</Glow>
-		<ParticleTrail intensity="0.16" lifetimeMS="380">0xFF8911</ParticleTrail>
+		<Glow size="0.9" strength="0.25">0xFF900B</Glow>
 	</Object>
 	<Object type="0xD8E4" id="Elder Shot: Pyyr's Breath">
 		<Class>Projectile</Class>
@@ -2674,7 +2601,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>686</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.50">0xFF8C16</Glow>
+		<Glow size="0.9" strength="0.23">0xFF9313</Glow>
 	</Object>
 	<Object type="0xD8E5" id="Elder Shot: Pyyr's Great Fire">
 		<Class>Projectile</Class>
@@ -2685,8 +2612,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>689</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.62">0xFF6F0A</Glow>
-		<ParticleTrail intensity="0.16" lifetimeMS="380">0xFF6F0A</ParticleTrail>
+		<Glow size="0.9" strength="0.28">0xFF8010</Glow>
 	</Object>
 	<Object type="0xD8E6" id="Elder Shot: Ra's Boomerang">
 		<Class>Projectile</Class>
@@ -2698,7 +2624,7 @@
 		</Animation>
 		<Rotation>110</Rotation>
 		<Body w="32" back="0" />
-		<Glow size="1.1" strength="0.34">0xFF8709</Glow>
+		<Glow size="0.9" strength="0.15">0xFF8106</Glow>
 		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD8E7" id="Elder Shot: Rat's Tail">
@@ -2710,7 +2636,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>695</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.24">0xFF5D78</Glow>
+		<Glow size="0.9" strength="0.11">0xFF647E</Glow>
 	</Object>
 	<Object type="0xD8E8" id="Elder Shot: Rat's Teeth">
 		<Class>Projectile</Class>
@@ -2721,7 +2647,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>698</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.30">0xFFD884</Glow>
+		<Glow size="0.9" strength="0.14">0xFFE1A8</Glow>
 	</Object>
 	<Object type="0xD8E9" id="Elder Shot: Reed Arrow">
 		<Class>Projectile</Class>
@@ -2732,7 +2658,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>701</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.22">0x56FF8D</Glow>
+		<Glow size="0.9" strength="0.10">0x5DFF88</Glow>
 		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD8EA" id="Elder Shot: Reef Spear">
@@ -2744,7 +2670,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>704</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.30">0xFFF4C5</Glow>
+		<Glow size="0.9" strength="0.14">0xFFD497</Glow>
 		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD8EB" id="Elder Shot: Requiem">
@@ -2756,8 +2682,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>707</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.58">0x9D4CFF</Glow>
-		<ParticleTrail intensity="0.16" lifetimeMS="380">0x9D4CFF</ParticleTrail>
+		<Glow size="0.9" strength="0.26">0xA356FF</Glow>
 	</Object>
 	<Object type="0xD8EC" id="Elder Shot: Requiem Bolt">
 		<Class>Projectile</Class>
@@ -2768,8 +2693,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>710</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.56">0xA559FF</Glow>
-		<ParticleTrail intensity="0.16" lifetimeMS="380">0xA559FF</ParticleTrail>
+		<Glow size="0.9" strength="0.25">0xA95EFF</Glow>
 	</Object>
 	<Object type="0xD8ED" id="Elder Shot: Requiem's End">
 		<Class>Projectile</Class>
@@ -2780,8 +2704,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>713</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.58">0x9D4CFF</Glow>
-		<ParticleTrail intensity="0.16" lifetimeMS="380">0x9D4CFF</ParticleTrail>
+		<Glow size="0.9" strength="0.26">0xA355FF</Glow>
 	</Object>
 	<Object type="0xD8EE" id="Elder Shot: River Viper">
 		<Class>Projectile</Class>
@@ -2792,7 +2715,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>716</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.24">0x95FFA3</Glow>
+		<Glow size="0.9" strength="0.11">0x99FFAA</Glow>
 	</Object>
 	<Object type="0xD8EF" id="Elder Shot: Rotten Moan">
 		<Class>Projectile</Class>
@@ -2803,7 +2726,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>719</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.50">0xC2FF52</Glow>
+		<Glow size="0.9" strength="0.23">0xB6FF33</Glow>
 	</Object>
 	<Object type="0xD8F0" id="Elder Shot: Rotten Retch">
 		<Class>Projectile</Class>
@@ -2814,7 +2737,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>722</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.40">0xD7FF6C</Glow>
+		<Glow size="0.9" strength="0.18">0xDEFF6F</Glow>
 	</Object>
 	<Object type="0xD8F1" id="Elder Shot: Royal Star">
 		<Class>Projectile</Class>
@@ -2826,7 +2749,7 @@
 		</Animation>
 		<Rotation>110</Rotation>
 		<Body w="32" back="0" />
-		<Glow size="1.1" strength="0.44">0xFFCD6E</Glow>
+		<Glow size="0.9" strength="0.20">0xFFCB64</Glow>
 	</Object>
 	<Object type="0xD8F2" id="Elder Shot: Rubble Shard">
 		<Class>Projectile</Class>
@@ -2837,7 +2760,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>728</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.40">0xD3DCFF</Glow>
+		<Glow size="0.9" strength="0.18">0xCDE2FF</Glow>
 	</Object>
 	<Object type="0xD8F3" id="Elder Shot: Rusted Sword">
 		<Class>Projectile</Class>
@@ -2848,7 +2771,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>731</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.28">0xFFB550</Glow>
+		<Glow size="0.9" strength="0.13">0xFFBA56</Glow>
 		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD8F4" id="Elder Shot: Sapphire Ankh">
@@ -2861,7 +2784,7 @@
 		</Animation>
 		<Rotation>160</Rotation>
 		<Body w="32" back="0" />
-		<Glow size="1.1" strength="0.36">0x68C6FF</Glow>
+		<Glow size="0.9" strength="0.16">0x66C6FF</Glow>
 	</Object>
 	<Object type="0xD8F5" id="Elder Shot: Scale of Feargus">
 		<Class>Projectile</Class>
@@ -2872,7 +2795,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>737</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.40">0x9C4AFF</Glow>
+		<Glow size="0.9" strength="0.18">0xA055FF</Glow>
 	</Object>
 	<Object type="0xD8F6" id="Elder Shot: Screech of Ice">
 		<Class>Projectile</Class>
@@ -2884,7 +2807,7 @@
 		</Animation>
 		<Rotation>160</Rotation>
 		<Body w="32" back="0" />
-		<Glow size="1.1" strength="0.46">0x52BBFF</Glow>
+		<Glow size="0.9" strength="0.21">0x4FBAFF</Glow>
 	</Object>
 	<Object type="0xD8F7" id="Elder Shot: Seahorse Coil">
 		<Class>Projectile</Class>
@@ -2896,7 +2819,7 @@
 		</Animation>
 		<Rotation>160</Rotation>
 		<Body w="32" back="0" />
-		<Glow size="1.1" strength="0.46">0xFF8F16</Glow>
+		<Glow size="0.9" strength="0.21">0xFF9317</Glow>
 	</Object>
 	<Object type="0xD8F8" id="Elder Shot: Sentinel's Star">
 		<Class>Projectile</Class>
@@ -2908,7 +2831,7 @@
 		</Animation>
 		<Rotation>110</Rotation>
 		<Body w="32" back="0" />
-		<Glow size="1.1" strength="0.44">0xD6D6FF</Glow>
+		<Glow size="0.9" strength="0.20">0xCFDBFF</Glow>
 	</Object>
 	<Object type="0xD8F9" id="Elder Shot: Shade Bolt">
 		<Class>Projectile</Class>
@@ -2919,8 +2842,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>749</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.58">0xAE8EFF</Glow>
-		<ParticleTrail intensity="0.16" lifetimeMS="380">0xAE8EFF</ParticleTrail>
+		<Glow size="0.9" strength="0.26">0xAC86FF</Glow>
 	</Object>
 	<Object type="0xD8FA" id="Elder Shot: Shadowflame">
 		<Class>Projectile</Class>
@@ -2931,8 +2853,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>752</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.62">0x9744FF</Glow>
-		<ParticleTrail intensity="0.16" lifetimeMS="380">0x9744FF</ParticleTrail>
+		<Glow size="0.9" strength="0.28">0xA254FF</Glow>
 	</Object>
 	<Object type="0xD8FB" id="Elder Shot: Shaman's Sun">
 		<Class>Projectile</Class>
@@ -2944,8 +2865,7 @@
 		</Animation>
 		<Rotation>220</Rotation>
 		<Body w="32" back="0" />
-		<Glow size="1.1" strength="0.60">0xFFAB28</Glow>
-		<ParticleTrail intensity="0.16" lifetimeMS="380">0xFFAB28</ParticleTrail>
+		<Glow size="0.9" strength="0.27">0xFFA727</Glow>
 	</Object>
 	<Object type="0xD8FC" id="Elder Shot: Shark Tooth">
 		<Class>Projectile</Class>
@@ -2956,7 +2876,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>758</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.40">0xFFEEAF</Glow>
+		<Glow size="0.9" strength="0.18">0xFFE7A8</Glow>
 	</Object>
 	<Object type="0xD8FD" id="Elder Shot: Shattered Ice">
 		<Class>Projectile</Class>
@@ -2968,7 +2888,7 @@
 		</Animation>
 		<Rotation>160</Rotation>
 		<Body w="32" back="0" />
-		<Glow size="1.1" strength="0.44">0x55B5FF</Glow>
+		<Glow size="0.9" strength="0.20">0x51B2FF</Glow>
 	</Object>
 	<Object type="0xD8FE" id="Elder Shot: Shell Boomerang">
 		<Class>Projectile</Class>
@@ -2980,7 +2900,7 @@
 		</Animation>
 		<Rotation>110</Rotation>
 		<Body w="32" back="0" />
-		<Glow size="1.1" strength="0.34">0xFF8462</Glow>
+		<Glow size="0.9" strength="0.15">0xFF805F</Glow>
 		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD8FF" id="Elder Shot: Shield of Bes">
@@ -2992,7 +2912,7 @@
 			<Frame time="0.12"><Texture><File>elderShots48x48</File><Index>767</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.30">0xFFD15B</Glow>
+		<Glow size="0.9" strength="0.14">0xFFD45B</Glow>
 	</Object>
 	<Object type="0xD900" id="Elder Shot: Shipwright's Nail">
 		<Class>Projectile</Class>
@@ -3003,7 +2923,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>770</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.30">0xFFD667</Glow>
+		<Glow size="0.9" strength="0.14">0xFFE392</Glow>
 		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD901" id="Elder Shot: Sick Prayer">
@@ -3015,7 +2935,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>773</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.40">0xA2FF2A</Glow>
+		<Glow size="0.9" strength="0.18">0xA7FF2B</Glow>
 	</Object>
 	<Object type="0xD902" id="Elder Shot: Sin Bolt">
 		<Class>Projectile</Class>
@@ -3026,8 +2946,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>776</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.56">0xA759FF</Glow>
-		<ParticleTrail intensity="0.16" lifetimeMS="380">0xA759FF</ParticleTrail>
+		<Glow size="0.9" strength="0.25">0xAA5EFF</Glow>
 	</Object>
 	<Object type="0xD903" id="Elder Shot: Skuld's Crossing">
 		<Class>Projectile</Class>
@@ -3039,7 +2958,7 @@
 		</Animation>
 		<Rotation>160</Rotation>
 		<Body w="32" back="0" />
-		<Glow size="1.1" strength="0.44">0x51FFC1</Glow>
+		<Glow size="0.9" strength="0.20">0x4EFFBE</Glow>
 	</Object>
 	<Object type="0xD904" id="Elder Shot: Skuld's Grave-Cross">
 		<Class>Projectile</Class>
@@ -3050,7 +2969,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>782</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.42">0x8BFF6C</Glow>
+		<Glow size="0.9" strength="0.19">0x91FF69</Glow>
 	</Object>
 	<Object type="0xD905" id="Elder Shot: Skuld's Sentence">
 		<Class>Projectile</Class>
@@ -3062,7 +2981,7 @@
 		</Animation>
 		<Rotation>160</Rotation>
 		<Body w="32" back="0" />
-		<Glow size="1.1" strength="0.44">0xC9FF7B</Glow>
+		<Glow size="0.9" strength="0.20">0xE1FF8A</Glow>
 	</Object>
 	<Object type="0xD906" id="Elder Shot: Slime Wave">
 		<Class>Projectile</Class>
@@ -3073,7 +2992,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>788</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.50">0xA9FF32</Glow>
+		<Glow size="0.9" strength="0.23">0xA8FF29</Glow>
 	</Object>
 	<Object type="0xD907" id="Elder Shot: Snow Mote">
 		<Class>Projectile</Class>
@@ -3085,7 +3004,7 @@
 		</Animation>
 		<Rotation>160</Rotation>
 		<Body w="32" back="0" />
-		<Glow size="1.1" strength="0.44">0x50B1FF</Glow>
+		<Glow size="0.9" strength="0.20">0x4BADFF</Glow>
 	</Object>
 	<Object type="0xD908" id="Elder Shot: Snow-Blind Star">
 		<Class>Projectile</Class>
@@ -3097,7 +3016,7 @@
 		</Animation>
 		<Rotation>110</Rotation>
 		<Body w="32" back="0" />
-		<Glow size="1.1" strength="0.44">0xFF64D7</Glow>
+		<Glow size="0.9" strength="0.20">0xFF63DA</Glow>
 	</Object>
 	<Object type="0xD909" id="Elder Shot: Snowball">
 		<Class>Projectile</Class>
@@ -3108,8 +3027,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>797</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.58">0xC7DEFF</Glow>
-		<ParticleTrail intensity="0.16" lifetimeMS="380">0xC7DEFF</ParticleTrail>
+		<Glow size="0.9" strength="0.26">0xC5DDFF</Glow>
 	</Object>
 	<Object type="0xD90A" id="Elder Shot: Soulfire Beam">
 		<Class>Projectile</Class>
@@ -3120,7 +3038,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>800</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.50">0x5AC2FF</Glow>
+		<Glow size="0.9" strength="0.23">0x53BFFF</Glow>
 	</Object>
 	<Object type="0xD90B" id="Elder Shot: Spat Venom">
 		<Class>Projectile</Class>
@@ -3131,8 +3049,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>803</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.56">0xAAFF32</Glow>
-		<ParticleTrail intensity="0.16" lifetimeMS="380">0xAAFF32</ParticleTrail>
+		<Glow size="0.9" strength="0.25">0xAAFF29</Glow>
 	</Object>
 	<Object type="0xD90C" id="Elder Shot: Spectral Blue Cut">
 		<Class>Projectile</Class>
@@ -3143,7 +3060,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>806</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.42">0x4FB9FF</Glow>
+		<Glow size="0.9" strength="0.19">0x49B4FF</Glow>
 		<Afterimage>2</Afterimage>
 	</Object>
 	<Object type="0xD90D" id="Elder Shot: Spectral Blue Glaive">
@@ -3156,7 +3073,7 @@
 		</Animation>
 		<Rotation>110</Rotation>
 		<Body w="32" back="0" />
-		<Glow size="1.1" strength="0.42">0x66C6FF</Glow>
+		<Glow size="0.9" strength="0.19">0x61C2FF</Glow>
 		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD90E" id="Elder Shot: Spectral Green Cut">
@@ -3168,7 +3085,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>812</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.42">0x31FFCB</Glow>
+		<Glow size="0.9" strength="0.19">0x3CFFCB</Glow>
 		<Afterimage>2</Afterimage>
 	</Object>
 	<Object type="0xD90F" id="Elder Shot: Spectral Green Glaive">
@@ -3181,7 +3098,7 @@
 		</Animation>
 		<Rotation>110</Rotation>
 		<Body w="32" back="0" />
-		<Glow size="1.1" strength="0.42">0x4EFFCB</Glow>
+		<Glow size="0.9" strength="0.19">0x4DFFCB</Glow>
 		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD910" id="Elder Shot: Spectral Red Cut">
@@ -3193,7 +3110,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>818</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.42">0xFF1C3F</Glow>
+		<Glow size="0.9" strength="0.19">0xFF2244</Glow>
 		<Afterimage>2</Afterimage>
 	</Object>
 	<Object type="0xD911" id="Elder Shot: Spectral Red Glaive">
@@ -3206,7 +3123,7 @@
 		</Animation>
 		<Rotation>110</Rotation>
 		<Body w="32" back="0" />
-		<Glow size="1.1" strength="0.42">0xFF4054</Glow>
+		<Glow size="0.9" strength="0.19">0xFF4054</Glow>
 		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD912" id="Elder Shot: Squid's Beak">
@@ -3218,7 +3135,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>824</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.24">0xFF7C5A</Glow>
+		<Glow size="0.9" strength="0.11">0xFF7D5A</Glow>
 	</Object>
 	<Object type="0xD913" id="Elder Shot: Squirt of Lotion">
 		<Class>Projectile</Class>
@@ -3229,7 +3146,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>827</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.40">0xCADFFF</Glow>
+		<Glow size="0.9" strength="0.18">0xCADFFF</Glow>
 	</Object>
 	<Object type="0xD914" id="Elder Shot: Starlight of Nut">
 		<Class>Projectile</Class>
@@ -3241,7 +3158,7 @@
 		</Animation>
 		<Rotation>160</Rotation>
 		<Body w="32" back="0" />
-		<Glow size="1.1" strength="0.44">0x63C1FF</Glow>
+		<Glow size="0.9" strength="0.20">0x5EBEFF</Glow>
 	</Object>
 	<Object type="0xD915" id="Elder Shot: Statue's Ruby">
 		<Class>Projectile</Class>
@@ -3253,7 +3170,7 @@
 		</Animation>
 		<Rotation>220</Rotation>
 		<Body w="32" back="0" />
-		<Glow size="1.1" strength="0.30">0xFF445D</Glow>
+		<Glow size="0.9" strength="0.14">0xFF445C</Glow>
 	</Object>
 	<Object type="0xD916" id="Elder Shot: Stonecutter">
 		<Class>Projectile</Class>
@@ -3264,7 +3181,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>836</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.42">0xC8DFFF</Glow>
+		<Glow size="0.9" strength="0.19">0xCCE1FF</Glow>
 		<Afterimage>2</Afterimage>
 	</Object>
 	<Object type="0xD917" id="Elder Shot: Storm Surge">
@@ -3276,7 +3193,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>839</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.50">0xFFCF38</Glow>
+		<Glow size="0.9" strength="0.23">0xFFCC26</Glow>
 	</Object>
 	<Object type="0xD918" id="Elder Shot: Stormspout">
 		<Class>Projectile</Class>
@@ -3288,7 +3205,7 @@
 		</Animation>
 		<Rotation>160</Rotation>
 		<Body w="32" back="0" />
-		<Glow size="1.1" strength="0.46">0xFFD433</Glow>
+		<Glow size="0.9" strength="0.21">0xFFD634</Glow>
 	</Object>
 	<Object type="0xD919" id="Elder Shot: Strangling Web">
 		<Class>Projectile</Class>
@@ -3300,7 +3217,7 @@
 		</Animation>
 		<Rotation>220</Rotation>
 		<Body w="32" back="0" />
-		<Glow size="1.1" strength="0.20">0xC9FF8E</Glow>
+		<Glow size="0.9" strength="0.09">0xCDFF9C</Glow>
 	</Object>
 	<Object type="0xD91A" id="Elder Shot: Sun's Wrath">
 		<Class>Projectile</Class>
@@ -3312,8 +3229,7 @@
 		</Animation>
 		<Rotation>160</Rotation>
 		<Body w="32" back="0" />
-		<Glow size="1.1" strength="0.60">0xFF7406</Glow>
-		<ParticleTrail intensity="0.16" lifetimeMS="380">0xFF7406</ParticleTrail>
+		<Glow size="0.9" strength="0.27">0xFF7004</Glow>
 	</Object>
 	<Object type="0xD91B" id="Elder Shot: Sunset Punch">
 		<Class>Projectile</Class>
@@ -3324,7 +3240,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>851</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.30">0xFF8117</Glow>
+		<Glow size="0.9" strength="0.14">0xFF841A</Glow>
 	</Object>
 	<Object type="0xD91C" id="Elder Shot: Surf's Up">
 		<Class>Projectile</Class>
@@ -3335,7 +3251,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>854</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.50">0x5CD9FF</Glow>
+		<Glow size="0.9" strength="0.23">0x5FD8FF</Glow>
 	</Object>
 	<Object type="0xD91D" id="Elder Shot: Swordfish Lance">
 		<Class>Projectile</Class>
@@ -3346,7 +3262,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>857</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.30">0x89FCFF</Glow>
+		<Glow size="0.9" strength="0.14">0x81FFFE</Glow>
 		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD91E" id="Elder Shot: Swordsman's Cut">
@@ -3358,7 +3274,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>860</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.42">0xFFF5C9</Glow>
+		<Glow size="0.9" strength="0.19">0xE1EFFF</Glow>
 		<Afterimage>2</Afterimage>
 	</Object>
 	<Object type="0xD91F" id="Elder Shot: Swung Lantern">
@@ -3371,8 +3287,7 @@
 		</Animation>
 		<Rotation>160</Rotation>
 		<Body w="32" back="0" />
-		<Glow size="1.1" strength="0.60">0xFF9735</Glow>
-		<ParticleTrail intensity="0.16" lifetimeMS="380">0xFF9735</ParticleTrail>
+		<Glow size="0.9" strength="0.27">0xFF9627</Glow>
 	</Object>
 	<Object type="0xD920" id="Elder Shot: Thessal's Trident">
 		<Class>Projectile</Class>
@@ -3383,8 +3298,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>866</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.40">0xFFC42E</Glow>
-		<ParticleTrail intensity="0.16" lifetimeMS="380">0xFFC42E</ParticleTrail>
+		<Glow size="0.9" strength="0.18">0xFFC52E</Glow>
 		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD921" id="Elder Shot: Thorn Burr">
@@ -3397,7 +3311,7 @@
 		</Animation>
 		<Rotation>160</Rotation>
 		<Body w="32" back="0" />
-		<Glow size="1.1" strength="0.30">0x9FFF4B</Glow>
+		<Glow size="0.9" strength="0.14">0x9FFF4B</Glow>
 	</Object>
 	<Object type="0xD922" id="Elder Shot: Thorn Shard">
 		<Class>Projectile</Class>
@@ -3408,7 +3322,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>872</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.40">0x97FF45</Glow>
+		<Glow size="0.9" strength="0.18">0x9DFF48</Glow>
 	</Object>
 	<Object type="0xD923" id="Elder Shot: Thrown Bone">
 		<Class>Projectile</Class>
@@ -3420,7 +3334,7 @@
 		</Animation>
 		<Rotation>160</Rotation>
 		<Body w="32" back="0" />
-		<Glow size="1.1" strength="0.20">0xFFEDC6</Glow>
+		<Glow size="0.9" strength="0.09">0xFFEAC1</Glow>
 	</Object>
 	<Object type="0xD924" id="Elder Shot: Tide Coil">
 		<Class>Projectile</Class>
@@ -3432,7 +3346,7 @@
 		</Animation>
 		<Rotation>160</Rotation>
 		<Body w="32" back="0" />
-		<Glow size="1.1" strength="0.46">0x2F8DFF</Glow>
+		<Glow size="0.9" strength="0.21">0x2D8DFF</Glow>
 	</Object>
 	<Object type="0xD925" id="Elder Shot: Titan's Orb">
 		<Class>Projectile</Class>
@@ -3443,8 +3357,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>881</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.58">0xFFE1AE</Glow>
-		<ParticleTrail intensity="0.16" lifetimeMS="380">0xFFE1AE</ParticleTrail>
+		<Glow size="0.9" strength="0.26">0xFFD98A</Glow>
 	</Object>
 	<Object type="0xD926" id="Elder Shot: Titan's Spear">
 		<Class>Projectile</Class>
@@ -3455,7 +3368,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>884</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.30">0xFFCE64</Glow>
+		<Glow size="0.9" strength="0.14">0xFFCB5B</Glow>
 		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD927" id="Elder Shot: Torment">
@@ -3467,7 +3380,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>887</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.50">0xFF5CBD</Glow>
+		<Glow size="0.9" strength="0.23">0xFF61C2</Glow>
 	</Object>
 	<Object type="0xD928" id="Elder Shot: Torn Sucker">
 		<Class>Projectile</Class>
@@ -3479,8 +3392,7 @@
 		</Animation>
 		<Rotation>160</Rotation>
 		<Body w="32" back="0" />
-		<Glow size="1.1" strength="0.56">0xFF747B</Glow>
-		<ParticleTrail intensity="0.16" lifetimeMS="380">0xFF747B</ParticleTrail>
+		<Glow size="0.9" strength="0.25">0xFF7375</Glow>
 	</Object>
 	<Object type="0xD929" id="Elder Shot: Totem Breath">
 		<Class>Projectile</Class>
@@ -3491,8 +3403,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>893</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.62">0x96FF90</Glow>
-		<ParticleTrail intensity="0.16" lifetimeMS="380">0x96FF90</ParticleTrail>
+		<Glow size="0.9" strength="0.28">0xBFFF7B</Glow>
 	</Object>
 	<Object type="0xD92A" id="Elder Shot: Totem Fire">
 		<Class>Projectile</Class>
@@ -3503,8 +3414,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>896</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.62">0xFF6B06</Glow>
-		<ParticleTrail intensity="0.16" lifetimeMS="380">0xFF6B06</ParticleTrail>
+		<Glow size="0.9" strength="0.28">0xFF770B</Glow>
 	</Object>
 	<Object type="0xD92B" id="Elder Shot: Trapped Breath">
 		<Class>Projectile</Class>
@@ -3515,7 +3425,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>899</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.30">0x30DDFF</Glow>
+		<Glow size="0.9" strength="0.14">0x2FDDFF</Glow>
 	</Object>
 	<Object type="0xD92C" id="Elder Shot: Troll's Boulder">
 		<Class>Projectile</Class>
@@ -3537,7 +3447,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>905</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.16">0xFFF8A7</Glow>
+		<Glow size="0.9" strength="0.07">0xFFE5AE</Glow>
 	</Object>
 	<Object type="0xD92E" id="Elder Shot: Troll's Tombstone">
 		<Class>Projectile</Class>
@@ -3560,7 +3470,7 @@
 		</Animation>
 		<Rotation>110</Rotation>
 		<Body w="32" back="0" />
-		<Glow size="1.1" strength="0.44">0x66AEFF</Glow>
+		<Glow size="0.9" strength="0.20">0x64AAFF</Glow>
 	</Object>
 	<Object type="0xD930" id="Elder Shot: Twilight Ward">
 		<Class>Projectile</Class>
@@ -3571,7 +3481,7 @@
 			<Frame time="0.12"><Texture><File>elderShots48x48</File><Index>914</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.56">0x9A51FF</Glow>
+		<Glow size="0.9" strength="0.25">0xA255FF</Glow>
 	</Object>
 	<Object type="0xD931" id="Elder Shot: Twilight's End">
 		<Class>Projectile</Class>
@@ -3583,8 +3493,7 @@
 		</Animation>
 		<Rotation>160</Rotation>
 		<Body w="32" back="0" />
-		<Glow size="1.1" strength="0.56">0xFF80FC</Glow>
-		<ParticleTrail intensity="0.16" lifetimeMS="380">0xFF80FC</ParticleTrail>
+		<Glow size="0.9" strength="0.25">0xFF81D1</Glow>
 	</Object>
 	<Object type="0xD932" id="Elder Shot: Unholy Cross">
 		<Class>Projectile</Class>
@@ -3595,7 +3504,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>920</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.42">0xFF1B2F</Glow>
+		<Glow size="0.9" strength="0.19">0xFF2132</Glow>
 	</Object>
 	<Object type="0xD933" id="Elder Shot: Unlight">
 		<Class>Projectile</Class>
@@ -3606,7 +3515,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>923</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.40">0x9C4AFF</Glow>
+		<Glow size="0.9" strength="0.18">0xA056FF</Glow>
 	</Object>
 	<Object type="0xD934" id="Elder Shot: Unstable Rift">
 		<Class>Projectile</Class>
@@ -3618,8 +3527,7 @@
 		</Animation>
 		<Rotation>160</Rotation>
 		<Body w="32" back="0" />
-		<Glow size="1.1" strength="0.56">0xFF53CD</Glow>
-		<ParticleTrail intensity="0.16" lifetimeMS="380">0xFF53CD</ParticleTrail>
+		<Glow size="0.9" strength="0.25">0xFF59DC</Glow>
 	</Object>
 	<Object type="0xD935" id="Elder Shot: Urchin Spine">
 		<Class>Projectile</Class>
@@ -3630,7 +3538,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>929</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.30">0xA455FF</Glow>
+		<Glow size="0.9" strength="0.14">0xA754FF</Glow>
 		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD936" id="Elder Shot: Valus's Brand">
@@ -3642,8 +3550,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>932</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.56">0xFF8C19</Glow>
-		<ParticleTrail intensity="0.16" lifetimeMS="380">0xFF8C19</ParticleTrail>
+		<Glow size="0.9" strength="0.25">0xFF9317</Glow>
 	</Object>
 	<Object type="0xD937" id="Elder Shot: Verdant Seed">
 		<Class>Projectile</Class>
@@ -3654,8 +3561,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>935</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.58">0x97FF56</Glow>
-		<ParticleTrail intensity="0.16" lifetimeMS="380">0x97FF56</ParticleTrail>
+		<Glow size="0.9" strength="0.26">0x99FF4D</Glow>
 	</Object>
 	<Object type="0xD938" id="Elder Shot: Veteran's Claw">
 		<Class>Projectile</Class>
@@ -3666,7 +3572,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>938</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.30">0x8940FF</Glow>
+		<Glow size="0.9" strength="0.14">0x8841FF</Glow>
 	</Object>
 	<Object type="0xD939" id="Elder Shot: Viper Fang">
 		<Class>Projectile</Class>
@@ -3677,7 +3583,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>941</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.26">0xFFE072</Glow>
+		<Glow size="0.9" strength="0.12">0xFFA880</Glow>
 	</Object>
 	<Object type="0xD93A" id="Elder Shot: Void Barb">
 		<Class>Projectile</Class>
@@ -3689,7 +3595,7 @@
 		</Animation>
 		<Rotation>110</Rotation>
 		<Body w="32" back="0" />
-		<Glow size="1.1" strength="0.44">0xCA44FF</Glow>
+		<Glow size="0.9" strength="0.20">0xCE42FF</Glow>
 	</Object>
 	<Object type="0xD93B" id="Elder Shot: Void Beam">
 		<Class>Projectile</Class>
@@ -3700,7 +3606,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>947</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.50">0xFF2A94</Glow>
+		<Glow size="0.9" strength="0.23">0xFF218F</Glow>
 	</Object>
 	<Object type="0xD93C" id="Elder Shot: Void Bolt">
 		<Class>Projectile</Class>
@@ -3711,8 +3617,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>950</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.56">0xFF37F7</Glow>
-		<ParticleTrail intensity="0.16" lifetimeMS="380">0xFF37F7</ParticleTrail>
+		<Glow size="0.9" strength="0.25">0xFF33E3</Glow>
 	</Object>
 	<Object type="0xD93D" id="Elder Shot: Void Caltrop">
 		<Class>Projectile</Class>
@@ -3724,7 +3629,7 @@
 		</Animation>
 		<Rotation>110</Rotation>
 		<Body w="32" back="0" />
-		<Glow size="1.1" strength="0.44">0xFF2C9F</Glow>
+		<Glow size="0.9" strength="0.20">0xFF2BA0</Glow>
 	</Object>
 	<Object type="0xD93E" id="Elder Shot: Void Coil">
 		<Class>Projectile</Class>
@@ -3736,7 +3641,7 @@
 		</Animation>
 		<Rotation>160</Rotation>
 		<Body w="32" back="0" />
-		<Glow size="1.1" strength="0.46">0xDF45FF</Glow>
+		<Glow size="0.9" strength="0.21">0xF448FF</Glow>
 	</Object>
 	<Object type="0xD93F" id="Elder Shot: Void Halo">
 		<Class>Projectile</Class>
@@ -3747,7 +3652,7 @@
 			<Frame time="0.12"><Texture><File>elderShots48x48</File><Index>959</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.50">0xA834FF</Glow>
+		<Glow size="0.9" strength="0.23">0xAC35FF</Glow>
 	</Object>
 	<Object type="0xD940" id="Elder Shot: Void Lance">
 		<Class>Projectile</Class>
@@ -3758,7 +3663,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>962</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.30">0xFF1895</Glow>
+		<Glow size="0.9" strength="0.14">0xFF1A99</Glow>
 		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD941" id="Elder Shot: Void Maw">
@@ -3771,8 +3676,7 @@
 		</Animation>
 		<Rotation>160</Rotation>
 		<Body w="32" back="0" />
-		<Glow size="1.1" strength="0.56">0xB837FF</Glow>
-		<ParticleTrail intensity="0.16" lifetimeMS="380">0xB837FF</ParticleTrail>
+		<Glow size="0.9" strength="0.25">0xBD38FF</Glow>
 	</Object>
 	<Object type="0xD942" id="Elder Shot: Void Rupture">
 		<Class>Projectile</Class>
@@ -3783,8 +3687,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>968</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.58">0xFF2197</Glow>
-		<ParticleTrail intensity="0.16" lifetimeMS="380">0xFF2197</ParticleTrail>
+		<Glow size="0.9" strength="0.26">0xFF2B9F</Glow>
 	</Object>
 	<Object type="0xD943" id="Elder Shot: Void Splinter">
 		<Class>Projectile</Class>
@@ -3795,7 +3698,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>971</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.40">0xA236FF</Glow>
+		<Glow size="0.9" strength="0.18">0xAD39FF</Glow>
 	</Object>
 	<Object type="0xD944" id="Elder Shot: Void Swell">
 		<Class>Projectile</Class>
@@ -3806,7 +3709,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>974</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.50">0xFF27A2</Glow>
+		<Glow size="0.9" strength="0.23">0xFF2CA7</Glow>
 	</Object>
 	<Object type="0xD945" id="Elder Shot: Void Tremor">
 		<Class>Projectile</Class>
@@ -3817,7 +3720,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>977</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.50">0xF13BFF</Glow>
+		<Glow size="0.9" strength="0.23">0xF739FF</Glow>
 	</Object>
 	<Object type="0xD946" id="Elder Shot: Void Wheelhead">
 		<Class>Projectile</Class>
@@ -3829,7 +3732,7 @@
 		</Animation>
 		<Rotation>160</Rotation>
 		<Body w="32" back="0" />
-		<Glow size="1.1" strength="0.30">0x9937FF</Glow>
+		<Glow size="0.9" strength="0.14">0x9534FF</Glow>
 	</Object>
 	<Object type="0xD947" id="Elder Shot: Volley Arrow">
 		<Class>Projectile</Class>
@@ -3840,7 +3743,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>983</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.22">0xF4F6FF</Glow>
+		<Glow size="0.9" strength="0.10">0xFFF7F6</Glow>
 		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD948" id="Elder Shot: Wedding Rose">
@@ -3852,7 +3755,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>986</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.30">0xFF5871</Glow>
+		<Glow size="0.9" strength="0.14">0xFF5E71</Glow>
 	</Object>
 	<Object type="0xD949" id="Elder Shot: Were-Claw">
 		<Class>Projectile</Class>
@@ -3863,7 +3766,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>989</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.30">0xFFE7BB</Glow>
+		<Glow size="0.9" strength="0.14">0xFFE8BD</Glow>
 	</Object>
 	<Object type="0xD94A" id="Elder Shot: Were-Howl">
 		<Class>Projectile</Class>
@@ -3874,7 +3777,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>992</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.50">0xFF8515</Glow>
+		<Glow size="0.9" strength="0.23">0xFF8510</Glow>
 	</Object>
 	<Object type="0xD94B" id="Elder Shot: Wheel of Embers">
 		<Class>Projectile</Class>
@@ -3886,7 +3789,7 @@
 		</Animation>
 		<Rotation>160</Rotation>
 		<Body w="32" back="0" />
-		<Glow size="1.1" strength="0.46">0xFF6F0C</Glow>
+		<Glow size="0.9" strength="0.21">0xFF690C</Glow>
 	</Object>
 	<Object type="0xD94C" id="Elder Shot: White Sprite-Fire">
 		<Class>Projectile</Class>
@@ -3897,8 +3800,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>998</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.62">0x83C5FF</Glow>
-		<ParticleTrail intensity="0.16" lifetimeMS="380">0x83C5FF</ParticleTrail>
+		<Glow size="0.9" strength="0.28">0x6BBFFF</Glow>
 	</Object>
 	<Object type="0xD94D" id="Elder Shot: White-Hot Horn">
 		<Class>Projectile</Class>
@@ -3909,7 +3811,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>1001</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.40">0xFF8101</Glow>
+		<Glow size="0.9" strength="0.18">0xFF8603</Glow>
 	</Object>
 	<Object type="0xD94E" id="Elder Shot: Whitefire">
 		<Class>Projectile</Class>
@@ -3920,8 +3822,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>1004</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.62">0xFFA91D</Glow>
-		<ParticleTrail intensity="0.16" lifetimeMS="380">0xFFA91D</ParticleTrail>
+		<Glow size="0.9" strength="0.28">0xFFA514</Glow>
 	</Object>
 	<Object type="0xD94F" id="Elder Shot: Widow's Venom">
 		<Class>Projectile</Class>
@@ -3932,7 +3833,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>1007</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.40">0xA2FF2A</Glow>
+		<Glow size="0.9" strength="0.18">0xA7FF2A</Glow>
 	</Object>
 	<Object type="0xD950" id="Elder Shot: Will-o'-Wisp">
 		<Class>Projectile</Class>
@@ -3943,8 +3844,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>1010</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.58">0x3284FF</Glow>
-		<ParticleTrail intensity="0.16" lifetimeMS="380">0x3284FF</ParticleTrail>
+		<Glow size="0.9" strength="0.26">0x3B8DFF</Glow>
 	</Object>
 	<Object type="0xD951" id="Elder Shot: Wrath of Set">
 		<Class>Projectile</Class>
@@ -3955,8 +3855,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>1013</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.66">0xFFCE3D</Glow>
-		<ParticleTrail intensity="0.16" lifetimeMS="380">0xFFCE3D</ParticleTrail>
+		<Glow size="0.9" strength="0.30">0xFFCB27</Glow>
 		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD952" id="Elder Shot: Yellow Confetti">
@@ -3969,7 +3868,7 @@
 		</Animation>
 		<Rotation>160</Rotation>
 		<Body w="32" back="0" />
-		<Glow size="1.1" strength="0.22">0xFFD348</Glow>
+		<Glow size="0.9" strength="0.10">0xFFD744</Glow>
 	</Object>
 	<Object type="0xD953" id="Raised Shot: Angry Mourner">
 		<Class>Projectile</Class>
@@ -3980,8 +3879,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>1019</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.50">0x2EFFB9</Glow>
-		<ParticleTrail intensity="0.16" lifetimeMS="380">0x2EFFB9</ParticleTrail>
+		<Glow size="0.9" strength="0.23">0x3CFFBD</Glow>
 	</Object>
 	<Object type="0xD954" id="Raised Shot: Archmage's Blast">
 		<Class>Projectile</Class>
@@ -3992,8 +3890,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>1022</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.62">0xA567FF</Glow>
-		<ParticleTrail intensity="0.16" lifetimeMS="380">0xA567FF</ParticleTrail>
+		<Glow size="0.9" strength="0.28">0xA363FF</Glow>
 	</Object>
 	<Object type="0xD955" id="Raised Shot: Argus's Hex">
 		<Class>Projectile</Class>
@@ -4004,7 +3901,7 @@
 			<Frame time="0.12"><Texture><File>elderShots48x48</File><Index>1025</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.56">0xB881FF</Glow>
+		<Glow size="0.9" strength="0.25">0xBB87FF</Glow>
 	</Object>
 	<Object type="0xD956" id="Raised Shot: Basaran's Rime">
 		<Class>Projectile</Class>
@@ -4015,7 +3912,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>1028</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.40">0x65FFCD</Glow>
+		<Glow size="0.9" strength="0.18">0x76FFD7</Glow>
 	</Object>
 	<Object type="0xD957" id="Raised Shot: Beach Ball">
 		<Class>Projectile</Class>
@@ -4027,7 +3924,7 @@
 		</Animation>
 		<Rotation>160</Rotation>
 		<Body w="32" back="0" />
-		<Glow size="1.1" strength="0.20">0x8DE9FF</Glow>
+		<Glow size="0.9" strength="0.09">0x8DE9FF</Glow>
 	</Object>
 	<Object type="0xD958" id="Raised Shot: Binding Decree">
 		<Class>Projectile</Class>
@@ -4038,7 +3935,7 @@
 			<Frame time="0.12"><Texture><File>elderShots48x48</File><Index>1034</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.56">0xF7FFE4</Glow>
+		<Glow size="0.9" strength="0.25">0xF5FFE1</Glow>
 	</Object>
 	<Object type="0xD959" id="Raised Shot: Black Icicle">
 		<Class>Projectile</Class>
@@ -4049,7 +3946,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>1037</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.30">0x71FFD1</Glow>
+		<Glow size="0.9" strength="0.14">0x76FFD6</Glow>
 		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD95A" id="Raised Shot: Bloodbat">
@@ -4061,7 +3958,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>1040</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.34">0x9652FF</Glow>
+		<Glow size="0.9" strength="0.15">0x9957FF</Glow>
 	</Object>
 	<Object type="0xD95B" id="Raised Shot: Blue Confetti">
 		<Class>Projectile</Class>
@@ -4073,7 +3970,7 @@
 		</Animation>
 		<Rotation>160</Rotation>
 		<Body w="32" back="0" />
-		<Glow size="1.1" strength="0.22">0x6DFFCC</Glow>
+		<Glow size="0.9" strength="0.10">0x6BFFCA</Glow>
 	</Object>
 	<Object type="0xD95C" id="Raised Shot: Boarding Cutlass">
 		<Class>Projectile</Class>
@@ -4084,7 +3981,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>1046</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.34">0x50FFCC</Glow>
+		<Glow size="0.9" strength="0.15">0x47FFD3</Glow>
 	</Object>
 	<Object type="0xD95D" id="Raised Shot: Bride's Wail">
 		<Class>Projectile</Class>
@@ -4095,7 +3992,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>1049</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.50">0x6EFFD6</Glow>
+		<Glow size="0.9" strength="0.23">0x6BFFDA</Glow>
 	</Object>
 	<Object type="0xD95E" id="Raised Shot: Bridge Stone">
 		<Class>Projectile</Class>
@@ -4118,8 +4015,7 @@
 		</Animation>
 		<Rotation>220</Rotation>
 		<Body w="32" back="0" />
-		<Glow size="1.1" strength="0.60">0x67FFCD</Glow>
-		<ParticleTrail intensity="0.16" lifetimeMS="380">0x67FFCD</ParticleTrail>
+		<Glow size="0.9" strength="0.27">0x95FFDC</Glow>
 	</Object>
 	<Object type="0xD960" id="Raised Shot: Broken Oath">
 		<Class>Projectile</Class>
@@ -4130,7 +4026,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>1058</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.40">0xC4FFF0</Glow>
+		<Glow size="0.9" strength="0.18">0xC7FFF0</Glow>
 	</Object>
 	<Object type="0xD961" id="Raised Shot: Burning Scarab">
 		<Class>Projectile</Class>
@@ -4141,8 +4037,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>1061</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.62">0xD1ADFF</Glow>
-		<ParticleTrail intensity="0.16" lifetimeMS="380">0xD1ADFF</ParticleTrail>
+		<Glow size="0.9" strength="0.28">0xBE8EFF</Glow>
 	</Object>
 	<Object type="0xD962" id="Raised Shot: Coldfire">
 		<Class>Projectile</Class>
@@ -4153,8 +4048,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>1064</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.62">0x3CFFC0</Glow>
-		<ParticleTrail intensity="0.16" lifetimeMS="380">0x3CFFC0</ParticleTrail>
+		<Glow size="0.9" strength="0.28">0x49FFC7</Glow>
 	</Object>
 	<Object type="0xD963" id="Raised Shot: Colossal Cut">
 		<Class>Projectile</Class>
@@ -4165,7 +4059,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>1067</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.42">0xD4FFEA</Glow>
+		<Glow size="0.9" strength="0.19">0xD3FFE9</Glow>
 		<Afterimage>2</Afterimage>
 	</Object>
 	<Object type="0xD964" id="Raised Shot: Conga Note">
@@ -4177,7 +4071,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>1070</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.30">0xA162FF</Glow>
+		<Glow size="0.9" strength="0.14">0x9E5AFF</Glow>
 	</Object>
 	<Object type="0xD965" id="Raised Shot: Coral Trident">
 		<Class>Projectile</Class>
@@ -4188,8 +4082,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>1073</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.40">0xAE7BFF</Glow>
-		<ParticleTrail intensity="0.16" lifetimeMS="380">0xAE7BFF</ParticleTrail>
+		<Glow size="0.9" strength="0.18">0xB07DFF</Glow>
 		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD966" id="Raised Shot: Corpse-Candle">
@@ -4202,7 +4095,7 @@
 		</Animation>
 		<Rotation>160</Rotation>
 		<Body w="32" back="0" />
-		<Glow size="1.1" strength="0.44">0xCEA8FF</Glow>
+		<Glow size="0.9" strength="0.20">0xCBA2FF</Glow>
 	</Object>
 	<Object type="0xD967" id="Raised Shot: Count's Rapier">
 		<Class>Projectile</Class>
@@ -4213,7 +4106,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>1079</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.28">0xB5DEFF</Glow>
+		<Glow size="0.9" strength="0.13">0xB8DEFF</Glow>
 		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD968" id="Raised Shot: Cult Ice">
@@ -4225,7 +4118,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>1082</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.40">0x60FFC5</Glow>
+		<Glow size="0.9" strength="0.18">0x6DFFC9</Glow>
 	</Object>
 	<Object type="0xD969" id="Raised Shot: Cult Lightning">
 		<Class>Projectile</Class>
@@ -4236,8 +4129,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>1085</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.66">0xB882FF</Glow>
-		<ParticleTrail intensity="0.16" lifetimeMS="380">0xB882FF</ParticleTrail>
+		<Glow size="0.9" strength="0.30">0xD1ABFF</Glow>
 		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD96A" id="Raised Shot: Cultfire">
@@ -4249,8 +4141,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>1088</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.62">0xA86CFF</Glow>
-		<ParticleTrail intensity="0.16" lifetimeMS="380">0xA86CFF</ParticleTrail>
+		<Glow size="0.9" strength="0.28">0xA76AFF</Glow>
 	</Object>
 	<Object type="0xD96B" id="Raised Shot: Cursed Doubloon">
 		<Class>Projectile</Class>
@@ -4261,8 +4152,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>1091</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.40">0xF7FFDC</Glow>
-		<ParticleTrail intensity="0.16" lifetimeMS="380">0xF7FFDC</ParticleTrail>
+		<Glow size="0.9" strength="0.18">0xF7FFDE</Glow>
 	</Object>
 	<Object type="0xD96C" id="Raised Shot: Damned Soul">
 		<Class>Projectile</Class>
@@ -4273,8 +4163,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>1094</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.50">0xA66EFF</Glow>
-		<ParticleTrail intensity="0.16" lifetimeMS="380">0xA66EFF</ParticleTrail>
+		<Glow size="0.9" strength="0.23">0xAE7FFF</Glow>
 	</Object>
 	<Object type="0xD96D" id="Raised Shot: Desert Fire">
 		<Class>Projectile</Class>
@@ -4285,8 +4174,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>1097</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.62">0xAC71FF</Glow>
-		<ParticleTrail intensity="0.16" lifetimeMS="380">0xAC71FF</ParticleTrail>
+		<Glow size="0.9" strength="0.28">0xAE74FF</Glow>
 	</Object>
 	<Object type="0xD96E" id="Raised Shot: Dirge's Light">
 		<Class>Projectile</Class>
@@ -4298,7 +4186,7 @@
 		</Animation>
 		<Rotation>160</Rotation>
 		<Body w="32" back="0" />
-		<Glow size="1.1" strength="0.44">0xD1FFF2</Glow>
+		<Glow size="0.9" strength="0.20">0xD0FFF1</Glow>
 	</Object>
 	<Object type="0xD96F" id="Raised Shot: Dragon Thorn">
 		<Class>Projectile</Class>
@@ -4309,7 +4197,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>1103</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.30">0x5AFFCE</Glow>
+		<Glow size="0.9" strength="0.14">0x63FFD4</Glow>
 		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD970" id="Raised Shot: Dragonfire">
@@ -4321,8 +4209,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>1106</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.62">0xA174FF</Glow>
-		<ParticleTrail intensity="0.16" lifetimeMS="380">0xA174FF</ParticleTrail>
+		<Glow size="0.9" strength="0.28">0x9777FF</Glow>
 	</Object>
 	<Object type="0xD971" id="Raised Shot: Drowned Broadside">
 		<Class>Projectile</Class>
@@ -4334,8 +4221,7 @@
 		</Animation>
 		<Rotation>220</Rotation>
 		<Body w="32" back="0" />
-		<Glow size="1.1" strength="0.60">0xB19FFF</Glow>
-		<ParticleTrail intensity="0.16" lifetimeMS="380">0xB19FFF</ParticleTrail>
+		<Glow size="0.9" strength="0.27">0xC0C1FF</Glow>
 	</Object>
 	<Object type="0xD972" id="Raised Shot: Dusk Boomerang">
 		<Class>Projectile</Class>
@@ -4347,7 +4233,7 @@
 		</Animation>
 		<Rotation>110</Rotation>
 		<Body w="32" back="0" />
-		<Glow size="1.1" strength="0.34">0xA061FF</Glow>
+		<Glow size="0.9" strength="0.15">0x9D5DFF</Glow>
 		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD973" id="Raised Shot: Dutchman's Wheel">
@@ -4360,7 +4246,7 @@
 		</Animation>
 		<Rotation>160</Rotation>
 		<Body w="32" back="0" />
-		<Glow size="1.1" strength="0.30">0x39FFBC</Glow>
+		<Glow size="0.9" strength="0.14">0x39FFBC</Glow>
 	</Object>
 	<Object type="0xD974" id="Raised Shot: Eclipse Bolt">
 		<Class>Projectile</Class>
@@ -4371,7 +4257,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>1118</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.40">0xB581FF</Glow>
+		<Glow size="0.9" strength="0.18">0xA262FF</Glow>
 	</Object>
 	<Object type="0xD975" id="Raised Shot: Eclipse Crescent">
 		<Class>Projectile</Class>
@@ -4383,7 +4269,7 @@
 		</Animation>
 		<Rotation>110</Rotation>
 		<Body w="32" back="0" />
-		<Glow size="1.1" strength="0.34">0xA15EFF</Glow>
+		<Glow size="0.9" strength="0.15">0xAA6FFF</Glow>
 		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD976" id="Raised Shot: Egg Sac">
@@ -4395,8 +4281,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>1124</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.58">0x43FFC0</Glow>
-		<ParticleTrail intensity="0.16" lifetimeMS="380">0x43FFC0</ParticleTrail>
+		<Glow size="0.9" strength="0.26">0x3DFFC0</Glow>
 	</Object>
 	<Object type="0xD977" id="Raised Shot: Esben's Howl">
 		<Class>Projectile</Class>
@@ -4407,7 +4292,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>1127</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.50">0x60FFCB</Glow>
+		<Glow size="0.9" strength="0.23">0x6CFFD2</Glow>
 	</Object>
 	<Object type="0xD978" id="Raised Shot: Falling Marble">
 		<Class>Projectile</Class>
@@ -4419,8 +4304,7 @@
 		</Animation>
 		<Rotation>220</Rotation>
 		<Body w="32" back="0" />
-		<Glow size="1.1" strength="0.60">0xE2FFEB</Glow>
-		<ParticleTrail intensity="0.16" lifetimeMS="380">0xE2FFEB</ParticleTrail>
+		<Glow size="0.9" strength="0.27">0xE2FFEB</Glow>
 	</Object>
 	<Object type="0xD979" id="Raised Shot: False Dawn">
 		<Class>Projectile</Class>
@@ -4431,8 +4315,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>1133</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.56">0xE0FFEB</Glow>
-		<ParticleTrail intensity="0.16" lifetimeMS="380">0xE0FFEB</ParticleTrail>
+		<Glow size="0.9" strength="0.25">0xE7FFE6</Glow>
 	</Object>
 	<Object type="0xD97A" id="Raised Shot: Feargus's Ray">
 		<Class>Projectile</Class>
@@ -4443,7 +4326,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>1136</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.30">0xB176FF</Glow>
+		<Glow size="0.9" strength="0.14">0xB378FF</Glow>
 		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD97B" id="Raised Shot: Fire-Drill Ember">
@@ -4455,8 +4338,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>1139</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.62">0xA073FF</Glow>
-		<ParticleTrail intensity="0.16" lifetimeMS="380">0xA073FF</ParticleTrail>
+		<Glow size="0.9" strength="0.28">0x9779FF</Glow>
 	</Object>
 	<Object type="0xD97C" id="Raised Shot: Frozen Sickle">
 		<Class>Projectile</Class>
@@ -4468,7 +4350,7 @@
 		</Animation>
 		<Rotation>110</Rotation>
 		<Body w="32" back="0" />
-		<Glow size="1.1" strength="0.34">0x50FFC2</Glow>
+		<Glow size="0.9" strength="0.15">0x4DFFC1</Glow>
 		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD97D" id="Raised Shot: Gaius's Thunder">
@@ -4480,8 +4362,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>1145</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.66">0xF6FFE1</Glow>
-		<ParticleTrail intensity="0.16" lifetimeMS="380">0xF6FFE1</ParticleTrail>
+		<Glow size="0.9" strength="0.30">0xF9FFEA</Glow>
 		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD97E" id="Raised Shot: Geb's Boomerang">
@@ -4494,7 +4375,7 @@
 		</Animation>
 		<Rotation>110</Rotation>
 		<Body w="32" back="0" />
-		<Glow size="1.1" strength="0.34">0x51FFC0</Glow>
+		<Glow size="0.9" strength="0.15">0x4BFFBF</Glow>
 		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD97F" id="Raised Shot: Gilded Column">
@@ -4506,7 +4387,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>1151</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.40">0xD8FFEC</Glow>
+		<Glow size="0.9" strength="0.18">0xDFFFEC</Glow>
 	</Object>
 	<Object type="0xD980" id="Raised Shot: Gilded Star">
 		<Class>Projectile</Class>
@@ -4518,7 +4399,7 @@
 		</Animation>
 		<Rotation>110</Rotation>
 		<Body w="32" back="0" />
-		<Glow size="1.1" strength="0.44">0xEEFFE0</Glow>
+		<Glow size="0.9" strength="0.20">0xEDFFDF</Glow>
 	</Object>
 	<Object type="0xD981" id="Raised Shot: Gorgon's Talon">
 		<Class>Projectile</Class>
@@ -4529,7 +4410,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>1157</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.28">0xA167FF</Glow>
+		<Glow size="0.9" strength="0.13">0xA265FF</Glow>
 		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD982" id="Raised Shot: Grapeshot">
@@ -4541,8 +4422,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>1160</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.30">0xAA7BFF</Glow>
-		<ParticleTrail intensity="0.16" lifetimeMS="380">0xAA7BFF</ParticleTrail>
+		<Glow size="0.9" strength="0.14">0xB6B1FF</Glow>
 	</Object>
 	<Object type="0xD983" id="Raised Shot: Grave Dirt">
 		<Class>Projectile</Class>
@@ -4565,7 +4445,7 @@
 		</Animation>
 		<Rotation>160</Rotation>
 		<Body w="32" back="0" />
-		<Glow size="1.1" strength="0.22">0x69FFD1</Glow>
+		<Glow size="0.9" strength="0.10">0x6AFFD1</Glow>
 	</Object>
 	<Object type="0xD985" id="Raised Shot: Hell-Gate Shield">
 		<Class>Projectile</Class>
@@ -4576,7 +4456,7 @@
 			<Frame time="0.12"><Texture><File>elderShots48x48</File><Index>1169</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.30">0xB27FFF</Glow>
+		<Glow size="0.9" strength="0.14">0xB382FF</Glow>
 	</Object>
 	<Object type="0xD986" id="Raised Shot: Hungry Dark">
 		<Class>Projectile</Class>
@@ -4588,7 +4468,7 @@
 		</Animation>
 		<Rotation>160</Rotation>
 		<Body w="32" back="0" />
-		<Glow size="1.1" strength="0.30">0x964CFF</Glow>
+		<Glow size="0.9" strength="0.14">0x974EFF</Glow>
 	</Object>
 	<Object type="0xD987" id="Raised Shot: Ice Fang">
 		<Class>Projectile</Class>
@@ -4599,7 +4479,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>1175</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.40">0x5FFFC5</Glow>
+		<Glow size="0.9" strength="0.18">0x6AFFC9</Glow>
 	</Object>
 	<Object type="0xD988" id="Raised Shot: Inlaid Glaive">
 		<Class>Projectile</Class>
@@ -4611,7 +4491,7 @@
 		</Animation>
 		<Rotation>110</Rotation>
 		<Body w="32" back="0" />
-		<Glow size="1.1" strength="0.42">0xD3FFEC</Glow>
+		<Glow size="0.9" strength="0.19">0xD4FFEB</Glow>
 		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD989" id="Raised Shot: Ivory Breath">
@@ -4623,7 +4503,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>1181</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.50">0xD7FFF1</Glow>
+		<Glow size="0.9" strength="0.23">0xD4FFF1</Glow>
 	</Object>
 	<Object type="0xD98A" id="Raised Shot: Ivory Fang">
 		<Class>Projectile</Class>
@@ -4634,7 +4514,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>1184</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.26">0x6DFFE9</Glow>
+		<Glow size="0.9" strength="0.12">0x8CE8FF</Glow>
 	</Object>
 	<Object type="0xD98B" id="Raised Shot: Ivory Orb">
 		<Class>Projectile</Class>
@@ -4645,8 +4525,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>1187</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.58">0xD4FFF1</Glow>
-		<ParticleTrail intensity="0.16" lifetimeMS="380">0xD4FFF1</ParticleTrail>
+		<Glow size="0.9" strength="0.26">0xD2FFF0</Glow>
 	</Object>
 	<Object type="0xD98C" id="Raised Shot: Jade Sunwave">
 		<Class>Projectile</Class>
@@ -4657,7 +4536,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>1190</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.50">0x66FFCD</Glow>
+		<Glow size="0.9" strength="0.23">0x80FFD7</Glow>
 	</Object>
 	<Object type="0xD98D" id="Raised Shot: Jet Arrow">
 		<Class>Projectile</Class>
@@ -4668,7 +4547,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>1193</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.22">0xA96EFF</Glow>
+		<Glow size="0.9" strength="0.10">0x9249FF</Glow>
 		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD98E" id="Raised Shot: King's Ember">
@@ -4680,8 +4559,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>1196</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.62">0xA174FF</Glow>
-		<ParticleTrail intensity="0.16" lifetimeMS="380">0xA174FF</ParticleTrail>
+		<Glow size="0.9" strength="0.28">0x9879FF</Glow>
 	</Object>
 	<Object type="0xD98F" id="Raised Shot: King's Frost">
 		<Class>Projectile</Class>
@@ -4692,7 +4570,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>1199</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.40">0x60FFC5</Glow>
+		<Glow size="0.9" strength="0.18">0x6DFFC9</Glow>
 	</Object>
 	<Object type="0xD990" id="Raised Shot: Kraken's Cutlass">
 		<Class>Projectile</Class>
@@ -4703,7 +4581,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>1202</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.42">0x38FFBB</Glow>
+		<Glow size="0.9" strength="0.19">0x31FFBB</Glow>
 		<Afterimage>2</Afterimage>
 	</Object>
 	<Object type="0xD991" id="Raised Shot: Limoz's Quill">
@@ -4715,7 +4593,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>1205</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.30">0x5FFFCF</Glow>
+		<Glow size="0.9" strength="0.14">0x6BFFD5</Glow>
 	</Object>
 	<Object type="0xD992" id="Raised Shot: Maddening Star">
 		<Class>Projectile</Class>
@@ -4727,7 +4605,7 @@
 		</Animation>
 		<Rotation>110</Rotation>
 		<Body w="32" back="0" />
-		<Glow size="1.1" strength="0.44">0xAB6EFF</Glow>
+		<Glow size="0.9" strength="0.20">0xAA6CFF</Glow>
 	</Object>
 	<Object type="0xD993" id="Raised Shot: Malus's Sigil">
 		<Class>Projectile</Class>
@@ -4738,7 +4616,7 @@
 			<Frame time="0.12"><Texture><File>elderShots48x48</File><Index>1211</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.56">0xB683FF</Glow>
+		<Glow size="0.9" strength="0.25">0xB784FF</Glow>
 	</Object>
 	<Object type="0xD994" id="Raised Shot: Marble Crescent">
 		<Class>Projectile</Class>
@@ -4750,7 +4628,7 @@
 		</Animation>
 		<Rotation>110</Rotation>
 		<Body w="32" back="0" />
-		<Glow size="1.1" strength="0.34">0xD8FFEA</Glow>
+		<Glow size="0.9" strength="0.15">0xD8FFEA</Glow>
 		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD995" id="Raised Shot: Marble Spike">
@@ -4762,7 +4640,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>1217</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.40">0xD6FFEE</Glow>
+		<Glow size="0.9" strength="0.18">0xDDFFED</Glow>
 	</Object>
 	<Object type="0xD996" id="Raised Shot: Marble Wheel">
 		<Class>Projectile</Class>
@@ -4774,7 +4652,7 @@
 		</Animation>
 		<Rotation>160</Rotation>
 		<Body w="32" back="0" />
-		<Glow size="1.1" strength="0.30">0xD6FFEB</Glow>
+		<Glow size="0.9" strength="0.14">0xD7FFEB</Glow>
 	</Object>
 	<Object type="0xD997" id="Raised Shot: Millstone">
 		<Class>Projectile</Class>
@@ -4786,7 +4664,7 @@
 		</Animation>
 		<Rotation>160</Rotation>
 		<Body w="32" back="0" />
-		<Glow size="1.1" strength="0.30">0xCCFFEE</Glow>
+		<Glow size="0.9" strength="0.14">0xCCFFEE</Glow>
 	</Object>
 	<Object type="0xD998" id="Raised Shot: Mixcoatl's Star-Arrow">
 		<Class>Projectile</Class>
@@ -4797,7 +4675,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>1226</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.30">0x8CB4FF</Glow>
+		<Glow size="0.9" strength="0.14">0x8EC8FF</Glow>
 	</Object>
 	<Object type="0xD999" id="Raised Shot: Molten Heart">
 		<Class>Projectile</Class>
@@ -4808,8 +4686,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>1229</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.58">0xAB71FF</Glow>
-		<ParticleTrail intensity="0.16" lifetimeMS="380">0xAB71FF</ParticleTrail>
+		<Glow size="0.9" strength="0.26">0xB17AFF</Glow>
 	</Object>
 	<Object type="0xD99A" id="Raised Shot: Moon Boomerang">
 		<Class>Projectile</Class>
@@ -4821,7 +4698,7 @@
 		</Animation>
 		<Rotation>110</Rotation>
 		<Body w="32" back="0" />
-		<Glow size="1.1" strength="0.34">0x98FFD8</Glow>
+		<Glow size="0.9" strength="0.15">0x94FFD7</Glow>
 		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD99B" id="Raised Shot: Mourning Spirit">
@@ -4833,8 +4710,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>1235</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.50">0x39FFBB</Glow>
-		<ParticleTrail intensity="0.16" lifetimeMS="380">0x39FFBB</ParticleTrail>
+		<Glow size="0.9" strength="0.23">0x47FFBF</Glow>
 	</Object>
 	<Object type="0xD99C" id="Raised Shot: Night Boomerang">
 		<Class>Projectile</Class>
@@ -4846,7 +4722,7 @@
 		</Animation>
 		<Rotation>110</Rotation>
 		<Body w="32" back="0" />
-		<Glow size="1.1" strength="0.34">0x75FFEE</Glow>
+		<Glow size="0.9" strength="0.15">0x7AFFFA</Glow>
 		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD99D" id="Raised Shot: Nikao's Breath">
@@ -4858,7 +4734,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>1241</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.50">0x58FFC6</Glow>
+		<Glow size="0.9" strength="0.23">0x62FFCB</Glow>
 	</Object>
 	<Object type="0xD99E" id="Raised Shot: Nikao's Whirlpool">
 		<Class>Projectile</Class>
@@ -4870,7 +4746,7 @@
 		</Animation>
 		<Rotation>160</Rotation>
 		<Body w="32" back="0" />
-		<Glow size="1.1" strength="0.44">0x68FFEB</Glow>
+		<Glow size="0.9" strength="0.20">0x66FFEB</Glow>
 	</Object>
 	<Object type="0xD99F" id="Raised Shot: Obsidian Blade">
 		<Class>Projectile</Class>
@@ -4882,7 +4758,7 @@
 		</Animation>
 		<Rotation>110</Rotation>
 		<Body w="32" back="0" />
-		<Glow size="1.1" strength="0.42">0xB177FF</Glow>
+		<Glow size="0.9" strength="0.19">0xB177FF</Glow>
 		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD9A0" id="Raised Shot: Obsidian Splinter">
@@ -4894,7 +4770,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>1250</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.40">0xB073FF</Glow>
+		<Glow size="0.9" strength="0.18">0xB277FF</Glow>
 	</Object>
 	<Object type="0xD9A1" id="Raised Shot: Pediment Blast">
 		<Class>Projectile</Class>
@@ -4905,7 +4781,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>1253</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.50">0xF5FFE1</Glow>
+		<Glow size="0.9" strength="0.23">0xF5FFE3</Glow>
 	</Object>
 	<Object type="0xD9A2" id="Raised Shot: Petrifying Glare">
 		<Class>Projectile</Class>
@@ -4916,7 +4792,7 @@
 			<Frame time="0.12"><Texture><File>elderShots48x48</File><Index>1256</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.56">0x75FFCF</Glow>
+		<Glow size="0.9" strength="0.25">0x77FFD1</Glow>
 	</Object>
 	<Object type="0xD9A3" id="Raised Shot: Piercing Decree">
 		<Class>Projectile</Class>
@@ -4927,7 +4803,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>1259</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.30">0xAC73FF</Glow>
+		<Glow size="0.9" strength="0.14">0xAF78FF</Glow>
 		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD9A4" id="Raised Shot: Pink Confetti">
@@ -4940,7 +4816,7 @@
 		</Animation>
 		<Rotation>160</Rotation>
 		<Body w="32" back="0" />
-		<Glow size="1.1" strength="0.22">0xC197FF</Glow>
+		<Glow size="0.9" strength="0.10">0xC096FF</Glow>
 	</Object>
 	<Object type="0xD9A5" id="Raised Shot: Prismfire">
 		<Class>Projectile</Class>
@@ -4951,8 +4827,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>1265</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.62">0x93A4FF</Glow>
-		<ParticleTrail intensity="0.16" lifetimeMS="380">0x93A4FF</ParticleTrail>
+		<Glow size="0.9" strength="0.28">0x8DD5FF</Glow>
 	</Object>
 	<Object type="0xD9A6" id="Raised Shot: Pyyr's Breath">
 		<Class>Projectile</Class>
@@ -4963,7 +4838,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>1268</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.50">0xA386FF</Glow>
+		<Glow size="0.9" strength="0.23">0x9B86FF</Glow>
 	</Object>
 	<Object type="0xD9A7" id="Raised Shot: Pyyr's Great Fire">
 		<Class>Projectile</Class>
@@ -4974,8 +4849,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>1271</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.62">0x9C74FF</Glow>
-		<ParticleTrail intensity="0.16" lifetimeMS="380">0x9C74FF</ParticleTrail>
+		<Glow size="0.9" strength="0.28">0x947CFF</Glow>
 	</Object>
 	<Object type="0xD9A8" id="Raised Shot: Ra's Boomerang">
 		<Class>Projectile</Class>
@@ -4987,7 +4861,7 @@
 		</Animation>
 		<Rotation>110</Rotation>
 		<Body w="32" back="0" />
-		<Glow size="1.1" strength="0.34">0xB680FF</Glow>
+		<Glow size="0.9" strength="0.15">0xB57FFF</Glow>
 		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD9A9" id="Raised Shot: Reed Arrow">
@@ -4999,7 +4873,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>1277</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.22">0x58FFC3</Glow>
+		<Glow size="0.9" strength="0.10">0x5AFFC5</Glow>
 		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD9AA" id="Raised Shot: Rusted Sword">
@@ -5011,7 +4885,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>1280</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.28">0xA25FFF</Glow>
+		<Glow size="0.9" strength="0.13">0xA161FF</Glow>
 		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD9AB" id="Raised Shot: Scale of Feargus">
@@ -5023,7 +4897,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>1283</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.40">0xA462FF</Glow>
+		<Glow size="0.9" strength="0.18">0xA05DFF</Glow>
 	</Object>
 	<Object type="0xD9AC" id="Raised Shot: Sentinel's Star">
 		<Class>Projectile</Class>
@@ -5035,7 +4909,7 @@
 		</Animation>
 		<Rotation>110</Rotation>
 		<Body w="32" back="0" />
-		<Glow size="1.1" strength="0.44">0xC8FFF2</Glow>
+		<Glow size="0.9" strength="0.20">0xC8FFF2</Glow>
 	</Object>
 	<Object type="0xD9AD" id="Raised Shot: Shadowflame">
 		<Class>Projectile</Class>
@@ -5046,8 +4920,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>1289</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.62">0xA665FF</Glow>
-		<ParticleTrail intensity="0.16" lifetimeMS="380">0xA665FF</ParticleTrail>
+		<Glow size="0.9" strength="0.28">0xAC70FF</Glow>
 	</Object>
 	<Object type="0xD9AE" id="Raised Shot: Shattered Ice">
 		<Class>Projectile</Class>
@@ -5059,7 +4932,7 @@
 		</Animation>
 		<Rotation>160</Rotation>
 		<Body w="32" back="0" />
-		<Glow size="1.1" strength="0.44">0x49FFC0</Glow>
+		<Glow size="0.9" strength="0.20">0x46FFBF</Glow>
 	</Object>
 	<Object type="0xD9AF" id="Raised Shot: Shield of Bes">
 		<Class>Projectile</Class>
@@ -5070,7 +4943,7 @@
 			<Frame time="0.12"><Texture><File>elderShots48x48</File><Index>1295</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.30">0x7DFFC9</Glow>
+		<Glow size="0.9" strength="0.14">0x70FFC7</Glow>
 	</Object>
 	<Object type="0xD9B0" id="Raised Shot: Skuld's Crossing">
 		<Class>Projectile</Class>
@@ -5082,7 +4955,7 @@
 		</Animation>
 		<Rotation>160</Rotation>
 		<Body w="32" back="0" />
-		<Glow size="1.1" strength="0.44">0x45FFBF</Glow>
+		<Glow size="0.9" strength="0.20">0x3FFFBE</Glow>
 	</Object>
 	<Object type="0xD9B1" id="Raised Shot: Skuld's Grave-Cross">
 		<Class>Projectile</Class>
@@ -5093,7 +4966,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>1301</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.42">0x5CFFC5</Glow>
+		<Glow size="0.9" strength="0.19">0x65FFC6</Glow>
 	</Object>
 	<Object type="0xD9B2" id="Raised Shot: Skuld's Sentence">
 		<Class>Projectile</Class>
@@ -5105,7 +4978,7 @@
 		</Animation>
 		<Rotation>160</Rotation>
 		<Body w="32" back="0" />
-		<Glow size="1.1" strength="0.44">0x52FFCA</Glow>
+		<Glow size="0.9" strength="0.20">0x51FFCD</Glow>
 	</Object>
 	<Object type="0xD9B3" id="Raised Shot: Starlight of Nut">
 		<Class>Projectile</Class>
@@ -5117,7 +4990,7 @@
 		</Animation>
 		<Rotation>160</Rotation>
 		<Body w="32" back="0" />
-		<Glow size="1.1" strength="0.44">0x54FFCA</Glow>
+		<Glow size="0.9" strength="0.20">0x4EFFCA</Glow>
 	</Object>
 	<Object type="0xD9B4" id="Raised Shot: Storm Surge">
 		<Class>Projectile</Class>
@@ -5128,7 +5001,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>1310</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.50">0x86FFCB</Glow>
+		<Glow size="0.9" strength="0.23">0x7AFFC9</Glow>
 	</Object>
 	<Object type="0xD9B5" id="Raised Shot: Stormspout">
 		<Class>Projectile</Class>
@@ -5140,7 +5013,7 @@
 		</Animation>
 		<Rotation>160</Rotation>
 		<Body w="32" back="0" />
-		<Glow size="1.1" strength="0.46">0x67FFC5</Glow>
+		<Glow size="0.9" strength="0.21">0x61FFC4</Glow>
 	</Object>
 	<Object type="0xD9B6" id="Raised Shot: Swung Lantern">
 		<Class>Projectile</Class>
@@ -5152,8 +5025,7 @@
 		</Animation>
 		<Rotation>160</Rotation>
 		<Body w="32" back="0" />
-		<Glow size="1.1" strength="0.60">0xC296FF</Glow>
-		<ParticleTrail intensity="0.16" lifetimeMS="380">0xC296FF</ParticleTrail>
+		<Glow size="0.9" strength="0.27">0xBD90FF</Glow>
 	</Object>
 	<Object type="0xD9B7" id="Raised Shot: Thessal's Trident">
 		<Class>Projectile</Class>
@@ -5164,8 +5036,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>1319</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.40">0xF6FFDA</Glow>
-		<ParticleTrail intensity="0.16" lifetimeMS="380">0xF6FFDA</ParticleTrail>
+		<Glow size="0.9" strength="0.18">0xF6FFDB</Glow>
 		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD9B8" id="Raised Shot: Thorn Burr">
@@ -5178,7 +5049,7 @@
 		</Animation>
 		<Rotation>160</Rotation>
 		<Body w="32" back="0" />
-		<Glow size="1.1" strength="0.30">0x6DFFD1</Glow>
+		<Glow size="0.9" strength="0.14">0x6FFFD3</Glow>
 	</Object>
 	<Object type="0xD9B9" id="Raised Shot: Thorn Shard">
 		<Class>Projectile</Class>
@@ -5189,7 +5060,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>1325</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.40">0x60FFD1</Glow>
+		<Glow size="0.9" strength="0.18">0x68FFD7</Glow>
 	</Object>
 	<Object type="0xD9BA" id="Raised Shot: Tide Coil">
 		<Class>Projectile</Class>
@@ -5201,7 +5072,7 @@
 		</Animation>
 		<Rotation>160</Rotation>
 		<Body w="32" back="0" />
-		<Glow size="1.1" strength="0.46">0x3FFFBB</Glow>
+		<Glow size="0.9" strength="0.21">0x3EFFBB</Glow>
 	</Object>
 	<Object type="0xD9BB" id="Raised Shot: Titan's Orb">
 		<Class>Projectile</Class>
@@ -5212,8 +5083,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>1331</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.58">0xCEFFEE</Glow>
-		<ParticleTrail intensity="0.16" lifetimeMS="380">0xCEFFEE</ParticleTrail>
+		<Glow size="0.9" strength="0.26">0xCCFFEE</Glow>
 	</Object>
 	<Object type="0xD9BC" id="Raised Shot: Titan's Spear">
 		<Class>Projectile</Class>
@@ -5224,7 +5094,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>1334</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.30">0xE0FFE9</Glow>
+		<Glow size="0.9" strength="0.14">0xE1FFE8</Glow>
 		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD9BD" id="Raised Shot: Twilight Star">
@@ -5237,7 +5107,7 @@
 		</Animation>
 		<Rotation>110</Rotation>
 		<Body w="32" back="0" />
-		<Glow size="1.1" strength="0.44">0x5DFFD9</Glow>
+		<Glow size="0.9" strength="0.20">0x58FFD9</Glow>
 	</Object>
 	<Object type="0xD9BE" id="Raised Shot: Twilight Ward">
 		<Class>Projectile</Class>
@@ -5248,7 +5118,7 @@
 			<Frame time="0.12"><Texture><File>elderShots48x48</File><Index>1340</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.56">0x9F5FFF</Glow>
+		<Glow size="0.9" strength="0.25">0x9E5EFF</Glow>
 	</Object>
 	<Object type="0xD9BF" id="Raised Shot: Twilight's End">
 		<Class>Projectile</Class>
@@ -5260,8 +5130,7 @@
 		</Animation>
 		<Rotation>160</Rotation>
 		<Body w="32" back="0" />
-		<Glow size="1.1" strength="0.56">0xA060FF</Glow>
-		<ParticleTrail intensity="0.16" lifetimeMS="380">0xA060FF</ParticleTrail>
+		<Glow size="0.9" strength="0.25">0xA161FF</Glow>
 	</Object>
 	<Object type="0xD9C0" id="Raised Shot: Unholy Cross">
 		<Class>Projectile</Class>
@@ -5272,7 +5141,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>1346</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.42">0x9C62FF</Glow>
+		<Glow size="0.9" strength="0.19">0xA066FF</Glow>
 	</Object>
 	<Object type="0xD9C1" id="Raised Shot: Unstable Rift">
 		<Class>Projectile</Class>
@@ -5284,8 +5153,7 @@
 		</Animation>
 		<Rotation>160</Rotation>
 		<Body w="32" back="0" />
-		<Glow size="1.1" strength="0.56">0x944DFF</Glow>
-		<ParticleTrail intensity="0.16" lifetimeMS="380">0x944DFF</ParticleTrail>
+		<Glow size="0.9" strength="0.25">0x9B55FF</Glow>
 	</Object>
 	<Object type="0xD9C2" id="Raised Shot: Verdant Seed">
 		<Class>Projectile</Class>
@@ -5296,8 +5164,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>1352</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.58">0x60FFC7</Glow>
-		<ParticleTrail intensity="0.16" lifetimeMS="380">0x60FFC7</ParticleTrail>
+		<Glow size="0.9" strength="0.26">0x73FFCC</Glow>
 	</Object>
 	<Object type="0xD9C3" id="Raised Shot: Void Barb">
 		<Class>Projectile</Class>
@@ -5309,7 +5176,7 @@
 		</Animation>
 		<Rotation>110</Rotation>
 		<Body w="32" back="0" />
-		<Glow size="1.1" strength="0.44">0xA15DFF</Glow>
+		<Glow size="0.9" strength="0.20">0x9F5AFF</Glow>
 	</Object>
 	<Object type="0xD9C4" id="Raised Shot: Void Beam">
 		<Class>Projectile</Class>
@@ -5320,7 +5187,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>1358</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.50">0xA466FF</Glow>
+		<Glow size="0.9" strength="0.23">0xA263FF</Glow>
 	</Object>
 	<Object type="0xD9C5" id="Raised Shot: Void Bolt">
 		<Class>Projectile</Class>
@@ -5331,8 +5198,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>1361</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.56">0x9951FF</Glow>
-		<ParticleTrail intensity="0.16" lifetimeMS="380">0x9951FF</ParticleTrail>
+		<Glow size="0.9" strength="0.25">0x9A54FF</Glow>
 	</Object>
 	<Object type="0xD9C6" id="Raised Shot: Void Caltrop">
 		<Class>Projectile</Class>
@@ -5344,7 +5210,7 @@
 		</Animation>
 		<Rotation>110</Rotation>
 		<Body w="32" back="0" />
-		<Glow size="1.1" strength="0.44">0xA86BFF</Glow>
+		<Glow size="0.9" strength="0.20">0xA668FF</Glow>
 	</Object>
 	<Object type="0xD9C7" id="Raised Shot: Void Coil">
 		<Class>Projectile</Class>
@@ -5356,7 +5222,7 @@
 		</Animation>
 		<Rotation>160</Rotation>
 		<Body w="32" back="0" />
-		<Glow size="1.1" strength="0.46">0x9F5AFF</Glow>
+		<Glow size="0.9" strength="0.21">0x9F5BFF</Glow>
 	</Object>
 	<Object type="0xD9C8" id="Raised Shot: Void Halo">
 		<Class>Projectile</Class>
@@ -5367,7 +5233,7 @@
 			<Frame time="0.12"><Texture><File>elderShots48x48</File><Index>1370</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.50">0x9347FF</Glow>
+		<Glow size="0.9" strength="0.23">0x9348FF</Glow>
 	</Object>
 	<Object type="0xD9C9" id="Raised Shot: Void Lance">
 		<Class>Projectile</Class>
@@ -5378,7 +5244,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>1373</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.30">0xA262FF</Glow>
+		<Glow size="0.9" strength="0.14">0xA464FF</Glow>
 		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD9CA" id="Raised Shot: Void Maw">
@@ -5391,8 +5257,7 @@
 		</Animation>
 		<Rotation>160</Rotation>
 		<Body w="32" back="0" />
-		<Glow size="1.1" strength="0.56">0x964CFF</Glow>
-		<ParticleTrail intensity="0.16" lifetimeMS="380">0x964CFF</ParticleTrail>
+		<Glow size="0.9" strength="0.25">0x974DFF</Glow>
 	</Object>
 	<Object type="0xD9CB" id="Raised Shot: Void Rupture">
 		<Class>Projectile</Class>
@@ -5403,8 +5268,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>1379</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.58">0xA566FF</Glow>
-		<ParticleTrail intensity="0.16" lifetimeMS="380">0xA566FF</ParticleTrail>
+		<Glow size="0.9" strength="0.26">0xA96CFF</Glow>
 	</Object>
 	<Object type="0xD9CC" id="Raised Shot: Void Splinter">
 		<Class>Projectile</Class>
@@ -5415,7 +5279,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>1382</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.40">0x964BFF</Glow>
+		<Glow size="0.9" strength="0.18">0x984EFF</Glow>
 	</Object>
 	<Object type="0xD9CD" id="Raised Shot: Void Swell">
 		<Class>Projectile</Class>
@@ -5426,7 +5290,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>1385</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.50">0xAB6DFF</Glow>
+		<Glow size="0.9" strength="0.23">0xAD71FF</Glow>
 	</Object>
 	<Object type="0xD9CE" id="Raised Shot: Void Tremor">
 		<Class>Projectile</Class>
@@ -5437,7 +5301,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>1388</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.50">0x9C55FF</Glow>
+		<Glow size="0.9" strength="0.23">0x9A53FF</Glow>
 	</Object>
 	<Object type="0xD9CF" id="Raised Shot: Void Wheelhead">
 		<Class>Projectile</Class>
@@ -5449,7 +5313,7 @@
 		</Animation>
 		<Rotation>160</Rotation>
 		<Body w="32" back="0" />
-		<Glow size="1.1" strength="0.30">0x964BFF</Glow>
+		<Glow size="0.9" strength="0.14">0x9346FF</Glow>
 	</Object>
 	<Object type="0xD9D0" id="Raised Shot: Wedding Rose">
 		<Class>Projectile</Class>
@@ -5460,7 +5324,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>1394</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.30">0x5CF6FF</Glow>
+		<Glow size="0.9" strength="0.14">0x69EAFF</Glow>
 	</Object>
 	<Object type="0xD9D1" id="Raised Shot: Wheel of Embers">
 		<Class>Projectile</Class>
@@ -5472,7 +5336,7 @@
 		</Animation>
 		<Rotation>160</Rotation>
 		<Body w="32" back="0" />
-		<Glow size="1.1" strength="0.46">0xAB70FF</Glow>
+		<Glow size="0.9" strength="0.21">0xAB70FF</Glow>
 	</Object>
 	<Object type="0xD9D2" id="Raised Shot: Widow's Venom">
 		<Class>Projectile</Class>
@@ -5483,7 +5347,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>1400</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.40">0x42FFBF</Glow>
+		<Glow size="0.9" strength="0.18">0x41FFC0</Glow>
 	</Object>
 	<Object type="0xD9D3" id="Raised Shot: Yellow Confetti">
 		<Class>Projectile</Class>
@@ -5495,6 +5359,6 @@
 		</Animation>
 		<Rotation>160</Rotation>
 		<Body w="32" back="0" />
-		<Glow size="1.1" strength="0.22">0xA0FFE3</Glow>
+		<Glow size="0.9" strength="0.10">0x91FFD3</Glow>
 	</Object>
 </Objects>

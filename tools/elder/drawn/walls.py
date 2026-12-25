@@ -1,6 +1,6 @@
 """The Elder dungeons' walls, 16 by 16 a side (tools/elder/tiles.py): a coping that catches the light, heavy
-courses in relief, a foot in shadow; and what each dungeon has put in them. Most of them stir: seams breathe,
-runes and coral pulse, something in the dark blinks. What hangs on a wall (torches, shelves, pictures) is
+courses in relief, a foot in shadow; and what each dungeon has put in them. They keep still but for a few: the
+Abyss's seams breathe, and what looks out of a hole blinks. What hangs on a wall (torches, shelves, pictures) is
 fittings.py's.
 
 WALLS: a wall's name -> (paint(seed, frame) -> (side, top), how many variants, its frames, and the time each
@@ -11,10 +11,11 @@ import numpy as np
 from PIL import Image
 
 from . import fittings as fit
-from .ground import BLACK, WHITE, Floor, c, mix, noise, roll
+from .ground import BLACK, WHITE, Floor, c, calm, mix, noise, roll
 
-PULSE = (0, 1, 2, 1)        # the brightness of each of a pulse's frames
+PULSE = (0, .5, 1, .5)      # the brightness of each of a pulse's frames
 yy, xx = np.mgrid[0:16, 0:16]
+SOFT = .3                   # how much of its contrast the stone gives up
 
 
 def lip(f, foot=True):
@@ -146,10 +147,12 @@ def _cap(colours, seed, k, gold, over):
         f.bake()
     if over:
         over(f, seed + k)
+    f.rgb = calm(f.rgb, SOFT)
     return f.image()
 
 
 def to_side(f):
+    f.rgb = calm(f.rgb, SOFT)
     return fit.Side(Image.fromarray(f.image()))
 
 
@@ -248,7 +251,7 @@ def runes(cols, *signs, glow=True):
                 if q != ".":
                     up = j == 0 or i >= len(r[j - 1]) or r[j - 1][i] == "."
                     b = (18, 14, 14) if q == "k" else mix(col, BLACK, .45 if up else .12)
-                    s.put(x0 + i, y0 + j, mix(b, mix(col, WHITE, .35), .28 * p if q != "k" else 0) if glow else b, .95)
+                    s.put(x0 + i, y0 + j, mix(b, mix(col, WHITE, .35), .28 * p if q != "k" else 0) if glow else b, .7)
     return put
 
 
@@ -290,34 +293,13 @@ def eyes(col, every=3, at=None):
     return put
 
 
-def wyrm(col, every=5):
-    """One scale that isn't: it opens, and looks."""
-    col = c(col)
-
-    def put(s, seed, f):
-        k = seed // 7
-        if k % every != 2:
-            return
-        s.box(3, 5, 12, 11, BLACK, .55)
-        if f % 4 == 3:
-            s.box(4, 8, 11, 8, (8, 6, 8)); s.box(4, 9, 11, 9, WHITE, .2)
-            return
-        for y, (a, b) in enumerate(((5, 10), (4, 11), (3, 12), (4, 11), (5, 10))):
-            for x in range(a, b + 1):
-                s.put(x, 6 + y, mix(col, WHITE, .4) if y < 2 and x < 8 else col if y < 4 else mix(col, BLACK, .35))
-        s.box(7, 6, 8, 10, (10, 4, 8)); s.put(6, 7, WHITE)
-        for x, y in ((2, 8), (13, 8), (5, 5), (10, 5), (5, 11), (10, 11)):
-            s.put(x, y, (8, 6, 8))
-    return put
-
-
 def anemones(cols):
     """Coral on the rock, its tips alight by turns."""
     cols = [c(q) for q in cols]
 
     def put(s, seed, f):
         k = seed // 7
-        for n, (x, y) in enumerate(fit.spots(seed, 3, 1, 11, 6)):
+        for n, (x, y) in enumerate(fit.spots(seed, 2, 1, 11, 6)):
             q = cols[(n + k) % len(cols)]
             sway = (0, 0, 1, 0)[(f + n) % 4]
             p = PULSE[(f + n) % 4]
@@ -344,7 +326,7 @@ def rime(s, seed, f):
 def soul_light(s, seed, f):
     """Between two boards, the light of something that went down with the ship."""
     k = seed // 7
-    if k % 2:
+    if k % 3:
         return
     x = 4 * (1 + k % 3)
     p = PULSE[f % 4]
@@ -354,7 +336,7 @@ def soul_light(s, seed, f):
 
 def niche(s, seed, f):
     """A skull in its hole in the wall."""
-    if seed // 7 % 4 != 1:
+    if seed // 7 % 8 != 1:
         return
     s.box(3, 4, 12, 12, (8, 9, 13)); s.box(4, 3, 11, 3, (8, 9, 13)); s.box(3, 12, 12, 12, WHITE, .25)
     s.art(4, 5, (".aaaaa.", "aaaaaab", "akkakkb", "aekaekb", "aaakaab", ".ababb.", ".b.b.b."), {"a": c("#cfc8b0"), "b": c("#8a826c"), "k": (14, 12, 16), "e": mix(c("#1c5c4c"), c("#8cffd0"), PULSE[f % 4] / 2)})
@@ -406,8 +388,8 @@ def coat(colours, amount):
 
 def embers(f, seed):
     """Fire in the joints round a capstone."""
-    m = ((xx == 0) | (yy == 0)) & (noise(16, 16, 4, seed + 5) > .48)
-    f.shine(m, c("#f07c20"), c("#b83410"), 2.6, .45)
+    m = ((xx == 0) | (yy == 0)) & (noise(16, 16, 4, seed + 5) > .62)
+    f.shine(m, c("#b04c18"), c("#7c2810"), 2, .4)
 
 
 GREEN, SICK, WEED, BRIAR = ("#3f6e2e", "#183014", "#8cb850"), ("#33644e", "#122a20", "#6cac88"), ("#2c7c6c", "#0f3434", "#6cd0ac"), ("#5c3458", "#24122a", "#a4608c")
@@ -415,8 +397,6 @@ _brown, _brownm = cap(JADE), cap(JADE, 4, None, coat(GREEN, .5))
 _grey, _greym = cap(CRYPT), cap(CRYPT, 4, None, coat(SICK, .45))
 _ship, _night = cap(SHIP), cap(NIGHT, 3, None)
 FLAT = {k: cap(v, 3, GILT) for k, v in DRAKES.items()}
-
-SLOW = .34          # seconds a frame of a pulse is up
 
 
 def _on_ship(*over, n=1, frames=1, time=None):
@@ -429,26 +409,26 @@ def _on_brick(*over, n=1, frames=1, time=None, soft=None):
 
 WALLS = {
     "Tomb Wall": (made(brick, SANDS, cap(SANDS, 5, None), runes(("#2c6c8c", "#a83c24", "#3c2814", "#2c7c5c"), *GLYPHS, glow=False)), 12, 1, None),
-    "Brown Wall": (made(brick, JADE, _brownm, eyes("#c8f048", 5), soft=[hang(GREEN)]), 5, 4, .8), "Brown Wall Drawing": (made(brick, JADE, _brown, runes(("#78d8a0", "#e0c048", "#58b48c"), *SERPENTS)), 6, 4, SLOW), "Brown Wall Holes": (made(brick, JADE, _brown, fit.holes, eyes("#e8f848", 1)), 6, 4, .7),
-    "Brown Wall Candles Light": (made(brick, JADE, _brown, fit.candles()), 1, 3, None), "Destructible Brown Wall": (made(brick, JADE, _brown, soft=[fissure("#c8f080", "#5c9c3c")]), 1, 4, SLOW),
-    "Grey Wall": (made(brick, CRYPT, _greym, niche, soft=[hang(SICK, 4)]), 4, 4, SLOW), "Grey Wall Candle": (made(brick, CRYPT, _grey, fit.candles(fit.GLIMMER)), 1, 3, None), "Grey Wall Crack": (made(brick, CRYPT, _grey, soft=[fissure("#a4ffd8", "#2c9c80", .5)]), 6, 4, SLOW),
-    "Red Wall": (made(rock, HELL, cap(HELL, 6, None, embers), eyes("#ff5c28", 7), soft=[seams("#ffc048", "#d83c0c")]), 6, 4, SLOW), "Red Torch Wall": (made(rock, HELL, cap(HELL, 6), fit.torch()), 1, 3, None),
-    "LH Cult Wall": (made(brick, ALTAR, cap(ALTAR), runes(("#d0203c",), *CULT)), 4, 4, SLOW), "LH Main Wall": (made(brick, MARBLE, cap(MARBLE, 3, GILT), band("#d8a43c", "#2c2c40", "#5cb4f0")), 3, 4, SLOW),
-    "Ocean Wall": (made(rock, SEA, cap(SEA), anemones(("#f07868", "#d890e8", "#f0c464"))), 5, 4, .42), "Ocean Wall2": (made(rock, SEA, cap(SEA, 4, None, coat(WEED, .5)), eyes("#6cfce0", 4), soft=[hang(WEED, 7)]), 4, 4, .8), "Cave Wall": (made(rock, CAVE, cap(CAVE), soft=[hang(("#5a7048", "#222e1c", "#94a86c"), 4)]), 1, 1, None),
-    "Ice Destructible Wall": (made(rock, FROST, cap(tri("#a4d0ec", "#5c94c0", "#f0faff")), rime), 1, 4, .22),
+    "Brown Wall": (made(brick, JADE, _brownm, soft=[hang(GREEN)]), 5, 1, None), "Brown Wall Drawing": (made(brick, JADE, _brown, runes(("#78d8a0", "#e0c048", "#58b48c"), *SERPENTS)), 6, 1, None), "Brown Wall Holes": (made(brick, JADE, _brown, fit.holes, eyes("#d8e048", 3)), 6, 4, .9),
+    "Brown Wall Candles Light": (made(brick, JADE, _brown, fit.candles()), 1, 3, None), "Destructible Brown Wall": (made(brick, JADE, _brown, soft=[fissure("#c8f080", "#5c9c3c")]), 1, 1, None),
+    "Grey Wall": (made(brick, CRYPT, _greym, niche, soft=[hang(SICK, 4)]), 8, 1, None), "Grey Wall Candle": (made(brick, CRYPT, _grey, fit.candles(fit.GLIMMER)), 1, 3, None), "Grey Wall Crack": (made(brick, CRYPT, _grey, soft=[fissure("#a4ffd8", "#2c9c80", .3)]), 6, 1, None),
+    "Red Wall": (made(rock, HELL, cap(HELL, 6, None, embers), soft=[seams("#f49838", "#c8380c", .4)]), 6, 4, .5), "Red Torch Wall": (made(rock, HELL, cap(HELL, 6), fit.torch()), 1, 3, None),
+    "LH Cult Wall": (made(brick, ALTAR, cap(ALTAR), runes(("#d0203c",), *CULT)), 4, 1, None), "LH Main Wall": (made(brick, MARBLE, cap(MARBLE, 3, GILT), band("#d8a43c", "#2c2c40", "#5cb4f0")), 3, 1, None),
+    "Ocean Wall": (made(rock, SEA, cap(SEA), anemones(("#f07868", "#d890e8", "#f0c464"))), 5, 1, None), "Ocean Wall2": (made(rock, SEA, cap(SEA, 4, None, coat(WEED, .4)), soft=[hang(WEED, 5)]), 4, 1, None), "Cave Wall": (made(rock, CAVE, cap(CAVE), soft=[hang(("#5a7048", "#222e1c", "#94a86c"), 4)]), 1, 1, None),
+    "Ice Destructible Wall": (made(rock, FROST, cap(tri("#a4d0ec", "#5c94c0", "#f0faff")), rime), 1, 1, None),
     "Wooden Wall": (made(boards, WOOD, cap(WOOD)), 4, 1, None), "Wooden Wall Torch Tutorial": (made(boards, WOOD, cap(WOOD), fit.torch()), 1, 3, None),
-    "shtrs Shattered Walls": (made(brick, WARD, cap(WARD, 4, None, coat(GREEN, .3)), runes(("#7ca8ff",), *WARDS), soft=[hang(GREEN, 3), fissure("#b4d4ff", "#4868d0", .4)]), 6, 4, SLOW), "shtrs Dirt Wall Destructible": (made(rock, EARTH, cap(EARTH), soft=[fissure("#ffd890", "#a06c30", 0)]), 1, 1, None),
-    "GhostShip Wall": _on_ship(soul_light, n=6, frames=4, time=SLOW), "GhostShip Panel": _on_ship(fit.carved(c("#0a1c1c"), ("########", "#......#", "#......#", "#......#", "#......#", "########"))), "GhostShip Window": _on_ship(fit.window(c("#b08c40"), c("#1c7480"), None, c("#2c98a0")), frames=2, time=.9),
+    "shtrs Shattered Walls": (made(brick, WARD, cap(WARD, 4, None, coat(GREEN, .3)), runes(("#7ca8ff",), *WARDS), soft=[hang(GREEN, 3), fissure("#b4d4ff", "#4868d0", .2)]), 6, 1, None), "shtrs Dirt Wall Destructible": (made(rock, EARTH, cap(EARTH), soft=[fissure("#ffd890", "#a06c30", 0)]), 1, 1, None),
+    "GhostShip Wall": _on_ship(soul_light, n=6), "GhostShip Panel": _on_ship(fit.carved(c("#0a1c1c"), ("########", "#......#", "#......#", "#......#", "#......#", "########"))), "GhostShip Window": _on_ship(fit.window(c("#b08c40"), c("#1c7480"), None, c("#2c98a0")), frames=2, time=.9),
     "GhostShip Brig": _on_ship(fit.bars(c("#8494a0")), eyes("#6cffd8", 2, (7, 8)), n=2, frames=4, time=.7), "GhostShip Column": _on_ship(fit.pillar(c("#649490"), c("#b08c40"))),
     "GhostShip Map 1": _on_ship(fit.MAPS[0]), "GhostShip Map 2": _on_ship(fit.MAPS[1]), "GhostShip Bookshelf Lf": _on_ship(fit.shelf((c("#1a2c2c"), c("#4c746c")), fit.WAX)), "GhostShip Bookshelf Rt": _on_ship(fit.shelf((c("#1a2c2c"), c("#4c746c")), fit.WAX[::-1])),
-    "Gothic Bricks": _on_brick(eyes("#ff4058", 6), n=6, frames=4, time=.8, soft=[hang(BRIAR, 3)]), "Gothic Arch": _on_brick(fit.arch(c("#6c6494")), eyes("#ff4058", 2, (7, 9)), n=4, frames=4, time=.8), "Gothic Pillar": _on_brick(fit.pillar(c("#7c749c"), c("#b08c44")), n=2),
+    "Gothic Bricks": _on_brick(n=6, soft=[hang(BRIAR, 3)]), "Gothic Arch": _on_brick(fit.arch(c("#6c6494")), eyes("#d83c50", 4, (7, 9)), n=4, frames=4, time=.8), "Gothic Pillar": _on_brick(fit.pillar(c("#7c749c"), c("#b08c44")), n=2),
     "Gothic Window 1": _on_brick(fit.window(c("#7c749c"), c("#181c48"), c("#f4f0d8"), c("#b4c0ff")), frames=2), "Gothic Bookshelf": _on_brick(fit.shelf((c("#38222a"), c("#7c4c38")), fit.WAX), n=4),
     "Gothic Portrait": _on_brick(fit.PORTRAITS, n=2, frames=4, time=.8), "Gothic Landscape Lf": _on_brick(fit.LANDSCAPE[0]), "Gothic Landscape Rt": _on_brick(fit.LANDSCAPE[1]),
     "Dragon Wall Gold": (made(lambda q, s: hide(q, s, c("#f4d070")), tri("#a47424", "#3c2608", "#f0c850"), cap(tri("#8c6420", "#2c1c08", "#d8a840"), 3, c("#f0d078"))), 4, 1, None),
-    "LOD White Wall": (made(lambda q, s: hide(q, s, GILT), tri("#9c9484", "#3c362c", "#ece4d0"), cap(tri("#7c7466", "#2c2820", "#bcb4a0"), 3, GILT), wyrm("#d84c3c")), 5, 4, .9),
+    "LOD White Wall": (made(lambda q, s: hide(q, s, GILT), tri("#9c9484", "#3c362c", "#ece4d0"), cap(tri("#7c7466", "#2c2820", "#bcb4a0"), 3, GILT)), 4, 1, None),
 }
 for _k, _p in DRAKES.items():
-    _w = (made(lambda q, s: hide(q, s, GILT), _p, FLAT[_k], wyrm({"Black": "#f05cc8", "Blue": "#fcd048", "Green": "#fc9c30", "Red": "#fcdc50"}[_k])), 5, 4, .9)
+    _w = (made(lambda q, s: hide(q, s, GILT), _p, FLAT[_k]), 4, 1, None)
     WALLS["LOD %s Wall" % _k] = WALLS["Dragon Wall " + _k.replace("Black", "Purple")] = _w
 for _k in ("", " 2", " 3", " 4", " 5"):
-    WALLS["shtrs Wooden Gate" + _k] = (made(boards, DOOR, cap(DOOR), runes(("#7ca8ff",), (".####.", "#k..k#", "#....#", ".#..#.", "..##.."))), 1, 4, SLOW)
+    WALLS["shtrs Wooden Gate" + _k] = (made(boards, DOOR, cap(DOOR), runes(("#7ca8ff",), (".####.", "#k..k#", "#....#", ".#..#.", "..##.."))), 1, 1, None)

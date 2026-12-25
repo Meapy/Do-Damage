@@ -29,8 +29,7 @@
 			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>2</Index></Texture></Frame>
 		</Animation>
 		<Body w="32" back="8" />
-		<Glow size="1.1" strength="0.50">0x45FFBF</Glow>
-		<ParticleTrail intensity="0.16" lifetimeMS="380">0x45FFBF</ParticleTrail>
+		<Glow size="0.9" strength="0.23">0x45FFBD</Glow>
 	</Object>
 	<Object type="0x8C02" id="Necromantic Ritual Soul">
 		<Class>GameObject</Class>

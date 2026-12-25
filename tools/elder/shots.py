@@ -150,14 +150,12 @@ def soul_look():
 
 def extras(look, img):
     """What the client does with a shot besides drawing it: how much of its picture is the shot, the light it
-    throws on the floor, and for what burns the sparks it leaves."""
+    throws on the floor."""
     from elder.drawn.charge import BACK, SHOT, light_of
     colour = "0x%02X%02X%02X" % light_of(img)
     out = ['\t\t<Body w="%d" back="%d" />' % (SHOT, 0 if look.spin else BACK)]
     if look.light:
-        out.append('\t\t<Glow size="1.1" strength="%.2f">%s</Glow>' % (look.light, colour))
-    if look.sparks:
-        out.append('\t\t<ParticleTrail intensity="0.16" lifetimeMS="380">%s</ParticleTrail>' % colour)
+        out.append('\t\t<Glow size="0.9" strength="%.2f">%s</Glow>' % (look.light * .45, colour))
     return out
 
 

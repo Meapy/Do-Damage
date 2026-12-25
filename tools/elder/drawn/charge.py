@@ -16,6 +16,9 @@ from PIL import Image, ImageDraw
 from scipy import ndimage
 
 W, SHOT, BACK = 48, 32, 8
+# how far a wake reaches back and to the sides, and how far what stands off a turning shot does, of what's drawn:
+# full wakes were too much with a room full of shots
+REACH, SPREAD, ROUND = .55, .8, .88
 TAU = math.tau
 
 
@@ -37,13 +40,17 @@ WHITE = (255, 255, 255)
 class Air:
     """A layer of solid pixels."""
 
-    def __init__(self):
+    def __init__(self, middle=None, sx=1.0, sy=1.0):
         self.a = np.zeros((W, W, 4), np.uint8)
+        self.middle, self.sx, self.sy = middle, sx, sy
 
     def mask(self, m, c):
         self.a[m] = tuple(int(v) for v in c[:3]) + (255,)
 
     def poly(self, pts, c):
+        if self.middle:         # drawn in towards the shot
+            mx, my = self.middle
+            pts = [(mx + (x - mx) * self.sx, my + (y - my) * self.sy) for x, y in pts]
         big = Image.new("L", (W * 4, W * 4))
         ImageDraw.Draw(big).polygon([(x * 4, y * 4) for x, y in pts], fill=255)
         self.mask(np.array(big.resize((W, W), Image.BOX)) > 118, c)
@@ -130,8 +137,8 @@ def lines(air, f, m, mat, big=1.0):
 
 
 def echo(air, f, m, mat, big=1.0):
-    """The same cut, a moment ago and a moment before that."""
-    for d, c in ((13 + (f == 1), mat[1]), (9 + (f == 2), mix(mat[1], mat[2], .6)), (5, mat[2])):
+    """The same cut, a moment ago."""
+    for d, c in ((7 + (f == 1), mat[1]), (4, mix(mat[1], mat[2], .6))):
         s = np.zeros_like(m)
         s[:, :-d] = m[:, d:]
         grown = ndimage.binary_erosion(s, np.ones((2, 1))) if d > 6 else s
@@ -157,8 +164,8 @@ def whirl(air, f, m, mat, big=1.0):
     pts = tips(m)
     # (short and thin between close points, so a star stays a star)
     many = len(pts) > 3
-    sweep = min(1.25, TAU / len(pts) * (.62 if many else .82))
-    for c, q, w in ((mat[1], 1.0, 4.6 if many else 7.4), (mat[2], .84, 3.3 if many else 5.4), (mat[3], .64, 2.1 if many else 3.4), (mat[4], .4, 1.1 if many else 1.5)):
+    sweep = min(.8, TAU / len(pts) * (.42 if many else .5))
+    for c, q, w in ((mat[1], 1.0, 3.2 if many else 4.6), (mat[2], .7, 1.8 if many else 2.6)):
         for k, (a, r) in enumerate(pts):
             r += .8
             ln = sweep * q * (1 + .12 * math.sin(f * TAU / 3 + k * 2))
@@ -253,7 +260,7 @@ def rgb(s):
     return tuple(int(s[i:i + 2], 16) for i in (1, 3, 5))
 
 
-def bits(air, f, kind, salt, spin, n=6):
+def bits(air, f, kind, salt, spin, n=2):
     shapes, cols = BIT[kind]
     key = dict(zip("abc", map(rgb, cols)))
     for k in range(n):
@@ -274,18 +281,18 @@ def bits(air, f, kind, salt, spin, n=6):
 # ------------------------------------------------------------------------------------------------
 # putting one together
 
-# a form's wake, whether it has a hot rim, how strong its light is, whether it leaves sparks
+# a form's wake, whether it has a hot rim, how strong its light is
 HOW = {
-    "fireball": (fire, 2, .62, True), "skullshot": (fire, 1, .5, True), "ghostly": (fire, 1, .5, True), "lantern": (blaze, 1, .6, True), "masks": (fire, 1, .5, True), "cross": (fire, 1, .42, False),
-    "orb": (comet, 2, .58, True), "bolt": (comet, 1, .56, True), "drop": (spray, 1, .4, False), "tentacle": (spray, 0, .24, False), "fang": (spray, 0, .26, False), "bat": (spray, 0, .34, False),
-    "shard": (comet, 0, .4, False), "arrow": (lines, 0, .22, False), "lance": (lines, 0, .3, False), "dagger": (lines, 0, .28, False), "trident": (lines, 0, .4, True), "feather": (lines, 0, .3, False),
-    "coffin": (lines, 0, .16, False), "shield": (lines, 0, .3, False), "coin": (lines, 0, .4, True), "cocktail": (spray, 0, .3, False), "rose": (lines, 0, .3, False), "spade": (lines, 0, .16, False),
-    "slash": (echo, 0, .42, False), "claw": (echo, 0, .3, False), "wave": (ripple, 1, .5, False), "sabre_slash": (echo, 0, .34, False), "pincer": (lines, 0, .2, False),
-    "star": (whirl, 0, .44, False), "boomerang": (whirl, 0, .34, False), "glaive": (whirl, 0, .42, False), "spinner": (whirl, 0, .3, False), "spiral": (whirl, 0, .46, False), "exx": (whirl, 0, .44, False),
-    "ankh": (whirl, 0, .36, False), "bone": (whirl, 0, .2, False), "ships_wheel": (whirl, 0, .3, False), "maelstrom": (whirl, 0, .44, False), "sun": (blaze, 0, .6, True), "confetti": (none, 0, .22, False),
-    "boulder": (dust, 0, 0, False), "lump": (dust, 0, .3, False), "coconut": (dust, 0, 0, False), "beachball": (none, 0, .2, False), "bubble": (none, 0, .3, False), "web": (none, 0, .2, False),
-    "page": (rays, 1, .56, False), "ring": (none, 1, .5, False), "orbit": (blaze, 1, .56, True), "cloud": (none, 1, .3, False), "lightning": (arcs, 1, .66, True), "beam": (none, 0, .5, False),
-    "cannonball": (fire, 0, .3, True), "piano_note": (lines, 0, .3, False), "rocket": (fire, 0, .5, True), "feathered": (lines, 0, .3, False), "scarab_shot": (lines, 0, .3, False),
+    "fireball": (fire, 2, .62), "skullshot": (fire, 1, .5), "ghostly": (fire, 1, .5), "lantern": (blaze, 1, .6), "masks": (fire, 1, .5), "cross": (fire, 1, .42),
+    "orb": (comet, 2, .58), "bolt": (comet, 1, .56), "drop": (spray, 1, .4), "tentacle": (spray, 0, .24), "fang": (spray, 0, .26), "bat": (spray, 0, .34),
+    "shard": (comet, 0, .4), "arrow": (lines, 0, .22), "lance": (lines, 0, .3), "dagger": (lines, 0, .28), "trident": (lines, 0, .4), "feather": (lines, 0, .3),
+    "coffin": (lines, 0, .16), "shield": (lines, 0, .3), "coin": (lines, 0, .4), "cocktail": (spray, 0, .3), "rose": (lines, 0, .3), "spade": (lines, 0, .16),
+    "slash": (echo, 0, .42), "claw": (echo, 0, .3), "wave": (ripple, 1, .5), "sabre_slash": (echo, 0, .34), "pincer": (lines, 0, .2),
+    "star": (whirl, 0, .44), "boomerang": (whirl, 0, .34), "glaive": (whirl, 0, .42), "spinner": (whirl, 0, .3), "spiral": (whirl, 0, .46), "exx": (whirl, 0, .44),
+    "ankh": (whirl, 0, .36), "bone": (whirl, 0, .2), "ships_wheel": (whirl, 0, .3), "maelstrom": (whirl, 0, .44), "sun": (blaze, 0, .6), "confetti": (none, 0, .22),
+    "boulder": (dust, 0, 0), "lump": (dust, 0, .3), "coconut": (dust, 0, 0), "beachball": (none, 0, .2), "bubble": (none, 0, .3), "web": (none, 0, .2),
+    "page": (rays, 1, .56), "ring": (none, 1, .5), "orbit": (blaze, 1, .56), "cloud": (none, 1, .3), "lightning": (arcs, 1, .66), "beam": (none, 0, .5),
+    "cannonball": (fire, 0, .3), "piano_note": (lines, 0, .3), "rocket": (fire, 0, .5), "feathered": (lines, 0, .3), "scarab_shot": (lines, 0, .3),
 }
 # what flies off in each dungeon, and what flies off what's made of fire, ice and the like wherever it is
 BITS = {"pirate": "smoke", "spider": "drip", "jungle": "leaf", "snake": "drip", "undead": "wisp", "sprite": "star", "abyss": "ember", "manor": "blood", "beach": "paper", "locker": "soul", "trench": "bubble",
@@ -297,7 +304,7 @@ OWN = {"FIRE": "ember", "EMBER": "ember", "FROST": "flake", "TOXIC": "drip", "BL
 class Look:
     def __init__(self, form, mat, kind, spin, salt):
         self.form, self.mat, self.kind, self.spin, self.salt = form, mat, kind, spin, salt
-        self.wake, self.rim, self.light, self.sparks = HOW[form]
+        self.wake, self.rim, self.light = HOW[form]
 
 
 def seen(body):
@@ -328,20 +335,9 @@ def rim(body, m, mat, f, n):
     return out
 
 
-def hotter(img):
-    """The lights of a light, lighter."""
-    a = np.array(img).astype(float)
-    lum = (a[..., :3] @ (.3, .59, .11)) / 255
-    k = np.clip((lum - .5) * 1.1, 0, .5)[..., None]
-    a[..., :3] = a[..., :3] * (1 - k) + 255 * k
-    return Image.fromarray(a.astype("uint8"), "RGBA")
-
-
 def charge(body, f, look):
     body = body.convert("RGBA")
     x0 = 8 if look.spin else 8 + BACK
-    if look.rim:
-        body = hotter(body)
     if look.form == "beam":
         # edge to edge, the row of them unbroken; its light licks off both sides
         full = Image.new("RGBA", (W, W))
@@ -349,16 +345,11 @@ def charge(body, f, look):
             full.paste(body, (x, 8))
         air = Air()
         mat = look.mat
-        # its light swelling and sinking along it, and threads of it winding round
+        # its light swelling and sinking along it
         xs = np.arange(-2, W + 3)
-        for c, q in ((mat[1], 6.4), (mat[2], 4.2), (mat[4], 1.9)):
-            edge = 7 + q * (.72 + .28 * np.sin((xs + f * 5.34) * TAU / 16) * np.sin((xs - f * 16) * TAU / 48 + 1))
+        for c, q in ((mat[1], 4), (mat[2], 2.4)):
+            edge = 8 + q * (.72 + .28 * np.sin((xs + f * 5.34) * TAU / 16) * np.sin((xs - f * 16) * TAU / 48 + 1))
             air.poly([(x, 24 - e) for x, e in zip(xs, edge)] + [(x, 24 + e) for x, e in zip(xs[::-1], edge[::-1])], c)
-        for w in (0, math.pi):
-            y = 24 + 14.6 * np.sin((xs - f * 8) * TAU / 24 + w)
-            for i in range(len(xs) - 1):
-                if abs(y[i] - 24) > 7:
-                    air.poly([(xs[i], y[i] - 1), (xs[i + 1], y[i + 1] - 1), (xs[i + 1], y[i + 1] + .8), (xs[i], y[i] + .8)], mat[4] if i % 5 else WHITE)
         full2 = Image.fromarray(air.a, "RGBA")
         full2.alpha_composite(full)
         return full2
@@ -367,22 +358,18 @@ def charge(body, f, look):
     a = np.array(pic)
     m = a[..., 3] > 0
     air = Air()
+    if look.wake in (blaze, rays, dust):
+        air = Air((24, 24), ROUND, ROUND)
+    elif look.wake is not whirl:
+        air = Air((32, 24), REACH, SPREAD)
     look.wake(air, f, m, look.mat)
     if look.kind:
         bits(air, f, look.kind, look.salt, look.spin or look.wake in (rays, none, blaze, dust, whirl))
     if look.rim:
-        e = rim(pic, m, look.mat, f, look.rim)
+        e = rim(pic, m, look.mat, f, 1)
         on = e[..., 3] > 0
         air.a[on] = e[on]
     air.a[m] = a[m]
-    # the point of a blade catches the light
-    if look.wake in (lines, echo) and f == 1 or look.wake is whirl and f == 0:
-        lum = (a[..., :3] @ (.3, .59, .11)) * m
-        lum = lum + (np.arange(W)[None, :] * 1.2 if not look.spin else 0) * (lum > 0)
-        y, x = np.unravel_index(int(lum.argmax()), lum.shape)
-        for d in range(-3, 4):
-            air.px(x + d, y, WHITE if abs(d) < 3 else look.mat[4])
-            air.px(x, y + d, WHITE if abs(d) < 3 else look.mat[4])
     return Image.fromarray(air.a, "RGBA")
 
 
