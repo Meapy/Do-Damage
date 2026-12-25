@@ -3862,16 +3862,6 @@
    "dir": "right"
   },
   {
-   "name": "elderGreater80x80",
-   "file": "kabam/rotmg/assets/custom/images/ElderGreater80x80.png",
-   "mask": null,
-   "w": 80,
-   "h": 80,
-   "sheet_w": 560,
-   "sheet_h": 80,
-   "dir": "right"
-  },
-  {
    "name": "realm2Chars48x48",
    "file": "kabam/rotmg/assets/custom/images/Realm2Chars48x48.png",
    "mask": null,

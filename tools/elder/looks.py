@@ -18,6 +18,7 @@ import os
 import re
 import sys
 from concurrent.futures import ProcessPoolExecutor
+from zlib import crc32
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
@@ -141,7 +142,7 @@ def paint(job):
         own = im.crop((index % cols * w, index // cols * h, index % cols * w + w, index // cols * h + h))
     frames = []
     for p, src in enumerate(lift.poses(own) if kind == "walk" else [own]):
-        f = lift.Frame(src, p, dead, alt, who == "dark")
+        f = lift.Frame(src, p, dead, alt, who == "dark", salt=crc32(who.encode()) % 9973)
         getattr(painters, who)(f)
         if dead and who not in ("dark", "void_still", "light", "skuld_fading"):
             f.cracks(5, seed=len(who))

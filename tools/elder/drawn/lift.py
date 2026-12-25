@@ -1,4 +1,4 @@
-"""The Elder bosses' pictures, made from the bosses' own 16x16 ones: each pose is brought to twice the
+"""The Elder bosses' and monsters' pictures, made from their own 16x16 and 8x8 ones: each pose is brought to twice the
 detail with its shape and colours kept (`finer`, `lit`), then given what makes it an Elder's (drawn/bosses.py)
 through a `Frame`: light in its eyes, fire at its back, a bigger strike. A cell is 48x48 with the boss, 32x32,
 standing at the middle of its foot; a strike's is twice as wide."""
@@ -125,22 +125,30 @@ class Frame:
     goes `back`, behind the body, or `front`. Colours are looked up in the boss's own picture (`pts`), so a
     light stays on its eyes however it moves. A ramp runs from its hottest colour out."""
 
-    def __init__(self, src, p=0, dead=False, alt=0, dark=False):
+    def __init__(self, src, p=0, dead=False, alt=0, dark=False, salt=0):
         self.src, self.p, self.dead, self.alt = src, p, dead, alt
-        body = finer(src) if dark else lit(finer(src))
+        body = self.bent(finer(src))
+        body = body if dark else lit(body)
         self.w = CELL * (src.width // 16)
         self.body = Image.new("RGBA", (self.w, CELL), CLEAR)
         self.body.paste(grave(body) if dead and not dark else body, (OX, OY))
         self.back = Image.new("RGBA", (self.w, CELL), CLEAR)
         self.front = Image.new("RGBA", (self.w, CELL), CLEAR)
         self.found = {}
-        self.salt = 0               # its own, so no two bosses' sparks lie alike
+        self.salt = salt            # its own, so no two bosses' sparks lie alike
         s = src.load()
         for y in range(16):
             for x in range(src.width):
                 if s[x, y][3]:
-                    self.salt += y * (s[x, y][0] + 3 * s[x, y][2]) if p == 0 else 0
                     self.found.setdefault("#%02x%02x%02x" % s[x, y][:3], []).append((x, y))
+
+    def bent(self, im):
+        """The finer picture, moved for its pose: a boss has one of its own for each."""
+        return im
+
+    def at(self, x, y):
+        """Where a pixel of the picture it's made from is in the cell."""
+        return OX + 2 * x, OY + 2 * y
 
     @property
     def strike(self):
@@ -195,15 +203,16 @@ class Frame:
                 if d <= r:
                     self.tint(x + i, y + j, c, t * (1 - d / (r + 1)))
 
-    def eyes(self, *hexes, ramp=FIRE, tol=10, trail=0, light=.42):
+    def eyes(self, *hexes, ramp=FIRE, tol=10, trail=0, light=.42, r=4):
         """Its eyes alight: white hot at their middles, their light on the face about them; `trail`
         draws it off behind them."""
         ramp = self.ramp(ramp)
         spots = self.pts(*hexes, tol=tol)
         for x, y in spots:
-            self.pool(OX + 2 * x + .5, OY + 2 * y + .5, 4, ramp[2], light)
+            cx, cy = self.at(x, y)
+            self.pool(cx + .5, cy + .5, r, ramp[2], light)
         for x, y in spots:
-            cx, cy = OX + 2 * x, OY + 2 * y
+            cx, cy = self.at(x, y)
             for i, j, c in ((0, 0, 0), (1, 0, 1), (0, 1, 1), (1, 1, 2)):
                 self.px(cx + i, cy + j, ramp[c])
             for k in range(trail):
@@ -214,12 +223,14 @@ class Frame:
         ramp = self.ramp(ramp)
         spots = self.pts(*hexes, tol=tol)
         for x, y in spots:
-            self.pool(OX + 2 * x + .5, OY + 2 * y + .5, r, ramp[2], light)
+            cx, cy = self.at(x, y)
+            self.pool(cx + .5, cy + .5, r, ramp[2], light)
         for x, y in spots:
+            cx, cy = self.at(x, y)
             for i, j, c in ((0, 0, 1), (1, 0, 1), (0, 1, 2), (1, 1, 2)):
-                self.px(OX + 2 * x + i, OY + 2 * y + j, ramp[c])
+                self.px(cx + i, cy + j, ramp[c])
             if (x - 1, y) not in spots and (x, y - 1) not in spots:
-                self.px(OX + 2 * x, OY + 2 * y, ramp[0])
+                self.px(cx, cy, ramp[0])
 
     def spark(self, x, y, s, ramp, on="front"):
         """A four-pointed glint."""
@@ -338,14 +349,14 @@ class Frame:
                 if d <= edge:
                     self.px(x + i, y + j, ramp[min(4, int(d / edge * (2.4 + d / r * 2.2)))], on)
 
-    def breath(self, x, y, length, w0, w1, ramp, seed=1, tilt=0.0, on="front"):
+    def breath(self, x, y, length, w0, w1, ramp, seed=1, tilt=0.0, on="front", taper=.8):
         """Fire (or what it breathes) out of its mouth to the right, wider and more broken as it goes."""
         ramp = self.ramp(ramp)
         rnd = random.Random(seed)
         ph = [rnd.uniform(0, 6.3) for _ in range(4)]
         for i in range(int(length)):
             t = i / length
-            half = (w0 + (w1 - w0) * t ** .8) / 2 * (1 if t < .8 else math.sqrt(max(0, 1 - ((t - .8) / .2) ** 2)))
+            half = (w0 + (w1 - w0) * t ** .8) / 2 * (1 if t < taper else math.sqrt(max(0, 1 - ((t - taper) / (1 - taper)) ** 2)))
             cy = y + tilt * i
             up = half * (1 + .3 * math.sin(i * .7 + ph[0]) * t + .18 * math.sin(i * 1.7 + ph[1]) * t)
             dn = half * (1 + .3 * math.sin(i * .6 + ph[2]) * t + .18 * math.sin(i * 1.5 + ph[3]) * t)

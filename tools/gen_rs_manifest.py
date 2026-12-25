@@ -286,7 +286,6 @@ RS_ONLY_CHARS = [
     # and the dungeons' smaller monsters (tools/elder/monsters.py)
     ("elderMonsters48x48", "kabam/rotmg/assets/custom/images/ElderMonsters48x48.png", 48, 48, 336, 48, "right"),
     ("elderMonsters2x48x48", "kabam/rotmg/assets/custom/images/ElderMonsters2x48x48.png", 48, 48, 336, 48, "right"),
-    ("elderGreater80x80", "kabam/rotmg/assets/custom/images/ElderGreater80x80.png", 80, 80, 560, 80, "right"),
     # Realm 2's monsters and quest monsters (tools/build_realm2.py)
     ("realm2Chars48x48", "kabam/rotmg/assets/custom/images/Realm2Chars48x48.png", 48, 48, 336, 48, "right"),
     ("realm2Chars80x80", "kabam/rotmg/assets/custom/images/Realm2Chars80x80.png", 80, 80, 560, 80, "right"),

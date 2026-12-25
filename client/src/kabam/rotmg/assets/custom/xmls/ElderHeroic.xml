@@ -5,16 +5,16 @@
 		<Group>Lair Constructs</Group>
 		<Enemy />
 		<Class>Character</Class>
-		<AnimatedTexture><File>elderMonsters48x48</File><Index>0x44</Index></AnimatedTexture>
-		<Detail>2.727</Detail>
+		<AnimatedTexture><File>elderMonsters48x48</File><Index>0xc0</Index></AnimatedTexture>
+		<Detail>1.786</Detail>
 		<AltTexture id="1">
-			<AnimatedTexture><File>elderMonsters48x48</File><Index>0x45</Index></AnimatedTexture>
+			<AnimatedTexture><File>elderMonsters48x48</File><Index>0xc1</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="2">
-			<AnimatedTexture><File>elderMonsters48x48</File><Index>0x46</Index></AnimatedTexture>
+			<AnimatedTexture><File>elderMonsters48x48</File><Index>0xc2</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="3">
-			<AnimatedTexture><File>elderMonsters48x48</File><Index>0x47</Index></AnimatedTexture>
+			<AnimatedTexture><File>elderMonsters48x48</File><Index>0xc3</Index></AnimatedTexture>
 		</AltTexture>
 		<HitSound>monster/dwarf_god_hit</HitSound>
 		<DeathSound>monster/dwarf_god_death</DeathSound>
@@ -48,16 +48,16 @@
 		<Group>Lair Skeletons</Group>
 		<Enemy />
 		<Class>Character</Class>
-		<AnimatedTexture><File>elderMonsters48x48</File><Index>0x48</Index></AnimatedTexture>
-		<Detail>2.857</Detail>
+		<AnimatedTexture><File>elderMonsters48x48</File><Index>0xc4</Index></AnimatedTexture>
+		<Detail>1.786</Detail>
 		<AltTexture id="1">
-			<AnimatedTexture><File>elderMonsters48x48</File><Index>0x49</Index></AnimatedTexture>
+			<AnimatedTexture><File>elderMonsters48x48</File><Index>0xc5</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="2">
-			<AnimatedTexture><File>elderMonsters48x48</File><Index>0x4a</Index></AnimatedTexture>
+			<AnimatedTexture><File>elderMonsters48x48</File><Index>0xc6</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="3">
-			<AnimatedTexture><File>elderMonsters48x48</File><Index>0x4b</Index></AnimatedTexture>
+			<AnimatedTexture><File>elderMonsters48x48</File><Index>0xc7</Index></AnimatedTexture>
 		</AltTexture>
 		<HitSound>monster/skeletons_hit</HitSound>
 		<DeathSound>monster/skeletons_death</DeathSound>
@@ -91,14 +91,14 @@
 		<Group>Lair Skeletons</Group>
 		<Enemy />
 		<Class>Character</Class>
-		<AnimatedTexture><File>elderGreater80x80</File><Index>0x00</Index></AnimatedTexture>
-		<Detail>4.348</Detail>
+		<AnimatedTexture><File>elderMonsters48x48</File><Index>0xfb</Index></AnimatedTexture>
+		<Detail>1.786</Detail>
 		<Restless/>
 		<AltTexture id="1">
-			<AnimatedTexture><File>elderGreater80x80</File><Index>0x01</Index></AnimatedTexture>
+			<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x00</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="2">
-			<AnimatedTexture><File>elderGreater80x80</File><Index>0x02</Index></AnimatedTexture>
+			<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x01</Index></AnimatedTexture>
 		</AltTexture>
 		<HitSound>monster/skeletons_hit</HitSound>
 		<DeathSound>monster/skeletons_death</DeathSound>
@@ -167,10 +167,10 @@
 		<Group>Lair Traps</Group>
 		<Enemy />
 		<Class>Character</Class>
-		<Texture><File>elderThings48x48</File><Index>0x08</Index></Texture>
-		<Detail>6</Detail>
+		<Texture><File>elderThings48x48</File><Index>0x2b</Index></Texture>
+		<Detail>2</Detail>
 		<AltTexture id="1">
-			<Texture><File>elderThings48x48</File><Index>0x09</Index></Texture>
+			<Texture><File>elderThings48x48</File><Index>0x2c</Index></Texture>
 		</AltTexture>
 		<HitSound>monster/traps_hit</HitSound>
 		<DeathSound>monster/traps_death</DeathSound>
@@ -193,10 +193,10 @@
 		<Group>Lair Traps</Group>
 		<Enemy />
 		<Class>Character</Class>
-		<Texture><File>elderThings48x48</File><Index>0x0a</Index></Texture>
-		<Detail>6</Detail>
+		<Texture><File>elderThings48x48</File><Index>0x2e</Index></Texture>
+		<Detail>2</Detail>
 		<AltTexture id="1">
-			<Texture><File>elderThings48x48</File><Index>0x0b</Index></Texture>
+			<Texture><File>elderThings48x48</File><Index>0x2f</Index></Texture>
 		</AltTexture>
 		<HitSound>monster/traps_hit</HitSound>
 		<DeathSound>monster/traps_death</DeathSound>
@@ -219,10 +219,10 @@
 		<Group>Lair Traps</Group>
 		<Enemy />
 		<Class>Character</Class>
-		<Texture><File>elderThings48x48</File><Index>0x0c</Index></Texture>
-		<Detail>6</Detail>
+		<Texture><File>elderThings48x48</File><Index>0x30</Index></Texture>
+		<Detail>2</Detail>
 		<AltTexture id="1">
-			<Texture><File>elderThings48x48</File><Index>0x0d</Index></Texture>
+			<Texture><File>elderThings48x48</File><Index>0x31</Index></Texture>
 		</AltTexture>
 		<HitSound>monster/traps_hit</HitSound>
 		<DeathSound>monster/traps_death</DeathSound>
@@ -244,10 +244,10 @@
 		<Group>Lair Traps</Group>
 		<Enemy />
 		<Class>Character</Class>
-		<Texture><File>elderThings48x48</File><Index>0x0e</Index></Texture>
-		<Detail>6</Detail>
+		<Texture><File>elderThings48x48</File><Index>0x32</Index></Texture>
+		<Detail>2</Detail>
 		<AltTexture id="1">
-			<Texture><File>elderThings48x48</File><Index>0x0f</Index></Texture>
+			<Texture><File>elderThings48x48</File><Index>0x33</Index></Texture>
 		</AltTexture>
 		<HitSound>monster/traps_hit</HitSound>
 		<DeathSound>monster/traps_death</DeathSound>
@@ -269,8 +269,8 @@
 		<Group>Flamers</Group>
 		<Enemy />
 		<Class>Character</Class>
-		<AnimatedTexture><File>elderMonsters48x48</File><Index>0x56</Index></AnimatedTexture>
-		<Detail>4.138</Detail>
+		<AnimatedTexture><File>elderMonsters48x48</File><Index>0xcc</Index></AnimatedTexture>
+		<Detail>1.6</Detail>
 		<HitSound>monster/demons_hit</HitSound>
 		<DeathSound>monster/demons_death</DeathSound>
 		<Size>100</Size>
@@ -292,8 +292,8 @@
 		<Group>Abyss Demons</Group>
 		<Enemy />
 		<Class>Character</Class>
-		<AnimatedTexture><File>elderMonsters48x48</File><Index>0x53</Index></AnimatedTexture>
-		<Detail>2.609</Detail>
+		<AnimatedTexture><File>elderMonsters48x48</File><Index>0xef</Index></AnimatedTexture>
+		<Detail>1.786</Detail>
 		<HitSound>monster/abyss_demons_hit</HitSound>
 		<DeathSound>monster/abyss_demons_death</DeathSound>
 		<Size>100</Size>
@@ -319,8 +319,8 @@
 		<Group>Abyss Demons</Group>
 		<Enemy />
 		<Class>Character</Class>
-		<AnimatedTexture><File>elderMonsters48x48</File><Index>0x54</Index></AnimatedTexture>
-		<Detail>2.609</Detail>
+		<AnimatedTexture><File>elderMonsters48x48</File><Index>0xca</Index></AnimatedTexture>
+		<Detail>1.786</Detail>
 		<HitSound>monster/abyss_demons_hit</HitSound>
 		<DeathSound>monster/abyss_demons_death</DeathSound>
 		<Size>90</Size>
@@ -346,8 +346,8 @@
 		<Group>Abyss Demons</Group>
 		<Enemy />
 		<Class>Character</Class>
-		<AnimatedTexture><File>elderMonsters48x48</File><Index>0x55</Index></AnimatedTexture>
-		<Detail>2.609</Detail>
+		<AnimatedTexture><File>elderMonsters48x48</File><Index>0xfa</Index></AnimatedTexture>
+		<Detail>1.786</Detail>
 		<HitSound>monster/abyss_demons_hit</HitSound>
 		<DeathSound>monster/abyss_demons_death</DeathSound>
 		<Size>90</Size>

@@ -59,7 +59,7 @@ def web(f, x, y, r):
     for a in (-34, -17, 0, 17, 34):
         for d in range(4, r):
             f.px(x + d * math.cos(math.radians(a)), y + d * math.sin(math.radians(a)) * .8, "#dcf0e0" if d % 5 else "#ffffff", "back")
-    for d in (12, 20, 28):
+    for d in (d for d in (12, 20, 28) if d < r):
         for a in range(-34, 35, 2):
             s = d - 2.2 * math.cos(math.radians((a % 17 - 8.5) * 10))
             f.px(x + s * math.cos(math.radians(a)), y + s * math.sin(math.radians(a)) * .8, "#b4d4bc", "back")
