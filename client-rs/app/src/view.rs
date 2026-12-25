@@ -2132,7 +2132,7 @@ fn draw_sprite_faded(scene: &Scene, renderer: &mut Renderer, redrawer: &mut Redr
         renderer.sprite(rect, quad, Tint::NONE);
         return None;
     }
-    let mut size = obj.stat_int(2).unwrap_or(desc.min_size);
+    let mut size = (obj.stat_int(2).unwrap_or(desc.min_size) as f32 / desc.detail).round() as i32;
     // Hallucinating: a random character instead (getHallucinatingTexture), one per object.
     if scene.hallucinating {
         let pick = ((obj.id as u32).wrapping_mul(2_654_435_761) >> 8) % 239;

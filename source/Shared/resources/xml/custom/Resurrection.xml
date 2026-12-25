@@ -22,10 +22,12 @@
 	</Object>
 	<Object type="0x8C01" id="Necromantic Soul Bolt">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>resurrection8x8</File>
-			<Index>1</Index>
-		</Texture>
+		<Texture><File>elderShots32x32</File><Index>0</Index></Texture>
+		<Animation prob="1.0">
+			<Frame time="0.08"><Texture><File>elderShots32x32</File><Index>0</Index></Texture></Frame>
+			<Frame time="0.08"><Texture><File>elderShots32x32</File><Index>1</Index></Texture></Frame>
+			<Frame time="0.08"><Texture><File>elderShots32x32</File><Index>2</Index></Texture></Frame>
+		</Animation>
 	</Object>
 	<Object type="0x8C02" id="Necromantic Ritual Soul">
 		<Class>GameObject</Class>
@@ -1126,10 +1128,8 @@
 	<Object type="0x8C04" id="Elder Dreadstump the Pirate King Remains">
 		<DisplayId>Remains of Dreadstump the Pirate King</DisplayId>
 		<Class>GameObject</Class>
-		<AnimatedTexture>
-			<File>drRemote_draw_9372349</File>
-			<Index>0</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderBosses80x80</File><Index>0x00</Index></AnimatedTexture>
+		<Detail>4.667</Detail>
 		<Size>280</Size>
 		<Corpse />
 		<NoMiniMap />
@@ -1142,10 +1142,8 @@
 		<DisplayId>Empowered Dreadstump the Pirate King</DisplayId>
 		<Enemy />
 		<Class>Character</Class>
-		<AnimatedTexture>
-			<File>drRemote_draw_9372349</File>
-			<Index>0</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>raisedBosses80x80</File><Index>0x00</Index></AnimatedTexture>
+		<Detail>4.667</Detail>
 		<HitSound>monster/pirate_king_hit</HitSound>
 		<DeathSound>monster/pirate_king_death</DeathSound>
 		<Size>336</Size>
@@ -1157,25 +1155,28 @@
 		<XpMult>5</XpMult>
 		<NoArticle />
 		<Projectile id="0">
-			<ObjectId>Blade</ObjectId>
+			<ObjectId>Raised Shot: Boarding Cutlass</ObjectId>
+			<Size>200</Size>
 			<Damage>22</Damage>
 			<Speed>75</Speed>
 			<LifetimeMS>1500</LifetimeMS>
 		</Projectile>
 		<Projectile id="1">
-			<ObjectId>Black Ball</ObjectId>
+			<ObjectId>Raised Shot: Grapeshot</ObjectId>
+			<Size>200</Size>
 			<Damage>32</Damage>
 			<Speed>130</Speed>
 			<LifetimeMS>1100</LifetimeMS>
 		</Projectile>
 		<Projectile id="2">
-			<ObjectId>Gold Shot</ObjectId>
+			<ObjectId>Raised Shot: Cursed Doubloon</ObjectId>
+			<Size>200</Size>
 			<Damage>23</Damage>
 			<Speed>60</Speed>
 			<LifetimeMS>2000</LifetimeMS>
 		</Projectile>
 		<Projectile id="3">
-			<ObjectId>Cannonball</ObjectId>
+			<ObjectId>Raised Shot: Drowned Broadside</ObjectId>
 			<Damage>32</Damage>
 			<Speed>60</Speed>
 			<LifetimeMS>2750</LifetimeMS>
@@ -1225,10 +1226,8 @@
 	<Object type="0x8C06" id="Elder Arachna the Spider Queen Remains">
 		<DisplayId>Remains of Arachna the Spider Queen</DisplayId>
 		<Class>GameObject</Class>
-		<AnimatedTexture>
-			<File>drRemote_draw_16813741</File>
-			<Index>0</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderBosses80x80</File><Index>0x01</Index></AnimatedTexture>
+		<Detail>3.333</Detail>
 		<Size>200</Size>
 		<Corpse />
 		<NoMiniMap />
@@ -1240,10 +1239,8 @@
 	<Object type="0x8C07" id="Empowered Elder Arachna the Spider Queen">
 		<DisplayId>Empowered Arachna the Spider Queen</DisplayId>
 		<Class>Character</Class>
-		<AnimatedTexture>
-			<File>drRemote_draw_16813741</File>
-			<Index>0</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>raisedBosses80x80</File><Index>0x01</Index></AnimatedTexture>
+		<Detail>3.333</Detail>
 		<HitSound>monster/spider_queen_hit</HitSound>
 		<DeathSound>monster/spider_queen_death</DeathSound>
 		<Size>240</Size>
@@ -1257,14 +1254,15 @@
 		<XpMult>0.8</XpMult>
 		<NoArticle />
 		<Projectile id="0">
-			<ObjectId>Green Magic</ObjectId>
+			<ObjectId>Raised Shot: Widow's Venom</ObjectId>
+			<Size>200</Size>
 			<Speed>56</Speed>
 			<Damage>52</Damage>
 			<LifetimeMS>2600</LifetimeMS>
 			<MultiHit />
 		</Projectile>
 		<Projectile id="1">
-			<ObjectId>Green Blob</ObjectId>
+			<ObjectId>Raised Shot: Egg Sac</ObjectId>
 			<Speed>40</Speed>
 			<Damage>98</Damage>
 			<Size>185</Size>
@@ -1316,10 +1314,8 @@
 	<Object type="0x8C08" id="Elder Mixcoatl the Masked God Remains">
 		<DisplayId>Remains of Mixcoatl the Masked God</DisplayId>
 		<Class>GameObject</Class>
-		<AnimatedTexture>
-			<File>drRemote_draw_157565266</File>
-			<Index>0</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderBosses80x80</File><Index>0x02</Index></AnimatedTexture>
+		<Detail>2.333</Detail>
 		<Size>140</Size>
 		<Corpse />
 		<NoMiniMap />
@@ -1333,45 +1329,26 @@
 		<Enemy />
 		<Class>Character</Class>
 		<Group>Jungle Men</Group>
-		<AnimatedTexture>
-			<File>drRemote_draw_157565266</File>
-			<Index>0</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>raisedBosses80x80</File><Index>0x02</Index></AnimatedTexture>
+		<Detail>2.333</Detail>
+		<Restless/>
 		<AltTexture id="1">
-			<AnimatedTexture>
-				<File>drRemote_draw_157565266</File>
-				<Index>0</Index>
-			</AnimatedTexture>
+			<AnimatedTexture><File>raisedBosses80x80</File><Index>0x03</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="2">
-			<AnimatedTexture>
-				<File>drRemote_draw_157565266</File>
-				<Index>0</Index>
-			</AnimatedTexture>
+			<AnimatedTexture><File>raisedBosses80x80</File><Index>0x04</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="3">
-			<AnimatedTexture>
-				<File>drRemote_draw_157565266</File>
-				<Index>0</Index>
-			</AnimatedTexture>
+			<AnimatedTexture><File>raisedBosses80x80</File><Index>0x03</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="4">
-			<AnimatedTexture>
-				<File>drRemote_draw_157565266</File>
-				<Index>0</Index>
-			</AnimatedTexture>
+			<AnimatedTexture><File>raisedBosses80x80</File><Index>0x04</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="5">
-			<AnimatedTexture>
-				<File>drRemote_draw_157565266</File>
-				<Index>0</Index>
-			</AnimatedTexture>
+			<AnimatedTexture><File>raisedBosses80x80</File><Index>0x03</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="6">
-			<AnimatedTexture>
-				<File>drRemote_draw_157565266</File>
-				<Index>0</Index>
-			</AnimatedTexture>
+			<AnimatedTexture><File>raisedBosses80x80</File><Index>0x04</Index></AnimatedTexture>
 		</AltTexture>
 		<HitSound>monster/slimes_death</HitSound>
 		<DeathSound>monster/flying_brain_death</DeathSound>
@@ -1386,21 +1363,21 @@
 		<Level>1</Level>
 		<NoArticle />
 		<Projectile id="0">
-			<ObjectId>Mask Powerwave</ObjectId>
+			<ObjectId>Raised Shot: Jade Sunwave</ObjectId>
 			<Damage>78</Damage>
 			<Speed>30</Speed>
 			<Size>100</Size>
 			<LifetimeMS>800</LifetimeMS>
 		</Projectile>
 		<Projectile id="1">
-			<ObjectId>Mask Powershot</ObjectId>
+			<ObjectId>Raised Shot: Mixcoatl's Star-Arrow</ObjectId>
 			<Damage>78</Damage>
 			<Speed>60</Speed>
 			<Size>80</Size>
 			<LifetimeMS>1200</LifetimeMS>
 		</Projectile>
 		<Projectile id="2">
-			<ObjectId>Fireball 2</ObjectId>
+			<ObjectId>Raised Shot: Fire-Drill Ember</ObjectId>
 			<MinDamage>65</MinDamage>
 			<MaxDamage>65</MaxDamage>
 			<Speed>60</Speed>
@@ -1451,10 +1428,8 @@
 	<Object type="0x8C0A" id="Elder Stheno the Snake Queen Remains">
 		<DisplayId>Remains of Stheno the Snake Queen</DisplayId>
 		<Class>GameObject</Class>
-		<AnimatedTexture>
-			<File>drRemote_draw_5670227773751296</File>
-			<Index>0</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderBosses80x80</File><Index>0x05</Index></AnimatedTexture>
+		<Detail>4</Detail>
 		<Size>200</Size>
 		<Corpse />
 		<NoMiniMap />
@@ -1466,10 +1441,8 @@
 	<Object type="0x8C0B" id="Empowered Elder Stheno the Snake Queen">
 		<DisplayId>Empowered Stheno the Snake Queen</DisplayId>
 		<Class>Character</Class>
-		<AnimatedTexture>
-			<File>drRemote_draw_5670227773751296</File>
-			<Index>0</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>raisedBosses80x80</File><Index>0x05</Index></AnimatedTexture>
+		<Detail>4</Detail>
 		<HitSound>monster/snake_queen_hit</HitSound>
 		<DeathSound>monster/snake_queen_death</DeathSound>
 		<Size>240</Size>
@@ -1483,7 +1456,7 @@
 		<XpMult>5.7</XpMult>
 		<NoArticle />
 		<Projectile id="0">
-			<ObjectId>Blade</ObjectId>
+			<ObjectId>Raised Shot: Gorgon's Talon</ObjectId>
 			<Speed>70</Speed>
 			<Damage>130</Damage>
 			<Size>100</Size>
@@ -1491,10 +1464,10 @@
 			<MultiHit />
 		</Projectile>
 		<Projectile id="1">
-			<ObjectId>White Bullet</ObjectId>
+			<ObjectId>Raised Shot: Petrifying Glare</ObjectId>
 			<Speed>62</Speed>
 			<Damage>78</Damage>
-			<Size>60</Size>
+			<Size>80</Size>
 			<LifetimeMS>2000</LifetimeMS>
 			<ConditionEffect duration="1.4">Blind</ConditionEffect>
 			<MultiHit />
@@ -1543,10 +1516,8 @@
 	<Object type="0x8C0C" id="Elder Septavius the Ghost God Remains">
 		<DisplayId>Remains of Septavius the Ghost God</DisplayId>
 		<Class>GameObject</Class>
-		<AnimatedTexture>
-			<File>drRemote_draw_6686819211018240</File>
-			<Index>0</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderBosses80x80</File><Index>0x06</Index></AnimatedTexture>
+		<Detail>3</Detail>
 		<Size>150</Size>
 		<Corpse />
 		<NoMiniMap />
@@ -1559,10 +1530,9 @@
 		<DisplayId>Empowered Septavius the Ghost God</DisplayId>
 		<Enemy />
 		<Class>Character</Class>
-		<AnimatedTexture>
-			<File>drRemote_draw_6686819211018240</File>
-			<Index>0</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>raisedBosses80x80</File><Index>0x06</Index></AnimatedTexture>
+		<Detail>3</Detail>
+		<Restless/>
 		<HitSound>monster/ghost_god_hit</HitSound>
 		<DeathSound>monster/ghost_god_death</DeathSound>
 		<Size>180</Size>
@@ -1576,20 +1546,20 @@
 		<XpMult>0.7</XpMult>
 		<NoArticle />
 		<Projectile id="0">
-			<ObjectId>White Bullet</ObjectId>
+			<ObjectId>Raised Shot: Mourning Spirit</ObjectId>
 			<Speed>80</Speed>
 			<Damage>98</Damage>
-			<Size>25</Size>
+			<Size>80</Size>
 			<LifetimeMS>1500</LifetimeMS>
 			<ArmorPiercing />
 			<MultiHit />
 		</Projectile>
 		<Projectile id="1">
-			<ObjectId>Brown Magic</ObjectId>
+			<ObjectId>Raised Shot: Grave Dirt</ObjectId>
 			<Speed>90</Speed>
 			<MinDamage>52</MinDamage>
 			<MaxDamage>58</MaxDamage>
-			<Size>40</Size>
+			<Size>80</Size>
 			<LifetimeMS>2600</LifetimeMS>
 			<MultiHit />
 			<Boomerang />
@@ -1598,7 +1568,7 @@
 			<ConditionEffect duration="1">Quiet</ConditionEffect>
 		</Projectile>
 		<Projectile id="2">
-			<ObjectId>Yellow Star</ObjectId>
+			<ObjectId>Raised Shot: Corpse-Candle</ObjectId>
 			<Speed>57</Speed>
 			<Damage>84</Damage>
 			<Size>80</Size>
@@ -1607,7 +1577,7 @@
 			<ConditionEffect duration="1.5">Confused</ConditionEffect>
 		</Projectile>
 		<Projectile id="4">
-			<ObjectId>White Bullet</ObjectId>
+			<ObjectId>Raised Shot: Mourning Spirit</ObjectId>
 			<Speed>40</Speed>
 			<Damage>208</Damage>
 			<Size>80</Size>
@@ -1615,10 +1585,10 @@
 			<MultiHit />
 		</Projectile>
 		<Projectile id="5">
-			<ObjectId>White Bullet</ObjectId>
+			<ObjectId>Raised Shot: Mourning Spirit</ObjectId>
 			<Speed>70</Speed>
 			<Damage>78</Damage>
-			<Size>60</Size>
+			<Size>80</Size>
 			<LifetimeMS>2000</LifetimeMS>
 			<MultiHit />
 		</Projectile>
@@ -1636,7 +1606,8 @@
 			<MaxHitPoints>700</MaxHitPoints>
 			<Defense>10</Defense>
 			<Projectile id="0">
-				<ObjectId>Blade</ObjectId>
+				<ObjectId>Raised Shot: Rusted Sword</ObjectId>
+				<Size>155</Size>
 				<Damage>39</Damage>
 				<Speed>120</Speed>
 				<LifetimeMS>400</LifetimeMS>
@@ -1657,7 +1628,8 @@
 			<MaxHitPoints>800</MaxHitPoints>
 			<Defense>12</Defense>
 			<Projectile id="0">
-				<ObjectId>Blade</ObjectId>
+				<ObjectId>Elder Shot: Rusted Sword</ObjectId>
+				<Size>85</Size>
 				<Damage>46</Damage>
 				<Speed>120</Speed>
 				<LifetimeMS>400</LifetimeMS>
@@ -1678,7 +1650,8 @@
 			<MaxHitPoints>900</MaxHitPoints>
 			<Defense>14</Defense>
 			<Projectile id="0">
-				<ObjectId>Blade</ObjectId>
+				<ObjectId>Elder Shot: Rusted Sword</ObjectId>
+				<Size>85</Size>
 				<Damage>52</Damage>
 				<Speed>120</Speed>
 				<LifetimeMS>400</LifetimeMS>
@@ -1699,7 +1672,8 @@
 			<MaxHitPoints>1000</MaxHitPoints>
 			<Defense>10</Defense>
 			<Projectile id="0">
-				<ObjectId>Blue Magic</ObjectId>
+				<ObjectId>Elder Shot: Will-o'-Wisp</ObjectId>
+				<Size>85</Size>
 				<Damage>58</Damage>
 				<Speed>60</Speed>
 				<LifetimeMS>3000</LifetimeMS>
@@ -1720,7 +1694,8 @@
 			<MaxHitPoints>1200</MaxHitPoints>
 			<Defense>10</Defense>
 			<Projectile id="0">
-				<ObjectId>Blue Bolt</ObjectId>
+				<ObjectId>Elder Shot: Cold Hand</ObjectId>
+				<Size>85</Size>
 				<Damage>65</Damage>
 				<Speed>70</Speed>
 				<LifetimeMS>3000</LifetimeMS>
@@ -1741,7 +1716,8 @@
 			<MaxHitPoints>800</MaxHitPoints>
 			<Defense>10</Defense>
 			<Projectile id="0">
-				<ObjectId>Green Magic</ObjectId>
+				<ObjectId>Elder Shot: Lich-Light</ObjectId>
+				<Size>85</Size>
 				<Damage>52</Damage>
 				<Speed>80</Speed>
 				<LifetimeMS>2000</LifetimeMS>
@@ -1762,7 +1738,8 @@
 			<MaxHitPoints>1000</MaxHitPoints>
 			<Defense>10</Defense>
 			<Projectile id="0">
-				<ObjectId>Green Magic</ObjectId>
+				<ObjectId>Elder Shot: Lich-Light</ObjectId>
+				<Size>85</Size>
 				<Damage>65</Damage>
 				<Speed>50</Speed>
 				<LifetimeMS>3000</LifetimeMS>
@@ -1783,7 +1760,8 @@
 			<MaxHitPoints>1200</MaxHitPoints>
 			<Defense>10</Defense>
 			<Projectile id="0">
-				<ObjectId>Green Magic</ObjectId>
+				<ObjectId>Elder Shot: Lich-Light</ObjectId>
+				<Size>85</Size>
 				<Damage>78</Damage>
 				<Speed>70</Speed>
 				<LifetimeMS>3000</LifetimeMS>
@@ -1804,14 +1782,15 @@
 			<MaxHitPoints>1400</MaxHitPoints>
 			<Defense>30</Defense>
 			<Projectile id="0">
-				<ObjectId>White Bolt</ObjectId>
+				<ObjectId>Elder Shot: Thrown Bone</ObjectId>
 				<Damage>104</Damage>
 				<Speed>50</Speed>
 				<LifetimeMS>3000</LifetimeMS>
 				<Size>120</Size>
 			</Projectile>
 			<Projectile id="1">
-				<ObjectId>Blue Star</ObjectId>
+				<ObjectId>Elder Shot: Frost Candle</ObjectId>
+				<Size>95</Size>
 				<Damage>0</Damage>
 				<Speed>80</Speed>
 				<LifetimeMS>3000</LifetimeMS>
@@ -1833,13 +1812,15 @@
 			<MaxHitPoints>1600</MaxHitPoints>
 			<Defense>30</Defense>
 			<Projectile id="0">
-				<ObjectId>Blue Bolt</ObjectId>
+				<ObjectId>Elder Shot: Cold Hand</ObjectId>
+				<Size>100</Size>
 				<Damage>65</Damage>
 				<Speed>70</Speed>
 				<LifetimeMS>3000</LifetimeMS>
 			</Projectile>
 			<Projectile id="1">
-				<ObjectId>Blue Star</ObjectId>
+				<ObjectId>Elder Shot: Frost Candle</ObjectId>
+				<Size>100</Size>
 				<Damage>0</Damage>
 				<Speed>80</Speed>
 				<LifetimeMS>3000</LifetimeMS>
@@ -1861,7 +1842,8 @@
 			<MaxHitPoints>600</MaxHitPoints>
 			<Defense>10</Defense>
 			<Projectile id="0">
-				<ObjectId>Black Magic</ObjectId>
+				<ObjectId>Elder Shot: Shade Bolt</ObjectId>
+				<Size>130</Size>
 				<Damage>130</Damage>
 				<Speed>80</Speed>
 				<LifetimeMS>1000</LifetimeMS>
@@ -1881,7 +1863,8 @@
 			<MaxHitPoints>300</MaxHitPoints>
 			<Defense>10</Defense>
 			<Projectile id="0">
-				<ObjectId>Black Magic</ObjectId>
+				<ObjectId>Elder Shot: Shade Bolt</ObjectId>
+				<Size>100</Size>
 				<Damage>104</Damage>
 				<Speed>80</Speed>
 				<LifetimeMS>1000</LifetimeMS>
@@ -1901,7 +1884,8 @@
 			<MaxHitPoints>100</MaxHitPoints>
 			<Defense>10</Defense>
 			<Projectile id="0">
-				<ObjectId>Black Magic</ObjectId>
+				<ObjectId>Elder Shot: Shade Bolt</ObjectId>
+				<Size>80</Size>
 				<Damage>65</Damage>
 				<Speed>80</Speed>
 				<LifetimeMS>1000</LifetimeMS>
@@ -1922,7 +1906,8 @@
 			<MaxHitPoints>600</MaxHitPoints>
 			<Defense>10</Defense>
 			<Projectile id="0">
-				<ObjectId>Brown Magic</ObjectId>
+				<ObjectId>Elder Shot: Grave Dirt</ObjectId>
+				<Size>130</Size>
 				<Damage>130</Damage>
 				<Speed>80</Speed>
 				<LifetimeMS>1000</LifetimeMS>
@@ -1942,7 +1927,8 @@
 			<MaxHitPoints>300</MaxHitPoints>
 			<Defense>10</Defense>
 			<Projectile id="0">
-				<ObjectId>Brown Magic</ObjectId>
+				<ObjectId>Elder Shot: Grave Dirt</ObjectId>
+				<Size>80</Size>
 				<Damage>65</Damage>
 				<Speed>80</Speed>
 				<LifetimeMS>1000</LifetimeMS>
@@ -1964,7 +1950,8 @@
 			<Defense>10</Defense>
 			<Flying />
 			<Projectile id="0">
-				<ObjectId>Blue Magic</ObjectId>
+				<ObjectId>Elder Shot: Will-o'-Wisp</ObjectId>
+				<Size>80</Size>
 				<Damage>65</Damage>
 				<Speed>100</Speed>
 				<LifetimeMS>200</LifetimeMS>
@@ -1986,7 +1973,8 @@
 			<Defense>40</Defense>
 			<Flying />
 			<Projectile id="0">
-				<ObjectId>Blue Magic</ObjectId>
+				<ObjectId>Elder Shot: Will-o'-Wisp</ObjectId>
+				<Size>80</Size>
 				<Damage>65</Damage>
 				<Speed>100</Speed>
 				<LifetimeMS>200</LifetimeMS>
@@ -2009,7 +1997,8 @@
 			<DrawOnGround />
 			<NoMiniMap />
 			<Projectile id="0">
-				<ObjectId>Red Fire</ObjectId>
+				<ObjectId>Elder Shot: Funeral Pyre</ObjectId>
+				<Size>85</Size>
 				<Damage>130</Damage>
 				<Speed>80</Speed>
 				<LifetimeMS>1000</LifetimeMS>
@@ -2032,7 +2021,8 @@
 			<DrawOnGround />
 			<NoMiniMap />
 			<Projectile id="0">
-				<ObjectId>Red Fire</ObjectId>
+				<ObjectId>Elder Shot: Funeral Pyre</ObjectId>
+				<Size>85</Size>
 				<Damage>130</Damage>
 				<Speed>80</Speed>
 				<LifetimeMS>1000</LifetimeMS>
@@ -2053,7 +2043,8 @@
 			<MaxHitPoints>1600</MaxHitPoints>
 			<Defense>30</Defense>
 			<Projectile id="0">
-				<ObjectId>Fire Bolt</ObjectId>
+				<ObjectId>Elder Shot: Pyre Bolt</ObjectId>
+				<Size>85</Size>
 				<Damage>52</Damage>
 				<Speed>120</Speed>
 				<LifetimeMS>200</LifetimeMS>
@@ -2074,14 +2065,16 @@
 			<MaxHitPoints>600</MaxHitPoints>
 			<Defense>10</Defense>
 			<Projectile id="0">
-				<ObjectId>Green Star</ObjectId>
+				<ObjectId>Elder Shot: Lich's Star</ObjectId>
+				<Size>85</Size>
 				<Damage>104</Damage>
 				<Speed>100</Speed>
 				<LifetimeMS>2000</LifetimeMS>
 				<ConditionEffect duration="3">Slowed</ConditionEffect>
 			</Projectile>
 			<Projectile id="1">
-				<ObjectId>Green Bolt</ObjectId>
+				<ObjectId>Elder Shot: Lich Bolt</ObjectId>
+				<Size>85</Size>
 				<Damage>130</Damage>
 				<Speed>100</Speed>
 				<LifetimeMS>200</LifetimeMS>
@@ -2102,14 +2095,16 @@
 			<MaxHitPoints>800</MaxHitPoints>
 			<Defense>10</Defense>
 			<Projectile id="0">
-				<ObjectId>Grey Star</ObjectId>
+				<ObjectId>Elder Shot: Bone Star</ObjectId>
+				<Size>85</Size>
 				<Damage>104</Damage>
 				<Speed>100</Speed>
 				<LifetimeMS>2000</LifetimeMS>
 				<ConditionEffect duration="3">Quiet</ConditionEffect>
 			</Projectile>
 			<Projectile id="1">
-				<ObjectId>Green Bolt</ObjectId>
+				<ObjectId>Elder Shot: Lich Bolt</ObjectId>
+				<Size>85</Size>
 				<Damage>156</Damage>
 				<Speed>100</Speed>
 				<LifetimeMS>200</LifetimeMS>
@@ -2131,7 +2126,8 @@
 			<Defense>10</Defense>
 			<Flying />
 			<Projectile id="0">
-				<ObjectId>Pink Bolt</ObjectId>
+				<ObjectId>Elder Shot: Heart's Blood Bolt</ObjectId>
+				<Size>85</Size>
 				<Damage>130</Damage>
 				<Speed>70</Speed>
 				<LifetimeMS>2000</LifetimeMS>
@@ -2153,7 +2149,8 @@
 			<Defense>10</Defense>
 			<Flying />
 			<Projectile id="0">
-				<ObjectId>Pink Bolt</ObjectId>
+				<ObjectId>Elder Shot: Heart's Blood Bolt</ObjectId>
+				<Size>100</Size>
 				<Damage>156</Damage>
 				<Speed>70</Speed>
 				<LifetimeMS>2000</LifetimeMS>
@@ -2175,7 +2172,8 @@
 			<Defense>10</Defense>
 			<Flying />
 			<Projectile id="0">
-				<ObjectId>Pink Bolt</ObjectId>
+				<ObjectId>Elder Shot: Heart's Blood Bolt</ObjectId>
+				<Size>110</Size>
 				<Damage>182</Damage>
 				<Speed>70</Speed>
 				<LifetimeMS>2000</LifetimeMS>
@@ -2196,7 +2194,7 @@
 			<MaxHitPoints>1400</MaxHitPoints>
 			<Defense>25</Defense>
 			<Projectile id="0">
-				<ObjectId>Blue Arrow</ObjectId>
+				<ObjectId>Elder Shot: Barrow Arrow</ObjectId>
 				<Damage>78</Damage>
 				<Speed>60</Speed>
 				<LifetimeMS>2500</LifetimeMS>
@@ -2218,7 +2216,8 @@
 			<MaxHitPoints>800</MaxHitPoints>
 			<Defense>25</Defense>
 			<Projectile id="0">
-				<ObjectId>Blade</ObjectId>
+				<ObjectId>Elder Shot: Rusted Sword</ObjectId>
+				<Size>85</Size>
 				<Damage>46</Damage>
 				<Speed>120</Speed>
 				<LifetimeMS>400</LifetimeMS>
@@ -2239,7 +2238,8 @@
 			<MaxHitPoints>800</MaxHitPoints>
 			<Defense>25</Defense>
 			<Projectile id="0">
-				<ObjectId>Blue Bolt</ObjectId>
+				<ObjectId>Elder Shot: Cold Hand</ObjectId>
+				<Size>85</Size>
 				<Damage>52</Damage>
 				<Speed>50</Speed>
 				<LifetimeMS>3000</LifetimeMS>
@@ -2260,7 +2260,8 @@
 			<MaxHitPoints>800</MaxHitPoints>
 			<Defense>25</Defense>
 			<Projectile id="0">
-				<ObjectId>Blade</ObjectId>
+				<ObjectId>Elder Shot: Rusted Sword</ObjectId>
+				<Size>85</Size>
 				<Damage>39</Damage>
 				<Speed>120</Speed>
 				<LifetimeMS>400</LifetimeMS>
@@ -2281,7 +2282,8 @@
 			<MaxHitPoints>800</MaxHitPoints>
 			<Defense>25</Defense>
 			<Projectile id="0">
-				<ObjectId>Blade</ObjectId>
+				<ObjectId>Elder Shot: Rusted Sword</ObjectId>
+				<Size>85</Size>
 				<Damage>52</Damage>
 				<Speed>120</Speed>
 				<LifetimeMS>400</LifetimeMS>
@@ -2302,7 +2304,8 @@
 			<MaxHitPoints>800</MaxHitPoints>
 			<Defense>25</Defense>
 			<Projectile id="0">
-				<ObjectId>Blade</ObjectId>
+				<ObjectId>Elder Shot: Rusted Sword</ObjectId>
+				<Size>85</Size>
 				<Damage>65</Damage>
 				<Speed>120</Speed>
 				<LifetimeMS>400</LifetimeMS>
@@ -2324,7 +2327,8 @@
 			<Defense>30</Defense>
 			<XpMult>0</XpMult>
 			<Projectile id="0">
-				<ObjectId>Blade</ObjectId>
+				<ObjectId>Elder Shot: Rusted Sword</ObjectId>
+				<Size>100</Size>
 				<Damage>46</Damage>
 				<Speed>120</Speed>
 				<LifetimeMS>400</LifetimeMS>
@@ -2346,7 +2350,8 @@
 			<Defense>30</Defense>
 			<XpMult>0</XpMult>
 			<Projectile id="0">
-				<ObjectId>Blue Bolt</ObjectId>
+				<ObjectId>Elder Shot: Cold Hand</ObjectId>
+				<Size>100</Size>
 				<Damage>52</Damage>
 				<Speed>50</Speed>
 				<LifetimeMS>3000</LifetimeMS>
@@ -2368,7 +2373,8 @@
 			<Defense>30</Defense>
 			<XpMult>0</XpMult>
 			<Projectile id="0">
-				<ObjectId>Blade</ObjectId>
+				<ObjectId>Elder Shot: Rusted Sword</ObjectId>
+				<Size>100</Size>
 				<Damage>39</Damage>
 				<Speed>120</Speed>
 				<LifetimeMS>400</LifetimeMS>
@@ -2419,10 +2425,8 @@
 	<Object type="0x8C0E" id="Elder Limon the Sprite God Remains">
 		<DisplayId>Remains of Limon the Sprite God</DisplayId>
 		<Class>GameObject</Class>
-		<AnimatedTexture>
-			<File>drRemote_draw_4560923003977728</File>
-			<Index>0</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderBosses80x80</File><Index>0x07</Index></AnimatedTexture>
+		<Detail>2.5</Detail>
 		<Size>150</Size>
 		<Corpse />
 		<NoMiniMap />
@@ -2434,10 +2438,9 @@
 	<Object type="0x8C0F" id="Empowered Elder Limon the Sprite God">
 		<DisplayId>Empowered Limon the Sprite God</DisplayId>
 		<Class>Character</Class>
-		<AnimatedTexture>
-			<File>drRemote_draw_4560923003977728</File>
-			<Index>0</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>raisedBosses80x80</File><Index>0x07</Index></AnimatedTexture>
+		<Detail>2.5</Detail>
+		<Restless/>
 		<HitSound>monster/sprite_god_hit</HitSound>
 		<DeathSound>monster/sprite_god_death</DeathSound>
 		<MaxHitPoints>18000</MaxHitPoints>
@@ -2451,7 +2454,7 @@
 		<XpMult>0.7</XpMult>
 		<NoArticle />
 		<Projectile id="0">
-			<ObjectId>Red Fire</ObjectId>
+			<ObjectId>Raised Shot: Prismfire</ObjectId>
 			<Speed>80</Speed>
 			<Damage>91</Damage>
 			<Size>110</Size>
@@ -2502,10 +2505,8 @@
 	<Object type="0x8C10" id="Elder Archdemon Malphas Remains">
 		<DisplayId>Remains of Archdemon Malphas</DisplayId>
 		<Class>GameObject</Class>
-		<AnimatedTexture>
-			<File>drRemote_draw_5594580514766848</File>
-			<Index>0</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderBosses80x80</File><Index>0x08</Index></AnimatedTexture>
+		<Detail>2.5</Detail>
 		<Size>150</Size>
 		<Corpse />
 		<NoMiniMap />
@@ -2524,10 +2525,9 @@
 		<Level>1</Level>
 		<God />
 		<StasisImmune />
-		<AnimatedTexture>
-			<File>drRemote_draw_5594580514766848</File>
-			<Index>0</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>raisedBosses80x80</File><Index>0x08</Index></AnimatedTexture>
+		<Detail>2.5</Detail>
+		<Restless/>
 		<HitSound>monster/demons_hit</HitSound>
 		<DeathSound>monster/demons_death</DeathSound>
 		<MaxHitPoints>20000</MaxHitPoints>
@@ -2535,25 +2535,25 @@
 		<Defense>30</Defense>
 		<XpMult>0.7</XpMult>
 		<Projectile id="0">
-			<ObjectId>White Bullet</ObjectId>
+			<ObjectId>Raised Shot: Damned Soul</ObjectId>
 			<Speed>75</Speed>
 			<Damage>78</Damage>
-			<Size>60</Size>
+			<Size>80</Size>
 			<LifetimeMS>1500</LifetimeMS>
 			<MultiHit />
 			<ArmorPiercing />
 		</Projectile>
 		<Projectile id="1">
-			<ObjectId>Silver Shield</ObjectId>
+			<ObjectId>Raised Shot: Hell-Gate Shield</ObjectId>
 			<Speed>42</Speed>
 			<Damage>650</Damage>
-			<Size>65</Size>
+			<Size>80</Size>
 			<LifetimeMS>3000</LifetimeMS>
 			<MultiHit />
 			<ConditionEffect Duration="4">Weak</ConditionEffect>
 		</Projectile>
 		<Projectile id="2">
-			<ObjectId>White Bullet</ObjectId>
+			<ObjectId>Raised Shot: Damned Soul</ObjectId>
 			<Speed>40</Speed>
 			<Damage>84</Damage>
 			<Size>150</Size>
@@ -2561,7 +2561,7 @@
 			<MultiHit />
 		</Projectile>
 		<Projectile id="3">
-			<ObjectId>Silver Shield</ObjectId>
+			<ObjectId>Raised Shot: Hell-Gate Shield</ObjectId>
 			<Speed>60</Speed>
 			<Damage>195</Damage>
 			<Size>120</Size>
@@ -2571,7 +2571,7 @@
 		</Projectile>
 		<XpBonus>2</XpBonus>
 		<Projectile id="4">
-			<ObjectId>Silver Shield</ObjectId>
+			<ObjectId>Raised Shot: Hell-Gate Shield</ObjectId>
 			<Speed>60</Speed>
 			<Damage>143</Damage>
 			<Size>120</Size>
@@ -2622,10 +2622,8 @@
 	<Object type="0x8C12" id="Elder Lord Ruthven Remains">
 		<DisplayId>Remains of Lord Ruthven</DisplayId>
 		<Class>GameObject</Class>
-		<AnimatedTexture>
-			<File>drChars16x16dEncounters2</File>
-			<Index>34</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderBosses80x80</File><Index>0x09</Index></AnimatedTexture>
+		<Detail>2.4</Detail>
 		<Size>120</Size>
 		<Corpse />
 		<NoMiniMap />
@@ -2639,21 +2637,13 @@
 		<Enemy />
 		<Class>Character</Class>
 		<Group>Vampires</Group>
-		<AnimatedTexture>
-			<File>drChars16x16dEncounters2</File>
-			<Index>34</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>raisedBosses80x80</File><Index>0x09</Index></AnimatedTexture>
+		<Detail>2.4</Detail>
 		<AltTexture id="1">
-			<Texture>
-				<File>invisible</File>
-				<Index>0</Index>
-			</Texture>
+			<Texture><File>invisible</File><Index>0</Index></Texture>
 		</AltTexture>
 		<AltTexture id="2">
-			<AnimatedTexture>
-				<File>drChars16x16dEncounters2</File>
-				<Index>35</Index>
-			</AnimatedTexture>
+			<AnimatedTexture><File>raisedBosses80x80</File><Index>0x0a</Index></AnimatedTexture>
 		</AltTexture>
 		<HitSound>monster/slimes_death</HitSound>
 		<DeathSound>monster/flying_brain_death</DeathSound>
@@ -2670,14 +2660,14 @@
 		<Quest />
 		<Level>1</Level>
 		<Projectile id="0">
-			<ObjectId>Dagger</ObjectId>
+			<ObjectId>Raised Shot: Count's Rapier</ObjectId>
 			<Damage>130</Damage>
 			<Speed>50</Speed>
 			<Size>100</Size>
 			<LifetimeMS>2400</LifetimeMS>
 		</Projectile>
 		<Projectile id="1">
-			<ObjectId>Ruthven Shot</ObjectId>
+			<ObjectId>Raised Shot: Bloodbat</ObjectId>
 			<Damage>117</Damage>
 			<Speed>65</Speed>
 			<Size>100</Size>
@@ -2686,7 +2676,7 @@
 		</Projectile>
 		<XpBonus>2</XpBonus>
 		<Projectile id="2">
-			<ObjectId>Cross Bullet</ObjectId>
+			<ObjectId>Raised Shot: Unholy Cross</ObjectId>
 			<Speed>50</Speed>
 			<Damage>144</Damage>
 			<Size>100</Size>
@@ -2736,10 +2726,8 @@
 	<Object type="0x8C14" id="Elder Masked Party God Remains">
 		<DisplayId>Remains of Masked Party God</DisplayId>
 		<Class>GameObject</Class>
-		<AnimatedTexture>
-			<File>drRemote_draw_183307176</File>
-			<Index>0</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderBosses80x80</File><Index>0x0b</Index></AnimatedTexture>
+		<Detail>2.8</Detail>
 		<Size>140</Size>
 		<Corpse />
 		<NoMiniMap />
@@ -2752,27 +2740,17 @@
 		<DisplayId>Empowered Masked Party God</DisplayId>
 		<Enemy />
 		<Class>Character</Class>
-		<AnimatedTexture>
-			<File>drRemote_draw_183307176</File>
-			<Index>0</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>raisedBosses80x80</File><Index>0x0b</Index></AnimatedTexture>
+		<Detail>2.8</Detail>
+		<Restless/>
 		<AltTexture id="1">
-			<AnimatedTexture>
-				<File>drRemote_draw_183307176</File>
-				<Index>0</Index>
-			</AnimatedTexture>
+			<Texture><File>elderStates80x80</File><Index>0x52</Index></Texture>
 		</AltTexture>
 		<AltTexture id="2">
-			<AnimatedTexture>
-				<File>drRemote_draw_183307176</File>
-				<Index>0</Index>
-			</AnimatedTexture>
+			<Texture><File>elderStates80x80</File><Index>0x53</Index></Texture>
 		</AltTexture>
 		<AltTexture id="3">
-			<AnimatedTexture>
-				<File>drRemote_draw_183307176</File>
-				<Index>0</Index>
-			</AnimatedTexture>
+			<Texture><File>elderStates80x80</File><Index>0x54</Index></Texture>
 		</AltTexture>
 		<HitSound>monster/default_hit</HitSound>
 		<DeathSound>monster/dark_elves_death</DeathSound>
@@ -2824,42 +2802,42 @@
 		<HealthBarBoss />
 		<Quest />
 		<Projectile id="0">
-			<ObjectId>Party Confetti Pink</ObjectId>
+			<ObjectId>Raised Shot: Pink Confetti</ObjectId>
 			<Damage>104</Damage>
 			<Speed>52</Speed>
 			<LifetimeMS>3000</LifetimeMS>
 			<Size>110</Size>
 		</Projectile>
 		<Projectile id="1">
-			<ObjectId>Party Confetti Blue</ObjectId>
+			<ObjectId>Raised Shot: Blue Confetti</ObjectId>
 			<Damage>104</Damage>
 			<Speed>52</Speed>
 			<LifetimeMS>3000</LifetimeMS>
 			<Size>110</Size>
 		</Projectile>
 		<Projectile id="2">
-			<ObjectId>Party Confetti Green</ObjectId>
+			<ObjectId>Raised Shot: Green Confetti</ObjectId>
 			<Damage>104</Damage>
 			<Speed>52</Speed>
 			<LifetimeMS>3000</LifetimeMS>
 			<Size>110</Size>
 		</Projectile>
 		<Projectile id="3">
-			<ObjectId>Party Confetti Yellow</ObjectId>
+			<ObjectId>Raised Shot: Yellow Confetti</ObjectId>
 			<Damage>104</Damage>
 			<Speed>52</Speed>
 			<LifetimeMS>3000</LifetimeMS>
 			<Size>110</Size>
 		</Projectile>
 		<Projectile id="4">
-			<ObjectId>Beach Ball Bullet</ObjectId>
+			<ObjectId>Raised Shot: Beach Ball</ObjectId>
 			<Damage>136</Damage>
 			<Speed>62</Speed>
 			<LifetimeMS>2600</LifetimeMS>
 			<Size>200</Size>
 		</Projectile>
 		<Projectile id="5">
-			<ObjectId>Party Note</ObjectId>
+			<ObjectId>Raised Shot: Conga Note</ObjectId>
 			<Damage>117</Damage>
 			<Speed>75</Speed>
 			<LifetimeMS>2000</LifetimeMS>
@@ -2869,10 +2847,8 @@
 	<Object type="0x8C16" id="Elder Davy Jones Remains">
 		<DisplayId>Remains of Davy Jones</DisplayId>
 		<Class>GameObject</Class>
-		<AnimatedTexture>
-			<File>drRemote_draw_4961852222078976</File>
-			<Index>0</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderBosses80x80</File><Index>0x0c</Index></AnimatedTexture>
+		<Detail>2</Detail>
 		<Size>100</Size>
 		<Corpse />
 		<NoMiniMap />
@@ -2885,46 +2861,27 @@
 		<DisplayId>Empowered Davy Jones</DisplayId>
 		<Class>Character</Class>
 		<Enemy />
-		<AnimatedTexture>
-			<File>drRemote_draw_4961852222078976</File>
-			<Index>0</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>raisedBosses80x80</File><Index>0x0c</Index></AnimatedTexture>
+		<Detail>2</Detail>
+		<Restless/>
 		<AltTexture id="1">
-			<AnimatedTexture>
-				<File>drRemote_draw_4961852222078976</File>
-				<Index>0</Index>
-			</AnimatedTexture>
+			<AnimatedTexture><File>raisedBosses80x80</File><Index>0x0c</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="2">
-			<AnimatedTexture>
-				<File>drRemote_draw_4961852222078976</File>
-				<Index>0</Index>
-			</AnimatedTexture>
+			<AnimatedTexture><File>raisedBosses80x80</File><Index>0x0c</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="3">
-			<AnimatedTexture>
-				<File>drChars16x16rEncounters</File>
-				<Index>27</Index>
-			</AnimatedTexture>
+			<AnimatedTexture><File>raisedBosses80x80</File><Index>0x0d</Index></AnimatedTexture>
 			<Effect particle="SwirlingMist" cooldown="0.2">XMLEffect</Effect>
 		</AltTexture>
 		<AltTexture id="4">
-			<AnimatedTexture>
-				<File>drRemote_draw_4961852222078976</File>
-				<Index>0</Index>
-			</AnimatedTexture>
+			<AnimatedTexture><File>raisedBosses80x80</File><Index>0x0c</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="5">
-			<AnimatedTexture>
-				<File>drRemote_draw_4961852222078976</File>
-				<Index>0</Index>
-			</AnimatedTexture>
+			<AnimatedTexture><File>raisedBosses80x80</File><Index>0x0c</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="6">
-			<AnimatedTexture>
-				<File>drRemote_draw_4961852222078976</File>
-				<Index>0</Index>
-			</AnimatedTexture>
+			<AnimatedTexture><File>raisedBosses80x80</File><Index>0x0c</Index></AnimatedTexture>
 		</AltTexture>
 		<HitSound>monster/pirates_hit</HitSound>
 		<DeathSound>monster/skull_shrine_death</DeathSound>
@@ -2938,7 +2895,7 @@
 		<XpMult>10.75</XpMult>
 		<KeepDamageRecord />
 		<Projectile id="0">
-			<ObjectId>Ghost Boss Slash</ObjectId>
+			<ObjectId>Raised Shot: Kraken's Cutlass</ObjectId>
 			<Speed>65</Speed>
 			<Damage>169</Damage>
 			<LifetimeMS>1700</LifetimeMS>
@@ -2946,7 +2903,7 @@
 			<ConditionEffect duration="4">Bleeding</ConditionEffect>
 		</Projectile>
 		<Projectile id="1">
-			<ObjectId>Ghost Boss Spinner</ObjectId>
+			<ObjectId>Raised Shot: Dutchman's Wheel</ObjectId>
 			<Speed>45</Speed>
 			<Damage>182</Damage>
 			<Size>110</Size>
@@ -2998,10 +2955,8 @@
 	<Object type="0x8C18" id="Elder NM Green Dragon God Remains">
 		<DisplayId>Remains of Limoz the Veridian Dragon</DisplayId>
 		<Class>GameObject</Class>
-		<AnimatedTexture>
-			<File>chars16x16dEncounters2</File>
-			<Index>49</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderBosses80x80</File><Index>0x12</Index></AnimatedTexture>
+		<Detail>2.917</Detail>
 		<Size>175</Size>
 		<Corpse />
 		<NoMiniMap />
@@ -3015,15 +2970,10 @@
 		<Group>Dragon Gods</Group>
 		<Enemy />
 		<Class>Character</Class>
-		<AnimatedTexture>
-			<File>chars16x16dEncounters2</File>
-			<Index>49</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>raisedBosses80x80</File><Index>0x12</Index></AnimatedTexture>
+		<Detail>2.917</Detail>
 		<AltTexture id="1">
-			<AnimatedTexture>
-				<File>chars16x16dEncounters2</File>
-				<Index>50</Index>
-			</AnimatedTexture>
+			<Texture><File>elderStates80x80</File><Index>0x55</Index></Texture>
 		</AltTexture>
 		<HitSound>monster/skeletons_hit</HitSound>
 		<DeathSound>monster/skeletons_death</DeathSound>
@@ -3040,14 +2990,15 @@
 		<StasisImmune />
 		<StunImmune />
 		<Projectile id="0">
-			<ObjectId>Dragon Attack Green Ball</ObjectId>
+			<ObjectId>Raised Shot: Verdant Seed</ObjectId>
+			<Size>180</Size>
 			<Damage>176</Damage>
 			<Speed>30</Speed>
 			<LifetimeMS>3000</LifetimeMS>
 			<PassesCover />
 		</Projectile>
 		<Projectile id="1">
-			<ObjectId>Dragon Attack Green Spin Ball</ObjectId>
+			<ObjectId>Raised Shot: Thorn Burr</ObjectId>
 			<Damage>156</Damage>
 			<Speed>45</Speed>
 			<Size>90</Size>
@@ -3055,27 +3006,28 @@
 			<ConditionEffect duration="5">Sick</ConditionEffect>
 		</Projectile>
 		<Projectile id="2">
-			<ObjectId>Dragon Attack Green Arrow</ObjectId>
+			<ObjectId>Raised Shot: Limoz's Quill</ObjectId>
 			<Speed>100</Speed>
 			<Damage>98</Damage>
 			<Size>100</Size>
 			<LifetimeMS>1200</LifetimeMS>
 		</Projectile>
 		<Projectile id="3">
-			<ObjectId>Dragon Attack Green Bullet</ObjectId>
+			<ObjectId>Raised Shot: Thorn Shard</ObjectId>
+			<Size>180</Size>
 			<Damage>156</Damage>
 			<Speed>100</Speed>
 			<LifetimeMS>1000</LifetimeMS>
 		</Projectile>
 		<Projectile id="4">
-			<ObjectId>Dragon Attack Green Spine</ObjectId>
+			<ObjectId>Raised Shot: Dragon Thorn</ObjectId>
 			<Speed>55</Speed>
 			<Damage>130</Damage>
 			<Size>100</Size>
 			<LifetimeMS>2500</LifetimeMS>
 		</Projectile>
 		<Projectile id="5">
-			<ObjectId>Dragon Attack Blue Fireball</ObjectId>
+			<ObjectId>Raised Shot: Coldfire</ObjectId>
 			<Speed>75</Speed>
 			<Damage>98</Damage>
 			<Size>140</Size>
@@ -3083,7 +3035,7 @@
 			<ConditionEffect duration="8">Weak</ConditionEffect>
 		</Projectile>
 		<Projectile id="6">
-			<ObjectId>Dragon Attack Red Spinning Fireball</ObjectId>
+			<ObjectId>Raised Shot: Wheel of Embers</ObjectId>
 			<Speed>55</Speed>
 			<Damage>156</Damage>
 			<Size>110</Size>
@@ -3128,7 +3080,7 @@
 			<ConditionEffect duration="1">Quiet</ConditionEffect>
 		</Projectile>
 		<Projectile id="100">
-			<ObjectId>Dragon Attack Green Spine</ObjectId>
+			<ObjectId>Raised Shot: Dragon Thorn</ObjectId>
 			<Speed>70</Speed>
 			<Damage>112</Damage>
 			<Size>100</Size>
@@ -3136,7 +3088,7 @@
 			<ConditionEffect duration="2">Sick</ConditionEffect>
 		</Projectile>
 		<Projectile id="101">
-			<ObjectId>Dragon Attack Green Ball</ObjectId>
+			<ObjectId>Raised Shot: Verdant Seed</ObjectId>
 			<Speed>40</Speed>
 			<Damage>140</Damage>
 			<Size>120</Size>
@@ -3146,10 +3098,8 @@
 	<Object type="0x8C1A" id="Elder NM Blue Dragon God Remains">
 		<DisplayId>Remains of Nikao the Azure Dragon</DisplayId>
 		<Class>GameObject</Class>
-		<AnimatedTexture>
-			<File>chars16x16dEncounters2</File>
-			<Index>45</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderBosses80x80</File><Index>0x13</Index></AnimatedTexture>
+		<Detail>2.917</Detail>
 		<Size>175</Size>
 		<Corpse />
 		<NoMiniMap />
@@ -3163,15 +3113,10 @@
 		<Group>Dragon Gods</Group>
 		<Enemy />
 		<Class>Character</Class>
-		<AnimatedTexture>
-			<File>chars16x16dEncounters2</File>
-			<Index>45</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>raisedBosses80x80</File><Index>0x13</Index></AnimatedTexture>
+		<Detail>2.917</Detail>
 		<AltTexture id="1">
-			<AnimatedTexture>
-				<File>chars16x16dEncounters2</File>
-				<Index>46</Index>
-			</AnimatedTexture>
+			<Texture><File>elderStates80x80</File><Index>0x56</Index></Texture>
 		</AltTexture>
 		<HitSound>monster/skeletons_hit</HitSound>
 		<DeathSound>monster/skeletons_death</DeathSound>
@@ -3188,14 +3133,14 @@
 		<StasisImmune />
 		<StunImmune />
 		<Projectile id="0">
-			<ObjectId>Dragon Attack Blue Bullet</ObjectId>
+			<ObjectId>Raised Shot: Ice Fang</ObjectId>
 			<Speed>55</Speed>
 			<Damage>130</Damage>
-			<Size>75</Size>
+			<Size>80</Size>
 			<LifetimeMS>2000</LifetimeMS>
 		</Projectile>
 		<Projectile id="1">
-			<ObjectId>Dragon Attack Blue Fireball</ObjectId>
+			<ObjectId>Raised Shot: Coldfire</ObjectId>
 			<Speed>35</Speed>
 			<Damage>124</Damage>
 			<Size>140</Size>
@@ -3203,21 +3148,21 @@
 			<ConditionEffect duration="8">Weak</ConditionEffect>
 		</Projectile>
 		<Projectile id="2">
-			<ObjectId>Dragon Attack Blue Blast</ObjectId>
+			<ObjectId>Raised Shot: Nikao's Breath</ObjectId>
 			<Speed>55</Speed>
 			<Damage>130</Damage>
 			<Size>100</Size>
 			<LifetimeMS>1700</LifetimeMS>
 		</Projectile>
 		<Projectile id="3">
-			<ObjectId>Water Storm</ObjectId>
+			<ObjectId>Raised Shot: Nikao's Whirlpool</ObjectId>
 			<Speed>40</Speed>
 			<Damage>104</Damage>
 			<Size>125</Size>
 			<LifetimeMS>5000</LifetimeMS>
 		</Projectile>
 		<Projectile id="5">
-			<ObjectId>Dragon Attack Green Spin Ball</ObjectId>
+			<ObjectId>Raised Shot: Thorn Burr</ObjectId>
 			<Damage>104</Damage>
 			<Speed>40</Speed>
 			<Size>90</Size>
@@ -3225,7 +3170,7 @@
 			<ConditionEffect duration="5">Sick</ConditionEffect>
 		</Projectile>
 		<Projectile id="6">
-			<ObjectId>Dragon Attack Red Spinning Fireball</ObjectId>
+			<ObjectId>Raised Shot: Wheel of Embers</ObjectId>
 			<Speed>35</Speed>
 			<Damage>104</Damage>
 			<Size>110</Size>
@@ -3270,14 +3215,14 @@
 			<ConditionEffect duration="1">Quiet</ConditionEffect>
 		</Projectile>
 		<Projectile id="100">
-			<ObjectId>Dragon Attack Blue Bullet</ObjectId>
+			<ObjectId>Raised Shot: Ice Fang</ObjectId>
 			<Speed>65</Speed>
 			<Damage>89</Damage>
 			<Size>100</Size>
 			<LifetimeMS>3600</LifetimeMS>
 		</Projectile>
 		<Projectile id="101">
-			<ObjectId>Water Storm</ObjectId>
+			<ObjectId>Raised Shot: Nikao's Whirlpool</ObjectId>
 			<Speed>45</Speed>
 			<Damage>111</Damage>
 			<Size>120</Size>
@@ -3288,10 +3233,8 @@
 	<Object type="0x8C1C" id="Elder NM Red Dragon God Remains">
 		<DisplayId>Remains of Pyyr the Crimson Dragon</DisplayId>
 		<Class>GameObject</Class>
-		<AnimatedTexture>
-			<File>chars16x16dEncounters2</File>
-			<Index>47</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderBosses80x80</File><Index>0x14</Index></AnimatedTexture>
+		<Detail>3.333</Detail>
 		<Size>200</Size>
 		<Corpse />
 		<NoMiniMap />
@@ -3305,15 +3248,10 @@
 		<Group>Red Dragon God Group</Group>
 		<Enemy />
 		<Class>Character</Class>
-		<AnimatedTexture>
-			<File>chars16x16dEncounters2</File>
-			<Index>47</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>raisedBosses80x80</File><Index>0x14</Index></AnimatedTexture>
+		<Detail>3.333</Detail>
 		<AltTexture id="1">
-			<AnimatedTexture>
-				<File>chars16x16dEncounters2</File>
-				<Index>48</Index>
-			</AnimatedTexture>
+			<Texture><File>elderStates80x80</File><Index>0x57</Index></Texture>
 		</AltTexture>
 		<HitSound>monster/skeletons_hit</HitSound>
 		<DeathSound>monster/skeletons_death</DeathSound>
@@ -3330,21 +3268,21 @@
 		<StasisImmune />
 		<StunImmune />
 		<Projectile id="0">
-			<ObjectId>Dragon Attack Red Big Fireball</ObjectId>
+			<ObjectId>Raised Shot: Pyyr's Great Fire</ObjectId>
 			<Speed>35</Speed>
 			<Damage>156</Damage>
 			<Size>400</Size>
 			<LifetimeMS>2500</LifetimeMS>
 		</Projectile>
 		<Projectile id="1">
-			<ObjectId>Dragon Attack Red Firewave</ObjectId>
+			<ObjectId>Raised Shot: Pyyr's Breath</ObjectId>
 			<Speed>85</Speed>
 			<Damage>130</Damage>
 			<Size>140</Size>
 			<LifetimeMS>1200</LifetimeMS>
 		</Projectile>
 		<Projectile id="2">
-			<ObjectId>Dragon Attack Red Spinning Fireball</ObjectId>
+			<ObjectId>Raised Shot: Wheel of Embers</ObjectId>
 			<Speed>55</Speed>
 			<Damage>156</Damage>
 			<Size>110</Size>
@@ -3352,14 +3290,14 @@
 			<ConditionEffect duration="3">Armor Broken</ConditionEffect>
 		</Projectile>
 		<Projectile id="3">
-			<ObjectId>Dragon Attack Red Orb</ObjectId>
+			<ObjectId>Raised Shot: Molten Heart</ObjectId>
 			<Speed>60</Speed>
 			<Damage>98</Damage>
 			<Size>200</Size>
 			<LifetimeMS>1200</LifetimeMS>
 		</Projectile>
 		<Projectile id="4">
-			<ObjectId>Dragon Attack Green Spin Ball</ObjectId>
+			<ObjectId>Raised Shot: Thorn Burr</ObjectId>
 			<Damage>156</Damage>
 			<Speed>40</Speed>
 			<Size>90</Size>
@@ -3367,7 +3305,7 @@
 			<ConditionEffect duration="5">Sick</ConditionEffect>
 		</Projectile>
 		<Projectile id="5">
-			<ObjectId>Dragon Attack Blue Fireball</ObjectId>
+			<ObjectId>Raised Shot: Coldfire</ObjectId>
 			<Speed>75</Speed>
 			<Damage>98</Damage>
 			<Size>140</Size>
@@ -3375,7 +3313,7 @@
 			<ConditionEffect duration="8">Weak</ConditionEffect>
 		</Projectile>
 		<Projectile id="6">
-			<ObjectId>Dragon Attack Black Spin</ObjectId>
+			<ObjectId>Raised Shot: Obsidian Blade</ObjectId>
 			<Speed>90</Speed>
 			<Damage>58</Damage>
 			<Size>100</Size>
@@ -3383,28 +3321,28 @@
 			<ConditionEffect duration="8" target="1">Stasis</ConditionEffect>
 		</Projectile>
 		<Projectile id="7">
-			<ObjectId>Red Fire</ObjectId>
+			<ObjectId>Raised Shot: Dragonfire</ObjectId>
 			<Speed>100</Speed>
 			<Damage>65</Damage>
 			<Size>100</Size>
 			<LifetimeMS>1200</LifetimeMS>
 		</Projectile>
 		<Projectile id="8">
-			<ObjectId>Red Fire</ObjectId>
+			<ObjectId>Raised Shot: Dragonfire</ObjectId>
 			<Speed>55</Speed>
 			<Damage>65</Damage>
 			<Size>100</Size>
 			<LifetimeMS>1200</LifetimeMS>
 		</Projectile>
 		<Projectile id="9">
-			<ObjectId>Red Fire</ObjectId>
+			<ObjectId>Raised Shot: Dragonfire</ObjectId>
 			<Speed>55</Speed>
 			<Damage>65</Damage>
 			<Size>100</Size>
 			<LifetimeMS>1200</LifetimeMS>
 		</Projectile>
 		<Projectile id="10">
-			<ObjectId>Red Fire</ObjectId>
+			<ObjectId>Raised Shot: Dragonfire</ObjectId>
 			<Speed>25</Speed>
 			<Damage>455</Damage>
 			<Size>200</Size>
@@ -3448,14 +3386,14 @@
 			<ConditionEffect duration="1">Quiet</ConditionEffect>
 		</Projectile>
 		<Projectile id="100">
-			<ObjectId>Red Fire</ObjectId>
+			<ObjectId>Raised Shot: Dragonfire</ObjectId>
 			<Speed>85</Speed>
 			<Damage>62</Damage>
 			<Size>100</Size>
 			<LifetimeMS>1300</LifetimeMS>
 		</Projectile>
 		<Projectile id="101">
-			<ObjectId>Dragon Attack Red Big Fireball</ObjectId>
+			<ObjectId>Raised Shot: Pyyr's Great Fire</ObjectId>
 			<Speed>40</Speed>
 			<Damage>97</Damage>
 			<Size>130</Size>
@@ -3465,10 +3403,8 @@
 	<Object type="0x8C1E" id="Elder NM Black Dragon God Remains">
 		<DisplayId>Remains of Feargus the Obsidian Dragon</DisplayId>
 		<Class>GameObject</Class>
-		<AnimatedTexture>
-			<File>chars16x16dEncounters2</File>
-			<Index>51</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderBosses80x80</File><Index>0x15</Index></AnimatedTexture>
+		<Detail>4</Detail>
 		<Size>240</Size>
 		<Corpse />
 		<NoMiniMap />
@@ -3481,21 +3417,13 @@
 		<DisplayId>Empowered Feargus the Obsidian Dragon</DisplayId>
 		<Enemy />
 		<Class>Character</Class>
-		<AnimatedTexture>
-			<File>chars16x16dEncounters2</File>
-			<Index>51</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>raisedBosses80x80</File><Index>0x15</Index></AnimatedTexture>
+		<Detail>4</Detail>
 		<AltTexture id="1">
-			<AnimatedTexture>
-				<File>chars16x16dEncounters2</File>
-				<Index>52</Index>
-			</AnimatedTexture>
+			<Texture><File>elderStates80x80</File><Index>0x58</Index></Texture>
 		</AltTexture>
 		<AltTexture id="2">
-			<Texture>
-				<File>invisible</File>
-				<Index>0</Index>
-			</Texture>
+			<Texture><File>invisible</File><Index>0</Index></Texture>
 		</AltTexture>
 		<HitSound>monster/skeletons_hit</HitSound>
 		<DeathSound>monster/skeletons_death</DeathSound>
@@ -3511,14 +3439,14 @@
 		<StasisImmune />
 		<StunImmune />
 		<Projectile id="0">
-			<ObjectId>Dragon Attack Black Ray</ObjectId>
+			<ObjectId>Raised Shot: Feargus's Ray</ObjectId>
 			<Speed>55</Speed>
 			<Damage>195</Damage>
 			<Size>240</Size>
 			<LifetimeMS>1500</LifetimeMS>
 		</Projectile>
 		<Projectile id="1">
-			<ObjectId>Dragon Attack Black Spin</ObjectId>
+			<ObjectId>Raised Shot: Obsidian Blade</ObjectId>
 			<Speed>90</Speed>
 			<Damage>58</Damage>
 			<Size>100</Size>
@@ -3526,28 +3454,28 @@
 			<ConditionEffect duration="8" target="1">Stasis</ConditionEffect>
 		</Projectile>
 		<Projectile id="2">
-			<ObjectId>Dragon Attack Black Shot</ObjectId>
+			<ObjectId>Raised Shot: Shadowflame</ObjectId>
 			<Speed>55</Speed>
 			<Damage>130</Damage>
 			<Size>140</Size>
 			<LifetimeMS>1200</LifetimeMS>
 		</Projectile>
 		<Projectile id="3">
-			<ObjectId>Dragon Attack Black Bullet</ObjectId>
+			<ObjectId>Raised Shot: Obsidian Splinter</ObjectId>
 			<Speed>100</Speed>
 			<Damage>195</Damage>
 			<Size>140</Size>
 			<LifetimeMS>1200</LifetimeMS>
 		</Projectile>
 		<Projectile id="4">
-			<ObjectId>Black Missile</ObjectId>
+			<ObjectId>Raised Shot: Scale of Feargus</ObjectId>
 			<Speed>55</Speed>
 			<Damage>130</Damage>
 			<Size>100</Size>
 			<LifetimeMS>1200</LifetimeMS>
 		</Projectile>
 		<Projectile id="5">
-			<ObjectId>Dragon Attack Blue Fireball</ObjectId>
+			<ObjectId>Raised Shot: Coldfire</ObjectId>
 			<Speed>75</Speed>
 			<Damage>98</Damage>
 			<Size>140</Size>
@@ -3555,7 +3483,7 @@
 			<ConditionEffect duration="8">Weak</ConditionEffect>
 		</Projectile>
 		<Projectile id="6">
-			<ObjectId>Dragon Attack Red Spinning Fireball</ObjectId>
+			<ObjectId>Raised Shot: Wheel of Embers</ObjectId>
 			<Speed>55</Speed>
 			<Damage>65</Damage>
 			<Size>110</Size>
@@ -3563,7 +3491,7 @@
 			<ConditionEffect duration="3">Armor Broken</ConditionEffect>
 		</Projectile>
 		<Projectile id="7">
-			<ObjectId>Dragon Attack Green Spin Ball</ObjectId>
+			<ObjectId>Raised Shot: Thorn Burr</ObjectId>
 			<Damage>156</Damage>
 			<Speed>40</Speed>
 			<Size>90</Size>
@@ -3571,21 +3499,21 @@
 			<ConditionEffect duration="5">Sick</ConditionEffect>
 		</Projectile>
 		<Projectile id="8">
-			<ObjectId>Black Missile</ObjectId>
+			<ObjectId>Raised Shot: Scale of Feargus</ObjectId>
 			<Speed>55</Speed>
 			<Damage>65</Damage>
 			<Size>100</Size>
 			<LifetimeMS>1200</LifetimeMS>
 		</Projectile>
 		<Projectile id="9">
-			<ObjectId>Black Missile</ObjectId>
+			<ObjectId>Raised Shot: Scale of Feargus</ObjectId>
 			<Speed>55</Speed>
 			<Damage>65</Damage>
 			<Size>100</Size>
 			<LifetimeMS>1200</LifetimeMS>
 		</Projectile>
 		<Projectile id="10">
-			<ObjectId>Black Missile</ObjectId>
+			<ObjectId>Raised Shot: Scale of Feargus</ObjectId>
 			<Speed>25</Speed>
 			<Damage>455</Damage>
 			<Size>200</Size>
@@ -3629,14 +3557,14 @@
 			<ConditionEffect duration="1">Quiet</ConditionEffect>
 		</Projectile>
 		<Projectile id="100">
-			<ObjectId>Dragon Attack Black Shot</ObjectId>
+			<ObjectId>Raised Shot: Shadowflame</ObjectId>
 			<Speed>75</Speed>
 			<Damage>94</Damage>
 			<Size>100</Size>
 			<LifetimeMS>2000</LifetimeMS>
 		</Projectile>
 		<Projectile id="101">
-			<ObjectId>Black Missile</ObjectId>
+			<ObjectId>Raised Shot: Scale of Feargus</ObjectId>
 			<Speed>55</Speed>
 			<Damage>117</Damage>
 			<Size>110</Size>
@@ -3646,10 +3574,8 @@
 	<Object type="0x8C20" id="Elder Thessal the Mermaid Goddess Remains">
 		<DisplayId>Remains of Thessal the Mermaid Goddess</DisplayId>
 		<Class>GameObject</Class>
-		<AnimatedTexture>
-			<File>drRemote_draw_992396809</File>
-			<Index>0</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderBosses80x80</File><Index>0x0e</Index></AnimatedTexture>
+		<Detail>4.8</Detail>
 		<Size>240</Size>
 		<Corpse />
 		<NoMiniMap />
@@ -3663,10 +3589,9 @@
 		<Group>Ocean Trench</Group>
 		<Enemy />
 		<Class>Character</Class>
-		<AnimatedTexture>
-			<File>drRemote_draw_992396809</File>
-			<Index>0</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>raisedBosses80x80</File><Index>0x0e</Index></AnimatedTexture>
+		<Detail>4.8</Detail>
+		<Restless/>
 		<HitSound>monster/medusa_hit</HitSound>
 		<DeathSound>monster/medusa_death</DeathSound>
 		<MaxHitPoints>138000</MaxHitPoints>
@@ -3682,7 +3607,7 @@
 		<Defense>70</Defense>
 		<NoArticle />
 		<Projectile id="0">
-			<ObjectId>Thunder Swirl</ObjectId>
+			<ObjectId>Raised Shot: Stormspout</ObjectId>
 			<Speed>55</Speed>
 			<Damage>130</Damage>
 			<Size>110</Size>
@@ -3690,21 +3615,21 @@
 			<ConditionEffect duration="2.4">Armor Broken</ConditionEffect>
 		</Projectile>
 		<Projectile id="1">
-			<ObjectId>Trident</ObjectId>
+			<ObjectId>Raised Shot: Coral Trident</ObjectId>
 			<Speed>70</Speed>
 			<Damage>84</Damage>
 			<Size>100</Size>
 			<LifetimeMS>3000</LifetimeMS>
 		</Projectile>
 		<Projectile id="2">
-			<ObjectId>Super Trident</ObjectId>
+			<ObjectId>Raised Shot: Thessal's Trident</ObjectId>
 			<Speed>60</Speed>
 			<Damage>130</Damage>
 			<Size>110</Size>
 			<LifetimeMS>3000</LifetimeMS>
 		</Projectile>
 		<Projectile id="3">
-			<ObjectId>Yellow Wall</ObjectId>
+			<ObjectId>Raised Shot: Storm Surge</ObjectId>
 			<Speed>60</Speed>
 			<Damage>156</Damage>
 			<Size>160</Size>
@@ -3751,14 +3676,14 @@
 			<ConditionEffect duration="1">Quiet</ConditionEffect>
 		</Projectile>
 		<Projectile id="100">
-			<ObjectId>Trident</ObjectId>
+			<ObjectId>Raised Shot: Coral Trident</ObjectId>
 			<Speed>55</Speed>
 			<Damage>105</Damage>
 			<Size>100</Size>
 			<LifetimeMS>4600</LifetimeMS>
 		</Projectile>
 		<Projectile id="101">
-			<ObjectId>Thunder Swirl</ObjectId>
+			<ObjectId>Raised Shot: Stormspout</ObjectId>
 			<Speed>45</Speed>
 			<Damage>105</Damage>
 			<Size>110</Size>
@@ -3768,10 +3693,8 @@
 	<Object type="0x8C22" id="Elder Tomb Defender Remains">
 		<DisplayId>Remains of Bes</DisplayId>
 		<Class>GameObject</Class>
-		<AnimatedTexture>
-			<File>drRemote_draw_1014370454</File>
-			<Index>0</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderBosses80x80</File><Index>0x0f</Index></AnimatedTexture>
+		<Detail>4.8</Detail>
 		<Size>240</Size>
 		<Corpse />
 		<NoMiniMap />
@@ -3787,10 +3710,8 @@
 		<DisplayId>Empowered Bes</DisplayId>
 		<Quest />
 		<Level>1</Level>
-		<AnimatedTexture>
-			<File>drRemote_draw_1014370454</File>
-			<Index>0</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>raisedBosses80x80</File><Index>0x0f</Index></AnimatedTexture>
+		<Detail>4.8</Detail>
 		<HitSound>monster/medusa_hit</HitSound>
 		<DeathSound>monster/medusa_death</DeathSound>
 		<MaxHitPoints>200000</MaxHitPoints>
@@ -3801,7 +3722,7 @@
 		<NoArticle />
 		<StunImmume />
 		<Projectile id="0">
-			<ObjectId>Darkness Bolt</ObjectId>
+			<ObjectId>Raised Shot: Eclipse Bolt</ObjectId>
 			<Damage>312</Damage>
 			<Speed>60</Speed>
 			<LifetimeMS>2000</LifetimeMS>
@@ -3809,7 +3730,8 @@
 			<MultiHit />
 		</Projectile>
 		<Projectile id="1">
-			<ObjectId>Fire Boomerang</ObjectId>
+			<ObjectId>Raised Shot: Ra's Boomerang</ObjectId>
+			<Size>200</Size>
 			<Damage>195</Damage>
 			<Speed>60</Speed>
 			<LifetimeMS>5000</LifetimeMS>
@@ -3819,7 +3741,7 @@
 			<MultiHit />
 		</Projectile>
 		<Projectile id="2">
-			<ObjectId>Silver Shield</ObjectId>
+			<ObjectId>Raised Shot: Shield of Bes</ObjectId>
 			<Damage>208</Damage>
 			<Speed>70</Speed>
 			<LifetimeMS>540</LifetimeMS>
@@ -3827,7 +3749,7 @@
 			<Size>200</Size>
 		</Projectile>
 		<Projectile id="3">
-			<ObjectId>Dark Gray Spinner</ObjectId>
+			<ObjectId>Raised Shot: Millstone</ObjectId>
 			<Damage>0</Damage>
 			<Speed>120</Speed>
 			<LifetimeMS>5000</LifetimeMS>
@@ -3836,7 +3758,7 @@
 			<Size>200</Size>
 		</Projectile>
 		<Projectile id="4">
-			<ObjectId>Silver Shield</ObjectId>
+			<ObjectId>Raised Shot: Shield of Bes</ObjectId>
 			<Damage>78</Damage>
 			<Speed>80</Speed>
 			<LifetimeMS>1200</LifetimeMS>
@@ -3885,14 +3807,14 @@
 			<ConditionEffect duration="1">Quiet</ConditionEffect>
 		</Projectile>
 		<Projectile id="100">
-			<ObjectId>Silver Shield</ObjectId>
+			<ObjectId>Raised Shot: Shield of Bes</ObjectId>
 			<Speed>65</Speed>
 			<Damage>168</Damage>
 			<Size>100</Size>
 			<LifetimeMS>2200</LifetimeMS>
 		</Projectile>
 		<Projectile id="101">
-			<ObjectId>Fire Boomerang</ObjectId>
+			<ObjectId>Raised Shot: Ra's Boomerang</ObjectId>
 			<Speed>55</Speed>
 			<Damage>187</Damage>
 			<Size>110</Size>
@@ -3903,10 +3825,8 @@
 	<Object type="0x8C24" id="Elder Tomb Support Remains">
 		<DisplayId>Remains of Nut</DisplayId>
 		<Class>GameObject</Class>
-		<AnimatedTexture>
-			<File>drRemote_draw_1014509324</File>
-			<Index>0</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderBosses80x80</File><Index>0x10</Index></AnimatedTexture>
+		<Detail>4.8</Detail>
 		<Size>240</Size>
 		<Corpse />
 		<NoMiniMap />
@@ -3922,10 +3842,9 @@
 		<DisplayId>Empowered Nut</DisplayId>
 		<Quest />
 		<Level>1</Level>
-		<AnimatedTexture>
-			<File>drRemote_draw_1014509324</File>
-			<Index>0</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>raisedBosses80x80</File><Index>0x10</Index></AnimatedTexture>
+		<Detail>4.8</Detail>
+		<Restless/>
 		<HitSound>monster/medusa_hit</HitSound>
 		<DeathSound>monster/medusa_death</DeathSound>
 		<MaxHitPoints>160000</MaxHitPoints>
@@ -3936,7 +3855,7 @@
 		<NoArticle />
 		<StasisImmune />
 		<Projectile id="0">
-			<ObjectId>Darkness Bolt</ObjectId>
+			<ObjectId>Raised Shot: Eclipse Bolt</ObjectId>
 			<Damage>234</Damage>
 			<Speed>100</Speed>
 			<LifetimeMS>2000</LifetimeMS>
@@ -3944,7 +3863,8 @@
 			<MultiHit />
 		</Projectile>
 		<Projectile id="1">
-			<ObjectId>Grey Boomerang</ObjectId>
+			<ObjectId>Raised Shot: Moon Boomerang</ObjectId>
+			<Size>200</Size>
 			<Damage>52</Damage>
 			<Speed>40</Speed>
 			<LifetimeMS>4000</LifetimeMS>
@@ -3953,7 +3873,8 @@
 			<MultiHit />
 		</Projectile>
 		<Projectile id="2">
-			<ObjectId>Blue Boomerang</ObjectId>
+			<ObjectId>Raised Shot: Night Boomerang</ObjectId>
+			<Size>200</Size>
 			<Damage>52</Damage>
 			<Speed>40</Speed>
 			<LifetimeMS>4000</LifetimeMS>
@@ -3962,7 +3883,8 @@
 			<MultiHit />
 		</Projectile>
 		<Projectile id="3">
-			<ObjectId>Green Boomerang</ObjectId>
+			<ObjectId>Raised Shot: Geb's Boomerang</ObjectId>
+			<Size>200</Size>
 			<Damage>52</Damage>
 			<Speed>20</Speed>
 			<LifetimeMS>4000</LifetimeMS>
@@ -3971,7 +3893,8 @@
 			<MultiHit />
 		</Projectile>
 		<Projectile id="4">
-			<ObjectId>Purple Boomerang</ObjectId>
+			<ObjectId>Raised Shot: Dusk Boomerang</ObjectId>
+			<Size>200</Size>
 			<Damage>52</Damage>
 			<Speed>40</Speed>
 			<LifetimeMS>4000</LifetimeMS>
@@ -3980,7 +3903,7 @@
 			<MultiHit />
 		</Projectile>
 		<Projectile id="5">
-			<ObjectId>Black Arrow</ObjectId>
+			<ObjectId>Raised Shot: Jet Arrow</ObjectId>
 			<Damage>52</Damage>
 			<Speed>80</Speed>
 			<LifetimeMS>4000</LifetimeMS>
@@ -3988,7 +3911,7 @@
 			<Size>100</Size>
 		</Projectile>
 		<Projectile id="6">
-			<ObjectId>Spring Green Arrow</ObjectId>
+			<ObjectId>Raised Shot: Reed Arrow</ObjectId>
 			<Damage>260</Damage>
 			<Speed>40</Speed>
 			<LifetimeMS>4000</LifetimeMS>
@@ -3997,7 +3920,7 @@
 			<Size>200</Size>
 		</Projectile>
 		<Projectile id="7">
-			<ObjectId>Dark Gray Spinner</ObjectId>
+			<ObjectId>Raised Shot: Millstone</ObjectId>
 			<Damage>0</Damage>
 			<Speed>120</Speed>
 			<LifetimeMS>5000</LifetimeMS>
@@ -4006,7 +3929,7 @@
 			<Size>200</Size>
 		</Projectile>
 		<Projectile id="8">
-			<ObjectId>Ice Magic</ObjectId>
+			<ObjectId>Raised Shot: Starlight of Nut</ObjectId>
 			<Damage>65</Damage>
 			<Speed>100</Speed>
 			<LifetimeMS>4000</LifetimeMS>
@@ -4054,7 +3977,7 @@
 			<ConditionEffect duration="1">Quiet</ConditionEffect>
 		</Projectile>
 		<Projectile id="100">
-			<ObjectId>Ice Magic</ObjectId>
+			<ObjectId>Raised Shot: Starlight of Nut</ObjectId>
 			<Speed>80</Speed>
 			<Damage>32</Damage>
 			<Size>100</Size>
@@ -4062,7 +3985,7 @@
 			<ConditionEffect duration="1.5">Slowed</ConditionEffect>
 		</Projectile>
 		<Projectile id="101">
-			<ObjectId>Purple Boomerang</ObjectId>
+			<ObjectId>Raised Shot: Dusk Boomerang</ObjectId>
 			<Speed>40</Speed>
 			<Damage>41</Damage>
 			<Size>110</Size>
@@ -4072,10 +3995,8 @@
 	<Object type="0x8C26" id="Elder Tomb Attacker Remains">
 		<DisplayId>Remains of Geb</DisplayId>
 		<Class>GameObject</Class>
-		<AnimatedTexture>
-			<File>drRemote_draw_1099102726</File>
-			<Index>0</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderBosses80x80</File><Index>0x11</Index></AnimatedTexture>
+		<Detail>4.8</Detail>
 		<Size>240</Size>
 		<Corpse />
 		<NoMiniMap />
@@ -4091,10 +4012,8 @@
 		<DisplayId>Empowered Geb</DisplayId>
 		<Quest />
 		<Level>1</Level>
-		<AnimatedTexture>
-			<File>drRemote_draw_1099102726</File>
-			<Index>0</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>raisedBosses80x80</File><Index>0x11</Index></AnimatedTexture>
+		<Detail>4.8</Detail>
 		<HitSound>monster/medusa_hit</HitSound>
 		<DeathSound>monster/medusa_death</DeathSound>
 		<MaxHitPoints>180000</MaxHitPoints>
@@ -4105,7 +4024,7 @@
 		<NoArticle />
 		<StunImmume />
 		<Projectile id="0">
-			<ObjectId>Darkness Bolt</ObjectId>
+			<ObjectId>Raised Shot: Eclipse Bolt</ObjectId>
 			<Damage>364</Damage>
 			<Speed>80</Speed>
 			<LifetimeMS>2000</LifetimeMS>
@@ -4113,7 +4032,8 @@
 			<MultiHit />
 		</Projectile>
 		<Projectile id="1">
-			<ObjectId>Green Boomerang</ObjectId>
+			<ObjectId>Raised Shot: Geb's Boomerang</ObjectId>
+			<Size>200</Size>
 			<Damage>130</Damage>
 			<Speed>40</Speed>
 			<LifetimeMS>3600</LifetimeMS>
@@ -4122,7 +4042,7 @@
 			<MultiHit />
 		</Projectile>
 		<Projectile id="2">
-			<ObjectId>Fire Magic</ObjectId>
+			<ObjectId>Raised Shot: Desert Fire</ObjectId>
 			<Damage>39</Damage>
 			<Speed>100</Speed>
 			<LifetimeMS>2000</LifetimeMS>
@@ -4130,7 +4050,7 @@
 			<Size>100</Size>
 		</Projectile>
 		<Projectile id="3">
-			<ObjectId>Dark Gray Spinner</ObjectId>
+			<ObjectId>Raised Shot: Millstone</ObjectId>
 			<Damage>0</Damage>
 			<Speed>120</Speed>
 			<LifetimeMS>5000</LifetimeMS>
@@ -4139,7 +4059,7 @@
 			<Size>200</Size>
 		</Projectile>
 		<Projectile id="4">
-			<ObjectId>Fireball</ObjectId>
+			<ObjectId>Raised Shot: Burning Scarab</ObjectId>
 			<Damage>104</Damage>
 			<Speed>60</Speed>
 			<LifetimeMS>2000</LifetimeMS>
@@ -4147,7 +4067,7 @@
 			<Parametric />
 		</Projectile>
 		<Projectile id="5">
-			<ObjectId>Darkness Bolt</ObjectId>
+			<ObjectId>Raised Shot: Eclipse Bolt</ObjectId>
 			<Damage>260</Damage>
 			<Speed>50</Speed>
 			<LifetimeMS>4000</LifetimeMS>
@@ -4196,14 +4116,14 @@
 			<ConditionEffect duration="1">Quiet</ConditionEffect>
 		</Projectile>
 		<Projectile id="100">
-			<ObjectId>Fireball</ObjectId>
+			<ObjectId>Raised Shot: Burning Scarab</ObjectId>
 			<Speed>60</Speed>
 			<Damage>94</Damage>
 			<Size>100</Size>
 			<LifetimeMS>2000</LifetimeMS>
 		</Projectile>
 		<Projectile id="101">
-			<ObjectId>Fire Magic</ObjectId>
+			<ObjectId>Raised Shot: Desert Fire</ObjectId>
 			<Speed>22</Speed>
 			<Damage>164</Damage>
 			<Size>160</Size>
@@ -4213,10 +4133,8 @@
 	<Object type="0x8C28" id="Elder lod Ivory Wyvern Remains">
 		<DisplayId>Remains of Ivory Wyvern</DisplayId>
 		<Class>GameObject</Class>
-		<AnimatedTexture>
-			<File>lairOfDraconisChars16x16</File>
-			<Index>4</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderBosses80x80</File><Index>0x16</Index></AnimatedTexture>
+		<Detail>3</Detail>
 		<Size>180</Size>
 		<Corpse />
 		<NoMiniMap />
@@ -4231,62 +4149,33 @@
 		<Group>Wyvern</Group>
 		<Enemy />
 		<Portrait>
-			<AnimatedTexture>
-				<File>lairOfDraconisChars16x16</File>
-				<Index>4</Index>
-			</AnimatedTexture>
+			<AnimatedTexture><File>raisedBosses80x80</File><Index>0x16</Index></AnimatedTexture>
 		</Portrait>
-		<AnimatedTexture>
-			<File>lairOfDraconisChars16x16</File>
-			<Index>4</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>raisedBosses80x80</File><Index>0x16</Index></AnimatedTexture>
+		<Detail>3</Detail>
 		<AltTexture id="1">
-			<Texture>
-				<File>lairOfDraconisObjects16x16</File>
-				<Index>0x66</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x59</Index></Texture>
 		</AltTexture>
 		<AltTexture id="2">
-			<Texture>
-				<File>lairOfDraconisObjects16x16</File>
-				<Index>0x67</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x5a</Index></Texture>
 		</AltTexture>
 		<AltTexture id="3">
-			<Texture>
-				<File>lairOfDraconisObjects16x16</File>
-				<Index>0x68</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x5b</Index></Texture>
 		</AltTexture>
 		<AltTexture id="4">
-			<Texture>
-				<File>lairOfDraconisObjects16x16</File>
-				<Index>0x69</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x5c</Index></Texture>
 		</AltTexture>
 		<AltTexture id="5">
-			<Texture>
-				<File>lairOfDraconisObjects16x16</File>
-				<Index>0x60</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x5d</Index></Texture>
 		</AltTexture>
 		<AltTexture id="6">
-			<Texture>
-				<File>lairOfDraconisObjects16x16</File>
-				<Index>0x61</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x5e</Index></Texture>
 		</AltTexture>
 		<AltTexture id="7">
-			<Texture>
-				<File>lairOfDraconisObjects16x16</File>
-				<Index>0x62</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x5f</Index></Texture>
 		</AltTexture>
 		<AltTexture id="8">
-			<Texture>
-				<File>lairOfDraconisObjects16x16</File>
-				<Index>0x63</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x60</Index></Texture>
 		</AltTexture>
 		<HitSound>monster/dragons_hit</HitSound>
 		<DeathSound>monster/dragons_death</DeathSound>
@@ -4305,14 +4194,14 @@
 		<EventChestBoss />
 		<TrackLoot />
 		<Projectile id="0">
-			<ObjectId>LOD White Shot</ObjectId>
+			<ObjectId>Raised Shot: Ivory Fang</ObjectId>
 			<Speed>65</Speed>
 			<Damage>195</Damage>
 			<LifetimeMS>5000</LifetimeMS>
 			<Size>140</Size>
 		</Projectile>
 		<Projectile id="1">
-			<ObjectId>LOD White Blast</ObjectId>
+			<ObjectId>Raised Shot: Ivory Breath</ObjectId>
 			<Speed>100</Speed>
 			<Damage>195</Damage>
 			<Size>140</Size>
@@ -4320,14 +4209,14 @@
 			<MultiHit />
 		</Projectile>
 		<Projectile id="2">
-			<ObjectId>LOD White Blast</ObjectId>
+			<ObjectId>Raised Shot: Ivory Breath</ObjectId>
 			<Speed>65</Speed>
 			<Damage>162</Damage>
 			<Size>135</Size>
 			<LifetimeMS>3250</LifetimeMS>
 		</Projectile>
 		<Projectile id="3">
-			<ObjectId>LOD White Ball</ObjectId>
+			<ObjectId>Raised Shot: Ivory Orb</ObjectId>
 			<Speed>80</Speed>
 			<Damage>162</Damage>
 			<Size>140</Size>
@@ -4335,7 +4224,7 @@
 			<MultiHit />
 		</Projectile>
 		<Projectile id="4">
-			<ObjectId>LOD White Blast</ObjectId>
+			<ObjectId>Raised Shot: Ivory Breath</ObjectId>
 			<Speed>75</Speed>
 			<Damage>156</Damage>
 			<Size>140</Size>
@@ -4343,14 +4232,14 @@
 			<MultiHit />
 		</Projectile>
 		<Projectile id="5">
-			<ObjectId>LOD Black Ray</ObjectId>
+			<ObjectId>Raised Shot: Feargus's Ray</ObjectId>
 			<Speed>110</Speed>
 			<Damage>156</Damage>
 			<LifetimeMS>2000</LifetimeMS>
 			<Size>180</Size>
 		</Projectile>
 		<Projectile id="6">
-			<ObjectId>LOD Blue Storm</ObjectId>
+			<ObjectId>Raised Shot: Tide Coil</ObjectId>
 			<Speed>65</Speed>
 			<Damage>130</Damage>
 			<LifetimeMS>3400</LifetimeMS>
@@ -4358,7 +4247,7 @@
 			<Size>140</Size>
 		</Projectile>
 		<Projectile id="7">
-			<ObjectId>LOD Green Bullet</ObjectId>
+			<ObjectId>Raised Shot: Thorn Shard</ObjectId>
 			<Speed>85</Speed>
 			<Damage>130</Damage>
 			<LifetimeMS>5000</LifetimeMS>
@@ -4366,7 +4255,7 @@
 			<Size>140</Size>
 		</Projectile>
 		<Projectile id="8">
-			<ObjectId>LOD Red Big Fireball</ObjectId>
+			<ObjectId>Raised Shot: Pyyr's Great Fire</ObjectId>
 			<Speed>75</Speed>
 			<Damage>156</Damage>
 			<Size>300</Size>
@@ -4374,7 +4263,7 @@
 			<MultiHit />
 		</Projectile>
 		<Projectile id="9">
-			<ObjectId>LOD Black Bullet</ObjectId>
+			<ObjectId>Raised Shot: Obsidian Splinter</ObjectId>
 			<Speed>80</Speed>
 			<Damage>195</Damage>
 			<Size>140</Size>
@@ -4383,7 +4272,7 @@
 			<ConditionEffect duration="3" target="1">Stasis</ConditionEffect>
 		</Projectile>
 		<Projectile id="10">
-			<ObjectId>LOD Blue Fireball</ObjectId>
+			<ObjectId>Raised Shot: Coldfire</ObjectId>
 			<Speed>85</Speed>
 			<Damage>104</Damage>
 			<Size>150</Size>
@@ -4392,7 +4281,7 @@
 			<ConditionEffect duration="3">Slowed</ConditionEffect>
 		</Projectile>
 		<Projectile id="11">
-			<ObjectId>LOD Green Spine</ObjectId>
+			<ObjectId>Raised Shot: Dragon Thorn</ObjectId>
 			<Speed>70</Speed>
 			<Damage>110</Damage>
 			<Size>100</Size>
@@ -4401,7 +4290,7 @@
 			<ConditionEffect duration="1">Sick</ConditionEffect>
 		</Projectile>
 		<Projectile id="12">
-			<ObjectId>LOD Red Big Fireball</ObjectId>
+			<ObjectId>Raised Shot: Pyyr's Great Fire</ObjectId>
 			<Speed>60</Speed>
 			<Damage>162</Damage>
 			<Size>150</Size>
@@ -4410,7 +4299,7 @@
 			<ArmorPiercing />
 		</Projectile>
 		<Projectile id="13">
-			<ObjectId>LOD Black Bullet</ObjectId>
+			<ObjectId>Raised Shot: Obsidian Splinter</ObjectId>
 			<Speed>75</Speed>
 			<Damage>156</Damage>
 			<Size>160</Size>
@@ -4418,7 +4307,7 @@
 			<MultiHit />
 		</Projectile>
 		<Projectile id="14">
-			<ObjectId>LOD Blue Fireball</ObjectId>
+			<ObjectId>Raised Shot: Coldfire</ObjectId>
 			<Speed>80</Speed>
 			<Damage>91</Damage>
 			<Size>140</Size>
@@ -4426,7 +4315,7 @@
 			<ConditionEffect duration="3">Slowed</ConditionEffect>
 		</Projectile>
 		<Projectile id="15">
-			<ObjectId>LOD Green Spine</ObjectId>
+			<ObjectId>Raised Shot: Dragon Thorn</ObjectId>
 			<Speed>95</Speed>
 			<Damage>162</Damage>
 			<Size>140</Size>
@@ -4434,7 +4323,7 @@
 			<MultiHit />
 		</Projectile>
 		<Projectile id="16">
-			<ObjectId>LOD Red Orb</ObjectId>
+			<ObjectId>Raised Shot: Molten Heart</ObjectId>
 			<Speed>70</Speed>
 			<Damage>98</Damage>
 			<Size>180</Size>
@@ -4442,7 +4331,7 @@
 			<ArmorPiercing />
 		</Projectile>
 		<Projectile id="17">
-			<ObjectId>LOD Black Spin</ObjectId>
+			<ObjectId>Raised Shot: Obsidian Blade</ObjectId>
 			<Speed>90</Speed>
 			<Damage>156</Damage>
 			<Size>200</Size>
@@ -4452,7 +4341,7 @@
 			<ConditionEffect duration="3" target="1">Stasis</ConditionEffect>
 		</Projectile>
 		<Projectile id="18">
-			<ObjectId>LOD Blue Blast</ObjectId>
+			<ObjectId>Raised Shot: Nikao's Breath</ObjectId>
 			<Speed>60</Speed>
 			<Damage>98</Damage>
 			<Size>140</Size>
@@ -4460,7 +4349,7 @@
 			<ConditionEffect duration="3">Slowed</ConditionEffect>
 		</Projectile>
 		<Projectile id="19">
-			<ObjectId>LOD Green Bullet</ObjectId>
+			<ObjectId>Raised Shot: Thorn Shard</ObjectId>
 			<Speed>30</Speed>
 			<Damage>130</Damage>
 			<Size>120</Size>
@@ -4468,7 +4357,7 @@
 			<MultiHit />
 		</Projectile>
 		<Projectile id="20">
-			<ObjectId>LOD Red Spinning Fireball</ObjectId>
+			<ObjectId>Raised Shot: Wheel of Embers</ObjectId>
 			<Speed>55</Speed>
 			<Damage>65</Damage>
 			<Size>110</Size>
@@ -4476,7 +4365,7 @@
 			<ConditionEffect duration="3">Armor Broken</ConditionEffect>
 		</Projectile>
 		<Projectile id="21">
-			<ObjectId>LOD Black Spin</ObjectId>
+			<ObjectId>Raised Shot: Obsidian Blade</ObjectId>
 			<Speed>80</Speed>
 			<Damage>195</Damage>
 			<Size>180</Size>
@@ -4484,7 +4373,7 @@
 			<ConditionEffect duration="3" target="1">Stasis</ConditionEffect>
 		</Projectile>
 		<Projectile id="22">
-			<ObjectId>LOD Green Spin Ball</ObjectId>
+			<ObjectId>Raised Shot: Thorn Burr</ObjectId>
 			<Speed>45</Speed>
 			<Damage>156</Damage>
 			<Size>90</Size>
@@ -4492,7 +4381,7 @@
 			<ConditionEffect duration="3">Sick</ConditionEffect>
 		</Projectile>
 		<Projectile id="23">
-			<ObjectId>LOD Black Bullet</ObjectId>
+			<ObjectId>Raised Shot: Obsidian Splinter</ObjectId>
 			<Speed>30</Speed>
 			<Damage>195</Damage>
 			<Size>100</Size>
@@ -4500,14 +4389,14 @@
 			<MultiHit />
 		</Projectile>
 		<Projectile id="24">
-			<ObjectId>LOD Blue Fireball</ObjectId>
+			<ObjectId>Raised Shot: Coldfire</ObjectId>
 			<Speed>30</Speed>
 			<Damage>195</Damage>
 			<Size>100</Size>
 			<LifetimeMS>4000</LifetimeMS>
 		</Projectile>
 		<Projectile id="25">
-			<ObjectId>LOD Green Ball</ObjectId>
+			<ObjectId>Raised Shot: Verdant Seed</ObjectId>
 			<Speed>30</Speed>
 			<Damage>195</Damage>
 			<Size>100</Size>
@@ -4515,7 +4404,7 @@
 			<MultiHit />
 		</Projectile>
 		<Projectile id="26">
-			<ObjectId>LOD Red Orb</ObjectId>
+			<ObjectId>Raised Shot: Molten Heart</ObjectId>
 			<Speed>30</Speed>
 			<Damage>195</Damage>
 			<Size>100</Size>
@@ -4523,7 +4412,7 @@
 			<MultiHit />
 		</Projectile>
 		<Projectile id="27">
-			<ObjectId>LOD Red Big Fireball</ObjectId>
+			<ObjectId>Raised Shot: Pyyr's Great Fire</ObjectId>
 			<Speed>55</Speed>
 			<Damage>130</Damage>
 			<Size>300</Size>
@@ -4570,14 +4459,14 @@
 			<ConditionEffect duration="1">Quiet</ConditionEffect>
 		</Projectile>
 		<Projectile id="100">
-			<ObjectId>LOD Green Spine</ObjectId>
+			<ObjectId>Raised Shot: Dragon Thorn</ObjectId>
 			<Speed>60</Speed>
 			<Damage>112</Damage>
 			<Size>100</Size>
 			<LifetimeMS>2600</LifetimeMS>
 		</Projectile>
 		<Projectile id="101">
-			<ObjectId>LOD Blue Fireball</ObjectId>
+			<ObjectId>Raised Shot: Coldfire</ObjectId>
 			<Speed>60</Speed>
 			<Damage>112</Damage>
 			<Size>100</Size>
@@ -4585,14 +4474,14 @@
 			<ConditionEffect duration="1">Slowed</ConditionEffect>
 		</Projectile>
 		<Projectile id="102">
-			<ObjectId>LOD Red Orb</ObjectId>
+			<ObjectId>Raised Shot: Molten Heart</ObjectId>
 			<Speed>60</Speed>
 			<Damage>112</Damage>
 			<Size>100</Size>
 			<LifetimeMS>2600</LifetimeMS>
 		</Projectile>
 		<Projectile id="103">
-			<ObjectId>LOD Black Bullet</ObjectId>
+			<ObjectId>Raised Shot: Obsidian Splinter</ObjectId>
 			<Speed>60</Speed>
 			<Damage>112</Damage>
 			<Size>100</Size>
@@ -4602,10 +4491,8 @@
 	<Object type="0x8C43" id="Elder shtrs Bridge Sentinel Remains">
 		<DisplayId>Remains of The Forgotten Sentinel</DisplayId>
 		<Class>GameObject</Class>
-		<AnimatedTexture>
-			<File>chars16x16rEncounters</File>
-			<Index>109</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderBosses80x80</File><Index>0x17</Index></AnimatedTexture>
+		<Detail>3</Detail>
 		<Size>150</Size>
 		<Corpse />
 		<NoMiniMap />
@@ -4620,10 +4507,8 @@
 		<Group>Stones</Group>
 		<Quest />
 		<Enemy />
-		<AnimatedTexture>
-			<File>chars16x16rEncounters</File>
-			<Index>109</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>raisedBosses80x80</File><Index>0x17</Index></AnimatedTexture>
+		<Detail>3</Detail>
 		<Size>180</Size>
 		<MaxHitPoints>150000</MaxHitPoints>
 		<HealthBarBoss />
@@ -4635,51 +4520,49 @@
 		<Exp>4000</Exp>
 		<TrackLoot />
 		<AltTexture id="1">
-			<Texture>
-				<File>lofiObjBig</File>
-				<Index>0x14e</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x61</Index></Texture>
 		</AltTexture>
 		<AltTexture id="2">
-			<Texture>
-				<File>lofiObjBig</File>
-				<Index>0x14f</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x62</Index></Texture>
 		</AltTexture>
 		<Projectile id="0">
-			<ObjectId>White Bullet</ObjectId>
+			<ObjectId>Raised Shot: Broken Oath</ObjectId>
 			<Damage>325</Damage>
 			<Speed>40</Speed>
 			<Size>120</Size>
 			<LifetimeMS>5000</LifetimeMS>
 		</Projectile>
 		<Projectile id="6">
-			<ObjectId>Large White Bullet</ObjectId>
+			<ObjectId>Raised Shot: Bridge's Keystone</ObjectId>
 			<Damage>325</Damage>
 			<Speed>40</Speed>
 			<Size>120</Size>
 			<LifetimeMS>5000</LifetimeMS>
 		</Projectile>
 		<Projectile id="1">
-			<ObjectId>Small White Bullet</ObjectId>
+			<ObjectId>Raised Shot: Bridge Stone</ObjectId>
+			<Size>155</Size>
 			<Damage>65</Damage>
 			<Speed>120</Speed>
 			<LifetimeMS>1000</LifetimeMS>
 		</Projectile>
 		<Projectile id="2">
-			<ObjectId>Small White Bullet</ObjectId>
+			<ObjectId>Raised Shot: Bridge Stone</ObjectId>
+			<Size>155</Size>
 			<Damage>65</Damage>
 			<Speed>120</Speed>
 			<LifetimeMS>1000</LifetimeMS>
 		</Projectile>
 		<Projectile id="3">
-			<ObjectId>Small White Bullet</ObjectId>
+			<ObjectId>Raised Shot: Bridge Stone</ObjectId>
+			<Size>155</Size>
 			<Damage>65</Damage>
 			<Speed>120</Speed>
 			<LifetimeMS>1000</LifetimeMS>
 		</Projectile>
 		<Projectile id="4">
-			<ObjectId>Small White Shuriken</ObjectId>
+			<ObjectId>Raised Shot: Sentinel's Star</ObjectId>
+			<Size>155</Size>
 			<Damage>98</Damage>
 			<Speed>120</Speed>
 			<LifetimeMS>1000</LifetimeMS>
@@ -4687,7 +4570,8 @@
 			<Boomerang />
 		</Projectile>
 		<Projectile id="5">
-			<ObjectId>Archmage Shield</ObjectId>
+			<ObjectId>Raised Shot: Twilight Ward</ObjectId>
+			<Size>155</Size>
 			<Damage>156</Damage>
 			<Speed>30</Speed>
 			<LifetimeMS>670</LifetimeMS>
@@ -4735,7 +4619,7 @@
 			<ConditionEffect duration="1">Quiet</ConditionEffect>
 		</Projectile>
 		<Projectile id="100">
-			<ObjectId>Small White Shuriken</ObjectId>
+			<ObjectId>Raised Shot: Sentinel's Star</ObjectId>
 			<Speed>100</Speed>
 			<Damage>62</Damage>
 			<Size>90</Size>
@@ -4743,7 +4627,7 @@
 			<ConditionEffect duration="1">Slowed</ConditionEffect>
 		</Projectile>
 		<Projectile id="101">
-			<ObjectId>White Bullet</ObjectId>
+			<ObjectId>Raised Shot: Broken Oath</ObjectId>
 			<Speed>45</Speed>
 			<Damage>97</Damage>
 			<Size>110</Size>
@@ -4753,10 +4637,8 @@
 	<Object type="0x8C45" id="Elder shtrs Twilight Archmage Remains">
 		<DisplayId>Remains of Twilight Archmage</DisplayId>
 		<Class>GameObject</Class>
-		<Texture>
-			<File>lofiObjBig</File>
-			<Index>0x150</Index>
-		</Texture>
+		<AnimatedTexture><File>elderBosses80x80</File><Index>0x18</Index></AnimatedTexture>
+		<Detail>3</Detail>
 		<Size>150</Size>
 		<Corpse />
 		<NoMiniMap />
@@ -4771,10 +4653,9 @@
 		<Group>Stone Monster</Group>
 		<Quest />
 		<Enemy />
-		<Texture>
-			<File>lofiObjBig</File>
-			<Index>0x150</Index>
-		</Texture>
+		<Texture><File>elderStates80x80</File><Index>0x63</Index></Texture>
+		<Detail>3</Detail>
+		<Restless/>
 		<Size>180</Size>
 		<MaxHitPoints>155000</MaxHitPoints>
 		<HealthBarBoss />
@@ -4789,32 +4670,28 @@
 		<HitSound>monster/medusa_hit</HitSound>
 		<DeathSound>monster/medusa_death</DeathSound>
 		<AltTexture id="1">
-			<AnimatedTexture>
-				<File>chars16x16rEncounters</File>
-				<Index>110</Index>
-			</AnimatedTexture>
+			<AnimatedTexture><File>raisedBosses80x80</File><Index>0x18</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="2">
-			<AnimatedTexture>
-				<File>chars16x16rEncounters</File>
-				<Index>111</Index>
-			</AnimatedTexture>
+			<AnimatedTexture><File>raisedBosses80x80</File><Index>0x19</Index></AnimatedTexture>
 		</AltTexture>
 		<Projectile id="0">
-			<ObjectId>Large Blue Shuriken</ObjectId>
+			<ObjectId>Raised Shot: Twilight Star</ObjectId>
+			<Size>155</Size>
 			<Damage>130</Damage>
 			<Speed>120</Speed>
 			<LifetimeMS>1000</LifetimeMS>
 			<ConditionEffect duration="2">Unstable</ConditionEffect>
 		</Projectile>
 		<Projectile id="1">
-			<ObjectId>Directed Explosion</ObjectId>
+			<ObjectId>Raised Shot: Archmage's Blast</ObjectId>
+			<Size>155</Size>
 			<Damage>98</Damage>
 			<Speed>25</Speed>
 			<LifetimeMS>2000</LifetimeMS>
 		</Projectile>
 		<Projectile id="2">
-			<ObjectId>Archmage Shield</ObjectId>
+			<ObjectId>Raised Shot: Twilight Ward</ObjectId>
 			<Damage>156</Damage>
 			<Speed>35</Speed>
 			<LifetimeMS>6000</LifetimeMS>
@@ -4823,7 +4700,7 @@
 			<ArmorPiercing />
 		</Projectile>
 		<Projectile id="3">
-			<ObjectId>Armor Pierce Bullet</ObjectId>
+			<ObjectId>Raised Shot: Piercing Decree</ObjectId>
 			<Damage>130</Damage>
 			<Speed>35</Speed>
 			<LifetimeMS>6000</LifetimeMS>
@@ -4831,7 +4708,7 @@
 			<ArmorPiercing />
 		</Projectile>
 		<Projectile id="4">
-			<ObjectId>Paralyze Bullet</ObjectId>
+			<ObjectId>Raised Shot: Binding Decree</ObjectId>
 			<Damage>65</Damage>
 			<Speed>35</Speed>
 			<LifetimeMS>6000</LifetimeMS>
@@ -4839,7 +4716,7 @@
 			<ConditionEffect duration="1.5">Paralyzed</ConditionEffect>
 		</Projectile>
 		<Projectile id="5">
-			<ObjectId>Confuse Shuriken</ObjectId>
+			<ObjectId>Raised Shot: Maddening Star</ObjectId>
 			<Damage>65</Damage>
 			<Speed>35</Speed>
 			<LifetimeMS>6000</LifetimeMS>
@@ -4847,7 +4724,7 @@
 			<Size>150</Size>
 		</Projectile>
 		<Projectile id="6">
-			<ObjectId>Ball Of Hurt</ObjectId>
+			<ObjectId>Raised Shot: Twilight's End</ObjectId>
 			<Damage>455</Damage>
 			<Size>200</Size>
 			<Speed>35</Speed>
@@ -4892,14 +4769,14 @@
 			<ConditionEffect duration="1">Quiet</ConditionEffect>
 		</Projectile>
 		<Projectile id="100">
-			<ObjectId>Large Blue Shuriken</ObjectId>
+			<ObjectId>Raised Shot: Twilight Star</ObjectId>
 			<Speed>70</Speed>
 			<Damage>94</Damage>
 			<Size>100</Size>
 			<LifetimeMS>2200</LifetimeMS>
 		</Projectile>
 		<Projectile id="101">
-			<ObjectId>Ball Of Hurt</ObjectId>
+			<ObjectId>Raised Shot: Twilight's End</ObjectId>
 			<Speed>35</Speed>
 			<Damage>140</Damage>
 			<Size>120</Size>
@@ -4909,10 +4786,8 @@
 	<Object type="0x8C47" id="Elder shtrs The Forgotten King Remains">
 		<DisplayId>Remains of The Forgotten King</DisplayId>
 		<Class>GameObject</Class>
-		<AnimatedTexture>
-			<File>chars16x16rEncounters</File>
-			<Index>115</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderBosses80x80</File><Index>0x1a</Index></AnimatedTexture>
+		<Detail>2</Detail>
 		<Size>100</Size>
 		<Corpse />
 		<NoMiniMap />
@@ -4929,10 +4804,9 @@
 		<Enemy />
 		<TrackLoot />
 		<God />
-		<AnimatedTexture>
-			<File>chars16x16rEncounters</File>
-			<Index>115</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>raisedBosses80x80</File><Index>0x1a</Index></AnimatedTexture>
+		<Detail>2</Detail>
+		<Restless/>
 		<Size>120</Size>
 		<MaxHitPoints>200000</MaxHitPoints>
 		<HealthBarBoss />
@@ -4940,30 +4814,30 @@
 		<Exp>20000</Exp>
 		<EventChestBoss />
 		<AltTexture id="1">
-			<AnimatedTexture>
-				<File>chars16x16dEncounters2</File>
-				<Index>81</Index>
-			</AnimatedTexture>
+			<AnimatedTexture><File>raisedBosses80x80</File><Index>0x1b</Index></AnimatedTexture>
 		</AltTexture>
 		<StasisImmune />
 		<StunImmune />
 		<ParalyzeImmune />
 		<DazedImmune />
 		<Projectile id="0">
-			<ObjectId>White Bullet</ObjectId>
+			<ObjectId>Raised Shot: Broken Oath</ObjectId>
+			<Size>100</Size>
 			<Speed>30</Speed>
 			<Damage>260</Damage>
 			<LifetimeMS>6000</LifetimeMS>
 		</Projectile>
 		<Projectile id="1">
-			<ObjectId>Armor Pierce Bullet</ObjectId>
+			<ObjectId>Raised Shot: Piercing Decree</ObjectId>
+			<Size>100</Size>
 			<Speed>30</Speed>
 			<ArmorPiercing />
 			<Damage>247</Damage>
 			<LifetimeMS>6000</LifetimeMS>
 		</Projectile>
 		<Projectile id="2">
-			<ObjectId>Fire Bullet</ObjectId>
+			<ObjectId>Raised Shot: King's Ember</ObjectId>
+			<Size>100</Size>
 			<Damage>156</Damage>
 			<Speed>35</Speed>
 			<LifetimeMS>5000</LifetimeMS>
@@ -4973,7 +4847,8 @@
 			<Frequency>3</Frequency>
 		</Projectile>
 		<Projectile id="3">
-			<ObjectId>Ice Bullet</ObjectId>
+			<ObjectId>Raised Shot: King's Frost</ObjectId>
+			<Size>100</Size>
 			<Speed>25</Speed>
 			<Damage>156</Damage>
 			<LifetimeMS>7000</LifetimeMS>
@@ -5019,14 +4894,14 @@
 			<ConditionEffect duration="1">Quiet</ConditionEffect>
 		</Projectile>
 		<Projectile id="100">
-			<ObjectId>White Bullet</ObjectId>
+			<ObjectId>Raised Shot: Broken Oath</ObjectId>
 			<Speed>60</Speed>
 			<Damage>222</Damage>
 			<Size>100</Size>
 			<LifetimeMS>4200</LifetimeMS>
 		</Projectile>
 		<Projectile id="101">
-			<ObjectId>Fire Bullet</ObjectId>
+			<ObjectId>Raised Shot: King's Ember</ObjectId>
 			<Speed>50</Speed>
 			<Damage>200</Damage>
 			<Size>100</Size>
@@ -5036,10 +4911,8 @@
 	<Object type="0x8C4F" id="Elder LH Marble Colossus Remains">
 		<DisplayId>Remains of The Marble Colossus</DisplayId>
 		<Class>GameObject</Class>
-		<AnimatedTexture>
-			<File>lostHallsChars16x16</File>
-			<Index>4</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderBosses80x80</File><Index>0x1c</Index></AnimatedTexture>
+		<Detail>2.333</Detail>
 		<Size>140</Size>
 		<Corpse />
 		<NoMiniMap />
@@ -5051,63 +4924,34 @@
 	<Object type="0x8C50" id="Empowered Elder LH Marble Colossus">
 		<Class>Character</Class>
 		<Enemy />
-		<AnimatedTexture>
-			<File>lostHallsChars16x16</File>
-			<Index>4</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>raisedBosses80x80</File><Index>0x1c</Index></AnimatedTexture>
+		<Detail>2.333</Detail>
 		<Portrait>
-			<AnimatedTexture>
-				<File>lostHallsChars16x16</File>
-				<Index>4</Index>
-			</AnimatedTexture>
+			<AnimatedTexture><File>raisedBosses80x80</File><Index>0x1c</Index></AnimatedTexture>
 		</Portrait>
 		<AltTexture id="1">
-			<AnimatedTexture>
-				<File>lostHallsChars16x16</File>
-				<Index>42</Index>
-			</AnimatedTexture>
+			<AnimatedTexture><File>raisedBosses80x80</File><Index>0x1d</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="2">
-			<AnimatedTexture>
-				<File>lostHallsChars16x16</File>
-				<Index>43</Index>
-			</AnimatedTexture>
+			<AnimatedTexture><File>raisedBosses80x80</File><Index>0x1e</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="3">
-			<AnimatedTexture>
-				<File>lostHallsChars16x16</File>
-				<Index>44</Index>
-			</AnimatedTexture>
+			<AnimatedTexture><File>raisedBosses80x80</File><Index>0x1f</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="4">
-			<AnimatedTexture>
-				<File>lostHallsChars16x16</File>
-				<Index>45</Index>
-			</AnimatedTexture>
+			<AnimatedTexture><File>raisedBosses80x80</File><Index>0x20</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="5">
-			<AnimatedTexture>
-				<File>lostHallsChars16x16</File>
-				<Index>37</Index>
-			</AnimatedTexture>
+			<AnimatedTexture><File>raisedBosses80x80</File><Index>0x21</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="6">
-			<AnimatedTexture>
-				<File>lostHallsChars16x16</File>
-				<Index>38</Index>
-			</AnimatedTexture>
+			<AnimatedTexture><File>raisedBosses80x80</File><Index>0x22</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="7">
-			<AnimatedTexture>
-				<File>lostHallsChars16x16</File>
-				<Index>39</Index>
-			</AnimatedTexture>
+			<AnimatedTexture><File>raisedBosses80x80</File><Index>0x23</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="8">
-			<AnimatedTexture>
-				<File>lostHallsChars16x16</File>
-				<Index>40</Index>
-			</AnimatedTexture>
+			<AnimatedTexture><File>raisedBosses80x80</File><Index>0x24</Index></AnimatedTexture>
 		</AltTexture>
 		<DisplayId>Empowered Marble Colossus</DisplayId>
 		<Size>168</Size>
@@ -5126,7 +4970,8 @@
 		<EventChestBoss />
 		<TrackLoot />
 		<Projectile id="0">
-			<ObjectId>Colossal Dark Boomerang</ObjectId>
+			<ObjectId>Raised Shot: Eclipse Crescent</ObjectId>
+			<Size>145</Size>
 			<Damage>260</Damage>
 			<Speed>80</Speed>
 			<LifetimeMS>3000</LifetimeMS>
@@ -5136,7 +4981,8 @@
 			<Boomerang />
 		</Projectile>
 		<Projectile id="1">
-			<ObjectId>Colossal Slash</ObjectId>
+			<ObjectId>Raised Shot: Colossal Cut</ObjectId>
+			<Size>145</Size>
 			<Damage>130</Damage>
 			<Speed>90</Speed>
 			<LifetimeMS>1200</LifetimeMS>
@@ -5144,7 +4990,8 @@
 			<MultiHit />
 		</Projectile>
 		<Projectile id="2">
-			<ObjectId>Colossal Light Boomerang</ObjectId>
+			<ObjectId>Raised Shot: Marble Crescent</ObjectId>
+			<Size>145</Size>
 			<Damage>195</Damage>
 			<Speed>60</Speed>
 			<LifetimeMS>6000</LifetimeMS>
@@ -5152,7 +4999,7 @@
 			<Boomerang />
 		</Projectile>
 		<Projectile id="3">
-			<ObjectId>Colossal Bullet</ObjectId>
+			<ObjectId>Raised Shot: Gilded Column</ObjectId>
 			<Damage>390</Damage>
 			<Speed>30</Speed>
 			<Size>100</Size>
@@ -5160,7 +5007,8 @@
 			<MultiHit />
 		</Projectile>
 		<Projectile id="4">
-			<ObjectId>Colossal Blast</ObjectId>
+			<ObjectId>Raised Shot: Pediment Blast</ObjectId>
+			<Size>145</Size>
 			<Damage>150</Damage>
 			<Speed>75</Speed>
 			<LifetimeMS>3250</LifetimeMS>
@@ -5168,14 +5016,16 @@
 			<ConditionEffect duration="0.6">Paralyzed</ConditionEffect>
 		</Projectile>
 		<Projectile id="5">
-			<ObjectId>Colossal Spear</ObjectId>
+			<ObjectId>Raised Shot: Titan's Spear</ObjectId>
+			<Size>145</Size>
 			<Damage>325</Damage>
 			<Speed>75</Speed>
 			<LifetimeMS>2200</LifetimeMS>
 			<ConditionEffect duration="3">Unstable</ConditionEffect>
 		</Projectile>
 		<Projectile id="6">
-			<ObjectId>Colossal Star</ObjectId>
+			<ObjectId>Raised Shot: Gilded Star</ObjectId>
+			<Size>145</Size>
 			<Damage>130</Damage>
 			<Speed>80</Speed>
 			<LifetimeMS>8000</LifetimeMS>
@@ -5185,60 +5035,66 @@
 			<ConditionEffect duration="2.5">Confused</ConditionEffect>
 		</Projectile>
 		<Projectile id="7">
-			<ObjectId>Colossal Wheel</ObjectId>
+			<ObjectId>Raised Shot: Marble Wheel</ObjectId>
+			<Size>145</Size>
 			<Damage>234</Damage>
 			<Speed>50</Speed>
 			<LifetimeMS>4000</LifetimeMS>
 		</Projectile>
 		<Projectile id="8">
-			<ObjectId>Colossal Wheel</ObjectId>
+			<ObjectId>Raised Shot: Marble Wheel</ObjectId>
+			<Size>145</Size>
 			<Damage>234</Damage>
 			<Speed>80</Speed>
 			<LifetimeMS>2500</LifetimeMS>
 		</Projectile>
 		<Projectile id="9">
-			<ObjectId>Colossal Rock</ObjectId>
+			<ObjectId>Raised Shot: Falling Marble</ObjectId>
 			<Damage>104</Damage>
 			<Speed>100</Speed>
 			<LifetimeMS>2500</LifetimeMS>
 			<MultiHit />
 			<ArmorPiercing />
-			<Size>50</Size>
+			<Size>80</Size>
 			<ConditionEffect duration="4">Silenced</ConditionEffect>
 		</Projectile>
 		<Projectile id="10">
-			<ObjectId>Colossal Rock</ObjectId>
+			<ObjectId>Raised Shot: Falling Marble</ObjectId>
 			<Damage>104</Damage>
 			<Speed>50</Speed>
 			<LifetimeMS>5000</LifetimeMS>
 			<MultiHit />
 			<ArmorPiercing />
-			<Size>50</Size>
+			<Size>80</Size>
 			<ConditionEffect duration="4">Silenced</ConditionEffect>
 		</Projectile>
 		<Projectile id="11">
-			<ObjectId>Colossal Ball</ObjectId>
+			<ObjectId>Raised Shot: Titan's Orb</ObjectId>
+			<Size>145</Size>
 			<Damage>169</Damage>
 			<Speed>20</Speed>
 			<LifetimeMS>8000</LifetimeMS>
 			<ConditionEffect duration="1.2">Paralyzed</ConditionEffect>
 		</Projectile>
 		<Projectile id="12">
-			<ObjectId>Colossal Spear</ObjectId>
+			<ObjectId>Raised Shot: Titan's Spear</ObjectId>
+			<Size>145</Size>
 			<Damage>221</Damage>
 			<Speed>60</Speed>
 			<LifetimeMS>2300</LifetimeMS>
 			<ConditionEffect duration="3">Unstable</ConditionEffect>
 		</Projectile>
 		<Projectile id="13">
-			<ObjectId>Colossal Spear</ObjectId>
+			<ObjectId>Raised Shot: Titan's Spear</ObjectId>
+			<Size>145</Size>
 			<Damage>221</Damage>
 			<Speed>90</Speed>
 			<LifetimeMS>2000</LifetimeMS>
 			<ConditionEffect duration="3">Unstable</ConditionEffect>
 		</Projectile>
 		<Projectile id="14">
-			<ObjectId>Colossal Spinner</ObjectId>
+			<ObjectId>Raised Shot: Inlaid Glaive</ObjectId>
+			<Size>145</Size>
 			<Damage>195</Damage>
 			<Speed>50</Speed>
 			<LifetimeMS>5000</LifetimeMS>
@@ -5249,7 +5105,7 @@
 			<MultiHit />
 		</Projectile>
 		<Projectile id="15">
-			<ObjectId>Colossal Spear</ObjectId>
+			<ObjectId>Raised Shot: Titan's Spear</ObjectId>
 			<Speed>25</Speed>
 			<Damage>162</Damage>
 			<Size>80</Size>
@@ -5259,7 +5115,7 @@
 			<ConditionEffect duration="1">Unstable</ConditionEffect>
 		</Projectile>
 		<Projectile id="16">
-			<ObjectId>Void Bullet</ObjectId>
+			<ObjectId>Raised Shot: Void Splinter</ObjectId>
 			<Damage>260</Damage>
 			<Speed>25</Speed>
 			<Size>100</Size>
@@ -5268,7 +5124,7 @@
 			<MultiHit />
 		</Projectile>
 		<Projectile id="17">
-			<ObjectId>Colossal Spike</ObjectId>
+			<ObjectId>Raised Shot: Marble Spike</ObjectId>
 			<Damage>260</Damage>
 			<Speed>30</Speed>
 			<LifetimeMS>5000</LifetimeMS>
@@ -5276,7 +5132,7 @@
 			<MultiHit />
 		</Projectile>
 		<Projectile id="18">
-			<ObjectId>Colossal Spike</ObjectId>
+			<ObjectId>Raised Shot: Marble Spike</ObjectId>
 			<Damage>260</Damage>
 			<Speed>50</Speed>
 			<LifetimeMS>5000</LifetimeMS>
@@ -5284,7 +5140,7 @@
 			<MultiHit />
 		</Projectile>
 		<Projectile id="19">
-			<ObjectId>Colossal Ball</ObjectId>
+			<ObjectId>Raised Shot: Titan's Orb</ObjectId>
 			<Damage>169</Damage>
 			<Size>80</Size>
 			<Speed>40</Speed>
@@ -5292,7 +5148,8 @@
 			<ConditionEffect duration="0.6">Paralyzed</ConditionEffect>
 		</Projectile>
 		<Projectile id="20">
-			<ObjectId>Colossal Spinner</ObjectId>
+			<ObjectId>Raised Shot: Inlaid Glaive</ObjectId>
+			<Size>145</Size>
 			<Damage>195</Damage>
 			<Speed>50</Speed>
 			<LifetimeMS>5000</LifetimeMS>
@@ -5303,7 +5160,8 @@
 			<MultiHit />
 		</Projectile>
 		<Projectile id="21">
-			<ObjectId>Void Ring</ObjectId>
+			<ObjectId>Raised Shot: Void Halo</ObjectId>
+			<Size>145</Size>
 			<Damage>195</Damage>
 			<Speed>100</Speed>
 			<LifetimeMS>2500</LifetimeMS>
@@ -5311,7 +5169,7 @@
 			<ConditionEffect duration="1">Petrify</ConditionEffect>
 		</Projectile>
 		<Projectile id="22">
-			<ObjectId>Void Spear</ObjectId>
+			<ObjectId>Raised Shot: Void Lance</ObjectId>
 			<Damage>325</Damage>
 			<Speed>70</Speed>
 			<LifetimeMS>4000</LifetimeMS>
@@ -5320,7 +5178,8 @@
 			<MultiHit />
 		</Projectile>
 		<Projectile id="23">
-			<ObjectId>Void Blast</ObjectId>
+			<ObjectId>Raised Shot: Void Rupture</ObjectId>
+			<Size>145</Size>
 			<Damage>240</Damage>
 			<Speed>80</Speed>
 			<LifetimeMS>3500</LifetimeMS>
@@ -5328,7 +5187,7 @@
 			<ConditionEffect duration="1">Paralyzed</ConditionEffect>
 		</Projectile>
 		<Projectile id="24">
-			<ObjectId>Void Large Bullet</ObjectId>
+			<ObjectId>Raised Shot: Void Maw</ObjectId>
 			<Damage>260</Damage>
 			<Speed>110</Speed>
 			<LifetimeMS>2000</LifetimeMS>
@@ -5375,14 +5234,14 @@
 			<ConditionEffect duration="1">Quiet</ConditionEffect>
 		</Projectile>
 		<Projectile id="100">
-			<ObjectId>Colossal Rock</ObjectId>
+			<ObjectId>Raised Shot: Falling Marble</ObjectId>
 			<Speed>70</Speed>
 			<Damage>158</Damage>
 			<Size>100</Size>
 			<LifetimeMS>1800</LifetimeMS>
 		</Projectile>
 		<Projectile id="101">
-			<ObjectId>Colossal Wheel</ObjectId>
+			<ObjectId>Raised Shot: Marble Wheel</ObjectId>
 			<Speed>55</Speed>
 			<Damage>198</Damage>
 			<Size>110</Size>
@@ -5392,10 +5251,8 @@
 	<Object type="0x8C51" id="Elder LH Malus 2 Remains">
 		<DisplayId>Remains of Malus</DisplayId>
 		<Class>GameObject</Class>
-		<AnimatedTexture>
-			<File>lostHallsChars16x16</File>
-			<Index>18</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderBosses80x80</File><Index>0x25</Index></AnimatedTexture>
+		<Detail>2</Detail>
 		<Size>100</Size>
 		<Corpse />
 		<NoMiniMap />
@@ -5411,89 +5268,50 @@
 		<EventChestBoss />
 		<TrackLoot />
 		<Portrait>
-			<AnimatedTexture>
-				<File>lostHallsChars16x16</File>
-				<Index>18</Index>
-			</AnimatedTexture>
+			<AnimatedTexture><File>raisedBosses80x80</File><Index>0x25</Index></AnimatedTexture>
 		</Portrait>
-		<AnimatedTexture>
-			<File>lostHallsChars16x16</File>
-			<Index>18</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>raisedBosses80x80</File><Index>0x25</Index></AnimatedTexture>
+		<Detail>1.667</Detail>
+		<Restless/>
 		<AltTexture id="1">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x0c</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x64</Index></Texture>
 		</AltTexture>
 		<AltTexture id="2">
-			<AnimatedTexture>
-				<File>lostHallsChars16x16</File>
-				<Index>19</Index>
-			</AnimatedTexture>
+			<AnimatedTexture><File>raisedBosses80x80</File><Index>0x26</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="3">
-			<AnimatedTexture>
-				<File>lostHallsChars16x16</File>
-				<Index>20</Index>
-			</AnimatedTexture>
+			<AnimatedTexture><File>raisedBosses80x80</File><Index>0x27</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="4">
-			<AnimatedTexture>
-				<File>lostHallsChars16x16</File>
-				<Index>21</Index>
-			</AnimatedTexture>
+			<AnimatedTexture><File>raisedBosses80x80</File><Index>0x28</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="5">
-			<AnimatedTexture>
-				<File>lostHallsChars16x16</File>
-				<Index>22</Index>
-			</AnimatedTexture>
+			<AnimatedTexture><File>raisedBosses80x80</File><Index>0x29</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="6">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x0d</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x65</Index></Texture>
 		</AltTexture>
 		<AltTexture id="7">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x0e</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x66</Index></Texture>
 		</AltTexture>
 		<AltTexture id="8">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x0f</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x67</Index></Texture>
 		</AltTexture>
 		<AltTexture id="9">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x10</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x68</Index></Texture>
 		</AltTexture>
 		<AltTexture id="10">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x11</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x69</Index></Texture>
 		</AltTexture>
 		<AltTexture id="11">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x12</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x6a</Index></Texture>
 		</AltTexture>
 		<AltTexture id="12">
-			<Texture>
-				<File>invisible</File>
-				<Index>0</Index>
-			</Texture>
+			<Texture><File>invisible</File><Index>0</Index></Texture>
 		</AltTexture>
 		<Projectile id="0">
-			<ObjectId>Cultist Malus Shot</ObjectId>
+			<ObjectId>Raised Shot: Malus's Sigil</ObjectId>
+			<Size>100</Size>
 			<Damage>130</Damage>
 			<Speed>80</Speed>
 			<LifetimeMS>5000</LifetimeMS>
@@ -5501,7 +5319,8 @@
 			<ConditionEffect duration="4">Armor Broken</ConditionEffect>
 		</Projectile>
 		<Projectile id="1">
-			<ObjectId>Cultist Argus Shot</ObjectId>
+			<ObjectId>Raised Shot: Argus's Hex</ObjectId>
+			<Size>100</Size>
 			<Damage>195</Damage>
 			<Speed>100</Speed>
 			<LifetimeMS>4000</LifetimeMS>
@@ -5509,7 +5328,8 @@
 			<ConditionEffect duration="3">Unstable</ConditionEffect>
 		</Projectile>
 		<Projectile id="2">
-			<ObjectId>Cultist Gaius Shot</ObjectId>
+			<ObjectId>Raised Shot: Gaius's Thunder</ObjectId>
+			<Size>100</Size>
 			<Damage>156</Damage>
 			<Speed>80</Speed>
 			<LifetimeMS>5000</LifetimeMS>
@@ -5517,7 +5337,8 @@
 			<ConditionEffect duration="0.8">Paralyzed</ConditionEffect>
 		</Projectile>
 		<Projectile id="3">
-			<ObjectId>Cultist Basaran Shot</ObjectId>
+			<ObjectId>Raised Shot: Basaran's Rime</ObjectId>
+			<Size>100</Size>
 			<Damage>176</Damage>
 			<Speed>100</Speed>
 			<LifetimeMS>2800</LifetimeMS>
@@ -5525,7 +5346,8 @@
 			<ConditionEffect duration="3">Slowed</ConditionEffect>
 		</Projectile>
 		<Projectile id="4">
-			<ObjectId>Cultist Dirge Shot</ObjectId>
+			<ObjectId>Raised Shot: Dirge's Light</ObjectId>
+			<Size>100</Size>
 			<Damage>169</Damage>
 			<Speed>100</Speed>
 			<LifetimeMS>4000</LifetimeMS>
@@ -5533,7 +5355,7 @@
 			<ConditionEffect duration="5">Quiet</ConditionEffect>
 		</Projectile>
 		<Projectile id="5">
-			<ObjectId>Cultist Fire Shot</ObjectId>
+			<ObjectId>Raised Shot: Cultfire</ObjectId>
 			<Size>100</Size>
 			<Damage>195</Damage>
 			<Speed>60</Speed>
@@ -5542,7 +5364,7 @@
 			<ConditionEffect duration="3.6">Armor Broken</ConditionEffect>
 		</Projectile>
 		<Projectile id="6">
-			<ObjectId>Cultist Ice Shot</ObjectId>
+			<ObjectId>Raised Shot: Cult Ice</ObjectId>
 			<Size>120</Size>
 			<Damage>240</Damage>
 			<Speed>120</Speed>
@@ -5551,7 +5373,7 @@
 			<MultiHit />
 		</Projectile>
 		<Projectile id="7">
-			<ObjectId>Cultist Lightning Shot</ObjectId>
+			<ObjectId>Raised Shot: Cult Lightning</ObjectId>
 			<Size>100</Size>
 			<Damage>176</Damage>
 			<Speed>150</Speed>
@@ -5564,7 +5386,7 @@
 			<Frequency>2.5</Frequency>
 		</Projectile>
 		<Projectile id="8">
-			<ObjectId>Cultist Light Shot</ObjectId>
+			<ObjectId>Raised Shot: False Dawn</ObjectId>
 			<Size>80</Size>
 			<Damage>221</Damage>
 			<Speed>100</Speed>
@@ -5573,7 +5395,7 @@
 			<ConditionEffect duration="3">Quiet</ConditionEffect>
 		</Projectile>
 		<Projectile id="9">
-			<ObjectId>Cultist Unstable Shot</ObjectId>
+			<ObjectId>Raised Shot: Unstable Rift</ObjectId>
 			<Size>80</Size>
 			<Damage>260</Damage>
 			<Speed>30</Speed>
@@ -5634,14 +5456,14 @@
 			<ConditionEffect duration="1">Quiet</ConditionEffect>
 		</Projectile>
 		<Projectile id="100">
-			<ObjectId>Cultist Lightning Shot</ObjectId>
+			<ObjectId>Raised Shot: Cult Lightning</ObjectId>
 			<Speed>90</Speed>
 			<Damage>140</Damage>
 			<Size>100</Size>
 			<LifetimeMS>2000</LifetimeMS>
 		</Projectile>
 		<Projectile id="101">
-			<ObjectId>Cultist Fire Shot</ObjectId>
+			<ObjectId>Raised Shot: Cultfire</ObjectId>
 			<Speed>45</Speed>
 			<Damage>193</Damage>
 			<Size>120</Size>
@@ -5652,10 +5474,8 @@
 	<Object type="0x8C53" id="Elder LH Void Entity Remains">
 		<DisplayId>Remains of The Void Entity</DisplayId>
 		<Class>GameObject</Class>
-		<AnimatedTexture>
-			<File>lostHallsChars16x16</File>
-			<Index>5</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderBosses80x80</File><Index>0x2a</Index></AnimatedTexture>
+		<Detail>3.333</Detail>
 		<Size>200</Size>
 		<Corpse />
 		<NoMiniMap />
@@ -5668,194 +5488,100 @@
 		<Class>Character</Class>
 		<Enemy />
 		<Portrait>
-			<AnimatedTexture>
-				<File>lostHallsChars16x16</File>
-				<Index>5</Index>
-			</AnimatedTexture>
+			<AnimatedTexture><File>raisedBosses80x80</File><Index>0x2a</Index></AnimatedTexture>
 		</Portrait>
-		<AnimatedTexture>
-			<File>lostHallsChars16x16</File>
-			<Index>5</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>raisedBosses80x80</File><Index>0x2a</Index></AnimatedTexture>
+		<Detail>3.333</Detail>
+		<Restless/>
 		<AltTexture id="1">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x01</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x6b</Index></Texture>
 		</AltTexture>
 		<AltTexture id="2">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x02</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x6c</Index></Texture>
 		</AltTexture>
 		<AltTexture id="3">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x03</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x6d</Index></Texture>
 		</AltTexture>
 		<AltTexture id="4">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x04</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x6e</Index></Texture>
 		</AltTexture>
 		<AltTexture id="5">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x05</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x6f</Index></Texture>
 		</AltTexture>
 		<AltTexture id="6">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x14</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x70</Index></Texture>
 		</AltTexture>
 		<AltTexture id="7">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x15</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x71</Index></Texture>
 		</AltTexture>
 		<AltTexture id="8">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x16</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x72</Index></Texture>
 		</AltTexture>
 		<AltTexture id="9">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x17</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x73</Index></Texture>
 		</AltTexture>
 		<AltTexture id="10">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x18</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x74</Index></Texture>
 		</AltTexture>
 		<AltTexture id="11">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x19</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x75</Index></Texture>
 		</AltTexture>
 		<AltTexture id="12">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x1a</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x76</Index></Texture>
 		</AltTexture>
 		<AltTexture id="13">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x1b</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x77</Index></Texture>
 		</AltTexture>
 		<AltTexture id="14">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x1c</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x78</Index></Texture>
 		</AltTexture>
 		<AltTexture id="15">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x1d</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x79</Index></Texture>
 		</AltTexture>
 		<AltTexture id="16">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x1e</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x7a</Index></Texture>
 		</AltTexture>
 		<AltTexture id="17">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x1f</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x7b</Index></Texture>
 		</AltTexture>
 		<AltTexture id="18">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x25</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x7c</Index></Texture>
 		</AltTexture>
 		<AltTexture id="19">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x26</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x7d</Index></Texture>
 		</AltTexture>
 		<AltTexture id="20">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x27</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x7e</Index></Texture>
 		</AltTexture>
 		<AltTexture id="21">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x28</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x7f</Index></Texture>
 		</AltTexture>
 		<AltTexture id="22">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x29</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x80</Index></Texture>
 		</AltTexture>
 		<AltTexture id="23">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x2a</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x81</Index></Texture>
 		</AltTexture>
 		<AltTexture id="24">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x2b</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x82</Index></Texture>
 		</AltTexture>
 		<AltTexture id="25">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x2c</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x83</Index></Texture>
 		</AltTexture>
 		<AltTexture id="26">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x2d</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x84</Index></Texture>
 		</AltTexture>
 		<AltTexture id="27">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x2e</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x85</Index></Texture>
 		</AltTexture>
 		<AltTexture id="28">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x2f</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x86</Index></Texture>
 		</AltTexture>
 		<AltTexture id="29">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x30</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x87</Index></Texture>
 		</AltTexture>
 		<AltTexture id="30">
-			<Texture>
-				<File>invisible</File>
-				<Index>0</Index>
-			</Texture>
+			<Texture><File>invisible</File><Index>0</Index></Texture>
 		</AltTexture>
 		<DisplayId>Empowered Void Entity</DisplayId>
 		<Size>240</Size>
@@ -5874,7 +5600,7 @@
 		<DazedImmune />
 		<StasisImmune />
 		<Projectile id="0">
-			<ObjectId>Void Bullet</ObjectId>
+			<ObjectId>Raised Shot: Void Splinter</ObjectId>
 			<Damage>228</Damage>
 			<Speed>100</Speed>
 			<LifetimeMS>2500</LifetimeMS>
@@ -5884,7 +5610,7 @@
 			<ConditionEffect duration="2">Darkness</ConditionEffect>
 		</Projectile>
 		<Projectile id="1">
-			<ObjectId>Void Blast</ObjectId>
+			<ObjectId>Raised Shot: Void Rupture</ObjectId>
 			<Damage>240</Damage>
 			<Speed>80</Speed>
 			<LifetimeMS>3500</LifetimeMS>
@@ -5893,7 +5619,7 @@
 			<ConditionEffect duration="1">Paralyzed</ConditionEffect>
 		</Projectile>
 		<Projectile id="2">
-			<ObjectId>Void Small Shuriken</ObjectId>
+			<ObjectId>Raised Shot: Void Barb</ObjectId>
 			<Damage>234</Damage>
 			<Speed>70</Speed>
 			<LifetimeMS>4200</LifetimeMS>
@@ -5902,7 +5628,7 @@
 			<ConditionEffect duration="3">Confused</ConditionEffect>
 		</Projectile>
 		<Projectile id="3">
-			<ObjectId>Void Shuriken</ObjectId>
+			<ObjectId>Raised Shot: Void Caltrop</ObjectId>
 			<Damage>292</Damage>
 			<Speed>100</Speed>
 			<LifetimeMS>1800</LifetimeMS>
@@ -5911,7 +5637,7 @@
 			<ConditionEffect duration="5">Quiet</ConditionEffect>
 		</Projectile>
 		<Projectile id="4">
-			<ObjectId>Void Wheel</ObjectId>
+			<ObjectId>Raised Shot: Void Wheelhead</ObjectId>
 			<Damage>260</Damage>
 			<Speed>80</Speed>
 			<LifetimeMS>2000</LifetimeMS>
@@ -5920,7 +5646,7 @@
 			<ConditionEffect duration="3">Unstable</ConditionEffect>
 		</Projectile>
 		<Projectile id="5">
-			<ObjectId>Void Spin</ObjectId>
+			<ObjectId>Raised Shot: Void Coil</ObjectId>
 			<Damage>228</Damage>
 			<Speed>60</Speed>
 			<LifetimeMS>2500</LifetimeMS>
@@ -5929,7 +5655,7 @@
 			<ConditionEffect duration="3" target="1">Stasis</ConditionEffect>
 		</Projectile>
 		<Projectile id="6">
-			<ObjectId>Void Bullet</ObjectId>
+			<ObjectId>Raised Shot: Void Splinter</ObjectId>
 			<Damage>228</Damage>
 			<Speed>70</Speed>
 			<LifetimeMS>3000</LifetimeMS>
@@ -5941,7 +5667,7 @@
 			<Frequency>1.5</Frequency>
 		</Projectile>
 		<Projectile id="7">
-			<ObjectId>Void Shockwave</ObjectId>
+			<ObjectId>Raised Shot: Void Tremor</ObjectId>
 			<Damage>260</Damage>
 			<Speed>50</Speed>
 			<LifetimeMS>3500</LifetimeMS>
@@ -5950,7 +5676,7 @@
 			<ConditionEffect duration="3">Stunned</ConditionEffect>
 		</Projectile>
 		<Projectile id="8">
-			<ObjectId>Void Wave</ObjectId>
+			<ObjectId>Raised Shot: Void Swell</ObjectId>
 			<Damage>266</Damage>
 			<Speed>80</Speed>
 			<LifetimeMS>2000</LifetimeMS>
@@ -5962,7 +5688,7 @@
 			<Frequency>1.2</Frequency>
 		</Projectile>
 		<Projectile id="9">
-			<ObjectId>Void Spear</ObjectId>
+			<ObjectId>Raised Shot: Void Lance</ObjectId>
 			<Damage>325</Damage>
 			<Speed>70</Speed>
 			<LifetimeMS>4000</LifetimeMS>
@@ -5971,7 +5697,7 @@
 			<MultiHit />
 		</Projectile>
 		<Projectile id="10">
-			<ObjectId>Void Large Bullet</ObjectId>
+			<ObjectId>Raised Shot: Void Maw</ObjectId>
 			<Damage>260</Damage>
 			<Speed>110</Speed>
 			<LifetimeMS>2000</LifetimeMS>
@@ -5981,7 +5707,7 @@
 			<ConditionEffect duration="2">Darkness</ConditionEffect>
 		</Projectile>
 		<Projectile id="11">
-			<ObjectId>Void Ring</ObjectId>
+			<ObjectId>Raised Shot: Void Halo</ObjectId>
 			<Damage>195</Damage>
 			<Speed>100</Speed>
 			<LifetimeMS>2500</LifetimeMS>
@@ -5990,7 +5716,7 @@
 			<ConditionEffect duration="1.4">Petrify</ConditionEffect>
 		</Projectile>
 		<Projectile id="12">
-			<ObjectId>Void Wave</ObjectId>
+			<ObjectId>Raised Shot: Void Swell</ObjectId>
 			<Damage>266</Damage>
 			<Speed>80</Speed>
 			<LifetimeMS>4000</LifetimeMS>
@@ -6002,7 +5728,7 @@
 			<Frequency>1.2</Frequency>
 		</Projectile>
 		<Projectile id="13">
-			<ObjectId>Void Shuriken</ObjectId>
+			<ObjectId>Raised Shot: Void Caltrop</ObjectId>
 			<Damage>292</Damage>
 			<Speed>60</Speed>
 			<LifetimeMS>4000</LifetimeMS>
@@ -6011,7 +5737,7 @@
 			<ConditionEffect duration="2">Quiet</ConditionEffect>
 		</Projectile>
 		<Projectile id="14">
-			<ObjectId>Void Blast</ObjectId>
+			<ObjectId>Raised Shot: Void Rupture</ObjectId>
 			<Damage>240</Damage>
 			<Speed>110</Speed>
 			<LifetimeMS>3500</LifetimeMS>
@@ -6023,7 +5749,7 @@
 			<ConditionEffect duration="1">Paralyzed</ConditionEffect>
 		</Projectile>
 		<Projectile id="15">
-			<ObjectId>Void Small Shuriken</ObjectId>
+			<ObjectId>Raised Shot: Void Barb</ObjectId>
 			<Damage>234</Damage>
 			<Speed>70</Speed>
 			<LifetimeMS>4000</LifetimeMS>
@@ -6033,7 +5759,7 @@
 			<ConditionEffect duration="3">Confused</ConditionEffect>
 		</Projectile>
 		<Projectile id="16">
-			<ObjectId>Void Spin</ObjectId>
+			<ObjectId>Raised Shot: Void Coil</ObjectId>
 			<Damage>228</Damage>
 			<Speed>40</Speed>
 			<LifetimeMS>10000</LifetimeMS>
@@ -6044,7 +5770,7 @@
 			<ConditionEffect duration="5" target="1">Stasis</ConditionEffect>
 		</Projectile>
 		<Projectile id="17">
-			<ObjectId>Void Spear</ObjectId>
+			<ObjectId>Raised Shot: Void Lance</ObjectId>
 			<Damage>325</Damage>
 			<Speed>70</Speed>
 			<LifetimeMS>4000</LifetimeMS>
@@ -6056,7 +5782,7 @@
 			<ConditionEffect duration="3">Blind</ConditionEffect>
 		</Projectile>
 		<Projectile id="18">
-			<ObjectId>Void Vortex</ObjectId>
+			<ObjectId>Raised Shot: Hungry Dark</ObjectId>
 			<Damage>552</Damage>
 			<Speed>50</Speed>
 			<LifetimeMS>6000</LifetimeMS>
@@ -6065,7 +5791,7 @@
 			<ConditionEffect duration="3">Silenced</ConditionEffect>
 		</Projectile>
 		<Projectile id="19">
-			<ObjectId>Void Laser</ObjectId>
+			<ObjectId>Raised Shot: Void Beam</ObjectId>
 			<Damage>390</Damage>
 			<Speed>110</Speed>
 			<LifetimeMS>2500</LifetimeMS>
@@ -6074,7 +5800,7 @@
 			<ConditionEffect duration="3">Silenced</ConditionEffect>
 		</Projectile>
 		<Projectile id="20">
-			<ObjectId>Void Shot</ObjectId>
+			<ObjectId>Raised Shot: Void Bolt</ObjectId>
 			<Damage>332</Damage>
 			<Speed>80</Speed>
 			<LifetimeMS>4000</LifetimeMS>
@@ -6083,7 +5809,7 @@
 			<ConditionEffect duration="3">Silenced</ConditionEffect>
 		</Projectile>
 		<Projectile id="21">
-			<ObjectId>Void Large Bullet</ObjectId>
+			<ObjectId>Raised Shot: Void Maw</ObjectId>
 			<Damage>260</Damage>
 			<Speed>80</Speed>
 			<LifetimeMS>3000</LifetimeMS>
@@ -6130,7 +5856,7 @@
 			<ConditionEffect duration="1">Quiet</ConditionEffect>
 		</Projectile>
 		<Projectile id="100">
-			<ObjectId>Void Bullet</ObjectId>
+			<ObjectId>Raised Shot: Void Splinter</ObjectId>
 			<Speed>70</Speed>
 			<Damage>187</Damage>
 			<Size>100</Size>
@@ -6138,7 +5864,7 @@
 			<ConditionEffect duration="1.5">Darkness</ConditionEffect>
 		</Projectile>
 		<Projectile id="101">
-			<ObjectId>Void Ring</ObjectId>
+			<ObjectId>Raised Shot: Void Halo</ObjectId>
 			<Speed>40</Speed>
 			<Damage>257</Damage>
 			<Size>120</Size>
@@ -6148,10 +5874,8 @@
 	<Object type="0x8C62" id="Elder Arena Ghost Bride Remains">
 		<DisplayId>Remains of Ghost Bride</DisplayId>
 		<Class>GameObject</Class>
-		<AnimatedTexture>
-			<File>chars16x16rEncounters</File>
-			<Index>81</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderBosses80x80</File><Index>0x2b</Index></AnimatedTexture>
+		<Detail>3</Detail>
 		<Size>150</Size>
 		<Corpse />
 		<NoMiniMap />
@@ -6165,15 +5889,11 @@
 		<Class>Character</Class>
 		<Group>Hallowrena</Group>
 		<Enemy />
-		<AnimatedTexture>
-			<File>chars16x16rEncounters</File>
-			<Index>81</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>raisedBosses80x80</File><Index>0x2b</Index></AnimatedTexture>
+		<Detail>3</Detail>
+		<Restless/>
 		<AltTexture id="1">
-			<Texture>
-				<File>invisible</File>
-				<Index>0</Index>
-			</Texture>
+			<Texture><File>invisible</File><Index>0</Index></Texture>
 		</AltTexture>
 		<HitSound>monster/medusa_hit</HitSound>
 		<DeathSound>monster/medusa_death</DeathSound>
@@ -6186,7 +5906,7 @@
 		<Flying />
 		<StasisImmune />
 		<Projectile id="0">
-			<ObjectId>Ghost Bride Attack 1</ObjectId>
+			<ObjectId>Raised Shot: Wedding Rose</ObjectId>
 			<Damage>91</Damage>
 			<Speed>60</Speed>
 			<LifetimeMS>1000</LifetimeMS>
@@ -6194,7 +5914,7 @@
 			<ConditionEffect duration="2">Bleeding</ConditionEffect>
 		</Projectile>
 		<Projectile id="1">
-			<ObjectId>Ghost Big Blast</ObjectId>
+			<ObjectId>Raised Shot: Bride's Wail</ObjectId>
 			<Damage>124</Damage>
 			<Speed>80</Speed>
 			<LifetimeMS>1000</LifetimeMS>
@@ -6242,14 +5962,14 @@
 			<ConditionEffect duration="1">Quiet</ConditionEffect>
 		</Projectile>
 		<Projectile id="100">
-			<ObjectId>Ghost Big Blast</ObjectId>
+			<ObjectId>Raised Shot: Bride's Wail</ObjectId>
 			<Speed>70</Speed>
 			<Damage>89</Damage>
 			<Size>100</Size>
 			<LifetimeMS>2400</LifetimeMS>
 		</Projectile>
 		<Projectile id="101">
-			<ObjectId>Ghost Bride Attack 1</ObjectId>
+			<ObjectId>Raised Shot: Wedding Rose</ObjectId>
 			<Speed>45</Speed>
 			<Damage>111</Damage>
 			<Size>110</Size>
@@ -6260,10 +5980,8 @@
 	<Object type="0x8C64" id="Elder Arena Grave Caretaker Remains">
 		<DisplayId>Remains of Grave Caretaker</DisplayId>
 		<Class>GameObject</Class>
-		<AnimatedTexture>
-			<File>chars16x16rEncounters</File>
-			<Index>87</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderBosses80x80</File><Index>0x2c</Index></AnimatedTexture>
+		<Detail>3</Detail>
 		<Size>150</Size>
 		<Corpse />
 		<NoMiniMap />
@@ -6277,10 +5995,8 @@
 		<Class>Character</Class>
 		<Group>Hallowrena</Group>
 		<Enemy />
-		<AnimatedTexture>
-			<File>chars16x16rEncounters</File>
-			<Index>87</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>raisedBosses80x80</File><Index>0x2c</Index></AnimatedTexture>
+		<Detail>3</Detail>
 		<HitSound>monster/archdemon_hit</HitSound>
 		<DeathSound>monster/archdemon_death</DeathSound>
 		<Size>180</Size>
@@ -6289,14 +6005,14 @@
 		<Defense>25</Defense>
 		<StasisImmune />
 		<Projectile id="0">
-			<ObjectId>Angry Ghost</ObjectId>
+			<ObjectId>Raised Shot: Angry Mourner</ObjectId>
 			<Damage>72</Damage>
 			<Speed>60</Speed>
 			<LifetimeMS>1000</LifetimeMS>
 			<Size>100</Size>
 		</Projectile>
 		<Projectile id="1">
-			<ObjectId>Fire Spinner</ObjectId>
+			<ObjectId>Raised Shot: Swung Lantern</ObjectId>
 			<Damage>72</Damage>
 			<Speed>80</Speed>
 			<LifetimeMS>800</LifetimeMS>
@@ -6345,14 +6061,14 @@
 			<ConditionEffect duration="1">Quiet</ConditionEffect>
 		</Projectile>
 		<Projectile id="100">
-			<ObjectId>Angry Ghost</ObjectId>
+			<ObjectId>Raised Shot: Angry Mourner</ObjectId>
 			<Speed>60</Speed>
 			<Damage>51</Damage>
 			<Size>100</Size>
 			<LifetimeMS>2600</LifetimeMS>
 		</Projectile>
 		<Projectile id="101">
-			<ObjectId>Fire Spinner</ObjectId>
+			<ObjectId>Raised Shot: Swung Lantern</ObjectId>
 			<Speed>80</Speed>
 			<Damage>45</Damage>
 			<Size>100</Size>
@@ -6363,10 +6079,8 @@
 	<Object type="0x8C66" id="Elder Ghost of Skuld Remains">
 		<DisplayId>Remains of Ghost of Skuld</DisplayId>
 		<Class>GameObject</Class>
-		<AnimatedTexture>
-			<File>chars16x16rEncounters</File>
-			<Index>66</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderBosses80x80</File><Index>0x2d</Index></AnimatedTexture>
+		<Detail>2.4</Detail>
 		<Size>120</Size>
 		<Corpse />
 		<NoMiniMap />
@@ -6381,89 +6095,49 @@
 		<Mid />
 		<Cemetery />
 		<DropLocation>0x511c,0x511d,0x511e,0x511f,0xc6d,0xc6e,0x5344,0x5345</DropLocation>
-		<AnimatedTexture>
-			<File>chars16x16rEncounters</File>
-			<Index>66</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>raisedBosses80x80</File><Index>0x2d</Index></AnimatedTexture>
+		<Detail>2.4</Detail>
+		<Restless/>
 		<AltTexture id="1">
-			<AnimatedTexture>
-				<File>chars16x16rEncounters</File>
-				<Index>66</Index>
-			</AnimatedTexture>
+			<AnimatedTexture><File>raisedBosses80x80</File><Index>0x2d</Index></AnimatedTexture>
 			<Effect particle="SwirlingMist" cooldown="0.1">XMLEffect</Effect>
 		</AltTexture>
 		<AltTexture id="2">
-			<AnimatedTexture>
-				<File>chars16x16rEncounters</File>
-				<Index>73</Index>
-			</AnimatedTexture>
+			<AnimatedTexture><File>raisedBosses80x80</File><Index>0x2e</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="3">
-			<AnimatedTexture>
-				<File>chars16x16rEncounters</File>
-				<Index>76</Index>
-			</AnimatedTexture>
+			<AnimatedTexture><File>raisedBosses80x80</File><Index>0x2f</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="4">
-			<AnimatedTexture>
-				<File>chars16x16rEncounters</File>
-				<Index>76</Index>
-			</AnimatedTexture>
+			<AnimatedTexture><File>raisedBosses80x80</File><Index>0x2f</Index></AnimatedTexture>
 			<Effect particle="SwirlingMist" cooldown="0.1">XMLEffect</Effect>
 		</AltTexture>
 		<AltTexture id="5">
-			<AnimatedTexture>
-				<File>chars16x16rEncounters</File>
-				<Index>68</Index>
-			</AnimatedTexture>
+			<Texture><File>elderStates80x80</File><Index>0x88</Index></Texture>
 		</AltTexture>
 		<AltTexture id="6">
-			<AnimatedTexture>
-				<File>chars16x16rEncounters</File>
-				<Index>69</Index>
-			</AnimatedTexture>
+			<Texture><File>elderStates80x80</File><Index>0x89</Index></Texture>
 		</AltTexture>
 		<AltTexture id="7">
-			<AnimatedTexture>
-				<File>chars16x16rEncounters</File>
-				<Index>70</Index>
-			</AnimatedTexture>
+			<Texture><File>elderStates80x80</File><Index>0x8a</Index></Texture>
 		</AltTexture>
 		<AltTexture id="8">
-			<AnimatedTexture>
-				<File>chars16x16rEncounters</File>
-				<Index>71</Index>
-			</AnimatedTexture>
+			<Texture><File>elderStates80x80</File><Index>0x8b</Index></Texture>
 		</AltTexture>
 		<AltTexture id="9">
-			<AnimatedTexture>
-				<File>chars16x16rEncounters</File>
-				<Index>72</Index>
-			</AnimatedTexture>
+			<Texture><File>elderStates80x80</File><Index>0x8c</Index></Texture>
 		</AltTexture>
 		<AltTexture id="10">
-			<AnimatedTexture>
-				<File>chars16x16rEncounters</File>
-				<Index>67</Index>
-			</AnimatedTexture>
+			<AnimatedTexture><File>raisedBosses80x80</File><Index>0x30</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="11">
-			<Texture>
-				<File>invisible</File>
-				<Index>0</Index>
-			</Texture>
+			<Texture><File>invisible</File><Index>0</Index></Texture>
 		</AltTexture>
 		<AltTexture id="12">
-			<Texture>
-				<File>lofiCharBig</File>
-				<Index>0x0a</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x8d</Index></Texture>
 		</AltTexture>
 		<AltTexture id="13">
-			<Texture>
-				<File>lofiCharBig</File>
-				<Index>0x0b</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x8e</Index></Texture>
 		</AltTexture>
 		<HitSound>monster/flaming_skulls_hit</HitSound>
 		<DeathSound>monster/flayers_death</DeathSound>
@@ -6474,14 +6148,14 @@
 		<Defense>25</Defense>
 		<StasisImmune />
 		<Projectile id="0">
-			<ObjectId>Ghost Cross</ObjectId>
+			<ObjectId>Raised Shot: Skuld's Grave-Cross</ObjectId>
 			<Damage>182</Damage>
 			<Speed>40</Speed>
 			<Size>120</Size>
 			<LifetimeMS>3500</LifetimeMS>
 		</Projectile>
 		<Projectile id="1">
-			<ObjectId>Ghost X</ObjectId>
+			<ObjectId>Raised Shot: Skuld's Crossing</ObjectId>
 			<Damage>150</Damage>
 			<Speed>55</Speed>
 			<Size>100</Size>
@@ -6490,7 +6164,7 @@
 			<ConditionEffect duration="1.5">Paralyzed</ConditionEffect>
 		</Projectile>
 		<Projectile id="2">
-			<ObjectId>Giga Ghost X</ObjectId>
+			<ObjectId>Raised Shot: Skuld's Sentence</ObjectId>
 			<Damage>325</Damage>
 			<Speed>35</Speed>
 			<Size>180</Size>
@@ -6542,14 +6216,14 @@
 			<ConditionEffect duration="1">Quiet</ConditionEffect>
 		</Projectile>
 		<Projectile id="100">
-			<ObjectId>Ghost Cross</ObjectId>
+			<ObjectId>Raised Shot: Skuld's Grave-Cross</ObjectId>
 			<Speed>55</Speed>
 			<Damage>147</Damage>
 			<Size>100</Size>
 			<LifetimeMS>3200</LifetimeMS>
 		</Projectile>
 		<Projectile id="101">
-			<ObjectId>Giga Ghost X</ObjectId>
+			<ObjectId>Raised Shot: Skuld's Sentence</ObjectId>
 			<Speed>30</Speed>
 			<Damage>212</Damage>
 			<Size>130</Size>
@@ -6587,10 +6261,8 @@
 	<Object type="0x8C69" id="Elder ic Esben the Unwilling Remains">
 		<DisplayId>Remains of Esben the Unwilling</DisplayId>
 		<Class>GameObject</Class>
-		<AnimatedTexture>
-			<File>chars16x16rEncounters</File>
-			<Index>121</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderBosses80x80</File><Index>0x31</Index></AnimatedTexture>
+		<Detail>3.2</Detail>
 		<Size>160</Size>
 		<Corpse />
 		<NoMiniMap />
@@ -6603,10 +6275,9 @@
 		<DisplayId>Empowered Esben the Unwilling</DisplayId>
 		<Enemy />
 		<Class>Character</Class>
-		<AnimatedTexture>
-			<File>chars16x16rEncounters</File>
-			<Index>121</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>raisedBosses80x80</File><Index>0x31</Index></AnimatedTexture>
+		<Detail>3.2</Detail>
+		<Restless/>
 		<HitSound>monster/skeletons_hit</HitSound>
 		<DeathSound>monster/skeletons_death</DeathSound>
 		<Size>192</Size>
@@ -6623,26 +6294,17 @@
 		<EventChestBoss />
 		<TrackLoot />
 		<AltTexture id="1">
-			<Texture>
-				<File>invisible</File>
-				<Index>0</Index>
-			</Texture>
+			<Texture><File>invisible</File><Index>0</Index></Texture>
 			<Effect particle="SwirlingMist" cooldown="0.6">XMLEffect</Effect>
 		</AltTexture>
 		<AltTexture id="2">
-			<AnimatedTexture>
-				<File>chars8x8rEncounters</File>
-				<Index>116</Index>
-			</AnimatedTexture>
+			<AnimatedTexture><File>raisedBosses80x80</File><Index>0x32</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="3">
-			<Texture>
-				<File>lofiCharBig</File>
-				<Index>0x180</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x8f</Index></Texture>
 		</AltTexture>
 		<Projectile id="0">
-			<ObjectId>Orange Sonic Bat Wave</ObjectId>
+			<ObjectId>Raised Shot: Esben's Howl</ObjectId>
 			<Speed>60</Speed>
 			<Damage>78</Damage>
 			<LifetimeMS>6000</LifetimeMS>
@@ -6650,7 +6312,7 @@
 			<Size>100</Size>
 		</Projectile>
 		<Projectile id="1">
-			<ObjectId>Armor Pierce Bullet</ObjectId>
+			<ObjectId>Raised Shot: Black Icicle</ObjectId>
 			<Damage>130</Damage>
 			<Speed>60</Speed>
 			<LifetimeMS>6000</LifetimeMS>
@@ -6659,7 +6321,7 @@
 			<Size>100</Size>
 		</Projectile>
 		<Projectile id="2">
-			<ObjectId>Ice Burst</ObjectId>
+			<ObjectId>Raised Shot: Shattered Ice</ObjectId>
 			<Damage>91</Damage>
 			<Speed>65</Speed>
 			<LifetimeMS>6000</LifetimeMS>
@@ -6668,7 +6330,7 @@
 			<Size>100</Size>
 		</Projectile>
 		<Projectile id="4">
-			<ObjectId>Ice Burst</ObjectId>
+			<ObjectId>Raised Shot: Shattered Ice</ObjectId>
 			<Damage>91</Damage>
 			<Speed>50</Speed>
 			<LifetimeMS>6000</LifetimeMS>
@@ -6677,7 +6339,7 @@
 			<Size>100</Size>
 		</Projectile>
 		<Projectile id="3">
-			<ObjectId>Grey Boomerang</ObjectId>
+			<ObjectId>Raised Shot: Frozen Sickle</ObjectId>
 			<Speed>55</Speed>
 			<Damage>156</Damage>
 			<LifetimeMS>6000</LifetimeMS>
@@ -6723,7 +6385,7 @@
 			<ConditionEffect duration="1">Quiet</ConditionEffect>
 		</Projectile>
 		<Projectile id="100">
-			<ObjectId>Grey Boomerang</ObjectId>
+			<ObjectId>Raised Shot: Frozen Sickle</ObjectId>
 			<Speed>70</Speed>
 			<Damage>65</Damage>
 			<Size>100</Size>
@@ -6731,7 +6393,7 @@
 			<ConditionEffect duration="1">Slowed</ConditionEffect>
 		</Projectile>
 		<Projectile id="101">
-			<ObjectId>Ice Burst</ObjectId>
+			<ObjectId>Raised Shot: Shattered Ice</ObjectId>
 			<Speed>32</Speed>
 			<Damage>97</Damage>
 			<Size>130</Size>

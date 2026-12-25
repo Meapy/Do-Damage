@@ -214,6 +214,10 @@ pub struct ObjectDesc {
     /// `<Restless/>`: it goes through its walking frames where it stands too, slowly (the upper
     /// Crucible's champions, whose cloaks and lightning never hold still; a lit storm rod).
     pub restless: bool,
+    /// `<Detail>`: its pictures are this many times finer than its size counts on, and drawn as many
+    /// times smaller, so its `Size` (which its fight may set) stays what it was with old, coarser
+    /// pictures (the Elder bosses': tools/elder/looks.py).
+    pub detail: f32,
     /// `<Heading/>`: seen from above, its art pointing right, and drawn turned the way it's going, a
     /// little off the ground (Ouroveth, the Crucible's serpent, and every length of him): for its
     /// looks up to this `AltTexture`; past it, it stands as others do.
@@ -409,6 +413,7 @@ impl ObjectDesc {
             show_name: xml.has("ShowName"),
             dont_face_attacks: xml.has("DontFaceAttacks"),
             restless: xml.has("Restless"),
+            detail: xml.number("Detail", 1.0).max(0.1) as f32,
             heading: xml.child("Heading").map(|h| crate::xml::as3_int(&h.text)),
             afterimages: xml.int("Afterimage", 0).clamp(0, 6),
             dont_face_movement: xml.has("DontFaceMovement"),

@@ -2156,6 +2156,15 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   all from a Megalodon, `Player.Frozen`, and Slowed 2 s on all; 360 / 620 within 3.25, 55 HP).
   An untiered scepter or spell takes the top tier's look and its Activate's `color`. World server
   and client together (the cues, walls and items' icons are the client's).
+- **The Elder dungeons and the Necromantic bosses redrawn** (2026-12-25; `tools/elder/`): the bosses, living and
+  raised, and their fights' states at 80x80 (`looks.py`: `BOSSES` and `OTHERS`, painters in `drawn/first.py`
+  to `fourth.py` and `dragons.py`), a shot for each stock shot of each dungeon at 32x32 (`shots.py`,
+  `drawn/shots.py` `THEMES`, `raised()` for the Necromantic one, `custom/ElderShots.xml`), and their floors
+  and walls at 16x16 (`tiles.py`, `drawn/tiles.py` `FLOORS`, `WALLS`). Each script draws its sheet and points
+  the XML at it; `make_elder.py` and `build_resurrection.py` run them last. A new Elder monster goes in
+  `dungeons.json`, and a stock shot its dungeon doesn't have yet in `THEMES` (the build stops and says so).
+  `<Detail>` on an object says how many times finer its picture is than its `Size` counts on, so a boss whose
+  behaviour or shots use its `Size` keeps it (`object.rs`, `view.rs`).
 - **Realm 2's monsters redrawn** (2026-12-24; `tools/realm2/drawn/`, `tools/build_realm2.py`,
   `custom/Realm2Objects.xml`): all 167, the small ones and helpers at 48x48 (`realm2Chars48x48`), the
   bosses and gods at 80x80 (`realm2Chars80x80`), each a function of its pose: `lands1.py` to
@@ -5035,7 +5044,8 @@ XML in step.
 - **Elder dungeons:** `tools/make_elder.py` builds them from the regular dungeon (`DUNGEONS`): the
   darker "Elder" grounds and walls with "Lit 1" to "Lit 6" floors, onto `ElderAssets8x8.png`, and
   an "Elder" copy of every monster and spawner that has none (`ElderGrounds.xml`,
-  `ElderObjects.xml`; type codes in `tools/elder/types.json`). Elder monsters have twice the
+  `ElderObjects.xml`; type codes in `tools/elder/types.json`), then `tools/elder/` gives them their own
+  looks. Elder monsters have twice the
   regular one's health, its defense + 10, 1.3 times its projectile damage and twice the experience
   (`rebalance_elders`). `make_elder.py map <WorldClass> ["<file>.jm"]` writes an Elder dungeon's
   map: the regular map swapped for its Elder versions, with braziers whose light is baked into the

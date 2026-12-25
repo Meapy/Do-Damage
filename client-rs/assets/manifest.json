@@ -1712,6 +1712,24 @@
    "h": 8
   },
   {
+   "name": "elderStates80x80",
+   "file": "kabam/rotmg/assets/custom/images/ElderStates80x80.png",
+   "w": 80,
+   "h": 80
+  },
+  {
+   "name": "elderShots32x32",
+   "file": "kabam/rotmg/assets/custom/images/ElderShots32x32.png",
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "elderTiles16x16",
+   "file": "kabam/rotmg/assets/custom/images/ElderTiles16x16.png",
+   "w": 16,
+   "h": 16
+  },
+  {
    "name": "realm2Env8x8",
    "file": "kabam/rotmg/assets/custom/images/Realm2Env8x8.png",
    "w": 8,
@@ -3798,6 +3816,26 @@
    "dir": "down"
   },
   {
+   "name": "elderBosses80x80",
+   "file": "kabam/rotmg/assets/custom/images/ElderBosses80x80.png",
+   "mask": null,
+   "w": 80,
+   "h": 80,
+   "sheet_w": 560,
+   "sheet_h": 80,
+   "dir": "right"
+  },
+  {
+   "name": "raisedBosses80x80",
+   "file": "kabam/rotmg/assets/custom/images/RaisedBosses80x80.png",
+   "mask": null,
+   "w": 80,
+   "h": 80,
+   "sheet_w": 560,
+   "sheet_h": 80,
+   "dir": "right"
+  },
+  {
    "name": "realm2Chars48x48",
    "file": "kabam/rotmg/assets/custom/images/Realm2Chars48x48.png",
    "mask": null,
@@ -4708,6 +4746,7 @@
   "kabam/rotmg/assets/custom/xmls/NexusGardenObjects.xml",
   "kabam/rotmg/assets/custom/xmls/NexusIslandsObjects.xml",
   "kabam/rotmg/assets/custom/xmls/NexusChristmasObjects.xml",
+  "kabam/rotmg/assets/custom/xmls/ElderShots.xml",
   "kabam/rotmg/assets/custom/xmls/Resurrection.xml",
   "kabam/rotmg/assets/custom/xmls/BlackBetweenObjects.xml",
   "kabam/rotmg/assets/custom/xmls/CrucibleObjects.xml",

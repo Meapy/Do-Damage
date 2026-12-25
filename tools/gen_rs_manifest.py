@@ -159,6 +159,10 @@ RS_ONLY_SETS = [
     ("realmLines16x16", "kabam/rotmg/assets/custom/images/RealmLines16x16.png", 16, 16),
     # ability shots recoloured for items of their own (tools/draw_ability_fx.py)
     ("abilityFx8x8", "kabam/rotmg/assets/custom/images/AbilityFx8x8.png", 8, 8),
+    # what the Elder bosses change to in their fights (tools/elder/looks.py)
+    ("elderStates80x80", "kabam/rotmg/assets/custom/images/ElderStates80x80.png", 80, 80),
+    ("elderShots32x32", "kabam/rotmg/assets/custom/images/ElderShots32x32.png", 32, 32),
+    ("elderTiles16x16", "kabam/rotmg/assets/custom/images/ElderTiles16x16.png", 16, 16),
     # Realm 2's grounds, scenery, walls, key and portal (tools/build_realm2.py)
     ("realm2Env8x8", "kabam/rotmg/assets/custom/images/Realm2Env8x8.png", 8, 8),
     ("realm2Env16x16", "kabam/rotmg/assets/custom/images/Realm2Env16x16.png", 16, 16),
@@ -275,6 +279,9 @@ RS_ONLY_CHARS = [
     # Oryx's Elysium's Ascended Host and guardians, and Oryx 5 (tools/build_elysium.py)
     ("elysiumChars16x16", "kabam/rotmg/assets/custom/images/ElysiumChars16x16.png", 16, 16, 112, 16, "right"),
     ("elysiumOryx16x16", "kabam/rotmg/assets/custom/images/ElysiumOryx16x16.png", 16, 16, 112, 16, "down"),
+    # the Elder bosses and their Necromantic forms (tools/elder/looks.py)
+    ("elderBosses80x80", "kabam/rotmg/assets/custom/images/ElderBosses80x80.png", 80, 80, 560, 80, "right"),
+    ("raisedBosses80x80", "kabam/rotmg/assets/custom/images/RaisedBosses80x80.png", 80, 80, 560, 80, "right"),
     # Realm 2's monsters and quest monsters (tools/build_realm2.py)
     ("realm2Chars48x48", "kabam/rotmg/assets/custom/images/Realm2Chars48x48.png", 48, 48, 336, 48, "right"),
     ("realm2Chars80x80", "kabam/rotmg/assets/custom/images/Realm2Chars80x80.png", 80, 80, 560, 80, "right"),
@@ -352,6 +359,7 @@ RS_ONLY_OBJECT_XML = ["kabam/rotmg/assets/custom/xmls/HashCellarObjects.xml",
                       "kabam/rotmg/assets/custom/xmls/NexusGardenObjects.xml",
                       "kabam/rotmg/assets/custom/xmls/NexusIslandsObjects.xml",
                       "kabam/rotmg/assets/custom/xmls/NexusChristmasObjects.xml",
+                      "kabam/rotmg/assets/custom/xmls/ElderShots.xml",
                       "kabam/rotmg/assets/custom/xmls/Resurrection.xml",
                       "kabam/rotmg/assets/custom/xmls/BlackBetweenObjects.xml",
                       "kabam/rotmg/assets/custom/xmls/CrucibleObjects.xml",

@@ -190,4 +190,28 @@ mod tests {
         }
         assert!(missing.is_empty(), "{missing:?}");
     }
+
+    /// A finer picture stands no taller (`<Detail>`), and everything the Elder dungeons' monsters fire
+    /// is an object of its own with a size of its own (tools/elder).
+    #[test]
+    fn elder_bosses_and_their_shots() {
+        let source = AssetSource::locate().expect("run inside the repository");
+        let manifest = pollster::block_on(source.manifest()).unwrap();
+        let data = pollster::block_on(GameData::load(&source, &manifest)).unwrap();
+        let by_id = |id: &str| data.objects.values().find(|o| o.id == id);
+        let queen = by_id("Elder Stheno the Snake Queen").unwrap();
+        assert!(queen.detail > 1.0, "{}", queen.detail);
+        assert_eq!(by_id("Snake").map_or(1.0, |o| o.detail), 1.0);
+        let shots: std::collections::HashSet<&str> = data.objects.values().map(|o| o.id.as_str()).collect();
+        let mut wrong = Vec::new();
+        for o in data.objects.values() {
+            for p in o.xml.children_named("Projectile") {
+                let shot = p.text_of("ObjectId").unwrap_or_default();
+                if (shot.starts_with("Elder Shot: ") || shot.starts_with("Raised Shot: ")) && (!shots.contains(shot) || !p.has("Size")) {
+                    wrong.push(format!("{}: {shot}", o.id));
+                }
+            }
+        }
+        assert!(wrong.is_empty(), "{wrong:?}");
+    }
 }

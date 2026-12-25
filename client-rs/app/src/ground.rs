@@ -308,13 +308,16 @@ impl Ground {
         if let Some(cached) = self.composites.get(&sig) {
             return *cached;
         }
-        // An opaque black 8×8 with each neighbour's quarter copied in.
-        let mut out = RgbaImage::from_pixel(8, 8, image::Rgba([0, 0, 0, 255]));
+        // Opaque black, as fine as the finest neighbour, with each neighbour's quarter copied in.
+        let fine = sig.iter().filter(|&&t| t != NONE).filter_map(|&t| texture0(data, sprites, t)).map(|t| t.width() / 8).max().unwrap_or(1).clamp(1, 4);
+        let mut out = RgbaImage::from_pixel(8 * fine, 8 * fine, image::Rgba([0, 0, 0, 255]));
+        let half = 4 * fine;
         for (q, &t) in sig.iter().enumerate() {
             let Some(tex) = (t != NONE).then(|| texture0(data, sprites, t)).flatten() else { continue };
-            let (px, py) = ((q as u32 % 2) * 4, (q as u32 / 2) * 4);
-            for yy in py..(py + 4).min(tex.height()) {
-                for xx in px..(px + 4).min(tex.width()) {
+            let tex = finer(tex, fine);
+            let (px, py) = ((q as u32 % 2) * half, (q as u32 / 2) * half);
+            for yy in py..py + half {
+                for xx in px..px + half {
                     let p = tex.get_pixel(xx, yy);
                     out.put_pixel(xx, yy, image::Rgba([p[0], p[1], p[2], 255]));
                 }
