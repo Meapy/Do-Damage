@@ -128,8 +128,8 @@ fn image0(sprites: &Sprites, tex: &TextureData) -> Option<RgbaImage> {
 /// `copyPixels(src, src.rect, origin, null, null, mergeAlpha = true)`: `src` laid over `out`.
 fn draw_over(out: &mut RgbaImage, src: &RgbaImage) {
     let opaque = RgbaImage::from_pixel(4, 4, image::Rgba([0, 0, 0, 255]));
-    for py in (0..src.height().min(out.height())).step_by(4) {
-        for px in (0..src.width().min(out.width())).step_by(4) {
+    for py in [0, 4] {
+        for px in [0, 4] {
             copy_masked(out, src, &opaque, px, py);
         }
     }
@@ -469,8 +469,10 @@ impl Ground {
         if !redraw.iter().any(|&r| r) {
             return None;
         }
-        let orig = texture0(data, sprites, base)?;
-        let mut out = if with_background { orig.clone() } else { RgbaImage::new(orig.width(), orig.height()) };
+        // as fine as the finest of the floors that meet here (8×8, or 16×16 as Realm 2's)
+        let fine = sig.iter().filter_map(|&t| texture0(data, sprites, t)).map(|t| t.width() / 8).max()?.clamp(1, 4);
+        let orig = finer(texture0(data, sprites, base)?, fine);
+        let mut out = if with_background { orig } else { RgbaImage::new(orig.width(), orig.height()) };
         // Quadrant, its corner, and the neighbours (n0, n1, n2) around it.
         let quads = [(0, (0, 0), (3, 0, 1)), (1, (4, 0), (1, 2, 5)), (2, (0, 4), (7, 6, 3)), (3, (4, 4), (5, 8, 7))];
         let seed = sig.iter().fold(0u32, |h, &t| h.wrapping_mul(31).wrapping_add(t as u32));
@@ -511,12 +513,25 @@ impl Ground {
     }
 }
 
+/// A floor's picture with each pixel `fine` times as fine as an 8×8 one's (as it is, if it already is).
+fn finer(tex: RgbaImage, fine: u32) -> RgbaImage {
+    if tex.width() == 8 * fine && tex.height() == 8 * fine {
+        return tex;
+    }
+    image::imageops::resize(&tex, 8 * fine, 8 * fine, image::imageops::FilterType::Nearest)
+}
+
 /// `copyPixels(source, rect at (px, py), (px, py), mask, (0, 0), mergeAlpha = true)`: the 4×4
-/// block of `src` at (px, py), its alpha multiplied by the mask's, laid over `out`.
+/// block of `src` at (px, py), its alpha multiplied by the mask's, laid over `out`. On a finer
+/// `out` (`finer`) the block and the mask are as many times bigger.
 fn copy_masked(out: &mut RgbaImage, src: &RgbaImage, mask: &RgbaImage, px: u32, py: u32) {
-    for my in 0..mask.height().min(4) {
-        for mx in 0..mask.width().min(4) {
-            let (x, y) = (px + mx, py + my);
+    let fine = (out.width() / 8).max(1);
+    let scaled = (src.width() != out.width()).then(|| finer(src.clone(), fine));
+    let src = scaled.as_ref().unwrap_or(src);
+    for sy in 0..mask.height().min(4) * fine {
+        for sx in 0..mask.width().min(4) * fine {
+            let (mx, my) = (sx / fine, sy / fine);
+            let (x, y) = (px * fine + sx, py * fine + sy);
             if x >= src.width() || y >= src.height() || x >= out.width() || y >= out.height() {
                 continue;
             }
@@ -617,5 +632,17 @@ mod tests {
         assert_eq!(*out.get_pixel(4, 4), image::Rgba([255, 0, 0, 255]), "masked in");
         assert_eq!(*out.get_pixel(5, 4), image::Rgba([0, 0, 255, 255]), "masked out");
         assert_eq!(*out.get_pixel(0, 0), image::Rgba([0, 0, 255, 255]), "other quadrant untouched");
+    }
+
+    #[test]
+    fn masked_copy_onto_a_finer_floor() {
+        // an 8×8 floor over a 16×16 one: every pixel of the mask covers two by two
+        let mut out = RgbaImage::from_pixel(16, 16, image::Rgba([0, 0, 255, 255]));
+        let src = RgbaImage::from_pixel(8, 8, image::Rgba([255, 0, 0, 255]));
+        let mut mask = RgbaImage::new(4, 4);
+        mask.put_pixel(3, 3, image::Rgba([0, 0, 0, 255]));
+        copy_masked(&mut out, &src, &mask, 4, 4);
+        let red = out.enumerate_pixels().filter(|(_, _, p)| p[0] == 255).map(|(x, y, _)| (x, y)).collect::<Vec<_>>();
+        assert_eq!(red, [(14, 14), (15, 14), (14, 15), (15, 15)]);
     }
 }

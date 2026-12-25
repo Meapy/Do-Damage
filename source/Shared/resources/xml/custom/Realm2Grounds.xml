@@ -3,19 +3,19 @@
 	<Ground type="0x7800" id="R2 Abyss">
 		<RandomTexture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x00</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x01</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x02</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x03</Index>
 			</Texture>
 		</RandomTexture>
@@ -26,15 +26,15 @@
 	<Ground type="0x7801" id="R2 Bridge">
 		<RandomTexture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x04</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x05</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x06</Index>
 			</Texture>
 		</RandomTexture>
@@ -44,11 +44,11 @@
 	<Ground type="0x7802" id="R2 Bridge Rail">
 		<RandomTexture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x07</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x08</Index>
 			</Texture>
 		</RandomTexture>
@@ -59,15 +59,15 @@
 	<Ground type="0x7803" id="R2 Pool Water">
 		<RandomTexture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x09</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x0a</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x0b</Index>
 			</Texture>
 		</RandomTexture>
@@ -80,19 +80,19 @@
 	<Ground type="0x7826" id="R2 Waystone Floor">
 		<RandomTexture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x0c</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x0d</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x0e</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x0f</Index>
 			</Texture>
 		</RandomTexture>
@@ -102,19 +102,19 @@
 	<Ground type="0x7827" id="R2 Waystone Rune">
 		<RandomTexture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x10</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x11</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x12</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x13</Index>
 			</Texture>
 		</RandomTexture>
@@ -124,19 +124,19 @@
 	<Ground type="0x7804" id="R2 Cube Grid">
 		<RandomTexture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x14</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x15</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x16</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x17</Index>
 			</Texture>
 		</RandomTexture>
@@ -146,19 +146,19 @@
 	<Ground type="0x7805" id="R2 Cube Grid Bright">
 		<RandomTexture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x18</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x19</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x1a</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x1b</Index>
 			</Texture>
 		</RandomTexture>
@@ -168,19 +168,19 @@
 	<Ground type="0x7806" id="R2 Prism Floor">
 		<RandomTexture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x1c</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x1d</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x1e</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x1f</Index>
 			</Texture>
 		</RandomTexture>
@@ -190,19 +190,19 @@
 	<Ground type="0x7807" id="R2 Dark Soil">
 		<RandomTexture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x20</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x21</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x22</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x23</Index>
 			</Texture>
 		</RandomTexture>
@@ -212,19 +212,19 @@
 	<Ground type="0x7808" id="R2 Ashen Soil">
 		<RandomTexture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x24</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x25</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x26</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x27</Index>
 			</Texture>
 		</RandomTexture>
@@ -234,19 +234,19 @@
 	<Ground type="0x7809" id="R2 Ritual Floor">
 		<RandomTexture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x28</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x29</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x2a</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x2b</Index>
 			</Texture>
 		</RandomTexture>
@@ -256,19 +256,19 @@
 	<Ground type="0x780A" id="R2 Lost Dust">
 		<RandomTexture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x2c</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x2d</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x2e</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x2f</Index>
 			</Texture>
 		</RandomTexture>
@@ -278,19 +278,19 @@
 	<Ground type="0x780B" id="R2 Lost Cracked Earth">
 		<RandomTexture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x30</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x31</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x32</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x33</Index>
 			</Texture>
 		</RandomTexture>
@@ -300,19 +300,19 @@
 	<Ground type="0x780C" id="R2 Lost Flagstones">
 		<RandomTexture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x34</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x35</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x36</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x37</Index>
 			</Texture>
 		</RandomTexture>
@@ -322,19 +322,19 @@
 	<Ground type="0x780D" id="R2 Tide Sand">
 		<RandomTexture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x38</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x39</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x3a</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x3b</Index>
 			</Texture>
 		</RandomTexture>
@@ -344,19 +344,19 @@
 	<Ground type="0x780E" id="R2 Kelp Bed">
 		<RandomTexture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x3c</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x3d</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x3e</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x3f</Index>
 			</Texture>
 		</RandomTexture>
@@ -366,15 +366,15 @@
 	<Ground type="0x780F" id="R2 Tide Pool">
 		<RandomTexture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x40</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x41</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x42</Index>
 			</Texture>
 		</RandomTexture>
@@ -387,15 +387,15 @@
 	<Ground type="0x7828" id="R2 Deep Tide">
 		<RandomTexture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x43</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x44</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x45</Index>
 			</Texture>
 		</RandomTexture>
@@ -408,19 +408,19 @@
 	<Ground type="0x7829" id="R2 Seagrass">
 		<RandomTexture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x46</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x47</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x48</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x49</Index>
 			</Texture>
 		</RandomTexture>
@@ -430,19 +430,19 @@
 	<Ground type="0x7810" id="R2 Wet Shingle">
 		<RandomTexture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x4a</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x4b</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x4c</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x4d</Index>
 			</Texture>
 		</RandomTexture>
@@ -452,15 +452,15 @@
 	<Ground type="0x7811" id="R2 Fog Shallows">
 		<RandomTexture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x4e</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x4f</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x50</Index>
 			</Texture>
 		</RandomTexture>
@@ -473,19 +473,19 @@
 	<Ground type="0x7812" id="R2 Wreck Planks">
 		<RandomTexture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x51</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x52</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x53</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x54</Index>
 			</Texture>
 		</RandomTexture>
@@ -495,19 +495,19 @@
 	<Ground type="0x7813" id="R2 Tomb Sand">
 		<RandomTexture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x55</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x56</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x57</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x58</Index>
 			</Texture>
 		</RandomTexture>
@@ -517,19 +517,19 @@
 	<Ground type="0x7814" id="R2 Dune Sand">
 		<RandomTexture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x59</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x5a</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x5b</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x5c</Index>
 			</Texture>
 		</RandomTexture>
@@ -539,19 +539,19 @@
 	<Ground type="0x7815" id="R2 Sandstone Tiles">
 		<RandomTexture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x5d</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x5e</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x5f</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x60</Index>
 			</Texture>
 		</RandomTexture>
@@ -561,15 +561,15 @@
 	<Ground type="0x782A" id="R2 Sinking Sand">
 		<RandomTexture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x61</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x62</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x63</Index>
 			</Texture>
 		</RandomTexture>
@@ -582,19 +582,19 @@
 	<Ground type="0x7816" id="R2 Blood Soil">
 		<RandomTexture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x64</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x65</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x66</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x67</Index>
 			</Texture>
 		</RandomTexture>
@@ -604,19 +604,19 @@
 	<Ground type="0x7817" id="R2 Bone Dust">
 		<RandomTexture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x68</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x69</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x6a</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x6b</Index>
 			</Texture>
 		</RandomTexture>
@@ -626,19 +626,19 @@
 	<Ground type="0x7818" id="R2 Charred Stone">
 		<RandomTexture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x6c</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x6d</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x6e</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x6f</Index>
 			</Texture>
 		</RandomTexture>
@@ -648,19 +648,19 @@
 	<Ground type="0x7819" id="R2 Moss Grass">
 		<RandomTexture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x70</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x71</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x72</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x73</Index>
 			</Texture>
 		</RandomTexture>
@@ -670,19 +670,19 @@
 	<Ground type="0x781A" id="R2 Petal Grass">
 		<RandomTexture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x74</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x75</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x76</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x77</Index>
 			</Texture>
 		</RandomTexture>
@@ -692,19 +692,19 @@
 	<Ground type="0x781B" id="R2 Garden Stones">
 		<RandomTexture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x78</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x79</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x7a</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x7b</Index>
 			</Texture>
 		</RandomTexture>
@@ -714,19 +714,19 @@
 	<Ground type="0x781C" id="R2 Obsidian Ground">
 		<RandomTexture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x7c</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x7d</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x7e</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x7f</Index>
 			</Texture>
 		</RandomTexture>
@@ -736,19 +736,19 @@
 	<Ground type="0x781D" id="R2 Ash Ground">
 		<RandomTexture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x80</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x81</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x82</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x83</Index>
 			</Texture>
 		</RandomTexture>
@@ -758,19 +758,19 @@
 	<Ground type="0x782B" id="R2 Hoard Floor">
 		<RandomTexture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x84</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x85</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x86</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x87</Index>
 			</Texture>
 		</RandomTexture>
@@ -780,19 +780,19 @@
 	<Ground type="0x781E" id="R2 Magma Cracks">
 		<RandomTexture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x88</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x89</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x8a</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x8b</Index>
 			</Texture>
 		</RandomTexture>
@@ -802,15 +802,15 @@
 	<Ground type="0x781F" id="R2 Lava">
 		<RandomTexture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x8c</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x8d</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x8e</Index>
 			</Texture>
 		</RandomTexture>
@@ -825,19 +825,19 @@
 	<Ground type="0x7820" id="R2 Kingdom Slate">
 		<RandomTexture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x8f</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x90</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x91</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x92</Index>
 			</Texture>
 		</RandomTexture>
@@ -847,19 +847,19 @@
 	<Ground type="0x7821" id="R2 Kingdom Rubble Floor">
 		<RandomTexture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x93</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x94</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x95</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x96</Index>
 			</Texture>
 		</RandomTexture>
@@ -869,19 +869,19 @@
 	<Ground type="0x7822" id="R2 Kingdom Mosaic">
 		<RandomTexture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x97</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x98</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x99</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x9a</Index>
 			</Texture>
 		</RandomTexture>
@@ -891,19 +891,19 @@
 	<Ground type="0x7823" id="R2 Meadow Grass">
 		<RandomTexture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x9b</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x9c</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x9d</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x9e</Index>
 			</Texture>
 		</RandomTexture>
@@ -913,19 +913,19 @@
 	<Ground type="0x7824" id="R2 Honeycomb Floor">
 		<RandomTexture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x9f</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0xa0</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0xa1</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0xa2</Index>
 			</Texture>
 		</RandomTexture>
@@ -935,15 +935,15 @@
 	<Ground type="0x7825" id="R2 Honey Pool">
 		<RandomTexture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0xa3</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0xa4</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0xa5</Index>
 			</Texture>
 		</RandomTexture>
@@ -956,19 +956,19 @@
 	<Ground type="0x782C" id="R2 Bazaar Sand">
 		<RandomTexture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0xa6</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0xa7</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0xa8</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0xa9</Index>
 			</Texture>
 		</RandomTexture>
@@ -978,19 +978,19 @@
 	<Ground type="0x782D" id="R2 Coin Strewn">
 		<RandomTexture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0xaa</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0xab</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0xac</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0xad</Index>
 			</Texture>
 		</RandomTexture>
@@ -1000,19 +1000,19 @@
 	<Ground type="0x782E" id="R2 Bazaar Carpet">
 		<RandomTexture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0xae</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0xaf</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0xb0</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0xb1</Index>
 			</Texture>
 		</RandomTexture>
@@ -1022,19 +1022,19 @@
 	<Ground type="0x782F" id="R2 Gilded Tiles">
 		<RandomTexture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0xb2</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0xb3</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0xb4</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0xb5</Index>
 			</Texture>
 		</RandomTexture>
@@ -1044,19 +1044,19 @@
 	<Ground type="0x7830" id="R2 Starlit Rock">
 		<RandomTexture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0xb6</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0xb7</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0xb8</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0xb9</Index>
 			</Texture>
 		</RandomTexture>
@@ -1066,19 +1066,19 @@
 	<Ground type="0x7831" id="R2 Stardust Ground">
 		<RandomTexture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0xba</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0xbb</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0xbc</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0xbd</Index>
 			</Texture>
 		</RandomTexture>
@@ -1088,19 +1088,19 @@
 	<Ground type="0x7832" id="R2 Crater Glass">
 		<RandomTexture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0xbe</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0xbf</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0xc0</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0xc1</Index>
 			</Texture>
 		</RandomTexture>
@@ -1110,15 +1110,15 @@
 	<Ground type="0x7833" id="R2 Starlight Pool">
 		<RandomTexture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0xc2</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0xc3</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0xc4</Index>
 			</Texture>
 		</RandomTexture>
@@ -1131,19 +1131,19 @@
 	<Ground type="0x7834" id="R2 Blight Moss">
 		<RandomTexture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0xc5</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0xc6</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0xc7</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0xc8</Index>
 			</Texture>
 		</RandomTexture>
@@ -1153,19 +1153,19 @@
 	<Ground type="0x7835" id="R2 Mycelium">
 		<RandomTexture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0xc9</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0xca</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0xcb</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0xcc</Index>
 			</Texture>
 		</RandomTexture>
@@ -1175,19 +1175,19 @@
 	<Ground type="0x7836" id="R2 Rot Soil">
 		<RandomTexture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0xcd</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0xce</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0xcf</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0xd0</Index>
 			</Texture>
 		</RandomTexture>
@@ -1197,15 +1197,15 @@
 	<Ground type="0x7837" id="R2 Blight Bog">
 		<RandomTexture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0xd1</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0xd2</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0xd3</Index>
 			</Texture>
 		</RandomTexture>
@@ -1220,19 +1220,19 @@
 	<Ground type="0x7838" id="R2 Snowfield">
 		<RandomTexture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0xd4</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0xd5</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0xd6</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0xd7</Index>
 			</Texture>
 		</RandomTexture>
@@ -1242,19 +1242,19 @@
 	<Ground type="0x7839" id="R2 Rime Ice">
 		<RandomTexture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0xd8</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0xd9</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0xda</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0xdb</Index>
 			</Texture>
 		</RandomTexture>
@@ -1264,19 +1264,19 @@
 	<Ground type="0x783A" id="R2 Barrow Flagstones">
 		<RandomTexture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0xdc</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0xdd</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0xde</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0xdf</Index>
 			</Texture>
 		</RandomTexture>
@@ -1286,15 +1286,15 @@
 	<Ground type="0x783B" id="R2 Frigid Pool">
 		<RandomTexture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0xe0</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0xe1</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0xe2</Index>
 			</Texture>
 		</RandomTexture>
@@ -1309,19 +1309,19 @@
 	<Ground type="0x7842" id="R2 Church Earth">
 		<RandomTexture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0xe3</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0xe4</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0xe5</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0xe6</Index>
 			</Texture>
 		</RandomTexture>
@@ -1331,19 +1331,19 @@
 	<Ground type="0x7843" id="R2 Grave Moss">
 		<RandomTexture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0xe7</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0xe8</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0xe9</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0xea</Index>
 			</Texture>
 		</RandomTexture>
@@ -1353,19 +1353,19 @@
 	<Ground type="0x7844" id="R2 Nave Tiles">
 		<RandomTexture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0xeb</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0xec</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0xed</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0xee</Index>
 			</Texture>
 		</RandomTexture>
@@ -1375,15 +1375,15 @@
 	<Ground type="0x7845" id="R2 Plague Water">
 		<RandomTexture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0xef</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0xf0</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0xf1</Index>
 			</Texture>
 		</RandomTexture>
@@ -1398,19 +1398,19 @@
 	<Ground type="0x7846" id="R2 Dusk Grass">
 		<RandomTexture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0xf2</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0xf3</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0xf4</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0xf5</Index>
 			</Texture>
 		</RandomTexture>
@@ -1420,19 +1420,19 @@
 	<Ground type="0x7847" id="R2 Leaf Litter">
 		<RandomTexture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0xf6</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0xf7</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0xf8</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0xf9</Index>
 			</Texture>
 		</RandomTexture>
@@ -1442,19 +1442,19 @@
 	<Ground type="0x7848" id="R2 Patch Soil">
 		<RandomTexture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0xfa</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0xfb</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0xfc</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0xfd</Index>
 			</Texture>
 		</RandomTexture>
@@ -1464,15 +1464,15 @@
 	<Ground type="0x7849" id="R2 Witch's Brew">
 		<RandomTexture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0xfe</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0xff</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x100</Index>
 			</Texture>
 		</RandomTexture>
@@ -1487,19 +1487,19 @@
 	<Ground type="0x784A" id="R2 Jungle Floor">
 		<RandomTexture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x101</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x102</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x103</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x104</Index>
 			</Texture>
 		</RandomTexture>
@@ -1509,19 +1509,19 @@
 	<Ground type="0x784B" id="R2 Fern Loam">
 		<RandomTexture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x105</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x106</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x107</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x108</Index>
 			</Texture>
 		</RandomTexture>
@@ -1531,19 +1531,19 @@
 	<Ground type="0x784C" id="R2 Fossil Rock">
 		<RandomTexture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x109</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x10a</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x10b</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x10c</Index>
 			</Texture>
 		</RandomTexture>
@@ -1553,15 +1553,15 @@
 	<Ground type="0x784D" id="R2 Tar Pit">
 		<RandomTexture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x10d</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x10e</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x10f</Index>
 			</Texture>
 		</RandomTexture>
@@ -1574,19 +1574,19 @@
 	<Ground type="0x783C" id="R2 Tavern Boards">
 		<RandomTexture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x110</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x111</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x112</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x113</Index>
 			</Texture>
 		</RandomTexture>
@@ -1596,19 +1596,19 @@
 	<Ground type="0x783D" id="R2 Trampled Earth">
 		<RandomTexture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x114</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x115</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x116</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x117</Index>
 			</Texture>
 		</RandomTexture>
@@ -1618,19 +1618,19 @@
 	<Ground type="0x783E" id="R2 Dragon Gold">
 		<RandomTexture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x118</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x119</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x11a</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x11b</Index>
 			</Texture>
 		</RandomTexture>
@@ -1640,19 +1640,19 @@
 	<Ground type="0x783F" id="R2 Old Stones">
 		<RandomTexture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x11c</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x11d</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x11e</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x11f</Index>
 			</Texture>
 		</RandomTexture>
@@ -1662,19 +1662,19 @@
 	<Ground type="0x7840" id="R2 Forge Cinders">
 		<RandomTexture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x120</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x121</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x122</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x123</Index>
 			</Texture>
 		</RandomTexture>
@@ -1684,19 +1684,19 @@
 	<Ground type="0x7841" id="R2 Nest Mulch">
 		<RandomTexture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x124</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x125</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x126</Index>
 			</Texture>
 			<Texture>
-				<File>realm2Env8x8</File>
+				<File>realm2Env16x16</File>
 				<Index>0x127</Index>
 			</Texture>
 		</RandomTexture>

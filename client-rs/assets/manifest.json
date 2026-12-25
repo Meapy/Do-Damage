@@ -1730,6 +1730,18 @@
    "h": 32
   },
   {
+   "name": "realm2Scenery48x48",
+   "file": "kabam/rotmg/assets/custom/images/Realm2Scenery48x48.png",
+   "w": 48,
+   "h": 48
+  },
+  {
+   "name": "realm2Shots32x32",
+   "file": "kabam/rotmg/assets/custom/images/Realm2Shots32x32.png",
+   "w": 32,
+   "h": 32
+  },
+  {
    "name": "realm2Floors128x128",
    "file": "kabam/rotmg/assets/custom/images/Realm2Floors128x128.png",
    "w": 128,

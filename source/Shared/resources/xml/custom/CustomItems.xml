@@ -4688,6 +4688,7 @@
 		<Size>18</Size>
 		<Projectile id="0">
 			<ObjectId>Realm Blight Spore</ObjectId>
+			<Size>90</Size>
 			<Speed>90</Speed>
 			<Damage>80</Damage>
 			<LifetimeMS>1100</LifetimeMS>
@@ -4705,6 +4706,7 @@
 		<Size>18</Size>
 		<Projectile id="0">
 			<ObjectId>Realm Blight Spore</ObjectId>
+			<Size>90</Size>
 			<Speed>90</Speed>
 			<Damage>85</Damage>
 			<LifetimeMS>1100</LifetimeMS>
@@ -4722,6 +4724,7 @@
 		<Size>18</Size>
 		<Projectile id="0">
 			<ObjectId>Realm Blight Spore</ObjectId>
+			<Size>90</Size>
 			<Speed>90</Speed>
 			<Damage>75</Damage>
 			<LifetimeMS>1100</LifetimeMS>

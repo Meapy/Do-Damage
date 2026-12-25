@@ -29,6 +29,11 @@ details). Add to a group's line when a change adds to it, rather than adding ano
 
 ### Realm 2
 - **Every one of its own monsters redrawn:** all 167, each with a drawing of its own, far more detail and its own way of striking. That's both quest bosses of every land, from the Tesseract and the Abyssal Kraken to the Tyrant King; the Plague Doctor, Possessed Pumpkin and Ancient Kaiju; the bosses waiting in the camps and by the waystones; Loki, Chronos, Raijin, Apollo, Artemis and Fenrir; and everything smaller, down to the Cubelets. Bosses stand as tall as they did and the smallest a little taller so you can see them; all hit and are hit as before. Pets made in their likeness match.
+- **Its lands and shots redrawn too:** all 192 of its monsters' shots are new and animated, and so are the trees, ruins, corals, tombs and braziers of every land, its floors and its walls. Floors now fade into one another where they meet.
+
+### Realm Pass
+- **Frostfall's skins remade:** the Frostcrown Archmage, the Winterguard and the Aurora Ranger are drawn anew, each still its class at a glance: a crown of ice shards and a snowflake staff, horns of ice and a sword hewn from a glacier, a fox's ears and a tail of northern lights. They walk, wind up and strike in every direction, each in a way of its own.
+- **Auras and skin effects in finer light:** all six auras and the effects of the season skins are redrawn, with snowflakes, standing crystals, real flames and stars that pass behind you and in front. The Phoenix Reborn has new wings.
 
 ### Your vault
 - **Key & Pet Storage takes more:** Vials of Pure Darkness, Oryx's incantations (the Inferno's and Elysium's among them) and the Sword, Shield and Helmet Runes now go in with your keys.

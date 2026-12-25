@@ -1896,55 +1896,55 @@
       <HealthBarBoss/>
       <Texture>
          <File>realm2Env16x16</File>
-         <Index>0x04</Index>
+         <Index>0x19e</Index>
       </Texture>
       <Animation prob="1.0" period="0.0">
          <Frame time="0.2">
             <Texture>
                <File>realm2Env16x16</File>
-               <Index>0x04</Index>
+               <Index>0x19e</Index>
             </Texture>
          </Frame>
          <Frame time="0.4">
             <Texture>
                <File>realm2Env16x16</File>
-               <Index>0x05</Index>
+               <Index>0x19f</Index>
             </Texture>
          </Frame>
          <Frame time="0.2">
             <Texture>
                <File>realm2Env16x16</File>
-               <Index>0x04</Index>
+               <Index>0x19e</Index>
             </Texture>
          </Frame>
          <Frame time="0.1">
             <Texture>
                <File>realm2Env16x16</File>
-               <Index>0x06</Index>
+               <Index>0x1a0</Index>
             </Texture>
          </Frame>
          <Frame time="0.2">
             <Texture>
                <File>realm2Env16x16</File>
-               <Index>0x07</Index>
+               <Index>0x1a1</Index>
             </Texture>
          </Frame>
          <Frame time="0.4">
             <Texture>
                <File>realm2Env16x16</File>
-               <Index>0x05</Index>
+               <Index>0x19f</Index>
             </Texture>
          </Frame>
          <Frame time="0.2">
             <Texture>
                <File>realm2Env16x16</File>
-               <Index>0x07</Index>
+               <Index>0x1a1</Index>
             </Texture>
          </Frame>
          <Frame time="0.1">
             <Texture>
                <File>realm2Env16x16</File>
-               <Index>0x06</Index>
+               <Index>0x1a0</Index>
             </Texture>
          </Frame>
       </Animation>
@@ -2036,7 +2036,7 @@
       <Class>Character</Class>
       <Texture>
          <File>realm2Env16x16</File>
-         <Index>0x08</Index>
+         <Index>0x1a2</Index>
       </Texture>
       <MaxHitPoints>8000</MaxHitPoints>
       <Size>0</Size>

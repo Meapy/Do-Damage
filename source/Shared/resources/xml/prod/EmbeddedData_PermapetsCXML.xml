@@ -1008,6 +1008,7 @@
       <Projectile id="0">
          <ObjectId>Deep Sea Blast</ObjectId>
          <Damage>198</Damage>
+         <Size>70</Size>
          <Speed>100</Speed>
          <LifetimeMS>800</LifetimeMS>
          <Wavy />
@@ -1015,6 +1016,7 @@
       <Projectile id="1">
          <ObjectId>Black Missile</ObjectId>
          <Damage>397</Damage>
+         <Size>70</Size>
          <Speed>140</Speed>
          <LifetimeMS>800</LifetimeMS>
       </Projectile>
@@ -1048,6 +1050,7 @@
       <Projectile id="0">
          <ObjectId>Dragon Attack Red Firewave</ObjectId>
          <Damage>209</Damage>
+         <Size>70</Size>
          <Speed>90</Speed>
          <LifetimeMS>1000</LifetimeMS>
          <MultiHit />
@@ -1055,6 +1058,7 @@
       <Projectile id="1">
          <ObjectId>Fire Bolt</ObjectId>
          <Damage>209</Damage>
+         <Size>70</Size>
          <Speed>140</Speed>
          <LifetimeMS>700</LifetimeMS>
          <Bleed duration="3">83</Bleed>
@@ -1261,6 +1265,7 @@
       <Projectile id="0">
          <ObjectId>Cyan Magic</ObjectId>
          <Damage>125</Damage>
+         <Size>55</Size>
          <Speed>100</Speed>
          <LifetimeMS>800</LifetimeMS>
          <Wavy />
@@ -1268,6 +1273,7 @@
       <Projectile id="1">
          <ObjectId>Pink Bolt</ObjectId>
          <Damage>188</Damage>
+         <Size>55</Size>
          <Speed>90</Speed>
          <LifetimeMS>1300</LifetimeMS>
          <Boomerang />
@@ -1302,6 +1308,7 @@
       <Projectile id="0">
          <ObjectId>Crystal Green Shard</ObjectId>
          <Damage>155</Damage>
+         <Size>50</Size>
          <Speed>100</Speed>
          <LifetimeMS>800</LifetimeMS>
          <MultiHit />
@@ -1310,6 +1317,7 @@
       <Projectile id="1">
          <ObjectId>Green Bolt</ObjectId>
          <Damage>124</Damage>
+         <Size>50</Size>
          <Speed>100</Speed>
          <LifetimeMS>800</LifetimeMS>
       </Projectile>
@@ -1343,6 +1351,7 @@
       <Projectile id="0">
          <ObjectId>Dragon Attack Red Spinning Fireball</ObjectId>
          <Damage>100</Damage>
+         <Size>50</Size>
          <Speed>100</Speed>
          <LifetimeMS>800</LifetimeMS>
          <Bleed duration="2">30</Bleed>
@@ -1377,12 +1386,14 @@
       <Projectile id="0">
          <ObjectId>Red Fire</ObjectId>
          <Damage>124</Damage>
+         <Size>50</Size>
          <Speed>100</Speed>
          <LifetimeMS>800</LifetimeMS>
       </Projectile>
       <Projectile id="1">
          <ObjectId>Silver Shield</ObjectId>
          <Damage>248</Damage>
+         <Size>50</Size>
          <Speed>100</Speed>
          <LifetimeMS>800</LifetimeMS>
          <ConditionEffect duration="1">Armor Broken</ConditionEffect>
@@ -1417,6 +1428,7 @@
       <Projectile id="0">
          <ObjectId>Fire Bullet</ObjectId>
          <Damage>179</Damage>
+         <Size>55</Size>
          <Speed>100</Speed>
          <LifetimeMS>800</LifetimeMS>
          <Wavy />

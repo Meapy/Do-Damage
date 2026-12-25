@@ -303,6 +303,9 @@ Example, the Arena (portal in the shrine's floor north-west of the spawn; monste
   runs the debug client and saves its own window at each of those seconds after it joins (a `--shot`
   saves one frame and quits). For the Crucible, `--say "/crucible;;/god;;/crucible floor 6;;/nothing;;/nothing;;/smite 40 140000;;..."`:
   the champion comes about 8 s after `floor`, can't be hurt for 3 s, and `/smite` past two phases at once skips the first.
+  For an aura or a pass skin: `--say "/vault;;/removepet;;/passadmin look <aura> [skin]"` (the test's Lil' Oryx
+  otherwise stands on you), a line about every 3 s from the first picture's clock; the skin must be your class's, so set
+  `charType` on `char.1.<id>` in the stack's own Redis (the character it joins with) while offline.
   It uses this PC's saved options (Music off there is off in the test): set `CLIENT_APPDATA` to a
   folder with its own `betterSkillys-rs/settings.txt` for others. `music:` and `sound:` lines in the log
   say what played. `/tppos x y` puts you where a phase wants you (whole numbers, on ground that's there:

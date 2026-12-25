@@ -802,7 +802,7 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
     says it was seen (`PassAct` 8). It happens to players online too, with no relog; unlocking is
     refused for 10 s after it (`PassCode.SeasonChanged`). In the last 7 days `PASS_DATA` carries the
     next season (the Coming next tab) and the Nexus reminds once a day.
-  - Skins: a standing drawing each way in `tools/pass_skins/emberwake.py` or `starfall.py`, posed by
+  - Skins: a standing drawing each way in `tools/pass_skins/` (`frostfall.py`, `emberwake.py`, `starfall.py`), posed by
     `rig.py` (the First White Star's way), each with a weapon class of its own there that draws its
     wind-up and blow; run `tools/draw_pass_skins.py`. A new skin needs a `SkinLook` in `auras.rs`
     and a line in `SKIN_TEXT` (`tools/wiki_pass.py`).
@@ -2164,6 +2164,15 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   (`waystone.py`, `big.py`). The pets and allies that borrow a picture are pointed at it by the
   builder's `LOOKALIKES`, with a `Size` of their own there. Running the builder also rewrites the
   models and `types.json` with LF endings: check `git diff --ignore-cr-at-eol` before staging those.
+- **Realm 2's shots, scenery, floors and walls redrawn** (2026-12-25; the same builder,
+  `tools/realm2/drawn/`): shots at 32x32 (`shots.py`, `shots2.py`, sheet `realm2Shots32x32`), scenery at
+  48x48 (`props.py`, `props2.py`, `realm2Scenery48x48`), floors and walls at 16x16 (`floors.py`,
+  `realm2Env16x16`). A shot with no `<Size>` is drawn at its shooter's `Size`, so the builder gives every
+  one its own (`shot_size`). `ground.rs` blends floors finer than 8x8 at the finest one's detail.
+- **The Realm Pass's effects in soft light, Frostfall's skins remade** (2026-12-25; `auras.rs`,
+  `petfx.rs`, `tools/pass_skins/frostfall.py`): what circles a player is drawn in two halves, the far one
+  in `ground` (behind them), the near one in `air`. A 16x16 skin's head tops out about 0.8 of `t`
+  above its feet, its eyes at 0.53.
 - **The Ice Tomb redrawn** (2026-12-24; `tools/ice_tomb/court.py`, `dead.py`, `props.py`,
   `shots.py`, `tools/build_ice_tomb.py`, `custom/IceTomb*.xml`): the Court and the Seal Keepers at
   80x80, monsters, relics and scenery at 48x48, shots at 32x32 with three frames, all drawn with
