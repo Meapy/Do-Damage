@@ -2157,8 +2157,10 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   An untiered scepter or spell takes the top tier's look and its Activate's `color`. World server
   and client together (the cues, walls and items' icons are the client's).
 - **The Elder dungeons and the Necromantic bosses redrawn** (2026-12-25; `tools/elder/`): the bosses, living and
-  raised, and their fights' states at 80x80 (`looks.py`: `BOSSES` and `OTHERS`, painters in `drawn/first.py`
-  to `fourth.py` and `dragons.py`), a shot for each stock shot of each dungeon at 32x32 (`shots.py`,
+  raised, and their fights' states from their own 16x16 pictures (`looks.py`: `RAISABLE` and `OTHERS` name
+  each one's painter, `originals.json` its pictures; `drawn/lift.py` makes a pose twice as fine and lights
+  it, `drawn/bosses.py` adds its eyes, fire and strike; all-new 80x80 drawings were turned down as too far
+  from the bosses players know), a shot for each stock shot of each dungeon at 32x32 (`shots.py`,
   `drawn/shots.py` `THEMES`, `raised()` for the Necromantic one, `custom/ElderShots.xml`), and their floors
   and walls at 16x16 (`tiles.py`, `drawn/tiles.py` `FLOORS`, `WALLS`). Each script draws its sheet and points
   the XML at it; `make_elder.py` and `build_resurrection.py` run them last. A new Elder monster goes in

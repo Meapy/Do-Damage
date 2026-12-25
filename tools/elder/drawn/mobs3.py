@@ -2,9 +2,6 @@
 everything in them but their bosses."""
 import math
 
-import numpy as np
-from PIL import Image
-
 from realm2.drawn.lands1 import claw
 from realm2.drawn.lands2 import bandaged, chest
 
@@ -13,15 +10,6 @@ from .mob import along, Looks, Man, S, W
 from .mobs1 import NAVYC, bandana, bicorne
 
 LOOKS = Looks()
-
-
-def turned(img, mat):
-    """A picture cut in another stuff: its shades in one material's."""
-    a = np.array(img).astype(float); on = a[..., 3] > 0
-    v = (a[..., 0] * .3 + a[..., 1] * .59 + a[..., 2] * .11) / 255
-    r = np.array(mat, float); q = np.clip(v ** .8 * 5.4, 0, 5).round().astype(int)
-    out = a.copy(); out[..., :3] = np.where(on[..., None], r[q], a[..., :3])
-    return Image.fromarray(out.astype("uint8"), "RGBA")
 
 
 # ---- the Tomb: the three gods' temple
@@ -317,12 +305,6 @@ def artifact(p, kind):
     return g.image()
 
 
-@large
-def statue(p, who):
-    from . import second
-    return turned(getattr(second, who)(0), TOMBST)
-
-
 def sarcophagus(p, on=False):
     """Gold and lapis over someone who mattered; the awake one has a light round its lid."""
     g = fig(); hit = p == 3; floor(g, 24, 13)
@@ -351,8 +333,6 @@ LOOKS.put("Beam Priest", W(priest), tall=1.5); LOOKS.put("Beam Priestess", W(pri
 LOOKS.put("Lion Archer", W(lion_archer)); LOOKS.put("Eagle Sentry", W(eagle_sentry))
 for _k in ("Pyramid", "Sphinx", "Nile"):
     LOOKS.put(["%s Artifact %d" % (_k, _i) for _i in (1, 2, 3)], W(artifact, kind=_k.lower()), tall=1.35, restless=True)
-for _n, _f in (("Defender", "tomb_defender"), ("Support", "tomb_support"), ("Attacker", "tomb_attacker")):
-    LOOKS.put("Tomb %s Statue" % _n, W(statue, who=_f), old=8, tall=1.05)
 LOOKS.put("Active Sarcophagus", W(sarcophagus, on=True), old=16, tall=1.05, restless=True); LOOKS.put("Inactive Sarcophagus", W(sarcophagus), old=16, tall=1.0)
 
 # ---- the Manor: Ruthven's house
@@ -1190,13 +1170,6 @@ def sea_horse(p):
     return g.image()
 
 
-@large
-def wounded(p):
-    from .second import thessal
-    a = np.array(thessal(p)).astype(float); on = a[..., 3] > 0; g_ = a[..., :3].mean(-1, keepdims=True); c = a[..., :3] * .55 + g_ * .3 + np.array([38, 6, 10])
-    a[..., :3] = np.where(on[..., None], np.clip(c, 0, 255), a[..., :3]); return Image.fromarray(a.astype("uint8"), "RGBA")
-
-
 def coral_gift(n):
     """What the reef gives those who spare it: a pearl in fire coral, and less of it each time."""
     g = fig(); k = (1, .78, .5)[n]; floor(g, 24, 15 * k); y = 45 - 17 * k; g.halo(24, y, 21 * k, "#ffbc34", 110)
@@ -1212,4 +1185,3 @@ LOOKS.put("Deep Sea Beast", W(sea_beast), old=16, tall=1.2); LOOKS.put("Giant Sq
 LOOKS.put("Sea Mare", W(sea_mare), old=16, tall=1.1); LOOKS.put("Coral Bomb Big", W(coral_bomb), tall=1.1, restless=True); LOOKS.put("Coral Bomb Small", W(coral_bomb, small=True), tall=1.3, restless=True)
 LOOKS.put("Ink Bubble", W(ink_bubble), tall=1.0, restless=True); LOOKS.put("Grey Sea Slurp", W(sea_slurp), tall=1.25); LOOKS.put("Sea Slurp Home", S(slurp_home), {1: S(slurp_home, small=True)}, old=16, tall=1.0)
 LOOKS.put("Sea Horse", W(sea_horse), old=16, tall=1.3, restless=True); LOOKS.put("Coral Gift", S(coral_gift, n=0), {1: S(coral_gift, n=1), 2: S(coral_gift, n=2)}, tall=1.25)
-LOOKS.put("Thessal the Mermaid Goddess Wounded", W(wounded), {1: W(wounded)}, old=8, tall=1.15, restless=True)

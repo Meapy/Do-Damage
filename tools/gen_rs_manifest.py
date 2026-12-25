@@ -160,7 +160,7 @@ RS_ONLY_SETS = [
     # ability shots recoloured for items of their own (tools/draw_ability_fx.py)
     ("abilityFx8x8", "kabam/rotmg/assets/custom/images/AbilityFx8x8.png", 8, 8),
     # what the Elder bosses change to in their fights (tools/elder/looks.py)
-    ("elderStates80x80", "kabam/rotmg/assets/custom/images/ElderStates80x80.png", 80, 80),
+    ("elderStates48x48", "kabam/rotmg/assets/custom/images/ElderStates48x48.png", 48, 48),
     ("elderThings48x48", "kabam/rotmg/assets/custom/images/ElderThings48x48.png", 48, 48),
     ("elderShots32x32", "kabam/rotmg/assets/custom/images/ElderShots32x32.png", 32, 32),
     ("elderTiles16x16", "kabam/rotmg/assets/custom/images/ElderTiles16x16.png", 16, 16),
@@ -281,8 +281,8 @@ RS_ONLY_CHARS = [
     ("elysiumChars16x16", "kabam/rotmg/assets/custom/images/ElysiumChars16x16.png", 16, 16, 112, 16, "right"),
     ("elysiumOryx16x16", "kabam/rotmg/assets/custom/images/ElysiumOryx16x16.png", 16, 16, 112, 16, "down"),
     # the Elder bosses and their Necromantic forms (tools/elder/looks.py)
-    ("elderBosses80x80", "kabam/rotmg/assets/custom/images/ElderBosses80x80.png", 80, 80, 560, 80, "right"),
-    ("raisedBosses80x80", "kabam/rotmg/assets/custom/images/RaisedBosses80x80.png", 80, 80, 560, 80, "right"),
+    ("elderBosses48x48", "kabam/rotmg/assets/custom/images/ElderBosses48x48.png", 48, 48, 336, 48, "right"),
+    ("raisedBosses48x48", "kabam/rotmg/assets/custom/images/RaisedBosses48x48.png", 48, 48, 336, 48, "right"),
     # and the dungeons' smaller monsters (tools/elder/monsters.py)
     ("elderMonsters48x48", "kabam/rotmg/assets/custom/images/ElderMonsters48x48.png", 48, 48, 336, 48, "right"),
     ("elderMonsters2x48x48", "kabam/rotmg/assets/custom/images/ElderMonsters2x48x48.png", 48, 48, 336, 48, "right"),

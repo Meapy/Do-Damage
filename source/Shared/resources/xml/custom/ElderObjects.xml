@@ -292,7 +292,7 @@
 	<Object type="0xF191" id="Elder The Big Kahuna">
 		<Enemy />
 		<Class>Character</Class>
-		<AnimatedTexture><File>elderGreater80x80</File><Index>0x07</Index></AnimatedTexture>
+		<AnimatedTexture><File>elderGreater80x80</File><Index>0x04</Index></AnimatedTexture>
 		<Detail>4.348</Detail>
 		<HitSound>monster/default_hit</HitSound>
 		<DeathSound>monster/default_death</DeathSound>
@@ -428,34 +428,20 @@
 		<DisplayId>Elder Ghost of Skuld</DisplayId>
 		<Class>Character</Class>
 		<Enemy />
-		<Texture>
-			<File>invisible</File>
-			<Index>0</Index>
-		</Texture>
+		<Texture><File>invisible</File><Index>0</Index></Texture>
+		<Detail>1.786</Detail>
 		<AltTexture id="1">
-			<AnimatedTexture>
-				<File>chars16x16rEncounters</File>
-				<Index>66</Index>
-			</AnimatedTexture>
+			<AnimatedTexture><File>elderBosses48x48</File><Index>0x49</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="2">
-			<AnimatedTexture>
-				<File>chars16x16rEncounters</File>
-				<Index>66</Index>
-			</AnimatedTexture>
+			<AnimatedTexture><File>elderBosses48x48</File><Index>0x49</Index></AnimatedTexture>
 			<Effect particle="SwirlingMist" cooldown="0.1">XMLEffect</Effect>
 		</AltTexture>
 		<AltTexture id="3">
-			<Texture>
-				<File>lofiCharBig</File>
-				<Index>0x0a</Index>
-			</Texture>
+			<Texture><File>elderStates48x48</File><Index>0x51</Index></Texture>
 		</AltTexture>
 		<AltTexture id="4">
-			<Texture>
-				<File>lofiCharBig</File>
-				<Index>0x0b</Index>
-			</Texture>
+			<Texture><File>elderStates48x48</File><Index>0x52</Index></Texture>
 		</AltTexture>
 		<NoMiniMap />
 		<MaxHitPoints>20</MaxHitPoints>
@@ -647,15 +633,10 @@
 		<DisplayId>Elder Ghost of Skuld</DisplayId>
 		<Class>Character</Class>
 		<Enemy />
-		<Texture>
-			<File>invisible</File>
-			<Index>0</Index>
-		</Texture>
+		<Texture><File>invisible</File><Index>0</Index></Texture>
+		<Detail>1.786</Detail>
 		<AltTexture id="1">
-			<AnimatedTexture>
-				<File>chars16x16rEncounters</File>
-				<Index>66</Index>
-			</AnimatedTexture>
+			<AnimatedTexture><File>elderBosses48x48</File><Index>0x49</Index></AnimatedTexture>
 		</AltTexture>
 		<NoMiniMap />
 		<MaxHitPoints>20</MaxHitPoints>
@@ -750,49 +731,48 @@
 		<Mid />
 		<Cemetery />
 		<DropLocation>0x511c,0x511d,0x511e,0x511f,0xc6d,0xc6e,0x5344,0x5345</DropLocation>
-		<AnimatedTexture><File>elderBosses80x80</File><Index>0x2d</Index></AnimatedTexture>
-		<Detail>2.4</Detail>
-		<Restless/>
+		<AnimatedTexture><File>elderBosses48x48</File><Index>0x2f</Index></AnimatedTexture>
+		<Detail>1.786</Detail>
 		<AltTexture id="1">
-			<AnimatedTexture><File>elderBosses80x80</File><Index>0x2d</Index></AnimatedTexture>
+			<AnimatedTexture><File>elderBosses48x48</File><Index>0x2f</Index></AnimatedTexture>
 			<Effect particle="SwirlingMist" cooldown="0.1">XMLEffect</Effect>
 		</AltTexture>
 		<AltTexture id="2">
-			<AnimatedTexture><File>elderBosses80x80</File><Index>0x2e</Index></AnimatedTexture>
+			<AnimatedTexture><File>elderBosses48x48</File><Index>0x30</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="3">
-			<AnimatedTexture><File>elderBosses80x80</File><Index>0x2f</Index></AnimatedTexture>
+			<AnimatedTexture><File>elderBosses48x48</File><Index>0x31</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="4">
-			<AnimatedTexture><File>elderBosses80x80</File><Index>0x2f</Index></AnimatedTexture>
+			<AnimatedTexture><File>elderBosses48x48</File><Index>0x31</Index></AnimatedTexture>
 			<Effect particle="SwirlingMist" cooldown="0.1">XMLEffect</Effect>
 		</AltTexture>
 		<AltTexture id="5">
-			<Texture><File>elderStates80x80</File><Index>0x36</Index></Texture>
+			<AnimatedTexture><File>elderBosses48x48</File><Index>0x32</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="6">
-			<Texture><File>elderStates80x80</File><Index>0x37</Index></Texture>
+			<AnimatedTexture><File>elderBosses48x48</File><Index>0x33</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="7">
-			<Texture><File>elderStates80x80</File><Index>0x38</Index></Texture>
+			<AnimatedTexture><File>elderBosses48x48</File><Index>0x34</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="8">
-			<Texture><File>elderStates80x80</File><Index>0x39</Index></Texture>
+			<AnimatedTexture><File>elderBosses48x48</File><Index>0x35</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="9">
-			<Texture><File>elderStates80x80</File><Index>0x3a</Index></Texture>
+			<AnimatedTexture><File>elderBosses48x48</File><Index>0x36</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="10">
-			<AnimatedTexture><File>elderBosses80x80</File><Index>0x30</Index></AnimatedTexture>
+			<AnimatedTexture><File>elderBosses48x48</File><Index>0x37</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="11">
 			<Texture><File>invisible</File><Index>0</Index></Texture>
 		</AltTexture>
 		<AltTexture id="12">
-			<Texture><File>elderStates80x80</File><Index>0x3b</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x30</Index></Texture>
 		</AltTexture>
 		<AltTexture id="13">
-			<Texture><File>elderStates80x80</File><Index>0x3c</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x31</Index></Texture>
 		</AltTexture>
 		<HitSound>monster/flaming_skulls_hit</HitSound>
 		<DeathSound>monster/flayers_death</DeathSound>
@@ -1025,34 +1005,20 @@
 		<DisplayId>Elder Ghost of Skuld</DisplayId>
 		<Class>Character</Class>
 		<Enemy />
-		<Texture>
-			<File>invisible</File>
-			<Index>0</Index>
-		</Texture>
+		<Texture><File>invisible</File><Index>0</Index></Texture>
+		<Detail>1.786</Detail>
 		<AltTexture id="1">
-			<AnimatedTexture>
-				<File>chars16x16rEncounters</File>
-				<Index>66</Index>
-			</AnimatedTexture>
+			<AnimatedTexture><File>elderBosses48x48</File><Index>0x49</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="2">
-			<AnimatedTexture>
-				<File>chars16x16rEncounters</File>
-				<Index>66</Index>
-			</AnimatedTexture>
+			<AnimatedTexture><File>elderBosses48x48</File><Index>0x49</Index></AnimatedTexture>
 			<Effect particle="SwirlingMist" cooldown="0.1">XMLEffect</Effect>
 		</AltTexture>
 		<AltTexture id="3">
-			<Texture>
-				<File>lofiCharBig</File>
-				<Index>0x0a</Index>
-			</Texture>
+			<Texture><File>elderStates48x48</File><Index>0x51</Index></Texture>
 		</AltTexture>
 		<AltTexture id="4">
-			<Texture>
-				<File>lofiCharBig</File>
-				<Index>0x0b</Index>
-			</Texture>
+			<Texture><File>elderStates48x48</File><Index>0x52</Index></Texture>
 		</AltTexture>
 		<NoMiniMap />
 		<MaxHitPoints>20</MaxHitPoints>
@@ -1123,8 +1089,8 @@
 		<Class>Character</Class>
 		<Group>Hallowrena</Group>
 		<Enemy />
-		<AnimatedTexture><File>elderBosses80x80</File><Index>0x2b</Index></AnimatedTexture>
-		<Detail>3</Detail>
+		<AnimatedTexture><File>elderBosses48x48</File><Index>0x2d</Index></AnimatedTexture>
+		<Detail>1.786</Detail>
 		<Restless/>
 		<AltTexture id="1">
 			<Texture><File>invisible</File><Index>0</Index></Texture>
@@ -1243,34 +1209,20 @@
 		<DisplayId>Elder Ghost of Skuld</DisplayId>
 		<Class>Character</Class>
 		<Enemy />
-		<Texture>
-			<File>invisible</File>
-			<Index>0</Index>
-		</Texture>
+		<Texture><File>invisible</File><Index>0</Index></Texture>
+		<Detail>1.786</Detail>
 		<AltTexture id="1">
-			<AnimatedTexture>
-				<File>chars16x16rEncounters</File>
-				<Index>66</Index>
-			</AnimatedTexture>
+			<AnimatedTexture><File>elderBosses48x48</File><Index>0x49</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="2">
-			<AnimatedTexture>
-				<File>chars16x16rEncounters</File>
-				<Index>66</Index>
-			</AnimatedTexture>
+			<AnimatedTexture><File>elderBosses48x48</File><Index>0x49</Index></AnimatedTexture>
 			<Effect particle="SwirlingMist" cooldown="0.1">XMLEffect</Effect>
 		</AltTexture>
 		<AltTexture id="3">
-			<Texture>
-				<File>lofiCharBig</File>
-				<Index>0x0a</Index>
-			</Texture>
+			<Texture><File>elderStates48x48</File><Index>0x51</Index></Texture>
 		</AltTexture>
 		<AltTexture id="4">
-			<Texture>
-				<File>lofiCharBig</File>
-				<Index>0x0b</Index>
-			</Texture>
+			<Texture><File>elderStates48x48</File><Index>0x52</Index></Texture>
 		</AltTexture>
 		<NoMiniMap />
 		<MaxHitPoints>20</MaxHitPoints>
@@ -1308,8 +1260,8 @@
 		<Class>Character</Class>
 		<Group>Hallowrena</Group>
 		<Enemy />
-		<AnimatedTexture><File>elderBosses80x80</File><Index>0x2c</Index></AnimatedTexture>
-		<Detail>3</Detail>
+		<AnimatedTexture><File>elderBosses48x48</File><Index>0x2e</Index></AnimatedTexture>
+		<Detail>1.786</Detail>
 		<HitSound>monster/archdemon_hit</HitSound>
 		<DeathSound>monster/archdemon_death</DeathSound>
 		<Size>150</Size>
@@ -1444,16 +1396,16 @@
 		<Class>Character</Class>
 		<Enemy />
 		<HealthBarBoss />
-		<AnimatedTexture><File>elderGreater80x80</File><Index>0x0d</Index></AnimatedTexture>
+		<AnimatedTexture><File>elderGreater80x80</File><Index>0x09</Index></AnimatedTexture>
 		<Detail>4.545</Detail>
 		<AltTexture id="1">
-			<Texture><File>elderStates80x80</File><Index>0x12</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x0c</Index></Texture>
 		</AltTexture>
 		<AltTexture id="2">
-			<Texture><File>elderStates80x80</File><Index>0x13</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x0d</Index></Texture>
 		</AltTexture>
 		<AltTexture id="3">
-			<AnimatedTexture><File>elderGreater80x80</File><Index>0x0e</Index></AnimatedTexture>
+			<AnimatedTexture><File>elderGreater80x80</File><Index>0x0a</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="4">
 			<Texture><File>invisible</File><Index>0</Index></Texture>
@@ -1610,16 +1562,16 @@
 		<Class>Character</Class>
 		<Enemy />
 		<HealthBarBoss />
-		<AnimatedTexture><File>elderGreater80x80</File><Index>0x0f</Index></AnimatedTexture>
+		<AnimatedTexture><File>elderGreater80x80</File><Index>0x0b</Index></AnimatedTexture>
 		<Detail>4.545</Detail>
 		<AltTexture id="1">
-			<Texture><File>elderStates80x80</File><Index>0x12</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x0c</Index></Texture>
 		</AltTexture>
 		<AltTexture id="2">
-			<Texture><File>elderStates80x80</File><Index>0x13</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x0d</Index></Texture>
 		</AltTexture>
 		<AltTexture id="3">
-			<AnimatedTexture><File>elderGreater80x80</File><Index>0x10</Index></AnimatedTexture>
+			<AnimatedTexture><File>elderGreater80x80</File><Index>0x0c</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="4">
 			<Texture><File>invisible</File><Index>0</Index></Texture>
@@ -1716,16 +1668,16 @@
 		<Class>Character</Class>
 		<Enemy />
 		<HealthBarBoss />
-		<AnimatedTexture><File>elderGreater80x80</File><Index>0x13</Index></AnimatedTexture>
+		<AnimatedTexture><File>elderGreater80x80</File><Index>0x0f</Index></AnimatedTexture>
 		<Detail>4.545</Detail>
 		<AltTexture id="1">
-			<Texture><File>elderStates80x80</File><Index>0x12</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x0c</Index></Texture>
 		</AltTexture>
 		<AltTexture id="2">
-			<Texture><File>elderStates80x80</File><Index>0x13</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x0d</Index></Texture>
 		</AltTexture>
 		<AltTexture id="3">
-			<AnimatedTexture><File>elderGreater80x80</File><Index>0x14</Index></AnimatedTexture>
+			<AnimatedTexture><File>elderGreater80x80</File><Index>0x10</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="4">
 			<Texture><File>invisible</File><Index>0</Index></Texture>
@@ -1786,16 +1738,16 @@
 		<Class>Character</Class>
 		<Enemy />
 		<HealthBarBoss />
-		<AnimatedTexture><File>elderGreater80x80</File><Index>0x11</Index></AnimatedTexture>
+		<AnimatedTexture><File>elderGreater80x80</File><Index>0x0d</Index></AnimatedTexture>
 		<Detail>4.545</Detail>
 		<AltTexture id="1">
-			<Texture><File>elderStates80x80</File><Index>0x12</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x0c</Index></Texture>
 		</AltTexture>
 		<AltTexture id="2">
-			<Texture><File>elderStates80x80</File><Index>0x13</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x0d</Index></Texture>
 		</AltTexture>
 		<AltTexture id="3">
-			<AnimatedTexture><File>elderGreater80x80</File><Index>0x12</Index></AnimatedTexture>
+			<AnimatedTexture><File>elderGreater80x80</File><Index>0x0e</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="4">
 			<Texture><File>invisible</File><Index>0</Index></Texture>
@@ -1895,17 +1847,17 @@
 		<Enemy />
 		<Quest />
 		<HealthBarBoss />
-		<AnimatedTexture><File>elderBosses80x80</File><Index>0x25</Index></AnimatedTexture>
-		<Detail>2</Detail>
+		<AnimatedTexture><File>elderBosses48x48</File><Index>0x3f</Index></AnimatedTexture>
+		<Detail>1.538</Detail>
 		<Restless/>
 		<AltTexture id="1">
-			<Texture><File>elderStates80x80</File><Index>0x12</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x0c</Index></Texture>
 		</AltTexture>
 		<AltTexture id="2">
-			<Texture><File>elderStates80x80</File><Index>0x13</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x43</Index></Texture>
 		</AltTexture>
 		<AltTexture id="3">
-			<Texture><File>elderStates80x80</File><Index>0x14</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x44</Index></Texture>
 		</AltTexture>
 		<AltTexture id="4">
 			<Texture><File>invisible</File><Index>0</Index></Texture>
@@ -1938,43 +1890,43 @@
 		<EventChestBoss />
 		<TrackLoot />
 		<Portrait>
-			<AnimatedTexture><File>elderBosses80x80</File><Index>0x25</Index></AnimatedTexture>
+			<AnimatedTexture><File>elderBosses48x48</File><Index>0x27</Index></AnimatedTexture>
 		</Portrait>
-		<AnimatedTexture><File>elderBosses80x80</File><Index>0x25</Index></AnimatedTexture>
-		<Detail>2</Detail>
+		<AnimatedTexture><File>elderBosses48x48</File><Index>0x27</Index></AnimatedTexture>
+		<Detail>1.538</Detail>
 		<Restless/>
 		<AltTexture id="1">
-			<Texture><File>elderStates80x80</File><Index>0x12</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x0c</Index></Texture>
 		</AltTexture>
 		<AltTexture id="2">
-			<AnimatedTexture><File>elderBosses80x80</File><Index>0x26</Index></AnimatedTexture>
+			<AnimatedTexture><File>elderBosses48x48</File><Index>0x28</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="3">
-			<AnimatedTexture><File>elderBosses80x80</File><Index>0x27</Index></AnimatedTexture>
+			<AnimatedTexture><File>elderBosses48x48</File><Index>0x29</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="4">
-			<AnimatedTexture><File>elderBosses80x80</File><Index>0x28</Index></AnimatedTexture>
+			<AnimatedTexture><File>elderBosses48x48</File><Index>0x2a</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="5">
-			<AnimatedTexture><File>elderBosses80x80</File><Index>0x29</Index></AnimatedTexture>
+			<AnimatedTexture><File>elderBosses48x48</File><Index>0x2b</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="6">
-			<Texture><File>elderStates80x80</File><Index>0x13</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x0d</Index></Texture>
 		</AltTexture>
 		<AltTexture id="7">
-			<Texture><File>elderStates80x80</File><Index>0x14</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x0e</Index></Texture>
 		</AltTexture>
 		<AltTexture id="8">
-			<Texture><File>elderStates80x80</File><Index>0x15</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x0f</Index></Texture>
 		</AltTexture>
 		<AltTexture id="9">
-			<Texture><File>elderStates80x80</File><Index>0x16</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x10</Index></Texture>
 		</AltTexture>
 		<AltTexture id="10">
-			<Texture><File>elderStates80x80</File><Index>0x17</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x11</Index></Texture>
 		</AltTexture>
 		<AltTexture id="11">
-			<Texture><File>elderStates80x80</File><Index>0x18</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x12</Index></Texture>
 		</AltTexture>
 		<AltTexture id="12">
 			<Texture><File>invisible</File><Index>0</Index></Texture>
@@ -2093,7 +2045,7 @@
 		<Class>Character</Class>
 		<Enemy />
 		<HealthBarBoss />
-		<AnimatedTexture><File>elderGreater80x80</File><Index>0x15</Index></AnimatedTexture>
+		<AnimatedTexture><File>elderGreater80x80</File><Index>0x11</Index></AnimatedTexture>
 		<Detail>4.167</Detail>
 		<Size>120</Size>
 		<DisplayId>Elder Molek</DisplayId>
@@ -2657,10 +2609,11 @@
 		<DisplayId>Elder Feargus the Obsidian Dragon</DisplayId>
 		<Enemy />
 		<Class>Character</Class>
-		<AnimatedTexture><File>elderBosses80x80</File><Index>0x15</Index></AnimatedTexture>
-		<Detail>4</Detail>
+		<AnimatedTexture><File>elderBosses48x48</File><Index>0x16</Index></AnimatedTexture>
+		<Detail>1.786</Detail>
+		<Restless/>
 		<AltTexture id="1">
-			<Texture><File>elderStates80x80</File><Index>0x06</Index></Texture>
+			<AnimatedTexture><File>elderBosses48x48</File><Index>0x17</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="2">
 			<Texture><File>invisible</File><Index>0</Index></Texture>
@@ -2836,10 +2789,11 @@
 		<Group>Dragon Gods</Group>
 		<Enemy />
 		<Class>Character</Class>
-		<AnimatedTexture><File>elderBosses80x80</File><Index>0x13</Index></AnimatedTexture>
-		<Detail>2.917</Detail>
+		<AnimatedTexture><File>elderBosses48x48</File><Index>0x12</Index></AnimatedTexture>
+		<Detail>1.786</Detail>
+		<Restless/>
 		<AltTexture id="1">
-			<Texture><File>elderStates80x80</File><Index>0x04</Index></Texture>
+			<AnimatedTexture><File>elderBosses48x48</File><Index>0x13</Index></AnimatedTexture>
 		</AltTexture>
 		<HitSound>monster/skeletons_hit</HitSound>
 		<DeathSound>monster/skeletons_death</DeathSound>
@@ -3003,10 +2957,11 @@
 		<Group>Dragon Gods</Group>
 		<Enemy />
 		<Class>Character</Class>
-		<AnimatedTexture><File>elderBosses80x80</File><Index>0x12</Index></AnimatedTexture>
-		<Detail>2.917</Detail>
+		<AnimatedTexture><File>elderBosses48x48</File><Index>0x10</Index></AnimatedTexture>
+		<Detail>1.786</Detail>
+		<Restless/>
 		<AltTexture id="1">
-			<Texture><File>elderStates80x80</File><Index>0x03</Index></Texture>
+			<AnimatedTexture><File>elderBosses48x48</File><Index>0x11</Index></AnimatedTexture>
 		</AltTexture>
 		<HitSound>monster/skeletons_hit</HitSound>
 		<DeathSound>monster/skeletons_death</DeathSound>
@@ -3179,10 +3134,11 @@
 		<Group>Red Dragon God Group</Group>
 		<Enemy />
 		<Class>Character</Class>
-		<AnimatedTexture><File>elderBosses80x80</File><Index>0x14</Index></AnimatedTexture>
-		<Detail>3.333</Detail>
+		<AnimatedTexture><File>elderBosses48x48</File><Index>0x14</Index></AnimatedTexture>
+		<Detail>1.786</Detail>
+		<Restless/>
 		<AltTexture id="1">
-			<Texture><File>elderStates80x80</File><Index>0x05</Index></Texture>
+			<AnimatedTexture><File>elderBosses48x48</File><Index>0x15</Index></AnimatedTexture>
 		</AltTexture>
 		<HitSound>monster/skeletons_hit</HitSound>
 		<DeathSound>monster/skeletons_death</DeathSound>
@@ -3806,10 +3762,10 @@
 		<Class>Character</Class>
 		<Enemy />
 		<DisplayId>Elder Statue of Feargus</DisplayId>
-		<Texture><File>elderStates80x80</File><Index>0x50</Index></Texture>
-		<Detail>3</Detail>
+		<Texture><File>elderStates48x48</File><Index>0x4e</Index></Texture>
+		<Detail>1.786</Detail>
 		<AltTexture id="1">
-			<AnimatedTexture><File>elderBosses80x80</File><Index>0x36</Index></AnimatedTexture>
+			<AnimatedTexture><File>elderBosses48x48</File><Index>0x47</Index></AnimatedTexture>
 		</AltTexture>
 		<HitSound>monster/rocks_hit</HitSound>
 		<DeathSound>monster/rocks_hit</DeathSound>
@@ -3831,10 +3787,10 @@
 		<Enemy />
 		<Invincible />
 		<DisplayId>Elder Statue of Feargus</DisplayId>
-		<AnimatedTexture><File>elderBosses80x80</File><Index>0x36</Index></AnimatedTexture>
-		<Detail>3</Detail>
+		<AnimatedTexture><File>elderBosses48x48</File><Index>0x48</Index></AnimatedTexture>
+		<Detail>1.786</Detail>
 		<AltTexture id="1">
-			<Texture><File>elderStates80x80</File><Index>0x50</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x4f</Index></Texture>
 		</AltTexture>
 		<Size>180</Size>
 		<Projectile id="0">
@@ -3869,13 +3825,13 @@
 	<Object type="0xF166" id="Elder LOD Feargus Statue">
 		<Class>Character</Class>
 		<Enemy />
-		<Texture><File>elderStates80x80</File><Index>0x50</Index></Texture>
-		<Detail>3</Detail>
+		<Texture><File>elderStates48x48</File><Index>0x4e</Index></Texture>
+		<Detail>1.786</Detail>
 		<AltTexture id="1">
-			<Texture><File>elderStates80x80</File><Index>0x51</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x50</Index></Texture>
 		</AltTexture>
 		<AltTexture id="2">
-			<Texture><File>elderStates80x80</File><Index>0x51</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x50</Index></Texture>
 			<Effect color="0x000000" rate="20" life=".2" lifeVariance="0.1" speed="0" speedVariance="0" size="3" rise="0" riseAcc="0" riseVariance="0" rangeX="1" rangeY="1">CustomParticles</Effect>
 		</AltTexture>
 		<HitSound>monster/rocks_hit</HitSound>
@@ -4008,33 +3964,34 @@
 		<Enemy />
 		<Class>Character</Class>
 		<Portrait>
-			<AnimatedTexture><File>elderBosses80x80</File><Index>0x15</Index></AnimatedTexture>
+			<AnimatedTexture><File>elderBosses48x48</File><Index>0x3d</Index></AnimatedTexture>
 		</Portrait>
-		<AnimatedTexture><File>elderBosses80x80</File><Index>0x15</Index></AnimatedTexture>
-		<Detail>3</Detail>
+		<AnimatedTexture><File>elderBosses48x48</File><Index>0x3d</Index></AnimatedTexture>
+		<Detail>1.786</Detail>
+		<Restless/>
 		<AltTexture id="1">
-			<Texture><File>elderStates80x80</File><Index>0x06</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x3c</Index></Texture>
 		</AltTexture>
 		<AltTexture id="2">
 			<Texture><File>invisible</File><Index>0</Index></Texture>
 		</AltTexture>
 		<AltTexture id="3">
-			<Texture><File>elderStates80x80</File><Index>0x44</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x3d</Index></Texture>
 		</AltTexture>
 		<AltTexture id="4">
-			<Texture><File>elderStates80x80</File><Index>0x45</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x3e</Index></Texture>
 		</AltTexture>
 		<AltTexture id="5">
-			<Texture><File>elderStates80x80</File><Index>0x46</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x3f</Index></Texture>
 		</AltTexture>
 		<AltTexture id="6">
-			<Texture><File>elderStates80x80</File><Index>0x47</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x40</Index></Texture>
 		</AltTexture>
 		<AltTexture id="7">
-			<Texture><File>elderStates80x80</File><Index>0x48</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x41</Index></Texture>
 		</AltTexture>
 		<AltTexture id="8">
-			<Texture><File>elderStates80x80</File><Index>0x49</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x42</Index></Texture>
 		</AltTexture>
 		<HitSound>monster/dragons_hit</HitSound>
 		<DeathSound>monster/dragons_death</DeathSound>
@@ -4173,36 +4130,37 @@
 		<Group>Wyvern</Group>
 		<Enemy />
 		<Portrait>
-			<AnimatedTexture><File>elderBosses80x80</File><Index>0x16</Index></AnimatedTexture>
+			<AnimatedTexture><File>elderBosses48x48</File><Index>0x18</Index></AnimatedTexture>
 		</Portrait>
-		<AnimatedTexture><File>elderBosses80x80</File><Index>0x16</Index></AnimatedTexture>
-		<Detail>3</Detail>
+		<AnimatedTexture><File>elderBosses48x48</File><Index>0x18</Index></AnimatedTexture>
+		<Detail>1.786</Detail>
+		<Restless/>
 		<AltTexture id="9">
-			<Texture><File>elderStates80x80</File><Index>0x07</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x08</Index></Texture>
 		</AltTexture>
 		<AltTexture id="1">
-			<Texture><File>elderStates80x80</File><Index>0x07</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x00</Index></Texture>
 		</AltTexture>
 		<AltTexture id="2">
-			<Texture><File>elderStates80x80</File><Index>0x08</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x01</Index></Texture>
 		</AltTexture>
 		<AltTexture id="3">
-			<Texture><File>elderStates80x80</File><Index>0x09</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x02</Index></Texture>
 		</AltTexture>
 		<AltTexture id="4">
-			<Texture><File>elderStates80x80</File><Index>0x0a</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x03</Index></Texture>
 		</AltTexture>
 		<AltTexture id="5">
-			<Texture><File>elderStates80x80</File><Index>0x0b</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x04</Index></Texture>
 		</AltTexture>
 		<AltTexture id="6">
-			<Texture><File>elderStates80x80</File><Index>0x0c</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x05</Index></Texture>
 		</AltTexture>
 		<AltTexture id="7">
-			<Texture><File>elderStates80x80</File><Index>0x0d</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x06</Index></Texture>
 		</AltTexture>
 		<AltTexture id="8">
-			<Texture><File>elderStates80x80</File><Index>0x0e</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x07</Index></Texture>
 		</AltTexture>
 		<HitSound>monster/dragons_hit</HitSound>
 		<DeathSound>monster/dragons_death</DeathSound>
@@ -4454,10 +4412,10 @@
 		<Class>Character</Class>
 		<Enemy />
 		<DisplayId>Elder Statue of Limoz</DisplayId>
-		<Texture><File>elderStates80x80</File><Index>0x4a</Index></Texture>
-		<Detail>3</Detail>
+		<Texture><File>elderStates48x48</File><Index>0x45</Index></Texture>
+		<Detail>1.786</Detail>
 		<AltTexture id="1">
-			<AnimatedTexture><File>elderBosses80x80</File><Index>0x33</Index></AnimatedTexture>
+			<AnimatedTexture><File>elderBosses48x48</File><Index>0x41</Index></AnimatedTexture>
 		</AltTexture>
 		<HitSound>monster/rocks_hit</HitSound>
 		<DeathSound>monster/rocks_hit</DeathSound>
@@ -4479,10 +4437,10 @@
 		<Enemy />
 		<Invincible />
 		<DisplayId>Elder Statue of Limoz</DisplayId>
-		<AnimatedTexture><File>elderBosses80x80</File><Index>0x33</Index></AnimatedTexture>
-		<Detail>3</Detail>
+		<AnimatedTexture><File>elderBosses48x48</File><Index>0x42</Index></AnimatedTexture>
+		<Detail>1.786</Detail>
 		<AltTexture id="1">
-			<Texture><File>elderStates80x80</File><Index>0x4a</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x46</Index></Texture>
 		</AltTexture>
 		<Size>180</Size>
 		<Projectile id="0">
@@ -4562,13 +4520,13 @@
 	<Object type="0xF171" id="Elder LOD Limoz Statue">
 		<Class>Character</Class>
 		<Enemy />
-		<Texture><File>elderStates80x80</File><Index>0x4a</Index></Texture>
-		<Detail>3</Detail>
+		<Texture><File>elderStates48x48</File><Index>0x45</Index></Texture>
+		<Detail>1.786</Detail>
 		<AltTexture id="1">
-			<Texture><File>elderStates80x80</File><Index>0x4b</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x47</Index></Texture>
 		</AltTexture>
 		<AltTexture id="2">
-			<Texture><File>elderStates80x80</File><Index>0x4b</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x47</Index></Texture>
 			<Effect color="0x00FF00" rate="20" life=".2" lifeVariance="0.1" speed="0" speedVariance="0" size="3" rise="0" riseAcc="0" riseVariance="0" rangeX="1" rangeY="1">CustomParticles</Effect>
 		</AltTexture>
 		<HitSound>monster/rocks_hit</HitSound>
@@ -4585,13 +4543,14 @@
 		<Group>Dragon Gods</Group>
 		<Enemy />
 		<Class>Character</Class>
-		<AnimatedTexture><File>elderBosses80x80</File><Index>0x12</Index></AnimatedTexture>
-		<Detail>3</Detail>
+		<AnimatedTexture><File>elderBosses48x48</File><Index>0x3a</Index></AnimatedTexture>
+		<Detail>1.786</Detail>
+		<Restless/>
 		<AltTexture id="1">
-			<Texture><File>elderStates80x80</File><Index>0x03</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x33</Index></Texture>
 		</AltTexture>
 		<AltTexture id="2">
-			<Texture><File>elderStates80x80</File><Index>0x3e</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x34</Index></Texture>
 		</AltTexture>
 		<HitSound>monster/dragons_hit</HitSound>
 		<DeathSound>monster/dragons_death</DeathSound>
@@ -4745,8 +4704,9 @@
 		<Class>Character</Class>
 		<Group>Wyvern</Group>
 		<Enemy />
-		<AnimatedTexture><File>elderBosses80x80</File><Index>0x16</Index></AnimatedTexture>
-		<Detail>3</Detail>
+		<AnimatedTexture><File>elderBosses48x48</File><Index>0x18</Index></AnimatedTexture>
+		<Detail>1.786</Detail>
+		<Restless/>
 		<HitSound>monster/dragons_hit</HitSound>
 		<DeathSound>monster/dragons_death</DeathSound>
 		<Size>180</Size>
@@ -4779,10 +4739,10 @@
 		<Class>Character</Class>
 		<Enemy />
 		<DisplayId>Elder Statue of Nikao</DisplayId>
-		<Texture><File>elderStates80x80</File><Index>0x4c</Index></Texture>
-		<Detail>3</Detail>
+		<Texture><File>elderStates48x48</File><Index>0x48</Index></Texture>
+		<Detail>1.786</Detail>
 		<AltTexture id="1">
-			<AnimatedTexture><File>elderBosses80x80</File><Index>0x34</Index></AnimatedTexture>
+			<AnimatedTexture><File>elderBosses48x48</File><Index>0x43</Index></AnimatedTexture>
 		</AltTexture>
 		<HitSound>monster/rocks_hit</HitSound>
 		<DeathSound>monster/rocks_hit</DeathSound>
@@ -4804,10 +4764,10 @@
 		<Enemy />
 		<Invincible />
 		<DisplayId>Elder Statue of Nikao</DisplayId>
-		<AnimatedTexture><File>elderBosses80x80</File><Index>0x34</Index></AnimatedTexture>
-		<Detail>3</Detail>
+		<AnimatedTexture><File>elderBosses48x48</File><Index>0x44</Index></AnimatedTexture>
+		<Detail>1.786</Detail>
 		<AltTexture id="1">
-			<Texture><File>elderStates80x80</File><Index>0x4c</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x49</Index></Texture>
 		</AltTexture>
 		<Size>180</Size>
 		<Projectile id="0">
@@ -4892,13 +4852,13 @@
 	<Object type="0xF178" id="Elder LOD Nikao Statue">
 		<Class>Character</Class>
 		<Enemy />
-		<Texture><File>elderStates80x80</File><Index>0x4c</Index></Texture>
-		<Detail>3</Detail>
+		<Texture><File>elderStates48x48</File><Index>0x48</Index></Texture>
+		<Detail>1.786</Detail>
 		<AltTexture id="1">
-			<Texture><File>elderStates80x80</File><Index>0x4d</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x4a</Index></Texture>
 		</AltTexture>
 		<AltTexture id="2">
-			<Texture><File>elderStates80x80</File><Index>0x4d</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x4a</Index></Texture>
 			<Effect color="0x0000FF" rate="20" life=".2" lifeVariance="0.1" speed="0" speedVariance="0" size="3" rise="0" riseAcc="0" riseVariance="0" rangeX="1" rangeY="1">CustomParticles</Effect>
 		</AltTexture>
 		<HitSound>monster/rocks_hit</HitSound>
@@ -4916,27 +4876,28 @@
 		<Enemy />
 		<Class>Character</Class>
 		<Portrait>
-			<AnimatedTexture><File>elderBosses80x80</File><Index>0x13</Index></AnimatedTexture>
+			<AnimatedTexture><File>elderBosses48x48</File><Index>0x3b</Index></AnimatedTexture>
 		</Portrait>
-		<AnimatedTexture><File>elderBosses80x80</File><Index>0x13</Index></AnimatedTexture>
-		<Detail>3</Detail>
+		<AnimatedTexture><File>elderBosses48x48</File><Index>0x3b</Index></AnimatedTexture>
+		<Detail>1.786</Detail>
+		<Restless/>
 		<AltTexture id="1">
-			<Texture><File>elderStates80x80</File><Index>0x04</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x35</Index></Texture>
 		</AltTexture>
 		<AltTexture id="2">
-			<Texture><File>elderStates80x80</File><Index>0x3f</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x36</Index></Texture>
 		</AltTexture>
 		<AltTexture id="3">
 			<Texture><File>invisible</File><Index>0</Index></Texture>
 		</AltTexture>
 		<AltTexture id="4">
-			<Texture><File>elderStates80x80</File><Index>0x40</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x37</Index></Texture>
 		</AltTexture>
 		<AltTexture id="5">
-			<Texture><File>elderStates80x80</File><Index>0x41</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x38</Index></Texture>
 		</AltTexture>
 		<AltTexture id="6">
-			<Texture><File>elderStates80x80</File><Index>0x42</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x39</Index></Texture>
 		</AltTexture>
 		<HitSound>monster/dragons_hit</HitSound>
 		<DeathSound>monster/dragons_death</DeathSound>
@@ -5171,10 +5132,10 @@
 		<Class>Character</Class>
 		<Enemy />
 		<DisplayId>Elder Statue of Pyyr</DisplayId>
-		<Texture><File>elderStates80x80</File><Index>0x4e</Index></Texture>
-		<Detail>3</Detail>
+		<Texture><File>elderStates48x48</File><Index>0x4b</Index></Texture>
+		<Detail>1.786</Detail>
 		<AltTexture id="1">
-			<AnimatedTexture><File>elderBosses80x80</File><Index>0x35</Index></AnimatedTexture>
+			<AnimatedTexture><File>elderBosses48x48</File><Index>0x45</Index></AnimatedTexture>
 		</AltTexture>
 		<HitSound>monster/rocks_hit</HitSound>
 		<DeathSound>monster/rocks_hit</DeathSound>
@@ -5196,10 +5157,10 @@
 		<Enemy />
 		<Invincible />
 		<DisplayId>Elder Statue of Pyyr</DisplayId>
-		<AnimatedTexture><File>elderBosses80x80</File><Index>0x35</Index></AnimatedTexture>
-		<Detail>3</Detail>
+		<AnimatedTexture><File>elderBosses48x48</File><Index>0x46</Index></AnimatedTexture>
+		<Detail>1.786</Detail>
 		<AltTexture id="1">
-			<Texture><File>elderStates80x80</File><Index>0x4e</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x4c</Index></Texture>
 		</AltTexture>
 		<Size>180</Size>
 		<Projectile id="0">
@@ -5251,13 +5212,13 @@
 	<Object type="0xF17D" id="Elder LOD Pyyr Statue">
 		<Class>Character</Class>
 		<Enemy />
-		<Texture><File>elderStates80x80</File><Index>0x4e</Index></Texture>
-		<Detail>3</Detail>
+		<Texture><File>elderStates48x48</File><Index>0x4b</Index></Texture>
+		<Detail>1.786</Detail>
 		<AltTexture id="1">
-			<Texture><File>elderStates80x80</File><Index>0x4f</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x4d</Index></Texture>
 		</AltTexture>
 		<AltTexture id="2">
-			<Texture><File>elderStates80x80</File><Index>0x4f</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x4d</Index></Texture>
 			<Effect color="0xFF0000" rate="20" life=".2" lifeVariance="0.1" speed="0" speedVariance="0" size="3" rise="0" riseAcc="0" riseVariance="0" rangeX="1" rangeY="1">CustomParticles</Effect>
 		</AltTexture>
 		<HitSound>monster/rocks_hit</HitSound>
@@ -5275,15 +5236,16 @@
 		<Enemy />
 		<Class>Character</Class>
 		<Portrait>
-			<AnimatedTexture><File>elderBosses80x80</File><Index>0x14</Index></AnimatedTexture>
+			<AnimatedTexture><File>elderBosses48x48</File><Index>0x3c</Index></AnimatedTexture>
 		</Portrait>
-		<AnimatedTexture><File>elderBosses80x80</File><Index>0x14</Index></AnimatedTexture>
-		<Detail>3</Detail>
+		<AnimatedTexture><File>elderBosses48x48</File><Index>0x3c</Index></AnimatedTexture>
+		<Detail>1.786</Detail>
+		<Restless/>
 		<AltTexture id="1">
-			<Texture><File>elderStates80x80</File><Index>0x05</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x3a</Index></Texture>
 		</AltTexture>
 		<AltTexture id="2">
-			<Texture><File>elderStates80x80</File><Index>0x43</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x3b</Index></Texture>
 		</AltTexture>
 		<HitSound>monster/dragons_hit</HitSound>
 		<DeathSound>monster/dragons_death</DeathSound>
@@ -5496,8 +5458,9 @@
 		<Enemy />
 		<Invincible />
 		<Class>Character</Class>
-		<AnimatedTexture><File>elderBosses80x80</File><Index>0x15</Index></AnimatedTexture>
-		<Detail>2.917</Detail>
+		<AnimatedTexture><File>elderBosses48x48</File><Index>0x3d</Index></AnimatedTexture>
+		<Detail>1.786</Detail>
+		<Restless/>
 		<Size>175</Size>
 		<Projectile id="0">
 			<ObjectId>Elder Shot: Obsidian Splinter</ObjectId>
@@ -5541,8 +5504,9 @@
 		<Enemy />
 		<Invincible />
 		<Class>Character</Class>
-		<AnimatedTexture><File>elderBosses80x80</File><Index>0x15</Index></AnimatedTexture>
-		<Detail>2.917</Detail>
+		<AnimatedTexture><File>elderBosses48x48</File><Index>0x3d</Index></AnimatedTexture>
+		<Detail>1.786</Detail>
+		<Restless/>
 		<Size>175</Size>
 		<Projectile id="0">
 			<ObjectId>Elder Shot: Obsidian Splinter</ObjectId>
@@ -5586,8 +5550,9 @@
 		<Enemy />
 		<Invincible />
 		<Class>Character</Class>
-		<AnimatedTexture><File>elderBosses80x80</File><Index>0x15</Index></AnimatedTexture>
-		<Detail>2.333</Detail>
+		<AnimatedTexture><File>elderBosses48x48</File><Index>0x3d</Index></AnimatedTexture>
+		<Detail>1.786</Detail>
+		<Restless/>
 		<Size>140</Size>
 		<Projectile id="0">
 			<ObjectId>Elder Shot: Pyyr's Breath</ObjectId>
@@ -5620,8 +5585,9 @@
 		<Enemy />
 		<Invincible />
 		<Class>Character</Class>
-		<AnimatedTexture><File>elderBosses80x80</File><Index>0x15</Index></AnimatedTexture>
-		<Detail>2.917</Detail>
+		<AnimatedTexture><File>elderBosses48x48</File><Index>0x3d</Index></AnimatedTexture>
+		<Detail>1.786</Detail>
+		<Restless/>
 		<Size>175</Size>
 		<Projectile id="0">
 			<ObjectId>Elder Shot: Obsidian Splinter</ObjectId>
@@ -5665,8 +5631,9 @@
 		<Enemy />
 		<Invincible />
 		<Class>Character</Class>
-		<AnimatedTexture><File>elderBosses80x80</File><Index>0x15</Index></AnimatedTexture>
-		<Detail>2.917</Detail>
+		<AnimatedTexture><File>elderBosses48x48</File><Index>0x3d</Index></AnimatedTexture>
+		<Detail>1.786</Detail>
+		<Restless/>
 		<Size>175</Size>
 		<Projectile id="0">
 			<ObjectId>Elder Shot: Obsidian Splinter</ObjectId>
@@ -6042,7 +6009,7 @@
 		<DisplayId>Elder Creepy Weird Dark Spirit Mirror Image Monster</DisplayId>
 		<Enemy />
 		<Class>Character</Class>
-		<AnimatedTexture><File>elderGreater80x80</File><Index>0x0a</Index></AnimatedTexture>
+		<AnimatedTexture><File>elderGreater80x80</File><Index>0x06</Index></AnimatedTexture>
 		<Detail>4.348</Detail>
 		<Effect particle="SwirlingMist" cooldown="0.6">XMLEffect</Effect>
 		<HitSound>monster/skeletons_hit</HitSound>
@@ -6065,8 +6032,8 @@
 		<DisplayId>Elder Esben the Unwilling</DisplayId>
 		<Enemy />
 		<Class>Character</Class>
-		<AnimatedTexture><File>elderBosses80x80</File><Index>0x31</Index></AnimatedTexture>
-		<Detail>3.2</Detail>
+		<AnimatedTexture><File>elderBosses48x48</File><Index>0x38</Index></AnimatedTexture>
+		<Detail>1.786</Detail>
 		<Restless/>
 		<HitSound>monster/skeletons_hit</HitSound>
 		<DeathSound>monster/skeletons_death</DeathSound>
@@ -6088,10 +6055,10 @@
 			<Effect particle="SwirlingMist" cooldown="0.6">XMLEffect</Effect>
 		</AltTexture>
 		<AltTexture id="2">
-			<AnimatedTexture><File>elderBosses80x80</File><Index>0x32</Index></AnimatedTexture>
+			<AnimatedTexture><File>elderBosses48x48</File><Index>0x39</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="3">
-			<Texture><File>elderStates80x80</File><Index>0x3d</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x32</Index></Texture>
 		</AltTexture>
 		<Projectile id="0">
 			<ObjectId>Elder Shot: Esben's Howl</ObjectId>
@@ -6203,7 +6170,7 @@
 		<DisplayId>Elder Creepy Weird Dark Spirit Mirror Image Monster</DisplayId>
 		<Enemy />
 		<Class>Character</Class>
-		<AnimatedTexture><File>elderGreater80x80</File><Index>0x0a</Index></AnimatedTexture>
+		<AnimatedTexture><File>elderGreater80x80</File><Index>0x06</Index></AnimatedTexture>
 		<Detail>4.348</Detail>
 		<Effect particle="SwirlingMist" cooldown="0.6">XMLEffect</Effect>
 		<HitSound>monster/skeletons_hit</HitSound>
@@ -6387,36 +6354,37 @@
 		<Group>Wyvern</Group>
 		<Enemy />
 		<Portrait>
-			<AnimatedTexture><File>elderBosses80x80</File><Index>0x16</Index></AnimatedTexture>
+			<AnimatedTexture><File>elderBosses48x48</File><Index>0x18</Index></AnimatedTexture>
 		</Portrait>
-		<AnimatedTexture><File>elderBosses80x80</File><Index>0x16</Index></AnimatedTexture>
-		<Detail>3</Detail>
+		<AnimatedTexture><File>elderBosses48x48</File><Index>0x18</Index></AnimatedTexture>
+		<Detail>1.786</Detail>
+		<Restless/>
 		<AltTexture id="9">
-			<Texture><File>elderStates80x80</File><Index>0x07</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x08</Index></Texture>
 		</AltTexture>
 		<AltTexture id="1">
-			<Texture><File>elderStates80x80</File><Index>0x07</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x00</Index></Texture>
 		</AltTexture>
 		<AltTexture id="2">
-			<Texture><File>elderStates80x80</File><Index>0x08</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x01</Index></Texture>
 		</AltTexture>
 		<AltTexture id="3">
-			<Texture><File>elderStates80x80</File><Index>0x09</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x02</Index></Texture>
 		</AltTexture>
 		<AltTexture id="4">
-			<Texture><File>elderStates80x80</File><Index>0x0a</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x03</Index></Texture>
 		</AltTexture>
 		<AltTexture id="5">
-			<Texture><File>elderStates80x80</File><Index>0x0b</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x04</Index></Texture>
 		</AltTexture>
 		<AltTexture id="6">
-			<Texture><File>elderStates80x80</File><Index>0x0c</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x05</Index></Texture>
 		</AltTexture>
 		<AltTexture id="7">
-			<Texture><File>elderStates80x80</File><Index>0x0d</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x06</Index></Texture>
 		</AltTexture>
 		<AltTexture id="8">
-			<Texture><File>elderStates80x80</File><Index>0x0e</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x07</Index></Texture>
 		</AltTexture>
 		<HitSound>monster/dragons_hit</HitSound>
 		<DeathSound>monster/dragons_death</DeathSound>
@@ -6669,8 +6637,9 @@
 		<Class>Character</Class>
 		<Group>Mirror Wyvern</Group>
 		<Enemy />
-		<AnimatedTexture><File>elderBosses80x80</File><Index>0x16</Index></AnimatedTexture>
-		<Detail>2.917</Detail>
+		<AnimatedTexture><File>elderBosses48x48</File><Index>0x3e</Index></AnimatedTexture>
+		<Detail>1.786</Detail>
+		<Restless/>
 		<HitSound>monster/skeletons_hit</HitSound>
 		<DeathSound>monster/skeletons_death</DeathSound>
 		<Size>175</Size>
@@ -6698,8 +6667,9 @@
 		<Class>Character</Class>
 		<Group>Mirror Wyvern</Group>
 		<Enemy />
-		<AnimatedTexture><File>elderBosses80x80</File><Index>0x16</Index></AnimatedTexture>
-		<Detail>2.917</Detail>
+		<AnimatedTexture><File>elderBosses48x48</File><Index>0x3e</Index></AnimatedTexture>
+		<Detail>1.786</Detail>
+		<Restless/>
 		<HitSound>monster/skeletons_hit</HitSound>
 		<DeathSound>monster/skeletons_death</DeathSound>
 		<Size>175</Size>
@@ -6727,8 +6697,9 @@
 		<Class>Character</Class>
 		<Group>Mirror Wyvern</Group>
 		<Enemy />
-		<AnimatedTexture><File>elderBosses80x80</File><Index>0x16</Index></AnimatedTexture>
-		<Detail>2.917</Detail>
+		<AnimatedTexture><File>elderBosses48x48</File><Index>0x3e</Index></AnimatedTexture>
+		<Detail>1.786</Detail>
+		<Restless/>
 		<HitSound>monster/skeletons_hit</HitSound>
 		<DeathSound>monster/skeletons_death</DeathSound>
 		<Size>175</Size>
@@ -6756,8 +6727,9 @@
 		<Class>Character</Class>
 		<Group>Mirror Wyvern</Group>
 		<Enemy />
-		<AnimatedTexture><File>elderBosses80x80</File><Index>0x16</Index></AnimatedTexture>
-		<Detail>2.917</Detail>
+		<AnimatedTexture><File>elderBosses48x48</File><Index>0x3e</Index></AnimatedTexture>
+		<Detail>1.786</Detail>
+		<Restless/>
 		<HitSound>monster/skeletons_hit</HitSound>
 		<DeathSound>monster/skeletons_death</DeathSound>
 		<Size>175</Size>
@@ -8575,34 +8547,34 @@
 	<Object type="0xF0EE" id="Elder LH Marble Colossus">
 		<Class>Character</Class>
 		<Enemy />
-		<AnimatedTexture><File>elderBosses80x80</File><Index>0x1c</Index></AnimatedTexture>
-		<Detail>2.333</Detail>
+		<AnimatedTexture><File>elderBosses48x48</File><Index>0x1e</Index></AnimatedTexture>
+		<Detail>1.786</Detail>
 		<Portrait>
-			<AnimatedTexture><File>elderBosses80x80</File><Index>0x1c</Index></AnimatedTexture>
+			<AnimatedTexture><File>elderBosses48x48</File><Index>0x1e</Index></AnimatedTexture>
 		</Portrait>
 		<AltTexture id="1">
-			<AnimatedTexture><File>elderBosses80x80</File><Index>0x1d</Index></AnimatedTexture>
+			<AnimatedTexture><File>elderBosses48x48</File><Index>0x1f</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="2">
-			<AnimatedTexture><File>elderBosses80x80</File><Index>0x1e</Index></AnimatedTexture>
+			<AnimatedTexture><File>elderBosses48x48</File><Index>0x20</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="3">
-			<AnimatedTexture><File>elderBosses80x80</File><Index>0x1f</Index></AnimatedTexture>
+			<AnimatedTexture><File>elderBosses48x48</File><Index>0x21</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="4">
-			<AnimatedTexture><File>elderBosses80x80</File><Index>0x20</Index></AnimatedTexture>
+			<AnimatedTexture><File>elderBosses48x48</File><Index>0x22</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="5">
-			<AnimatedTexture><File>elderBosses80x80</File><Index>0x21</Index></AnimatedTexture>
+			<AnimatedTexture><File>elderBosses48x48</File><Index>0x23</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="6">
-			<AnimatedTexture><File>elderBosses80x80</File><Index>0x22</Index></AnimatedTexture>
+			<AnimatedTexture><File>elderBosses48x48</File><Index>0x24</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="7">
-			<AnimatedTexture><File>elderBosses80x80</File><Index>0x23</Index></AnimatedTexture>
+			<AnimatedTexture><File>elderBosses48x48</File><Index>0x25</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="8">
-			<AnimatedTexture><File>elderBosses80x80</File><Index>0x24</Index></AnimatedTexture>
+			<AnimatedTexture><File>elderBosses48x48</File><Index>0x26</Index></AnimatedTexture>
 		</AltTexture>
 		<DisplayId>Elder Marble Colossus</DisplayId>
 		<Size>140</Size>
@@ -9793,57 +9765,35 @@
 		<Class>Character</Class>
 		<Group>Stone Monster</Group>
 		<Quest />
-		<AnimatedTexture>
-			<File>chars16x16dEncounters2</File>
-			<Index>82</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderBosses48x48</File><Index>0x4d</Index></AnimatedTexture>
+		<Detail>1.538</Detail>
+		<Restless/>
 		<Size>100</Size>
 		<MaxHitPoints>15000</MaxHitPoints>
 		<AltTexture id="1">
-			<AnimatedTexture>
-				<File>chars16x16dEncounters2</File>
-				<Index>83</Index>
-			</AnimatedTexture>
+			<AnimatedTexture><File>elderBosses48x48</File><Index>0x4e</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="2">
-			<Texture>
-				<File>d1lofiObjBig</File>
-				<Index>0x18</Index>
-			</Texture>
+			<Texture><File>elderStates48x48</File><Index>0x53</Index></Texture>
 			<Effect particle="SwirlingMist" cooldown="0.5">XMLEffect</Effect>
 		</AltTexture>
 		<AltTexture id="3">
-			<AnimatedTexture>
-				<File>chars16x16dEncounters2</File>
-				<Index>85</Index>
-			</AnimatedTexture>
+			<AnimatedTexture><File>elderBosses48x48</File><Index>0x4f</Index></AnimatedTexture>
 			<Effect particle="SwirlingMist" cooldown="0.5">XMLEffect</Effect>
 		</AltTexture>
 		<AltTexture id="4">
-			<AnimatedTexture>
-				<File>chars16x16dEncounters2</File>
-				<Index>86</Index>
-			</AnimatedTexture>
+			<AnimatedTexture><File>elderBosses48x48</File><Index>0x50</Index></AnimatedTexture>
 			<Effect particle="SwirlingMist" cooldown="0.5">XMLEffect</Effect>
 		</AltTexture>
 		<AltTexture id="5">
-			<AnimatedTexture>
-				<File>chars16x16dEncounters2</File>
-				<Index>87</Index>
-			</AnimatedTexture>
+			<AnimatedTexture><File>elderBosses48x48</File><Index>0x51</Index></AnimatedTexture>
 			<Effect particle="SwirlingMist" cooldown="0.5">XMLEffect</Effect>
 		</AltTexture>
 		<AltTexture id="6">
-			<AnimatedTexture>
-				<File>chars16x16dEncounters2</File>
-				<Index>81</Index>
-			</AnimatedTexture>
+			<AnimatedTexture><File>elderBosses48x48</File><Index>0x52</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="7">
-			<Texture>
-				<File>d1lofiObjBig</File>
-				<Index>0x19</Index>
-			</Texture>
+			<Texture><File>elderStates48x48</File><Index>0x54</Index></Texture>
 			<Effect particle="SwirlingMist" cooldown="0.5">XMLEffect</Effect>
 		</AltTexture>
 	</Object>
@@ -10015,7 +9965,7 @@
 		<Class>Character</Class>
 		<Group>Archmage Phoenixes</Group>
 		<Enemy />
-		<AnimatedTexture><File>elderGreater80x80</File><Index>0x0c</Index></AnimatedTexture>
+		<AnimatedTexture><File>elderGreater80x80</File><Index>0x08</Index></AnimatedTexture>
 		<Detail>4.167</Detail>
 		<Restless/>
 		<Size>125</Size>
@@ -10262,8 +10212,9 @@
 		<Group>Stones</Group>
 		<Quest />
 		<Enemy />
-		<AnimatedTexture><File>elderBosses80x80</File><Index>0x17</Index></AnimatedTexture>
-		<Detail>3</Detail>
+		<AnimatedTexture><File>elderBosses48x48</File><Index>0x19</Index></AnimatedTexture>
+		<Detail>1.786</Detail>
+		<Restless/>
 		<Size>150</Size>
 		<MaxHitPoints>150000</MaxHitPoints>
 		<HealthBarBoss />
@@ -10275,10 +10226,10 @@
 		<Exp>4000</Exp>
 		<TrackLoot />
 		<AltTexture id="1">
-			<Texture><File>elderStates80x80</File><Index>0x0f</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x09</Index></Texture>
 		</AltTexture>
 		<AltTexture id="2">
-			<Texture><File>elderStates80x80</File><Index>0x10</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x0a</Index></Texture>
 		</AltTexture>
 		<Projectile id="0">
 			<ObjectId>Elder Shot: Broken Oath</ObjectId>
@@ -10693,7 +10644,7 @@
 		<Class>Character</Class>
 		<Group>Archmage Phoenixes</Group>
 		<Enemy />
-		<AnimatedTexture><File>elderGreater80x80</File><Index>0x0b</Index></AnimatedTexture>
+		<AnimatedTexture><File>elderGreater80x80</File><Index>0x07</Index></AnimatedTexture>
 		<Detail>4.167</Detail>
 		<Restless/>
 		<Size>125</Size>
@@ -11053,8 +11004,8 @@
 		<Enemy />
 		<TrackLoot />
 		<God />
-		<AnimatedTexture><File>elderBosses80x80</File><Index>0x1a</Index></AnimatedTexture>
-		<Detail>2</Detail>
+		<AnimatedTexture><File>elderBosses48x48</File><Index>0x1c</Index></AnimatedTexture>
+		<Detail>1.538</Detail>
 		<Restless/>
 		<Size>100</Size>
 		<MaxHitPoints>200000</MaxHitPoints>
@@ -11063,7 +11014,7 @@
 		<Exp>20000</Exp>
 		<EventChestBoss />
 		<AltTexture id="1">
-			<AnimatedTexture><File>elderBosses80x80</File><Index>0x1b</Index></AnimatedTexture>
+			<AnimatedTexture><File>elderBosses48x48</File><Index>0x1d</Index></AnimatedTexture>
 		</AltTexture>
 		<StasisImmune />
 		<StunImmune />
@@ -11131,8 +11082,8 @@
 		<Group>Stone Monster</Group>
 		<Quest />
 		<Enemy />
-		<Texture><File>elderStates80x80</File><Index>0x11</Index></Texture>
-		<Detail>3</Detail>
+		<Texture><File>elderStates48x48</File><Index>0x0b</Index></Texture>
+		<Detail>1.786</Detail>
 		<Restless/>
 		<Size>150</Size>
 		<MaxHitPoints>155000</MaxHitPoints>
@@ -11148,10 +11099,10 @@
 		<HitSound>monster/medusa_hit</HitSound>
 		<DeathSound>monster/medusa_death</DeathSound>
 		<AltTexture id="1">
-			<AnimatedTexture><File>elderBosses80x80</File><Index>0x18</Index></AnimatedTexture>
+			<AnimatedTexture><File>elderBosses48x48</File><Index>0x1a</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="2">
-			<AnimatedTexture><File>elderBosses80x80</File><Index>0x19</Index></AnimatedTexture>
+			<AnimatedTexture><File>elderBosses48x48</File><Index>0x1b</Index></AnimatedTexture>
 		</AltTexture>
 		<Projectile id="0">
 			<ObjectId>Elder Shot: Twilight Star</ObjectId>
@@ -11694,97 +11645,97 @@
 		<Class>Character</Class>
 		<Enemy />
 		<Portrait>
-			<AnimatedTexture><File>elderBosses80x80</File><Index>0x2a</Index></AnimatedTexture>
+			<AnimatedTexture><File>elderBosses48x48</File><Index>0x2c</Index></AnimatedTexture>
 		</Portrait>
-		<AnimatedTexture><File>elderBosses80x80</File><Index>0x2a</Index></AnimatedTexture>
-		<Detail>3.333</Detail>
+		<AnimatedTexture><File>elderBosses48x48</File><Index>0x2c</Index></AnimatedTexture>
+		<Detail>1.786</Detail>
 		<Restless/>
 		<AltTexture id="1">
-			<Texture><File>elderStates80x80</File><Index>0x19</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x13</Index></Texture>
 		</AltTexture>
 		<AltTexture id="2">
-			<Texture><File>elderStates80x80</File><Index>0x1a</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x14</Index></Texture>
 		</AltTexture>
 		<AltTexture id="3">
-			<Texture><File>elderStates80x80</File><Index>0x1b</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x15</Index></Texture>
 		</AltTexture>
 		<AltTexture id="4">
-			<Texture><File>elderStates80x80</File><Index>0x1c</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x16</Index></Texture>
 		</AltTexture>
 		<AltTexture id="5">
-			<Texture><File>elderStates80x80</File><Index>0x1d</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x17</Index></Texture>
 		</AltTexture>
 		<AltTexture id="6">
-			<Texture><File>elderStates80x80</File><Index>0x1e</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x18</Index></Texture>
 		</AltTexture>
 		<AltTexture id="7">
-			<Texture><File>elderStates80x80</File><Index>0x1f</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x19</Index></Texture>
 		</AltTexture>
 		<AltTexture id="8">
-			<Texture><File>elderStates80x80</File><Index>0x20</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x1a</Index></Texture>
 		</AltTexture>
 		<AltTexture id="9">
-			<Texture><File>elderStates80x80</File><Index>0x21</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x1b</Index></Texture>
 		</AltTexture>
 		<AltTexture id="10">
-			<Texture><File>elderStates80x80</File><Index>0x22</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x1c</Index></Texture>
 		</AltTexture>
 		<AltTexture id="11">
-			<Texture><File>elderStates80x80</File><Index>0x23</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x1d</Index></Texture>
 		</AltTexture>
 		<AltTexture id="12">
-			<Texture><File>elderStates80x80</File><Index>0x24</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x1e</Index></Texture>
 		</AltTexture>
 		<AltTexture id="13">
-			<Texture><File>elderStates80x80</File><Index>0x25</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x1f</Index></Texture>
 		</AltTexture>
 		<AltTexture id="14">
-			<Texture><File>elderStates80x80</File><Index>0x26</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x20</Index></Texture>
 		</AltTexture>
 		<AltTexture id="15">
-			<Texture><File>elderStates80x80</File><Index>0x27</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x21</Index></Texture>
 		</AltTexture>
 		<AltTexture id="16">
-			<Texture><File>elderStates80x80</File><Index>0x28</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x22</Index></Texture>
 		</AltTexture>
 		<AltTexture id="17">
-			<Texture><File>elderStates80x80</File><Index>0x29</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x23</Index></Texture>
 		</AltTexture>
 		<AltTexture id="18">
-			<Texture><File>elderStates80x80</File><Index>0x2a</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x24</Index></Texture>
 		</AltTexture>
 		<AltTexture id="19">
-			<Texture><File>elderStates80x80</File><Index>0x2b</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x25</Index></Texture>
 		</AltTexture>
 		<AltTexture id="20">
-			<Texture><File>elderStates80x80</File><Index>0x2c</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x26</Index></Texture>
 		</AltTexture>
 		<AltTexture id="21">
-			<Texture><File>elderStates80x80</File><Index>0x2d</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x27</Index></Texture>
 		</AltTexture>
 		<AltTexture id="22">
-			<Texture><File>elderStates80x80</File><Index>0x2e</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x28</Index></Texture>
 		</AltTexture>
 		<AltTexture id="23">
-			<Texture><File>elderStates80x80</File><Index>0x2f</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x29</Index></Texture>
 		</AltTexture>
 		<AltTexture id="24">
-			<Texture><File>elderStates80x80</File><Index>0x30</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x2a</Index></Texture>
 		</AltTexture>
 		<AltTexture id="25">
-			<Texture><File>elderStates80x80</File><Index>0x31</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x2b</Index></Texture>
 		</AltTexture>
 		<AltTexture id="26">
-			<Texture><File>elderStates80x80</File><Index>0x32</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x2c</Index></Texture>
 		</AltTexture>
 		<AltTexture id="27">
-			<Texture><File>elderStates80x80</File><Index>0x33</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x2d</Index></Texture>
 		</AltTexture>
 		<AltTexture id="28">
-			<Texture><File>elderStates80x80</File><Index>0x34</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x2e</Index></Texture>
 		</AltTexture>
 		<AltTexture id="29">
-			<Texture><File>elderStates80x80</File><Index>0x35</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x2f</Index></Texture>
 		</AltTexture>
 		<AltTexture id="30">
 			<Texture><File>invisible</File><Index>0</Index></Texture>
@@ -12029,95 +11980,95 @@
 	<Object type="0xF10E" id="Elder LH Void Entity E">
 		<Class>Character</Class>
 		<Enemy />
-		<AnimatedTexture><File>elderBosses80x80</File><Index>0x2a</Index></AnimatedTexture>
-		<Detail>3.333</Detail>
+		<AnimatedTexture><File>elderBosses48x48</File><Index>0x2c</Index></AnimatedTexture>
+		<Detail>1.786</Detail>
 		<Restless/>
 		<AltTexture id="1">
-			<Texture><File>elderStates80x80</File><Index>0x19</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x13</Index></Texture>
 		</AltTexture>
 		<AltTexture id="2">
-			<Texture><File>elderStates80x80</File><Index>0x1a</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x14</Index></Texture>
 		</AltTexture>
 		<AltTexture id="3">
-			<Texture><File>elderStates80x80</File><Index>0x1b</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x15</Index></Texture>
 		</AltTexture>
 		<AltTexture id="4">
-			<Texture><File>elderStates80x80</File><Index>0x1c</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x16</Index></Texture>
 		</AltTexture>
 		<AltTexture id="5">
-			<Texture><File>elderStates80x80</File><Index>0x1d</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x17</Index></Texture>
 		</AltTexture>
 		<AltTexture id="6">
-			<Texture><File>elderStates80x80</File><Index>0x1e</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x18</Index></Texture>
 		</AltTexture>
 		<AltTexture id="7">
-			<Texture><File>elderStates80x80</File><Index>0x1f</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x19</Index></Texture>
 		</AltTexture>
 		<AltTexture id="8">
-			<Texture><File>elderStates80x80</File><Index>0x20</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x1a</Index></Texture>
 		</AltTexture>
 		<AltTexture id="9">
-			<Texture><File>elderStates80x80</File><Index>0x21</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x1b</Index></Texture>
 		</AltTexture>
 		<AltTexture id="10">
-			<Texture><File>elderStates80x80</File><Index>0x22</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x1c</Index></Texture>
 		</AltTexture>
 		<AltTexture id="11">
-			<Texture><File>elderStates80x80</File><Index>0x23</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x1d</Index></Texture>
 		</AltTexture>
 		<AltTexture id="12">
-			<Texture><File>elderStates80x80</File><Index>0x24</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x1e</Index></Texture>
 		</AltTexture>
 		<AltTexture id="13">
-			<Texture><File>elderStates80x80</File><Index>0x25</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x1f</Index></Texture>
 		</AltTexture>
 		<AltTexture id="14">
-			<Texture><File>elderStates80x80</File><Index>0x26</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x20</Index></Texture>
 		</AltTexture>
 		<AltTexture id="15">
-			<Texture><File>elderStates80x80</File><Index>0x27</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x21</Index></Texture>
 		</AltTexture>
 		<AltTexture id="16">
-			<Texture><File>elderStates80x80</File><Index>0x28</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x22</Index></Texture>
 		</AltTexture>
 		<AltTexture id="17">
-			<Texture><File>elderStates80x80</File><Index>0x29</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x23</Index></Texture>
 		</AltTexture>
 		<AltTexture id="18">
-			<Texture><File>elderStates80x80</File><Index>0x2a</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x24</Index></Texture>
 		</AltTexture>
 		<AltTexture id="19">
-			<Texture><File>elderStates80x80</File><Index>0x2b</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x25</Index></Texture>
 		</AltTexture>
 		<AltTexture id="20">
-			<Texture><File>elderStates80x80</File><Index>0x2c</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x26</Index></Texture>
 		</AltTexture>
 		<AltTexture id="21">
-			<Texture><File>elderStates80x80</File><Index>0x2d</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x27</Index></Texture>
 		</AltTexture>
 		<AltTexture id="22">
-			<Texture><File>elderStates80x80</File><Index>0x2e</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x28</Index></Texture>
 		</AltTexture>
 		<AltTexture id="23">
-			<Texture><File>elderStates80x80</File><Index>0x2f</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x29</Index></Texture>
 		</AltTexture>
 		<AltTexture id="24">
-			<Texture><File>elderStates80x80</File><Index>0x30</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x2a</Index></Texture>
 		</AltTexture>
 		<AltTexture id="25">
-			<Texture><File>elderStates80x80</File><Index>0x31</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x2b</Index></Texture>
 		</AltTexture>
 		<AltTexture id="26">
-			<Texture><File>elderStates80x80</File><Index>0x32</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x2c</Index></Texture>
 		</AltTexture>
 		<AltTexture id="27">
-			<Texture><File>elderStates80x80</File><Index>0x33</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x2d</Index></Texture>
 		</AltTexture>
 		<AltTexture id="28">
-			<Texture><File>elderStates80x80</File><Index>0x34</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x2e</Index></Texture>
 		</AltTexture>
 		<AltTexture id="29">
-			<Texture><File>elderStates80x80</File><Index>0x35</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x2f</Index></Texture>
 		</AltTexture>
 		<AltTexture id="30">
 			<Texture><File>invisible</File><Index>0</Index></Texture>
@@ -12166,95 +12117,95 @@
 	<Object type="0xF10F" id="Elder LH Void Entity N">
 		<Class>Character</Class>
 		<Enemy />
-		<AnimatedTexture><File>elderBosses80x80</File><Index>0x2a</Index></AnimatedTexture>
-		<Detail>3.333</Detail>
+		<AnimatedTexture><File>elderBosses48x48</File><Index>0x2c</Index></AnimatedTexture>
+		<Detail>1.786</Detail>
 		<Restless/>
 		<AltTexture id="1">
-			<Texture><File>elderStates80x80</File><Index>0x19</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x13</Index></Texture>
 		</AltTexture>
 		<AltTexture id="2">
-			<Texture><File>elderStates80x80</File><Index>0x1a</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x14</Index></Texture>
 		</AltTexture>
 		<AltTexture id="3">
-			<Texture><File>elderStates80x80</File><Index>0x1b</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x15</Index></Texture>
 		</AltTexture>
 		<AltTexture id="4">
-			<Texture><File>elderStates80x80</File><Index>0x1c</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x16</Index></Texture>
 		</AltTexture>
 		<AltTexture id="5">
-			<Texture><File>elderStates80x80</File><Index>0x1d</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x17</Index></Texture>
 		</AltTexture>
 		<AltTexture id="6">
-			<Texture><File>elderStates80x80</File><Index>0x1e</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x18</Index></Texture>
 		</AltTexture>
 		<AltTexture id="7">
-			<Texture><File>elderStates80x80</File><Index>0x1f</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x19</Index></Texture>
 		</AltTexture>
 		<AltTexture id="8">
-			<Texture><File>elderStates80x80</File><Index>0x20</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x1a</Index></Texture>
 		</AltTexture>
 		<AltTexture id="9">
-			<Texture><File>elderStates80x80</File><Index>0x21</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x1b</Index></Texture>
 		</AltTexture>
 		<AltTexture id="10">
-			<Texture><File>elderStates80x80</File><Index>0x22</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x1c</Index></Texture>
 		</AltTexture>
 		<AltTexture id="11">
-			<Texture><File>elderStates80x80</File><Index>0x23</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x1d</Index></Texture>
 		</AltTexture>
 		<AltTexture id="12">
-			<Texture><File>elderStates80x80</File><Index>0x24</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x1e</Index></Texture>
 		</AltTexture>
 		<AltTexture id="13">
-			<Texture><File>elderStates80x80</File><Index>0x25</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x1f</Index></Texture>
 		</AltTexture>
 		<AltTexture id="14">
-			<Texture><File>elderStates80x80</File><Index>0x26</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x20</Index></Texture>
 		</AltTexture>
 		<AltTexture id="15">
-			<Texture><File>elderStates80x80</File><Index>0x27</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x21</Index></Texture>
 		</AltTexture>
 		<AltTexture id="16">
-			<Texture><File>elderStates80x80</File><Index>0x28</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x22</Index></Texture>
 		</AltTexture>
 		<AltTexture id="17">
-			<Texture><File>elderStates80x80</File><Index>0x29</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x23</Index></Texture>
 		</AltTexture>
 		<AltTexture id="18">
-			<Texture><File>elderStates80x80</File><Index>0x2a</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x24</Index></Texture>
 		</AltTexture>
 		<AltTexture id="19">
-			<Texture><File>elderStates80x80</File><Index>0x2b</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x25</Index></Texture>
 		</AltTexture>
 		<AltTexture id="20">
-			<Texture><File>elderStates80x80</File><Index>0x2c</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x26</Index></Texture>
 		</AltTexture>
 		<AltTexture id="21">
-			<Texture><File>elderStates80x80</File><Index>0x2d</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x27</Index></Texture>
 		</AltTexture>
 		<AltTexture id="22">
-			<Texture><File>elderStates80x80</File><Index>0x2e</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x28</Index></Texture>
 		</AltTexture>
 		<AltTexture id="23">
-			<Texture><File>elderStates80x80</File><Index>0x2f</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x29</Index></Texture>
 		</AltTexture>
 		<AltTexture id="24">
-			<Texture><File>elderStates80x80</File><Index>0x30</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x2a</Index></Texture>
 		</AltTexture>
 		<AltTexture id="25">
-			<Texture><File>elderStates80x80</File><Index>0x31</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x2b</Index></Texture>
 		</AltTexture>
 		<AltTexture id="26">
-			<Texture><File>elderStates80x80</File><Index>0x32</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x2c</Index></Texture>
 		</AltTexture>
 		<AltTexture id="27">
-			<Texture><File>elderStates80x80</File><Index>0x33</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x2d</Index></Texture>
 		</AltTexture>
 		<AltTexture id="28">
-			<Texture><File>elderStates80x80</File><Index>0x34</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x2e</Index></Texture>
 		</AltTexture>
 		<AltTexture id="29">
-			<Texture><File>elderStates80x80</File><Index>0x35</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x2f</Index></Texture>
 		</AltTexture>
 		<AltTexture id="30">
 			<Texture><File>invisible</File><Index>0</Index></Texture>
@@ -12303,95 +12254,95 @@
 	<Object type="0xF110" id="Elder LH Void Entity S">
 		<Class>Character</Class>
 		<Enemy />
-		<AnimatedTexture><File>elderBosses80x80</File><Index>0x2a</Index></AnimatedTexture>
-		<Detail>3.333</Detail>
+		<AnimatedTexture><File>elderBosses48x48</File><Index>0x2c</Index></AnimatedTexture>
+		<Detail>1.786</Detail>
 		<Restless/>
 		<AltTexture id="1">
-			<Texture><File>elderStates80x80</File><Index>0x19</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x13</Index></Texture>
 		</AltTexture>
 		<AltTexture id="2">
-			<Texture><File>elderStates80x80</File><Index>0x1a</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x14</Index></Texture>
 		</AltTexture>
 		<AltTexture id="3">
-			<Texture><File>elderStates80x80</File><Index>0x1b</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x15</Index></Texture>
 		</AltTexture>
 		<AltTexture id="4">
-			<Texture><File>elderStates80x80</File><Index>0x1c</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x16</Index></Texture>
 		</AltTexture>
 		<AltTexture id="5">
-			<Texture><File>elderStates80x80</File><Index>0x1d</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x17</Index></Texture>
 		</AltTexture>
 		<AltTexture id="6">
-			<Texture><File>elderStates80x80</File><Index>0x1e</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x18</Index></Texture>
 		</AltTexture>
 		<AltTexture id="7">
-			<Texture><File>elderStates80x80</File><Index>0x1f</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x19</Index></Texture>
 		</AltTexture>
 		<AltTexture id="8">
-			<Texture><File>elderStates80x80</File><Index>0x20</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x1a</Index></Texture>
 		</AltTexture>
 		<AltTexture id="9">
-			<Texture><File>elderStates80x80</File><Index>0x21</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x1b</Index></Texture>
 		</AltTexture>
 		<AltTexture id="10">
-			<Texture><File>elderStates80x80</File><Index>0x22</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x1c</Index></Texture>
 		</AltTexture>
 		<AltTexture id="11">
-			<Texture><File>elderStates80x80</File><Index>0x23</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x1d</Index></Texture>
 		</AltTexture>
 		<AltTexture id="12">
-			<Texture><File>elderStates80x80</File><Index>0x24</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x1e</Index></Texture>
 		</AltTexture>
 		<AltTexture id="13">
-			<Texture><File>elderStates80x80</File><Index>0x25</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x1f</Index></Texture>
 		</AltTexture>
 		<AltTexture id="14">
-			<Texture><File>elderStates80x80</File><Index>0x26</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x20</Index></Texture>
 		</AltTexture>
 		<AltTexture id="15">
-			<Texture><File>elderStates80x80</File><Index>0x27</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x21</Index></Texture>
 		</AltTexture>
 		<AltTexture id="16">
-			<Texture><File>elderStates80x80</File><Index>0x28</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x22</Index></Texture>
 		</AltTexture>
 		<AltTexture id="17">
-			<Texture><File>elderStates80x80</File><Index>0x29</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x23</Index></Texture>
 		</AltTexture>
 		<AltTexture id="18">
-			<Texture><File>elderStates80x80</File><Index>0x2a</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x24</Index></Texture>
 		</AltTexture>
 		<AltTexture id="19">
-			<Texture><File>elderStates80x80</File><Index>0x2b</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x25</Index></Texture>
 		</AltTexture>
 		<AltTexture id="20">
-			<Texture><File>elderStates80x80</File><Index>0x2c</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x26</Index></Texture>
 		</AltTexture>
 		<AltTexture id="21">
-			<Texture><File>elderStates80x80</File><Index>0x2d</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x27</Index></Texture>
 		</AltTexture>
 		<AltTexture id="22">
-			<Texture><File>elderStates80x80</File><Index>0x2e</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x28</Index></Texture>
 		</AltTexture>
 		<AltTexture id="23">
-			<Texture><File>elderStates80x80</File><Index>0x2f</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x29</Index></Texture>
 		</AltTexture>
 		<AltTexture id="24">
-			<Texture><File>elderStates80x80</File><Index>0x30</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x2a</Index></Texture>
 		</AltTexture>
 		<AltTexture id="25">
-			<Texture><File>elderStates80x80</File><Index>0x31</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x2b</Index></Texture>
 		</AltTexture>
 		<AltTexture id="26">
-			<Texture><File>elderStates80x80</File><Index>0x32</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x2c</Index></Texture>
 		</AltTexture>
 		<AltTexture id="27">
-			<Texture><File>elderStates80x80</File><Index>0x33</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x2d</Index></Texture>
 		</AltTexture>
 		<AltTexture id="28">
-			<Texture><File>elderStates80x80</File><Index>0x34</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x2e</Index></Texture>
 		</AltTexture>
 		<AltTexture id="29">
-			<Texture><File>elderStates80x80</File><Index>0x35</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x2f</Index></Texture>
 		</AltTexture>
 		<AltTexture id="30">
 			<Texture><File>invisible</File><Index>0</Index></Texture>
@@ -12440,95 +12391,95 @@
 	<Object type="0xF111" id="Elder LH Void Entity W">
 		<Class>Character</Class>
 		<Enemy />
-		<AnimatedTexture><File>elderBosses80x80</File><Index>0x2a</Index></AnimatedTexture>
-		<Detail>3.333</Detail>
+		<AnimatedTexture><File>elderBosses48x48</File><Index>0x2c</Index></AnimatedTexture>
+		<Detail>1.786</Detail>
 		<Restless/>
 		<AltTexture id="1">
-			<Texture><File>elderStates80x80</File><Index>0x19</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x13</Index></Texture>
 		</AltTexture>
 		<AltTexture id="2">
-			<Texture><File>elderStates80x80</File><Index>0x1a</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x14</Index></Texture>
 		</AltTexture>
 		<AltTexture id="3">
-			<Texture><File>elderStates80x80</File><Index>0x1b</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x15</Index></Texture>
 		</AltTexture>
 		<AltTexture id="4">
-			<Texture><File>elderStates80x80</File><Index>0x1c</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x16</Index></Texture>
 		</AltTexture>
 		<AltTexture id="5">
-			<Texture><File>elderStates80x80</File><Index>0x1d</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x17</Index></Texture>
 		</AltTexture>
 		<AltTexture id="6">
-			<Texture><File>elderStates80x80</File><Index>0x1e</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x18</Index></Texture>
 		</AltTexture>
 		<AltTexture id="7">
-			<Texture><File>elderStates80x80</File><Index>0x1f</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x19</Index></Texture>
 		</AltTexture>
 		<AltTexture id="8">
-			<Texture><File>elderStates80x80</File><Index>0x20</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x1a</Index></Texture>
 		</AltTexture>
 		<AltTexture id="9">
-			<Texture><File>elderStates80x80</File><Index>0x21</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x1b</Index></Texture>
 		</AltTexture>
 		<AltTexture id="10">
-			<Texture><File>elderStates80x80</File><Index>0x22</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x1c</Index></Texture>
 		</AltTexture>
 		<AltTexture id="11">
-			<Texture><File>elderStates80x80</File><Index>0x23</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x1d</Index></Texture>
 		</AltTexture>
 		<AltTexture id="12">
-			<Texture><File>elderStates80x80</File><Index>0x24</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x1e</Index></Texture>
 		</AltTexture>
 		<AltTexture id="13">
-			<Texture><File>elderStates80x80</File><Index>0x25</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x1f</Index></Texture>
 		</AltTexture>
 		<AltTexture id="14">
-			<Texture><File>elderStates80x80</File><Index>0x26</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x20</Index></Texture>
 		</AltTexture>
 		<AltTexture id="15">
-			<Texture><File>elderStates80x80</File><Index>0x27</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x21</Index></Texture>
 		</AltTexture>
 		<AltTexture id="16">
-			<Texture><File>elderStates80x80</File><Index>0x28</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x22</Index></Texture>
 		</AltTexture>
 		<AltTexture id="17">
-			<Texture><File>elderStates80x80</File><Index>0x29</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x23</Index></Texture>
 		</AltTexture>
 		<AltTexture id="18">
-			<Texture><File>elderStates80x80</File><Index>0x2a</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x24</Index></Texture>
 		</AltTexture>
 		<AltTexture id="19">
-			<Texture><File>elderStates80x80</File><Index>0x2b</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x25</Index></Texture>
 		</AltTexture>
 		<AltTexture id="20">
-			<Texture><File>elderStates80x80</File><Index>0x2c</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x26</Index></Texture>
 		</AltTexture>
 		<AltTexture id="21">
-			<Texture><File>elderStates80x80</File><Index>0x2d</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x27</Index></Texture>
 		</AltTexture>
 		<AltTexture id="22">
-			<Texture><File>elderStates80x80</File><Index>0x2e</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x28</Index></Texture>
 		</AltTexture>
 		<AltTexture id="23">
-			<Texture><File>elderStates80x80</File><Index>0x2f</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x29</Index></Texture>
 		</AltTexture>
 		<AltTexture id="24">
-			<Texture><File>elderStates80x80</File><Index>0x30</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x2a</Index></Texture>
 		</AltTexture>
 		<AltTexture id="25">
-			<Texture><File>elderStates80x80</File><Index>0x31</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x2b</Index></Texture>
 		</AltTexture>
 		<AltTexture id="26">
-			<Texture><File>elderStates80x80</File><Index>0x32</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x2c</Index></Texture>
 		</AltTexture>
 		<AltTexture id="27">
-			<Texture><File>elderStates80x80</File><Index>0x33</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x2d</Index></Texture>
 		</AltTexture>
 		<AltTexture id="28">
-			<Texture><File>elderStates80x80</File><Index>0x34</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x2e</Index></Texture>
 		</AltTexture>
 		<AltTexture id="29">
-			<Texture><File>elderStates80x80</File><Index>0x35</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x2f</Index></Texture>
 		</AltTexture>
 		<AltTexture id="30">
 			<Texture><File>invisible</File><Index>0</Index></Texture>

@@ -2,12 +2,39 @@
 everything in them but their bosses."""
 import math
 
-from .dragons import AMETH, AZURE, BARK, CRIM, FIN, GOLDEN, OBSID, PALESTONE, SLATE, VENOMG, VERID, claw_foot, dhead
+from .colours import AMETH, AZURE, BARK, CRIM, FIN, GOLDEN, OBSID, PALESTONE, SLATE, VENOMG, VERID
 from .mob import *  # noqa: F401,F403
 from .mob import along, Looks, Man, S, W
 from .mobs2 import CLOAKB, CRYPT, GRAVEV, MIST, MUD, SCORCH, crown, epaul, fiendface, helm
 
 LOOKS = Looks()
+
+
+def claw_foot(g, x, y, mat, r=4.0, bias=0.2, horn=BONE):
+    g.part(g.ell(x + 1, y - 1.6, r, 2.6), mat, "round", bias=bias)
+    for q in (-.4, .3, 1):
+        spike(g, x + 1 + q * r, y - 1.4, 118, 2.8, 1.8, horn, .4)
+
+
+def dhead(g, x, y, k, mat, under, eye, jaw=0.0, horns=(), horn=BONE, shut=False, dead=False, ivory=False, brow=True):
+    """A dragon's head looking right: its middle at (x, y), the snout reaching 11k past it."""
+    for a, ln, w, bend in horns:
+        spike(g, x - 2 * k, y - 3 * k, a, ln * k, w * k, horn, .3, bend * k)
+    if jaw:
+        g.part(g.poly([(x, y + 1 * k), (x + 10 * k, y + 2 * k), (x + 9 * k, y + 3.4 * k + jaw), (x + 1 * k, y + 4 * k + jaw * .6)]), CRIMSON if not dead else SOUL, "flat", bias=-1.2)
+    g.part(g.poly([(x - 4 * k, y + 1.6 * k), (x + 3 * k, y + 2.6 * k + jaw * .6), (x + 10 * k, y + 2.8 * k + jaw), (x + 9 * k, y + 4.8 * k + jaw), (x + 1 * k, y + 5.8 * k + jaw * .7), (x - 4 * k, y + 4 * k)]), under, "bevel", bevel=1.2 * k, bias=.1)
+    g.part(g.poly([(x - 5.6 * k, y - 1 * k), (x - 3 * k, y - 5 * k), (x + 2 * k, y - 5 * k), (x + 5 * k, y - 2.2 * k), (x + 10 * k, y - 1.8 * k), (x + 11.6 * k, y + .6 * k), (x + 10.4 * k, y + 2.8 * k), (x + 3 * k, y + 2.6 * k), (x - 2 * k, y + 4 * k), (x - 5.4 * k, y + 2.4 * k)]), mat, "round", bias=.6)
+    for q in (4.4, 6.8, 9.2):     # teeth
+        g.part(g.poly([(x + (q - .8) * k, y + 2.4 * k), (x + (q + .8) * k, y + 2.4 * k), (x + q * k, y + 4.8 * k)]), BONE if not dead else OLDBONE, "flat", bias=1.4, line=False, shadow=False)
+    g.px(x + 9.6 * k, y - .6 * k, "#08060c")
+    if brow:
+        g.part(g.limb([(x - 2 * k, y - 4.8 * k), (x + 2 * k, y - 4.2 * k), (x + 5 * k, y - 2.6 * k)], [2 * k, 2 * k, 1 * k]), mat, "round", bias=1.1)
+    if shut:
+        g.stroke([(x - .4 * k, y - 1.4 * k), (x + 3.6 * k, y - .8 * k)], "#08060c", smooth=False)
+        g.stroke([(x - .4 * k, y - .8 * k), (x + 3.2 * k, y - .2 * k)], "#08060c", smooth=False)
+    else:
+        g.part(g.poly([(x - 1.2 * k, y - 3 * k), (x + 4.6 * k, y - 1.6 * k), (x + 3 * k, y + .2 * k), (x - .2 * k, y - .2 * k)]), DARK, "flat", bias=-1, shadow=False)
+        g.dots([(x + .6 * k + i, y - 1.9 * k + j) for i in range(4) for j in range(2) if (i, j) != (3, 0)], eye); g.dots([(x + 1.4 * k, y - 1.9 * k), (x + 1.4 * k + 1, y - 1.9 * k)], "#ffffff")
 
 # ---- the Sprite World: five colours and the god they came out of
 

@@ -1712,10 +1712,10 @@
    "h": 8
   },
   {
-   "name": "elderStates80x80",
-   "file": "kabam/rotmg/assets/custom/images/ElderStates80x80.png",
-   "w": 80,
-   "h": 80
+   "name": "elderStates48x48",
+   "file": "kabam/rotmg/assets/custom/images/ElderStates48x48.png",
+   "w": 48,
+   "h": 48
   },
   {
    "name": "elderThings48x48",
@@ -3822,23 +3822,23 @@
    "dir": "down"
   },
   {
-   "name": "elderBosses80x80",
-   "file": "kabam/rotmg/assets/custom/images/ElderBosses80x80.png",
+   "name": "elderBosses48x48",
+   "file": "kabam/rotmg/assets/custom/images/ElderBosses48x48.png",
    "mask": null,
-   "w": 80,
-   "h": 80,
-   "sheet_w": 560,
-   "sheet_h": 80,
+   "w": 48,
+   "h": 48,
+   "sheet_w": 336,
+   "sheet_h": 48,
    "dir": "right"
   },
   {
-   "name": "raisedBosses80x80",
-   "file": "kabam/rotmg/assets/custom/images/RaisedBosses80x80.png",
+   "name": "raisedBosses48x48",
+   "file": "kabam/rotmg/assets/custom/images/RaisedBosses48x48.png",
    "mask": null,
-   "w": 80,
-   "h": 80,
-   "sheet_w": 560,
-   "sheet_h": 80,
+   "w": 48,
+   "h": 48,
+   "sheet_w": 336,
+   "sheet_h": 48,
    "dir": "right"
   },
   {

@@ -4,13 +4,24 @@ its pose (0 standing, 1 and 2 its steps, 3 striking) that returns its picture, 4
 for a strike that reaches; a thing that stands still is a function of nothing."""
 import math
 
-from .first import *  # noqa: F401,F403
+import numpy as np
+from PIL import Image
+
+from .colours import *  # noqa: F401,F403
 from .kit import *  # noqa: F401,F403
 from .kit import along, Man  # noqa: F401
-from .second import EARTH, EMBER, GINGER, HORN, LINEN, LIONS, MUMMY, SEADARK, VAMP  # noqa: F401
 from realm2.drawn.lands3 import slime, spider  # noqa: F401
 
 HIDDEN = ("hidden",)
+
+
+def flat(img, colour):
+    """A picture's outline filled with one colour: a silhouette."""
+    a = np.array(img)
+    solid = a[..., 3] > 200
+    a[solid] = tuple(int(colour[i:i + 2], 16) for i in (1, 3, 5)) + (255,)
+    a[~solid] = 0
+    return Image.fromarray(a, "RGBA")
 
 
 def W(fn, **kw):

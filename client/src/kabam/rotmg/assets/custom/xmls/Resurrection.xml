@@ -1128,8 +1128,8 @@
 	<Object type="0x8C04" id="Elder Dreadstump the Pirate King Remains">
 		<DisplayId>Remains of Dreadstump the Pirate King</DisplayId>
 		<Class>GameObject</Class>
-		<AnimatedTexture><File>elderBosses80x80</File><Index>0x00</Index></AnimatedTexture>
-		<Detail>4.667</Detail>
+		<AnimatedTexture><File>elderBosses48x48</File><Index>0x00</Index></AnimatedTexture>
+		<Detail>2</Detail>
 		<Size>280</Size>
 		<Corpse />
 		<NoMiniMap />
@@ -1142,8 +1142,8 @@
 		<DisplayId>Empowered Dreadstump the Pirate King</DisplayId>
 		<Enemy />
 		<Class>Character</Class>
-		<AnimatedTexture><File>raisedBosses80x80</File><Index>0x00</Index></AnimatedTexture>
-		<Detail>4.667</Detail>
+		<AnimatedTexture><File>raisedBosses48x48</File><Index>0x00</Index></AnimatedTexture>
+		<Detail>2</Detail>
 		<HitSound>monster/pirate_king_hit</HitSound>
 		<DeathSound>monster/pirate_king_death</DeathSound>
 		<Size>336</Size>
@@ -1226,8 +1226,8 @@
 	<Object type="0x8C06" id="Elder Arachna the Spider Queen Remains">
 		<DisplayId>Remains of Arachna the Spider Queen</DisplayId>
 		<Class>GameObject</Class>
-		<AnimatedTexture><File>elderBosses80x80</File><Index>0x01</Index></AnimatedTexture>
-		<Detail>3.333</Detail>
+		<AnimatedTexture><File>elderBosses48x48</File><Index>0x01</Index></AnimatedTexture>
+		<Detail>1.786</Detail>
 		<Size>200</Size>
 		<Corpse />
 		<NoMiniMap />
@@ -1239,8 +1239,9 @@
 	<Object type="0x8C07" id="Empowered Elder Arachna the Spider Queen">
 		<DisplayId>Empowered Arachna the Spider Queen</DisplayId>
 		<Class>Character</Class>
-		<AnimatedTexture><File>raisedBosses80x80</File><Index>0x01</Index></AnimatedTexture>
-		<Detail>3.333</Detail>
+		<AnimatedTexture><File>raisedBosses48x48</File><Index>0x01</Index></AnimatedTexture>
+		<Detail>1.786</Detail>
+		<Restless/>
 		<HitSound>monster/spider_queen_hit</HitSound>
 		<DeathSound>monster/spider_queen_death</DeathSound>
 		<Size>240</Size>
@@ -1314,8 +1315,8 @@
 	<Object type="0x8C08" id="Elder Mixcoatl the Masked God Remains">
 		<DisplayId>Remains of Mixcoatl the Masked God</DisplayId>
 		<Class>GameObject</Class>
-		<AnimatedTexture><File>elderBosses80x80</File><Index>0x02</Index></AnimatedTexture>
-		<Detail>2.333</Detail>
+		<AnimatedTexture><File>elderBosses48x48</File><Index>0x02</Index></AnimatedTexture>
+		<Detail>1.786</Detail>
 		<Size>140</Size>
 		<Corpse />
 		<NoMiniMap />
@@ -1329,26 +1330,25 @@
 		<Enemy />
 		<Class>Character</Class>
 		<Group>Jungle Men</Group>
-		<AnimatedTexture><File>raisedBosses80x80</File><Index>0x02</Index></AnimatedTexture>
-		<Detail>2.333</Detail>
-		<Restless/>
+		<AnimatedTexture><File>raisedBosses48x48</File><Index>0x02</Index></AnimatedTexture>
+		<Detail>1.786</Detail>
 		<AltTexture id="1">
-			<AnimatedTexture><File>raisedBosses80x80</File><Index>0x03</Index></AnimatedTexture>
+			<AnimatedTexture><File>raisedBosses48x48</File><Index>0x02</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="2">
-			<AnimatedTexture><File>raisedBosses80x80</File><Index>0x04</Index></AnimatedTexture>
+			<AnimatedTexture><File>raisedBosses48x48</File><Index>0x02</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="3">
-			<AnimatedTexture><File>raisedBosses80x80</File><Index>0x03</Index></AnimatedTexture>
+			<AnimatedTexture><File>raisedBosses48x48</File><Index>0x02</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="4">
-			<AnimatedTexture><File>raisedBosses80x80</File><Index>0x04</Index></AnimatedTexture>
+			<AnimatedTexture><File>raisedBosses48x48</File><Index>0x02</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="5">
-			<AnimatedTexture><File>raisedBosses80x80</File><Index>0x03</Index></AnimatedTexture>
+			<AnimatedTexture><File>raisedBosses48x48</File><Index>0x02</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="6">
-			<AnimatedTexture><File>raisedBosses80x80</File><Index>0x04</Index></AnimatedTexture>
+			<AnimatedTexture><File>raisedBosses48x48</File><Index>0x02</Index></AnimatedTexture>
 		</AltTexture>
 		<HitSound>monster/slimes_death</HitSound>
 		<DeathSound>monster/flying_brain_death</DeathSound>
@@ -1428,8 +1428,8 @@
 	<Object type="0x8C0A" id="Elder Stheno the Snake Queen Remains">
 		<DisplayId>Remains of Stheno the Snake Queen</DisplayId>
 		<Class>GameObject</Class>
-		<AnimatedTexture><File>elderBosses80x80</File><Index>0x05</Index></AnimatedTexture>
-		<Detail>4</Detail>
+		<AnimatedTexture><File>elderBosses48x48</File><Index>0x03</Index></AnimatedTexture>
+		<Detail>1.786</Detail>
 		<Size>200</Size>
 		<Corpse />
 		<NoMiniMap />
@@ -1441,8 +1441,9 @@
 	<Object type="0x8C0B" id="Empowered Elder Stheno the Snake Queen">
 		<DisplayId>Empowered Stheno the Snake Queen</DisplayId>
 		<Class>Character</Class>
-		<AnimatedTexture><File>raisedBosses80x80</File><Index>0x05</Index></AnimatedTexture>
-		<Detail>4</Detail>
+		<AnimatedTexture><File>raisedBosses48x48</File><Index>0x03</Index></AnimatedTexture>
+		<Detail>1.786</Detail>
+		<Restless/>
 		<HitSound>monster/snake_queen_hit</HitSound>
 		<DeathSound>monster/snake_queen_death</DeathSound>
 		<Size>240</Size>
@@ -1516,8 +1517,8 @@
 	<Object type="0x8C0C" id="Elder Septavius the Ghost God Remains">
 		<DisplayId>Remains of Septavius the Ghost God</DisplayId>
 		<Class>GameObject</Class>
-		<AnimatedTexture><File>elderBosses80x80</File><Index>0x06</Index></AnimatedTexture>
-		<Detail>3</Detail>
+		<AnimatedTexture><File>elderBosses48x48</File><Index>0x04</Index></AnimatedTexture>
+		<Detail>1.786</Detail>
 		<Size>150</Size>
 		<Corpse />
 		<NoMiniMap />
@@ -1530,8 +1531,8 @@
 		<DisplayId>Empowered Septavius the Ghost God</DisplayId>
 		<Enemy />
 		<Class>Character</Class>
-		<AnimatedTexture><File>raisedBosses80x80</File><Index>0x06</Index></AnimatedTexture>
-		<Detail>3</Detail>
+		<AnimatedTexture><File>raisedBosses48x48</File><Index>0x04</Index></AnimatedTexture>
+		<Detail>1.786</Detail>
 		<Restless/>
 		<HitSound>monster/ghost_god_hit</HitSound>
 		<DeathSound>monster/ghost_god_death</DeathSound>
@@ -2425,8 +2426,8 @@
 	<Object type="0x8C0E" id="Elder Limon the Sprite God Remains">
 		<DisplayId>Remains of Limon the Sprite God</DisplayId>
 		<Class>GameObject</Class>
-		<AnimatedTexture><File>elderBosses80x80</File><Index>0x07</Index></AnimatedTexture>
-		<Detail>2.5</Detail>
+		<AnimatedTexture><File>elderBosses48x48</File><Index>0x05</Index></AnimatedTexture>
+		<Detail>1.786</Detail>
 		<Size>150</Size>
 		<Corpse />
 		<NoMiniMap />
@@ -2438,8 +2439,8 @@
 	<Object type="0x8C0F" id="Empowered Elder Limon the Sprite God">
 		<DisplayId>Empowered Limon the Sprite God</DisplayId>
 		<Class>Character</Class>
-		<AnimatedTexture><File>raisedBosses80x80</File><Index>0x07</Index></AnimatedTexture>
-		<Detail>2.5</Detail>
+		<AnimatedTexture><File>raisedBosses48x48</File><Index>0x05</Index></AnimatedTexture>
+		<Detail>1.786</Detail>
 		<Restless/>
 		<HitSound>monster/sprite_god_hit</HitSound>
 		<DeathSound>monster/sprite_god_death</DeathSound>
@@ -2505,8 +2506,8 @@
 	<Object type="0x8C10" id="Elder Archdemon Malphas Remains">
 		<DisplayId>Remains of Archdemon Malphas</DisplayId>
 		<Class>GameObject</Class>
-		<AnimatedTexture><File>elderBosses80x80</File><Index>0x08</Index></AnimatedTexture>
-		<Detail>2.5</Detail>
+		<AnimatedTexture><File>elderBosses48x48</File><Index>0x06</Index></AnimatedTexture>
+		<Detail>1.786</Detail>
 		<Size>150</Size>
 		<Corpse />
 		<NoMiniMap />
@@ -2525,8 +2526,8 @@
 		<Level>1</Level>
 		<God />
 		<StasisImmune />
-		<AnimatedTexture><File>raisedBosses80x80</File><Index>0x08</Index></AnimatedTexture>
-		<Detail>2.5</Detail>
+		<AnimatedTexture><File>raisedBosses48x48</File><Index>0x06</Index></AnimatedTexture>
+		<Detail>1.786</Detail>
 		<Restless/>
 		<HitSound>monster/demons_hit</HitSound>
 		<DeathSound>monster/demons_death</DeathSound>
@@ -2622,8 +2623,8 @@
 	<Object type="0x8C12" id="Elder Lord Ruthven Remains">
 		<DisplayId>Remains of Lord Ruthven</DisplayId>
 		<Class>GameObject</Class>
-		<AnimatedTexture><File>elderBosses80x80</File><Index>0x09</Index></AnimatedTexture>
-		<Detail>2.4</Detail>
+		<AnimatedTexture><File>elderBosses48x48</File><Index>0x07</Index></AnimatedTexture>
+		<Detail>1.786</Detail>
 		<Size>120</Size>
 		<Corpse />
 		<NoMiniMap />
@@ -2637,13 +2638,13 @@
 		<Enemy />
 		<Class>Character</Class>
 		<Group>Vampires</Group>
-		<AnimatedTexture><File>raisedBosses80x80</File><Index>0x09</Index></AnimatedTexture>
-		<Detail>2.4</Detail>
+		<AnimatedTexture><File>raisedBosses48x48</File><Index>0x07</Index></AnimatedTexture>
+		<Detail>1.786</Detail>
 		<AltTexture id="1">
 			<Texture><File>invisible</File><Index>0</Index></Texture>
 		</AltTexture>
 		<AltTexture id="2">
-			<AnimatedTexture><File>raisedBosses80x80</File><Index>0x0a</Index></AnimatedTexture>
+			<AnimatedTexture><File>raisedBosses48x48</File><Index>0x08</Index></AnimatedTexture>
 		</AltTexture>
 		<HitSound>monster/slimes_death</HitSound>
 		<DeathSound>monster/flying_brain_death</DeathSound>
@@ -2726,8 +2727,8 @@
 	<Object type="0x8C14" id="Elder Masked Party God Remains">
 		<DisplayId>Remains of Masked Party God</DisplayId>
 		<Class>GameObject</Class>
-		<AnimatedTexture><File>elderBosses80x80</File><Index>0x0b</Index></AnimatedTexture>
-		<Detail>2.8</Detail>
+		<AnimatedTexture><File>elderBosses48x48</File><Index>0x09</Index></AnimatedTexture>
+		<Detail>1.786</Detail>
 		<Size>140</Size>
 		<Corpse />
 		<NoMiniMap />
@@ -2740,17 +2741,17 @@
 		<DisplayId>Empowered Masked Party God</DisplayId>
 		<Enemy />
 		<Class>Character</Class>
-		<AnimatedTexture><File>raisedBosses80x80</File><Index>0x0b</Index></AnimatedTexture>
-		<Detail>2.8</Detail>
+		<AnimatedTexture><File>raisedBosses48x48</File><Index>0x09</Index></AnimatedTexture>
+		<Detail>1.786</Detail>
 		<Restless/>
 		<AltTexture id="1">
-			<Texture><File>elderStates80x80</File><Index>0x52</Index></Texture>
+			<AnimatedTexture><File>raisedBosses48x48</File><Index>0x09</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="2">
-			<Texture><File>elderStates80x80</File><Index>0x53</Index></Texture>
+			<AnimatedTexture><File>raisedBosses48x48</File><Index>0x09</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="3">
-			<Texture><File>elderStates80x80</File><Index>0x54</Index></Texture>
+			<AnimatedTexture><File>raisedBosses48x48</File><Index>0x09</Index></AnimatedTexture>
 		</AltTexture>
 		<HitSound>monster/default_hit</HitSound>
 		<DeathSound>monster/dark_elves_death</DeathSound>
@@ -2847,8 +2848,8 @@
 	<Object type="0x8C16" id="Elder Davy Jones Remains">
 		<DisplayId>Remains of Davy Jones</DisplayId>
 		<Class>GameObject</Class>
-		<AnimatedTexture><File>elderBosses80x80</File><Index>0x0c</Index></AnimatedTexture>
-		<Detail>2</Detail>
+		<AnimatedTexture><File>elderBosses48x48</File><Index>0x0a</Index></AnimatedTexture>
+		<Detail>1.538</Detail>
 		<Size>100</Size>
 		<Corpse />
 		<NoMiniMap />
@@ -2861,27 +2862,26 @@
 		<DisplayId>Empowered Davy Jones</DisplayId>
 		<Class>Character</Class>
 		<Enemy />
-		<AnimatedTexture><File>raisedBosses80x80</File><Index>0x0c</Index></AnimatedTexture>
-		<Detail>2</Detail>
-		<Restless/>
+		<AnimatedTexture><File>raisedBosses48x48</File><Index>0x0a</Index></AnimatedTexture>
+		<Detail>1.538</Detail>
 		<AltTexture id="1">
-			<AnimatedTexture><File>raisedBosses80x80</File><Index>0x0c</Index></AnimatedTexture>
+			<AnimatedTexture><File>raisedBosses48x48</File><Index>0x0a</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="2">
-			<AnimatedTexture><File>raisedBosses80x80</File><Index>0x0c</Index></AnimatedTexture>
+			<AnimatedTexture><File>raisedBosses48x48</File><Index>0x0a</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="3">
-			<AnimatedTexture><File>raisedBosses80x80</File><Index>0x0d</Index></AnimatedTexture>
+			<AnimatedTexture><File>raisedBosses48x48</File><Index>0x0b</Index></AnimatedTexture>
 			<Effect particle="SwirlingMist" cooldown="0.2">XMLEffect</Effect>
 		</AltTexture>
 		<AltTexture id="4">
-			<AnimatedTexture><File>raisedBosses80x80</File><Index>0x0c</Index></AnimatedTexture>
+			<AnimatedTexture><File>raisedBosses48x48</File><Index>0x0a</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="5">
-			<AnimatedTexture><File>raisedBosses80x80</File><Index>0x0c</Index></AnimatedTexture>
+			<AnimatedTexture><File>raisedBosses48x48</File><Index>0x0a</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="6">
-			<AnimatedTexture><File>raisedBosses80x80</File><Index>0x0c</Index></AnimatedTexture>
+			<AnimatedTexture><File>raisedBosses48x48</File><Index>0x0a</Index></AnimatedTexture>
 		</AltTexture>
 		<HitSound>monster/pirates_hit</HitSound>
 		<DeathSound>monster/skull_shrine_death</DeathSound>
@@ -2955,8 +2955,8 @@
 	<Object type="0x8C18" id="Elder NM Green Dragon God Remains">
 		<DisplayId>Remains of Limoz the Veridian Dragon</DisplayId>
 		<Class>GameObject</Class>
-		<AnimatedTexture><File>elderBosses80x80</File><Index>0x12</Index></AnimatedTexture>
-		<Detail>2.917</Detail>
+		<AnimatedTexture><File>elderBosses48x48</File><Index>0x10</Index></AnimatedTexture>
+		<Detail>1.786</Detail>
 		<Size>175</Size>
 		<Corpse />
 		<NoMiniMap />
@@ -2970,10 +2970,11 @@
 		<Group>Dragon Gods</Group>
 		<Enemy />
 		<Class>Character</Class>
-		<AnimatedTexture><File>raisedBosses80x80</File><Index>0x12</Index></AnimatedTexture>
-		<Detail>2.917</Detail>
+		<AnimatedTexture><File>raisedBosses48x48</File><Index>0x10</Index></AnimatedTexture>
+		<Detail>1.786</Detail>
+		<Restless/>
 		<AltTexture id="1">
-			<Texture><File>elderStates80x80</File><Index>0x55</Index></Texture>
+			<AnimatedTexture><File>raisedBosses48x48</File><Index>0x11</Index></AnimatedTexture>
 		</AltTexture>
 		<HitSound>monster/skeletons_hit</HitSound>
 		<DeathSound>monster/skeletons_death</DeathSound>
@@ -3098,8 +3099,8 @@
 	<Object type="0x8C1A" id="Elder NM Blue Dragon God Remains">
 		<DisplayId>Remains of Nikao the Azure Dragon</DisplayId>
 		<Class>GameObject</Class>
-		<AnimatedTexture><File>elderBosses80x80</File><Index>0x13</Index></AnimatedTexture>
-		<Detail>2.917</Detail>
+		<AnimatedTexture><File>elderBosses48x48</File><Index>0x12</Index></AnimatedTexture>
+		<Detail>1.786</Detail>
 		<Size>175</Size>
 		<Corpse />
 		<NoMiniMap />
@@ -3113,10 +3114,11 @@
 		<Group>Dragon Gods</Group>
 		<Enemy />
 		<Class>Character</Class>
-		<AnimatedTexture><File>raisedBosses80x80</File><Index>0x13</Index></AnimatedTexture>
-		<Detail>2.917</Detail>
+		<AnimatedTexture><File>raisedBosses48x48</File><Index>0x12</Index></AnimatedTexture>
+		<Detail>1.786</Detail>
+		<Restless/>
 		<AltTexture id="1">
-			<Texture><File>elderStates80x80</File><Index>0x56</Index></Texture>
+			<AnimatedTexture><File>raisedBosses48x48</File><Index>0x13</Index></AnimatedTexture>
 		</AltTexture>
 		<HitSound>monster/skeletons_hit</HitSound>
 		<DeathSound>monster/skeletons_death</DeathSound>
@@ -3233,8 +3235,8 @@
 	<Object type="0x8C1C" id="Elder NM Red Dragon God Remains">
 		<DisplayId>Remains of Pyyr the Crimson Dragon</DisplayId>
 		<Class>GameObject</Class>
-		<AnimatedTexture><File>elderBosses80x80</File><Index>0x14</Index></AnimatedTexture>
-		<Detail>3.333</Detail>
+		<AnimatedTexture><File>elderBosses48x48</File><Index>0x14</Index></AnimatedTexture>
+		<Detail>1.786</Detail>
 		<Size>200</Size>
 		<Corpse />
 		<NoMiniMap />
@@ -3248,10 +3250,11 @@
 		<Group>Red Dragon God Group</Group>
 		<Enemy />
 		<Class>Character</Class>
-		<AnimatedTexture><File>raisedBosses80x80</File><Index>0x14</Index></AnimatedTexture>
-		<Detail>3.333</Detail>
+		<AnimatedTexture><File>raisedBosses48x48</File><Index>0x14</Index></AnimatedTexture>
+		<Detail>1.786</Detail>
+		<Restless/>
 		<AltTexture id="1">
-			<Texture><File>elderStates80x80</File><Index>0x57</Index></Texture>
+			<AnimatedTexture><File>raisedBosses48x48</File><Index>0x15</Index></AnimatedTexture>
 		</AltTexture>
 		<HitSound>monster/skeletons_hit</HitSound>
 		<DeathSound>monster/skeletons_death</DeathSound>
@@ -3403,8 +3406,8 @@
 	<Object type="0x8C1E" id="Elder NM Black Dragon God Remains">
 		<DisplayId>Remains of Feargus the Obsidian Dragon</DisplayId>
 		<Class>GameObject</Class>
-		<AnimatedTexture><File>elderBosses80x80</File><Index>0x15</Index></AnimatedTexture>
-		<Detail>4</Detail>
+		<AnimatedTexture><File>elderBosses48x48</File><Index>0x16</Index></AnimatedTexture>
+		<Detail>1.786</Detail>
 		<Size>240</Size>
 		<Corpse />
 		<NoMiniMap />
@@ -3417,10 +3420,11 @@
 		<DisplayId>Empowered Feargus the Obsidian Dragon</DisplayId>
 		<Enemy />
 		<Class>Character</Class>
-		<AnimatedTexture><File>raisedBosses80x80</File><Index>0x15</Index></AnimatedTexture>
-		<Detail>4</Detail>
+		<AnimatedTexture><File>raisedBosses48x48</File><Index>0x16</Index></AnimatedTexture>
+		<Detail>1.786</Detail>
+		<Restless/>
 		<AltTexture id="1">
-			<Texture><File>elderStates80x80</File><Index>0x58</Index></Texture>
+			<AnimatedTexture><File>raisedBosses48x48</File><Index>0x17</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="2">
 			<Texture><File>invisible</File><Index>0</Index></Texture>
@@ -3574,8 +3578,8 @@
 	<Object type="0x8C20" id="Elder Thessal the Mermaid Goddess Remains">
 		<DisplayId>Remains of Thessal the Mermaid Goddess</DisplayId>
 		<Class>GameObject</Class>
-		<AnimatedTexture><File>elderBosses80x80</File><Index>0x0e</Index></AnimatedTexture>
-		<Detail>4.8</Detail>
+		<AnimatedTexture><File>elderBosses48x48</File><Index>0x0c</Index></AnimatedTexture>
+		<Detail>1.786</Detail>
 		<Size>240</Size>
 		<Corpse />
 		<NoMiniMap />
@@ -3589,8 +3593,8 @@
 		<Group>Ocean Trench</Group>
 		<Enemy />
 		<Class>Character</Class>
-		<AnimatedTexture><File>raisedBosses80x80</File><Index>0x0e</Index></AnimatedTexture>
-		<Detail>4.8</Detail>
+		<AnimatedTexture><File>raisedBosses48x48</File><Index>0x0c</Index></AnimatedTexture>
+		<Detail>1.786</Detail>
 		<Restless/>
 		<HitSound>monster/medusa_hit</HitSound>
 		<DeathSound>monster/medusa_death</DeathSound>
@@ -3693,8 +3697,8 @@
 	<Object type="0x8C22" id="Elder Tomb Defender Remains">
 		<DisplayId>Remains of Bes</DisplayId>
 		<Class>GameObject</Class>
-		<AnimatedTexture><File>elderBosses80x80</File><Index>0x0f</Index></AnimatedTexture>
-		<Detail>4.8</Detail>
+		<AnimatedTexture><File>elderBosses48x48</File><Index>0x0d</Index></AnimatedTexture>
+		<Detail>1.786</Detail>
 		<Size>240</Size>
 		<Corpse />
 		<NoMiniMap />
@@ -3710,8 +3714,8 @@
 		<DisplayId>Empowered Bes</DisplayId>
 		<Quest />
 		<Level>1</Level>
-		<AnimatedTexture><File>raisedBosses80x80</File><Index>0x0f</Index></AnimatedTexture>
-		<Detail>4.8</Detail>
+		<AnimatedTexture><File>raisedBosses48x48</File><Index>0x0d</Index></AnimatedTexture>
+		<Detail>1.786</Detail>
 		<HitSound>monster/medusa_hit</HitSound>
 		<DeathSound>monster/medusa_death</DeathSound>
 		<MaxHitPoints>200000</MaxHitPoints>
@@ -3825,8 +3829,8 @@
 	<Object type="0x8C24" id="Elder Tomb Support Remains">
 		<DisplayId>Remains of Nut</DisplayId>
 		<Class>GameObject</Class>
-		<AnimatedTexture><File>elderBosses80x80</File><Index>0x10</Index></AnimatedTexture>
-		<Detail>4.8</Detail>
+		<AnimatedTexture><File>elderBosses48x48</File><Index>0x0e</Index></AnimatedTexture>
+		<Detail>1.786</Detail>
 		<Size>240</Size>
 		<Corpse />
 		<NoMiniMap />
@@ -3842,8 +3846,8 @@
 		<DisplayId>Empowered Nut</DisplayId>
 		<Quest />
 		<Level>1</Level>
-		<AnimatedTexture><File>raisedBosses80x80</File><Index>0x10</Index></AnimatedTexture>
-		<Detail>4.8</Detail>
+		<AnimatedTexture><File>raisedBosses48x48</File><Index>0x0e</Index></AnimatedTexture>
+		<Detail>1.786</Detail>
 		<Restless/>
 		<HitSound>monster/medusa_hit</HitSound>
 		<DeathSound>monster/medusa_death</DeathSound>
@@ -3995,8 +3999,8 @@
 	<Object type="0x8C26" id="Elder Tomb Attacker Remains">
 		<DisplayId>Remains of Geb</DisplayId>
 		<Class>GameObject</Class>
-		<AnimatedTexture><File>elderBosses80x80</File><Index>0x11</Index></AnimatedTexture>
-		<Detail>4.8</Detail>
+		<AnimatedTexture><File>elderBosses48x48</File><Index>0x0f</Index></AnimatedTexture>
+		<Detail>1.786</Detail>
 		<Size>240</Size>
 		<Corpse />
 		<NoMiniMap />
@@ -4012,8 +4016,8 @@
 		<DisplayId>Empowered Geb</DisplayId>
 		<Quest />
 		<Level>1</Level>
-		<AnimatedTexture><File>raisedBosses80x80</File><Index>0x11</Index></AnimatedTexture>
-		<Detail>4.8</Detail>
+		<AnimatedTexture><File>raisedBosses48x48</File><Index>0x0f</Index></AnimatedTexture>
+		<Detail>1.786</Detail>
 		<HitSound>monster/medusa_hit</HitSound>
 		<DeathSound>monster/medusa_death</DeathSound>
 		<MaxHitPoints>180000</MaxHitPoints>
@@ -4133,8 +4137,8 @@
 	<Object type="0x8C28" id="Elder lod Ivory Wyvern Remains">
 		<DisplayId>Remains of Ivory Wyvern</DisplayId>
 		<Class>GameObject</Class>
-		<AnimatedTexture><File>elderBosses80x80</File><Index>0x16</Index></AnimatedTexture>
-		<Detail>3</Detail>
+		<AnimatedTexture><File>elderBosses48x48</File><Index>0x18</Index></AnimatedTexture>
+		<Detail>1.786</Detail>
 		<Size>180</Size>
 		<Corpse />
 		<NoMiniMap />
@@ -4149,33 +4153,34 @@
 		<Group>Wyvern</Group>
 		<Enemy />
 		<Portrait>
-			<AnimatedTexture><File>raisedBosses80x80</File><Index>0x16</Index></AnimatedTexture>
+			<AnimatedTexture><File>raisedBosses48x48</File><Index>0x18</Index></AnimatedTexture>
 		</Portrait>
-		<AnimatedTexture><File>raisedBosses80x80</File><Index>0x16</Index></AnimatedTexture>
-		<Detail>3</Detail>
+		<AnimatedTexture><File>raisedBosses48x48</File><Index>0x18</Index></AnimatedTexture>
+		<Detail>1.786</Detail>
+		<Restless/>
 		<AltTexture id="1">
-			<Texture><File>elderStates80x80</File><Index>0x59</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x55</Index></Texture>
 		</AltTexture>
 		<AltTexture id="2">
-			<Texture><File>elderStates80x80</File><Index>0x5a</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x56</Index></Texture>
 		</AltTexture>
 		<AltTexture id="3">
-			<Texture><File>elderStates80x80</File><Index>0x5b</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x57</Index></Texture>
 		</AltTexture>
 		<AltTexture id="4">
-			<Texture><File>elderStates80x80</File><Index>0x5c</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x58</Index></Texture>
 		</AltTexture>
 		<AltTexture id="5">
-			<Texture><File>elderStates80x80</File><Index>0x5d</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x59</Index></Texture>
 		</AltTexture>
 		<AltTexture id="6">
-			<Texture><File>elderStates80x80</File><Index>0x5e</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x5a</Index></Texture>
 		</AltTexture>
 		<AltTexture id="7">
-			<Texture><File>elderStates80x80</File><Index>0x5f</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x5b</Index></Texture>
 		</AltTexture>
 		<AltTexture id="8">
-			<Texture><File>elderStates80x80</File><Index>0x60</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x5c</Index></Texture>
 		</AltTexture>
 		<HitSound>monster/dragons_hit</HitSound>
 		<DeathSound>monster/dragons_death</DeathSound>
@@ -4491,8 +4496,8 @@
 	<Object type="0x8C43" id="Elder shtrs Bridge Sentinel Remains">
 		<DisplayId>Remains of The Forgotten Sentinel</DisplayId>
 		<Class>GameObject</Class>
-		<AnimatedTexture><File>elderBosses80x80</File><Index>0x17</Index></AnimatedTexture>
-		<Detail>3</Detail>
+		<AnimatedTexture><File>elderBosses48x48</File><Index>0x19</Index></AnimatedTexture>
+		<Detail>1.786</Detail>
 		<Size>150</Size>
 		<Corpse />
 		<NoMiniMap />
@@ -4507,8 +4512,9 @@
 		<Group>Stones</Group>
 		<Quest />
 		<Enemy />
-		<AnimatedTexture><File>raisedBosses80x80</File><Index>0x17</Index></AnimatedTexture>
-		<Detail>3</Detail>
+		<AnimatedTexture><File>raisedBosses48x48</File><Index>0x19</Index></AnimatedTexture>
+		<Detail>1.786</Detail>
+		<Restless/>
 		<Size>180</Size>
 		<MaxHitPoints>150000</MaxHitPoints>
 		<HealthBarBoss />
@@ -4520,10 +4526,10 @@
 		<Exp>4000</Exp>
 		<TrackLoot />
 		<AltTexture id="1">
-			<Texture><File>elderStates80x80</File><Index>0x61</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x5e</Index></Texture>
 		</AltTexture>
 		<AltTexture id="2">
-			<Texture><File>elderStates80x80</File><Index>0x62</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x5f</Index></Texture>
 		</AltTexture>
 		<Projectile id="0">
 			<ObjectId>Raised Shot: Broken Oath</ObjectId>
@@ -4637,8 +4643,8 @@
 	<Object type="0x8C45" id="Elder shtrs Twilight Archmage Remains">
 		<DisplayId>Remains of Twilight Archmage</DisplayId>
 		<Class>GameObject</Class>
-		<AnimatedTexture><File>elderBosses80x80</File><Index>0x18</Index></AnimatedTexture>
-		<Detail>3</Detail>
+		<AnimatedTexture><File>elderBosses48x48</File><Index>0x1a</Index></AnimatedTexture>
+		<Detail>1.786</Detail>
 		<Size>150</Size>
 		<Corpse />
 		<NoMiniMap />
@@ -4653,8 +4659,8 @@
 		<Group>Stone Monster</Group>
 		<Quest />
 		<Enemy />
-		<Texture><File>elderStates80x80</File><Index>0x63</Index></Texture>
-		<Detail>3</Detail>
+		<Texture><File>elderStates48x48</File><Index>0x60</Index></Texture>
+		<Detail>1.786</Detail>
 		<Restless/>
 		<Size>180</Size>
 		<MaxHitPoints>155000</MaxHitPoints>
@@ -4670,10 +4676,10 @@
 		<HitSound>monster/medusa_hit</HitSound>
 		<DeathSound>monster/medusa_death</DeathSound>
 		<AltTexture id="1">
-			<AnimatedTexture><File>raisedBosses80x80</File><Index>0x18</Index></AnimatedTexture>
+			<AnimatedTexture><File>raisedBosses48x48</File><Index>0x1a</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="2">
-			<AnimatedTexture><File>raisedBosses80x80</File><Index>0x19</Index></AnimatedTexture>
+			<AnimatedTexture><File>raisedBosses48x48</File><Index>0x1b</Index></AnimatedTexture>
 		</AltTexture>
 		<Projectile id="0">
 			<ObjectId>Raised Shot: Twilight Star</ObjectId>
@@ -4786,8 +4792,8 @@
 	<Object type="0x8C47" id="Elder shtrs The Forgotten King Remains">
 		<DisplayId>Remains of The Forgotten King</DisplayId>
 		<Class>GameObject</Class>
-		<AnimatedTexture><File>elderBosses80x80</File><Index>0x1a</Index></AnimatedTexture>
-		<Detail>2</Detail>
+		<AnimatedTexture><File>elderBosses48x48</File><Index>0x1c</Index></AnimatedTexture>
+		<Detail>1.538</Detail>
 		<Size>100</Size>
 		<Corpse />
 		<NoMiniMap />
@@ -4804,8 +4810,8 @@
 		<Enemy />
 		<TrackLoot />
 		<God />
-		<AnimatedTexture><File>raisedBosses80x80</File><Index>0x1a</Index></AnimatedTexture>
-		<Detail>2</Detail>
+		<AnimatedTexture><File>raisedBosses48x48</File><Index>0x1c</Index></AnimatedTexture>
+		<Detail>1.538</Detail>
 		<Restless/>
 		<Size>120</Size>
 		<MaxHitPoints>200000</MaxHitPoints>
@@ -4814,7 +4820,7 @@
 		<Exp>20000</Exp>
 		<EventChestBoss />
 		<AltTexture id="1">
-			<AnimatedTexture><File>raisedBosses80x80</File><Index>0x1b</Index></AnimatedTexture>
+			<AnimatedTexture><File>raisedBosses48x48</File><Index>0x1d</Index></AnimatedTexture>
 		</AltTexture>
 		<StasisImmune />
 		<StunImmune />
@@ -4911,8 +4917,8 @@
 	<Object type="0x8C4F" id="Elder LH Marble Colossus Remains">
 		<DisplayId>Remains of The Marble Colossus</DisplayId>
 		<Class>GameObject</Class>
-		<AnimatedTexture><File>elderBosses80x80</File><Index>0x1c</Index></AnimatedTexture>
-		<Detail>2.333</Detail>
+		<AnimatedTexture><File>elderBosses48x48</File><Index>0x1e</Index></AnimatedTexture>
+		<Detail>1.786</Detail>
 		<Size>140</Size>
 		<Corpse />
 		<NoMiniMap />
@@ -4924,34 +4930,34 @@
 	<Object type="0x8C50" id="Empowered Elder LH Marble Colossus">
 		<Class>Character</Class>
 		<Enemy />
-		<AnimatedTexture><File>raisedBosses80x80</File><Index>0x1c</Index></AnimatedTexture>
-		<Detail>2.333</Detail>
+		<AnimatedTexture><File>raisedBosses48x48</File><Index>0x1e</Index></AnimatedTexture>
+		<Detail>1.786</Detail>
 		<Portrait>
-			<AnimatedTexture><File>raisedBosses80x80</File><Index>0x1c</Index></AnimatedTexture>
+			<AnimatedTexture><File>raisedBosses48x48</File><Index>0x1e</Index></AnimatedTexture>
 		</Portrait>
 		<AltTexture id="1">
-			<AnimatedTexture><File>raisedBosses80x80</File><Index>0x1d</Index></AnimatedTexture>
+			<AnimatedTexture><File>raisedBosses48x48</File><Index>0x1f</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="2">
-			<AnimatedTexture><File>raisedBosses80x80</File><Index>0x1e</Index></AnimatedTexture>
+			<AnimatedTexture><File>raisedBosses48x48</File><Index>0x20</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="3">
-			<AnimatedTexture><File>raisedBosses80x80</File><Index>0x1f</Index></AnimatedTexture>
+			<AnimatedTexture><File>raisedBosses48x48</File><Index>0x21</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="4">
-			<AnimatedTexture><File>raisedBosses80x80</File><Index>0x20</Index></AnimatedTexture>
+			<AnimatedTexture><File>raisedBosses48x48</File><Index>0x22</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="5">
-			<AnimatedTexture><File>raisedBosses80x80</File><Index>0x21</Index></AnimatedTexture>
+			<AnimatedTexture><File>raisedBosses48x48</File><Index>0x23</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="6">
-			<AnimatedTexture><File>raisedBosses80x80</File><Index>0x22</Index></AnimatedTexture>
+			<AnimatedTexture><File>raisedBosses48x48</File><Index>0x24</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="7">
-			<AnimatedTexture><File>raisedBosses80x80</File><Index>0x23</Index></AnimatedTexture>
+			<AnimatedTexture><File>raisedBosses48x48</File><Index>0x25</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="8">
-			<AnimatedTexture><File>raisedBosses80x80</File><Index>0x24</Index></AnimatedTexture>
+			<AnimatedTexture><File>raisedBosses48x48</File><Index>0x26</Index></AnimatedTexture>
 		</AltTexture>
 		<DisplayId>Empowered Marble Colossus</DisplayId>
 		<Size>168</Size>
@@ -5251,8 +5257,8 @@
 	<Object type="0x8C51" id="Elder LH Malus 2 Remains">
 		<DisplayId>Remains of Malus</DisplayId>
 		<Class>GameObject</Class>
-		<AnimatedTexture><File>elderBosses80x80</File><Index>0x25</Index></AnimatedTexture>
-		<Detail>2</Detail>
+		<AnimatedTexture><File>elderBosses48x48</File><Index>0x27</Index></AnimatedTexture>
+		<Detail>1.538</Detail>
 		<Size>100</Size>
 		<Corpse />
 		<NoMiniMap />
@@ -5268,43 +5274,43 @@
 		<EventChestBoss />
 		<TrackLoot />
 		<Portrait>
-			<AnimatedTexture><File>raisedBosses80x80</File><Index>0x25</Index></AnimatedTexture>
+			<AnimatedTexture><File>raisedBosses48x48</File><Index>0x27</Index></AnimatedTexture>
 		</Portrait>
-		<AnimatedTexture><File>raisedBosses80x80</File><Index>0x25</Index></AnimatedTexture>
-		<Detail>2</Detail>
+		<AnimatedTexture><File>raisedBosses48x48</File><Index>0x27</Index></AnimatedTexture>
+		<Detail>1.538</Detail>
 		<Restless/>
 		<AltTexture id="1">
-			<Texture><File>elderStates80x80</File><Index>0x64</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x61</Index></Texture>
 		</AltTexture>
 		<AltTexture id="2">
-			<AnimatedTexture><File>raisedBosses80x80</File><Index>0x26</Index></AnimatedTexture>
+			<AnimatedTexture><File>raisedBosses48x48</File><Index>0x28</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="3">
-			<AnimatedTexture><File>raisedBosses80x80</File><Index>0x27</Index></AnimatedTexture>
+			<AnimatedTexture><File>raisedBosses48x48</File><Index>0x29</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="4">
-			<AnimatedTexture><File>raisedBosses80x80</File><Index>0x28</Index></AnimatedTexture>
+			<AnimatedTexture><File>raisedBosses48x48</File><Index>0x2a</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="5">
-			<AnimatedTexture><File>raisedBosses80x80</File><Index>0x29</Index></AnimatedTexture>
+			<AnimatedTexture><File>raisedBosses48x48</File><Index>0x2b</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="6">
-			<Texture><File>elderStates80x80</File><Index>0x65</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x62</Index></Texture>
 		</AltTexture>
 		<AltTexture id="7">
-			<Texture><File>elderStates80x80</File><Index>0x66</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x63</Index></Texture>
 		</AltTexture>
 		<AltTexture id="8">
-			<Texture><File>elderStates80x80</File><Index>0x67</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x64</Index></Texture>
 		</AltTexture>
 		<AltTexture id="9">
-			<Texture><File>elderStates80x80</File><Index>0x68</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x65</Index></Texture>
 		</AltTexture>
 		<AltTexture id="10">
-			<Texture><File>elderStates80x80</File><Index>0x69</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x66</Index></Texture>
 		</AltTexture>
 		<AltTexture id="11">
-			<Texture><File>elderStates80x80</File><Index>0x6a</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x67</Index></Texture>
 		</AltTexture>
 		<AltTexture id="12">
 			<Texture><File>invisible</File><Index>0</Index></Texture>
@@ -5474,8 +5480,8 @@
 	<Object type="0x8C53" id="Elder LH Void Entity Remains">
 		<DisplayId>Remains of The Void Entity</DisplayId>
 		<Class>GameObject</Class>
-		<AnimatedTexture><File>elderBosses80x80</File><Index>0x2a</Index></AnimatedTexture>
-		<Detail>3.333</Detail>
+		<AnimatedTexture><File>elderBosses48x48</File><Index>0x2c</Index></AnimatedTexture>
+		<Detail>1.786</Detail>
 		<Size>200</Size>
 		<Corpse />
 		<NoMiniMap />
@@ -5488,97 +5494,97 @@
 		<Class>Character</Class>
 		<Enemy />
 		<Portrait>
-			<AnimatedTexture><File>raisedBosses80x80</File><Index>0x2a</Index></AnimatedTexture>
+			<AnimatedTexture><File>raisedBosses48x48</File><Index>0x2c</Index></AnimatedTexture>
 		</Portrait>
-		<AnimatedTexture><File>raisedBosses80x80</File><Index>0x2a</Index></AnimatedTexture>
-		<Detail>3.333</Detail>
+		<AnimatedTexture><File>raisedBosses48x48</File><Index>0x2c</Index></AnimatedTexture>
+		<Detail>1.786</Detail>
 		<Restless/>
 		<AltTexture id="1">
-			<Texture><File>elderStates80x80</File><Index>0x6b</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x68</Index></Texture>
 		</AltTexture>
 		<AltTexture id="2">
-			<Texture><File>elderStates80x80</File><Index>0x6c</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x69</Index></Texture>
 		</AltTexture>
 		<AltTexture id="3">
-			<Texture><File>elderStates80x80</File><Index>0x6d</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x6a</Index></Texture>
 		</AltTexture>
 		<AltTexture id="4">
-			<Texture><File>elderStates80x80</File><Index>0x6e</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x6b</Index></Texture>
 		</AltTexture>
 		<AltTexture id="5">
-			<Texture><File>elderStates80x80</File><Index>0x6f</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x6c</Index></Texture>
 		</AltTexture>
 		<AltTexture id="6">
-			<Texture><File>elderStates80x80</File><Index>0x70</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x6d</Index></Texture>
 		</AltTexture>
 		<AltTexture id="7">
-			<Texture><File>elderStates80x80</File><Index>0x71</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x6e</Index></Texture>
 		</AltTexture>
 		<AltTexture id="8">
-			<Texture><File>elderStates80x80</File><Index>0x72</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x6f</Index></Texture>
 		</AltTexture>
 		<AltTexture id="9">
-			<Texture><File>elderStates80x80</File><Index>0x73</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x70</Index></Texture>
 		</AltTexture>
 		<AltTexture id="10">
-			<Texture><File>elderStates80x80</File><Index>0x74</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x71</Index></Texture>
 		</AltTexture>
 		<AltTexture id="11">
-			<Texture><File>elderStates80x80</File><Index>0x75</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x72</Index></Texture>
 		</AltTexture>
 		<AltTexture id="12">
-			<Texture><File>elderStates80x80</File><Index>0x76</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x73</Index></Texture>
 		</AltTexture>
 		<AltTexture id="13">
-			<Texture><File>elderStates80x80</File><Index>0x77</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x74</Index></Texture>
 		</AltTexture>
 		<AltTexture id="14">
-			<Texture><File>elderStates80x80</File><Index>0x78</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x75</Index></Texture>
 		</AltTexture>
 		<AltTexture id="15">
-			<Texture><File>elderStates80x80</File><Index>0x79</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x76</Index></Texture>
 		</AltTexture>
 		<AltTexture id="16">
-			<Texture><File>elderStates80x80</File><Index>0x7a</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x77</Index></Texture>
 		</AltTexture>
 		<AltTexture id="17">
-			<Texture><File>elderStates80x80</File><Index>0x7b</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x78</Index></Texture>
 		</AltTexture>
 		<AltTexture id="18">
-			<Texture><File>elderStates80x80</File><Index>0x7c</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x79</Index></Texture>
 		</AltTexture>
 		<AltTexture id="19">
-			<Texture><File>elderStates80x80</File><Index>0x7d</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x7a</Index></Texture>
 		</AltTexture>
 		<AltTexture id="20">
-			<Texture><File>elderStates80x80</File><Index>0x7e</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x7b</Index></Texture>
 		</AltTexture>
 		<AltTexture id="21">
-			<Texture><File>elderStates80x80</File><Index>0x7f</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x7c</Index></Texture>
 		</AltTexture>
 		<AltTexture id="22">
-			<Texture><File>elderStates80x80</File><Index>0x80</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x7d</Index></Texture>
 		</AltTexture>
 		<AltTexture id="23">
-			<Texture><File>elderStates80x80</File><Index>0x81</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x7e</Index></Texture>
 		</AltTexture>
 		<AltTexture id="24">
-			<Texture><File>elderStates80x80</File><Index>0x82</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x7f</Index></Texture>
 		</AltTexture>
 		<AltTexture id="25">
-			<Texture><File>elderStates80x80</File><Index>0x83</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x80</Index></Texture>
 		</AltTexture>
 		<AltTexture id="26">
-			<Texture><File>elderStates80x80</File><Index>0x84</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x81</Index></Texture>
 		</AltTexture>
 		<AltTexture id="27">
-			<Texture><File>elderStates80x80</File><Index>0x85</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x82</Index></Texture>
 		</AltTexture>
 		<AltTexture id="28">
-			<Texture><File>elderStates80x80</File><Index>0x86</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x83</Index></Texture>
 		</AltTexture>
 		<AltTexture id="29">
-			<Texture><File>elderStates80x80</File><Index>0x87</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x84</Index></Texture>
 		</AltTexture>
 		<AltTexture id="30">
 			<Texture><File>invisible</File><Index>0</Index></Texture>
@@ -5874,8 +5880,8 @@
 	<Object type="0x8C62" id="Elder Arena Ghost Bride Remains">
 		<DisplayId>Remains of Ghost Bride</DisplayId>
 		<Class>GameObject</Class>
-		<AnimatedTexture><File>elderBosses80x80</File><Index>0x2b</Index></AnimatedTexture>
-		<Detail>3</Detail>
+		<AnimatedTexture><File>elderBosses48x48</File><Index>0x2d</Index></AnimatedTexture>
+		<Detail>1.786</Detail>
 		<Size>150</Size>
 		<Corpse />
 		<NoMiniMap />
@@ -5889,8 +5895,8 @@
 		<Class>Character</Class>
 		<Group>Hallowrena</Group>
 		<Enemy />
-		<AnimatedTexture><File>raisedBosses80x80</File><Index>0x2b</Index></AnimatedTexture>
-		<Detail>3</Detail>
+		<AnimatedTexture><File>raisedBosses48x48</File><Index>0x2d</Index></AnimatedTexture>
+		<Detail>1.786</Detail>
 		<Restless/>
 		<AltTexture id="1">
 			<Texture><File>invisible</File><Index>0</Index></Texture>
@@ -5980,8 +5986,8 @@
 	<Object type="0x8C64" id="Elder Arena Grave Caretaker Remains">
 		<DisplayId>Remains of Grave Caretaker</DisplayId>
 		<Class>GameObject</Class>
-		<AnimatedTexture><File>elderBosses80x80</File><Index>0x2c</Index></AnimatedTexture>
-		<Detail>3</Detail>
+		<AnimatedTexture><File>elderBosses48x48</File><Index>0x2e</Index></AnimatedTexture>
+		<Detail>1.786</Detail>
 		<Size>150</Size>
 		<Corpse />
 		<NoMiniMap />
@@ -5995,8 +6001,8 @@
 		<Class>Character</Class>
 		<Group>Hallowrena</Group>
 		<Enemy />
-		<AnimatedTexture><File>raisedBosses80x80</File><Index>0x2c</Index></AnimatedTexture>
-		<Detail>3</Detail>
+		<AnimatedTexture><File>raisedBosses48x48</File><Index>0x2e</Index></AnimatedTexture>
+		<Detail>1.786</Detail>
 		<HitSound>monster/archdemon_hit</HitSound>
 		<DeathSound>monster/archdemon_death</DeathSound>
 		<Size>180</Size>
@@ -6079,8 +6085,8 @@
 	<Object type="0x8C66" id="Elder Ghost of Skuld Remains">
 		<DisplayId>Remains of Ghost of Skuld</DisplayId>
 		<Class>GameObject</Class>
-		<AnimatedTexture><File>elderBosses80x80</File><Index>0x2d</Index></AnimatedTexture>
-		<Detail>2.4</Detail>
+		<AnimatedTexture><File>elderBosses48x48</File><Index>0x2f</Index></AnimatedTexture>
+		<Detail>1.786</Detail>
 		<Size>120</Size>
 		<Corpse />
 		<NoMiniMap />
@@ -6095,49 +6101,48 @@
 		<Mid />
 		<Cemetery />
 		<DropLocation>0x511c,0x511d,0x511e,0x511f,0xc6d,0xc6e,0x5344,0x5345</DropLocation>
-		<AnimatedTexture><File>raisedBosses80x80</File><Index>0x2d</Index></AnimatedTexture>
-		<Detail>2.4</Detail>
-		<Restless/>
+		<AnimatedTexture><File>raisedBosses48x48</File><Index>0x2f</Index></AnimatedTexture>
+		<Detail>1.786</Detail>
 		<AltTexture id="1">
-			<AnimatedTexture><File>raisedBosses80x80</File><Index>0x2d</Index></AnimatedTexture>
+			<AnimatedTexture><File>raisedBosses48x48</File><Index>0x2f</Index></AnimatedTexture>
 			<Effect particle="SwirlingMist" cooldown="0.1">XMLEffect</Effect>
 		</AltTexture>
 		<AltTexture id="2">
-			<AnimatedTexture><File>raisedBosses80x80</File><Index>0x2e</Index></AnimatedTexture>
+			<AnimatedTexture><File>raisedBosses48x48</File><Index>0x30</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="3">
-			<AnimatedTexture><File>raisedBosses80x80</File><Index>0x2f</Index></AnimatedTexture>
+			<AnimatedTexture><File>raisedBosses48x48</File><Index>0x31</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="4">
-			<AnimatedTexture><File>raisedBosses80x80</File><Index>0x2f</Index></AnimatedTexture>
+			<AnimatedTexture><File>raisedBosses48x48</File><Index>0x31</Index></AnimatedTexture>
 			<Effect particle="SwirlingMist" cooldown="0.1">XMLEffect</Effect>
 		</AltTexture>
 		<AltTexture id="5">
-			<Texture><File>elderStates80x80</File><Index>0x88</Index></Texture>
+			<AnimatedTexture><File>raisedBosses48x48</File><Index>0x32</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="6">
-			<Texture><File>elderStates80x80</File><Index>0x89</Index></Texture>
+			<AnimatedTexture><File>raisedBosses48x48</File><Index>0x33</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="7">
-			<Texture><File>elderStates80x80</File><Index>0x8a</Index></Texture>
+			<AnimatedTexture><File>raisedBosses48x48</File><Index>0x34</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="8">
-			<Texture><File>elderStates80x80</File><Index>0x8b</Index></Texture>
+			<AnimatedTexture><File>raisedBosses48x48</File><Index>0x35</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="9">
-			<Texture><File>elderStates80x80</File><Index>0x8c</Index></Texture>
+			<AnimatedTexture><File>raisedBosses48x48</File><Index>0x36</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="10">
-			<AnimatedTexture><File>raisedBosses80x80</File><Index>0x30</Index></AnimatedTexture>
+			<AnimatedTexture><File>raisedBosses48x48</File><Index>0x37</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="11">
 			<Texture><File>invisible</File><Index>0</Index></Texture>
 		</AltTexture>
 		<AltTexture id="12">
-			<Texture><File>elderStates80x80</File><Index>0x8d</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x85</Index></Texture>
 		</AltTexture>
 		<AltTexture id="13">
-			<Texture><File>elderStates80x80</File><Index>0x8e</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x86</Index></Texture>
 		</AltTexture>
 		<HitSound>monster/flaming_skulls_hit</HitSound>
 		<DeathSound>monster/flayers_death</DeathSound>
@@ -6261,8 +6266,8 @@
 	<Object type="0x8C69" id="Elder ic Esben the Unwilling Remains">
 		<DisplayId>Remains of Esben the Unwilling</DisplayId>
 		<Class>GameObject</Class>
-		<AnimatedTexture><File>elderBosses80x80</File><Index>0x31</Index></AnimatedTexture>
-		<Detail>3.2</Detail>
+		<AnimatedTexture><File>elderBosses48x48</File><Index>0x38</Index></AnimatedTexture>
+		<Detail>1.786</Detail>
 		<Size>160</Size>
 		<Corpse />
 		<NoMiniMap />
@@ -6275,8 +6280,8 @@
 		<DisplayId>Empowered Esben the Unwilling</DisplayId>
 		<Enemy />
 		<Class>Character</Class>
-		<AnimatedTexture><File>raisedBosses80x80</File><Index>0x31</Index></AnimatedTexture>
-		<Detail>3.2</Detail>
+		<AnimatedTexture><File>raisedBosses48x48</File><Index>0x38</Index></AnimatedTexture>
+		<Detail>1.786</Detail>
 		<Restless/>
 		<HitSound>monster/skeletons_hit</HitSound>
 		<DeathSound>monster/skeletons_death</DeathSound>
@@ -6298,10 +6303,10 @@
 			<Effect particle="SwirlingMist" cooldown="0.6">XMLEffect</Effect>
 		</AltTexture>
 		<AltTexture id="2">
-			<AnimatedTexture><File>raisedBosses80x80</File><Index>0x32</Index></AnimatedTexture>
+			<AnimatedTexture><File>raisedBosses48x48</File><Index>0x39</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="3">
-			<Texture><File>elderStates80x80</File><Index>0x8f</Index></Texture>
+			<Texture><File>elderStates48x48</File><Index>0x87</Index></Texture>
 		</AltTexture>
 		<Projectile id="0">
 			<ObjectId>Raised Shot: Esben's Howl</ObjectId>

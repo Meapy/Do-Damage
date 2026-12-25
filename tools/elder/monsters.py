@@ -88,7 +88,7 @@ def texture_xml(look, where, boss_cells):
     if look[0] == "hidden":
         return "<Texture><File>invisible</File><Index>0</Index></Texture>"
     if look[0] == "boss":       # one of the bosses' states: Malus's dot and slit
-        return bosses.texture_xml(bosses.still(look[1], "#020206"), False, boss_cells)
+        return bosses.texture_xml(bosses.bosses()["Elder LH Malus 2"][1][{"dot": 1, "slit": 6}[look[1]]], False, boss_cells)
     one = []
     for pic in pictures(look):
         sheet, i = where[pic]

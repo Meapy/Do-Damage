@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""The Elder bosses' and their Necromantic forms' looks: draws tools/elder/drawn's painters into
-ElderBosses80x80.png (the living), RaisedBosses80x80.png (a Necromantic Relic's) and ElderStates80x80.png
+"""The Elder bosses' and their Necromantic forms' looks: the bosses' own 16x16 pictures (originals.json says
+which) at twice the detail, with tools/elder/drawn/bosses.py's lights and strikes on them. Draws them into
+ElderBosses48x48.png (the living), RaisedBosses48x48.png (a Necromantic Relic's) and ElderStates48x48.png
 (the still pictures some change to in their fights), and points the bosses' XML at them, in both copies of
 each file.
 
@@ -9,9 +10,10 @@ each file.
 
 tools/make_elder.py and tools/build_resurrection.py call `apply()` when they've written their files, which
 start from the stock looks. A boss's own `Size` is left as it was (its fight sets it, and its shots are drawn
-at it): `Detail` says how many times finer than that size its pictures are, so it stands `Size` / `Detail`
-percent of an 80-pixel picture tall (client-rs, crates/data/src/object.rs)."""
+at it): `Detail` says how many times finer than that size its pictures are (client-rs,
+crates/data/src/object.rs). A boss stands a little taller than it did, a small one more so (`grown`)."""
 import argparse
+import json
 import os
 import re
 import sys
@@ -23,153 +25,128 @@ sys.path.insert(0, os.path.dirname(HERE))
 from PIL import Image  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(HERE))
-IMAGES = os.path.join(ROOT, "client", "src", "kabam", "rotmg", "assets", "custom", "images")
+ASSETS = os.path.join(ROOT, "client", "src")
+IMAGES = os.path.join(ASSETS, "kabam", "rotmg", "assets", "custom", "images")
 XML_DIRS = (os.path.join(ROOT, "source", "Shared", "resources", "xml", "custom"),
             os.path.join(ROOT, "client", "src", "kabam", "rotmg", "assets", "custom", "xmls"))
 FILES = ("DoomedRealms.xml", "ElderObjects.xml", "Resurrection.xml")
-CELL, COLS, STATE_COLS = 80, 3, 20
-SHEETS = {"living": "elderBosses80x80", "raised": "raisedBosses80x80", "states": "elderStates80x80"}
-
+CELL, COLS, STATE_COLS = 48, 6, 40
+SHEETS = {"living": "elderBosses48x48", "raised": "raisedBosses48x48", "states": "elderStates48x48"}
 HIDDEN = ("hidden",)
-
-
-def walk(mod, fn, *args, **kw):
-    """A look that walks and strikes: a row of seven frames."""
-    return ("walk", mod, fn, args, tuple(sorted(kw.items())))
-
-
-def still(mod, fn, *args, **kw):
-    """A look that doesn't move: one cell, painted by tools/elder/looks.py's `draw_still`."""
-    return ("still", mod, fn, args, tuple(sorted(kw.items())))
-
-
-MALUS_FACES = {k: walk("third", "malus", state=k) for k in (2, 3, 4, 5)}
-WORN = (("third", "king"), ("third", "colossus"), ("third", "malus"), ("fourth", "esben"), ("dragons", "feargus"))
-VOID_ALTS = {**{k: still("fourth", "ebb", k) for k in range(1, 6)},
-             **{6 + k: still("worn", m, f) for k, (m, f) in enumerate(WORN)},
-             11: still("slit", "#04021a"), **{12 + k: still("shade", m, f, "#04021a") for k, (m, f) in enumerate(WORN)},
-             17: still("void", "shade", .45),
-             **{18 + k: still("void", "rise", (.2, .36, .5, .68, .84, 1)[k], (.1, .1, .08, .08, .05, .03)[k]) for k in range(6)},
-             **{24 + k: still("void", "rise", (1, .96, .84, .66, .46, .28)[k], (.12, .24, .36, .46, .52, .56)[k]) for k in range(6)},
-             30: HIDDEN}
-WYVERN_ALTS = {9: still("dragons", "light", 0), **{1 + k: still("dragons", "light", k) for k in range(4)},
-               **{5 + k: still("dragons", "gild", (.28, .55, .8, 1.0)[k]) for k in range(4)}}
-SMOKE = {3 + k: still("dragons", "smoke", k) for k in range(5)}
-SLEEP, WAKE = {"lying": "sleep"}, {"lying": "wake"}
-
-
-def dragon(name):
-    return walk("dragons", name)
-
-
-# id: (its look, its AltTextures, how many screen pixels one of its own is at 50 to the tile, the `Size` its
-# fight holds it at when that isn't its own). The raised are the same with `dead`.
-GREAT, MAN = 3.0, 2.5
-BOSSES = {
-    "Elder Dreadstump the Pirate King": (walk("first", "dreadstump"), {}, GREAT),
-    "Elder Arachna the Spider Queen": (walk("first", "arachna"), {}, GREAT),
-    "Elder Mixcoatl the Masked God": (walk("first", "mixcoatl"), {k: walk("first", "mixcoatl", state=2 - k % 2) for k in range(1, 7)}, GREAT),
-    "Elder Stheno the Snake Queen": (walk("first", "stheno"), {}, MAN),
-    "Elder Septavius the Ghost God": (walk("first", "septavius"), {}, MAN),
-    "Elder Limon the Sprite God": (walk("first", "limon"), {}, GREAT),
-    "Elder Archdemon Malphas": (walk("second", "malphas"), {}, GREAT),
-    "Elder Lord Ruthven": (walk("second", "ruthven"), {1: HIDDEN, 2: walk("second", "ruthven", state=2)}, MAN),
-    "Elder Masked Party God": (walk("second", "party_god"), {k: still("second", "party_god", k % 3) for k in (1, 2, 3)}, MAN),
-    "Elder Davy Jones": (walk("second", "davy"), {**{k: walk("second", "davy") for k in (1, 2, 4, 5, 6)}, 3: walk("second", "davy", state=3)}, MAN),
-    "Elder Thessal the Mermaid Goddess": (walk("second", "thessal"), {}, MAN),
-    "Elder Tomb Defender": (walk("second", "tomb_defender"), {}, MAN),
-    "Elder Tomb Support": (walk("second", "tomb_support"), {}, MAN),
-    "Elder Tomb Attacker": (walk("second", "tomb_attacker"), {}, MAN),
-    "Elder NM Green Dragon God": (dragon("limoz"), {1: still("dragons", "limoz", 0, **SLEEP)}, GREAT),
-    "Elder NM Blue Dragon God": (dragon("nikao"), {1: still("dragons", "nikao", 0, **SLEEP)}, GREAT),
-    "Elder NM Red Dragon God": (dragon("pyyr"), {1: still("dragons", "pyyr", 0, **SLEEP)}, GREAT),
-    "Elder NM Black Dragon God": (dragon("feargus"), {1: still("dragons", "feargus", 0, **SLEEP), 2: HIDDEN}, GREAT),
-    "Elder lod Ivory Wyvern": (dragon("wyvern"), WYVERN_ALTS, GREAT),
-    "Elder shtrs Bridge Sentinel": (walk("third", "sentinel"), {1: still("third", "sentinel", 0, state=1), 2: still("third", "sentinel", 0, state=2)}, MAN),
-    "Elder shtrs Twilight Archmage": (still("third", "archmage", 0, state=0), {1: walk("third", "archmage", state=1), 2: walk("third", "archmage", state=2)}, MAN),
-    "Elder shtrs The Forgotten King": (walk("third", "king"), {1: walk("third", "king", state=1)}, MAN),
-    "Elder LH Marble Colossus": (walk("third", "colossus"), {k: walk("third", "colossus", state=k) for k in range(1, 9)}, GREAT),
-    "Elder LH Malus 2": (walk("third", "malus"), {1: still("dot", "#020206"), **MALUS_FACES, 6: still("slit", "#020206"),
-                         **{7 + k: still("shade", "third", "malus", "#020206", state=s) for k, s in enumerate((0, 2, 3, 4, 5))}, 12: HIDDEN}, MAN),
-    "Elder LH Void Entity": (walk("fourth", "void_entity"), VOID_ALTS, GREAT),
-    "Elder Arena Ghost Bride": (walk("fourth", "bride"), {1: HIDDEN}, MAN),
-    "Elder Arena Grave Caretaker": (walk("fourth", "caretaker"), {}, MAN),
-    "Elder Ghost of Skuld": (walk("fourth", "skuld"), {1: walk("fourth", "skuld"), 2: walk("fourth", "skuld", state=2), 3: walk("fourth", "skuld", state=3),
-                             4: walk("fourth", "skuld", state=3), **{5 + k: still("fade", "fourth", "skuld", f) for k, f in enumerate((.06, .2, .4, .62, .84))},
-                             10: walk("fourth", "skuld", state=10), 11: HIDDEN, 12: still("fourth", "skuld", 0, state=12), 13: still("fourth", "skuld", 0, state=13)}, MAN),
-    "Elder ic Esben the Unwilling": (walk("fourth", "esben"), {1: HIDDEN, 2: walk("fourth", "esben", state=2), 3: still("fourth", "esben", 0, state=3)}, MAN),
-}
-# the Draconis hall's own dragons, their statues and doubles, and Malus as he first shows himself
-_LYING = {n: (still("dragons", n, 0, **SLEEP), still("dragons", n, 0, **WAKE)) for n in ("limoz", "nikao", "pyyr", "feargus")}
-OTHERS = {
-    "Elder LOD Limoz the Veridian Dragon": (dragon("limoz"), {1: _LYING["limoz"][0], 2: _LYING["limoz"][1]}, GREAT),
-    "Elder LOD Nikao the Azure Dragon": (dragon("nikao"), {1: _LYING["nikao"][0], 2: _LYING["nikao"][1], 3: HIDDEN,
-                                         **{4 + k: still("sunk", "dragons", "nikao", f) for k, f in enumerate((.2, .45, .7))}}, GREAT),
-    "Elder LOD Pyyr the Crimson Dragon": (dragon("pyyr"), {1: _LYING["pyyr"][0], 2: _LYING["pyyr"][1]}, GREAT),
-    "Elder LOD Feargus the Obsidian Dragon": (dragon("feargus"), {1: _LYING["feargus"][0], 2: HIDDEN, **SMOKE, 8: _LYING["feargus"][1]}, GREAT),
-    "Elder Ivory Wyvern": (dragon("wyvern"), WYVERN_ALTS, GREAT),
-    "Elder LOD Mirror Wyvern": (dragon("wyvern"), {}, GREAT),
-    **{"Elder lod Mirror Wyvern%d" % k: (dragon("wyvern"), {}, GREAT) for k in (1, 2, 3, 4)},
-    **{"Elder LOD Shade of Feargus " + k: (dragon("feargus"), {}, GREAT) for k in ("E", "N", "S", "W", "Ram")},
-    "Elder LH Malus": (walk("third", "malus"), {1: still("dot", "#020206"), 2: still("slit", "#020206"), 3: still("shade", "third", "malus", "#020206", state=0), 4: HIDDEN}, MAN),
-    **{"Elder LH Void Entity " + k: (walk("fourth", "void_entity"), VOID_ALTS, GREAT) for k in "ENSW"},
-    "Elder Green Dragon God": (dragon("limoz"), {1: still("dragons", "limoz", 0, **SLEEP), 3: dragon("limoz")}, GREAT),
-}
-for _n, _p in (("Limoz", "limoz"), ("Nikao", "nikao"), ("Pyyr", "pyyr"), ("Feargus", "feargus")):
-    _asleep, _awake = still("dragons", _p, 0, ivory=True, **SLEEP), still("dragons", _p, 0, ivory=True, **WAKE)
-    _up = walk("dragons", _p, ivory=True)
-    OTHERS["Elder LOD %s Ivory Statue" % _n] = (_asleep, {1: _up}, GREAT)
-    OTHERS["Elder LOD %s Ivory Support Statue" % _n] = (_up, {1: _asleep}, GREAT)
-    OTHERS["Elder LOD %s Statue" % _n] = (_asleep, {1: _awake, 2: _awake}, GREAT)
-
 RAISED = 1.2      # as much bigger as tools/build_resurrection.py makes them
 
+# who paints each (drawn/bosses.py), and who its AltTextures when it isn't the same: a still one is only
+# made finer unless it's named here
+LIGHTS = {**{k: "light" for k in (1, 2, 3, 4, 9)}, **{k: "gilded" for k in (5, 6, 7, 8)}}
+VOID_ALTS = {**{k: "void_still" for k in (*range(1, 11), *range(18, 30))}, **{k: "dark" for k in range(11, 18)}}
+SHADES = {k: "dark" for k in (1, 6, 7, 8, 9, 10, 11)}
+FADING = {k: "skuld_fading" for k in range(5, 10)}
+RAISABLE = {
+    "Elder Dreadstump the Pirate King": ("dreadstump", {}),
+    "Elder Arachna the Spider Queen": ("arachna", {}),
+    "Elder Mixcoatl the Masked God": ("mixcoatl", {}),
+    "Elder Stheno the Snake Queen": ("stheno", {}),
+    "Elder Septavius the Ghost God": ("septavius", {}),
+    "Elder Limon the Sprite God": ("limon", {}),
+    "Elder Archdemon Malphas": ("malphas", {}),
+    "Elder Lord Ruthven": ("ruthven", {}),
+    "Elder Masked Party God": ("party_god", {}),
+    "Elder Davy Jones": ("davy", {}),
+    "Elder Thessal the Mermaid Goddess": ("thessal", {}),
+    "Elder Tomb Defender": ("tomb_defender", {}),
+    "Elder Tomb Support": ("tomb_support", {}),
+    "Elder Tomb Attacker": ("tomb_attacker", {}),
+    "Elder NM Green Dragon God": ("limoz", {}),
+    "Elder NM Blue Dragon God": ("nikao", {}),
+    "Elder NM Red Dragon God": ("pyyr", {}),
+    "Elder NM Black Dragon God": ("feargus", {}),
+    "Elder lod Ivory Wyvern": ("wyvern", LIGHTS),
+    "Elder shtrs Bridge Sentinel": ("sentinel", {1: "sentinel", 2: "sentinel"}),
+    "Elder shtrs Twilight Archmage": ("archmage", {}),
+    "Elder shtrs The Forgotten King": ("king", {}),
+    "Elder LH Marble Colossus": ("colossus", {}),
+    "Elder LH Malus 2": ("malus", SHADES),
+    "Elder LH Void Entity": ("void_entity", VOID_ALTS),
+    "Elder Arena Ghost Bride": ("bride", {}),
+    "Elder Arena Grave Caretaker": ("caretaker", {}),
+    "Elder Ghost of Skuld": ("skuld", {**FADING, 12: "skuld", 13: "skuld"}),
+    "Elder ic Esben the Unwilling": ("esben", {3: "light"}),
+}
+# the Draconis hall's own dragons, their statues and doubles, Malus as he first shows himself, and what else
+# wears a boss's pictures
+OTHERS = {
+    "Elder LOD Limoz the Veridian Dragon": ("limoz_hall", {}),
+    "Elder LOD Nikao the Azure Dragon": ("nikao_hall", {}),
+    "Elder LOD Pyyr the Crimson Dragon": ("pyyr_hall", {}),
+    "Elder LOD Feargus the Obsidian Dragon": ("feargus_hall", {k: "smoke" for k in range(3, 8)}),
+    "Elder Ivory Wyvern": ("wyvern", LIGHTS),
+    "Elder LOD Mirror Wyvern": ("wyvern", {}),
+    **{"Elder lod Mirror Wyvern%d" % k: ("mirror", {}) for k in (1, 2, 3, 4)},
+    **{"Elder LOD Shade of Feargus " + k: ("feargus_hall", {}) for k in ("E", "N", "S", "W", "Ram")},
+    "Elder LH Malus": ("malus", {k: "dark" for k in (1, 2, 3)}),
+    **{"Elder LH Void Entity " + k: ("void_entity", VOID_ALTS) for k in "ENSW"},
+    "Elder Green Dragon God": ("serpent", {}),
+    **{"Elder LOD %s %s" % (n, k): ("statue", {}) for n in ("Limoz", "Nikao", "Pyyr", "Feargus") for k in ("Ivory Statue", "Ivory Support Statue", "Statue")},
+    "Elder Thessal the Mermaid Goddess Wounded": ("thessal", {}),
+    **{"Elder Area %d Controller" % k: ("skuld", {3: "skuld", 4: "skuld"}) for k in (1, 2, 3, 4)},
+    **{"Elder Tomb %s Statue" % k: ("idol", {}) for k in ("Defender", "Support", "Attacker")},
+    "Elder shtrs The Cursed Crown": ("cursed_crown", {6: "king"}),
+}
+# those that never stand quite still: they float, burn or beat their wings
+RESTLESS = {n for n in (*RAISABLE, *OTHERS) if not re.search(
+    "Dreadstump|Mixcoatl|Ruthven|Defender|Attacker|Colossus|Caretaker|Skuld|Davy|Statue|Controller", n)}
 
-def painter(mod, fn):
-    import importlib
-    return getattr(importlib.import_module("elder.drawn." + mod), fn)
+
+def bosses():
+    """{id: (its look, {its AltTextures})}: a look is what kind of picture it is, the sheet and the index it's
+    in, its painter and the AltTexture that's drawn for."""
+    with open(os.path.join(HERE, "originals.json"), encoding="utf-8") as f:
+        originals = json.load(f)
+    out = {}
+    for name, (by, others) in {**RAISABLE, **OTHERS}.items():
+        first = {}
+
+        def look(spec, alt):
+            if spec is None:
+                return HIDDEN
+            kind, sheet, index = spec
+            who = others.get(alt, by if kind == "walk" else "plain" if alt else by)
+            return first.setdefault((sheet, index), (kind, sheet, index, who, alt))
+        out[name] = (look(originals[name]["look"], 0), {int(k): look(v, int(k)) for k, v in originals[name]["alts"].items()})
+    return out
 
 
-def draw_walk(mod, fn, args, kw, dead):
-    from realm2.drawn import strip
-    f = painter(mod, fn)
-    size, img = strip(lambda p: f(p, dead, *args, **kw))
-    assert size == CELL, fn
-    return img
+def grown(own):
+    """How many of the screen's pixels one of a boss's own was across, and is now."""
+    return own if own > 13 else max(min(own * 1.12, 14), 6.5)
 
 
-def draw_still(mod, fn, args, kw, dead):
-    from elder.drawn import dragons, fourth, third
-    black = "#05070b" if dead else None
-    if mod == "slit":
-        return third.slit(black or fn)
-    if mod == "dot":
-        return third.slit(black or fn, 3)
-    if mod == "worn":
-        return fourth.worn(painter(fn, args[0])(0, dead), dead)
-    if mod == "shade":
-        return third.flat(painter(fn, args[0])(0, dead, **kw), black or args[1])
-    if mod == "sunk":
-        return dragons.sunk(painter(fn, args[0])(0, dead), args[1])
-    if mod == "fade":
-        return fourth.eaten(painter(fn, args[0])(0, dead), args[1])
-    if mod == "void":
-        body = fourth.void_entity(0, dead)
-        if fn == "shade":
-            return third.flat(fourth.eaten(body, args[0], 1), black or "#04021a")
-        return fourth.eaten(fourth.risen(body, args[0]), args[1], 2)
-    if fn == "gild":
-        return dragons.wyvern(0, dead, args[0])
-    if fn in ("light", "smoke"):
-        return painter(mod, fn)(args[0], dead)
-    if fn == "ebb":
-        return fourth.ebb(args[0], dead)
-    return painter(mod, fn)(args[0], dead, **kw)
+def sheets():
+    """Every sheet of pictures by its name: {name: (file, width, height)} of a row or a cell."""
+    with open(os.path.join(ROOT, "client-rs", "assets", "manifest.json"), encoding="utf-8") as f:
+        m = json.load(f)
+    return {**{s["name"]: (s["file"], s["w"], s["h"]) for s in m["image_sets"]},
+            **{s["name"]: (s["file"], s["sheet_w"], s["sheet_h"]) for s in m["animated_chars"]}}
 
 
 def paint(job):
-    (kind, mod, fn, args, kw), dead = job
-    return (draw_walk if kind == "walk" else draw_still)(mod, fn, args, dict(kw), dead)
+    """A look's row of seven cells, or its one."""
+    from elder.drawn import bosses as painters
+    from elder.drawn import lift
+    ((kind, sheet, index, who, alt), dead) = job
+    name, w, h = sheets()[sheet]
+    with Image.open(os.path.join(ASSETS, *name.split("/"))) as im:
+        im = im.convert("RGBA")
+        cols = im.width // w
+        own = im.crop((index % cols * w, index // cols * h, index % cols * w + w, index // cols * h + h))
+    frames = []
+    for p, src in enumerate(lift.poses(own) if kind == "walk" else [own]):
+        f = lift.Frame(src, p, dead, alt, who == "dark")
+        getattr(painters, who)(f)
+        if dead and who not in ("dark", "void_still", "light", "skuld_fading"):
+            f.cracks(5, seed=len(who))
+        frames.append(f.done())
+    return lift.row(frames) if kind == "walk" else frames[0]
 
 
 def cells():
@@ -183,10 +160,12 @@ def cells():
         where[look, dead] = (sheet, len(order[sheet]))
         order[sheet].append((look, dead))
     for dead in (False, True):
-        for boss in list(BOSSES.values()) + ([] if dead else list(OTHERS.values())):
-            place(boss[0], dead)
-            for k in sorted(boss[1]):
-                place(boss[1][k], dead)
+        for name, (look, alts) in bosses().items():
+            if dead and name not in RAISABLE:
+                continue
+            place(look, dead)
+            for k in sorted(alts):
+                place(alts[k], dead)
     return where, order
 
 
@@ -212,20 +191,16 @@ def texture_xml(look, dead, where):
     return "<%s><File>%s</File><Index>0x%02x</Index></%s>" % (tag, SHEETS[sheet], i, tag)
 
 
-def detail(size, px):
-    """How many times finer, for a picture's pixel to be `px` of the screen's at that size (5 to one of a
-    size of 100's)."""
-    return "%g" % round(size * 5 / 100 / px, 3)
+def detail(size, dead=False):
+    """How many times finer than its size counts on: its pictures are twice as fine, and stand `grown`."""
+    own = size * 5 / 100 / (RAISED if dead else 1)
+    return "%g" % round(2 * own / grown(own), 3)
 
 
 ART = r"<(?P<art>AnimatedTexture|Texture|RandomTexture)>.*?</(?P=art)>"
-RESTLESS = {"Elder Mixcoatl the Masked God", "Elder Septavius the Ghost God", "Elder Limon the Sprite God", "Elder Archdemon Malphas",
-            "Elder Davy Jones", "Elder Thessal the Mermaid Goddess", "Elder shtrs Twilight Archmage", "Elder LH Malus 2", "Elder LH Malus",
-            "Elder LH Void Entity", *("Elder LH Void Entity " + k for k in "ENSW"), "Elder Arena Ghost Bride", "Elder Ghost of Skuld", "Elder Masked Party God", "Elder Tomb Support",
-            "Elder shtrs The Forgotten King", "Elder ic Esben the Unwilling"}
 
 
-def patch(block, look, alts, dead, px, where, restless):
+def patch(block, look, alts, dead, where, restless):
     """An object's XML with its pictures changed: everything else stays as it's written."""
     kept = {}
 
@@ -245,7 +220,7 @@ def patch(block, look, alts, dead, px, where, restless):
     size = int(re.search(r"<Size>(\d+)</Size>", re.sub(r"<Projectile\b.*?</Projectile>", "", block, flags=re.S)).group(1))
     m = re.search(r"([ \t]*)" + ART, block, flags=re.S)
     nl = "\r\n" if "\r\n" in block else "\n"
-    extra = nl + m.group(1) + "<Detail>%s</Detail>" % detail(size, px) + ((nl + m.group(1) + "<Restless/>") if restless else "")
+    extra = nl + m.group(1) + "<Detail>%s</Detail>" % detail(size, dead) + ((nl + m.group(1) + "<Restless/>") if restless else "")
     block = block[:m.start()] + m.group(1) + texture_xml(look, dead, where) + extra + block[m.end():]
     for k, v in kept.items():
         block = block.replace(k, v)
@@ -253,14 +228,13 @@ def patch(block, look, alts, dead, px, where, restless):
 
 
 def wanted():
-    """{object id: (look, alts, dead, px, restless)}."""
+    """{object id: (look, alts, dead, restless)}."""
     out = {}
-    for boss, (look, alts, px) in BOSSES.items():
-        out[boss] = (look, alts, False, px, boss in RESTLESS)
-        out["Empowered " + boss] = (look, alts, True, px * RAISED, boss in RESTLESS)
-        out[boss + " Remains"] = (walk("third", "archmage", state=1) if "Archmage" in boss else look, {}, False, px, False)
-    for boss, (look, alts, px) in OTHERS.items():
-        out[boss] = (look, alts, False, px, boss in RESTLESS)
+    for name, (look, alts) in bosses().items():
+        out[name] = (look, alts, False, name in RESTLESS)
+        if name in RAISABLE:
+            out["Empowered " + name] = (look, alts, True, name in RESTLESS)
+            out[name + " Remains"] = (alts[1] if "Archmage" in name else look, {}, False, False)
     return out
 
 
@@ -280,8 +254,8 @@ def apply(files=FILES):
                 if not spec:
                     return m.group(0)
                 seen.add(m.group(2))
-                look, alts, dead, px, restless = spec
-                return patch(m.group(0), look, alts, dead, px, where, restless)
+                look, alts, dead, restless = spec
+                return patch(m.group(0), look, alts, dead, where, restless)
             new = re.sub(r'<Object type="(\w+)" id="([^"]+)"[^>]*>.*?</Object>', one, text, flags=re.S)
             if new != text:
                 with open(path, "w", encoding="utf-8", newline="") as f:

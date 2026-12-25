@@ -2,12 +2,12 @@
 everything in them but their bosses."""
 import math
 
-from .fourth import CORE, VOID
+from .colours import CORE, CULT, CULTRED, DUSK, INLAY, KINGROBE, MARBLE, SENT, STATUE, VOID
+from . import mob
 from .mob import *  # noqa: F401,F403
 from .mob import along, Looks, Man, S, W
 from .mobs2 import CAPER, MIST, SCORCH, crown, epaul, fiendface, helm, horns
 from .mobs4 import RIME, WOLF
-from .third import CULT, CULTRED, DUSK, INLAY, KINGROBE, MARBLE, SENT, STATUE
 
 LOOKS = Looks()
 
@@ -628,8 +628,7 @@ def leader(p, kind):
 
 @large
 def leader_shade(p, kind):
-    from .third import flat
-    return flat(leader(p, kind), "#020206")
+    return mob.flat(leader(p, kind), "#020206")
 
 
 def cultist(p, colour):
