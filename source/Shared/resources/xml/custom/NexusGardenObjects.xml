@@ -25,6 +25,16 @@
 		<Static />
 		<OccupySquare />
 		<EnemyOccupySquare />
+		<Model>NG Sakura Tree 1</Model>
+		<Model>NG Sakura Tree 2</Model>
+		<ModelTexture>
+			<File>nexusGardenModels128x128</File>
+			<Index>0x0e</Index>
+		</ModelTexture>
+		<ModelTurns>8</ModelTurns>
+		<ModelContrast>0.2</ModelContrast>
+		<ModelShadow>0.16</ModelShadow>
+		<ModelDepthSort />
 	</Object>
 	<Object type="0x9A01" id="NG Weeping Sakura">
 		<Class>GameObject</Class>
@@ -47,6 +57,16 @@
 		<Static />
 		<OccupySquare />
 		<EnemyOccupySquare />
+		<Model>NG Weeping Sakura 1</Model>
+		<Model>NG Weeping Sakura 2</Model>
+		<ModelTexture>
+			<File>nexusGardenModels128x128</File>
+			<Index>0x0f</Index>
+		</ModelTexture>
+		<ModelTurns>8</ModelTurns>
+		<ModelContrast>0.2</ModelContrast>
+		<ModelShadow>0.16</ModelShadow>
+		<ModelDepthSort />
 	</Object>
 	<Object type="0x9A02" id="NG Black Pine">
 		<Class>GameObject</Class>
@@ -65,6 +85,16 @@
 		<Static />
 		<OccupySquare />
 		<EnemyOccupySquare />
+		<Model>NG Black Pine 1</Model>
+		<Model>NG Black Pine 2</Model>
+		<ModelTexture>
+			<File>nexusGardenModels128x128</File>
+			<Index>0x10</Index>
+		</ModelTexture>
+		<ModelTurns>2</ModelTurns>
+		<ModelContrast>0.35</ModelContrast>
+		<ModelShadow>0.16</ModelShadow>
+		<ModelDepthSort />
 	</Object>
 	<Object type="0x9A03" id="NG Maple">
 		<Class>GameObject</Class>
@@ -83,6 +113,16 @@
 		<Static />
 		<OccupySquare />
 		<EnemyOccupySquare />
+		<Model>NG Maple 1</Model>
+		<Model>NG Maple 2</Model>
+		<ModelTexture>
+			<File>nexusGardenModels128x128</File>
+			<Index>0x11</Index>
+		</ModelTexture>
+		<ModelTurns>8</ModelTurns>
+		<ModelContrast>0.25</ModelContrast>
+		<ModelShadow>0.16</ModelShadow>
+		<ModelDepthSort />
 	</Object>
 	<Object type="0x9A04" id="NG Great Sakura">
 		<Class>GameObject</Class>
@@ -95,6 +135,15 @@
 		<Static />
 		<OccupySquare />
 		<EnemyOccupySquare />
+		<Model>NG Great Sakura</Model>
+		<ModelTexture>
+			<File>nexusGardenModels128x128</File>
+			<Index>0x12</Index>
+		</ModelTexture>
+		<ModelTurns>8</ModelTurns>
+		<ModelContrast>0.2</ModelContrast>
+		<ModelShadow>0.16</ModelShadow>
+		<ModelDepthSort />
 	</Object>
 	<Object type="0x9A05" id="NG Young Sakura">
 		<Class>GameObject</Class>
@@ -116,6 +165,16 @@
 		<Static />
 		<OccupySquare />
 		<EnemyOccupySquare />
+		<Model>NG Young Sakura 1</Model>
+		<Model>NG Young Sakura 2</Model>
+		<ModelTexture>
+			<File>nexusGardenModels128x128</File>
+			<Index>0x13</Index>
+		</ModelTexture>
+		<ModelTurns>8</ModelTurns>
+		<ModelContrast>0.2</ModelContrast>
+		<ModelShadow>0.16</ModelShadow>
+		<ModelDepthSort />
 	</Object>
 	<Object type="0x9A06" id="NG Stone Lantern">
 		<Class>GameObject</Class>
@@ -141,6 +200,18 @@
 		<Static />
 		<OccupySquare />
 		<EnemyOccupySquare />
+		<Model>NG Stone Lantern</Model>
+		<ModelTexture time="0.6">
+			<File>nexusGardenModels128x128</File>
+			<Index>0x14</Index>
+		</ModelTexture>
+		<ModelTexture time="0.2">
+			<File>nexusGardenModels128x128</File>
+			<Index>0x15</Index>
+		</ModelTexture>
+		<ModelContrast>0.45</ModelContrast>
+		<ModelShadow>0.16</ModelShadow>
+		<ModelDepthSort />
 	</Object>
 	<Object type="0x9A07" id="NG Paper Lantern">
 		<Class>GameObject</Class>
@@ -166,6 +237,18 @@
 		<Static />
 		<OccupySquare />
 		<EnemyOccupySquare />
+		<Model>NG Paper Lantern</Model>
+		<ModelTexture time="0.7">
+			<File>nexusGardenModels128x128</File>
+			<Index>0x16</Index>
+		</ModelTexture>
+		<ModelTexture time="0.15">
+			<File>nexusGardenModels128x128</File>
+			<Index>0x17</Index>
+		</ModelTexture>
+		<ModelContrast>0.45</ModelContrast>
+		<ModelShadow>0.16</ModelShadow>
+		<ModelDepthSort />
 	</Object>
 	<Object type="0x9A57" id="NG Paper Lantern L">
 		<DisplayId>Paper Lantern</DisplayId>
@@ -192,6 +275,18 @@
 		<Static />
 		<OccupySquare />
 		<EnemyOccupySquare />
+		<Model>NG Paper Lantern L</Model>
+		<ModelTexture time="0.7">
+			<File>nexusGardenModels128x128</File>
+			<Index>0x18</Index>
+		</ModelTexture>
+		<ModelTexture time="0.15">
+			<File>nexusGardenModels128x128</File>
+			<Index>0x19</Index>
+		</ModelTexture>
+		<ModelContrast>0.45</ModelContrast>
+		<ModelShadow>0.16</ModelShadow>
+		<ModelDepthSort />
 	</Object>
 	<Object type="0x9A08" id="NG Bamboo">
 		<Class>GameObject</Class>
@@ -213,6 +308,16 @@
 		<Static />
 		<OccupySquare />
 		<EnemyOccupySquare />
+		<Model>NG Bamboo 1</Model>
+		<Model>NG Bamboo 2</Model>
+		<ModelTexture>
+			<File>nexusGardenModels128x128</File>
+			<Index>0x1a</Index>
+		</ModelTexture>
+		<ModelTurns>4</ModelTurns>
+		<ModelContrast>0.2</ModelContrast>
+		<ModelShadow>0.16</ModelShadow>
+		<ModelDepthSort />
 	</Object>
 	<Object type="0x9A09" id="NG Azalea">
 		<Class>GameObject</Class>
@@ -234,6 +339,16 @@
 		<Static />
 		<OccupySquare />
 		<EnemyOccupySquare />
+		<Model>NG Azalea 1</Model>
+		<Model>NG Azalea 2</Model>
+		<ModelTexture>
+			<File>nexusGardenModels128x128</File>
+			<Index>0x1b</Index>
+		</ModelTexture>
+		<ModelTurns>8</ModelTurns>
+		<ModelContrast>0.3</ModelContrast>
+		<ModelShadow>0.16</ModelShadow>
+		<ModelDepthSort />
 	</Object>
 	<Object type="0x9A0A" id="NG Boulder">
 		<Class>GameObject</Class>
@@ -255,6 +370,16 @@
 		<Static />
 		<OccupySquare />
 		<EnemyOccupySquare />
+		<Model>NG Boulder 1</Model>
+		<Model>NG Boulder 2</Model>
+		<ModelTexture>
+			<File>nexusGardenModels128x128</File>
+			<Index>0x1c</Index>
+		</ModelTexture>
+		<ModelTurns>8</ModelTurns>
+		<ModelContrast>0.45</ModelContrast>
+		<ModelShadow>0.16</ModelShadow>
+		<ModelDepthSort />
 	</Object>
 	<Object type="0x9A0B" id="NG Garden Basin">
 		<Class>GameObject</Class>
@@ -286,6 +411,22 @@
 		<Static />
 		<OccupySquare />
 		<EnemyOccupySquare />
+		<Model>NG Garden Basin</Model>
+		<ModelTexture time="0.35">
+			<File>nexusGardenModels128x128</File>
+			<Index>0x1d</Index>
+		</ModelTexture>
+		<ModelTexture time="0.35">
+			<File>nexusGardenModels128x128</File>
+			<Index>0x1e</Index>
+		</ModelTexture>
+		<ModelTexture time="0.35">
+			<File>nexusGardenModels128x128</File>
+			<Index>0x1f</Index>
+		</ModelTexture>
+		<ModelContrast>0.45</ModelContrast>
+		<ModelShadow>0.16</ModelShadow>
+		<ModelDepthSort />
 	</Object>
 	<Object type="0x9A0C" id="NG Bench">
 		<Class>GameObject</Class>
@@ -297,6 +438,14 @@
 		<Static />
 		<OccupySquare />
 		<EnemyOccupySquare />
+		<Model>NG Bench</Model>
+		<ModelTexture>
+			<File>nexusGardenModels128x128</File>
+			<Index>0x20</Index>
+		</ModelTexture>
+		<ModelContrast>0.45</ModelContrast>
+		<ModelShadow>0.16</ModelShadow>
+		<ModelDepthSort />
 	</Object>
 	<Object type="0x9A0D" id="NG Well">
 		<Class>GameObject</Class>
@@ -352,6 +501,14 @@
 		<Static />
 		<OccupySquare />
 		<EnemyOccupySquare />
+		<Model>NG Wayside Shrine</Model>
+		<ModelTexture>
+			<File>nexusGardenModels128x128</File>
+			<Index>0x21</Index>
+		</ModelTexture>
+		<ModelContrast>0.45</ModelContrast>
+		<ModelShadow>0.16</ModelShadow>
+		<ModelDepthSort />
 	</Object>
 	<Object type="0x9A12" id="NG Memorial Stone">
 		<Class>GameObject</Class>
@@ -589,6 +746,14 @@
 		<Static />
 		<OccupySquare />
 		<EnemyOccupySquare />
+		<Model>NG Elder Sakura</Model>
+		<ModelTexture>
+			<File>nexusGardenModels128x128</File>
+			<Index>0x22</Index>
+		</ModelTexture>
+		<ModelContrast>0.12</ModelContrast>
+		<ModelShadow>0.2</ModelShadow>
+		<ModelDepthSort />
 	</Object>
 	<Object type="0x9A41" id="NG Samurai Statue">
 		<Class>GameObject</Class>
@@ -601,6 +766,14 @@
 		<Static />
 		<OccupySquare />
 		<EnemyOccupySquare />
+		<Model>NG Samurai Statue</Model>
+		<ModelTexture>
+			<File>nexusGardenModels128x128</File>
+			<Index>0x23</Index>
+		</ModelTexture>
+		<ModelContrast>0.45</ModelContrast>
+		<ModelShadow>0.2</ModelShadow>
+		<ModelDepthSort />
 	</Object>
 	<Object type="0x9A42" id="NG Nobori Red">
 		<Class>GameObject</Class>
@@ -627,6 +800,18 @@
 		<Static />
 		<OccupySquare />
 		<EnemyOccupySquare />
+		<Model>NG Nobori Red</Model>
+		<ModelTexture time="0.5">
+			<File>nexusGardenModels128x128</File>
+			<Index>0x24</Index>
+		</ModelTexture>
+		<ModelTexture time="0.5">
+			<File>nexusGardenModels128x128</File>
+			<Index>0x25</Index>
+		</ModelTexture>
+		<ModelContrast>0.2</ModelContrast>
+		<ModelShadow>0.16</ModelShadow>
+		<ModelDepthSort />
 	</Object>
 	<Object type="0x9A43" id="NG Nobori Indigo">
 		<Class>GameObject</Class>
@@ -653,6 +838,18 @@
 		<Static />
 		<OccupySquare />
 		<EnemyOccupySquare />
+		<Model>NG Nobori Indigo</Model>
+		<ModelTexture time="0.55">
+			<File>nexusGardenModels128x128</File>
+			<Index>0x26</Index>
+		</ModelTexture>
+		<ModelTexture time="0.55">
+			<File>nexusGardenModels128x128</File>
+			<Index>0x27</Index>
+		</ModelTexture>
+		<ModelContrast>0.2</ModelContrast>
+		<ModelShadow>0.16</ModelShadow>
+		<ModelDepthSort />
 	</Object>
 	<Object type="0x9A44" id="NG Weapon Rack">
 		<Class>GameObject</Class>
@@ -664,6 +861,14 @@
 		<Static />
 		<OccupySquare />
 		<EnemyOccupySquare />
+		<Model>NG Weapon Rack</Model>
+		<ModelTexture>
+			<File>nexusGardenModels128x128</File>
+			<Index>0x28</Index>
+		</ModelTexture>
+		<ModelContrast>0.45</ModelContrast>
+		<ModelShadow>0.16</ModelShadow>
+		<ModelDepthSort />
 	</Object>
 	<Object type="0x9A45" id="NG Straw Dummy">
 		<Class>GameObject</Class>
@@ -675,6 +880,14 @@
 		<Static />
 		<OccupySquare />
 		<EnemyOccupySquare />
+		<Model>NG Straw Dummy</Model>
+		<ModelTexture>
+			<File>nexusGardenModels128x128</File>
+			<Index>0x29</Index>
+		</ModelTexture>
+		<ModelContrast>0.45</ModelContrast>
+		<ModelShadow>0.16</ModelShadow>
+		<ModelDepthSort />
 	</Object>
 	<Object type="0x9A46" id="NG Taiko">
 		<Class>GameObject</Class>
@@ -686,6 +899,14 @@
 		<Static />
 		<OccupySquare />
 		<EnemyOccupySquare />
+		<Model>NG Taiko</Model>
+		<ModelTexture>
+			<File>nexusGardenModels128x128</File>
+			<Index>0x2a</Index>
+		</ModelTexture>
+		<ModelContrast>0.45</ModelContrast>
+		<ModelShadow>0.16</ModelShadow>
+		<ModelDepthSort />
 	</Object>
 	<Object type="0x9A49" id="NG Guild Register">
 		<DisplayId>Guild Register</DisplayId>
@@ -700,6 +921,14 @@
 		<Static />
 		<OccupySquare />
 		<EnemyOccupySquare />
+		<Model>NG Guild Register</Model>
+		<ModelTexture>
+			<File>nexusGardenModels128x128</File>
+			<Index>0x2b</Index>
+		</ModelTexture>
+		<ModelContrast>0.45</ModelContrast>
+		<ModelShadow>0.16</ModelShadow>
+		<ModelDepthSort />
 	</Object>
 	<Object type="0x9A58" id="NG Guild Board">
 		<DisplayId>Guild Board</DisplayId>
@@ -713,6 +942,14 @@
 		<Static />
 		<OccupySquare />
 		<EnemyOccupySquare />
+		<Model>NG Guild Board</Model>
+		<ModelTexture>
+			<File>nexusGardenModels128x128</File>
+			<Index>0x2c</Index>
+		</ModelTexture>
+		<ModelContrast>0.45</ModelContrast>
+		<ModelShadow>0.16</ModelShadow>
+		<ModelDepthSort />
 	</Object>
 	<Object type="0x9A33" id="NG Chimney Smoke">
 		<Class>GameObject</Class>
@@ -795,6 +1032,14 @@
 		<Static />
 		<OccupySquare />
 		<EnemyOccupySquare />
+		<Model>NG Anvil</Model>
+		<ModelTexture>
+			<File>nexusGardenModels128x128</File>
+			<Index>0x2d</Index>
+		</ModelTexture>
+		<ModelContrast>0.45</ModelContrast>
+		<ModelShadow>0.16</ModelShadow>
+		<ModelDepthSort />
 	</Object>
 	<Object type="0x9A36" id="NG Armoire">
 		<DisplayId>Armoire</DisplayId>
@@ -807,6 +1052,14 @@
 		<Static />
 		<OccupySquare />
 		<EnemyOccupySquare />
+		<Model>NG Armoire</Model>
+		<ModelTexture>
+			<File>nexusGardenModels128x128</File>
+			<Index>0x2e</Index>
+		</ModelTexture>
+		<ModelContrast>0.45</ModelContrast>
+		<ModelShadow>0.16</ModelShadow>
+		<ModelDepthSort />
 	</Object>
 	<Object type="0x9A47" id="NG Divine Forge">
 		<DisplayId>Divine Forge</DisplayId>

@@ -41,6 +41,9 @@ details). Add to a group's line when a change adds to it, rather than adding ano
 - **Frostfall's skins remade:** the Frostcrown Archmage, the Winterguard and the Aurora Ranger are drawn anew, each still its class at a glance: a crown of ice shards and a snowflake staff, horns of ice and a sword hewn from a glacier, a fox's ears and a tail of northern lights. They walk, wind up and strike in every direction, each in a way of its own.
 - **Auras and skin effects in finer light:** all six auras and the effects of the season skins are redrawn, with snowflakes, standing crystals, real flames and stars that pass behind you and in front. The Phoenix Reborn has new wings.
 
+### The Nexus
+- **The gardens stand up in 3D:** every tree, bush, rock and lantern, the Elder Sakura over the realm portal, the banners, statue, drums and shrines, the Armoire and the Guild Register are solid now and turn with your camera, no two trees in a grove quite alike. So is everything in the snow: the firs and their lights, the presents, snowmen, holly and candy canes. The guild halls and vaults they stand in change with them.
+
 ### Your vault
 - **Key & Pet Storage takes more:** Vials of Pure Darkness, Oryx's incantations (the Inferno's and Elysium's among them) and the Sword, Shield and Helmet Runes now go in with your keys.
 

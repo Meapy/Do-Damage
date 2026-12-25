@@ -4258,6 +4258,302 @@
    "file": "kabam/rotmg/assets/prod/objects/oryxDoor.dat"
   },
   {
+   "name": "NX Fir 1",
+   "file": "kabam/rotmg/assets/custom/objects/nexusSceneryNXFir1.obj"
+  },
+  {
+   "name": "NX Fir 2",
+   "file": "kabam/rotmg/assets/custom/objects/nexusSceneryNXFir2.obj"
+  },
+  {
+   "name": "NX Lit Fir 1",
+   "file": "kabam/rotmg/assets/custom/objects/nexusSceneryNXLitFir1.obj"
+  },
+  {
+   "name": "NX Lit Fir 2",
+   "file": "kabam/rotmg/assets/custom/objects/nexusSceneryNXLitFir2.obj"
+  },
+  {
+   "name": "NX Lit Fir B 1",
+   "file": "kabam/rotmg/assets/custom/objects/nexusSceneryNXLitFirB1.obj"
+  },
+  {
+   "name": "NX Lit Fir B 2",
+   "file": "kabam/rotmg/assets/custom/objects/nexusSceneryNXLitFirB2.obj"
+  },
+  {
+   "name": "NX Young Fir 1",
+   "file": "kabam/rotmg/assets/custom/objects/nexusSceneryNXYoungFir1.obj"
+  },
+  {
+   "name": "NX Young Fir 2",
+   "file": "kabam/rotmg/assets/custom/objects/nexusSceneryNXYoungFir2.obj"
+  },
+  {
+   "name": "NX Grand Fir",
+   "file": "kabam/rotmg/assets/custom/objects/nexusSceneryNXGrandFir.obj"
+  },
+  {
+   "name": "NX Present",
+   "file": "kabam/rotmg/assets/custom/objects/nexusSceneryNXPresent.obj"
+  },
+  {
+   "name": "NX Present Pile",
+   "file": "kabam/rotmg/assets/custom/objects/nexusSceneryNXPresentPile.obj"
+  },
+  {
+   "name": "NX Snowman 1",
+   "file": "kabam/rotmg/assets/custom/objects/nexusSceneryNXSnowman1.obj"
+  },
+  {
+   "name": "NX Snowman 2",
+   "file": "kabam/rotmg/assets/custom/objects/nexusSceneryNXSnowman2.obj"
+  },
+  {
+   "name": "NX Candy Cane",
+   "file": "kabam/rotmg/assets/custom/objects/nexusSceneryNXCandyCane.obj"
+  },
+  {
+   "name": "NX Holly 1",
+   "file": "kabam/rotmg/assets/custom/objects/nexusSceneryNXHolly1.obj"
+  },
+  {
+   "name": "NX Holly 2",
+   "file": "kabam/rotmg/assets/custom/objects/nexusSceneryNXHolly2.obj"
+  },
+  {
+   "name": "NX Snow Drift 1",
+   "file": "kabam/rotmg/assets/custom/objects/nexusSceneryNXSnowDrift1.obj"
+  },
+  {
+   "name": "NX Snow Drift 2",
+   "file": "kabam/rotmg/assets/custom/objects/nexusSceneryNXSnowDrift2.obj"
+  },
+  {
+   "name": "NX Snowy Black Pine 1",
+   "file": "kabam/rotmg/assets/custom/objects/nexusSceneryNXSnowyBlackPine1.obj"
+  },
+  {
+   "name": "NX Snowy Black Pine 2",
+   "file": "kabam/rotmg/assets/custom/objects/nexusSceneryNXSnowyBlackPine2.obj"
+  },
+  {
+   "name": "NX Snowy Bamboo 1",
+   "file": "kabam/rotmg/assets/custom/objects/nexusSceneryNXSnowyBamboo1.obj"
+  },
+  {
+   "name": "NX Snowy Bamboo 2",
+   "file": "kabam/rotmg/assets/custom/objects/nexusSceneryNXSnowyBamboo2.obj"
+  },
+  {
+   "name": "NX Snowy Boulder 1",
+   "file": "kabam/rotmg/assets/custom/objects/nexusSceneryNXSnowyBoulder1.obj"
+  },
+  {
+   "name": "NX Snowy Boulder 2",
+   "file": "kabam/rotmg/assets/custom/objects/nexusSceneryNXSnowyBoulder2.obj"
+  },
+  {
+   "name": "NX Snowy Bench",
+   "file": "kabam/rotmg/assets/custom/objects/nexusSceneryNXSnowyBench.obj"
+  },
+  {
+   "name": "NX Snowy Stone Lantern",
+   "file": "kabam/rotmg/assets/custom/objects/nexusSceneryNXSnowyStoneLantern.obj"
+  },
+  {
+   "name": "NX Snowy Paper Lantern",
+   "file": "kabam/rotmg/assets/custom/objects/nexusSceneryNXSnowyPaperLantern.obj"
+  },
+  {
+   "name": "NX Snowy Paper Lantern L",
+   "file": "kabam/rotmg/assets/custom/objects/nexusSceneryNXSnowyPaperLanternL.obj"
+  },
+  {
+   "name": "NX Snowy Wayside Shrine",
+   "file": "kabam/rotmg/assets/custom/objects/nexusSceneryNXSnowyWaysideShrine.obj"
+  },
+  {
+   "name": "NX Snowy Weapon Rack",
+   "file": "kabam/rotmg/assets/custom/objects/nexusSceneryNXSnowyWeaponRack.obj"
+  },
+  {
+   "name": "NX Snowy Straw Dummy",
+   "file": "kabam/rotmg/assets/custom/objects/nexusSceneryNXSnowyStrawDummy.obj"
+  },
+  {
+   "name": "NX Snowy Taiko",
+   "file": "kabam/rotmg/assets/custom/objects/nexusSceneryNXSnowyTaiko.obj"
+  },
+  {
+   "name": "NX Snowy Anvil",
+   "file": "kabam/rotmg/assets/custom/objects/nexusSceneryNXSnowyAnvil.obj"
+  },
+  {
+   "name": "NX Snowy Nobori Red",
+   "file": "kabam/rotmg/assets/custom/objects/nexusSceneryNXSnowyNoboriRed.obj"
+  },
+  {
+   "name": "NX Snowy Nobori Indigo",
+   "file": "kabam/rotmg/assets/custom/objects/nexusSceneryNXSnowyNoboriIndigo.obj"
+  },
+  {
+   "name": "NX Snowy Samurai Statue",
+   "file": "kabam/rotmg/assets/custom/objects/nexusSceneryNXSnowySamuraiStatue.obj"
+  },
+  {
+   "name": "NX Snowy Bar Stool",
+   "file": "kabam/rotmg/assets/custom/objects/nexusSceneryNXSnowyBarStool.obj"
+  },
+  {
+   "name": "NX Snowy Telescope",
+   "file": "kabam/rotmg/assets/custom/objects/nexusSceneryNXSnowyTelescope.obj"
+  },
+  {
+   "name": "NG Sakura Tree 1",
+   "file": "kabam/rotmg/assets/custom/objects/nexusSceneryNGSakuraTree1.obj"
+  },
+  {
+   "name": "NG Sakura Tree 2",
+   "file": "kabam/rotmg/assets/custom/objects/nexusSceneryNGSakuraTree2.obj"
+  },
+  {
+   "name": "NG Weeping Sakura 1",
+   "file": "kabam/rotmg/assets/custom/objects/nexusSceneryNGWeepingSakura1.obj"
+  },
+  {
+   "name": "NG Weeping Sakura 2",
+   "file": "kabam/rotmg/assets/custom/objects/nexusSceneryNGWeepingSakura2.obj"
+  },
+  {
+   "name": "NG Black Pine 1",
+   "file": "kabam/rotmg/assets/custom/objects/nexusSceneryNGBlackPine1.obj"
+  },
+  {
+   "name": "NG Black Pine 2",
+   "file": "kabam/rotmg/assets/custom/objects/nexusSceneryNGBlackPine2.obj"
+  },
+  {
+   "name": "NG Maple 1",
+   "file": "kabam/rotmg/assets/custom/objects/nexusSceneryNGMaple1.obj"
+  },
+  {
+   "name": "NG Maple 2",
+   "file": "kabam/rotmg/assets/custom/objects/nexusSceneryNGMaple2.obj"
+  },
+  {
+   "name": "NG Great Sakura",
+   "file": "kabam/rotmg/assets/custom/objects/nexusSceneryNGGreatSakura.obj"
+  },
+  {
+   "name": "NG Young Sakura 1",
+   "file": "kabam/rotmg/assets/custom/objects/nexusSceneryNGYoungSakura1.obj"
+  },
+  {
+   "name": "NG Young Sakura 2",
+   "file": "kabam/rotmg/assets/custom/objects/nexusSceneryNGYoungSakura2.obj"
+  },
+  {
+   "name": "NG Stone Lantern",
+   "file": "kabam/rotmg/assets/custom/objects/nexusSceneryNGStoneLantern.obj"
+  },
+  {
+   "name": "NG Paper Lantern",
+   "file": "kabam/rotmg/assets/custom/objects/nexusSceneryNGPaperLantern.obj"
+  },
+  {
+   "name": "NG Paper Lantern L",
+   "file": "kabam/rotmg/assets/custom/objects/nexusSceneryNGPaperLanternL.obj"
+  },
+  {
+   "name": "NG Bamboo 1",
+   "file": "kabam/rotmg/assets/custom/objects/nexusSceneryNGBamboo1.obj"
+  },
+  {
+   "name": "NG Bamboo 2",
+   "file": "kabam/rotmg/assets/custom/objects/nexusSceneryNGBamboo2.obj"
+  },
+  {
+   "name": "NG Azalea 1",
+   "file": "kabam/rotmg/assets/custom/objects/nexusSceneryNGAzalea1.obj"
+  },
+  {
+   "name": "NG Azalea 2",
+   "file": "kabam/rotmg/assets/custom/objects/nexusSceneryNGAzalea2.obj"
+  },
+  {
+   "name": "NG Boulder 1",
+   "file": "kabam/rotmg/assets/custom/objects/nexusSceneryNGBoulder1.obj"
+  },
+  {
+   "name": "NG Boulder 2",
+   "file": "kabam/rotmg/assets/custom/objects/nexusSceneryNGBoulder2.obj"
+  },
+  {
+   "name": "NG Garden Basin",
+   "file": "kabam/rotmg/assets/custom/objects/nexusSceneryNGGardenBasin.obj"
+  },
+  {
+   "name": "NG Bench",
+   "file": "kabam/rotmg/assets/custom/objects/nexusSceneryNGBench.obj"
+  },
+  {
+   "name": "NG Wayside Shrine",
+   "file": "kabam/rotmg/assets/custom/objects/nexusSceneryNGWaysideShrine.obj"
+  },
+  {
+   "name": "NG Elder Sakura",
+   "file": "kabam/rotmg/assets/custom/objects/nexusSceneryNGElderSakura.obj"
+  },
+  {
+   "name": "NG Samurai Statue",
+   "file": "kabam/rotmg/assets/custom/objects/nexusSceneryNGSamuraiStatue.obj"
+  },
+  {
+   "name": "NG Nobori Red",
+   "file": "kabam/rotmg/assets/custom/objects/nexusSceneryNGNoboriRed.obj"
+  },
+  {
+   "name": "NG Nobori Indigo",
+   "file": "kabam/rotmg/assets/custom/objects/nexusSceneryNGNoboriIndigo.obj"
+  },
+  {
+   "name": "NG Weapon Rack",
+   "file": "kabam/rotmg/assets/custom/objects/nexusSceneryNGWeaponRack.obj"
+  },
+  {
+   "name": "NG Straw Dummy",
+   "file": "kabam/rotmg/assets/custom/objects/nexusSceneryNGStrawDummy.obj"
+  },
+  {
+   "name": "NG Taiko",
+   "file": "kabam/rotmg/assets/custom/objects/nexusSceneryNGTaiko.obj"
+  },
+  {
+   "name": "NG Guild Register",
+   "file": "kabam/rotmg/assets/custom/objects/nexusSceneryNGGuildRegister.obj"
+  },
+  {
+   "name": "NG Guild Board",
+   "file": "kabam/rotmg/assets/custom/objects/nexusSceneryNGGuildBoard.obj"
+  },
+  {
+   "name": "NG Anvil",
+   "file": "kabam/rotmg/assets/custom/objects/nexusSceneryNGAnvil.obj"
+  },
+  {
+   "name": "NG Armoire",
+   "file": "kabam/rotmg/assets/custom/objects/nexusSceneryNGArmoire.obj"
+  },
+  {
+   "name": "NI Bar Stool",
+   "file": "kabam/rotmg/assets/custom/objects/nexusSceneryNIBarStool.obj"
+  },
+  {
+   "name": "NI Telescope",
+   "file": "kabam/rotmg/assets/custom/objects/nexusSceneryNITelescope.obj"
+  },
+  {
    "name": "NG House",
    "file": "kabam/rotmg/assets/custom/objects/nexusGardenHouse.obj"
   },

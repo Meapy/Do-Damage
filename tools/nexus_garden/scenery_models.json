@@ -1,0 +1,304 @@
+{
+ "build_nexus_christmas.py": [
+  [
+   "NX Fir 1",
+   "nexusSceneryNXFir1.obj"
+  ],
+  [
+   "NX Fir 2",
+   "nexusSceneryNXFir2.obj"
+  ],
+  [
+   "NX Lit Fir 1",
+   "nexusSceneryNXLitFir1.obj"
+  ],
+  [
+   "NX Lit Fir 2",
+   "nexusSceneryNXLitFir2.obj"
+  ],
+  [
+   "NX Lit Fir B 1",
+   "nexusSceneryNXLitFirB1.obj"
+  ],
+  [
+   "NX Lit Fir B 2",
+   "nexusSceneryNXLitFirB2.obj"
+  ],
+  [
+   "NX Young Fir 1",
+   "nexusSceneryNXYoungFir1.obj"
+  ],
+  [
+   "NX Young Fir 2",
+   "nexusSceneryNXYoungFir2.obj"
+  ],
+  [
+   "NX Grand Fir",
+   "nexusSceneryNXGrandFir.obj"
+  ],
+  [
+   "NX Present",
+   "nexusSceneryNXPresent.obj"
+  ],
+  [
+   "NX Present Pile",
+   "nexusSceneryNXPresentPile.obj"
+  ],
+  [
+   "NX Snowman 1",
+   "nexusSceneryNXSnowman1.obj"
+  ],
+  [
+   "NX Snowman 2",
+   "nexusSceneryNXSnowman2.obj"
+  ],
+  [
+   "NX Candy Cane",
+   "nexusSceneryNXCandyCane.obj"
+  ],
+  [
+   "NX Holly 1",
+   "nexusSceneryNXHolly1.obj"
+  ],
+  [
+   "NX Holly 2",
+   "nexusSceneryNXHolly2.obj"
+  ],
+  [
+   "NX Snow Drift 1",
+   "nexusSceneryNXSnowDrift1.obj"
+  ],
+  [
+   "NX Snow Drift 2",
+   "nexusSceneryNXSnowDrift2.obj"
+  ],
+  [
+   "NX Snowy Black Pine 1",
+   "nexusSceneryNXSnowyBlackPine1.obj"
+  ],
+  [
+   "NX Snowy Black Pine 2",
+   "nexusSceneryNXSnowyBlackPine2.obj"
+  ],
+  [
+   "NX Snowy Bamboo 1",
+   "nexusSceneryNXSnowyBamboo1.obj"
+  ],
+  [
+   "NX Snowy Bamboo 2",
+   "nexusSceneryNXSnowyBamboo2.obj"
+  ],
+  [
+   "NX Snowy Boulder 1",
+   "nexusSceneryNXSnowyBoulder1.obj"
+  ],
+  [
+   "NX Snowy Boulder 2",
+   "nexusSceneryNXSnowyBoulder2.obj"
+  ],
+  [
+   "NX Snowy Bench",
+   "nexusSceneryNXSnowyBench.obj"
+  ],
+  [
+   "NX Snowy Stone Lantern",
+   "nexusSceneryNXSnowyStoneLantern.obj"
+  ],
+  [
+   "NX Snowy Paper Lantern",
+   "nexusSceneryNXSnowyPaperLantern.obj"
+  ],
+  [
+   "NX Snowy Paper Lantern L",
+   "nexusSceneryNXSnowyPaperLanternL.obj"
+  ],
+  [
+   "NX Snowy Wayside Shrine",
+   "nexusSceneryNXSnowyWaysideShrine.obj"
+  ],
+  [
+   "NX Snowy Weapon Rack",
+   "nexusSceneryNXSnowyWeaponRack.obj"
+  ],
+  [
+   "NX Snowy Straw Dummy",
+   "nexusSceneryNXSnowyStrawDummy.obj"
+  ],
+  [
+   "NX Snowy Taiko",
+   "nexusSceneryNXSnowyTaiko.obj"
+  ],
+  [
+   "NX Snowy Anvil",
+   "nexusSceneryNXSnowyAnvil.obj"
+  ],
+  [
+   "NX Snowy Nobori Red",
+   "nexusSceneryNXSnowyNoboriRed.obj"
+  ],
+  [
+   "NX Snowy Nobori Indigo",
+   "nexusSceneryNXSnowyNoboriIndigo.obj"
+  ],
+  [
+   "NX Snowy Samurai Statue",
+   "nexusSceneryNXSnowySamuraiStatue.obj"
+  ],
+  [
+   "NX Snowy Bar Stool",
+   "nexusSceneryNXSnowyBarStool.obj"
+  ],
+  [
+   "NX Snowy Telescope",
+   "nexusSceneryNXSnowyTelescope.obj"
+  ]
+ ],
+ "build_nexus_garden.py": [
+  [
+   "NG Sakura Tree 1",
+   "nexusSceneryNGSakuraTree1.obj"
+  ],
+  [
+   "NG Sakura Tree 2",
+   "nexusSceneryNGSakuraTree2.obj"
+  ],
+  [
+   "NG Weeping Sakura 1",
+   "nexusSceneryNGWeepingSakura1.obj"
+  ],
+  [
+   "NG Weeping Sakura 2",
+   "nexusSceneryNGWeepingSakura2.obj"
+  ],
+  [
+   "NG Black Pine 1",
+   "nexusSceneryNGBlackPine1.obj"
+  ],
+  [
+   "NG Black Pine 2",
+   "nexusSceneryNGBlackPine2.obj"
+  ],
+  [
+   "NG Maple 1",
+   "nexusSceneryNGMaple1.obj"
+  ],
+  [
+   "NG Maple 2",
+   "nexusSceneryNGMaple2.obj"
+  ],
+  [
+   "NG Great Sakura",
+   "nexusSceneryNGGreatSakura.obj"
+  ],
+  [
+   "NG Young Sakura 1",
+   "nexusSceneryNGYoungSakura1.obj"
+  ],
+  [
+   "NG Young Sakura 2",
+   "nexusSceneryNGYoungSakura2.obj"
+  ],
+  [
+   "NG Stone Lantern",
+   "nexusSceneryNGStoneLantern.obj"
+  ],
+  [
+   "NG Paper Lantern",
+   "nexusSceneryNGPaperLantern.obj"
+  ],
+  [
+   "NG Paper Lantern L",
+   "nexusSceneryNGPaperLanternL.obj"
+  ],
+  [
+   "NG Bamboo 1",
+   "nexusSceneryNGBamboo1.obj"
+  ],
+  [
+   "NG Bamboo 2",
+   "nexusSceneryNGBamboo2.obj"
+  ],
+  [
+   "NG Azalea 1",
+   "nexusSceneryNGAzalea1.obj"
+  ],
+  [
+   "NG Azalea 2",
+   "nexusSceneryNGAzalea2.obj"
+  ],
+  [
+   "NG Boulder 1",
+   "nexusSceneryNGBoulder1.obj"
+  ],
+  [
+   "NG Boulder 2",
+   "nexusSceneryNGBoulder2.obj"
+  ],
+  [
+   "NG Garden Basin",
+   "nexusSceneryNGGardenBasin.obj"
+  ],
+  [
+   "NG Bench",
+   "nexusSceneryNGBench.obj"
+  ],
+  [
+   "NG Wayside Shrine",
+   "nexusSceneryNGWaysideShrine.obj"
+  ],
+  [
+   "NG Elder Sakura",
+   "nexusSceneryNGElderSakura.obj"
+  ],
+  [
+   "NG Samurai Statue",
+   "nexusSceneryNGSamuraiStatue.obj"
+  ],
+  [
+   "NG Nobori Red",
+   "nexusSceneryNGNoboriRed.obj"
+  ],
+  [
+   "NG Nobori Indigo",
+   "nexusSceneryNGNoboriIndigo.obj"
+  ],
+  [
+   "NG Weapon Rack",
+   "nexusSceneryNGWeaponRack.obj"
+  ],
+  [
+   "NG Straw Dummy",
+   "nexusSceneryNGStrawDummy.obj"
+  ],
+  [
+   "NG Taiko",
+   "nexusSceneryNGTaiko.obj"
+  ],
+  [
+   "NG Guild Register",
+   "nexusSceneryNGGuildRegister.obj"
+  ],
+  [
+   "NG Guild Board",
+   "nexusSceneryNGGuildBoard.obj"
+  ],
+  [
+   "NG Anvil",
+   "nexusSceneryNGAnvil.obj"
+  ],
+  [
+   "NG Armoire",
+   "nexusSceneryNGArmoire.obj"
+  ]
+ ],
+ "build_nexus_islands.py": [
+  [
+   "NI Bar Stool",
+   "nexusSceneryNIBarStool.obj"
+  ],
+  [
+   "NI Telescope",
+   "nexusSceneryNITelescope.obj"
+  ]
+ ]
+}

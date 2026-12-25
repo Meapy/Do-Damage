@@ -11,7 +11,7 @@ use crate::redraw::{Dye, Redrawer, PAD};
 use crate::sprites::{SrcRect, Sprites};
 use crate::text::{Fonts, Style, Text};
 use bsk_assets::Facing;
-use bsk_data::{GameData, Model, ModelFace, ObjectClass, ObjectDesc, TextureData, TextureRef};
+use bsk_data::{GameData, Model, ModelLook, ObjectClass, ObjectDesc, TextureData, TextureRef};
 use bsk_render::{Filter, Quad, Renderer, Tint};
 use bsk_world::condition::{self, has};
 use bsk_world::{GameObj, Projectile, World};
@@ -114,10 +114,16 @@ fn shade_with(normal: [f64; 3], contrast: f64) -> f32 {
 /// The ground under a model in shadow (`<ModelShadow>` its opacity): every corner cast down onto
 /// the ground away from the light, toward the south-west so it shows past the model in this
 /// view, and the outline of all of them filled. Drawn before anything stands on the ground.
-fn draw_model_shadow(scene: &Scene, renderer: &mut Renderer, obj: &GameObj, desc: &ObjectDesc, model: &Model, alpha: f32) {
+fn draw_model_shadow(scene: &Scene, renderer: &mut Renderer, obj: &GameObj, desc: &ObjectDesc, model: &Model, alpha: f32, screen: [f32; 4]) {
     let cam = scene.camera;
-    let hull = shadow_hull(model, desc.rotation);
+    let hull = shadow_hull(model, desc.rotation + desc.model_look.turn(ModelLook::pick(obj.x, obj.y)));
     if hull.len() < 3 {
+        return;
+    }
+    // off the screen altogether (its corners are all within its furthest one's reach)
+    let reach = (hull.iter().fold(0.0f64, |m, p| m.max(p[0].hypot(p[1]))) * cam.scale) as f32;
+    let [cx, cy] = cam.to_screen(obj.x, obj.y, if scene.world.levels.is_some() { obj.z } else { 0.0 });
+    if cx + reach < screen[0] || cy + reach < screen[1] || cx - reach > screen[2] || cy - reach > screen[3] {
         return;
     }
     let white = renderer.white();
@@ -1248,6 +1254,7 @@ pub fn draw(scene: &Scene, renderer: &mut Renderer, redrawer: &mut Redrawer, gro
         renderer.set_clip(scene.inset);
     }
     let cam = scene.camera;
+    let screen = [vx, vy, vx + vw, vy + vh];
     let (w, h) = ((vx + vw) as u32, (vy + vh) as u32);
     let radius = cam.radius_in([vx as f64, vy as f64, vw as f64, vh as f64]);
     let world = scene.world;
@@ -1282,7 +1289,8 @@ pub fn draw(scene: &Scene, renderer: &mut Renderer, redrawer: &mut Redrawer, gro
         if desc.heading.is_some() && !desc.id.contains("coil") && !desc.id.contains("Coil") && !desc.id.contains("Tail") {
             depth += (1.4 * cam.scale) as f32 * obj.stat_int(2).unwrap_or(desc.min_size) as f32 / 62.0;
         }
-        let model = desc.model.as_ref().and_then(|m| scene.data.models.get(m));
+        // one of its models, by where it stands (`ModelLook`)
+        let model = desc.model.as_ref().and_then(|_| scene.data.models.get(desc.model_look.model(ModelLook::pick(obj.x, obj.y))?));
         if let Some(model) = model {
             items.push((depth, Item::Model { obj, desc, model }));
         } else if matches!(desc.class, ObjectClass::ConnectedWall | ObjectClass::CaveWall) {
@@ -1384,7 +1392,7 @@ pub fn draw(scene: &Scene, renderer: &mut Renderer, redrawer: &mut Redrawer, gro
     }
     for (_, item) in items.iter().filter(|(_, i)| sky_under(i)) {
         if let Item::Model { obj, desc, model } = item {
-            draw_model(scene, renderer, obj, desc, model);
+            draw_model(scene, renderer, obj, desc, model, screen);
         }
     }
     crate::prof::mark("v.sky");
@@ -1518,16 +1526,16 @@ pub fn draw(scene: &Scene, renderer: &mut Renderer, redrawer: &mut Redrawer, gro
                     }
                     draw_turret_head(scene, renderer, redrawer, obj, desc);
                 }
-                Item::Model { obj, desc, model } => draw_model(scene, renderer, obj, desc, model),
+                Item::Model { obj, desc, model } => draw_model(scene, renderer, obj, desc, model, screen),
                 _ => {}
             }
         }
         if scene.show.shadows {
             for (_, item) in items.iter().filter(|(_, i)| here(i)) {
                 if let Item::Model { obj, desc, model } = item {
-                    let alpha = desc.xml.number("ModelShadow", 0.0) as f32;
+                        let alpha = desc.model_look.shadow;
                     if alpha > 0.0 {
-                        draw_model_shadow(scene, renderer, obj, desc, model, alpha);
+                        draw_model_shadow(scene, renderer, obj, desc, model, alpha, screen);
                     }
                 }
             }
@@ -1568,7 +1576,7 @@ pub fn draw(scene: &Scene, renderer: &mut Renderer, redrawer: &mut Redrawer, gro
             match item {
                 Item::Wall { obj, desc } => draw_wall(scene, renderer, obj, desc),
                 Item::Connected { obj, desc } => draw_connected(scene, renderer, ground, obj, desc),
-                Item::Model { obj, desc, model } => draw_model(scene, renderer, obj, desc, model),
+                Item::Model { obj, desc, model } => draw_model(scene, renderer, obj, desc, model, screen),
                 Item::Projectile(p) => {
                     // a Shiny weapon's shots glow
                     if !p.damages_players && shiny_shooters.get(&p.owner_id) == Some(&(p.container_type as i32)) {
@@ -1937,7 +1945,8 @@ pub fn draw(scene: &Scene, renderer: &mut Renderer, redrawer: &mut Redrawer, gro
     let my_party = me.and_then(|m| m.stat_int(121)).filter(|&p| p != 0);
     let mut classes = None;
     for (_, item) in &items {
-        let Item::Sprite { obj, desc } = item else { continue };
+        // (a model's too: the Guild Register)
+        let (Item::Sprite { obj, desc } | Item::Model { obj, desc, .. }) = item else { continue };
         let player = desc.player && Some(obj.id) != world.me;
         // Portal.draw: the Nexus's realm portals show their name and player count.
         let realm_portal = desc.class == ObjectClass::Portal && desc.xml.has("NexusPortal");
@@ -2395,78 +2404,138 @@ fn draw_projectile(scene: &Scene, renderer: &mut Renderer, redrawer: &mut Redraw
     at(p.x, p.y, tint);
 }
 
-/// `Object3D.draw`: the model turned by the object's Rotation (degrees) and placed at it; faces
-/// in model order, those facing away skipped, each lit like a wall face. Textured faces show
-/// the object's texture; "Solid" ones its colour.
-fn draw_model(scene: &Scene, renderer: &mut Renderer, obj: &GameObj, desc: &ObjectDesc, model: &Model) {
-    let cam = scene.camera;
-    // on stacked floors, see-through with its floor when that floor is over us (the bar, the
-    // tower's cap)
-    let alpha = under_roof(scene, obj);
-    let texture = scene.texture_src(&desc.texture, obj.id).and_then(|s| scene.sprites.atlas(s));
-    let contrast = desc.xml.number("ModelContrast", 0.25);
-    let (s, c) = desc.rotation.to_radians().sin_cos();
+/// `Object3D.draw`: the model turned by the object's Rotation (degrees) and its own turn
+/// (`ModelLook::turn`), and placed at it; faces in model order, those facing away skipped, each lit
+/// like a wall face. Textured faces show the object's texture; "Solid" ones its colour. Nothing of
+/// one that's off the `screen` (left, top, right, bottom) is drawn.
+fn draw_model(scene: &Scene, renderer: &mut Renderer, obj: &GameObj, desc: &ObjectDesc, model: &Model, screen: [f32; 4]) {
+    let look = &desc.model_look;
+    let pick = ModelLook::pick(obj.x, obj.y);
     // on stacked floors, up on its floor
     let base = if scene.world.levels.is_some() { obj.z } else { 0.0 };
-    // (into buffers kept between models and frames: every model on screen is drawn each frame)
-    let (mut world, mut screen, mut order) = MODEL_SCRATCH.with(|b| b.take());
-    world.clear();
-    world.extend(model.vertices.iter().map(|(p, _)| [p[0] * c - p[1] * s + obj.x, p[0] * s + p[1] * c + obj.y, p[2] + base]));
-    screen.clear();
-    screen.extend(world.iter().map(|p| cam.to_screen(p[0], p[1], p[2])));
-    // `<ModelDepthSort/>`: back to front for this view, for a model whose parts overlap at the
-    // same heights (the White Star Monument's statue); otherwise lowest first, as the model sorts
-    order.clear();
-    order.extend(0..model.faces.len());
-    if desc.xml.has("ModelDepthSort") {
-        let near = |f: &ModelFace| {
-            let n = f.indices.len() as f64;
-            let (mut x, mut y, mut z) = (0.0, 0.0, 0.0);
-            for &i in &f.indices {
-                x += world[i][0];
-                y += world[i][1];
-                z += world[i][2];
-            }
-            // toward the viewer: down the screen on the ground, and up
-            -x / n * cam.sin + y / n * cam.cos + z / n
-        };
-        order.sort_by(|&a, &b| near(&model.faces[a]).total_cmp(&near(&model.faces[b])));
-    }
-    for &f in &order {
-        let face = &model.faces[f];
-        let ix = &face.indices;
-        let (i0, i1, il) = (ix[0], ix[1], ix[ix.len() - 1]);
-        let (u, v) = (sub(screen[i1], screen[i0]), sub(screen[il], screen[i0]));
-        if u[0] * v[1] - u[1] * v[0] < 0.0 {
-            continue;
+    let [ox, oy] = scene.camera.to_screen(obj.x, obj.y, base);
+    MODEL_VIEWS.with(|views| {
+        let mut views = views.borrow_mut();
+        let view = views.entry(ModelView::key(model, desc, pick)).or_default();
+        view.see(scene.camera, model, desc.rotation + look.turn(pick), look);
+        let [x0, y0, x1, y1] = view.bounds;
+        if ox + x1 < screen[0] || oy + y1 < screen[1] || ox + x0 > screen[2] || oy + y0 > screen[3] {
+            return;
         }
-        let shade = match face.twinkle {
-            Some(turn) => bsk_data::model::twinkle(turn, scene.time),
-            None if face.glow => 1.0,
-            None => shade_with(normal(world[i0], world[i1], world[il]), contrast),
-        };
-        let (src, tint) = match (face.textured, texture) {
-            (true, Some(t)) => (t, Tint { mul: [shade, shade, shade, alpha], add: [0.0; 3] }),
-            _ => {
-                let [r, g, b] = bsk_render::rgb_f32(desc.color.unwrap_or(0));
-                (renderer.white(), Tint { mul: [r * shade, g * shade, b * shade, alpha], add: [0.0; 3] })
-            }
-        };
-        let uv = |i: usize| {
-            let t = model.vertices[i].1;
-            [t[0] as f32, t[1] as f32]
-        };
-        for k in 1..ix.len() - 1 {
-            let (a, b) = (ix[k], ix[k + 1]);
-            renderer.triangle(src, [screen[i0], screen[a], screen[b]], [uv(i0), uv(a), uv(b)], tint);
+        // on stacked floors, see-through with its floor when that floor is over us (the bar, the
+        // tower's cap)
+        let alpha = under_roof(scene, obj);
+        let texture = scene.texture_src(look.texture(pick, scene.time).unwrap_or(&desc.texture), obj.id).and_then(|s| scene.sprites.atlas(s));
+        let lit = |t: &ModelTri| t.twinkle.map_or(t.lit, |turn| bsk_data::model::twinkle(turn, scene.time));
+        if let (Some(src), true) = (texture, view.textured) {
+            renderer.triangles(src, [ox, oy], alpha, view.tris.iter().map(|t| (t.points, t.uvs, lit(t))));
+            return;
         }
-    }
-    MODEL_SCRATCH.with(|b| b.replace((world, screen, order)));
+        // some of its faces in the object's own colour
+        let [r, g, b] = bsk_render::rgb_f32(desc.color.unwrap_or(0));
+        for t in &view.tris {
+            let shade = lit(t);
+            let (src, mul) = match texture {
+                Some(src) if t.textured => (src, [shade, shade, shade, alpha]),
+                _ => (renderer.white(), [r * shade, g * shade, b * shade, alpha]),
+            };
+            renderer.triangle(src, t.points.map(|[x, y]| [ox + x, oy + y]), t.uvs, Tint { mul, add: [0.0; 3] });
+        }
+    });
+}
+
+/// How a model looks from the camera at one turn, about its own spot: the same wherever it
+/// stands, so it's worked out once for all its copies, and again only when the camera turns or
+/// zooms. A grove costs little more than its triangles.
+#[derive(Default)]
+struct ModelView {
+    /// The camera's angle and scale it was worked out for (none yet: a scale of 0).
+    seen: (f64, f64),
+    /// The faces turned our way, cut into triangles, in the order they're drawn.
+    tris: Vec<ModelTri>,
+    /// Every one of them shows the texture.
+    textured: bool,
+    /// What it covers (left, top, right, bottom), in pixels from its spot.
+    bounds: [f32; 4],
+}
+
+struct ModelTri {
+    /// In pixels from the model's spot.
+    points: [[f32; 2]; 3],
+    uvs: [[f32; 2]; 3],
+    lit: f32,
+    twinkle: Option<u8>,
+    textured: bool,
 }
 
 thread_local! {
-    /// `draw_model`'s working buffers: corners in the world, on the screen, and the faces' order.
-    static MODEL_SCRATCH: std::cell::RefCell<(Vec<[f64; 3]>, Vec<[f32; 2]>, Vec<usize>)> = Default::default();
+    /// By the model (its vertex list's address: models live as long as the game data), its turn
+    /// and how it's lit and sorted (`ModelView::key`).
+    static MODEL_VIEWS: std::cell::RefCell<std::collections::HashMap<(usize, u32, u32, bool), ModelView>> = Default::default();
+}
+
+/// How far a decal is drawn in front of its place (tiles toward the viewer), over the face it
+/// lies on.
+const DECAL_LIFT: f64 = 0.6;
+
+impl ModelView {
+    fn key(model: &Model, desc: &ObjectDesc, pick: u32) -> (usize, u32, u32, bool) {
+        let look = &desc.model_look;
+        (model.vertices.as_ptr() as usize, ((desc.rotation + look.turn(pick)) as f32).to_bits(), (look.contrast as f32).to_bits(), look.depth_sort)
+    }
+
+    fn see(&mut self, cam: Camera, model: &Model, rotation: f64, look: &ModelLook) {
+        if self.seen == (cam.angle, cam.scale) {
+            return;
+        }
+        self.seen = (cam.angle, cam.scale);
+        let (s, c) = rotation.to_radians().sin_cos();
+        let world: Vec<[f64; 3]> = model.vertices.iter().map(|(p, _)| [p[0] * c - p[1] * s, p[0] * s + p[1] * c, p[2]]).collect();
+        let corners: Vec<[f32; 2]> = world
+            .iter()
+            .map(|p| {
+                let (x, y) = (p[0] * cam.cos + p[1] * cam.sin, -p[0] * cam.sin + p[1] * cam.cos - p[2]);
+                [(x * cam.scale) as f32, (y * cam.scale) as f32]
+            })
+            .collect();
+        self.bounds = corners.iter().fold([f32::MAX, f32::MAX, f32::MIN, f32::MIN], |b, p| [b[0].min(p[0]), b[1].min(p[1]), b[2].max(p[0]), b[3].max(p[1])]);
+        // `<ModelDepthSort/>`: back to front for this view, for a model whose parts overlap at the
+        // same heights (the White Star Monument's statue, a tree's crown); otherwise lowest
+        // first, as the model sorts
+        let mut shown: Vec<(f64, u32, f32)> = Vec::with_capacity(model.faces.len());
+        for (f, face) in model.faces.iter().enumerate() {
+            let ix = &face.indices;
+            let (i0, i1, il) = (ix[0], ix[1], ix[ix.len() - 1]);
+            let (u, v) = (sub(corners[i1], corners[i0]), sub(corners[il], corners[i0]));
+            if u[0] * v[1] - u[1] * v[0] < 0.0 {
+                continue;
+            }
+            let lit = if face.glow { 1.0 } else { shade_with(normal(world[i0], world[i1], world[il]), look.contrast) };
+            let mut near = 0.0;
+            if look.depth_sort {
+                // toward the viewer: down the screen on the ground, and up
+                near = ix.iter().map(|&i| -world[i][0] * cam.sin + world[i][1] * cam.cos + world[i][2]).sum::<f64>() / ix.len() as f64;
+                if face.decal {
+                    near += DECAL_LIFT;
+                }
+            }
+            shown.push((near, f as u32, lit));
+        }
+        if look.depth_sort {
+            shown.sort_by(|a, b| a.0.total_cmp(&b.0));
+        }
+        self.tris.clear();
+        for &(_, f, lit) in &shown {
+            let face = &model.faces[f as usize];
+            let ix = &face.indices;
+            let uv = |i: usize| model.vertices[i].1.map(|v| v as f32);
+            self.tris.extend((1..ix.len() - 1).map(|k| {
+                let c = [ix[0], ix[k], ix[k + 1]];
+                ModelTri { points: c.map(|i| corners[i]), uvs: c.map(uv), lit, twinkle: face.twinkle, textured: face.textured }
+            }));
+        }
+        self.textured = self.tris.iter().all(|t| t.textured);
+    }
 }
 
 /// `ConnectedObject.draw`: the faces for the shape the CONNECT stat gives, turned to fit. Faces

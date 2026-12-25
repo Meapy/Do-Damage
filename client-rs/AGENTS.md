@@ -135,6 +135,8 @@ python tools\testclient\iso_stack.py --slot 1 stop
   has `NexusGuide.OpenDungeon` (`RealmManager.Restore` or `opened again` don't always show).
   Before that the account server lists no world servers and the client stops at the server list,
   and a client started the moment `start` returned has hung at sign-in: give it about 8 s.
+- `start --map-event none` plays the everyday maps in December, `--map-event Christmas` the snowed-in
+  ones in June.
 - Each `start --data-from` copies the data again: changes made to the test copy are lost.
 - A world server that dies at start with `SocketException (10048)` in `ws.out` found its port
   taken, sometimes by another program's outgoing connection (`netstat -ano` shows the port as a
@@ -262,6 +264,13 @@ Example, the Arena (portal in the shrine's floor north-west of the spawn; monste
   picture is past the end of its sheet, or the sheet isn't in the manifest): after new art, look for
   the monsters themselves in a `--shot`. In `tools/gen_rs_manifest.py` an animated sheet's last two
   sizes are one character's block (56x8 for a row of 8x8), not the whole sheet's.
+- **Comparing frame rates:** give the old client the old assets: it reads the checkout it's started
+  in, so unpack `git archive HEAD client/src client-rs/assets` somewhere and start it from there.
+  Compare `v.objects` (or the section you changed) and `tri verts`, not only fps, which swings by a
+  third with what else the PC is doing, and run old and new in turn. After a `pointer shown` in the
+  log, drop the rest: someone's mouse came into the window, and a click walks the character off.
+- **The camera's angle is saved** (`cameraAngle` in `settings.txt`): delete the line for the angle
+  players start at (315 degrees). Models show their backs from the other side; sprites never do.
 - **A `--shot` that opens black** may be 1x1 pixels: the window had no size then (seen when a client
   started the moment the last one quit). Check the picture's size, leave 5 s between runs and take
   it again.

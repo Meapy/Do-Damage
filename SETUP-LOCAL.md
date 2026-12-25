@@ -754,6 +754,20 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
 
 ## Changes from upstream
 
+- **The Nexus's scenery in 3D** (2026-12-25, 2.7.9; `tools/nexus_garden/scenery3d.py`, `pieces3d.py`,
+  `solid.py`, `look.py`; the Rust client's `ModelLook` in `crates/data/src/object.rs` and `ModelView`
+  in `view.rs`): the trees, bushes, rocks, lanterns, garden pieces and Christmas things of both
+  Nexus maps are models, not billboards, wherever they stand (guild halls, vaults, Oryx's Chamber at
+  Christmas too). Still flat: ground flowers, grass, lily pads, frogs, smoke, people, portals, chests.
+  - Each keeps its sprite as `<Texture>` (the wiki's picture, and what older clients draw) and has
+    `<Model>`s, `<ModelTexture>`s of its own (one picked for each copy, or shown in turn if they have a
+    `time`), `<ModelTurns>` (how many ways round a copy may stand), `<ModelContrast>`,
+    `<ModelShadow>` and `<ModelDepthSort/>`. What a copy gets comes from its square (`ModelLook::pick`).
+  - To change or add one: its builder and its line in `garden()`, `islands()` or `christmas()`, look at
+    it (`python tools/nexus_garden/scenery3d.py out.png "nx fir"`), then `build_nexus_garden.py`,
+    `build_nexus_islands.py` (which runs the Christmas one) and `gen_rs_manifest.py`.
+  - The camera looks down as steeply as across and can stand anywhere: a front eave hides the wall
+    under it, a flat disc looks round, and a sign needs its picture on both sides.
 - **Key & Pet Storage** (2026-12-23, 2.7.8; `Shared/database/keypets/KeyPetStore.cs`,
   `core/keypets/KeyPetStorage.cs`, the Rust client's `keypets.rs`): a cabinet beside the Potion
   Storage in the vault and guild halls 3 and 4 (`Key and Pet Storage`, 0x4991), holding 1 of each

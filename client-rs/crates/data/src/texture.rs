@@ -41,6 +41,12 @@ impl TextureData {
         data
     }
 
+    /// One picture (`<File>` and `<Index>`) under a tag of any name.
+    pub fn image(xml: &Element) -> Self {
+        let (set, index) = image(xml);
+        TextureData { main: TextureRef::Image { set, index }, mask: None, alt: HashMap::new() }
+    }
+
     fn parse(&mut self, xml: &Element) {
         self.main = match xml.name.as_str() {
             "Texture" => {

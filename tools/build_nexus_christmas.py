@@ -47,6 +47,7 @@ from nexus_garden import christmas as X  # noqa: E402
 from nexus_garden import grounds as garden_grounds  # noqa: E402
 from nexus_garden import islands as island_art  # noqa: E402
 from nexus_garden import models as model_art  # noqa: E402
+from nexus_garden import scenery3d  # noqa: E402
 
 ROOT = cm.ROOT
 EVENT = "Christmas"
@@ -305,6 +306,7 @@ def build_art(used_grounds):
         sub(o, "OccupySquare")
         sub(o, "EnemyOccupySquare")
         object_xml.append(o)
+    scenery3d.dress(object_xml, scenery3d.christmas(), models, MODEL_SHEET[0], garden.MODELS_DIR, "build_nexus_christmas.py")
     models.save(os.path.join(garden.IMAGES, MODEL_SHEET[1]))
 
     garden.write_xml(ART_XML["grounds"], "GroundTypes", ground_xml,

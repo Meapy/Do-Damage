@@ -312,9 +312,14 @@ RS_ONLY_CHARS = [
     ("ringbornChars8x8", "kabam/rotmg/assets/custom/images/RingbornChars8x8.png", 8, 8, 56, 8, "right"),
     ("ringbornChars16x16", "kabam/rotmg/assets/custom/images/RingbornChars16x16.png", 16, 16, 112, 16, "right"),
 ]
-# (name, file): 3D models only the Rust client draws: the Nexus garden's houses, teahouse,
+# The Nexus's scenery (tools/nexus_garden/scenery3d.py), as its scripts list it.
+SCENERY_MODELS = os.path.join(ROOT, "tools", "nexus_garden", "scenery_models.json")
+# (name, file): 3D models only the Rust client draws: that scenery, the Nexus garden's houses, teahouse,
 # storehouse, pagoda, smithy, torii, railings and fences (tools/build_nexus_garden.py)
 RS_ONLY_MODELS = [
+    (name, "kabam/rotmg/assets/custom/objects/" + file)
+    for models in json.load(open(SCENERY_MODELS)).values() for name, file in models
+] + [
     (name, "kabam/rotmg/assets/custom/objects/nexusGarden%s.obj" % name[3:].replace(" ", ""))
     for name in ("NG House", "NG Teahouse", "NG Storehouse", "NG Pagoda", "NG Smithy", "NG Torii", "NG Wood Rail",
                  "NG Stone Rail", "NG Bamboo Fence", "NG Yatai", "NG Cart Stall", "NG Parasol Stall", "NG Arch Bridge",

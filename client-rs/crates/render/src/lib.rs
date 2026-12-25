@@ -786,6 +786,23 @@ impl Renderer {
         self.push_triangle(src, pts, uvs, tint, false);
     }
 
+    /// Many textured triangles from one picture, moved by `at`: a model's (points, texture
+    /// coordinates, how lit), quicker than `triangle` for each.
+    pub fn triangles(&mut self, src: AtlasRect, at: [f32; 2], alpha: f32, tris: impl Iterator<Item = ([[f32; 2]; 3], [[f32; 2]; 3], f32)>) {
+        let inv = 1.0 / self.atlas.size as f32;
+        let rect = [src.x as f32 * inv, src.y as f32 * inv, src.w as f32 * inv, src.h as f32 * inv];
+        let page = (src.page as usize % GROUP) as u32;
+        let [ox, oy] = [self.offset[0] + at[0], self.offset[1] + at[1]];
+        let start = self.tri_vertices.len() as u32;
+        self.tri_vertices.extend(tris.flat_map(|(pts, uvs, lit)| {
+            [0, 1, 2].map(|k| TriVertex { pos: [pts[k][0] + ox, pts[k][1] + oy], uv: uvs[k], rect, mul: [lit, lit, lit, alpha], wrap: 0.0, page })
+        }));
+        let end = self.tri_vertices.len() as u32;
+        if end > start {
+            self.extend_run(Kind::Triangles, src.page, start, end);
+        }
+    }
+
     /// Like `triangle`, with the texture repeating outside 0..1 (Flash's `repeat` fills).
     pub fn triangle_wrapped(&mut self, src: AtlasRect, pts: [[f32; 2]; 3], uvs: [[f32; 2]; 3], tint: Tint) {
         self.push_triangle(src, pts, uvs, tint, true);
