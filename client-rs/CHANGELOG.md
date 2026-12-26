@@ -12,7 +12,7 @@ Keep each version short: changes go under `### ` group headings (Oryx 5, Arena, 
 on), one line per change players notice, summed up rather than item by item (the wiki has the
 details). Add to a group's line when a change adds to it, rather than adding another line.
 
-## Unreleased
+## 2.7.9 (2026-12-26)
 
 ### The Crucible
 - **The tower goes on past Vaelith:** the way up now builds itself on from the Apex, to harder champions, each with a trick of their own that you can turn against them. A portal home opens after the fifth floor, and your climb counts for every floor you cleared, even if you fall further up.
