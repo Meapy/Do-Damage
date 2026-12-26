@@ -3923,6 +3923,12 @@ fn draw_key_hint(ui: &mut Ui, lay: &Layout, label: &str, key: &str, mouse: (f64,
     }
 }
 
+/// How many of a tooltip's first lines sit beside its icon: the title and the tag under it, or the
+/// title alone when a rule comes straight after it (a pet's).
+fn lines_beside_icon(lines: &[Line]) -> usize {
+    lines.iter().take(2).position(|l| l.kind == LineKind::Rule).unwrap_or(2)
+}
+
 /// A tooltip box beside the mouse, kept inside the window: the item's icon and title on top, then
 /// the lines laid out by their kinds (`LineKind`) and wrapped to the box.
 pub(crate) fn draw_tooltip(ui: &mut Ui, lay: &Layout, lines: &[Line], icon: Option<i32>, accent: Option<u32>, mouse: (f64, f64)) {
@@ -3941,12 +3947,22 @@ pub(crate) fn draw_tooltip(ui: &mut Ui, lay: &Layout, lines: &[Line], icon: Opti
     }
     let mut marks: Vec<Mark> = Vec::new();
     let mut y: f32 = 0.0;
+    let beside = if icon.is_some() { lines_beside_icon(lines) } else { 2 };
     for (i, line) in lines.iter().enumerate() {
         let size = lay.font(line.size);
         let lh = size * 1.25;
-        // the first lines (title, tag) sit beside the icon
-        let indent = if i < 2 { icon_w } else { 0.0 };
-        if i == 2 {
+        let indent = if i < beside { icon_w } else { 0.0 };
+        if i == beside {
+            if beside == 1 {
+                // a title alone is level with the icon's middle
+                let down = ((icon_w - 4.0 * s - y) / 2.0).max(0.0).round();
+                for m in &mut marks {
+                    if let Mark::Text(_, _, _, ty, ..) = m {
+                        *ty += down;
+                    }
+                }
+                y += down;
+            }
             y = y.max(icon_w) + 4.0 * s;
         }
         match line.kind {
@@ -5870,6 +5886,14 @@ pub(crate) fn wrap(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_tooltips_rule_goes_under_its_icon() {
+        let text = || Line::new("Jade Golem", 18.0, true, VALUE);
+        assert_eq!(lines_beside_icon(&[text(), text(), Line::rule()]), 2);
+        // a pet has no tag under its name
+        assert_eq!(lines_beside_icon(&[text(), Line::rule(), text()]), 1);
+    }
 
     #[test]
     fn a_window_on_a_phone_reads_and_scrolls() {

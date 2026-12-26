@@ -9,6 +9,7 @@ Release 2.7.10: the Crucible's leaderboard put right for ten floors, pet generat
 
 ### Items
 - **Pet generators fit their slots:** eight of them (Kitsune Spirit, Jade Golem, Oni Warlord, Abyssal Krakenling, Ember Matriarch, Ember Wyrmling, Lantern Wisp and Pyramid Artifact) were drawn up to ten times too big, or twice too wide, over the items around them. They're now the size of any other item wherever items show: the vault, bags, trades, the Marketplace, the forge.
+- **Tidier pet descriptions:** the line under a pet's name ran straight through its picture. It's under the picture now, with the name level with it, for every item that has only a name at the top.
 
 ### Key & Pet Storage
 - **The Ivory Wyvern Key goes in:** the storage turned it away as if it weren't a key. It now goes in like any other, and so does the Mad God Mayhem Key, which had the same trouble.
@@ -34,6 +35,9 @@ Release 2.7.10: the Crucible's leaderboard put right for ten floors, pet generat
 - `Ui::item_icon_tinted` (`client-rs/app/src/hud.rs`) only shrank sprites 16 pixels tall. Seven generators use their pet's own picture, which 2.7.9 redrew at 48 or 80 pixels, and the Pyramid Artifact Generator's is 16 wide by 8 tall. `redraw::fit_item` (`client-rs/app/src/redraw.rs`) now sizes an item by its sprite's longer side; 8- and 16-pixel items are the size they were.
 - Client only. No server change, no Redis data touched, nothing for the owner to do.
 
+### Tooltips with only a name beside the icon
+- `draw_tooltip` (`client-rs/app/src/hud.rs`) took a tooltip's first two lines to be the title and its tag, so an item without a tag (pet stones) had its first rule drawn beside the icon. `lines_beside_icon` stops at the rule, and a title alone is centred on the icon. Client only.
+
 ### Keys the storage didn't know
 - The storage tells a key by its effect (`KeyPetStore.KindOf`, the client's `half_of`): `CreatePortal`. The Ivory Wyvern Key (`LairOfDraconis.xml`) and the Mad God Mayhem Key (`EquipKeys.xml`) opened their portals with the generic `Create`, which does the same thing in the game. Both are `CreatePortal` now, in the client's and the server's XML, so nothing changes when they're used. The wiki finds keys by the same effect.
 - The world server and the client both need it: each decides from its own XML. No Redis data changed; keys players already have go in as they are.
@@ -48,5 +52,5 @@ Release 2.7.10: the Crucible's leaderboard put right for ten floors, pet generat
 
 - The Crucible's leaderboard and Second Ascent: all server tests, with new ones for places, a climb replacing what it had saved, the Hall agreeing with the board and the event's dates; all client tests. On an isolated stack with the live board's climbs copied in: the window (English) and the sign (Dutch, the longest) looked at in the game, `/crucible status`, and a climb by the bot to floor 7 (on a build that let an admin's climb count): on the board as floor 7 while it was still climbing, as one entry, and still one after it left. The wiki was built and its Crucible page read. Not tried with a real group splitting up: the tests cover that.
 - `dotnet test` (`KeyShopTests`, `KeyPetStoreTests`), with a new test that every consumable item whose effect opens a portal goes in the storage.
-- `cargo test -p bsk-client`, with a new test that 8, 16, 16x8, 48 and 80 pixel items all fill the same box. Not looked at in the game; the seven big pictures were compared at slot size outside it.
+- `cargo test -p bsk-client`, with a new test that 8, 16, 16x8, 48 and 80 pixel items all fill the same box. A new test covers which tooltip lines sit beside the icon. Seen in the game on an isolated stack: Jade Golem Generators in the bag, and their tooltip.
 - The Elder sheets: every one of the 392 animated looks compared with 2.7.9's side by side, and the clearest faults close up; `cargo test -p bsk-client` and the wiki's build. Then in the game on a test server, frames 0.1 s apart of Dreadstump, Malphas, Septavius, Malus, Pyyr, Geb, Stheno and six of the smaller monsters shooting.
