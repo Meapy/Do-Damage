@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Runtime.CompilerServices;
+using Newtonsoft.Json.Linq;
 using Shared.crucible;
 using Shared.database.leaderboard;
 using Shared.resources;
@@ -695,6 +696,19 @@ namespace Tests
             // the rules know it as its champion's (an event's crucibleWhiteChance covers it)
             Assert.Equal(item, CrucibleRules.Floors.Single(f => f.Champion == champion).WhiteBag);
             Assert.True(CrucibleRules.IsWhiteBag(item));
+        }
+
+        // the vault's Collection has them all, under the Crucible, bottom floor to top; if not, run
+        // python tools/build_collection.py
+        [Fact]
+        public void TheCollectionHasEveryWhiteBag()
+        {
+            var json = JObject.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "resources", "data", "collection.json")));
+            var whites = CrucibleRules.Floors.Select(f => f.WhiteBag).ToList();
+            Assert.Empty(whites.Except(json["all"].Select(i => (string)i)));
+            var group = json["groups"].Single(g => (string)g["name"] == CrucibleRules.WorldName);
+            Assert.Equal(whites, group["items"].Select(i => (string)i));
+            Assert.True(Game.Value.Data.IdToObjectType.ContainsKey((string)group["icon"]));
         }
 
         // every champion drops the little copy of itself: 1 in 200 (Loot.PetDropRate halves a pet's chance)

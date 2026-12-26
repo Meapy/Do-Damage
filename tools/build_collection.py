@@ -9,8 +9,8 @@ Writes source/Shared/resources/data/collection.json:
   forged, sold or handed out), in the order the client lists them: by slot type, then tier, then
   name. The Collection's "All" view.
 - `groups`: where the untiered gear comes from, for its "Dungeons" view: each dungeon (hardest
-  first, by the wiki's difficulty) with the untiered gear its monsters and bosses drop, the
-  Empowered Elder bosses' unique items, the realm's own, then what the Divine Forge makes. An item
+  first, by the wiki's difficulty) with the untiered gear its monsters and bosses drop (the
+  Crucible among them, its champions' in the order of its floors), the Empowered Elder bosses' unique items, the realm's own, then what the Divine Forge makes. An item
   from two places is in both.
 
 Run it after adding gear, drops or dungeons; `--check` fails when the file is out of date (as a
@@ -19,6 +19,7 @@ test would).
 import argparse
 import json
 import os
+import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -29,6 +30,14 @@ OUT = os.path.join(ROOT, "source", "Shared", "resources", "data", "collection.js
 
 # kinds of gear that are no reward of play (the wiki's gear groups)
 NOT_COLLECTED = {"admin", "reward", "unobtainable", "test"}
+
+
+def crucible_champions():
+    """The Crucible's champions, bottom floor to top (CrucibleRules.Floors): its Hearts bring them
+    in, so none is on its map."""
+    with open(os.path.join(ROOT, "source", "Shared", "crucible", "CrucibleRules.cs"), encoding="utf-8-sig") as f:
+        floors = re.findall(r'new CrucibleFloor\((\d+), "[^"]+", "[^"]+", "([^"]+)"', f.read())
+    return [champion for _, champion in sorted(floors, key=lambda x: int(x[0]))]
 
 
 def build():
@@ -77,6 +86,10 @@ def build():
             continue
         portal = next(iter(g.portals.get(x["id"], [])), None)
         groups.append({"name": x["name"], "icon": portal, "level": x["level"], "items": items})
+    champions = crucible_champions()
+    in_dungeons.update(champions)
+    groups.append({"name": "The Crucible", "icon": "Crucible Portal",
+                   "level": g.level(max(d.boss_health(c) for c in champions)), "items": ut_drops(champions)})
     groups.sort(key=lambda gr: (-(gr["level"] or 0), gr["name"].lower()))
     necromantic = sorted(
         {b["item"] for b in d.resurrection()["bosses"] if b["item"] in untiered},

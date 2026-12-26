@@ -17,6 +17,7 @@ details). Add to a group's line when a change adds to it, rather than adding ano
 ### The Crucible
 - **Second Ascent**, until the end of 9 January (UTC): climb the Crucible twice as often, two climbs a day, or four with a Gilded Realm Pass.
 - **The leaderboard shows more of you:** each place now brings somebody new, so one player's or one group's repeat climbs no longer fill the top ten; everyone's best climb still counts, old five-floor ones included. The Hall of Champions' Crucible boards go by the same places. The best climb says how high it got ("Floor 5 of 10"), and `/crucible status` tells the best solo and the best group climb.
+- **In the Collection:** the vault's Collection has all ten champions' white bags, the upper five's new to it, together under The Crucible.
 - **Cleared floors are safe at once:** from the fifth floor up, your climb goes on the board as each champion falls, not when everyone has left. When a group splits up, each floor names everyone who cleared it, those who climbed on as well.
 
 ### Items

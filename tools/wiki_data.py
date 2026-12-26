@@ -217,8 +217,9 @@ class Data:
         hand-written behaviour replaces it (as InitDoomed does)."""
         inits = {}
         # .Init("x", ...), or .Init(O4, ...) with the name in a constant (private const string O4 =
-        # "Oryx the Mad God 4";), which may be in another file of the partial class
-        start = re.compile(r'\.Init(Doomed)?\(\s*(E\(|Elder\()?\s*(?:"([^"]+)"|([A-Za-z_]\w*)\s*,)')
+        # "Oryx the Mad God 4";), which may be in another file of the partial class, or in a class of
+        # its own (.Init(Serpent.Champion, ...), Wyrmcoil.cs)
+        start = re.compile(r'\.Init(Doomed)?\(\s*(E\(|Elder\()?\s*(?:"([^"]+)"|([A-Za-z_][\w.]*)\s*,)')
         doomed_names = {}
         paths = [p for p in glob.glob(os.path.join(LOGIC, "**", "*.cs"), recursive=True)
                  if os.path.basename(p) != "DoomedMonsters.cs"]
@@ -228,6 +229,11 @@ class Data:
             with open(path, encoding="utf-8-sig") as f:
                 texts[path] = f.read()
             consts.update(re.findall(r'\bconst string (\w+)\s*=\s*"([^"]+)"\s*;', texts[path]))
+            cls = None
+            for m in re.finditer(r'\bclass (\w+)|\bconst string ([^;]+);', texts[path]):
+                cls = m.group(1) or cls
+                for k, v in re.findall(r'(\w+)\s*=\s*"([^"]+)"', m.group(2) or ""):
+                    consts["%s.%s" % (cls, k)] = v
         for path in paths:
             text = texts[path]
             # a drop's chance named by a constant of the file (private const double FamilyGear =
@@ -257,7 +263,7 @@ class Data:
                             seen.add(h)
                             block += helpers[h]
                             todo.append(helpers[h])
-                name = m.group(3) or consts.get(m.group(4))
+                name = m.group(3) or consts.get(".".join(m.group(4).split(".")[-2:]))
                 if not name:
                     continue
                 if m.group(1):

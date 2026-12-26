@@ -5,6 +5,7 @@ Release 2.7.10: the Crucible's leaderboard put right for ten floors, pet generat
 ### The Crucible
 - **Second Ascent**, until the end of 9 January (UTC): climb the Crucible twice as often, two climbs a day, or four with a Gilded Realm Pass. The Nexus, `/boosts` and the wiki's Crucible page tell players while it runs.
 - **The leaderboard shows more of you:** one player held all ten solo places, as every climb took one. Now each place has to bring somebody who isn't on a better one, solo and group, so repeats no longer fill the board and everyone's best climb still counts. Climbs from when the tower had five floors stay, as floor 5. The Hall of Champions' Crucible boards go by the same places, so a few more players get their loot boost; nobody's place gets worse. The best climb says how high it got ("Floor 5 of 10"), on the board and its sign, and `/crucible status` tells the best solo and the best group climb.
+- **In the Collection:** the vault's Collection was missing the white bags of the upper five floors' champions. All ten are in it now, under a place of their own, The Crucible, in the order of the floors; the first five's were among the realm's.
 - **Cleared floors are safe at once:** from the fifth floor up, your climb goes on the board as each champion falls. Before, it was only written down once everyone had left, whatever the message said. When a group splits up, each floor names everyone who cleared it, those who climbed on as well.
 
 ### Items
@@ -25,6 +26,11 @@ Release 2.7.10: the Crucible's leaderboard put right for ten floors, pet generat
 - World server, account server and client redeploy; nobody is disconnected. Older clients get the new places too, without "of 10".
 - Redis: nothing to migrate. `crucible.climbs` keeps every climb in the same format; only what's shown changed.
 - Not done: the Arena's leaderboard still lists every run, repeats too.
+
+### The Crucible in the Collection
+- What and why: asked for by the owner. `tools/build_collection.py` hadn't been run since the upper floors, and the Hearts bring the champions in, so no map names them: it now reads them from `CrucibleRules.Floors`. `collection.json` regenerated.
+- `tools/wiki_data.py` didn't read a behaviour named by a class's constant (`.Init(Serpent.Champion, ...)`), so the wiki said a Skymite, the Table Heart and the Summit Heart drop Ouroveth's, Mirabel's and Caedryn's whites and pets. It names the champions now.
+- World server and website; nobody is disconnected. Older clients show it too (the list comes from the server). No Redis data changes. A white somebody already keeps in their vault lights up once it's been in a character's slots.
 
 ### Second Ascent
 - What and why: asked for by the owner, two weeks of double Crucible climbs. An event in `wServer.json` (`crucibleClimbs` 2, 2026-12-26 to 2027-01-10 00:00 UTC), as Twin Ascent was, without its white bags. It's on from the deploy and ends by itself: if this ships later than 27 December and should still run two weeks, move its `end` (and the date in the changelog, here and in `ServerEventsTests`).
@@ -51,6 +57,7 @@ Release 2.7.10: the Crucible's leaderboard put right for ten floors, pet generat
 ## Checks
 
 - The Crucible's leaderboard and Second Ascent: all server tests, with new ones for places, a climb replacing what it had saved, the Hall agreeing with the board and the event's dates; all client tests. On an isolated stack with the live board's climbs copied in: the window (English) and the sign (Dutch, the longest) looked at in the game, `/crucible status`, and a climb by the bot to floor 7 (on a build that let an admin's climb count): on the board as floor 7 while it was still climbing, as one entry, and still one after it left. The wiki was built and its Crucible page read. Not tried with a real group splitting up: the tests cover that.
+- The Crucible in the Collection: a new test that the Collection has every champion's white under The Crucible, in order; all server tests; `build_collection.py --check`; the wiki built and its pages for the upper three's whites read. Not opened in the game: the window draws whatever places the server lists.
 - `dotnet test` (`KeyShopTests`, `KeyPetStoreTests`), with a new test that every consumable item whose effect opens a portal goes in the storage.
 - `cargo test -p bsk-client`, with a new test that 8, 16, 16x8, 48 and 80 pixel items all fill the same box. A new test covers which tooltip lines sit beside the icon. Seen in the game on an isolated stack: Jade Golem Generators in the bag, and their tooltip.
 - The Elder sheets: every one of the 392 animated looks compared with 2.7.9's side by side, and the clearest faults close up; `cargo test -p bsk-client` and the wiki's build. Then in the game on a test server, frames 0.1 s apart of Dreadstump, Malphas, Septavius, Malus, Pyyr, Geb, Stheno and six of the smaller monsters shooting.

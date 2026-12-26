@@ -3470,7 +3470,9 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
     adding gear, drops or dungeons, `--check` to see it's current). The account's pieces are
     `account.<id>` `collection` (ushort array), seeded once from its characters, vault and gift
     chest, then added to as items enter a character's slots (`Inventory.InventoryChanged`). The
-    stand, `The Collection`, is placed by `VaultWorld.PlaceCollection`.
+    stand, `The Collection`, is placed by `VaultWorld.PlaceCollection`. The Crucible is a place of
+    its own since 2026-12-26: its champions come from `CrucibleRules.Floors`, as no map has them
+    (`CrucibleTests.TheCollectionHasEveryWhiteBag` fails until the script is rerun).
   - The pet pen (`tools/build_nexus_islands.py` `PEN`, `lay_pen`; `PetPen.cs`; `Player.PetPen.cs`,
     `PetPenActHandler.cs`, the client's `petpen.rs`; a raised pet is drawn as big as the size
     it's raised to (`Player.PetDrawScale`) and its stone's tooltip shows the raised size, damage
