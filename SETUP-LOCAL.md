@@ -778,7 +778,8 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
     doubling every five bought with fame, as chests and slots do) or `StorageGold` (100, flat).
   - `KeyPetStore.KindOf` says what goes in; the client's `keypets.rs` `half_of` must agree. Since
     2.7.9 that includes what unlocks the way to a dungeon (every consumable `ChangeObject` item: the
-    Vial of Pure Darkness, Oryx's incantations and the three runes), kept with the keys.
+    Vial of Pure Darkness, Oryx's incantations and the three runes), kept with the keys. A key must
+    open its portal with `CreatePortal`, not `Create`: the storage and the wiki know it by that.
   - Redis: `keyPets.<account>`, a hash of item type to a JSON list of each copy's `ItemData` (null
     for a plain one), and the account's `keyStorageLevel`, `petStorageLevel`, `keyStorageFame` and
     `petStorageFame`. Moves are one script with the character's inventory, under the account's lock.

@@ -2007,7 +2007,7 @@
       <Sound>use_key</Sound>
       <Consumable/>
       
-      <Activate id="Ivory Wyvern Portal">Create</Activate>
+      <Activate id="Ivory Wyvern Portal">CreatePortal</Activate>
       <feedPower>100</feedPower>
    </Object>
    <Object type="0x7411" id="lod Ivory Loot">

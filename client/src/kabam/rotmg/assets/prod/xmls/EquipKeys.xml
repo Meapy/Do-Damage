@@ -1022,7 +1022,7 @@
 
       <feedPower>200</feedPower>
       <BagType>7</BagType>
-      <Activate id="oryxPandemonium Portal">Create</Activate>
+      <Activate id="oryxPandemonium Portal">CreatePortal</Activate>
       <Track/>
    </Object>
    <Object type="0x36a0" id="Secluded Thicket Key">

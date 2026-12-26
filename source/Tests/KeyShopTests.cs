@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Reflection;
+using Shared.database.keypets;
 using Shared.resources;
 using WorldServer.core.objects.vendors;
 using Xunit;
@@ -53,6 +54,21 @@ namespace Tests
                     problems.Add($"{key}: {portal} leads to no world ({desc.DungeonName})");
             }
             Assert.True(problems.Count == 0, string.Join("\n", problems));
+        }
+
+        // The Key & Pet Storage tells a key by its effect: one that opens its portal with another
+        // (the Ivory Wyvern Key's was Create) couldn't be put in.
+        [Fact]
+        public void EveryKeyThatOpensAPortalGoesInTheStorage()
+        {
+            var data = Res.Value.GameData;
+            var portals = data.Portals.Values.Select(p => p.IdName).ToHashSet();
+            var keys = data.Items.Values
+                .Where(i => i.Consumable && i.SuccessorId == null && i.Quantity == 0
+                    && i.ActivateEffects.Any(e => e.Id != null && portals.Contains(e.Id)))
+                .ToList();
+            Assert.Contains(keys, i => i.ObjectId == "Ivory Wyvern Key");
+            Assert.Empty(keys.Where(i => KeyPetStore.KindOf(i) != KeyPetKind.Key).Select(i => i.ObjectId));
         }
 
         [Fact]
