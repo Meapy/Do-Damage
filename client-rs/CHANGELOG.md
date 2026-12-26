@@ -12,6 +12,11 @@ Keep each version short: changes go under `### ` group headings (Oryx 5, Arena, 
 on), one line per change players notice, summed up rather than item by item (the wiki has the
 details). Add to a group's line when a change adds to it, rather than adding another line.
 
+## Unreleased
+
+### Items
+- **Pet generators fit their slots:** the Kitsune Spirit, Jade Golem, Oni Warlord, Abyssal Krakenling, Ember Matriarch, Ember Wyrmling, Lantern Wisp and Pyramid Artifact Generators no longer spill over the items around them in the vault, your bags and everywhere else.
+
 ## 2.7.9 (2026-12-26)
 
 ### The Crucible

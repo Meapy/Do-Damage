@@ -16,6 +16,13 @@ pub fn fit_char(size: i32, src: crate::sprites::SrcRect) -> i32 {
     (size * 8 / side).max(1)
 }
 
+/// `size` at `scale` for an item's picture, laid out for an 8-pixel sprite: a bigger or wider one
+/// (a pet generator's 48- or 80-pixel pet) is drawn smaller, so it stays in its slot.
+pub fn fit_item(size: i32, scale: f32, src: SrcRect) -> i32 {
+    let side = src.w.max(src.h).max(8) as f32;
+    ((size as f32 * scale * 8.0 / side).round() as i32).max(1)
+}
+
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 struct Key {
     src: SrcRect,
@@ -371,6 +378,18 @@ mod tests {
         assert_eq!(*out.get_pixel(12 + 39, 12), Rgba([255, 0, 0, 255]));
         // Size 50 halves it.
         assert_eq!(redraw(&src, false, 50, 5.0).dimensions(), (20 + 24, 20 + 13));
+    }
+
+    #[test]
+    fn items_of_any_size_fit_a_slot() {
+        // At size 80 an 8-pixel item is 32 pixels wide; every other sheet's fits the same box.
+        for (w, h) in [(8, 8), (16, 16), (16, 8), (48, 48), (80, 80)] {
+            for scale in [1.0, 1.25, 2.0] {
+                let size = fit_item(80, scale, SrcRect { sheet: 0, x: 0, y: 0, w, h });
+                let side = w.max(h) as f32 * 5.0 * size as f32 / 100.0;
+                assert!((side - 32.0 * scale).abs() <= 2.0, "{w}x{h} at {scale}: {side}");
+            }
+        }
     }
 
     #[test]

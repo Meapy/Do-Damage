@@ -735,8 +735,7 @@ impl Ui<'_> {
     pub(crate) fn item_icon_tinted(&mut self, item: i32, size: i32, cx: f32, cy: f32, scale: f32, tint: Tint) {
         let Some(desc) = self.data.objects.get(&(item as u16)) else { return };
         let Some(src) = self.src(&desc.texture) else { return };
-        let size = if src.h == 16 { size / 2 } else { size };
-        let size = ((size as f32 * scale).round() as i32).max(1);
+        let size = crate::redraw::fit_item(size, scale, src);
         let dye = crate::redraw::item_dye(self.sprites, desc);
         let Some(icon) = self.redrawer.get(self.sprites, self.renderer, src, false, size, dye) else { return };
         let (w, h) = (icon.w as f32, icon.h as f32);
