@@ -246,6 +246,7 @@
 "FLOOR CLEARED": "ETAGE BEZWUNGEN",
 "FLOOR {floor}": "ETAGE {floor}",
 "Floor {floor}": "Ebene {floor}",
+"Floor {floor} of {floors}": "Ebene {floor} von {floors}",
 "Forge": "Schmiede",
 "Forge  ·  {price}": "Schmieden  ·  {price}",
 "Forge Ready Items": "Schmiedebereite Gegenstände",

@@ -246,6 +246,7 @@
 "FLOOR CLEARED": "ЭТАЖ ПРОЙДЕН",
 "FLOOR {floor}": "ЭТАЖ {floor}",
 "Floor {floor}": "Этаж {floor}",
+"Floor {floor} of {floors}": "Этаж {floor} из {floors}",
 "Forge": "Кузня",
 "Forge  ·  {price}": "Выковать  ·  {price}",
 "Forge Ready Items": "Готово к ковке",

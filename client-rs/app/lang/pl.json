@@ -246,6 +246,7 @@
 "FLOOR CLEARED": "PIĘTRO ZDOBYTE",
 "FLOOR {floor}": "PIĘTRO {floor}",
 "Floor {floor}": "Piętro {floor}",
+"Floor {floor} of {floors}": "Piętro {floor} z {floors}",
 "Forge": "Kuźnia",
 "Forge  ·  {price}": "Wykuj  ·  {price}",
 "Forge Ready Items": "Gotowe do wykucia",

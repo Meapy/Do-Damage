@@ -53,7 +53,8 @@ namespace WorldServer.core.worlds.impl.crucible
     // it cleared and the time to the last of them, with the players there when that floor fell
     // who never fell themselves (Fell), solo or group as it began; those who left by a portal, or
     // fell above the fifth floor, keep an entry for the last floor they cleared (CrucibleRules.
-    // Standings). Not a climb that cleared nothing, nor one an admin was in, before it began or
+    // Standings). From the fifth floor on it's saved as each floor falls (Save), so what's cleared
+    // outlives the server. Not a climb that cleared nothing, nor one an admin was in, before it began or
     // after (_staff). Admins'
     // /crucible floor still jumps (the ascent: CrucibleMessage.Ascend, everyone moved up at once).
     public sealed class CrucibleWorld : DoomedMinigame
@@ -89,6 +90,7 @@ namespace WorldServer.core.worlds.impl.crucible
         private long _climbStart, _floorStart;
         private readonly List<string> _climbers = new List<string>();
         private bool _recorded;
+        private readonly HashSet<string> _saved = new HashSet<string>(); // what the climb has put on the board (DbCrucibleRuns.Save)
         private bool _forced; // an admin's /crucible floor: a test, kept off the board and out of the announcements
         private bool _staff;  // an admin was in the climb: kept off the board
         private TickTime _time;
@@ -402,7 +404,11 @@ namespace WorldServer.core.worlds.impl.crucible
             if (entity is Player p)
             {
                 if (_stage != Stage.Lobby && CrucibleAccess.IsAdmin(p.Client?.Account))
+                {
                     _staff = true;
+                    if (!_recorded)
+                        Save(); // what it had saved comes off the board
+                }
                 Send(StatusFor(), p);
                 if (_stage == Stage.Lobby && !_counting)
                     p.SendInfo($"The Crucible: {CrucibleRules.Floors.Count} floors, a champion on each, and a way home from the {Nth(CrucibleRules.ExitFloor)} on. The climb begins a minute after the first arrives; say GO to begin sooner. " +
@@ -818,6 +824,9 @@ namespace WorldServer.core.worlds.impl.crucible
                 return;
             }
 
+            if (floor >= CrucibleRules.ExitFloor && !_recorded)
+                Save();
+
             _stage = Stage.Resting;
             PlayMusic(CrucibleRules.TowerMusic);
             if (_hearts.TryGetValue(floor, out var h))
@@ -863,30 +872,41 @@ namespace WorldServer.core.worlds.impl.crucible
         // a climber defeated (Player.HandleDefeat): off the board for this climb
         public void Fell(Player player) => _fallen.Add(player.Name);
 
+        // the climb on the board as it stands, in place of what it saved before: the floors cleared
+        // and the time to the last of them (CrucibleRules.Standings); solo or group as it began.
+        // Nothing for a test, or with an admin in it
+        private List<CrucibleStanding> Save()
+        {
+            var standings = CrucibleRules.Standings(_banked, _cleared, _fallen);
+            try
+            {
+                DbCrucibleRuns.Save(GameServer.Database.Conn, _saved, _staff || _forced ? new List<CrucibleStanding>() : standings, _climbers.Count > 1);
+            }
+            catch (Exception e)
+            {
+                StaticLogger.Instance.Error($"The Crucible: saving the climb failed: {e.Message}");
+            }
+            return standings;
+        }
+
+        // the climb is over: saved for the last time, and announced if it's the best
         private void Record()
         {
             if (_recorded || _climbers.Count == 0)
                 return;
             _recorded = true;
-            // the floors cleared and the time to the last of them (CrucibleRules.Standings); solo or
-            // group as the climb began
-            var standings = CrucibleRules.Standings(_banked, _cleared, _fallen);
+            var standings = Save();
             var group = _climbers.Count > 1;
-            if (!_staff)
+            if (!_staff && standings.Count > 0)
                 try
                 {
-                    var db = GameServer.Database.Conn;
-                    foreach (var s in standings)
-                    {
-                        var best = DbCrucibleRuns.RankOf(db, s.Floor, s.Seconds, group) == 0;
-                        DbCrucibleRuns.Add(db, s.Floor, s.Seconds, s.Players, group);
-                        if (best && s == standings[0])
-                            GameServer.ChatManager.Arena($"New {(group ? "group" : "solo")} Crucible record: {(s.Floor >= CrucibleRules.Floors.Count ? "conquered" : $"floor {s.Floor}")} in {DbArenaRuns.FormatTime(s.Seconds)} by {string.Join(", ", s.Players)}!");
-                    }
+                    var s = standings[0];
+                    if (DbCrucibleRuns.RankOf(GameServer.Database.Conn, s.Floor, s.Seconds, group) == 0)
+                        GameServer.ChatManager.Arena($"New {(group ? "group" : "solo")} Crucible record: {CrucibleRules.Reached(s.Floor)} in {DbArenaRuns.FormatTime(s.Seconds)} by {string.Join(", ", s.Players)}!");
                 }
                 catch (Exception e)
                 {
-                    StaticLogger.Instance.Error($"The Crucible: recording the climb failed: {e.Message}");
+                    StaticLogger.Instance.Error($"The Crucible: reading the board failed: {e.Message}");
                 }
             var why = _cleared == 0 ? "nothing cleared" : _staff ? "an admin in it" : standings.Count == 0 ? "everyone there fell"
                 : "on the board: " + string.Join("; ", standings.Select(s => $"floor {s.Floor} for {string.Join(", ", s.Players)}"));
@@ -993,7 +1013,12 @@ namespace WorldServer.core.worlds.impl.crucible
                     _climbers.Add(p.Name);
                 Countdown(0, null, null);
             }
-            _recorded = _forced = true; // a test: kept off the leaderboard
+            if (!_recorded)
+            {
+                _recorded = _forced = true; // a test: kept off the leaderboard, and what it had saved comes off
+                Save();
+            }
+            _forced = true;
             _way = null;
             BuildPlatform(floor);
             if (_champion?.World == this)

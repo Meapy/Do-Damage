@@ -246,6 +246,7 @@
 "FLOOR CLEARED": "KAT TEMİZLENDİ",
 "FLOOR {floor}": "KAT {floor}",
 "Floor {floor}": "{floor}. kat",
+"Floor {floor} of {floors}": "{floors} kattan {floor}. kat",
 "Forge": "Demirhane",
 "Forge  ·  {price}": "Döv  ·  {price}",
 "Forge Ready Items": "Dövülmeye hazır eşyalar",

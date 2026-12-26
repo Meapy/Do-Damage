@@ -1116,6 +1116,15 @@ pub fn run_reached(wave: i32, crucible: Option<i32>) -> String {
     }
 }
 
+/// `run_reached` for a best run, shown on its own: the Crucible's with how many floors there are,
+/// "Floor 5 of 10".
+pub fn best_reached(wave: i32, crucible: Option<i32>) -> String {
+    match crucible {
+        Some(floors) if wave < floors => tf!("Floor {floor} of {floors}", floor = wave, floors),
+        _ => run_reached(wave, crucible),
+    }
+}
+
 /// The leaderboard's runs in `body`: the best one in a gold-edged card (its wave, time, arena
 /// and everyone who took part; from Season 2 the Empowered bosses it slew and the round it ended
 /// in), then the rest a row each. The viewer's own name stands out. With `crucible` (its
@@ -1134,7 +1143,7 @@ fn draw_runs(ui: &mut Ui, runs: &[ArenaRun], body: [f32; 4], s: f32, me: &str, c
     let (x, mut y) = (card[0] + 16.0 * s, card[1] + 12.0 * s);
     let big = font(22.0);
     ui.label("#1", x, y, big, true, GOLD);
-    let wave = run_reached(best.wave, crucible);
+    let wave = best_reached(best.wave, crucible);
     let wx = x + ui.measure("#1", big, true) + 14.0 * s;
     ui.label(&wave, wx, y, big, true, color::TEXT);
     let tx = wx + ui.measure(&wave, big, true) + 14.0 * s;

@@ -246,6 +246,7 @@
 "FLOOR CLEARED": "PISO SUPERADO",
 "FLOOR {floor}": "PISO {floor}",
 "Floor {floor}": "Piso {floor}",
+"Floor {floor} of {floors}": "Piso {floor} de {floors}",
 "Forge": "Forja",
 "Forge  ·  {price}": "Forjar  ·  {price}",
 "Forge Ready Items": "Objetos listos para forjar",

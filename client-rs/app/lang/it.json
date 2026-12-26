@@ -246,6 +246,7 @@
 "FLOOR CLEARED": "PIANO SUPERATO",
 "FLOOR {floor}": "PIANO {floor}",
 "Floor {floor}": "Piano {floor}",
+"Floor {floor} of {floors}": "Piano {floor} di {floors}",
 "Forge": "Forgia",
 "Forge  ·  {price}": "Forgia  ·  {price}",
 "Forge Ready Items": "Oggetti pronti da forgiare",

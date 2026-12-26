@@ -246,6 +246,7 @@
 "FLOOR CLEARED": "ÉTAGE CONQUIS",
 "FLOOR {floor}": "ÉTAGE {floor}",
 "Floor {floor}": "Étage {floor}",
+"Floor {floor} of {floors}": "Étage {floor} sur {floors}",
 "Forge": "Forge",
 "Forge  ·  {price}": "Forger  ·  {price}",
 "Forge Ready Items": "Objets prêts à forger",

@@ -1,6 +1,11 @@
-Release 2.7.10: pet generators fit their slots, and the Key & Pet Storage takes the Ivory Wyvern Key. Deploys the world server, the account server and the client; nobody is disconnected.
+Release 2.7.10: the Crucible's leaderboard put right for ten floors, pet generators fit their slots, and the Key & Pet Storage takes the Ivory Wyvern Key. Deploys the world server, the account server and the client; nobody is disconnected.
 
 ## For players
+
+### The Crucible
+- **Second Ascent**, until the end of 9 January (UTC): climb the Crucible twice as often, two climbs a day, or four with a Gilded Realm Pass. The Nexus, `/boosts` and the wiki's Crucible page tell players while it runs.
+- **The leaderboard shows more of you:** one player held all ten solo places, as every climb took one. Now each place has to bring somebody who isn't on a better one, solo and group, so repeats no longer fill the board and everyone's best climb still counts. Climbs from when the tower had five floors stay, as floor 5. The Hall of Champions' Crucible boards go by the same places, so a few more players get their loot boost; nobody's place gets worse. The best climb says how high it got ("Floor 5 of 10"), on the board and its sign, and `/crucible status` tells the best solo and the best group climb.
+- **Cleared floors are safe at once:** from the fifth floor up, your climb goes on the board as each champion falls. Before, it was only written down once everyone had left, whatever the message said. When a group splits up, each floor names everyone who cleared it, those who climbed on as well.
 
 ### Items
 - **Pet generators fit their slots:** eight of them (Kitsune Spirit, Jade Golem, Oni Warlord, Abyssal Krakenling, Ember Matriarch, Ember Wyrmling, Lantern Wisp and Pyramid Artifact) were drawn up to ten times too big, or twice too wide, over the items around them. They're now the size of any other item wherever items show: the vault, bags, trades, the Marketplace, the forge.
@@ -9,6 +14,18 @@ Release 2.7.10: pet generators fit their slots, and the Key & Pet Storage takes 
 - **The Ivory Wyvern Key goes in:** the storage turned it away as if it weren't a key. It now goes in like any other, and so does the Mad God Mayhem Key, which had the same trouble.
 
 ## Details
+
+### The Crucible's leaderboard with ten floors
+- What and why: asked for by the owner. Alas held all ten solo places, the group top 10 was seven groups, climbs were only saved as their world emptied (a crash lost floors players had been told were on the board), and a climb that split up listed whoever left alone.
+- `CrucibleRules.Places` (which climbs hold a place), `Standings` (who a floor's entry names) and `Reached`; `DbCrucibleRuns.Save` replaces `Add`, swapping a climb's entries in one transaction; `CrucibleWorld.Save` calls it at each floor from the fifth and as the climb ends. `ChampionSweep` ranks the group board by the same places. `CrucibleController` without `players` gives the best of both kinds. `/crucible status`. Client: `npc::best_reached` for the window's top climb and the sign, with its line in all ten languages; a sign's one-line text too long for its card is drawn smaller before it's cut (`signs.rs`; Dutch lost the time).
+- World server, account server and client redeploy; nobody is disconnected. Older clients get the new places too, without "of 10".
+- Redis: nothing to migrate. `crucible.climbs` keeps every climb in the same format; only what's shown changed.
+- Not done: the Arena's leaderboard still lists every run, repeats too.
+
+### Second Ascent
+- What and why: asked for by the owner, two weeks of double Crucible climbs. An event in `wServer.json` (`crucibleClimbs` 2, 2026-12-26 to 2027-01-10 00:00 UTC), as Twin Ascent was, without its white bags. It's on from the deploy and ends by itself: if this ships later than 27 December and should still run two weeks, move its `end` (and the date in the changelog, here and in `ServerEventsTests`).
+- The rebuilt wiki had lost the Crucible's event note: `{{gen:crucible-event}}` is back, in `website/wiki/arena.md`.
+- World server and website. No Redis data changes.
 
 ### Item icons of any size
 - `Ui::item_icon_tinted` (`client-rs/app/src/hud.rs`) only shrank sprites 16 pixels tall. Seven generators use their pet's own picture, which 2.7.9 redrew at 48 or 80 pixels, and the Pyramid Artifact Generator's is 16 wide by 8 tall. `redraw::fit_item` (`client-rs/app/src/redraw.rs`) now sizes an item by its sprite's longer side; 8- and 16-pixel items are the size they were.
@@ -20,5 +37,6 @@ Release 2.7.10: pet generators fit their slots, and the Key & Pet Storage takes 
 
 ## Checks
 
+- The Crucible's leaderboard and Second Ascent: all server tests, with new ones for places, a climb replacing what it had saved, the Hall agreeing with the board and the event's dates; all client tests. On an isolated stack with the live board's climbs copied in: the window (English) and the sign (Dutch, the longest) looked at in the game, `/crucible status`, and a climb by the bot to floor 7 (on a build that let an admin's climb count): on the board as floor 7 while it was still climbing, as one entry, and still one after it left. The wiki was built and its Crucible page read. Not tried with a real group splitting up: the tests cover that.
 - `dotnet test` (`KeyShopTests`, `KeyPetStoreTests`), with a new test that every consumable item whose effect opens a portal goes in the storage.
 - `cargo test -p bsk-client`, with a new test that 8, 16, 16x8, 48 and 80 pixel items all fill the same box. Not looked at in the game; the seven big pictures were compared at slot size outside it.

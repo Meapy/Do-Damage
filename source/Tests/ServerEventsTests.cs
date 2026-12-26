@@ -127,7 +127,7 @@ namespace Tests
         {
             var config = ServerConfig.ReadJson(File.ReadAllText(Path.Combine(SourceDir(), "WorldServer", "wServer.json")));
             var events = config.serverSettings.events;
-            var e = events.Single(x => x.crucibleClimbs > 1);
+            var e = events.Single(x => x.name == "Twin Ascent");
             Assert.Equal(2, e.crucibleClimbs);
             Assert.Equal(TimeSpan.FromDays(14), e.end - e.start);
             Assert.Equal(DateTimeKind.Utc, e.end.Kind);
@@ -149,6 +149,21 @@ namespace Tests
             Assert.Equal(1, ServerEvents.RelicChance(events, Utc(12, 3)));
 
             Assert.Equal($"{e.name}: you may climb the Crucible twice as often each day, and its champions' white bags drop twice as often, until the end of 5 December (UTC)!", e.Message());
+        }
+
+        // Twin Ascent's climbs again over the New Year, without its white bags
+        [Fact]
+        public void SecondAscentDoublesTheCruciblesClimbsUntilTheNinthOfJanuary()
+        {
+            var config = ServerConfig.ReadJson(File.ReadAllText(Path.Combine(SourceDir(), "WorldServer", "wServer.json")));
+            var events = config.serverSettings.events;
+            var e = events.Single(x => x.name == "Second Ascent");
+            Assert.Equal(1, ServerEvents.CrucibleClimbs(events, Utc(12, 25, 23, 59, 59)));
+            Assert.Equal(2, ServerEvents.CrucibleClimbs(events, Utc(12, 26)));
+            Assert.Equal(2, ServerEvents.CrucibleClimbs(events, new DateTime(2027, 1, 9, 23, 59, 59, DateTimeKind.Utc)));
+            Assert.Equal(1, ServerEvents.CrucibleClimbs(events, new DateTime(2027, 1, 10, 0, 0, 0, DateTimeKind.Utc)));
+            Assert.Equal(1, ServerEvents.CrucibleWhiteChance(events, Utc(12, 30)));
+            Assert.Equal("Second Ascent: you may climb the Crucible twice as often each day, until the end of 9 January (UTC)!", e.Message());
         }
 
         private static string SourceDir()

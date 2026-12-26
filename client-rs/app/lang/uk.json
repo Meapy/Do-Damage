@@ -246,6 +246,7 @@
 "FLOOR CLEARED": "ПОВЕРХ ПРОЙДЕНО",
 "FLOOR {floor}": "ПОВЕРХ {floor}",
 "Floor {floor}": "Поверх {floor}",
+"Floor {floor} of {floors}": "Поверх {floor} з {floors}",
 "Forge": "Кузня",
 "Forge  ·  {price}": "Викувати  ·  {price}",
 "Forge Ready Items": "Готове до кування",

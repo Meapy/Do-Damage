@@ -12,7 +12,7 @@ namespace WorldServer.core.commands
     public abstract partial class Command
     {
         // /crucible: into the climb the Nexus's Crucible portal leads to (as /arena), once it's open
-        // to you; /crucible status: whether it is and the best climbs. Admins, in a Crucible:
+        // to you; /crucible status: whether it is and the best solo and group climbs. Admins, in a Crucible:
         // /crucible floor <n> jumps the climb to that floor (a test, kept off the leaderboard);
         // /crucible up walks you up every way from there on (again: stops), to test a whole climb;
         // /crucible equip <item> puts an item in the ability slot (testing the white bags).
@@ -63,9 +63,9 @@ namespace WorldServer.core.commands
                         : $"<Crucible> {why}");
                     if (open && !CrucibleAccess.IsAdmin(player.Client.Account))
                         player.SendInfo($"<Crucible> Climbs left today: {CrucibleAccess.ClimbsLeft(player.Client)} of {CrucibleAccess.DailyClimbs(player.Client)} (a new day at 00:00 UTC).");
-                    var top = DbCrucibleRuns.Top(player.GameServer.Database.Conn, 3);
-                    for (var i = 0; i < top.Count; i++)
-                        player.SendInfo($"<Crucible> #{i + 1}: {(top[i].Floors >= CrucibleRules.Floors.Count ? "conquered" : $"floor {top[i].Floors}")} in {DbArenaRuns.FormatTime(top[i].Seconds)} by {string.Join(", ", top[i].Players)}");
+                    foreach (var solo in new[] { true, false })
+                        if (DbCrucibleRuns.Top(player.GameServer.Database.Conn, 1, solo).FirstOrDefault() is { } top)
+                            player.SendInfo($"<Crucible> Best {(solo ? "solo" : "group")} climb: {CrucibleRules.Reached(top.Floors)} in {DbArenaRuns.FormatTime(top.Seconds)} by {string.Join(", ", top.Players)}");
                     return true;
                 }
                 if (player.World is CrucibleWorld)

@@ -1,3 +1,4 @@
+using Shared.crucible;
 using StackExchange.Redis;
 using System;
 using System.Collections.Generic;
@@ -26,9 +27,12 @@ namespace Shared.database.leaderboard
     /// that's larger the quicker the climb, so the quickest of the highest ranks first. A member is
     /// "<unix ms>|<seconds>|<solo or group>|<players>", players joined by ", ": those there when its
     /// last floor fell who never fell themselves (and, from the fifth floor up, one more for each
-    /// lower floor somebody left at or fell above: CrucibleRules.Standings). A climb an admin was in isn't added. The board
-    /// began again with 2.6.5: the climbs from before (admins' among them, and everyone who began
-    /// one) are kept in `crucible.runs`, which nothing reads.
+    /// lower floor somebody left at or fell above: CrucibleRules.Standings). From the fifth floor up
+    /// a climb is saved as each floor falls (Save), in place of what it had saved before. A climb an
+    /// admin was in isn't kept. Every climb stays in the set; the boards show those that hold a
+    /// place (CrucibleRules.Places). The board began again with 2.6.5: the climbs from before
+    /// (admins' among them, and everyone who began one) are kept in `crucible.runs`, which nothing
+    /// reads.
     public static class DbCrucibleRuns
     {
         public const string Key = "crucible.climbs";
@@ -40,16 +44,35 @@ namespace Shared.database.leaderboard
         public static string Member(long time, int seconds, IEnumerable<string> players, bool group) =>
             $"{time}|{Math.Clamp(seconds, 0, MAX_SECONDS)}|{(group ? "group" : "solo")}|{string.Join(", ", players.Select(p => (p ?? "").Replace("|", "")))}";
 
-        public static void Add(IDatabase db, int floors, int seconds, IEnumerable<string> players, bool group) =>
-            db.SortedSetAdd(Key, Member(DateTimeOffset.UtcNow.ToUnixTimeMilliseconds(), seconds, players, group), Score(floors, seconds), CommandFlags.FireAndForget);
+        /// Puts a climb's entries on the board in place of those it saved before, both at once.
+        /// `saved` holds every member the climb has written, and takes the new ones; no standings
+        /// takes the climb off the board.
+        public static void Save(IDatabase db, ISet<string> saved, IEnumerable<CrucibleStanding> standings, bool group)
+        {
+            var now = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
+            var entries = standings.Select(s => new SortedSetEntry(Member(now, s.Seconds, s.Players, group), Score(s.Floor, s.Seconds))).ToArray();
+            if (saved.Count == 0 && entries.Length == 0)
+                return;
+            var both = db.CreateTransaction();
+            if (saved.Count > 0)
+                _ = both.SortedSetRemoveAsync(Key, saved.Select(m => (RedisValue)m).ToArray());
+            if (entries.Length > 0)
+                _ = both.SortedSetAddAsync(Key, entries);
+            foreach (var e in entries)
+                saved.Add(e.Element);
+            both.Execute(CommandFlags.FireAndForget);
+        }
 
+        /// Every climb, best first, a player's repeats and all.
         public static List<DbCrucibleRun> Top(IDatabase db, int count) =>
             db.SortedSetRangeByRankWithScores(Key, 0, Math.Max(1, count) - 1, Order.Descending)
                 .Select(e => Parse(e.Element, e.Score)).ToList();
 
-        /// The best solo (or group) climbs, best first, from the top `scan`.
+        /// The solo (or group) climbs that hold a place (CrucibleRules.Places), best first, from the
+        /// top `scan`.
         public static List<DbCrucibleRun> Top(IDatabase db, int count, bool solo, int scan = 1000) =>
-            Top(db, scan).Where(r => r.Solo == solo).Take(Math.Max(1, count)).ToList();
+            CrucibleRules.Places(Top(db, scan).Where(r => r.Solo == solo), r => r.Players, StringComparer.OrdinalIgnoreCase)
+                .Take(Math.Max(1, count)).ToList();
 
         /// How many solo (or group) climbs, of the top `scan`, rank above one of `floors` in
         /// `seconds`: 0 when it would be the best.

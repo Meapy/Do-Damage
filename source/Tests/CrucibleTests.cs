@@ -85,7 +85,8 @@ namespace Tests
         }
 
         // a climb's entries on the board: those there for its last floor who never fell share one;
-        // from the fifth floor up, whoever left by the portal or fell higher keeps the floor they cleared
+        // from the fifth floor up, whoever left by the portal or fell higher keeps the floor they
+        // cleared, beside everyone who cleared it with them
         [Fact]
         public void ClearedFloorsAreKeptFromTheFifth()
         {
@@ -96,8 +97,27 @@ namespace Tests
             Assert.Equal("4 400 A", Show(CrucibleRules.Standings(new Dictionary<string, (int, int)> { ["A"] = (4, 400), ["B"] = (2, 200) }, 4, new HashSet<string> { "B" })));
             Assert.Equal("", Show(CrucibleRules.Standings(new Dictionary<string, (int, int)> { ["A"] = (4, 400) }, 4, new HashSet<string> { "A" })));
             // left at the fifth, fell on the seventh, and climbed on
-            Assert.Equal("7 900 A; 6 700 C; 5 500 B", Show(CrucibleRules.Standings(
+            Assert.Equal("7 900 A; 6 700 A,C; 5 500 A,B,C", Show(CrucibleRules.Standings(
                 new Dictionary<string, (int, int)> { ["A"] = (7, 900), ["B"] = (5, 500), ["C"] = (6, 700) }, 7, new HashSet<string> { "C" })));
+        }
+
+        // a place on the board needs a player no better one has: repeats go, and everyone's best stays
+        [Fact]
+        public void EveryPlaceOnTheBoardBringsSomebodyNew()
+        {
+            static string Show(params string[] climbs) => string.Join(" ", CrucibleRules.Places(climbs, c => c.Split(','), StringComparer.OrdinalIgnoreCase));
+            Assert.Equal("Ann Bo Cy", Show("Ann", "Ann", "Bo", "ann", "Bo", "Cy"));
+            // a pair of the best three has no place of its own; one with somebody new does
+            Assert.Equal("Ann,Bo,Cy Ann,Di", Show("Ann,Bo,Cy", "Bo,Ann", "Cy,Bo,Ann", "Ann,Di", "Di"));
+            // a climb that split up: the conquerors, then the floors others left at
+            Assert.Equal("Ann,Bo Ann,Bo,Cy", Show("Ann,Bo", "Ann,Bo,Cy", "Ann,Bo"));
+        }
+
+        [Fact]
+        public void AClimbIsToldWithTheTowersHeight()
+        {
+            Assert.Equal("floor 5 of 10", CrucibleRules.Reached(5));
+            Assert.Equal("conquered", CrucibleRules.Reached(10));
         }
 
         // the Blackout: every kind of sweep leaves at least two fifths of the floor safe, and no

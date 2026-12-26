@@ -246,6 +246,7 @@
 "FLOOR CLEARED": "VERDIEPING VERSLAGEN",
 "FLOOR {floor}": "VERDIEPING {floor}",
 "Floor {floor}": "Verdieping {floor}",
+"Floor {floor} of {floors}": "Verdieping {floor} van {floors}",
 "Forge": "Smidse",
 "Forge  ·  {price}": "Smeden  ·  {price}",
 "Forge Ready Items": "Klaar om te smeden",

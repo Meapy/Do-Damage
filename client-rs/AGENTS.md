@@ -333,6 +333,9 @@ Example, the Arena (portal in the shrine's floor north-west of the spawn; monste
   {"spawns":[{"name":"..","x":[..],"y":[..]}]}` round that spot; `/realm2 camp <name>` stops at the
   camp's edge, its boss out of sight. A whole climb:
   `/crucible;;/god;;GO;;/crucible up` (walks you up every way) and a `/smite 60 9999999` every line after.
+  With `bsk-bot` the way to floor II takes its full 150 s (`WayMaxMs`), then a floor about 20 s to a minute.
+  An admin's climb never goes on the leaderboard: to test that, start the stack from a build whose
+  `CrucibleWorld.Begin` leaves `_staff` alone (put the line back at once), and read `crucible.climbs`.
 - **The Arena's fights:** `--say "/arena;;/god;;/arenatest probe 70 <names, split by commas>"`
   with the bot, then read `ArenaProbe:` in `build/iso<N>/ws/logs` (about 25 s a boss). A boss whose
   helpers heal themselves can time out with only those left, as the probe's strikes are weak. For one

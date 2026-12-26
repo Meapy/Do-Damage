@@ -246,6 +246,7 @@
 "FLOOR CLEARED": "ANDAR CONCLUÍDO",
 "FLOOR {floor}": "ANDAR {floor}",
 "Floor {floor}": "Andar {floor}",
+"Floor {floor} of {floors}": "Andar {floor} de {floors}",
 "Forge": "Forja",
 "Forge  ·  {price}": "Forjar  ·  {price}",
 "Forge Ready Items": "Itens prontos para forjar",

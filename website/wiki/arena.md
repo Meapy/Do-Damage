@@ -108,7 +108,9 @@ A tower of floors in the sky, each with one champion and no waves: up to four of
 - **Who:** anyone who has reached **wave 50 of the Arena**, or has a Gilded [Realm Pass](realm-pass.html).
 - **How often:** one climb a day, two with the Gilded pass. A new day starts at midnight UTC.
 - **Where:** the portal across Realm 2's vortex from the Arena pit, or `/crucible`.
-  `/crucible status` says whether you can go and how many climbs you have left.
+  `/crucible status` says whether you can go, how many climbs you have left and the best climbs.
+
+{{gen:crucible-event}}
 
 The climb starts a minute after the first player arrives, or sooner if someone says **GO**. After
 that, nobody else can join. Each extra player only adds about a sixth to a champion's health, so
@@ -131,12 +133,15 @@ Each champion fights in phases, called out on screen. Beat one and you're healed
 the next floor builds itself out of the sky. Fall and you're sent back to the Nexus, alive, but your
 climb is over. Each has music, sounds and a voice of their own, and many of their attacks can be
 heard coming: the tide drawing back, the hours ticking before they strike. The champions drop white bags and pets of their own (1 in 200),
-and the best climbs go on the Crucible leaderboards.
+and the best climbs go on the Crucible leaderboards, solo and group: the most floors cleared first,
+then the quickest. Each place has to bring somebody new, so your own repeats don't fill the board;
+your best climb is the one that counts.
 
 ### The upper floors
 
 Beat Vaelith and a **portal to the Nexus** opens beside the way up. Leave by it, or fall further up,
-and your climb still counts for every floor you cleared. Fall before the fifth floor is cleared and
+and your climb still counts for every floor you cleared: it goes on the board as each champion
+falls, with everyone who was there. Fall before the fifth floor is cleared and
 it doesn't. The upper champions are harder than Vaelith, a little more with each floor. Each
 has one trick that the whole fight turns on, and using it against them is the fastest way to win.
 
