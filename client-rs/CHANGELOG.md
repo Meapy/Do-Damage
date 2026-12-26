@@ -25,6 +25,9 @@ details). Add to a group's line when a change adds to it, rather than adding ano
 ### Key & Pet Storage
 - **The Ivory Wyvern Key goes in:** the storage now takes it like any other dungeon key, and the Mad God Mayhem Key too.
 
+### Elder dungeons
+- **Attacks that look right:** the Elder and Necromantic bosses and their dungeons' monsters no longer throw a big painted cannonball, breath or slash out to one side whichever way they shoot. Now a small flash goes off at the hand, mouth or weapon, and the shots coming at you are the only ones there are. Their glowing eyes are smooth instead of chequered.
+
 ## 2.7.9 (2026-12-26)
 
 ### The Crucible

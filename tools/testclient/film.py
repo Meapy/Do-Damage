@@ -47,6 +47,6 @@ try:
         while time.time()-t0<t: time.sleep(.02)
         if p.poll() is not None: print('client ended'); break
         h=window(p.pid)
-        if h: grab(h,'%s_%05.1f.png'%(out,t))
+        if h: grab(h,'%s_%06.2f.png'%(out,t))
 finally:
     if p.poll() is None: p.terminate()

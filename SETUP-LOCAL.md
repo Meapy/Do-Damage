@@ -2179,7 +2179,8 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
 - **The Elder dungeons and the Necromantic bosses redrawn** (2026-12-25; `tools/elder/`): the bosses, living and
   raised, and their fights' states from their own 16x16 pictures (`looks.py`: `RAISABLE` and `OTHERS` name
   each one's painter, `originals.json` its pictures; `drawn/lift.py` makes a pose twice as fine and lights
-  it, `drawn/bosses.py` adds its eyes, fire and strike; all-new 80x80 drawings were turned down as too far
+  it, `drawn/bosses.py` adds its eyes, fire and a small flash as it strikes: never paint the attack
+  itself, since the picture only faces right or left and shows after the shot; all-new 80x80 drawings were turned down as too far
   from the bosses players know), a shot for each stock shot of each dungeon (`shots.py`,
   `drawn/shots.py` `THEMES`, `raised()` for the Necromantic one, `custom/ElderShots.xml`: 32x32 in a 48x48 cell,
   with the wake `drawn/charge.py` draws round it), and their floors and walls at 16x16 a square (`tiles.py`;
@@ -2190,7 +2191,7 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   `dungeons.json`, and a stock shot its dungeon doesn't have yet in `THEMES` (the build stops and says so).
   The smaller monsters, traps and scenery are `monsters.py`'s, made the same way from their own 8x8 and 16x16
   pictures (`originals_small.json`): `drawn/small.py` `WHAT` gives each its move, when it has only one picture
-  (`MOVES`), and its steps (eyes, glow, fire, motes, strike); one not named there takes the steps of the one
+  (`MOVES`), and its steps (eyes, glow, fire, motes, and where its strike flashes: `tip`, `mouth`, `feet` or a `nova` round it); one not named there takes the steps of the one
   whose picture it wears, and one with neither stops it. A new Elder monster needs an entry in both, or it
   keeps the stock picture.
   `<Detail>` on an object says how many times finer its picture is than its `Size` counts on, so a boss whose

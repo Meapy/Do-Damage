@@ -1,6 +1,6 @@
 """The Elder bosses' and monsters' pictures, made from their own 16x16 and 8x8 ones: each pose is brought to twice the
 detail with its shape and colours kept (`finer`, `lit`), then given what makes it an Elder's (drawn/bosses.py)
-through a `Frame`: light in its eyes, fire at its back, a bigger strike. A cell is 48x48 with the boss, 32x32,
+through a `Frame`: light in its eyes, fire at its back, a flash as it strikes. A cell is 48x48 with the boss, 32x32,
 standing at the middle of its foot; a strike's is twice as wide."""
 import colorsys
 import math
@@ -9,6 +9,8 @@ import random
 from PIL import Image
 
 CELL, OX, OY = 48, 8, 16
+FLASH = 5       # how far a boss's strike flashes, in the cell's pixels
+LOOSE = 24      # a piece of the body smaller than this is an ember or a drop
 CLEAR = (0, 0, 0, 0)
 
 FIRE = ("#fffbd0", "#ffdc48", "#ff9a1c", "#e84a10", "#8a1a0a")
@@ -135,6 +137,7 @@ class Frame:
         self.back = Image.new("RGBA", (self.w, CELL), CLEAR)
         self.front = Image.new("RGBA", (self.w, CELL), CLEAR)
         self.found = {}
+        self._blobs = None
         self.salt = salt            # its own, so no two bosses' sparks lie alike
         s = src.load()
         for y in range(16):
@@ -182,6 +185,31 @@ class Frame:
         x, y = int(x), int(y)
         return 0 <= x < self.w and 0 <= y < CELL and self.body.getpixel((x, y))[3] > 0
 
+    def blobs(self):
+        """The body's pieces, the largest first: a loose ember is one of its own."""
+        if self._blobs is None:
+            left = {(x, y) for y in range(CELL) for x in range(self.w) if self.solid(x, y)}
+            self._blobs = []
+            while left:
+                todo, blob = [left.pop()], set()
+                while todo:
+                    x, y = todo.pop()
+                    blob.add((x, y))
+                    for q in ((x + i, y + j) for i in (-1, 0, 1) for j in (-1, 0, 1)):
+                        if q in left:
+                            left.remove(q)
+                            todo.append(q)
+                self._blobs.append(blob)
+            self._blobs.sort(key=len, reverse=True)
+        return self._blobs
+
+    def tip(self, side=1):
+        """The furthest point of the body to the right (or the left, -1): a hand, a blade, a snout."""
+        blob = self.blobs()[0]
+        x = max(x * side for x, _ in blob) * side
+        ys = [b for a, b in blob if abs(a - x) < 2]
+        return x, sum(ys) / len(ys)
+
     # marks
     def px(self, x, y, c, on="front"):
         x, y = int(math.floor(x)), int(math.floor(y))
@@ -203,6 +231,23 @@ class Frame:
                 if d <= r:
                     self.tint(x + i, y + j, c, t * (1 - d / (r + 1)))
 
+    def lamp(self, cx, cy, x, y, spots, ramp, warm):
+        """A lit pixel of the boss's own picture as the four it's made of, shaded as part of all that's lit
+        about it: hot at the upper left corner, bright along the top, deeper within and at the lower right.
+        `warm` keeps the right end of the top as bright as the rest of it."""
+        up, dn, lf, rt = ((x + i, y + j) in spots for i, j in ((0, -1), (0, 1), (-1, 0), (1, 0)))
+        for j in (0, 1):
+            for i in (0, 1):
+                if not (up or lf or i or j):
+                    c = 0
+                elif not up and not j:
+                    c = 1
+                elif not (warm or up or dn or lf or i):     # a lone eye, or the left end of a flat one
+                    c = 1
+                else:
+                    c = 2
+                self.px(cx + i, cy + j, ramp[c])
+
     def eyes(self, *hexes, ramp=FIRE, tol=10, trail=0, light=.42, r=4):
         """Its eyes alight: white hot at their middles, their light on the face about them; `trail`
         draws it off behind them."""
@@ -213,8 +258,7 @@ class Frame:
             self.pool(cx + .5, cy + .5, r, ramp[2], light)
         for x, y in spots:
             cx, cy = self.at(x, y)
-            for i, j, c in ((0, 0, 0), (1, 0, 1), (0, 1, 1), (1, 1, 2)):
-                self.px(cx + i, cy + j, ramp[c])
+            self.lamp(cx, cy, x, y, spots, ramp, 0)
             for k in range(trail):
                 self.px(cx - 1 - k, cy - (k + 1) // 2, ramp[min(4, 2 + k)])
 
@@ -227,10 +271,7 @@ class Frame:
             self.pool(cx + .5, cy + .5, r, ramp[2], light)
         for x, y in spots:
             cx, cy = self.at(x, y)
-            for i, j, c in ((0, 0, 1), (1, 0, 1), (0, 1, 2), (1, 1, 2)):
-                self.px(cx + i, cy + j, ramp[c])
-            if (x - 1, y) not in spots and (x, y - 1) not in spots:
-                self.px(cx, cy, ramp[0])
+            self.lamp(cx, cy, x, y, spots, ramp, 1)
 
     def spark(self, x, y, s, ramp, on="front"):
         """A four-pointed glint."""
@@ -274,6 +315,10 @@ class Frame:
         ramp = self.ramp(ramp)
         rnd = random.Random(seed)
         phase = [rnd.uniform(0, 6.3) for _ in range(4)]
+        whole = set().union(*(b for b in self.blobs() if len(b) >= LOOSE))      # an ember loose of it doesn't burn itself
+
+        def solid(x, y):
+            return (int(x), int(y)) in whole
         for x in range(max(0, x0), min(self.w, x1)):
             wave = .5 + .28 * math.sin(x * .9 + phase[0] + self.p * 2.1) + .22 * math.sin(x * .43 + phase[1] - self.p * 1.7)
             reach = h * max(0, wave - gaps) / (1 - gaps)
@@ -281,12 +326,12 @@ class Frame:
                 if self.solid(x, y):
                     continue
                 for d in range(1, int(reach) + 1):
-                    if y + d < foot and self.solid(x - lean * d, y + d):
+                    if y + d < foot and solid(x - lean * d, y + d):
                         self.px(x, y, ramp[min(4, 1 + int(d / max(1, reach) * 3.4))], "back")
                         break
                 else:
                     near = min((abs(i) + abs(j) for i in range(-sides, sides + 1) for j in range(-sides, sides + 1)
-                                if abs(i) + abs(j) <= sides and self.solid(x + i, y + j)), default=0)
+                                if abs(i) + abs(j) <= sides and solid(x + i, y + j)), default=0)
                     if near:
                         self.px(x, y, ramp[min(4, 2 + near)], "back")
 
@@ -348,6 +393,12 @@ class Frame:
                         edge = max(edge, r * .4 + (length - r * .4) * (1 - off / .5) ** 1.5)
                 if d <= edge:
                     self.px(x + i, y + j, ramp[min(4, int(d / edge * (2.4 + d / r * 2.2)))], on)
+
+    def flash(self, x, y, ramp, s=FLASH):
+        """What it strikes with going off: a small burst at its hand, mouth or blade, the same whichever way it
+        aims. The shot itself is the game's to draw, so nothing here flies, reaches out or points."""
+        self.pool(x, y, s * 2, self.ramp(ramp)[1], .4)
+        self.blast(x, y, s, ramp, n=8, seed=4)
 
     def breath(self, x, y, length, w0, w1, ramp, seed=1, tilt=0.0, on="front", taper=.8):
         """Fire (or what it breathes) out of its mouth to the right, wider and more broken as it goes."""

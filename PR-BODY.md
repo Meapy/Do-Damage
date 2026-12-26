@@ -1,4 +1,4 @@
-Release 2.7.10: the Crucible's leaderboard put right for ten floors, pet generators fit their slots, and the Key & Pet Storage takes the Ivory Wyvern Key. Deploys the world server, the account server and the client; nobody is disconnected.
+Release 2.7.10: the Crucible's leaderboard put right for ten floors, pet generators fit their slots, the Key & Pet Storage takes the Ivory Wyvern Key, and the Elder bosses' and monsters' attacks look right. Deploys the world server, the account server and the client; nobody is disconnected.
 
 ## For players
 
@@ -12,6 +12,9 @@ Release 2.7.10: the Crucible's leaderboard put right for ten floors, pet generat
 
 ### Key & Pet Storage
 - **The Ivory Wyvern Key goes in:** the storage turned it away as if it weren't a key. It now goes in like any other, and so does the Mad God Mayhem Key, which had the same trouble.
+
+### Elder dungeons
+- **Attacks that look right:** since 2.7.9 the Elder and Necromantic bosses and their dungeons' monsters had a big attack painted into their pictures: a cannonball, a breath, a row of skulls. It always went straight out to one side, whatever they were shooting at, and came just after the real shots. Now a small flash goes off at the hand, mouth, weapon or feet, and the only shots on the screen are the ones that can hit you. Their glowing eyes are smooth instead of chequered, and the Shatters' Inferno and Blizzard no longer trail strips of fire off their embers.
 
 ## Details
 
@@ -35,8 +38,15 @@ Release 2.7.10: the Crucible's leaderboard put right for ten floors, pet generat
 - The storage tells a key by its effect (`KeyPetStore.KindOf`, the client's `half_of`): `CreatePortal`. The Ivory Wyvern Key (`LairOfDraconis.xml`) and the Mad God Mayhem Key (`EquipKeys.xml`) opened their portals with the generic `Create`, which does the same thing in the game. Both are `CreatePortal` now, in the client's and the server's XML, so nothing changes when they're used. The wiki finds keys by the same effect.
 - The world server and the client both need it: each decides from its own XML. No Redis data changed; keys players already have go in as they are.
 
+### The Elder strikes
+- An attack picture is only drawn facing right and mirrored for left, and shows for 150 ms from 150 ms after the shot, so an attack painted into it can't point where the shot goes or keep time with it. `Frame.flash` (`tools/elder/drawn/lift.py`; its size is `FLASH`) takes the place of 65 looks' painted attacks in `bosses.py` and of every kind in `small.py`'s table but the ring round the body (`nova`), which has no direction. The table now says where the flash goes: `tip` (the furthest the body reaches), `mouth` or `feet`.
+- `Frame.lamp` shades a lit eye or gem over the whole lit area; each source pixel used to get the same 2x2 pattern, which made a chequerboard. `flames` leaves out pieces of the body smaller than `LOOSE`.
+- Redrawn by `looks.py` and `monsters.py`: the six Elder body sheets (`ElderBosses`, `RaisedBosses`, `ElderStates`, `ElderMonsters`, `ElderMonsters2`, `ElderThings`). The XML and the shots (`ElderShots48x48.png`) are unchanged.
+- Client only. No server change, no Redis data touched, nothing for the owner to do.
+
 ## Checks
 
 - The Crucible's leaderboard and Second Ascent: all server tests, with new ones for places, a climb replacing what it had saved, the Hall agreeing with the board and the event's dates; all client tests. On an isolated stack with the live board's climbs copied in: the window (English) and the sign (Dutch, the longest) looked at in the game, `/crucible status`, and a climb by the bot to floor 7 (on a build that let an admin's climb count): on the board as floor 7 while it was still climbing, as one entry, and still one after it left. The wiki was built and its Crucible page read. Not tried with a real group splitting up: the tests cover that.
 - `dotnet test` (`KeyShopTests`, `KeyPetStoreTests`), with a new test that every consumable item whose effect opens a portal goes in the storage.
 - `cargo test -p bsk-client`, with a new test that 8, 16, 16x8, 48 and 80 pixel items all fill the same box. Not looked at in the game; the seven big pictures were compared at slot size outside it.
+- The Elder sheets: every one of the 392 animated looks compared with 2.7.9's side by side, and the clearest faults close up; `cargo test -p bsk-client` and the wiki's build. Then in the game on a test server, frames 0.1 s apart of Dreadstump, Malphas, Septavius, Malus, Pyyr, Geb, Stheno and six of the smaller monsters shooting.
