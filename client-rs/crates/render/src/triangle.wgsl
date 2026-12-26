@@ -1,9 +1,11 @@
 // Textured triangles (3D models, walls): positions already on the screen, colour multiplied by
-// `mul`. `uv` runs 0..1 across the source rectangle `rect`, repeating if `wrap` is 1.
+// `mul`. `uv` runs 0..1 across the source rectangle `rect`, repeating if `wrap` is 1. The corners
+// are packed (lib.rs `TriVertex`).
 
 struct Globals {
     screen: vec2<f32>,
-    _pad: vec2<f32>,
+    atlas_px: f32, // one pixel of an atlas page, in page coordinates
+    _pad: f32,
 };
 
 @group(0) @binding(0) var<uniform> globals: Globals;
@@ -34,11 +36,12 @@ fn page_texel(page: u32, uv: vec2<f32>) -> vec4<f32> {
 struct Vertex {
     @location(0) pos: vec2<f32>,
     @location(1) uv: vec2<f32>,
-    @location(2) rect: vec4<f32>,
+    @location(2) source: vec4<u32>, // x, y, w, h in pixels; the page over x, whether it wraps over y
     @location(3) mul: vec4<f32>,
-    @location(4) wrap: f32,
-    @location(5) page: u32,
 };
+
+// What `mul`'s 1 stands for: it's sent in steps of 1/8192.
+const COLOUR: f32 = 65535.0 / 8192.0;
 
 struct VertexOut {
     @builtin(position) position: vec4<f32>,
@@ -54,10 +57,10 @@ fn vs_main(v: Vertex) -> VertexOut {
     var out: VertexOut;
     out.position = vec4<f32>(v.pos.x / globals.screen.x * 2.0 - 1.0, 1.0 - v.pos.y / globals.screen.y * 2.0, 0.0, 1.0);
     out.uv = v.uv;
-    out.mul = v.mul;
-    out.rect = v.rect;
-    out.wrap = v.wrap;
-    out.page = v.page;
+    out.mul = v.mul * COLOUR;
+    out.rect = vec4<f32>(vec4<u32>(v.source.x & 0x1fffu, v.source.y & 0x7fffu, v.source.zw)) * globals.atlas_px;
+    out.wrap = f32(v.source.y >> 15u);
+    out.page = v.source.x >> 13u;
     return out;
 }
 

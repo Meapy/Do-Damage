@@ -4610,7 +4610,7 @@
 		<Item />
 		<Texture>
 			<File>iceTomb8x8</File>
-			<Index>0x80</Index>
+			<Index>0x00</Index>
 		</Texture>
 		<SlotType>1</SlotType>
 		<Description>Forged for the Frozen Court from platinum that never warms.</Description>
@@ -14196,10 +14196,8 @@
 	</Object>
 	<Object type="0xD2D3" id="Elder Red Spider">
 		<Class>Character</Class>
-		<Texture>
-			<File>drLofiChar8x8</File>
-			<Index>0xc9</Index>
-		</Texture>
+		<AnimatedTexture><File>elderMonsters48x48</File><Index>0xf0</Index></AnimatedTexture>
+		<Detail>1.6</Detail>
 		<HitSound>monster/spiders_hit</HitSound>
 		<DeathSound>monster/spiders_death</DeathSound>
 		<Size>50</Size>
@@ -14216,7 +14214,8 @@
 			<Max>10</Max>
 		</Spawn>
 		<Projectile>
-			<ObjectId>Green Magic</ObjectId>
+			<ObjectId>Elder Shot: Widow's Venom</ObjectId>
+			<Size>80</Size>
 			<Speed>50</Speed>
 			<Damage>32</Damage>
 			<LifetimeMS>2000</LifetimeMS>
@@ -14226,10 +14225,9 @@
 	<Object type="0xD2D4" id="Elder Spider Egg Sac">
 		<Enemy />
 		<Class>Character</Class>
-		<Texture>
-			<File>drLofiChar8x8</File>
-			<Index>0xe9</Index>
-		</Texture>
+		<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x03</Index></AnimatedTexture>
+		<Detail>1.6</Detail>
+		<Restless/>
 		<HitSound>monster/eggs_hit</HitSound>
 		<DeathSound>monster/eggs_death</DeathSound>
 		<Size>100</Size>
@@ -14238,10 +14236,8 @@
 	</Object>
 	<Object type="0xD2D5" id="Elder Green Den Spider Hatchling">
 		<Class>Character</Class>
-		<Texture>
-			<File>drLofiChar8x8</File>
-			<Index>0xca</Index>
-		</Texture>
+		<AnimatedTexture><File>elderMonsters48x48</File><Index>0x4d</Index></AnimatedTexture>
+		<Detail>1.6</Detail>
 		<HitSound>monster/spiders_hit</HitSound>
 		<DeathSound>monster/spiders_death</DeathSound>
 		<Size>100</Size>
@@ -14249,7 +14245,8 @@
 		<Enemy />
 		<XpMult>0.2</XpMult>
 		<Projectile>
-			<ObjectId>Green Magic</ObjectId>
+			<ObjectId>Elder Shot: Widow's Venom</ObjectId>
+			<Size>85</Size>
 			<Speed>50</Speed>
 			<Damage>32</Damage>
 			<LifetimeMS>3000</LifetimeMS>
@@ -14259,17 +14256,16 @@
 	</Object>
 	<Object type="0xD2D6" id="Elder Red Spotted Den Spider">
 		<Class>Character</Class>
-		<Texture>
-			<File>drLofiChar28x8</File>
-			<Index>0x11</Index>
-		</Texture>
+		<AnimatedTexture><File>elderMonsters48x48</File><Index>0xf1</Index></AnimatedTexture>
+		<Detail>1.786</Detail>
 		<HitSound>monster/spiders_hit</HitSound>
 		<DeathSound>monster/spiders_death</DeathSound>
 		<Size>140</Size>
 		<MaxHitPoints>400</MaxHitPoints>
 		<Enemy />
 		<Projectile>
-			<ObjectId>Blue Magic</ObjectId>
+			<ObjectId>Elder Shot: Chilled Venom</ObjectId>
+			<Size>120</Size>
 			<Speed>80</Speed>
 			<Damage>46</Damage>
 			<LifetimeMS>1250</LifetimeMS>
@@ -14278,17 +14274,16 @@
 	</Object>
 	<Object type="0xD2D7" id="Elder Brown Den Spider">
 		<Class>Character</Class>
-		<Texture>
-			<File>drLofiChar28x8</File>
-			<Index>0x13</Index>
-		</Texture>
+		<AnimatedTexture><File>elderMonsters48x48</File><Index>0x18</Index></AnimatedTexture>
+		<Detail>1.6</Detail>
 		<HitSound>monster/spiders_hit</HitSound>
 		<DeathSound>monster/spiders_death</DeathSound>
 		<Size>90</Size>
 		<MaxHitPoints>200</MaxHitPoints>
 		<Enemy />
 		<Projectile>
-			<ObjectId>Purple Magic</ObjectId>
+			<ObjectId>Elder Shot: Nightshade Venom</ObjectId>
+			<Size>80</Size>
 			<Speed>80</Speed>
 			<Damage>26</Damage>
 			<LifetimeMS>1250</LifetimeMS>
@@ -14299,17 +14294,16 @@
 		<Group>Pythons</Group>
 		<Enemy />
 		<Class>Character</Class>
-		<Texture>
-			<File>drLofiChar8x8</File>
-			<Index>0xed</Index>
-		</Texture>
+		<AnimatedTexture><File>elderMonsters48x48</File><Index>0x39</Index></AnimatedTexture>
+		<Detail>1.6</Detail>
 		<HitSound>monster/pythons_hit</HitSound>
 		<DeathSound>monster/pythons_death</DeathSound>
 		<Size>100</Size>
 		<MaxHitPoints>400</MaxHitPoints>
 		<Defense>15</Defense>
 		<Projectile>
-			<ObjectId>Red Fire</ObjectId>
+			<ObjectId>Elder Shot: Fire Asp Spit</ObjectId>
+			<Size>85</Size>
 			<Speed>80</Speed>
 			<Damage>32</Damage>
 			<LifetimeMS>2000</LifetimeMS>
@@ -14320,17 +14314,16 @@
 		<Group>Pythons</Group>
 		<Enemy />
 		<Class>Character</Class>
-		<Texture>
-			<File>drLofiChar8x8</File>
-			<Index>0xee</Index>
-		</Texture>
+		<AnimatedTexture><File>elderMonsters48x48</File><Index>0x19</Index></AnimatedTexture>
+		<Detail>1.6</Detail>
 		<HitSound>monster/pythons_hit</HitSound>
 		<DeathSound>monster/pythons_death</DeathSound>
 		<Size>100</Size>
 		<MaxHitPoints>400</MaxHitPoints>
 		<Defense>30</Defense>
 		<Projectile>
-			<ObjectId>Blue Magic</ObjectId>
+			<ObjectId>Elder Shot: Blue Krait Venom</ObjectId>
+			<Size>85</Size>
 			<Speed>80</Speed>
 			<Damage>32</Damage>
 			<LifetimeMS>3000</LifetimeMS>
@@ -14341,17 +14334,16 @@
 		<Group>Greater Pit Snakes</Group>
 		<Enemy />
 		<Class>Character</Class>
-		<Texture>
-			<File>drLofiChar16x8</File>
-			<Index>0x7f</Index>
-		</Texture>
+		<AnimatedTexture><File>elderMonsters48x48</File><Index>0x4b</Index></AnimatedTexture>
+		<Detail>1.6</Detail>
 		<HitSound>monster/greater_pit_snakes_hit</HitSound>
 		<DeathSound>monster/greater_pit_snakes_death</DeathSound>
 		<Size>100</Size>
 		<MaxHitPoints>1000</MaxHitPoints>
 		<Defense>20</Defense>
 		<Projectile>
-			<ObjectId>Green Magic</ObjectId>
+			<ObjectId>Elder Shot: Pit Venom</ObjectId>
+			<Size>85</Size>
 			<Speed>80</Speed>
 			<Damage>65</Damage>
 			<LifetimeMS>3000</LifetimeMS>
@@ -14362,17 +14354,16 @@
 		<Group>Greater Pit Snakes</Group>
 		<Enemy />
 		<Class>Character</Class>
-		<Texture>
-			<File>drLofiChar216x8</File>
-			<Index>0x58</Index>
-		</Texture>
+		<AnimatedTexture><File>elderMonsters48x48</File><Index>0x4c</Index></AnimatedTexture>
+		<Detail>1.6</Detail>
 		<HitSound>monster/greater_pit_snakes_hit</HitSound>
 		<DeathSound>monster/greater_pit_snakes_death</DeathSound>
 		<Size>100</Size>
 		<MaxHitPoints>1000</MaxHitPoints>
 		<Defense>20</Defense>
 		<Projectile>
-			<ObjectId>Purple Magic</ObjectId>
+			<ObjectId>Elder Shot: Asp Venom</ObjectId>
+			<Size>85</Size>
 			<Speed>60</Speed>
 			<Damage>65</Damage>
 			<LifetimeMS>3000</LifetimeMS>
@@ -14596,10 +14587,9 @@
 		<Group>Abyss Demons</Group>
 		<Enemy />
 		<Class>Character</Class>
-		<Texture>
-			<File>drLofiChar28x8</File>
-			<Index>0x20</Index>
-		</Texture>
+		<AnimatedTexture><File>elderMonsters48x48</File><Index>0x52</Index></AnimatedTexture>
+		<Detail>1.6</Detail>
+		<Restless/>
 		<HitSound>monster/abyss_demons_hit</HitSound>
 		<DeathSound>monster/abyss_demons_death</DeathSound>
 		<Size>100</Size>
@@ -14607,7 +14597,8 @@
 		<Defense>40</Defense>
 		<Flying />
 		<Projectile id="0">
-			<ObjectId>Fire Bolt</ObjectId>
+			<ObjectId>Elder Shot: Hellfire Bolt</ObjectId>
+			<Size>85</Size>
 			<Damage>78</Damage>
 			<Speed>70</Speed>
 			<LifetimeMS>3000</LifetimeMS>
@@ -14618,17 +14609,15 @@
 		<Group>Abyss Demons</Group>
 		<Enemy />
 		<Class>Character</Class>
-		<Texture>
-			<File>drLofiChar28x8</File>
-			<Index>0x21</Index>
-		</Texture>
+		<AnimatedTexture><File>elderMonsters48x48</File><Index>0x37</Index></AnimatedTexture>
+		<Detail>1.6</Detail>
 		<HitSound>monster/abyss_demons_hit</HitSound>
 		<DeathSound>monster/abyss_demons_death</DeathSound>
 		<Size>100</Size>
 		<MaxHitPoints>800</MaxHitPoints>
 		<Defense>40</Defense>
 		<Projectile id="0">
-			<ObjectId>Red Fire</ObjectId>
+			<ObjectId>Elder Shot: Abyssal Fire</ObjectId>
 			<Damage>156</Damage>
 			<Speed>50</Speed>
 			<LifetimeMS>3000</LifetimeMS>
@@ -14640,17 +14629,16 @@
 		<Group>Abyss Demons</Group>
 		<Enemy />
 		<Class>Character</Class>
-		<Texture>
-			<File>drLofiChar28x8</File>
-			<Index>0x22</Index>
-		</Texture>
+		<AnimatedTexture><File>elderMonsters48x48</File><Index>0x36</Index></AnimatedTexture>
+		<Detail>1.6</Detail>
 		<HitSound>monster/abyss_demons_hit</HitSound>
 		<DeathSound>monster/abyss_demons_death</DeathSound>
 		<Size>100</Size>
 		<MaxHitPoints>800</MaxHitPoints>
 		<Defense>40</Defense>
 		<Projectile id="0">
-			<ObjectId>Red Fire</ObjectId>
+			<ObjectId>Elder Shot: Abyssal Fire</ObjectId>
+			<Size>85</Size>
 			<Damage>104</Damage>
 			<Speed>60</Speed>
 			<LifetimeMS>3000</LifetimeMS>
@@ -14661,17 +14649,16 @@
 		<Group>Abyss Demons</Group>
 		<Enemy />
 		<Class>Character</Class>
-		<Texture>
-			<File>drLofiChar28x8</File>
-			<Index>0x23</Index>
-		</Texture>
+		<AnimatedTexture><File>elderMonsters48x48</File><Index>0x35</Index></AnimatedTexture>
+		<Detail>1.6</Detail>
 		<HitSound>monster/abyss_demons_hit</HitSound>
 		<DeathSound>monster/abyss_demons_death</DeathSound>
 		<Size>100</Size>
 		<MaxHitPoints>700</MaxHitPoints>
 		<Defense>40</Defense>
 		<Projectile id="0">
-			<ObjectId>Red Fire</ObjectId>
+			<ObjectId>Elder Shot: Abyssal Fire</ObjectId>
+			<Size>85</Size>
 			<Damage>104</Damage>
 			<Speed>80</Speed>
 			<LifetimeMS>3000</LifetimeMS>
@@ -14682,17 +14669,16 @@
 		<Group>Abyss Brutes</Group>
 		<Enemy />
 		<Class>Character</Class>
-		<Texture>
-			<File>drLofiChar28x8</File>
-			<Index>0x24</Index>
-		</Texture>
+		<AnimatedTexture><File>elderMonsters48x48</File><Index>0x1b</Index></AnimatedTexture>
+		<Detail>1.6</Detail>
 		<HitSound>monster/abyss_brutes_hit</HitSound>
 		<DeathSound>monster/abyss_brutes_death</DeathSound>
 		<Size>100</Size>
 		<MaxHitPoints>1000</MaxHitPoints>
 		<Defense>40</Defense>
 		<Projectile id="0">
-			<ObjectId>Blade</ObjectId>
+			<ObjectId>Elder Shot: Brimstone Blade</ObjectId>
+			<Size>85</Size>
 			<Damage>104</Damage>
 			<Speed>120</Speed>
 			<LifetimeMS>400</LifetimeMS>
@@ -14703,17 +14689,16 @@
 		<Group>Abyss Brutes</Group>
 		<Enemy />
 		<Class>Character</Class>
-		<Texture>
-			<File>drLofiChar28x8</File>
-			<Index>0x25</Index>
-		</Texture>
+		<AnimatedTexture><File>elderMonsters48x48</File><Index>0x1a</Index></AnimatedTexture>
+		<Detail>1.6</Detail>
 		<HitSound>monster/abyss_brutes_hit</HitSound>
 		<DeathSound>monster/abyss_brutes_death</DeathSound>
 		<Size>100</Size>
 		<MaxHitPoints>1000</MaxHitPoints>
 		<Defense>40</Defense>
 		<Projectile id="0">
-			<ObjectId>Blade</ObjectId>
+			<ObjectId>Elder Shot: Brimstone Blade</ObjectId>
+			<Size>85</Size>
 			<Damage>104</Damage>
 			<Speed>120</Speed>
 			<LifetimeMS>400</LifetimeMS>
@@ -14724,10 +14709,9 @@
 		<Group>Demons</Group>
 		<Enemy />
 		<Class>Character</Class>
-		<AnimatedTexture>
-			<File>drRemote_draw_5126358615195648</File>
-			<Index>0</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters48x48</File><Index>0xcb</Index></AnimatedTexture>
+		<Detail>1.6</Detail>
+		<Restless/>
 		<HitSound>monster/demons_hit</HitSound>
 		<DeathSound>monster/demons_death</DeathSound>
 		<Size>100</Size>
@@ -14735,7 +14719,8 @@
 		<Defense>17</Defense>
 		<XpMult>0.1</XpMult>
 		<Projectile id="0">
-			<ObjectId>Red Fire</ObjectId>
+			<ObjectId>Elder Shot: Abyssal Fire</ObjectId>
+			<Size>85</Size>
 			<Damage>65</Damage>
 			<Speed>80</Speed>
 			<LifetimeMS>600</LifetimeMS>
@@ -14746,12 +14731,11 @@
 		<Group>Missiles</Group>
 		<Enemy />
 		<Class>Character</Class>
-		<Texture>
-			<File>drLofiObj2</File>
-			<Index>0x47</Index>
-		</Texture>
+		<AnimatedTexture><File>elderMonsters48x48</File><Index>0xcd</Index></AnimatedTexture>
+		<Detail>1.786</Detail>
+		<Restless/>
 		<Projectile id="0">
-			<ObjectId>Red Star</ObjectId>
+			<ObjectId>Elder Shot: Pentacle</ObjectId>
 			<Speed>66</Speed>
 			<Damage>52</Damage>
 			<Size>100</Size>
@@ -14773,10 +14757,9 @@
 		<Level>1</Level>
 		<God />
 		<StasisImmune />
-		<AnimatedTexture>
-			<File>drRemote_draw_5594580514766848</File>
-			<Index>0</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderBosses48x48</File><Index>0x06</Index></AnimatedTexture>
+		<Detail>1.786</Detail>
+		<Restless/>
 		<HitSound>monster/demons_hit</HitSound>
 		<DeathSound>monster/demons_death</DeathSound>
 		<MaxHitPoints>20000</MaxHitPoints>
@@ -14784,25 +14767,25 @@
 		<Defense>30</Defense>
 		<XpMult>0.7</XpMult>
 		<Projectile id="0">
-			<ObjectId>White Bullet</ObjectId>
+			<ObjectId>Elder Shot: Damned Soul</ObjectId>
 			<Speed>75</Speed>
 			<Damage>78</Damage>
-			<Size>60</Size>
+			<Size>80</Size>
 			<LifetimeMS>1500</LifetimeMS>
 			<MultiHit />
 			<ArmorPiercing />
 		</Projectile>
 		<Projectile id="1">
-			<ObjectId>Silver Shield</ObjectId>
+			<ObjectId>Elder Shot: Hell-Gate Shield</ObjectId>
 			<Speed>42</Speed>
 			<Damage>650</Damage>
-			<Size>65</Size>
+			<Size>80</Size>
 			<LifetimeMS>3000</LifetimeMS>
 			<MultiHit />
 			<ConditionEffect Duration="4">Weak</ConditionEffect>
 		</Projectile>
 		<Projectile id="2">
-			<ObjectId>White Bullet</ObjectId>
+			<ObjectId>Elder Shot: Damned Soul</ObjectId>
 			<Speed>40</Speed>
 			<Damage>84</Damage>
 			<Size>150</Size>
@@ -14810,7 +14793,7 @@
 			<MultiHit />
 		</Projectile>
 		<Projectile id="3">
-			<ObjectId>Silver Shield</ObjectId>
+			<ObjectId>Elder Shot: Hell-Gate Shield</ObjectId>
 			<Speed>60</Speed>
 			<Damage>195</Damage>
 			<Size>120</Size>
@@ -14820,7 +14803,7 @@
 		</Projectile>
 		<XpBonus>2</XpBonus>
 		<Projectile id="4">
-			<ObjectId>Silver Shield</ObjectId>
+			<ObjectId>Elder Shot: Hell-Gate Shield</ObjectId>
 			<Speed>60</Speed>
 			<Damage>143</Damage>
 			<Size>120</Size>
@@ -14833,14 +14816,13 @@
 		<Group>Flamers</Group>
 		<Enemy />
 		<Class>Character</Class>
-		<AnimatedTexture>
-			<File>drRemote_draw_5126358615195648</File>
-			<Index>0</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters48x48</File><Index>0xcb</Index></AnimatedTexture>
+		<Detail>1.6</Detail>
+		<Restless/>
 		<HitSound>monster/demons_hit</HitSound>
 		<DeathSound>monster/demons_death</DeathSound>
 		<Projectile id="0">
-			<ObjectId>White Flame</ObjectId>
+			<ObjectId>Elder Shot: Whitefire</ObjectId>
 			<Speed>80</Speed>
 			<Damage>26</Damage>
 			<Size>100</Size>
@@ -14857,10 +14839,9 @@
 	</Object>
 	<Object type="0xD2EB" id="Elder Stheno the Snake Queen">
 		<Class>Character</Class>
-		<AnimatedTexture>
-			<File>drRemote_draw_5670227773751296</File>
-			<Index>0</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderBosses48x48</File><Index>0x03</Index></AnimatedTexture>
+		<Detail>1.786</Detail>
+		<Restless/>
 		<HitSound>monster/snake_queen_hit</HitSound>
 		<DeathSound>monster/snake_queen_death</DeathSound>
 		<Size>200</Size>
@@ -14874,7 +14855,7 @@
 		<XpMult>5.7</XpMult>
 		<NoArticle />
 		<Projectile id="0">
-			<ObjectId>Blade</ObjectId>
+			<ObjectId>Elder Shot: Gorgon's Talon</ObjectId>
 			<Speed>70</Speed>
 			<Damage>130</Damage>
 			<Size>100</Size>
@@ -14882,10 +14863,10 @@
 			<MultiHit />
 		</Projectile>
 		<Projectile id="1">
-			<ObjectId>White Bullet</ObjectId>
+			<ObjectId>Elder Shot: Petrifying Glare</ObjectId>
 			<Speed>62</Speed>
 			<Damage>78</Damage>
-			<Size>60</Size>
+			<Size>80</Size>
 			<LifetimeMS>2000</LifetimeMS>
 			<ConditionEffect duration="1.4">Blind</ConditionEffect>
 			<MultiHit />
@@ -14894,10 +14875,8 @@
 	</Object>
 	<Object type="0xD2EC" id="Elder Stheno Pet">
 		<Class>Character</Class>
-		<AnimatedTexture>
-			<File>drRemote_draw_5778162776539136</File>
-			<Index>0</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x04</Index></AnimatedTexture>
+		<Detail>1.786</Detail>
 		<HitSound>monster/snakes_hit</HitSound>
 		<DeathSound>monster/snakes_death</DeathSound>
 		<Size>120</Size>
@@ -14907,7 +14886,7 @@
 		<Level>1</Level>
 		<XpMult>0.1</XpMult>
 		<Projectile id="0">
-			<ObjectId>Aqua Missile</ObjectId>
+			<ObjectId>Elder Shot: River Viper</ObjectId>
 			<Speed>60</Speed>
 			<Damage>98</Damage>
 			<Size>100</Size>
@@ -14919,10 +14898,8 @@
 	</Object>
 	<Object type="0xD2ED" id="Elder Stheno Swarm">
 		<Class>Character</Class>
-		<AnimatedTexture>
-			<File>drChars8x8dEncounters</File>
-			<Index>3</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x05</Index></AnimatedTexture>
+		<Detail>1.6</Detail>
 		<HitSound>monster/snakes_hit</HitSound>
 		<DeathSound>monster/snakes_death</DeathSound>
 		<Size>100</Size>
@@ -14932,10 +14909,10 @@
 		<Level>1</Level>
 		<XpMult>0.1</XpMult>
 		<Projectile id="0">
-			<ObjectId>Aqua Missile</ObjectId>
+			<ObjectId>Elder Shot: River Viper</ObjectId>
 			<Speed>60</Speed>
 			<Damage>52</Damage>
-			<Size>70</Size>
+			<Size>80</Size>
 			<LifetimeMS>1000</LifetimeMS>
 			<MultiHit />
 		</Projectile>
@@ -14943,10 +14920,9 @@
 	</Object>
 	<Object type="0xD2EE" id="Elder Arachna the Spider Queen">
 		<Class>Character</Class>
-		<AnimatedTexture>
-			<File>drRemote_draw_16813741</File>
-			<Index>0</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderBosses48x48</File><Index>0x01</Index></AnimatedTexture>
+		<Detail>1.786</Detail>
+		<Restless/>
 		<HitSound>monster/spider_queen_hit</HitSound>
 		<DeathSound>monster/spider_queen_death</DeathSound>
 		<Size>200</Size>
@@ -14960,14 +14936,15 @@
 		<XpMult>0.8</XpMult>
 		<NoArticle />
 		<Projectile id="0">
-			<ObjectId>Green Magic</ObjectId>
+			<ObjectId>Elder Shot: Widow's Venom</ObjectId>
+			<Size>170</Size>
 			<Speed>56</Speed>
 			<Damage>52</Damage>
 			<LifetimeMS>2600</LifetimeMS>
 			<MultiHit />
 		</Projectile>
 		<Projectile id="1">
-			<ObjectId>Green Blob</ObjectId>
+			<ObjectId>Elder Shot: Egg Sac</ObjectId>
 			<Speed>40</Speed>
 			<Damage>98</Damage>
 			<Size>185</Size>
@@ -14984,15 +14961,13 @@
 		<StasisImmune />
 		<MaxHitPoints>200000</MaxHitPoints>
 		<Defense>1010</Defense>
-		<Texture>
-			<File>drLofiObj2</File>
-			<Index>0x49</Index>
-		</Texture>
+		<Texture><File>elderThings48x48</File><Index>0x00</Index></Texture>
+		<Detail>2</Detail>
 		<Size>250</Size>
 		<StasisImmune />
 		<Enemy />
 		<Projectile id="0">
-			<ObjectId>Web Thread</ObjectId>
+			<ObjectId>Elder Shot: Strangling Web</ObjectId>
 			<Damage>0</Damage>
 			<Size>170</Size>
 			<Speed>70</Speed>
@@ -15009,15 +14984,13 @@
 		<StasisImmune />
 		<MaxHitPoints>200000</MaxHitPoints>
 		<Defense>1010</Defense>
-		<Texture>
-			<File>drLofiObj2</File>
-			<Index>0x49</Index>
-		</Texture>
+		<Texture><File>elderThings48x48</File><Index>0x00</Index></Texture>
+		<Detail>2</Detail>
 		<Size>250</Size>
 		<StasisImmune />
 		<Enemy />
 		<Projectile id="0">
-			<ObjectId>Web Thread</ObjectId>
+			<ObjectId>Elder Shot: Strangling Web</ObjectId>
 			<Damage>0</Damage>
 			<Size>170</Size>
 			<Speed>70</Speed>
@@ -15034,15 +15007,13 @@
 		<StasisImmune />
 		<MaxHitPoints>200000</MaxHitPoints>
 		<Defense>1010</Defense>
-		<Texture>
-			<File>drLofiObj2</File>
-			<Index>0x49</Index>
-		</Texture>
+		<Texture><File>elderThings48x48</File><Index>0x00</Index></Texture>
+		<Detail>2</Detail>
 		<Size>250</Size>
 		<StasisImmune />
 		<Enemy />
 		<Projectile id="0">
-			<ObjectId>Web Thread</ObjectId>
+			<ObjectId>Elder Shot: Strangling Web</ObjectId>
 			<Damage>0</Damage>
 			<Size>170</Size>
 			<Speed>70</Speed>
@@ -15059,15 +15030,13 @@
 		<StasisImmune />
 		<MaxHitPoints>200000</MaxHitPoints>
 		<Defense>1010</Defense>
-		<Texture>
-			<File>drLofiObj2</File>
-			<Index>0x49</Index>
-		</Texture>
+		<Texture><File>elderThings48x48</File><Index>0x00</Index></Texture>
+		<Detail>2</Detail>
 		<Size>250</Size>
 		<StasisImmune />
 		<Enemy />
 		<Projectile id="0">
-			<ObjectId>Web Thread</ObjectId>
+			<ObjectId>Elder Shot: Strangling Web</ObjectId>
 			<Damage>0</Damage>
 			<Size>170</Size>
 			<Speed>70</Speed>
@@ -15084,15 +15053,13 @@
 		<StasisImmune />
 		<MaxHitPoints>200000</MaxHitPoints>
 		<Defense>1010</Defense>
-		<Texture>
-			<File>drLofiObj2</File>
-			<Index>0x49</Index>
-		</Texture>
+		<Texture><File>elderThings48x48</File><Index>0x00</Index></Texture>
+		<Detail>2</Detail>
 		<Size>250</Size>
 		<StasisImmune />
 		<Enemy />
 		<Projectile id="0">
-			<ObjectId>Web Thread</ObjectId>
+			<ObjectId>Elder Shot: Strangling Web</ObjectId>
 			<Damage>0</Damage>
 			<Size>170</Size>
 			<Speed>70</Speed>
@@ -15109,15 +15076,13 @@
 		<StasisImmune />
 		<MaxHitPoints>200000</MaxHitPoints>
 		<Defense>1010</Defense>
-		<Texture>
-			<File>drLofiObj2</File>
-			<Index>0x49</Index>
-		</Texture>
+		<Texture><File>elderThings48x48</File><Index>0x00</Index></Texture>
+		<Detail>2</Detail>
 		<Size>250</Size>
 		<StasisImmune />
 		<Enemy />
 		<Projectile id="0">
-			<ObjectId>Web Thread</ObjectId>
+			<ObjectId>Elder Shot: Strangling Web</ObjectId>
 			<Damage>0</Damage>
 			<Size>170</Size>
 			<Speed>70</Speed>
@@ -15134,15 +15099,13 @@
 		<StasisImmune />
 		<MaxHitPoints>200000</MaxHitPoints>
 		<Defense>1010</Defense>
-		<Texture>
-			<File>drLofiObj2</File>
-			<Index>0x49</Index>
-		</Texture>
+		<Texture><File>elderThings48x48</File><Index>0x00</Index></Texture>
+		<Detail>2</Detail>
 		<Size>250</Size>
 		<StasisImmune />
 		<Enemy />
 		<Projectile id="0">
-			<ObjectId>Web Thread</ObjectId>
+			<ObjectId>Elder Shot: Strangling Web</ObjectId>
 			<Damage>0</Damage>
 			<Size>170</Size>
 			<Speed>70</Speed>
@@ -15159,15 +15122,13 @@
 		<StasisImmune />
 		<MaxHitPoints>200000</MaxHitPoints>
 		<Defense>1010</Defense>
-		<Texture>
-			<File>drLofiObj2</File>
-			<Index>0x49</Index>
-		</Texture>
+		<Texture><File>elderThings48x48</File><Index>0x00</Index></Texture>
+		<Detail>2</Detail>
 		<Size>250</Size>
 		<StasisImmune />
 		<Enemy />
 		<Projectile id="0">
-			<ObjectId>Web Thread</ObjectId>
+			<ObjectId>Elder Shot: Strangling Web</ObjectId>
 			<Damage>0</Damage>
 			<Size>170</Size>
 			<Speed>70</Speed>
@@ -15184,15 +15145,13 @@
 		<StasisImmune />
 		<MaxHitPoints>200000</MaxHitPoints>
 		<Defense>1010</Defense>
-		<Texture>
-			<File>drLofiObj2</File>
-			<Index>0x49</Index>
-		</Texture>
+		<Texture><File>elderThings48x48</File><Index>0x00</Index></Texture>
+		<Detail>2</Detail>
 		<Size>250</Size>
 		<StasisImmune />
 		<Enemy />
 		<Projectile id="0">
-			<ObjectId>Web Thread</ObjectId>
+			<ObjectId>Elder Shot: Strangling Web</ObjectId>
 			<Damage>0</Damage>
 			<Size>170</Size>
 			<Speed>70</Speed>
@@ -15206,17 +15165,17 @@
 		<Group>Native Sprites</Group>
 		<Enemy />
 		<Class>Character</Class>
-		<AnimatedTexture>
-			<File>drChars8x8rMid</File>
-			<Index>0x00</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters48x48</File><Index>0xde</Index></AnimatedTexture>
+		<Detail>1.6</Detail>
+		<Restless/>
 		<HitSound>monster/sprites_hit</HitSound>
 		<DeathSound>monster/sprites_death</DeathSound>
 		<Size>100</Size>
 		<MaxHitPoints>200</MaxHitPoints>
 		<Defense>10</Defense>
 		<Projectile id="0">
-			<ObjectId>Red Fire</ObjectId>
+			<ObjectId>Elder Shot: Prismfire</ObjectId>
+			<Size>85</Size>
 			<Damage>22</Damage>
 			<Speed>50</Speed>
 			<LifetimeMS>4000</LifetimeMS>
@@ -15227,21 +15186,20 @@
 		<Group>Native Sprites</Group>
 		<Enemy />
 		<Class>Character</Class>
-		<AnimatedTexture>
-			<File>drChars8x8rMid</File>
-			<Index>0x01</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters48x48</File><Index>0xdf</Index></AnimatedTexture>
+		<Detail>1.6</Detail>
+		<Restless/>
 		<HitSound>monster/sprites_hit</HitSound>
 		<DeathSound>monster/sprites_death</DeathSound>
 		<Size>100</Size>
 		<MaxHitPoints>200</MaxHitPoints>
 		<Defense>10</Defense>
 		<Projectile id="0">
-			<ObjectId>Ice Spinner</ObjectId>
+			<ObjectId>Elder Shot: Snow Mote</ObjectId>
 			<Damage>18</Damage>
 			<Speed>80</Speed>
 			<LifetimeMS>1800</LifetimeMS>
-			<Size>70</Size>
+			<Size>80</Size>
 			<ConditionEffect duration="1.6">Slowed</ConditionEffect>
 		</Projectile>
 		<XpBonus>2</XpBonus>
@@ -15250,17 +15208,16 @@
 		<Group>Native Sprites</Group>
 		<Enemy />
 		<Class>Character</Class>
-		<AnimatedTexture>
-			<File>drChars8x8rMid</File>
-			<Index>0x02</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters48x48</File><Index>0xe0</Index></AnimatedTexture>
+		<Detail>1.6</Detail>
+		<Restless/>
 		<HitSound>monster/sprites_hit</HitSound>
 		<DeathSound>monster/sprites_death</DeathSound>
 		<Size>100</Size>
 		<MaxHitPoints>200</MaxHitPoints>
 		<Defense>10</Defense>
 		<Projectile id="0">
-			<ObjectId>Green Magic</ObjectId>
+			<ObjectId>Elder Shot: Nature Mote</ObjectId>
 			<Damage>23</Damage>
 			<Speed>50</Speed>
 			<LifetimeMS>4000</LifetimeMS>
@@ -15272,17 +15229,17 @@
 		<Group>Native Sprites</Group>
 		<Enemy />
 		<Class>Character</Class>
-		<Texture>
-			<File>drLofiChar28x8</File>
-			<Index>0x30</Index>
-		</Texture>
+		<AnimatedTexture><File>elderMonsters48x48</File><Index>0xe1</Index></AnimatedTexture>
+		<Detail>1.6</Detail>
+		<Restless/>
 		<HitSound>monster/sprites_hit</HitSound>
 		<DeathSound>monster/sprites_death</DeathSound>
 		<Size>100</Size>
 		<MaxHitPoints>200</MaxHitPoints>
 		<Defense>10</Defense>
 		<Projectile id="0">
-			<ObjectId>Green Bolt</ObjectId>
+			<ObjectId>Elder Shot: Earth Mote</ObjectId>
+			<Size>85</Size>
 			<Damage>21</Damage>
 			<Speed>100</Speed>
 			<LifetimeMS>2000</LifetimeMS>
@@ -15293,17 +15250,17 @@
 		<Group>Native Sprites</Group>
 		<Enemy />
 		<Class>Character</Class>
-		<Texture>
-			<File>drLofiChar28x8</File>
-			<Index>0x31</Index>
-		</Texture>
+		<AnimatedTexture><File>elderMonsters48x48</File><Index>0xdd</Index></AnimatedTexture>
+		<Detail>1.6</Detail>
+		<Restless/>
 		<HitSound>monster/sprites_hit</HitSound>
 		<DeathSound>monster/sprites_death</DeathSound>
 		<Size>100</Size>
 		<MaxHitPoints>200</MaxHitPoints>
 		<Defense>10</Defense>
 		<Projectile id="0">
-			<ObjectId>Darkness Bolt</ObjectId>
+			<ObjectId>Elder Shot: Unlight</ObjectId>
+			<Size>85</Size>
 			<Damage>21</Damage>
 			<Speed>50</Speed>
 			<LifetimeMS>3000</LifetimeMS>
@@ -15313,10 +15270,9 @@
 	<Object type="0xD2FD" id="Elder Native Sprite God">
 		<Enemy />
 		<Class>Character</Class>
-		<AnimatedTexture>
-			<File>drChars16x16dMountains1</File>
-			<Index>0x01</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters48x48</File><Index>0xe2</Index></AnimatedTexture>
+		<Detail>1.786</Detail>
+		<Restless/>
 		<HitSound>monster/sprite_god_hit</HitSound>
 		<DeathSound>monster/sprite_god_death</DeathSound>
 		<Size>100</Size>
@@ -15324,13 +15280,15 @@
 		<Defense>22</Defense>
 		<God />
 		<Projectile id="0">
-			<ObjectId>Purple Magic</ObjectId>
+			<ObjectId>Elder Shot: Dream Mote</ObjectId>
+			<Size>85</Size>
 			<Damage>130</Damage>
 			<Speed>70</Speed>
 			<LifetimeMS>2000</LifetimeMS>
 		</Projectile>
 		<Projectile id="1">
-			<ObjectId>Grey Boomerang</ObjectId>
+			<ObjectId>Elder Shot: Prism Boomerang</ObjectId>
+			<Size>85</Size>
 			<Damage>0</Damage>
 			<Speed>60</Speed>
 			<LifetimeMS>2400</LifetimeMS>
@@ -15342,10 +15300,9 @@
 	</Object>
 	<Object type="0xD2FE" id="Elder Limon the Sprite God">
 		<Class>Character</Class>
-		<AnimatedTexture>
-			<File>drRemote_draw_4560923003977728</File>
-			<Index>0</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderBosses48x48</File><Index>0x05</Index></AnimatedTexture>
+		<Detail>1.786</Detail>
+		<Restless/>
 		<HitSound>monster/sprite_god_hit</HitSound>
 		<DeathSound>monster/sprite_god_death</DeathSound>
 		<MaxHitPoints>18000</MaxHitPoints>
@@ -15359,7 +15316,7 @@
 		<XpMult>0.7</XpMult>
 		<NoArticle />
 		<Projectile id="0">
-			<ObjectId>Red Fire</ObjectId>
+			<ObjectId>Elder Shot: Prismfire</ObjectId>
 			<Speed>80</Speed>
 			<Damage>91</Damage>
 			<Size>110</Size>
@@ -15376,13 +15333,12 @@
 		<StasisImmune />
 		<MaxHitPoints>200000</MaxHitPoints>
 		<Defense>1010</Defense>
-		<AnimatedTexture>
-			<File>drChars8x8dEncounters</File>
-			<Index>0</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters48x48</File><Index>0xbe</Index></AnimatedTexture>
+		<Detail>1.6</Detail>
+		<Restless/>
 		<Size>100</Size>
 		<Projectile id="0">
-			<ObjectId>White Flame</ObjectId>
+			<ObjectId>Elder Shot: White Sprite-Fire</ObjectId>
 			<Damage>65</Damage>
 			<Size>90</Size>
 			<Speed>90</Speed>
@@ -15400,13 +15356,12 @@
 		<StasisImmune />
 		<MaxHitPoints>200000</MaxHitPoints>
 		<Defense>1010</Defense>
-		<AnimatedTexture>
-			<File>drChars8x8dEncounters</File>
-			<Index>0</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters48x48</File><Index>0xbe</Index></AnimatedTexture>
+		<Detail>1.6</Detail>
+		<Restless/>
 		<Size>100</Size>
 		<Projectile id="0">
-			<ObjectId>White Flame</ObjectId>
+			<ObjectId>Elder Shot: White Sprite-Fire</ObjectId>
 			<Damage>65</Damage>
 			<Size>90</Size>
 			<Speed>90</Speed>
@@ -15424,13 +15379,12 @@
 		<StasisImmune />
 		<MaxHitPoints>200000</MaxHitPoints>
 		<Defense>1010</Defense>
-		<AnimatedTexture>
-			<File>drChars8x8dEncounters</File>
-			<Index>0</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters48x48</File><Index>0xbe</Index></AnimatedTexture>
+		<Detail>1.6</Detail>
+		<Restless/>
 		<Size>100</Size>
 		<Projectile id="0">
-			<ObjectId>White Flame</ObjectId>
+			<ObjectId>Elder Shot: White Sprite-Fire</ObjectId>
 			<Damage>65</Damage>
 			<Size>90</Size>
 			<Speed>90</Speed>
@@ -15448,13 +15402,12 @@
 		<StasisImmune />
 		<MaxHitPoints>200000</MaxHitPoints>
 		<Defense>1010</Defense>
-		<AnimatedTexture>
-			<File>drChars8x8dEncounters</File>
-			<Index>0</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters48x48</File><Index>0xbe</Index></AnimatedTexture>
+		<Detail>1.6</Detail>
+		<Restless/>
 		<Size>100</Size>
 		<Projectile id="0">
-			<ObjectId>White Flame</ObjectId>
+			<ObjectId>Elder Shot: White Sprite-Fire</ObjectId>
 			<Damage>65</Damage>
 			<Size>90</Size>
 			<Speed>90</Speed>
@@ -15516,10 +15469,9 @@
 	<Object type="0xD303" id="Elder Septavius the Ghost God">
 		<Enemy />
 		<Class>Character</Class>
-		<AnimatedTexture>
-			<File>drRemote_draw_6686819211018240</File>
-			<Index>0</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderBosses48x48</File><Index>0x04</Index></AnimatedTexture>
+		<Detail>1.786</Detail>
+		<Restless/>
 		<HitSound>monster/ghost_god_hit</HitSound>
 		<DeathSound>monster/ghost_god_death</DeathSound>
 		<Size>150</Size>
@@ -15533,20 +15485,20 @@
 		<XpMult>0.7</XpMult>
 		<NoArticle />
 		<Projectile id="0">
-			<ObjectId>White Bullet</ObjectId>
+			<ObjectId>Elder Shot: Mourning Spirit</ObjectId>
 			<Speed>80</Speed>
 			<Damage>98</Damage>
-			<Size>25</Size>
+			<Size>80</Size>
 			<LifetimeMS>1500</LifetimeMS>
 			<ArmorPiercing />
 			<MultiHit />
 		</Projectile>
 		<Projectile id="1">
-			<ObjectId>Brown Magic</ObjectId>
+			<ObjectId>Elder Shot: Grave Dirt</ObjectId>
 			<Speed>90</Speed>
 			<MinDamage>52</MinDamage>
 			<MaxDamage>58</MaxDamage>
-			<Size>40</Size>
+			<Size>80</Size>
 			<LifetimeMS>2600</LifetimeMS>
 			<MultiHit />
 			<Boomerang />
@@ -15555,7 +15507,7 @@
 			<ConditionEffect duration="1">Quiet</ConditionEffect>
 		</Projectile>
 		<Projectile id="2">
-			<ObjectId>Yellow Star</ObjectId>
+			<ObjectId>Elder Shot: Corpse-Candle</ObjectId>
 			<Speed>57</Speed>
 			<Damage>84</Damage>
 			<Size>80</Size>
@@ -15564,7 +15516,7 @@
 			<ConditionEffect duration="1.5">Confused</ConditionEffect>
 		</Projectile>
 		<Projectile id="4">
-			<ObjectId>White Bullet</ObjectId>
+			<ObjectId>Elder Shot: Mourning Spirit</ObjectId>
 			<Speed>40</Speed>
 			<Damage>208</Damage>
 			<Size>80</Size>
@@ -15572,10 +15524,10 @@
 			<MultiHit />
 		</Projectile>
 		<Projectile id="5">
-			<ObjectId>White Bullet</ObjectId>
+			<ObjectId>Elder Shot: Mourning Spirit</ObjectId>
 			<Speed>70</Speed>
 			<Damage>78</Damage>
-			<Size>60</Size>
+			<Size>80</Size>
 			<LifetimeMS>2000</LifetimeMS>
 			<MultiHit />
 		</Projectile>
@@ -15593,7 +15545,8 @@
 			<MaxHitPoints>700</MaxHitPoints>
 			<Defense>10</Defense>
 			<Projectile id="0">
-				<ObjectId>Blade</ObjectId>
+				<ObjectId>Elder Shot: Rusted Sword</ObjectId>
+				<Size>130</Size>
 				<Damage>39</Damage>
 				<Speed>120</Speed>
 				<LifetimeMS>400</LifetimeMS>
@@ -15604,17 +15557,16 @@
 			<Group>Lair Skeletons</Group>
 			<Enemy />
 			<Class>Character</Class>
-			<Texture>
-				<File>drLofiChar8x8</File>
-				<Index>0x61</Index>
-			</Texture>
+			<AnimatedTexture><File>elderMonsters48x48</File><Index>0xb6</Index></AnimatedTexture>
+			<Detail>1.6</Detail>
 			<HitSound>monster/skeletons_hit</HitSound>
 			<DeathSound>monster/skeletons_death</DeathSound>
 			<Size>100</Size>
 			<MaxHitPoints>800</MaxHitPoints>
 			<Defense>12</Defense>
 			<Projectile id="0">
-				<ObjectId>Blade</ObjectId>
+				<ObjectId>Elder Shot: Rusted Sword</ObjectId>
+				<Size>85</Size>
 				<Damage>46</Damage>
 				<Speed>120</Speed>
 				<LifetimeMS>400</LifetimeMS>
@@ -15625,17 +15577,16 @@
 			<Group>Lair Skeletons</Group>
 			<Enemy />
 			<Class>Character</Class>
-			<Texture>
-				<File>drLofiChar8x8</File>
-				<Index>0x62</Index>
-			</Texture>
+			<AnimatedTexture><File>elderMonsters48x48</File><Index>0xb7</Index></AnimatedTexture>
+			<Detail>1.6</Detail>
 			<HitSound>monster/skeletons_hit</HitSound>
 			<DeathSound>monster/skeletons_death</DeathSound>
 			<Size>100</Size>
 			<MaxHitPoints>900</MaxHitPoints>
 			<Defense>14</Defense>
 			<Projectile id="0">
-				<ObjectId>Blade</ObjectId>
+				<ObjectId>Elder Shot: Rusted Sword</ObjectId>
+				<Size>85</Size>
 				<Damage>52</Damage>
 				<Speed>120</Speed>
 				<LifetimeMS>400</LifetimeMS>
@@ -15646,17 +15597,16 @@
 			<Group>Lair Skeletons</Group>
 			<Enemy />
 			<Class>Character</Class>
-			<Texture>
-				<File>drLofiChar8x8</File>
-				<Index>0x63</Index>
-			</Texture>
+			<AnimatedTexture><File>elderMonsters48x48</File><Index>0xb5</Index></AnimatedTexture>
+			<Detail>1.6</Detail>
 			<HitSound>monster/skeletons_hit</HitSound>
 			<DeathSound>monster/skeletons_death</DeathSound>
 			<Size>100</Size>
 			<MaxHitPoints>1000</MaxHitPoints>
 			<Defense>10</Defense>
 			<Projectile id="0">
-				<ObjectId>Blue Magic</ObjectId>
+				<ObjectId>Elder Shot: Will-o'-Wisp</ObjectId>
+				<Size>85</Size>
 				<Damage>58</Damage>
 				<Speed>60</Speed>
 				<LifetimeMS>3000</LifetimeMS>
@@ -15667,17 +15617,16 @@
 			<Group>Lair Skeletons</Group>
 			<Enemy />
 			<Class>Character</Class>
-			<Texture>
-				<File>drLofiChar8x8</File>
-				<Index>0x64</Index>
-			</Texture>
+			<AnimatedTexture><File>elderMonsters48x48</File><Index>0xb4</Index></AnimatedTexture>
+			<Detail>1.6</Detail>
 			<HitSound>monster/skeletons_hit</HitSound>
 			<DeathSound>monster/skeletons_death</DeathSound>
 			<Size>100</Size>
 			<MaxHitPoints>1200</MaxHitPoints>
 			<Defense>10</Defense>
 			<Projectile id="0">
-				<ObjectId>Blue Bolt</ObjectId>
+				<ObjectId>Elder Shot: Cold Hand</ObjectId>
+				<Size>85</Size>
 				<Damage>65</Damage>
 				<Speed>70</Speed>
 				<LifetimeMS>3000</LifetimeMS>
@@ -15688,17 +15637,16 @@
 			<Group>Lair Mummies</Group>
 			<Enemy />
 			<Class>Character</Class>
-			<Texture>
-				<File>drLofiChar8x8</File>
-				<Index>0x6a</Index>
-			</Texture>
+			<AnimatedTexture><File>elderMonsters48x48</File><Index>0xaf</Index></AnimatedTexture>
+			<Detail>1.6</Detail>
 			<HitSound>monster/mummies_hit</HitSound>
 			<DeathSound>monster/mummies_death</DeathSound>
 			<Size>100</Size>
 			<MaxHitPoints>800</MaxHitPoints>
 			<Defense>10</Defense>
 			<Projectile id="0">
-				<ObjectId>Green Magic</ObjectId>
+				<ObjectId>Elder Shot: Lich-Light</ObjectId>
+				<Size>85</Size>
 				<Damage>52</Damage>
 				<Speed>80</Speed>
 				<LifetimeMS>2000</LifetimeMS>
@@ -15709,17 +15657,16 @@
 			<Group>Lair Mummies</Group>
 			<Enemy />
 			<Class>Character</Class>
-			<Texture>
-				<File>drLofiChar8x8</File>
-				<Index>0x6b</Index>
-			</Texture>
+			<AnimatedTexture><File>elderMonsters48x48</File><Index>0xb0</Index></AnimatedTexture>
+			<Detail>1.6</Detail>
 			<HitSound>monster/mummies_hit</HitSound>
 			<DeathSound>monster/mummies_death</DeathSound>
 			<Size>100</Size>
 			<MaxHitPoints>1000</MaxHitPoints>
 			<Defense>10</Defense>
 			<Projectile id="0">
-				<ObjectId>Green Magic</ObjectId>
+				<ObjectId>Elder Shot: Lich-Light</ObjectId>
+				<Size>85</Size>
 				<Damage>65</Damage>
 				<Speed>50</Speed>
 				<LifetimeMS>3000</LifetimeMS>
@@ -15730,17 +15677,16 @@
 			<Group>Lair Mummies</Group>
 			<Enemy />
 			<Class>Character</Class>
-			<Texture>
-				<File>drLofiChar8x8</File>
-				<Index>0x6c</Index>
-			</Texture>
+			<AnimatedTexture><File>elderMonsters48x48</File><Index>0xb1</Index></AnimatedTexture>
+			<Detail>1.6</Detail>
 			<HitSound>monster/mummies_hit</HitSound>
 			<DeathSound>monster/mummies_death</DeathSound>
 			<Size>100</Size>
 			<MaxHitPoints>1200</MaxHitPoints>
 			<Defense>10</Defense>
 			<Projectile id="0">
-				<ObjectId>Green Magic</ObjectId>
+				<ObjectId>Elder Shot: Lich-Light</ObjectId>
+				<Size>85</Size>
 				<Damage>78</Damage>
 				<Speed>70</Speed>
 				<LifetimeMS>3000</LifetimeMS>
@@ -15751,24 +15697,23 @@
 			<Group>Lair Constructs</Group>
 			<Enemy />
 			<Class>Character</Class>
-			<Texture>
-				<File>drLofiChar16x16</File>
-				<Index>0x4c</Index>
-			</Texture>
+			<AnimatedTexture><File>elderMonsters48x48</File><Index>0xa8</Index></AnimatedTexture>
+			<Detail>1.786</Detail>
 			<HitSound>monster/dwarf_god_hit</HitSound>
 			<DeathSound>monster/dwarf_god_death</DeathSound>
 			<Size>110</Size>
 			<MaxHitPoints>1400</MaxHitPoints>
 			<Defense>30</Defense>
 			<Projectile id="0">
-				<ObjectId>White Bolt</ObjectId>
+				<ObjectId>Elder Shot: Thrown Bone</ObjectId>
 				<Damage>104</Damage>
 				<Speed>50</Speed>
 				<LifetimeMS>3000</LifetimeMS>
 				<Size>120</Size>
 			</Projectile>
 			<Projectile id="1">
-				<ObjectId>Blue Star</ObjectId>
+				<ObjectId>Elder Shot: Frost Candle</ObjectId>
+				<Size>95</Size>
 				<Damage>0</Damage>
 				<Speed>80</Speed>
 				<LifetimeMS>3000</LifetimeMS>
@@ -15780,23 +15725,23 @@
 			<Group>Lair Constructs</Group>
 			<Enemy />
 			<Class>Character</Class>
-			<Texture>
-				<File>drLofiChar16x16</File>
-				<Index>0x4d</Index>
-			</Texture>
+			<AnimatedTexture><File>elderMonsters48x48</File><Index>0xa9</Index></AnimatedTexture>
+			<Detail>1.786</Detail>
 			<HitSound>monster/dwarf_god_hit</HitSound>
 			<DeathSound>monster/dwarf_god_death</DeathSound>
 			<Size>120</Size>
 			<MaxHitPoints>1600</MaxHitPoints>
 			<Defense>30</Defense>
 			<Projectile id="0">
-				<ObjectId>Blue Bolt</ObjectId>
+				<ObjectId>Elder Shot: Cold Hand</ObjectId>
+				<Size>100</Size>
 				<Damage>65</Damage>
 				<Speed>70</Speed>
 				<LifetimeMS>3000</LifetimeMS>
 			</Projectile>
 			<Projectile id="1">
-				<ObjectId>Blue Star</ObjectId>
+				<ObjectId>Elder Shot: Frost Candle</ObjectId>
+				<Size>100</Size>
 				<Damage>0</Damage>
 				<Speed>80</Speed>
 				<LifetimeMS>3000</LifetimeMS>
@@ -15808,17 +15753,16 @@
 			<Group>Lair Slimes</Group>
 			<Enemy />
 			<Class>Character</Class>
-			<Texture>
-				<File>drLofiChar8x8</File>
-				<Index>0xb0</Index>
-			</Texture>
+			<AnimatedTexture><File>elderMonsters48x48</File><Index>0xa4</Index></AnimatedTexture>
+			<Detail>1.786</Detail>
 			<HitSound>monster/slimes_hit</HitSound>
 			<DeathSound>monster/slimes_death</DeathSound>
 			<Size>150</Size>
 			<MaxHitPoints>600</MaxHitPoints>
 			<Defense>10</Defense>
 			<Projectile id="0">
-				<ObjectId>Black Magic</ObjectId>
+				<ObjectId>Elder Shot: Shade Bolt</ObjectId>
+				<Size>130</Size>
 				<Damage>130</Damage>
 				<Speed>80</Speed>
 				<LifetimeMS>1000</LifetimeMS>
@@ -15828,17 +15772,16 @@
 		<Object type="0x5d9c" id="Elder Lair Medium Black Slime">
 			<Enemy />
 			<Class>Character</Class>
-			<Texture>
-				<File>drLofiChar8x8</File>
-				<Index>0xb0</Index>
-			</Texture>
+			<AnimatedTexture><File>elderMonsters48x48</File><Index>0xa4</Index></AnimatedTexture>
+			<Detail>1.6</Detail>
 			<HitSound>monster/slimes_hit</HitSound>
 			<DeathSound>monster/slimes_death</DeathSound>
 			<Size>120</Size>
 			<MaxHitPoints>300</MaxHitPoints>
 			<Defense>10</Defense>
 			<Projectile id="0">
-				<ObjectId>Black Magic</ObjectId>
+				<ObjectId>Elder Shot: Shade Bolt</ObjectId>
+				<Size>100</Size>
 				<Damage>104</Damage>
 				<Speed>80</Speed>
 				<LifetimeMS>1000</LifetimeMS>
@@ -15848,17 +15791,16 @@
 		<Object type="0x5d9d" id="Elder Lair Little Black Slime">
 			<Enemy />
 			<Class>Character</Class>
-			<Texture>
-				<File>drLofiChar8x8</File>
-				<Index>0xb0</Index>
-			</Texture>
+			<AnimatedTexture><File>elderMonsters48x48</File><Index>0xa4</Index></AnimatedTexture>
+			<Detail>1.6</Detail>
 			<HitSound>monster/slimes_hit</HitSound>
 			<DeathSound>monster/slimes_death</DeathSound>
 			<Size>75</Size>
 			<MaxHitPoints>100</MaxHitPoints>
 			<Defense>10</Defense>
 			<Projectile id="0">
-				<ObjectId>Black Magic</ObjectId>
+				<ObjectId>Elder Shot: Shade Bolt</ObjectId>
+				<Size>80</Size>
 				<Damage>65</Damage>
 				<Speed>80</Speed>
 				<LifetimeMS>1000</LifetimeMS>
@@ -15869,17 +15811,16 @@
 			<Group>Lair Slimes</Group>
 			<Enemy />
 			<Class>Character</Class>
-			<Texture>
-				<File>drLofiChar8x8</File>
-				<Index>0xb1</Index>
-			</Texture>
+			<AnimatedTexture><File>elderMonsters48x48</File><Index>0xa5</Index></AnimatedTexture>
+			<Detail>1.786</Detail>
 			<HitSound>monster/slimes_hit</HitSound>
 			<DeathSound>monster/slimes_death</DeathSound>
 			<Size>150</Size>
 			<MaxHitPoints>600</MaxHitPoints>
 			<Defense>10</Defense>
 			<Projectile id="0">
-				<ObjectId>Brown Magic</ObjectId>
+				<ObjectId>Elder Shot: Grave Dirt</ObjectId>
+				<Size>130</Size>
 				<Damage>130</Damage>
 				<Speed>80</Speed>
 				<LifetimeMS>1000</LifetimeMS>
@@ -15889,17 +15830,16 @@
 		<Object type="0x5d9f" id="Elder Lair Little Brown Slime">
 			<Enemy />
 			<Class>Character</Class>
-			<Texture>
-				<File>drLofiChar8x8</File>
-				<Index>0xb1</Index>
-			</Texture>
+			<AnimatedTexture><File>elderMonsters48x48</File><Index>0xa5</Index></AnimatedTexture>
+			<Detail>1.6</Detail>
 			<HitSound>monster/slimes_hit</HitSound>
 			<DeathSound>monster/slimes_death</DeathSound>
 			<Size>75</Size>
 			<MaxHitPoints>300</MaxHitPoints>
 			<Defense>10</Defense>
 			<Projectile id="0">
-				<ObjectId>Brown Magic</ObjectId>
+				<ObjectId>Elder Shot: Grave Dirt</ObjectId>
+				<Size>80</Size>
 				<Damage>65</Damage>
 				<Speed>80</Speed>
 				<LifetimeMS>1000</LifetimeMS>
@@ -15910,10 +15850,9 @@
 			<Group>Lair Bats</Group>
 			<Enemy />
 			<Class>Character</Class>
-			<Texture>
-				<File>drLofiChar8x8</File>
-				<Index>0xce</Index>
-			</Texture>
+			<AnimatedTexture><File>elderMonsters48x48</File><Index>0xa7</Index></AnimatedTexture>
+			<Detail>1.6</Detail>
+			<Restless/>
 			<HitSound>monster/bats_hit</HitSound>
 			<DeathSound>monster/bats_death</DeathSound>
 			<Size>50</Size>
@@ -15921,7 +15860,8 @@
 			<Defense>10</Defense>
 			<Flying />
 			<Projectile id="0">
-				<ObjectId>Blue Magic</ObjectId>
+				<ObjectId>Elder Shot: Will-o'-Wisp</ObjectId>
+				<Size>80</Size>
 				<Damage>65</Damage>
 				<Speed>100</Speed>
 				<LifetimeMS>200</LifetimeMS>
@@ -15932,10 +15872,9 @@
 			<Group>Lair Bats</Group>
 			<Enemy />
 			<Class>Character</Class>
-			<Texture>
-				<File>drLofiChar8x8</File>
-				<Index>0x79</Index>
-			</Texture>
+			<AnimatedTexture><File>elderMonsters48x48</File><Index>0xab</Index></AnimatedTexture>
+			<Detail>1.6</Detail>
+			<Restless/>
 			<HitSound>monster/bats_hit</HitSound>
 			<DeathSound>monster/bats_death</DeathSound>
 			<Size>50</Size>
@@ -15943,7 +15882,8 @@
 			<Defense>40</Defense>
 			<Flying />
 			<Projectile id="0">
-				<ObjectId>Blue Magic</ObjectId>
+				<ObjectId>Elder Shot: Will-o'-Wisp</ObjectId>
+				<Size>80</Size>
 				<Damage>65</Damage>
 				<Speed>100</Speed>
 				<LifetimeMS>200</LifetimeMS>
@@ -15954,10 +15894,8 @@
 			<Group>Lair Traps</Group>
 			<Enemy />
 			<Class>Character</Class>
-			<Texture>
-				<File>drLofiEnvironment</File>
-				<Index>0x61</Index>
-			</Texture>
+			<Texture><File>elderThings48x48</File><Index>0x2d</Index></Texture>
+			<Detail>2</Detail>
 			<HitSound>monster/traps_hit</HitSound>
 			<DeathSound>monster/traps_death</DeathSound>
 			<Size>100</Size>
@@ -15966,7 +15904,8 @@
 			<DrawOnGround />
 			<NoMiniMap />
 			<Projectile id="0">
-				<ObjectId>Red Fire</ObjectId>
+				<ObjectId>Elder Shot: Funeral Pyre</ObjectId>
+				<Size>85</Size>
 				<Damage>130</Damage>
 				<Speed>80</Speed>
 				<LifetimeMS>1000</LifetimeMS>
@@ -15977,10 +15916,8 @@
 			<Group>Lair Traps</Group>
 			<Enemy />
 			<Class>Character</Class>
-			<Texture>
-				<File>drLofiEnvironment</File>
-				<Index>0x51</Index>
-			</Texture>
+			<Texture><File>elderThings48x48</File><Index>0x2a</Index></Texture>
+			<Detail>2</Detail>
 			<HitSound>monster/traps_hit</HitSound>
 			<DeathSound>monster/traps_death</DeathSound>
 			<Size>100</Size>
@@ -15989,7 +15926,8 @@
 			<DrawOnGround />
 			<NoMiniMap />
 			<Projectile id="0">
-				<ObjectId>Red Fire</ObjectId>
+				<ObjectId>Elder Shot: Funeral Pyre</ObjectId>
+				<Size>85</Size>
 				<Damage>130</Damage>
 				<Speed>80</Speed>
 				<LifetimeMS>1000</LifetimeMS>
@@ -16000,17 +15938,16 @@
 			<Group>Lair Reapers</Group>
 			<Enemy />
 			<Class>Character</Class>
-			<Texture>
-				<File>drLofiChar8x8</File>
-				<Index>0x6d</Index>
-			</Texture>
+			<AnimatedTexture><File>elderMonsters48x48</File><Index>0xb2</Index></AnimatedTexture>
+			<Detail>1.6</Detail>
 			<HitSound>monster/ghosts_hit</HitSound>
 			<DeathSound>monster/ghosts_death</DeathSound>
 			<Size>100</Size>
 			<MaxHitPoints>1600</MaxHitPoints>
 			<Defense>30</Defense>
 			<Projectile id="0">
-				<ObjectId>Fire Bolt</ObjectId>
+				<ObjectId>Elder Shot: Pyre Bolt</ObjectId>
+				<Size>85</Size>
 				<Damage>52</Damage>
 				<Speed>120</Speed>
 				<LifetimeMS>200</LifetimeMS>
@@ -16021,24 +15958,24 @@
 			<Group>Lair Vampires</Group>
 			<Enemy />
 			<Class>Character</Class>
-			<Texture>
-				<File>drLofiChar8x8</File>
-				<Index>0x6e</Index>
-			</Texture>
+			<AnimatedTexture><File>elderMonsters48x48</File><Index>0xb8</Index></AnimatedTexture>
+			<Detail>1.6</Detail>
 			<HitSound>monster/ghosts_hit</HitSound>
 			<DeathSound>monster/ghosts_death</DeathSound>
 			<Size>100</Size>
 			<MaxHitPoints>600</MaxHitPoints>
 			<Defense>10</Defense>
 			<Projectile id="0">
-				<ObjectId>Green Star</ObjectId>
+				<ObjectId>Elder Shot: Lich's Star</ObjectId>
+				<Size>85</Size>
 				<Damage>104</Damage>
 				<Speed>100</Speed>
 				<LifetimeMS>2000</LifetimeMS>
 				<ConditionEffect duration="3">Slowed</ConditionEffect>
 			</Projectile>
 			<Projectile id="1">
-				<ObjectId>Green Bolt</ObjectId>
+				<ObjectId>Elder Shot: Lich Bolt</ObjectId>
+				<Size>85</Size>
 				<Damage>130</Damage>
 				<Speed>100</Speed>
 				<LifetimeMS>200</LifetimeMS>
@@ -16049,24 +15986,24 @@
 			<Group>Lair Vampires</Group>
 			<Enemy />
 			<Class>Character</Class>
-			<Texture>
-				<File>drLofiChar8x8</File>
-				<Index>0x6f</Index>
-			</Texture>
+			<AnimatedTexture><File>elderMonsters48x48</File><Index>0xb9</Index></AnimatedTexture>
+			<Detail>1.6</Detail>
 			<HitSound>monster/ghosts_hit</HitSound>
 			<DeathSound>monster/ghosts_death</DeathSound>
 			<Size>100</Size>
 			<MaxHitPoints>800</MaxHitPoints>
 			<Defense>10</Defense>
 			<Projectile id="0">
-				<ObjectId>Grey Star</ObjectId>
+				<ObjectId>Elder Shot: Bone Star</ObjectId>
+				<Size>85</Size>
 				<Damage>104</Damage>
 				<Speed>100</Speed>
 				<LifetimeMS>2000</LifetimeMS>
 				<ConditionEffect duration="3">Quiet</ConditionEffect>
 			</Projectile>
 			<Projectile id="1">
-				<ObjectId>Green Bolt</ObjectId>
+				<ObjectId>Elder Shot: Lich Bolt</ObjectId>
+				<Size>85</Size>
 				<Damage>156</Damage>
 				<Speed>100</Speed>
 				<LifetimeMS>200</LifetimeMS>
@@ -16077,10 +16014,9 @@
 			<Group>Lair Spectres</Group>
 			<Enemy />
 			<Class>Character</Class>
-			<Texture>
-				<File>drLofiChar8x8</File>
-				<Index>0x76</Index>
-			</Texture>
+			<AnimatedTexture><File>elderMonsters48x48</File><Index>0xae</Index></AnimatedTexture>
+			<Detail>1.6</Detail>
+			<Restless/>
 			<HitSound>monster/ghosts_hit</HitSound>
 			<DeathSound>monster/ghosts_death</DeathSound>
 			<Size>100</Size>
@@ -16088,7 +16024,8 @@
 			<Defense>10</Defense>
 			<Flying />
 			<Projectile id="0">
-				<ObjectId>Pink Bolt</ObjectId>
+				<ObjectId>Elder Shot: Heart's Blood Bolt</ObjectId>
+				<Size>85</Size>
 				<Damage>130</Damage>
 				<Speed>70</Speed>
 				<LifetimeMS>2000</LifetimeMS>
@@ -16099,10 +16036,9 @@
 			<Group>Lair Spectres</Group>
 			<Enemy />
 			<Class>Character</Class>
-			<Texture>
-				<File>drLofiChar8x8</File>
-				<Index>0x77</Index>
-			</Texture>
+			<AnimatedTexture><File>elderMonsters48x48</File><Index>0xa6</Index></AnimatedTexture>
+			<Detail>1.6</Detail>
+			<Restless/>
 			<HitSound>monster/ghosts_hit</HitSound>
 			<DeathSound>monster/ghosts_death</DeathSound>
 			<Size>115</Size>
@@ -16110,7 +16046,8 @@
 			<Defense>10</Defense>
 			<Flying />
 			<Projectile id="0">
-				<ObjectId>Pink Bolt</ObjectId>
+				<ObjectId>Elder Shot: Heart's Blood Bolt</ObjectId>
+				<Size>100</Size>
 				<Damage>156</Damage>
 				<Speed>70</Speed>
 				<LifetimeMS>2000</LifetimeMS>
@@ -16121,10 +16058,9 @@
 			<Group>Lair Spectres</Group>
 			<Enemy />
 			<Class>Character</Class>
-			<Texture>
-				<File>drLofiChar8x8</File>
-				<Index>0x78</Index>
-			</Texture>
+			<AnimatedTexture><File>elderMonsters48x48</File><Index>0xba</Index></AnimatedTexture>
+			<Detail>1.786</Detail>
+			<Restless/>
 			<HitSound>monster/ghosts_hit</HitSound>
 			<DeathSound>monster/ghosts_death</DeathSound>
 			<Size>130</Size>
@@ -16132,7 +16068,8 @@
 			<Defense>10</Defense>
 			<Flying />
 			<Projectile id="0">
-				<ObjectId>Pink Bolt</ObjectId>
+				<ObjectId>Elder Shot: Heart's Blood Bolt</ObjectId>
+				<Size>110</Size>
 				<Damage>182</Damage>
 				<Speed>70</Speed>
 				<LifetimeMS>2000</LifetimeMS>
@@ -16143,17 +16080,16 @@
 			<Group>Lair Ghosts</Group>
 			<Enemy />
 			<Class>Character</Class>
-			<Texture>
-				<File>drLofiChar8x8</File>
-				<Index>0x7a</Index>
-			</Texture>
+			<AnimatedTexture><File>elderMonsters48x48</File><Index>0xaa</Index></AnimatedTexture>
+			<Detail>1.6</Detail>
+			<Restless/>
 			<HitSound>monster/ghosts_hit</HitSound>
 			<DeathSound>monster/ghosts_death</DeathSound>
 			<Size>100</Size>
 			<MaxHitPoints>1400</MaxHitPoints>
 			<Defense>25</Defense>
 			<Projectile id="0">
-				<ObjectId>Blue Arrow</ObjectId>
+				<ObjectId>Elder Shot: Barrow Arrow</ObjectId>
 				<Damage>78</Damage>
 				<Speed>60</Speed>
 				<LifetimeMS>2500</LifetimeMS>
@@ -16165,17 +16101,17 @@
 			<Group>Lair Ghosts</Group>
 			<Enemy />
 			<Class>Character</Class>
-			<Texture>
-				<File>drLofiChar8x8</File>
-				<Index>0x7b</Index>
-			</Texture>
+			<AnimatedTexture><File>elderMonsters48x48</File><Index>0x43</Index></AnimatedTexture>
+			<Detail>1.6</Detail>
+			<Restless/>
 			<HitSound>monster/ghosts_hit</HitSound>
 			<DeathSound>monster/ghosts_death</DeathSound>
 			<Size>100</Size>
 			<MaxHitPoints>800</MaxHitPoints>
 			<Defense>25</Defense>
 			<Projectile id="0">
-				<ObjectId>Blade</ObjectId>
+				<ObjectId>Elder Shot: Rusted Sword</ObjectId>
+				<Size>85</Size>
 				<Damage>46</Damage>
 				<Speed>120</Speed>
 				<LifetimeMS>400</LifetimeMS>
@@ -16186,17 +16122,17 @@
 			<Group>Lair Ghosts</Group>
 			<Enemy />
 			<Class>Character</Class>
-			<Texture>
-				<File>drLofiChar8x8</File>
-				<Index>0x7c</Index>
-			</Texture>
+			<AnimatedTexture><File>elderMonsters48x48</File><Index>0x3f</Index></AnimatedTexture>
+			<Detail>1.6</Detail>
+			<Restless/>
 			<HitSound>monster/ghosts_hit</HitSound>
 			<DeathSound>monster/ghosts_death</DeathSound>
 			<Size>100</Size>
 			<MaxHitPoints>800</MaxHitPoints>
 			<Defense>25</Defense>
 			<Projectile id="0">
-				<ObjectId>Blue Bolt</ObjectId>
+				<ObjectId>Elder Shot: Cold Hand</ObjectId>
+				<Size>85</Size>
 				<Damage>52</Damage>
 				<Speed>50</Speed>
 				<LifetimeMS>3000</LifetimeMS>
@@ -16207,17 +16143,17 @@
 			<Group>Lair Ghosts</Group>
 			<Enemy />
 			<Class>Character</Class>
-			<Texture>
-				<File>drLofiChar8x8</File>
-				<Index>0x7d</Index>
-			</Texture>
+			<AnimatedTexture><File>elderMonsters48x48</File><Index>0x42</Index></AnimatedTexture>
+			<Detail>1.6</Detail>
+			<Restless/>
 			<HitSound>monster/ghosts_hit</HitSound>
 			<DeathSound>monster/ghosts_death</DeathSound>
 			<Size>100</Size>
 			<MaxHitPoints>800</MaxHitPoints>
 			<Defense>25</Defense>
 			<Projectile id="0">
-				<ObjectId>Blade</ObjectId>
+				<ObjectId>Elder Shot: Rusted Sword</ObjectId>
+				<Size>85</Size>
 				<Damage>39</Damage>
 				<Speed>120</Speed>
 				<LifetimeMS>400</LifetimeMS>
@@ -16228,17 +16164,17 @@
 			<Group>Lair Ghosts</Group>
 			<Enemy />
 			<Class>Character</Class>
-			<Texture>
-				<File>drLofiChar8x8</File>
-				<Index>0x7e</Index>
-			</Texture>
+			<AnimatedTexture><File>elderMonsters48x48</File><Index>0xad</Index></AnimatedTexture>
+			<Detail>1.6</Detail>
+			<Restless/>
 			<HitSound>monster/ghosts_hit</HitSound>
 			<DeathSound>monster/ghosts_death</DeathSound>
 			<Size>100</Size>
 			<MaxHitPoints>800</MaxHitPoints>
 			<Defense>25</Defense>
 			<Projectile id="0">
-				<ObjectId>Blade</ObjectId>
+				<ObjectId>Elder Shot: Rusted Sword</ObjectId>
+				<Size>85</Size>
 				<Damage>52</Damage>
 				<Speed>120</Speed>
 				<LifetimeMS>400</LifetimeMS>
@@ -16249,17 +16185,17 @@
 			<Group>Lair Ghosts</Group>
 			<Enemy />
 			<Class>Character</Class>
-			<Texture>
-				<File>drLofiChar8x8</File>
-				<Index>0x7f</Index>
-			</Texture>
+			<AnimatedTexture><File>elderMonsters48x48</File><Index>0xac</Index></AnimatedTexture>
+			<Detail>1.6</Detail>
+			<Restless/>
 			<HitSound>monster/ghosts_hit</HitSound>
 			<DeathSound>monster/ghosts_death</DeathSound>
 			<Size>100</Size>
 			<MaxHitPoints>800</MaxHitPoints>
 			<Defense>25</Defense>
 			<Projectile id="0">
-				<ObjectId>Blade</ObjectId>
+				<ObjectId>Elder Shot: Rusted Sword</ObjectId>
+				<Size>85</Size>
 				<Damage>65</Damage>
 				<Speed>120</Speed>
 				<LifetimeMS>400</LifetimeMS>
@@ -16270,10 +16206,9 @@
 			<Group>Lair Ghosts</Group>
 			<Enemy />
 			<Class>Character</Class>
-			<Texture>
-				<File>drLofiChar8x8</File>
-				<Index>0x7b</Index>
-			</Texture>
+			<AnimatedTexture><File>elderMonsters48x48</File><Index>0x43</Index></AnimatedTexture>
+			<Detail>1.6</Detail>
+			<Restless/>
 			<HitSound>monster/ghosts_hit</HitSound>
 			<DeathSound>monster/ghosts_death</DeathSound>
 			<Size>120</Size>
@@ -16281,7 +16216,8 @@
 			<Defense>30</Defense>
 			<XpMult>0</XpMult>
 			<Projectile id="0">
-				<ObjectId>Blade</ObjectId>
+				<ObjectId>Elder Shot: Rusted Sword</ObjectId>
+				<Size>100</Size>
 				<Damage>46</Damage>
 				<Speed>120</Speed>
 				<LifetimeMS>400</LifetimeMS>
@@ -16292,10 +16228,9 @@
 			<Group>Lair Ghosts</Group>
 			<Enemy />
 			<Class>Character</Class>
-			<Texture>
-				<File>drLofiChar8x8</File>
-				<Index>0x7c</Index>
-			</Texture>
+			<AnimatedTexture><File>elderMonsters48x48</File><Index>0x3f</Index></AnimatedTexture>
+			<Detail>1.6</Detail>
+			<Restless/>
 			<HitSound>monster/ghosts_hit</HitSound>
 			<DeathSound>monster/ghosts_death</DeathSound>
 			<Size>120</Size>
@@ -16303,7 +16238,8 @@
 			<Defense>30</Defense>
 			<XpMult>0</XpMult>
 			<Projectile id="0">
-				<ObjectId>Blue Bolt</ObjectId>
+				<ObjectId>Elder Shot: Cold Hand</ObjectId>
+				<Size>100</Size>
 				<Damage>52</Damage>
 				<Speed>50</Speed>
 				<LifetimeMS>3000</LifetimeMS>
@@ -16314,10 +16250,9 @@
 			<Group>Lair Ghosts</Group>
 			<Enemy />
 			<Class>Character</Class>
-			<Texture>
-				<File>drLofiChar8x8</File>
-				<Index>0x7d</Index>
-			</Texture>
+			<AnimatedTexture><File>elderMonsters48x48</File><Index>0x42</Index></AnimatedTexture>
+			<Detail>1.6</Detail>
+			<Restless/>
 			<HitSound>monster/ghosts_hit</HitSound>
 			<DeathSound>monster/ghosts_death</DeathSound>
 			<Size>120</Size>
@@ -16325,7 +16260,8 @@
 			<Defense>30</Defense>
 			<XpMult>0</XpMult>
 			<Projectile id="0">
-				<ObjectId>Blade</ObjectId>
+				<ObjectId>Elder Shot: Rusted Sword</ObjectId>
+				<Size>100</Size>
 				<Damage>39</Damage>
 				<Speed>120</Speed>
 				<LifetimeMS>400</LifetimeMS>
@@ -16338,10 +16274,8 @@
 		<Class>Character</Class>
 		<Enemy />
 		<NoMiniMap />
-		<AnimatedTexture>
-			<File>drChars16x16dEncounters2</File>
-			<Index>39</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters48x48</File><Index>0xf7</Index></AnimatedTexture>
+		<Detail>1.786</Detail>
 		<HitSound>monster/greater_pit_snakes_death</HitSound>
 		<DeathSound>monster/scorpions_death</DeathSound>
 		<XpMult>1.0</XpMult>
@@ -16349,14 +16283,14 @@
 		<MaxHitPoints>11000</MaxHitPoints>
 		<Defense>60</Defense>
 		<Projectile id="0">
-			<ObjectId>Snake Spit</ObjectId>
+			<ObjectId>Elder Shot: Viper Fang</ObjectId>
 			<Speed>45</Speed>
 			<Damage>84</Damage>
 			<LifetimeMS>2000</LifetimeMS>
 			<Size>100</Size>
 		</Projectile>
 		<Projectile id="1">
-			<ObjectId>Snake Spinner</ObjectId>
+			<ObjectId>Elder Shot: Coiling Viper</ObjectId>
 			<Speed>45</Speed>
 			<Damage>72</Damage>
 			<LifetimeMS>2000</LifetimeMS>
@@ -16364,7 +16298,7 @@
 			<ConditionEffect duration="2">Dazed</ConditionEffect>
 		</Projectile>
 		<Projectile id="2">
-			<ObjectId>Snake Ball Spinner</ObjectId>
+			<ObjectId>Elder Shot: Knotted Vipers</ObjectId>
 			<Speed>30</Speed>
 			<Damage>130</Damage>
 			<LifetimeMS>3000</LifetimeMS>
@@ -16379,15 +16313,10 @@
 		<NoMiniMap />
 		<DrawOnGround />
 		<StasisImmune />
-		<Texture>
-			<File>drLofiObj3</File>
-			<Index>0x08</Index>
-		</Texture>
+		<Texture><File>elderThings48x48</File><Index>0x39</Index></Texture>
+		<Detail>2</Detail>
 		<AltTexture id="1">
-			<Texture>
-				<File>drLofiObj3</File>
-				<Index>0x09</Index>
-			</Texture>
+			<Texture><File>elderThings48x48</File><Index>0x3a</Index></Texture>
 		</AltTexture>
 		<MaxHitPoints>20</MaxHitPoints>
 		<XpMult>0.0</XpMult>
@@ -16423,17 +16352,16 @@
 		<Group>Cave Pirate Bosses</Group>
 		<Enemy />
 		<Class>Character</Class>
-		<Texture>
-			<File>drLofiChar28x8</File>
-			<Index>0x00</Index>
-		</Texture>
+		<AnimatedTexture><File>elderMonsters48x48</File><Index>0xeb</Index></AnimatedTexture>
+		<Detail>1.786</Detail>
 		<HitSound>monster/pirates_hit</HitSound>
 		<DeathSound>monster/pirates_death</DeathSound>
 		<Size>205</Size>
 		<MaxHitPoints>130</MaxHitPoints>
 		<Defense>10</Defense>
 		<Projectile id="0">
-			<ObjectId>Black Ball</ObjectId>
+			<ObjectId>Elder Shot: Grapeshot</ObjectId>
+			<Size>175</Size>
 			<Damage>10</Damage>
 			<Speed>180</Speed>
 			<LifetimeMS>500</LifetimeMS>
@@ -16444,17 +16372,16 @@
 		<Group>Cave Pirate Bosses</Group>
 		<Enemy />
 		<Class>Character</Class>
-		<Texture>
-			<File>drLofiChar28x8</File>
-			<Index>0x05</Index>
-		</Texture>
+		<AnimatedTexture><File>elderMonsters48x48</File><Index>0xea</Index></AnimatedTexture>
+		<Detail>1.786</Detail>
 		<HitSound>monster/pirates_hit</HitSound>
 		<DeathSound>monster/pirates_death</DeathSound>
 		<Size>210</Size>
 		<MaxHitPoints>150</MaxHitPoints>
 		<Defense>10</Defense>
 		<Projectile id="0">
-			<ObjectId>Black Ball</ObjectId>
+			<ObjectId>Elder Shot: Grapeshot</ObjectId>
+			<Size>180</Size>
 			<Damage>13</Damage>
 			<Speed>180</Speed>
 			<LifetimeMS>500</LifetimeMS>
@@ -16465,17 +16392,16 @@
 		<Group>Cave Pirate Bosses</Group>
 		<Enemy />
 		<Class>Character</Class>
-		<Texture>
-			<File>drLofiChar28x8</File>
-			<Index>0x06</Index>
-		</Texture>
+		<AnimatedTexture><File>elderMonsters48x48</File><Index>0xe9</Index></AnimatedTexture>
+		<Detail>1.786</Detail>
 		<HitSound>monster/pirates_hit</HitSound>
 		<DeathSound>monster/pirates_death</DeathSound>
 		<Size>215</Size>
 		<MaxHitPoints>170</MaxHitPoints>
 		<Defense>10</Defense>
 		<Projectile id="0">
-			<ObjectId>Black Ball</ObjectId>
+			<ObjectId>Elder Shot: Grapeshot</ObjectId>
+			<Size>185</Size>
 			<Damage>16</Damage>
 			<Speed>180</Speed>
 			<LifetimeMS>500</LifetimeMS>
@@ -16486,17 +16412,16 @@
 		<Group>Cave Pirate Bosses</Group>
 		<Enemy />
 		<Class>Character</Class>
-		<Texture>
-			<File>drLofiChar28x8</File>
-			<Index>0x07</Index>
-		</Texture>
+		<AnimatedTexture><File>elderMonsters48x48</File><Index>0xe8</Index></AnimatedTexture>
+		<Detail>1.786</Detail>
 		<HitSound>monster/pirates_hit</HitSound>
 		<DeathSound>monster/pirates_death</DeathSound>
 		<Size>220</Size>
 		<MaxHitPoints>190</MaxHitPoints>
 		<Defense>10</Defense>
 		<Projectile id="0">
-			<ObjectId>Black Ball</ObjectId>
+			<ObjectId>Elder Shot: Grapeshot</ObjectId>
+			<Size>185</Size>
 			<Damage>18</Damage>
 			<Speed>180</Speed>
 			<LifetimeMS>500</LifetimeMS>
@@ -16507,17 +16432,16 @@
 		<Group>Cave Pirates</Group>
 		<Enemy />
 		<Class>Character</Class>
-		<Texture>
-			<File>drLofiChar28x8</File>
-			<Index>0x02</Index>
-		</Texture>
+		<AnimatedTexture><File>elderMonsters48x48</File><Index>0x1f</Index></AnimatedTexture>
+		<Detail>1.786</Detail>
 		<HitSound>monster/cave_pirates_hit</HitSound>
 		<DeathSound>monster/cave_pirates_death</DeathSound>
 		<Size>200</Size>
 		<MaxHitPoints>20</MaxHitPoints>
 		<Defense>10</Defense>
 		<Projectile id="0">
-			<ObjectId>Blade</ObjectId>
+			<ObjectId>Elder Shot: Boarding Cutlass</ObjectId>
+			<Size>170</Size>
 			<Damage>6</Damage>
 			<Speed>60</Speed>
 			<LifetimeMS>600</LifetimeMS>
@@ -16528,17 +16452,16 @@
 		<Group>Cave Pirates</Group>
 		<Enemy />
 		<Class>Character</Class>
-		<Texture>
-			<File>drLofiChar28x8</File>
-			<Index>0x03</Index>
-		</Texture>
+		<AnimatedTexture><File>elderMonsters48x48</File><Index>0x26</Index></AnimatedTexture>
+		<Detail>1.786</Detail>
 		<HitSound>monster/cave_pirates_hit</HitSound>
 		<DeathSound>monster/cave_pirates_death</DeathSound>
 		<Size>200</Size>
 		<MaxHitPoints>30</MaxHitPoints>
 		<Defense>10</Defense>
 		<Projectile id="0">
-			<ObjectId>Blade</ObjectId>
+			<ObjectId>Elder Shot: Boarding Cutlass</ObjectId>
+			<Size>170</Size>
 			<Damage>8</Damage>
 			<Speed>60</Speed>
 			<LifetimeMS>600</LifetimeMS>
@@ -16549,17 +16472,16 @@
 		<Group>Cave Pirates</Group>
 		<Enemy />
 		<Class>Character</Class>
-		<Texture>
-			<File>drLofiChar28x8</File>
-			<Index>0x04</Index>
-		</Texture>
+		<AnimatedTexture><File>elderMonsters48x48</File><Index>0x27</Index></AnimatedTexture>
+		<Detail>1.786</Detail>
 		<HitSound>monster/cave_pirates_hit</HitSound>
 		<DeathSound>monster/cave_pirates_death</DeathSound>
 		<Size>200</Size>
 		<MaxHitPoints>40</MaxHitPoints>
 		<Defense>10</Defense>
 		<Projectile id="0">
-			<ObjectId>Blade</ObjectId>
+			<ObjectId>Elder Shot: Boarding Cutlass</ObjectId>
+			<Size>170</Size>
 			<Damage>8</Damage>
 			<Speed>60</Speed>
 			<LifetimeMS>600</LifetimeMS>
@@ -16570,10 +16492,8 @@
 		<Group>Cave Pirate Pets</Group>
 		<Enemy />
 		<Class>Character</Class>
-		<Texture>
-			<File>drLofiChar28x8</File>
-			<Index>0x08</Index>
-		</Texture>
+		<AnimatedTexture><File>elderMonsters48x48</File><Index>0x23</Index></AnimatedTexture>
+		<Detail>1.786</Detail>
 		<HitSound>monster/cave_pirates_hit</HitSound>
 		<DeathSound>monster/cave_pirates_death</DeathSound>
 		<Size>200</Size>
@@ -16585,10 +16505,8 @@
 		<Group>Cave Pirate Pets</Group>
 		<Enemy />
 		<Class>Character</Class>
-		<Texture>
-			<File>drLofiChar28x8</File>
-			<Index>0x09</Index>
-		</Texture>
+		<AnimatedTexture><File>elderMonsters48x48</File><Index>0x25</Index></AnimatedTexture>
+		<Detail>1.786</Detail>
 		<HitSound>monster/cave_pirates_hit</HitSound>
 		<DeathSound>monster/cave_pirates_death</DeathSound>
 		<Size>170</Size>
@@ -16600,10 +16518,8 @@
 		<Group>Cave Pirate Pets</Group>
 		<Enemy />
 		<Class>Character</Class>
-		<Texture>
-			<File>drLofiChar28x8</File>
-			<Index>0x0a</Index>
-		</Texture>
+		<AnimatedTexture><File>elderMonsters48x48</File><Index>0x22</Index></AnimatedTexture>
+		<Detail>1.786</Detail>
 		<HitSound>monster/cave_pirates_hit</HitSound>
 		<DeathSound>monster/cave_pirates_death</DeathSound>
 		<Size>170</Size>
@@ -16615,10 +16531,8 @@
 		<Group>Cave Pirate Pets</Group>
 		<Enemy />
 		<Class>Character</Class>
-		<Texture>
-			<File>drLofiChar28x8</File>
-			<Index>0x0b</Index>
-		</Texture>
+		<AnimatedTexture><File>elderMonsters48x48</File><Index>0x24</Index></AnimatedTexture>
+		<Detail>1.786</Detail>
 		<HitSound>monster/cave_pirates_hit</HitSound>
 		<DeathSound>monster/cave_pirates_death</DeathSound>
 		<Size>170</Size>
@@ -16630,10 +16544,8 @@
 		<Group>Cave Pirate Pets</Group>
 		<Enemy />
 		<Class>Character</Class>
-		<Texture>
-			<File>drLofiChar28x8</File>
-			<Index>0x0c</Index>
-		</Texture>
+		<AnimatedTexture><File>elderMonsters48x48</File><Index>0x21</Index></AnimatedTexture>
+		<Detail>1.786</Detail>
 		<HitSound>monster/cave_pirates_hit</HitSound>
 		<DeathSound>monster/cave_pirates_death</DeathSound>
 		<Size>170</Size>
@@ -16645,10 +16557,8 @@
 		<Group>Cave Pirate Pets</Group>
 		<Enemy />
 		<Class>Character</Class>
-		<Texture>
-			<File>drLofiChar28x8</File>
-			<Index>0x0d</Index>
-		</Texture>
+		<AnimatedTexture><File>elderMonsters48x48</File><Index>0x20</Index></AnimatedTexture>
+		<Detail>1.786</Detail>
 		<HitSound>monster/cave_pirates_hit</HitSound>
 		<DeathSound>monster/cave_pirates_death</DeathSound>
 		<Size>170</Size>
@@ -16848,10 +16758,8 @@
 	<Object type="0xD325" id="Elder Dreadstump the Pirate King">
 		<Enemy />
 		<Class>Character</Class>
-		<AnimatedTexture>
-			<File>drRemote_draw_9372349</File>
-			<Index>0</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderBosses48x48</File><Index>0x00</Index></AnimatedTexture>
+		<Detail>2</Detail>
 		<HitSound>monster/pirate_king_hit</HitSound>
 		<DeathSound>monster/pirate_king_death</DeathSound>
 		<Size>280</Size>
@@ -16863,25 +16771,28 @@
 		<XpMult>5</XpMult>
 		<NoArticle />
 		<Projectile id="0">
-			<ObjectId>Blade</ObjectId>
+			<ObjectId>Elder Shot: Boarding Cutlass</ObjectId>
+			<Size>200</Size>
 			<Damage>22</Damage>
 			<Speed>75</Speed>
 			<LifetimeMS>1500</LifetimeMS>
 		</Projectile>
 		<Projectile id="1">
-			<ObjectId>Black Ball</ObjectId>
+			<ObjectId>Elder Shot: Grapeshot</ObjectId>
+			<Size>200</Size>
 			<Damage>32</Damage>
 			<Speed>130</Speed>
 			<LifetimeMS>1100</LifetimeMS>
 		</Projectile>
 		<Projectile id="2">
-			<ObjectId>Gold Shot</ObjectId>
+			<ObjectId>Elder Shot: Cursed Doubloon</ObjectId>
+			<Size>200</Size>
 			<Damage>23</Damage>
 			<Speed>60</Speed>
 			<LifetimeMS>2000</LifetimeMS>
 		</Projectile>
 		<Projectile id="3">
-			<ObjectId>Cannonball</ObjectId>
+			<ObjectId>Elder Shot: Drowned Broadside</ObjectId>
 			<Damage>32</Damage>
 			<Speed>60</Speed>
 			<LifetimeMS>2750</LifetimeMS>
@@ -17054,10 +16965,9 @@
 		<Group>Ents</Group>
 		<Enemy />
 		<Class>Character</Class>
-		<Texture>
-			<File>drLofiCharBig</File>
-			<Index>0x10</Index>
-		</Texture>
+		<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x0b</Index></AnimatedTexture>
+		<Detail>2</Detail>
+		<Restless/>
 		<HitSound>monster/ents_hit</HitSound>
 		<DeathSound>monster/ents_death</DeathSound>
 		<Size>200</Size>
@@ -17065,7 +16975,8 @@
 		<Defense>20</Defense>
 		<God />
 		<Projectile id="0">
-			<ObjectId>Green Bolt</ObjectId>
+			<ObjectId>Elder Shot: Earth Mote</ObjectId>
+			<Size>170</Size>
 			<Damage>50</Damage>
 			<Speed>150</Speed>
 			<LifetimeMS>2500</LifetimeMS>
@@ -17076,27 +16987,16 @@
 		<Group>TreeMinions</Group>
 		<Enemy />
 		<Class>Character</Class>
-		<Texture>
-			<File>drRedLootBag</File>
-			<Index>0x04</Index>
-		</Texture>
+		<Texture><File>elderThings48x48</File><Index>0x3c</Index></Texture>
+		<Detail>2</Detail>
 		<AltTexture id="1">
-			<Texture>
-				<File>drRedLootBag</File>
-				<Index>0x05</Index>
-			</Texture>
+			<Texture><File>elderThings48x48</File><Index>0x3d</Index></Texture>
 		</AltTexture>
 		<AltTexture id="2">
-			<Texture>
-				<File>drRedLootBag</File>
-				<Index>0x06</Index>
-			</Texture>
+			<Texture><File>elderThings48x48</File><Index>0x3e</Index></Texture>
 		</AltTexture>
 		<AltTexture id="3">
-			<Texture>
-				<File>drRedLootBag</File>
-				<Index>0x07</Index>
-			</Texture>
+			<Texture><File>elderThings48x48</File><Index>0x3f</Index></Texture>
 		</AltTexture>
 		<HitSound>monster/ents_hit</HitSound>
 		<DeathSound>monster/ents_death</DeathSound>
@@ -17104,19 +17004,19 @@
 		<MaxHitPoints>1000</MaxHitPoints>
 		<Defense>10</Defense>
 		<Projectile id="0">
-			<ObjectId>FS Stick Proj</ObjectId>
+			<ObjectId>Elder Shot: Lashing Root</ObjectId>
 			<Damage>5</Damage>
 			<Speed>100</Speed>
 			<LifetimeMS>50</LifetimeMS>
-			<Size>50</Size>
+			<Size>80</Size>
 			<ConditionEffect duration="3">Paralyzed</ConditionEffect>
 		</Projectile>
 		<Projectile id="1">
-			<ObjectId>FS Stick Proj</ObjectId>
+			<ObjectId>Elder Shot: Lashing Root</ObjectId>
 			<Damage>0</Damage>
 			<Speed>100</Speed>
 			<LifetimeMS>50</LifetimeMS>
-			<Size>50</Size>
+			<Size>80</Size>
 			<ConditionEffect duration="9">Slowed</ConditionEffect>
 		</Projectile>
 	</Object>
@@ -17521,21 +17421,14 @@
 		<Group>Dragon Gods</Group>
 		<Enemy />
 		<Class>Character</Class>
-		<AnimatedTexture>
-			<File>drRemote_draw_1074024110</File>
-			<Index>0</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderBosses48x48</File><Index>0x40</Index></AnimatedTexture>
+		<Detail>2</Detail>
+		<Restless/>
 		<AltTexture id="1">
-			<AnimatedTexture>
-				<File>drRemote_draw_1074024110</File>
-				<Index>0</Index>
-			</AnimatedTexture>
+			<AnimatedTexture><File>elderBosses48x48</File><Index>0x40</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="3">
-			<AnimatedTexture>
-				<File>drRemote_draw_1074024110</File>
-				<Index>0</Index>
-			</AnimatedTexture>
+			<AnimatedTexture><File>elderBosses48x48</File><Index>0x40</Index></AnimatedTexture>
 		</AltTexture>
 		<HitSound>monster/skeletons_hit</HitSound>
 		<DeathSound>monster/skeletons_death</DeathSound>
@@ -17548,42 +17441,45 @@
 		<God />
 		<StunImmume />
 		<Projectile id="0">
-			<ObjectId>Dragon Attack Green Ball</ObjectId>
+			<ObjectId>Elder Shot: Verdant Seed</ObjectId>
+			<Size>200</Size>
 			<Damage>176</Damage>
 			<Speed>70</Speed>
 			<LifetimeMS>1900</LifetimeMS>
 			<PassesCover />
 		</Projectile>
 		<Projectile id="1">
-			<ObjectId>Dragon Attack Green Spin Ball</ObjectId>
+			<ObjectId>Elder Shot: Thorn Burr</ObjectId>
+			<Size>200</Size>
 			<Damage>124</Damage>
 			<Speed>70</Speed>
 			<LifetimeMS>2000</LifetimeMS>
 			<ConditionEffect effect="3">Sick</ConditionEffect>
 		</Projectile>
 		<Projectile id="2">
-			<ObjectId>Dragon Attack Green Arrow</ObjectId>
+			<ObjectId>Elder Shot: Limoz's Quill</ObjectId>
 			<Speed>100</Speed>
 			<Damage>98</Damage>
 			<Size>100</Size>
 			<LifetimeMS>1200</LifetimeMS>
 		</Projectile>
 		<Projectile id="3">
-			<ObjectId>Dragon Attack Green Bullet</ObjectId>
+			<ObjectId>Elder Shot: Thorn Shard</ObjectId>
+			<Size>200</Size>
 			<Damage>156</Damage>
 			<Speed>100</Speed>
 			<LifetimeMS>1000</LifetimeMS>
 			<ConditionEffect duration="3">Quiet</ConditionEffect>
 		</Projectile>
 		<Projectile id="4">
-			<ObjectId>Dragon Attack Green Spine</ObjectId>
+			<ObjectId>Elder Shot: Dragon Thorn</ObjectId>
 			<Speed>55</Speed>
 			<Damage>130</Damage>
 			<Size>100</Size>
 			<LifetimeMS>2500</LifetimeMS>
 		</Projectile>
 		<Projectile id="5">
-			<ObjectId>Dragon Attack Blue Fireball</ObjectId>
+			<ObjectId>Elder Shot: Coldfire</ObjectId>
 			<Speed>100</Speed>
 			<Damage>130</Damage>
 			<Size>140</Size>
@@ -17591,7 +17487,7 @@
 			<ConditionEffect duration="2">Slowed</ConditionEffect>
 		</Projectile>
 		<Projectile id="6">
-			<ObjectId>Dragon Attack Red Orb</ObjectId>
+			<ObjectId>Elder Shot: Molten Heart</ObjectId>
 			<Speed>75</Speed>
 			<Damage>78</Damage>
 			<Size>100</Size>
@@ -17599,28 +17495,28 @@
 			<ConditionEffect duration="2">Armor Broken</ConditionEffect>
 		</Projectile>
 		<Projectile id="7">
-			<ObjectId>Green Missile</ObjectId>
+			<ObjectId>Elder Shot: Limoz's Scale</ObjectId>
 			<Speed>100</Speed>
 			<Damage>65</Damage>
 			<Size>100</Size>
 			<LifetimeMS>1200</LifetimeMS>
 		</Projectile>
 		<Projectile id="8">
-			<ObjectId>Green Missile</ObjectId>
+			<ObjectId>Elder Shot: Limoz's Scale</ObjectId>
 			<Speed>55</Speed>
 			<Damage>65</Damage>
 			<Size>100</Size>
 			<LifetimeMS>1200</LifetimeMS>
 		</Projectile>
 		<Projectile id="9">
-			<ObjectId>Green Missile</ObjectId>
+			<ObjectId>Elder Shot: Limoz's Scale</ObjectId>
 			<Speed>55</Speed>
 			<Damage>65</Damage>
 			<Size>100</Size>
 			<LifetimeMS>1200</LifetimeMS>
 		</Projectile>
 		<Projectile id="10">
-			<ObjectId>Green Missile</ObjectId>
+			<ObjectId>Elder Shot: Limoz's Scale</ObjectId>
 			<Speed>25</Speed>
 			<Damage>455</Damage>
 			<Size>200</Size>
@@ -17633,16 +17529,14 @@
 		<Enemy />
 		<Class>Character</Class>
     -
-    <Texture>
-			<File>drLofiObj3</File>
-			<Index>0x3ac</Index>
-		</Texture>
+    <Texture><File>elderThings48x48</File><Index>0x34</Index></Texture>
+    <Detail>2</Detail>
 		<Size>200</Size>
 		<MaxHitPoints>5000</MaxHitPoints>
 		<Defense>30</Defense>
     -
     <Projectile id="0">
-			<ObjectId>Black Missile</ObjectId>
+			<ObjectId>Elder Shot: Scale of Feargus</ObjectId>
 			<Speed>55</Speed>
 			<Damage>58</Damage>
 			<Size>100</Size>
@@ -17650,7 +17544,7 @@
 		</Projectile>
 		<XpBonus>2</XpBonus>
 		<Projectile id="1">
-			<ObjectId>Dragon Attack Green Spin Ball</ObjectId>
+			<ObjectId>Elder Shot: Thorn Burr</ObjectId>
 			<Damage>156</Damage>
 			<Speed>40</Speed>
 			<Size>90</Size>
@@ -17662,10 +17556,8 @@
 		<Group>Tomb Jackals</Group>
 		<Enemy />
 		<Class>Character</Class>
-		<AnimatedTexture>
-			<File>drChars8x8rEncounters</File>
-			<Index>0</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters48x48</File><Index>0x58</Index></AnimatedTexture>
+		<Detail>1.6</Detail>
 		<HitSound>monster/cyclops_hit</HitSound>
 		<DeathSound>monster/cyclops_death</DeathSound>
 		<Size>100</Size>
@@ -17673,7 +17565,8 @@
 		<Defense>20</Defense>
 		<XpMult>0.6</XpMult>
 		<Projectile id="0">
-			<ObjectId>Blade</ObjectId>
+			<ObjectId>Elder Shot: Khopesh</ObjectId>
+			<Size>85</Size>
 			<Damage>104</Damage>
 			<Speed>60</Speed>
 			<LifetimeMS>800</LifetimeMS>
@@ -17684,10 +17577,8 @@
 		<Group>Tomb Jackals</Group>
 		<Enemy />
 		<Class>Character</Class>
-		<AnimatedTexture>
-			<File>drChars8x8rEncounters</File>
-			<Index>1</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters48x48</File><Index>0x57</Index></AnimatedTexture>
+		<Detail>1.6</Detail>
 		<HitSound>monster/cyclops_hit</HitSound>
 		<DeathSound>monster/cyclops_death</DeathSound>
 		<Size>100</Size>
@@ -17695,7 +17586,8 @@
 		<Defense>30</Defense>
 		<XpMult>0.8</XpMult>
 		<Projectile id="0">
-			<ObjectId>Blade</ObjectId>
+			<ObjectId>Elder Shot: Khopesh</ObjectId>
+			<Size>85</Size>
 			<Damage>156</Damage>
 			<Speed>80</Speed>
 			<LifetimeMS>800</LifetimeMS>
@@ -17706,10 +17598,8 @@
 		<Group>Tomb Jackals</Group>
 		<Enemy />
 		<Class>Character</Class>
-		<AnimatedTexture>
-			<File>drChars8x8rEncounters</File>
-			<Index>2</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters48x48</File><Index>0x55</Index></AnimatedTexture>
+		<Detail>1.6</Detail>
 		<HitSound>monster/cyclops_hit</HitSound>
 		<DeathSound>monster/cyclops_death</DeathSound>
 		<Size>100</Size>
@@ -17717,7 +17607,8 @@
 		<Defense>40</Defense>
 		<XpMult>1.1</XpMult>
 		<Projectile id="0">
-			<ObjectId>Blade</ObjectId>
+			<ObjectId>Elder Shot: Khopesh</ObjectId>
+			<Size>85</Size>
 			<Damage>130</Damage>
 			<Speed>100</Speed>
 			<LifetimeMS>800</LifetimeMS>
@@ -17728,10 +17619,8 @@
 	<Object type="0xD343" id="Elder Jackal Lord">
 		<Enemy />
 		<Class>Character</Class>
-		<AnimatedTexture>
-			<File>drChars16x16dEncounters</File>
-			<Index>13</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters48x48</File><Index>0x56</Index></AnimatedTexture>
+		<Detail>1.786</Detail>
 		<HitSound>monster/cyclops_hit</HitSound>
 		<DeathSound>monster/cyclops_death</DeathSound>
 		<Size>120</Size>
@@ -17739,7 +17628,8 @@
 		<Defense>50</Defense>
 		<XpMult>1.4</XpMult>
 		<Projectile id="0">
-			<ObjectId>Darkness Bolt</ObjectId>
+			<ObjectId>Elder Shot: Eclipse Bolt</ObjectId>
+			<Size>100</Size>
 			<Damage>182</Damage>
 			<Speed>80</Speed>
 			<LifetimeMS>1200</LifetimeMS>
@@ -17750,16 +17640,15 @@
 		<DisplayId>Sphinx Artifact</DisplayId>
 		<Enemy />
 		<Class>Character</Class>
-		<AnimatedTexture>
-			<File>drChars8x8dEncounters</File>
-			<Index>11</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x02</Index></AnimatedTexture>
+		<Detail>2</Detail>
+		<Restless/>
 		<Size>100</Size>
 		<MaxHitPoints>4000</MaxHitPoints>
 		<Defense>30</Defense>
 		<XpMult>0.0</XpMult>
 		<Projectile id="0">
-			<ObjectId>Green Spinner</ObjectId>
+			<ObjectId>Elder Shot: Emerald Ankh</ObjectId>
 			<Damage>117</Damage>
 			<Speed>80</Speed>
 			<Size>80</Size>
@@ -17767,7 +17656,7 @@
 			<ConditionEffect duration="3">Slowed</ConditionEffect>
 		</Projectile>
 		<Projectile id="1">
-			<ObjectId>Green Spinner</ObjectId>
+			<ObjectId>Elder Shot: Emerald Ankh</ObjectId>
 			<Damage>169</Damage>
 			<Speed>80</Speed>
 			<Size>120</Size>
@@ -17780,16 +17669,15 @@
 		<DisplayId>Sphinx Artifact</DisplayId>
 		<Enemy />
 		<Class>Character</Class>
-		<AnimatedTexture>
-			<File>drChars8x8dEncounters</File>
-			<Index>11</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x02</Index></AnimatedTexture>
+		<Detail>2</Detail>
+		<Restless/>
 		<Size>100</Size>
 		<MaxHitPoints>4000</MaxHitPoints>
 		<Defense>30</Defense>
 		<XpMult>0.0</XpMult>
 		<Projectile id="0">
-			<ObjectId>Green Spinner</ObjectId>
+			<ObjectId>Elder Shot: Emerald Ankh</ObjectId>
 			<Damage>117</Damage>
 			<Speed>80</Speed>
 			<Size>80</Size>
@@ -17797,7 +17685,7 @@
 			<ConditionEffect duration="3">Slowed</ConditionEffect>
 		</Projectile>
 		<Projectile id="1">
-			<ObjectId>Green Spinner</ObjectId>
+			<ObjectId>Elder Shot: Emerald Ankh</ObjectId>
 			<Damage>169</Damage>
 			<Speed>80</Speed>
 			<Size>120</Size>
@@ -17810,16 +17698,15 @@
 		<DisplayId>Sphinx Artifact</DisplayId>
 		<Enemy />
 		<Class>Character</Class>
-		<AnimatedTexture>
-			<File>drChars8x8dEncounters</File>
-			<Index>11</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x02</Index></AnimatedTexture>
+		<Detail>2</Detail>
+		<Restless/>
 		<Size>100</Size>
 		<MaxHitPoints>4000</MaxHitPoints>
 		<Defense>30</Defense>
 		<XpMult>0.0</XpMult>
 		<Projectile id="0">
-			<ObjectId>Green Spinner</ObjectId>
+			<ObjectId>Elder Shot: Emerald Ankh</ObjectId>
 			<Damage>117</Damage>
 			<Speed>100</Speed>
 			<Size>80</Size>
@@ -17827,7 +17714,7 @@
 			<ConditionEffect duration="3">Slowed</ConditionEffect>
 		</Projectile>
 		<Projectile id="1">
-			<ObjectId>Green Spinner</ObjectId>
+			<ObjectId>Elder Shot: Emerald Ankh</ObjectId>
 			<Damage>169</Damage>
 			<Speed>80</Speed>
 			<Size>120</Size>
@@ -17840,16 +17727,15 @@
 		<DisplayId>Nile Artifact</DisplayId>
 		<Enemy />
 		<Class>Character</Class>
-		<AnimatedTexture>
-			<File>drChars8x8dEncounters</File>
-			<Index>12</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters48x48</File><Index>0xe4</Index></AnimatedTexture>
+		<Detail>2</Detail>
+		<Restless/>
 		<Size>100</Size>
 		<MaxHitPoints>5000</MaxHitPoints>
 		<Defense>30</Defense>
 		<XpMult>0.0</XpMult>
 		<Projectile id="0">
-			<ObjectId>Black Missile</ObjectId>
+			<ObjectId>Elder Shot: Obelisk Shard</ObjectId>
 			<Damage>247</Damage>
 			<Speed>40</Speed>
 			<Size>120</Size>
@@ -17861,16 +17747,15 @@
 		<DisplayId>Nile Artifact</DisplayId>
 		<Enemy />
 		<Class>Character</Class>
-		<AnimatedTexture>
-			<File>drChars8x8dEncounters</File>
-			<Index>12</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters48x48</File><Index>0xe4</Index></AnimatedTexture>
+		<Detail>2</Detail>
+		<Restless/>
 		<Size>100</Size>
 		<MaxHitPoints>5000</MaxHitPoints>
 		<Defense>30</Defense>
 		<XpMult>0.0</XpMult>
 		<Projectile id="0">
-			<ObjectId>Black Missile</ObjectId>
+			<ObjectId>Elder Shot: Obelisk Shard</ObjectId>
 			<Damage>247</Damage>
 			<Speed>40</Speed>
 			<Size>120</Size>
@@ -17882,16 +17767,15 @@
 		<DisplayId>Nile Artifact</DisplayId>
 		<Enemy />
 		<Class>Character</Class>
-		<AnimatedTexture>
-			<File>drChars8x8dEncounters</File>
-			<Index>12</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters48x48</File><Index>0xe4</Index></AnimatedTexture>
+		<Detail>2</Detail>
+		<Restless/>
 		<Size>100</Size>
 		<MaxHitPoints>5000</MaxHitPoints>
 		<Defense>30</Defense>
 		<XpMult>0.0</XpMult>
 		<Projectile id="0">
-			<ObjectId>Black Missile</ObjectId>
+			<ObjectId>Elder Shot: Obelisk Shard</ObjectId>
 			<Damage>247</Damage>
 			<Speed>40</Speed>
 			<Size>120</Size>
@@ -17903,16 +17787,15 @@
 		<DisplayId>Pyramid Artifact</DisplayId>
 		<Enemy />
 		<Class>Character</Class>
-		<AnimatedTexture>
-			<File>drChars16x8dEncounters</File>
-			<Index>0</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters48x48</File><Index>0xee</Index></AnimatedTexture>
+		<Detail>2</Detail>
+		<Restless/>
 		<Size>120</Size>
 		<MaxHitPoints>6000</MaxHitPoints>
 		<Defense>60</Defense>
 		<XpMult>0.0</XpMult>
 		<Projectile id="0">
-			<ObjectId>Beam</ObjectId>
+			<ObjectId>Elder Shot: Beam of the Eye</ObjectId>
 			<Damage>65</Damage>
 			<Speed>200</Speed>
 			<Size>140</Size>
@@ -17925,16 +17808,15 @@
 		<DisplayId>Pyramid Artifact</DisplayId>
 		<Enemy />
 		<Class>Character</Class>
-		<AnimatedTexture>
-			<File>drChars16x8dEncounters</File>
-			<Index>0</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters48x48</File><Index>0xee</Index></AnimatedTexture>
+		<Detail>2</Detail>
+		<Restless/>
 		<Size>120</Size>
 		<MaxHitPoints>6000</MaxHitPoints>
 		<Defense>60</Defense>
 		<XpMult>0.0</XpMult>
 		<Projectile id="0">
-			<ObjectId>Beam</ObjectId>
+			<ObjectId>Elder Shot: Beam of the Eye</ObjectId>
 			<Damage>65</Damage>
 			<Speed>200</Speed>
 			<Size>140</Size>
@@ -17947,16 +17829,15 @@
 		<DisplayId>Pyramid Artifact</DisplayId>
 		<Enemy />
 		<Class>Character</Class>
-		<AnimatedTexture>
-			<File>drChars16x8dEncounters</File>
-			<Index>0</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters48x48</File><Index>0xee</Index></AnimatedTexture>
+		<Detail>2</Detail>
+		<Restless/>
 		<Size>120</Size>
 		<MaxHitPoints>6000</MaxHitPoints>
 		<Defense>60</Defense>
 		<XpMult>0.0</XpMult>
 		<Projectile id="0">
-			<ObjectId>Beam</ObjectId>
+			<ObjectId>Elder Shot: Beam of the Eye</ObjectId>
 			<Damage>65</Damage>
 			<Speed>200</Speed>
 			<Size>140</Size>
@@ -17972,10 +17853,9 @@
 		<DisplayId>Nut</DisplayId>
 		<Quest />
 		<Level>1</Level>
-		<AnimatedTexture>
-			<File>drRemote_draw_1014509324</File>
-			<Index>0</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderBosses48x48</File><Index>0x0e</Index></AnimatedTexture>
+		<Detail>1.786</Detail>
+		<Restless/>
 		<HitSound>monster/medusa_hit</HitSound>
 		<DeathSound>monster/medusa_death</DeathSound>
 		<MaxHitPoints>160000</MaxHitPoints>
@@ -17986,7 +17866,7 @@
 		<NoArticle />
 		<StasisImmune />
 		<Projectile id="0">
-			<ObjectId>Darkness Bolt</ObjectId>
+			<ObjectId>Elder Shot: Eclipse Bolt</ObjectId>
 			<Damage>234</Damage>
 			<Speed>100</Speed>
 			<LifetimeMS>2000</LifetimeMS>
@@ -17994,7 +17874,8 @@
 			<MultiHit />
 		</Projectile>
 		<Projectile id="1">
-			<ObjectId>Grey Boomerang</ObjectId>
+			<ObjectId>Elder Shot: Moon Boomerang</ObjectId>
+			<Size>200</Size>
 			<Damage>52</Damage>
 			<Speed>40</Speed>
 			<LifetimeMS>4000</LifetimeMS>
@@ -18003,7 +17884,8 @@
 			<MultiHit />
 		</Projectile>
 		<Projectile id="2">
-			<ObjectId>Blue Boomerang</ObjectId>
+			<ObjectId>Elder Shot: Night Boomerang</ObjectId>
+			<Size>200</Size>
 			<Damage>52</Damage>
 			<Speed>40</Speed>
 			<LifetimeMS>4000</LifetimeMS>
@@ -18012,7 +17894,8 @@
 			<MultiHit />
 		</Projectile>
 		<Projectile id="3">
-			<ObjectId>Green Boomerang</ObjectId>
+			<ObjectId>Elder Shot: Geb's Boomerang</ObjectId>
+			<Size>200</Size>
 			<Damage>52</Damage>
 			<Speed>20</Speed>
 			<LifetimeMS>4000</LifetimeMS>
@@ -18021,7 +17904,8 @@
 			<MultiHit />
 		</Projectile>
 		<Projectile id="4">
-			<ObjectId>Purple Boomerang</ObjectId>
+			<ObjectId>Elder Shot: Dusk Boomerang</ObjectId>
+			<Size>200</Size>
 			<Damage>52</Damage>
 			<Speed>40</Speed>
 			<LifetimeMS>4000</LifetimeMS>
@@ -18030,7 +17914,7 @@
 			<MultiHit />
 		</Projectile>
 		<Projectile id="5">
-			<ObjectId>Black Arrow</ObjectId>
+			<ObjectId>Elder Shot: Jet Arrow</ObjectId>
 			<Damage>52</Damage>
 			<Speed>80</Speed>
 			<LifetimeMS>4000</LifetimeMS>
@@ -18038,7 +17922,7 @@
 			<Size>100</Size>
 		</Projectile>
 		<Projectile id="6">
-			<ObjectId>Spring Green Arrow</ObjectId>
+			<ObjectId>Elder Shot: Reed Arrow</ObjectId>
 			<Damage>260</Damage>
 			<Speed>40</Speed>
 			<LifetimeMS>4000</LifetimeMS>
@@ -18047,7 +17931,7 @@
 			<Size>200</Size>
 		</Projectile>
 		<Projectile id="7">
-			<ObjectId>Dark Gray Spinner</ObjectId>
+			<ObjectId>Elder Shot: Millstone</ObjectId>
 			<Damage>0</Damage>
 			<Speed>120</Speed>
 			<LifetimeMS>5000</LifetimeMS>
@@ -18056,7 +17940,7 @@
 			<Size>200</Size>
 		</Projectile>
 		<Projectile id="8">
-			<ObjectId>Ice Magic</ObjectId>
+			<ObjectId>Elder Shot: Starlight of Nut</ObjectId>
 			<Damage>65</Damage>
 			<Speed>100</Speed>
 			<LifetimeMS>4000</LifetimeMS>
@@ -18072,10 +17956,8 @@
 		<DisplayId>Geb</DisplayId>
 		<Quest />
 		<Level>1</Level>
-		<AnimatedTexture>
-			<File>drRemote_draw_1099102726</File>
-			<Index>0</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderBosses48x48</File><Index>0x0f</Index></AnimatedTexture>
+		<Detail>1.786</Detail>
 		<HitSound>monster/medusa_hit</HitSound>
 		<DeathSound>monster/medusa_death</DeathSound>
 		<MaxHitPoints>180000</MaxHitPoints>
@@ -18086,7 +17968,7 @@
 		<NoArticle />
 		<StunImmume />
 		<Projectile id="0">
-			<ObjectId>Darkness Bolt</ObjectId>
+			<ObjectId>Elder Shot: Eclipse Bolt</ObjectId>
 			<Damage>364</Damage>
 			<Speed>80</Speed>
 			<LifetimeMS>2000</LifetimeMS>
@@ -18094,7 +17976,8 @@
 			<MultiHit />
 		</Projectile>
 		<Projectile id="1">
-			<ObjectId>Green Boomerang</ObjectId>
+			<ObjectId>Elder Shot: Geb's Boomerang</ObjectId>
+			<Size>200</Size>
 			<Damage>130</Damage>
 			<Speed>40</Speed>
 			<LifetimeMS>3600</LifetimeMS>
@@ -18103,7 +17986,7 @@
 			<MultiHit />
 		</Projectile>
 		<Projectile id="2">
-			<ObjectId>Fire Magic</ObjectId>
+			<ObjectId>Elder Shot: Desert Fire</ObjectId>
 			<Damage>39</Damage>
 			<Speed>100</Speed>
 			<LifetimeMS>2000</LifetimeMS>
@@ -18111,7 +17994,7 @@
 			<Size>100</Size>
 		</Projectile>
 		<Projectile id="3">
-			<ObjectId>Dark Gray Spinner</ObjectId>
+			<ObjectId>Elder Shot: Millstone</ObjectId>
 			<Damage>0</Damage>
 			<Speed>120</Speed>
 			<LifetimeMS>5000</LifetimeMS>
@@ -18120,7 +18003,7 @@
 			<Size>200</Size>
 		</Projectile>
 		<Projectile id="4">
-			<ObjectId>Fireball</ObjectId>
+			<ObjectId>Elder Shot: Burning Scarab</ObjectId>
 			<Damage>104</Damage>
 			<Speed>60</Speed>
 			<LifetimeMS>2000</LifetimeMS>
@@ -18128,7 +18011,7 @@
 			<Parametric />
 		</Projectile>
 		<Projectile id="5">
-			<ObjectId>Darkness Bolt</ObjectId>
+			<ObjectId>Elder Shot: Eclipse Bolt</ObjectId>
 			<Damage>260</Damage>
 			<Speed>50</Speed>
 			<LifetimeMS>4000</LifetimeMS>
@@ -18144,10 +18027,8 @@
 		<DisplayId>Bes</DisplayId>
 		<Quest />
 		<Level>1</Level>
-		<AnimatedTexture>
-			<File>drRemote_draw_1014370454</File>
-			<Index>0</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderBosses48x48</File><Index>0x0d</Index></AnimatedTexture>
+		<Detail>1.786</Detail>
 		<HitSound>monster/medusa_hit</HitSound>
 		<DeathSound>monster/medusa_death</DeathSound>
 		<MaxHitPoints>200000</MaxHitPoints>
@@ -18158,7 +18039,7 @@
 		<NoArticle />
 		<StunImmume />
 		<Projectile id="0">
-			<ObjectId>Darkness Bolt</ObjectId>
+			<ObjectId>Elder Shot: Eclipse Bolt</ObjectId>
 			<Damage>312</Damage>
 			<Speed>60</Speed>
 			<LifetimeMS>2000</LifetimeMS>
@@ -18166,7 +18047,8 @@
 			<MultiHit />
 		</Projectile>
 		<Projectile id="1">
-			<ObjectId>Fire Boomerang</ObjectId>
+			<ObjectId>Elder Shot: Ra's Boomerang</ObjectId>
+			<Size>200</Size>
 			<Damage>195</Damage>
 			<Speed>60</Speed>
 			<LifetimeMS>5000</LifetimeMS>
@@ -18176,7 +18058,7 @@
 			<MultiHit />
 		</Projectile>
 		<Projectile id="2">
-			<ObjectId>Silver Shield</ObjectId>
+			<ObjectId>Elder Shot: Shield of Bes</ObjectId>
 			<Damage>208</Damage>
 			<Speed>70</Speed>
 			<LifetimeMS>540</LifetimeMS>
@@ -18184,7 +18066,7 @@
 			<Size>200</Size>
 		</Projectile>
 		<Projectile id="3">
-			<ObjectId>Dark Gray Spinner</ObjectId>
+			<ObjectId>Elder Shot: Millstone</ObjectId>
 			<Damage>0</Damage>
 			<Speed>120</Speed>
 			<LifetimeMS>5000</LifetimeMS>
@@ -18193,7 +18075,7 @@
 			<Size>200</Size>
 		</Projectile>
 		<Projectile id="4">
-			<ObjectId>Silver Shield</ObjectId>
+			<ObjectId>Elder Shot: Shield of Bes</ObjectId>
 			<Damage>78</Damage>
 			<Speed>80</Speed>
 			<LifetimeMS>1200</LifetimeMS>
@@ -18209,10 +18091,9 @@
 		<DisplayId>Sarcophagus</DisplayId>
 		<Quest />
 		<Level>20</Level>
-		<Texture>
-			<File>drLofiChar216x16</File>
-			<Index>0x0e</Index>
-		</Texture>
+		<AnimatedTexture><File>elderMonsters48x48</File><Index>0x01</Index></AnimatedTexture>
+		<Detail>2</Detail>
+		<Restless/>
 		<HitSound>monster/medusa_hit</HitSound>
 		<DeathSound>monster/medusa_death</DeathSound>
 		<MaxHitPoints>30000</MaxHitPoints>
@@ -18222,7 +18103,7 @@
 		<XpMult>1.4</XpMult>
 		<God />
 		<Projectile id="0">
-			<ObjectId>Silver Shield</ObjectId>
+			<ObjectId>Elder Shot: Shield of Bes</ObjectId>
 			<Damage>0</Damage>
 			<Speed>120</Speed>
 			<LifetimeMS>2000</LifetimeMS>
@@ -18237,10 +18118,8 @@
 		<Enemy />
 		<Class>Character</Class>
 		<DisplayId>Worshiping Priest</DisplayId>
-		<AnimatedTexture>
-			<File>drChars8x8rEncounters</File>
-			<Index>5</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters48x48</File><Index>0x10</Index></AnimatedTexture>
+		<Detail>1.6</Detail>
 		<HitSound>monster/medusa_hit</HitSound>
 		<DeathSound>monster/medusa_death</DeathSound>
 		<MaxHitPoints>16000</MaxHitPoints>
@@ -18249,7 +18128,7 @@
 		<XpMult>1.0</XpMult>
 		<God />
 		<Projectile id="0">
-			<ObjectId>Purple Boomerang</ObjectId>
+			<ObjectId>Elder Shot: Dusk Boomerang</ObjectId>
 			<Damage>78</Damage>
 			<Speed>70</Speed>
 			<LifetimeMS>2000</LifetimeMS>
@@ -18258,7 +18137,7 @@
 			<MultiHit />
 		</Projectile>
 		<Projectile id="1">
-			<ObjectId>Violet Missile</ObjectId>
+			<ObjectId>Elder Shot: Amethyst Shard</ObjectId>
 			<Damage>130</Damage>
 			<Speed>60</Speed>
 			<LifetimeMS>2000</LifetimeMS>
@@ -18271,10 +18150,8 @@
 		<Enemy />
 		<Class>Character</Class>
 		<DisplayId>Worshiping Priestess</DisplayId>
-		<AnimatedTexture>
-			<File>drChars8x8rEncounters</File>
-			<Index>6</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters48x48</File><Index>0x11</Index></AnimatedTexture>
+		<Detail>1.6</Detail>
 		<HitSound>monster/medusa_hit</HitSound>
 		<DeathSound>monster/medusa_death</DeathSound>
 		<MaxHitPoints>14000</MaxHitPoints>
@@ -18283,7 +18160,7 @@
 		<XpMult>1.0</XpMult>
 		<God />
 		<Projectile id="0">
-			<ObjectId>Blue Boomerang</ObjectId>
+			<ObjectId>Elder Shot: Night Boomerang</ObjectId>
 			<Damage>0</Damage>
 			<Speed>60</Speed>
 			<LifetimeMS>2000</LifetimeMS>
@@ -18292,7 +18169,7 @@
 			<MultiHit />
 		</Projectile>
 		<Projectile id="1">
-			<ObjectId>Blue Missile</ObjectId>
+			<ObjectId>Elder Shot: Lapis Shard</ObjectId>
 			<Damage>104</Damage>
 			<Speed>70</Speed>
 			<LifetimeMS>2000</LifetimeMS>
@@ -18305,10 +18182,8 @@
 		<Enemy />
 		<Class>Character</Class>
 		<DisplayId>Treasure Sarcophagus</DisplayId>
-		<Texture>
-			<File>drLofiChar216x16</File>
-			<Index>0x0f</Index>
-		</Texture>
+		<AnimatedTexture><File>elderMonsters48x48</File><Index>0x53</Index></AnimatedTexture>
+		<Detail>2</Detail>
 		<HitSound>monster/medusa_hit</HitSound>
 		<DeathSound>monster/medusa_death</DeathSound>
 		<MaxHitPoints>100000</MaxHitPoints>
@@ -18324,10 +18199,8 @@
 		<Group>Tomb Gang</Group>
 		<Enemy />
 		<Class>Character</Class>
-		<AnimatedTexture>
-			<File>drChars8x8rEncounters</File>
-			<Index>8</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters48x48</File><Index>0x38</Index></AnimatedTexture>
+		<Detail>1.6</Detail>
 		<HitSound>monster/elves_hit</HitSound>
 		<DeathSound>monster/elves_death</DeathSound>
 		<MaxHitPoints>8000</MaxHitPoints>
@@ -18336,21 +18209,21 @@
 		<XpMult>1.2</XpMult>
 		<God />
 		<Projectile id="0">
-			<ObjectId>Stick</ObjectId>
+			<ObjectId>Elder Shot: Priest's Crook</ObjectId>
 			<Damage>91</Damage>
 			<Speed>90</Speed>
 			<LifetimeMS>700</LifetimeMS>
 			<Size>100</Size>
 		</Projectile>
 		<Projectile id="1">
-			<ObjectId>Stick</ObjectId>
+			<ObjectId>Elder Shot: Priest's Crook</ObjectId>
 			<Damage>117</Damage>
 			<Speed>90</Speed>
 			<LifetimeMS>700</LifetimeMS>
 			<Size>120</Size>
 		</Projectile>
 		<Projectile id="2">
-			<ObjectId>Brown Claw</ObjectId>
+			<ObjectId>Elder Shot: Jackal's Claw</ObjectId>
 			<Damage>91</Damage>
 			<Speed>100</Speed>
 			<LifetimeMS>700</LifetimeMS>
@@ -18362,10 +18235,8 @@
 		<Group>Tomb Gang</Group>
 		<Enemy />
 		<Class>Character</Class>
-		<AnimatedTexture>
-			<File>drChars8x8rEncounters</File>
-			<Index>7</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters48x48</File><Index>0xbf</Index></AnimatedTexture>
+		<Detail>1.6</Detail>
 		<HitSound>monster/elves_hit</HitSound>
 		<DeathSound>monster/elves_death</DeathSound>
 		<MaxHitPoints>6400</MaxHitPoints>
@@ -18374,7 +18245,7 @@
 		<XpMult>1.2</XpMult>
 		<God />
 		<Projectile id="0">
-			<ObjectId>Indigo Arrow</ObjectId>
+			<ObjectId>Elder Shot: Lapis Arrow</ObjectId>
 			<Damage>91</Damage>
 			<Speed>70</Speed>
 			<LifetimeMS>1200</LifetimeMS>
@@ -18382,7 +18253,7 @@
 			<MultiHit />
 		</Projectile>
 		<Projectile id="1">
-			<ObjectId>Indigo Arrow</ObjectId>
+			<ObjectId>Elder Shot: Lapis Arrow</ObjectId>
 			<Damage>130</Damage>
 			<Speed>70</Speed>
 			<LifetimeMS>1200</LifetimeMS>
@@ -18390,7 +18261,7 @@
 			<MultiHit />
 		</Projectile>
 		<Projectile id="2">
-			<ObjectId>Spring Green Arrow</ObjectId>
+			<ObjectId>Elder Shot: Reed Arrow</ObjectId>
 			<Damage>117</Damage>
 			<Speed>60</Speed>
 			<LifetimeMS>2000</LifetimeMS>
@@ -18399,7 +18270,7 @@
 			<ConditionEffect duration="4">Slowed</ConditionEffect>
 		</Projectile>
 		<Projectile id="3">
-			<ObjectId>Black Arrow</ObjectId>
+			<ObjectId>Elder Shot: Jet Arrow</ObjectId>
 			<Damage>130</Damage>
 			<Speed>50</Speed>
 			<LifetimeMS>3000</LifetimeMS>
@@ -18416,10 +18287,8 @@
 		<DisplayId>Nut Statue</DisplayId>
 		<Size>240</Size>
 		<MaxHitPoints>200000</MaxHitPoints>
-		<AnimatedTexture>
-			<File>drRemote_draw_1004202760</File>
-			<Index>0</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderBosses48x48</File><Index>0x4b</Index></AnimatedTexture>
+		<Detail>1.786</Detail>
 		<XpBonus>2</XpBonus>
 	</Object>
 	<Object type="0xD358" id="Elder Tomb Attacker Statue">
@@ -18429,10 +18298,8 @@
 		<DisplayId>Geb Statue</DisplayId>
 		<Size>240</Size>
 		<MaxHitPoints>200000</MaxHitPoints>
-		<AnimatedTexture>
-			<File>drRemote_draw_1099199083</File>
-			<Index>0</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderBosses48x48</File><Index>0x4c</Index></AnimatedTexture>
+		<Detail>1.786</Detail>
 		<XpBonus>2</XpBonus>
 	</Object>
 	<Object type="0xD359" id="Elder Tomb Defender Statue">
@@ -18442,10 +18309,8 @@
 		<DisplayId>Bes Statue</DisplayId>
 		<Size>240</Size>
 		<MaxHitPoints>200000</MaxHitPoints>
-		<AnimatedTexture>
-			<File>drRemote_draw_1004113964</File>
-			<Index>0</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderBosses48x48</File><Index>0x4a</Index></AnimatedTexture>
+		<Detail>1.786</Detail>
 		<XpBonus>2</XpBonus>
 	</Object>
 	<Object type="0xD35B" id="Oryx the Mad God 5">
@@ -18671,24 +18536,23 @@
 		<Group>Lair Constructs</Group>
 		<Enemy />
 		<Class>Character</Class>
-		<Texture>
-			<File>drLofiChar16x16</File>
-			<Index>0x4c</Index>
-		</Texture>
+		<AnimatedTexture><File>elderMonsters48x48</File><Index>0xa8</Index></AnimatedTexture>
+		<Detail>1.786</Detail>
 		<HitSound>monster/dwarf_god_hit</HitSound>
 		<DeathSound>monster/dwarf_god_death</DeathSound>
 		<Size>110</Size>
 		<MaxHitPoints>1400</MaxHitPoints>
 		<Defense>30</Defense>
 		<Projectile id="0">
-			<ObjectId>White Bolt</ObjectId>
+			<ObjectId>Elder Shot: Thrown Bone</ObjectId>
 			<Damage>104</Damage>
 			<Speed>50</Speed>
 			<LifetimeMS>3000</LifetimeMS>
 			<Size>120</Size>
 		</Projectile>
 		<Projectile id="1">
-			<ObjectId>Blue Star</ObjectId>
+			<ObjectId>Elder Shot: Frost Candle</ObjectId>
+			<Size>95</Size>
 			<Damage>0</Damage>
 			<Speed>80</Speed>
 			<LifetimeMS>3000</LifetimeMS>
@@ -18700,23 +18564,23 @@
 		<Group>Lair Constructs</Group>
 		<Enemy />
 		<Class>Character</Class>
-		<Texture>
-			<File>drLofiChar16x16</File>
-			<Index>0x4d</Index>
-		</Texture>
+		<AnimatedTexture><File>elderMonsters48x48</File><Index>0xa9</Index></AnimatedTexture>
+		<Detail>1.786</Detail>
 		<HitSound>monster/dwarf_god_hit</HitSound>
 		<DeathSound>monster/dwarf_god_death</DeathSound>
 		<Size>120</Size>
 		<MaxHitPoints>1600</MaxHitPoints>
 		<Defense>30</Defense>
 		<Projectile id="0">
-			<ObjectId>Blue Bolt</ObjectId>
+			<ObjectId>Elder Shot: Cold Hand</ObjectId>
+			<Size>100</Size>
 			<Damage>65</Damage>
 			<Speed>70</Speed>
 			<LifetimeMS>3000</LifetimeMS>
 		</Projectile>
 		<Projectile id="1">
-			<ObjectId>Blue Star</ObjectId>
+			<ObjectId>Elder Shot: Frost Candle</ObjectId>
+			<Size>100</Size>
 			<Damage>0</Damage>
 			<Speed>80</Speed>
 			<LifetimeMS>3000</LifetimeMS>
@@ -18728,10 +18592,9 @@
 		<Group>Lair Spectres</Group>
 		<Enemy />
 		<Class>Character</Class>
-		<Texture>
-			<File>drLofiChar8x8</File>
-			<Index>0x76</Index>
-		</Texture>
+		<AnimatedTexture><File>elderMonsters48x48</File><Index>0xae</Index></AnimatedTexture>
+		<Detail>1.6</Detail>
+		<Restless/>
 		<HitSound>monster/ghosts_hit</HitSound>
 		<DeathSound>monster/ghosts_death</DeathSound>
 		<Size>100</Size>
@@ -18739,7 +18602,8 @@
 		<Defense>10</Defense>
 		<Flying />
 		<Projectile id="0">
-			<ObjectId>Pink Bolt</ObjectId>
+			<ObjectId>Elder Shot: Heart's Blood Bolt</ObjectId>
+			<Size>85</Size>
 			<Damage>130</Damage>
 			<Speed>70</Speed>
 			<LifetimeMS>2000</LifetimeMS>
@@ -18750,10 +18614,9 @@
 		<Group>Lair Spectres</Group>
 		<Enemy />
 		<Class>Character</Class>
-		<Texture>
-			<File>drLofiChar8x8</File>
-			<Index>0x77</Index>
-		</Texture>
+		<AnimatedTexture><File>elderMonsters48x48</File><Index>0xa6</Index></AnimatedTexture>
+		<Detail>1.6</Detail>
+		<Restless/>
 		<HitSound>monster/ghosts_hit</HitSound>
 		<DeathSound>monster/ghosts_death</DeathSound>
 		<Size>115</Size>
@@ -18761,7 +18624,8 @@
 		<Defense>10</Defense>
 		<Flying />
 		<Projectile id="0">
-			<ObjectId>Pink Bolt</ObjectId>
+			<ObjectId>Elder Shot: Heart's Blood Bolt</ObjectId>
+			<Size>100</Size>
 			<Damage>156</Damage>
 			<Speed>70</Speed>
 			<LifetimeMS>2000</LifetimeMS>
@@ -18969,22 +18833,20 @@
 		<Group>Ocean Trench</Group>
 		<Enemy />
 		<Class>Character</Class>
-		<AnimatedTexture>
-			<File>drChars16x16rEncounters</File>
-			<Index>10</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters48x48</File><Index>0x3b</Index></AnimatedTexture>
+		<Detail>1.786</Detail>
 		<HitSound>monster/elves_death</HitSound>
 		<DeathSound>monster/flaming_skulls_death</DeathSound>
 		<MaxHitPoints>20000</MaxHitPoints>
 		<Projectile id="0">
-			<ObjectId>FishWarrior Spear</ObjectId>
+			<ObjectId>Elder Shot: Swordfish Lance</ObjectId>
 			<Speed>50</Speed>
 			<Damage>84</Damage>
 			<Size>120</Size>
 			<LifetimeMS>1600</LifetimeMS>
 		</Projectile>
 		<Projectile id="1">
-			<ObjectId>Fishman Boomerang</ObjectId>
+			<ObjectId>Elder Shot: Shell Boomerang</ObjectId>
 			<Speed>50</Speed>
 			<Damage>104</Damage>
 			<Size>130</Size>
@@ -18992,7 +18854,7 @@
 			<ConditionEffect duration="3.4">Confused</ConditionEffect>
 		</Projectile>
 		<Projectile id="2">
-			<ObjectId>Coral Shot</ObjectId>
+			<ObjectId>Elder Shot: Coral Shard</ObjectId>
 			<Speed>55</Speed>
 			<Damage>58</Damage>
 			<Size>110</Size>
@@ -19006,10 +18868,9 @@
 		<Group>Ocean Trench</Group>
 		<Enemy />
 		<Class>Character</Class>
-		<AnimatedTexture>
-			<File>drChars8x8dEncounters</File>
-			<Index>15</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters48x48</File><Index>0x32</Index></AnimatedTexture>
+		<Detail>1.786</Detail>
+		<Restless/>
 		<HitSound>monster/skeletons_hit</HitSound>
 		<DeathSound>monster/dark_elves_death</DeathSound>
 		<MaxHitPoints>2000</MaxHitPoints>
@@ -19017,7 +18878,7 @@
 		<Size>220</Size>
 		<Defense>210</Defense>
 		<Projectile id="0">
-			<ObjectId>Coral Spike</ObjectId>
+			<ObjectId>Elder Shot: Coral Spine</ObjectId>
 			<Speed>55</Speed>
 			<Damage>52</Damage>
 			<Size>100</Size>
@@ -19029,10 +18890,9 @@
 		<Group>Ocean Trench</Group>
 		<Enemy />
 		<Class>Character</Class>
-		<AnimatedTexture>
-			<File>drChars8x8dEncounters</File>
-			<Index>17</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters48x48</File><Index>0x33</Index></AnimatedTexture>
+		<Detail>1.6</Detail>
+		<Restless/>
 		<HitSound>monster/skeletons_hit</HitSound>
 		<DeathSound>monster/dark_elves_death</DeathSound>
 		<MaxHitPoints>2000</MaxHitPoints>
@@ -19040,7 +18900,7 @@
 		<Size>90</Size>
 		<Defense>210</Defense>
 		<Projectile id="0">
-			<ObjectId>Coral Spike</ObjectId>
+			<ObjectId>Elder Shot: Coral Spine</ObjectId>
 			<Speed>45</Speed>
 			<Damage>52</Damage>
 			<Size>80</Size>
@@ -19055,15 +18915,11 @@
 		<Class>Character</Class>
 		<StasisImmune />
 		<StunImmume />
-		<AnimatedTexture>
-			<File>drRemote_draw_992396809</File>
-			<Index>0</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderBosses48x48</File><Index>0x0c</Index></AnimatedTexture>
+		<Detail>1.786</Detail>
+		<Restless/>
 		<AltTexture id="1">
-			<AnimatedTexture>
-				<File>drRemote_draw_992396809</File>
-				<Index>0</Index>
-			</AnimatedTexture>
+			<AnimatedTexture><File>elderBosses48x48</File><Index>0x0c</Index></AnimatedTexture>
 		</AltTexture>
 		<HitSound>monster/medusa_hit</HitSound>
 		<DeathSound>monster/medusa_death</DeathSound>
@@ -19078,7 +18934,7 @@
 		<Defense>70</Defense>
 		<NoArticle />
 		<Projectile id="0">
-			<ObjectId>Thunder Swirl</ObjectId>
+			<ObjectId>Elder Shot: Stormspout</ObjectId>
 			<Speed>55</Speed>
 			<Damage>130</Damage>
 			<Size>110</Size>
@@ -19086,21 +18942,21 @@
 			<ConditionEffect duration="2.4">Armor Broken</ConditionEffect>
 		</Projectile>
 		<Projectile id="1">
-			<ObjectId>Trident</ObjectId>
+			<ObjectId>Elder Shot: Coral Trident</ObjectId>
 			<Speed>70</Speed>
 			<Damage>84</Damage>
 			<Size>100</Size>
 			<LifetimeMS>3000</LifetimeMS>
 		</Projectile>
 		<Projectile id="2">
-			<ObjectId>Super Trident</ObjectId>
+			<ObjectId>Elder Shot: Thessal's Trident</ObjectId>
 			<Speed>60</Speed>
 			<Damage>130</Damage>
 			<Size>110</Size>
 			<LifetimeMS>3000</LifetimeMS>
 		</Projectile>
 		<Projectile id="3">
-			<ObjectId>Yellow Wall</ObjectId>
+			<ObjectId>Elder Shot: Storm Surge</ObjectId>
 			<Speed>60</Speed>
 			<Damage>156</Damage>
 			<Size>160</Size>
@@ -19118,21 +18974,13 @@
 		<XpMult>0.1</XpMult>
 		<Size>140</Size>
 		<Defense>15</Defense>
-		<Texture>
-			<File>drLofiEnvironment3</File>
-			<Index>0x22</Index>
-		</Texture>
+		<Texture><File>elderThings48x48</File><Index>0x09</Index></Texture>
+		<Detail>1.786</Detail>
 		<AltTexture id="1">
-			<Texture>
-				<File>drLofiEnvironment3</File>
-				<Index>0x23</Index>
-			</Texture>
+			<Texture><File>elderThings48x48</File><Index>0x0a</Index></Texture>
 		</AltTexture>
 		<AltTexture id="2">
-			<Texture>
-				<File>drLofiEnvironment3</File>
-				<Index>0x24</Index>
-			</Texture>
+			<Texture><File>elderThings48x48</File><Index>0x0b</Index></Texture>
 		</AltTexture>
 		<HitSound>monster/djinn_hit</HitSound>
 		<DeathSound>monster/flaming_skulls_death</DeathSound>
@@ -19142,10 +18990,9 @@
 		<Group>Ocean Trench</Group>
 		<Enemy />
 		<Class>Character</Class>
-		<AnimatedTexture>
-			<File>drRemote_draw_992396809</File>
-			<Index>0</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderBosses48x48</File><Index>0x0c</Index></AnimatedTexture>
+		<Detail>1.786</Detail>
+		<Restless/>
 		<HitSound>monster/medusa_hit</HitSound>
 		<DeathSound>monster/medusa_death</DeathSound>
 		<MaxHitPoints>138000</MaxHitPoints>
@@ -19161,7 +19008,7 @@
 		<Defense>70</Defense>
 		<NoArticle />
 		<Projectile id="0">
-			<ObjectId>Thunder Swirl</ObjectId>
+			<ObjectId>Elder Shot: Stormspout</ObjectId>
 			<Speed>55</Speed>
 			<Damage>130</Damage>
 			<Size>110</Size>
@@ -19169,21 +19016,21 @@
 			<ConditionEffect duration="2.4">Armor Broken</ConditionEffect>
 		</Projectile>
 		<Projectile id="1">
-			<ObjectId>Trident</ObjectId>
+			<ObjectId>Elder Shot: Coral Trident</ObjectId>
 			<Speed>70</Speed>
 			<Damage>84</Damage>
 			<Size>100</Size>
 			<LifetimeMS>3000</LifetimeMS>
 		</Projectile>
 		<Projectile id="2">
-			<ObjectId>Super Trident</ObjectId>
+			<ObjectId>Elder Shot: Thessal's Trident</ObjectId>
 			<Speed>60</Speed>
 			<Damage>130</Damage>
 			<Size>110</Size>
 			<LifetimeMS>3000</LifetimeMS>
 		</Projectile>
 		<Projectile id="3">
-			<ObjectId>Yellow Wall</ObjectId>
+			<ObjectId>Elder Shot: Storm Surge</ObjectId>
 			<Speed>60</Speed>
 			<Damage>156</Damage>
 			<Size>160</Size>
@@ -19195,10 +19042,8 @@
 		<Group>Ocean Trench</Group>
 		<Enemy />
 		<Class>Character</Class>
-		<AnimatedTexture>
-			<File>drChars16x16dEncounters2</File>
-			<Index>10</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters48x48</File><Index>0x34</Index></AnimatedTexture>
+		<Detail>1.786</Detail>
 		<HitSound>monster/abyss_demons_hit</HitSound>
 		<DeathSound>monster/abyss_brutes_death</DeathSound>
 		<MaxHitPoints>30000</MaxHitPoints>
@@ -19209,15 +19054,15 @@
 		<Size>90</Size>
 		<Defense>70</Defense>
 		<Projectile id="0">
-			<ObjectId>Deep Sea Blast</ObjectId>
+			<ObjectId>Elder Shot: Angler's Light</ObjectId>
 			<Speed>30</Speed>
 			<Damage>16</Damage>
-			<Size>60</Size>
+			<Size>80</Size>
 			<LifetimeMS>600</LifetimeMS>
 			<MultiHit />
 		</Projectile>
 		<Projectile id="1">
-			<ObjectId>Deep Sea Blast</ObjectId>
+			<ObjectId>Elder Shot: Angler's Light</ObjectId>
 			<Speed>42</Speed>
 			<Damage>27</Damage>
 			<Size>88</Size>
@@ -19225,7 +19070,7 @@
 			<MultiHit />
 		</Projectile>
 		<Projectile id="2">
-			<ObjectId>Deep Sea Blast</ObjectId>
+			<ObjectId>Elder Shot: Angler's Light</ObjectId>
 			<Speed>55</Speed>
 			<Damage>48</Damage>
 			<Size>154</Size>
@@ -19233,7 +19078,7 @@
 			<MultiHit />
 		</Projectile>
 		<Projectile id="3">
-			<ObjectId>Deep Sea Blast</ObjectId>
+			<ObjectId>Elder Shot: Angler's Light</ObjectId>
 			<Speed>70</Speed>
 			<Damage>83</Damage>
 			<Size>270</Size>
@@ -19246,22 +19091,20 @@
 		<Group>Ocean Trench</Group>
 		<Enemy />
 		<Class>Character</Class>
-		<AnimatedTexture>
-			<File>drChars8x8rEncounters</File>
-			<Index>13</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters48x48</File><Index>0x3a</Index></AnimatedTexture>
+		<Detail>1.786</Detail>
 		<HitSound>monster/dragons_hit</HitSound>
 		<DeathSound>monster/flaming_skulls_death</DeathSound>
 		<MaxHitPoints>5000</MaxHitPoints>
 		<Projectile id="0">
-			<ObjectId>Fishman Spear</ObjectId>
+			<ObjectId>Elder Shot: Reef Spear</ObjectId>
 			<Speed>55</Speed>
 			<Damage>65</Damage>
 			<Size>100</Size>
 			<LifetimeMS>1200</LifetimeMS>
 		</Projectile>
 		<Projectile id="1">
-			<ObjectId>Fishman Boomerang</ObjectId>
+			<ObjectId>Elder Shot: Shell Boomerang</ObjectId>
 			<Speed>70</Speed>
 			<Damage>84</Damage>
 			<Size>100</Size>
@@ -19276,10 +19119,9 @@
 		<Group>Ocean Trench</Group>
 		<Enemy />
 		<Class>Character</Class>
-		<AnimatedTexture>
-			<File>drRemote_draw_26077305</File>
-			<Index>0</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters48x48</File><Index>0xf5</Index></AnimatedTexture>
+		<Detail>1.786</Detail>
+		<Restless/>
 		<HitSound>monster/elves_death</HitSound>
 		<DeathSound>monster/night_elves_death</DeathSound>
 		<MaxHitPoints>2000</MaxHitPoints>
@@ -19287,10 +19129,10 @@
 		<Z>0.26</Z>
 		<ShadowSize>100</ShadowSize>
 		<Projectile id="0">
-			<ObjectId>Bubble</ObjectId>
+			<ObjectId>Elder Shot: Trapped Breath</ObjectId>
 			<Speed>35</Speed>
 			<Damage>52</Damage>
-			<Size>60</Size>
+			<Size>80</Size>
 			<LifetimeMS>1000</LifetimeMS>
 		</Projectile>
 		<Size>80</Size>
@@ -19301,22 +19143,20 @@
 		<Group>Ocean Trench</Group>
 		<Enemy />
 		<Class>Character</Class>
-		<AnimatedTexture>
-			<File>drChars16x16rEncounters</File>
-			<Index>13</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters48x48</File><Index>0xf6</Index></AnimatedTexture>
+		<Detail>1.786</Detail>
 		<HitSound>monster/ogres_hit</HitSound>
 		<DeathSound>monster/medusa_death</DeathSound>
 		<MaxHitPoints>12000</MaxHitPoints>
 		<Projectile id="0">
-			<ObjectId>Squid Shot</ObjectId>
+			<ObjectId>Elder Shot: Squid's Beak</ObjectId>
 			<Speed>50</Speed>
 			<Damage>52</Damage>
 			<Size>100</Size>
 			<LifetimeMS>1400</LifetimeMS>
 		</Projectile>
 		<Projectile id="1">
-			<ObjectId>Sea Horse Spinner</ObjectId>
+			<ObjectId>Elder Shot: Seahorse Coil</ObjectId>
 			<Speed>35</Speed>
 			<Damage>130</Damage>
 			<Size>120</Size>
@@ -19331,15 +19171,14 @@
 		<Group>Ocean Trench</Group>
 		<Enemy />
 		<Class>Character</Class>
-		<AnimatedTexture>
-			<File>drChars16x16dEncounters2</File>
-			<Index>17</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters48x48</File><Index>0x47</Index></AnimatedTexture>
+		<Detail>1.786</Detail>
+		<Restless/>
 		<HitSound>monster/spider_queen_hit</HitSound>
 		<DeathSound>monster/scorpions_death</DeathSound>
 		<MaxHitPoints>12000</MaxHitPoints>
 		<Projectile id="0">
-			<ObjectId>Squid Sucker</ObjectId>
+			<ObjectId>Elder Shot: Torn Sucker</ObjectId>
 			<Speed>0</Speed>
 			<Damage>110</Damage>
 			<Size>80</Size>
@@ -19347,7 +19186,7 @@
 			<MultiHit />
 		</Projectile>
 		<Projectile id="1">
-			<ObjectId>Squid Shot</ObjectId>
+			<ObjectId>Elder Shot: Squid's Beak</ObjectId>
 			<Speed>55</Speed>
 			<Damage>65</Damage>
 			<Size>80</Size>
@@ -19361,28 +19200,23 @@
 		<Group>Ocean Trench</Group>
 		<Enemy />
 		<Class>Character</Class>
-		<Texture>
-			<File>drLofiChar216x16</File>
-			<Index>0x0b</Index>
-		</Texture>
+		<Texture><File>elderThings48x48</File><Index>0x37</Index></Texture>
+		<Detail>1.786</Detail>
 		<AltTexture id="1">
-			<Texture>
-				<File>drLofiEnvironment2</File>
-				<Index>0x6d</Index>
-			</Texture>
+			<Texture><File>elderThings48x48</File><Index>0x38</Index></Texture>
 		</AltTexture>
 		<HitSound>monster/trees_hit</HitSound>
 		<DeathSound>monster/stone_walls_hit</DeathSound>
 		<MaxHitPoints>10000</MaxHitPoints>
 		<Projectile id="0">
-			<ObjectId>Oryx Insect Sting</ObjectId>
+			<ObjectId>Elder Shot: Urchin Spine</ObjectId>
 			<Speed>65</Speed>
 			<Damage>72</Damage>
 			<Size>100</Size>
 			<LifetimeMS>1000</LifetimeMS>
 		</Projectile>
 		<Projectile id="1">
-			<ObjectId>Oryx Insect Sting Status</ObjectId>
+			<ObjectId>Elder Shot: Poisoned Urchin Spine</ObjectId>
 			<Speed>50</Speed>
 			<Damage>78</Damage>
 			<Size>120</Size>
@@ -19396,22 +19230,20 @@
 		<Group>Ocean Trench</Group>
 		<Enemy />
 		<Class>Character</Class>
-		<AnimatedTexture>
-			<File>drChars8x8rEncounters</File>
-			<Index>19</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters48x48</File><Index>0x4e</Index></AnimatedTexture>
+		<Detail>1.786</Detail>
 		<HitSound>monster/cubes_hit</HitSound>
 		<DeathSound>monster/blobs_death</DeathSound>
 		<MaxHitPoints>2000</MaxHitPoints>
 		<Projectile id="0">
-			<ObjectId>Purple Spit</ObjectId>
+			<ObjectId>Elder Shot: Anemone Spit</ObjectId>
 			<Speed>60</Speed>
 			<Damage>52</Damage>
 			<Size>80</Size>
 			<LifetimeMS>1400</LifetimeMS>
 		</Projectile>
 		<Projectile id="1">
-			<ObjectId>Yellow Wave</ObjectId>
+			<ObjectId>Elder Shot: Golden Swell</ObjectId>
 			<Speed>60</Speed>
 			<Damage>52</Damage>
 			<Size>100</Size>
@@ -19426,21 +19258,13 @@
 		<Enemy />
 		<Class>Character</Class>
 		<Group>Vampires</Group>
-		<AnimatedTexture>
-			<File>drChars16x16dEncounters2</File>
-			<Index>34</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderBosses48x48</File><Index>0x07</Index></AnimatedTexture>
+		<Detail>1.786</Detail>
 		<AltTexture id="1">
-			<Texture>
-				<File>invisible</File>
-				<Index>0</Index>
-			</Texture>
+			<Texture><File>invisible</File><Index>0</Index></Texture>
 		</AltTexture>
 		<AltTexture id="2">
-			<AnimatedTexture>
-				<File>drChars16x16dEncounters2</File>
-				<Index>35</Index>
-			</AnimatedTexture>
+			<AnimatedTexture><File>elderBosses48x48</File><Index>0x08</Index></AnimatedTexture>
 		</AltTexture>
 		<HitSound>monster/slimes_death</HitSound>
 		<DeathSound>monster/flying_brain_death</DeathSound>
@@ -19457,14 +19281,14 @@
 		<Quest />
 		<Level>1</Level>
 		<Projectile id="0">
-			<ObjectId>Dagger</ObjectId>
+			<ObjectId>Elder Shot: Count's Rapier</ObjectId>
 			<Damage>130</Damage>
 			<Speed>50</Speed>
 			<Size>100</Size>
 			<LifetimeMS>2400</LifetimeMS>
 		</Projectile>
 		<Projectile id="1">
-			<ObjectId>Ruthven Shot</ObjectId>
+			<ObjectId>Elder Shot: Bloodbat</ObjectId>
 			<Damage>117</Damage>
 			<Speed>65</Speed>
 			<Size>100</Size>
@@ -19473,7 +19297,7 @@
 		</Projectile>
 		<XpBonus>2</XpBonus>
 		<Projectile id="2">
-			<ObjectId>Cross Bullet</ObjectId>
+			<ObjectId>Elder Shot: Unholy Cross</ObjectId>
 			<Speed>50</Speed>
 			<Damage>144</Damage>
 			<Size>100</Size>
@@ -19484,10 +19308,9 @@
 	<Object type="0xD385" id="Elder Vampire Bat">
 		<Enemy />
 		<Class>Character</Class>
-		<AnimatedTexture>
-			<File>drChars8x8rEncounters</File>
-			<Index>26</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x0f</Index></AnimatedTexture>
+		<Detail>1.6</Detail>
+		<Restless/>
 		<HitSound>monster/bats_hit</HitSound>
 		<DeathSound>monster/bats_death</DeathSound>
 		<MaxHitPoints>400</MaxHitPoints>
@@ -19510,60 +19333,8 @@
 	<Object type="0xD386" id="Elder Coffin Creature">
 		<Enemy />
 		<Class>Character</Class>
-		<Texture>
-			<File>drLofiObjBig</File>
-			<Index>0x22</Index>
-		</Texture>
-		<Animation prob="1" period="0">
-			<Frame time="0.4">
-				<Texture>
-					<File>drLofiObjBig</File>
-					<Index>0x22</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.2">
-				<Texture>
-					<File>drLofiObjBig</File>
-					<Index>0x23</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.2">
-				<Texture>
-					<File>drLofiObjBig</File>
-					<Index>0x24</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.2">
-				<Texture>
-					<File>drLofiObjBig</File>
-					<Index>0x25</Index>
-				</Texture>
-			</Frame>
-			<Frame time="3">
-				<Texture>
-					<File>drLofiObjBig</File>
-					<Index>0x26</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.2">
-				<Texture>
-					<File>drLofiObjBig</File>
-					<Index>0x25</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.2">
-				<Texture>
-					<File>drLofiObjBig</File>
-					<Index>0x24</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.2">
-				<Texture>
-					<File>drLofiObjBig</File>
-					<Index>0x23</Index>
-				</Texture>
-			</Frame>
-		</Animation>
+		<AnimatedTexture><File>elderMonsters48x48</File><Index>0x2c</Index></AnimatedTexture>
+		<Detail>2</Detail>
 		<HitSound>monster/wooden_walls_hit</HitSound>
 		<DeathSound>monster/stone_walls_death</DeathSound>
 		<MaxHitPoints>7000</MaxHitPoints>
@@ -19572,7 +19343,7 @@
 		<Size>120</Size>
 		<ShadowSize>80</ShadowSize>
 		<Projectile id="0">
-			<ObjectId>Coffin Bullet</ObjectId>
+			<ObjectId>Elder Shot: Flying Coffin</ObjectId>
 			<Damage>84</Damage>
 			<Speed>60</Speed>
 			<Size>80</Size>
@@ -19584,10 +19355,9 @@
 		<DisplayId>Vampire Bat Swarmer</DisplayId>
 		<Enemy />
 		<Class>Character</Class>
-		<AnimatedTexture>
-			<File>drChars8x8rEncounters</File>
-			<Index>26</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x0f</Index></AnimatedTexture>
+		<Detail>1.6</Detail>
+		<Restless/>
 		<HitSound>monster/bats_hit</HitSound>
 		<DeathSound>monster/bats_death</DeathSound>
 		<MaxHitPoints>400</MaxHitPoints>
@@ -19611,45 +19381,25 @@
 		<Enemy />
 		<Class>Character</Class>
 		<Group>Jungle Men</Group>
-		<AnimatedTexture>
-			<File>drRemote_draw_157565266</File>
-			<Index>0</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderBosses48x48</File><Index>0x02</Index></AnimatedTexture>
+		<Detail>1.786</Detail>
 		<AltTexture id="1">
-			<AnimatedTexture>
-				<File>drRemote_draw_157565266</File>
-				<Index>0</Index>
-			</AnimatedTexture>
+			<AnimatedTexture><File>elderBosses48x48</File><Index>0x02</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="2">
-			<AnimatedTexture>
-				<File>drRemote_draw_157565266</File>
-				<Index>0</Index>
-			</AnimatedTexture>
+			<AnimatedTexture><File>elderBosses48x48</File><Index>0x02</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="3">
-			<AnimatedTexture>
-				<File>drRemote_draw_157565266</File>
-				<Index>0</Index>
-			</AnimatedTexture>
+			<AnimatedTexture><File>elderBosses48x48</File><Index>0x02</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="4">
-			<AnimatedTexture>
-				<File>drRemote_draw_157565266</File>
-				<Index>0</Index>
-			</AnimatedTexture>
+			<AnimatedTexture><File>elderBosses48x48</File><Index>0x02</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="5">
-			<AnimatedTexture>
-				<File>drRemote_draw_157565266</File>
-				<Index>0</Index>
-			</AnimatedTexture>
+			<AnimatedTexture><File>elderBosses48x48</File><Index>0x02</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="6">
-			<AnimatedTexture>
-				<File>drRemote_draw_157565266</File>
-				<Index>0</Index>
-			</AnimatedTexture>
+			<AnimatedTexture><File>elderBosses48x48</File><Index>0x02</Index></AnimatedTexture>
 		</AltTexture>
 		<HitSound>monster/slimes_death</HitSound>
 		<DeathSound>monster/flying_brain_death</DeathSound>
@@ -19664,21 +19414,21 @@
 		<Level>1</Level>
 		<NoArticle />
 		<Projectile id="0">
-			<ObjectId>Mask Powerwave</ObjectId>
+			<ObjectId>Elder Shot: Jade Sunwave</ObjectId>
 			<Damage>78</Damage>
 			<Speed>30</Speed>
 			<Size>100</Size>
 			<LifetimeMS>800</LifetimeMS>
 		</Projectile>
 		<Projectile id="1">
-			<ObjectId>Mask Powershot</ObjectId>
+			<ObjectId>Elder Shot: Mixcoatl's Star-Arrow</ObjectId>
 			<Damage>78</Damage>
 			<Speed>60</Speed>
 			<Size>80</Size>
 			<LifetimeMS>1200</LifetimeMS>
 		</Projectile>
 		<Projectile id="2">
-			<ObjectId>Fireball 2</ObjectId>
+			<ObjectId>Elder Shot: Fire-Drill Ember</ObjectId>
 			<MinDamage>65</MinDamage>
 			<MaxDamage>65</MaxDamage>
 			<Speed>60</Speed>
@@ -19690,17 +19440,15 @@
 	<Object type="0xD389" id="Elder Boss Totem">
 		<Enemy />
 		<Class>GameObject</Class>
-		<AnimatedTexture>
-			<File>drChars16x16dEncounters2</File>
-			<Index>31</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters48x48</File><Index>0x17</Index></AnimatedTexture>
+		<Detail>2</Detail>
 		<HitSound>monster/stone_walls_hit</HitSound>
 		<DeathSound>monster/stone_walls_death</DeathSound>
 		<Size>120</Size>
 		<ShadowSize>80</ShadowSize>
 		<OccupySquare />
 		<Projectile id="0">
-			<ObjectId>Totem Fire Wall</ObjectId>
+			<ObjectId>Elder Shot: Totem Fire</ObjectId>
 			<Damage>65</Damage>
 			<Speed>40</Speed>
 			<Size>100</Size>
@@ -19800,10 +19548,9 @@
 	<Object type="0xD38F" id="Elder Totem Spirit">
 		<Enemy />
 		<Class>Character</Class>
-		<AnimatedTexture>
-			<File>drChars8x8rEncounters</File>
-			<Index>22</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x0a</Index></AnimatedTexture>
+		<Detail>1.6</Detail>
+		<Restless/>
 		<Flying />
 		<HitSound>monster/wooden_walls_hit</HitSound>
 		<DeathSound>monster/stone_walls_death</DeathSound>
@@ -19814,7 +19561,7 @@
 		<XpMult>0.2</XpMult>
 		<Z>0.26</Z>
 		<Projectile id="0">
-			<ObjectId>Ghost Shot</ObjectId>
+			<ObjectId>Elder Shot: Ancestor's Shade</ObjectId>
 			<Damage>32</Damage>
 			<Speed>45</Speed>
 			<Size>90</Size>
@@ -19952,46 +19699,26 @@
 	<Object type="0xD39C" id="Elder Davy Jones">
 		<Class>Character</Class>
 		<Enemy />
-		<AnimatedTexture>
-			<File>drRemote_draw_4961852222078976</File>
-			<Index>0</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderBosses48x48</File><Index>0x0a</Index></AnimatedTexture>
+		<Detail>1.538</Detail>
 		<AltTexture id="1">
-			<AnimatedTexture>
-				<File>drRemote_draw_4961852222078976</File>
-				<Index>0</Index>
-			</AnimatedTexture>
+			<AnimatedTexture><File>elderBosses48x48</File><Index>0x0a</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="2">
-			<AnimatedTexture>
-				<File>drRemote_draw_4961852222078976</File>
-				<Index>0</Index>
-			</AnimatedTexture>
+			<AnimatedTexture><File>elderBosses48x48</File><Index>0x0a</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="3">
-			<AnimatedTexture>
-				<File>drChars16x16rEncounters</File>
-				<Index>27</Index>
-			</AnimatedTexture>
+			<AnimatedTexture><File>elderBosses48x48</File><Index>0x0b</Index></AnimatedTexture>
 			<Effect particle="SwirlingMist" cooldown="0.2">XMLEffect</Effect>
 		</AltTexture>
 		<AltTexture id="4">
-			<AnimatedTexture>
-				<File>drRemote_draw_4961852222078976</File>
-				<Index>0</Index>
-			</AnimatedTexture>
+			<AnimatedTexture><File>elderBosses48x48</File><Index>0x0a</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="5">
-			<AnimatedTexture>
-				<File>drRemote_draw_4961852222078976</File>
-				<Index>0</Index>
-			</AnimatedTexture>
+			<AnimatedTexture><File>elderBosses48x48</File><Index>0x0a</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="6">
-			<AnimatedTexture>
-				<File>drRemote_draw_4961852222078976</File>
-				<Index>0</Index>
-			</AnimatedTexture>
+			<AnimatedTexture><File>elderBosses48x48</File><Index>0x0a</Index></AnimatedTexture>
 		</AltTexture>
 		<HitSound>monster/pirates_hit</HitSound>
 		<DeathSound>monster/skull_shrine_death</DeathSound>
@@ -20005,7 +19732,7 @@
 		<XpMult>10.75</XpMult>
 		<KeepDamageRecord />
 		<Projectile id="0">
-			<ObjectId>Ghost Boss Slash</ObjectId>
+			<ObjectId>Elder Shot: Kraken's Cutlass</ObjectId>
 			<Speed>65</Speed>
 			<Damage>169</Damage>
 			<LifetimeMS>1700</LifetimeMS>
@@ -20013,7 +19740,7 @@
 			<ConditionEffect duration="4">Bleeding</ConditionEffect>
 		</Projectile>
 		<Projectile id="1">
-			<ObjectId>Ghost Boss Spinner</ObjectId>
+			<ObjectId>Elder Shot: Dutchman's Wheel</ObjectId>
 			<Speed>45</Speed>
 			<Damage>182</Damage>
 			<Size>110</Size>
@@ -20026,27 +19753,17 @@
 	<Object type="0xD39D" id="Elder Masked Party God">
 		<Enemy />
 		<Class>Character</Class>
-		<AnimatedTexture>
-			<File>drRemote_draw_183307176</File>
-			<Index>0</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderBosses48x48</File><Index>0x09</Index></AnimatedTexture>
+		<Detail>1.786</Detail>
+		<Restless/>
 		<AltTexture id="1">
-			<AnimatedTexture>
-				<File>drRemote_draw_183307176</File>
-				<Index>0</Index>
-			</AnimatedTexture>
+			<AnimatedTexture><File>elderBosses48x48</File><Index>0x09</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="2">
-			<AnimatedTexture>
-				<File>drRemote_draw_183307176</File>
-				<Index>0</Index>
-			</AnimatedTexture>
+			<AnimatedTexture><File>elderBosses48x48</File><Index>0x09</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="3">
-			<AnimatedTexture>
-				<File>drRemote_draw_183307176</File>
-				<Index>0</Index>
-			</AnimatedTexture>
+			<AnimatedTexture><File>elderBosses48x48</File><Index>0x09</Index></AnimatedTexture>
 		</AltTexture>
 		<HitSound>monster/default_hit</HitSound>
 		<DeathSound>monster/dark_elves_death</DeathSound>
@@ -20061,42 +19778,42 @@
 		<ParalyzeImmune />
 		<StunImmune />
 		<Projectile id="0">
-			<ObjectId>Party Confetti Pink</ObjectId>
+			<ObjectId>Elder Shot: Pink Confetti</ObjectId>
 			<Damage>104</Damage>
 			<Speed>52</Speed>
 			<LifetimeMS>3000</LifetimeMS>
 			<Size>110</Size>
 		</Projectile>
 		<Projectile id="1">
-			<ObjectId>Party Confetti Blue</ObjectId>
+			<ObjectId>Elder Shot: Blue Confetti</ObjectId>
 			<Damage>104</Damage>
 			<Speed>52</Speed>
 			<LifetimeMS>3000</LifetimeMS>
 			<Size>110</Size>
 		</Projectile>
 		<Projectile id="2">
-			<ObjectId>Party Confetti Green</ObjectId>
+			<ObjectId>Elder Shot: Green Confetti</ObjectId>
 			<Damage>104</Damage>
 			<Speed>52</Speed>
 			<LifetimeMS>3000</LifetimeMS>
 			<Size>110</Size>
 		</Projectile>
 		<Projectile id="3">
-			<ObjectId>Party Confetti Yellow</ObjectId>
+			<ObjectId>Elder Shot: Yellow Confetti</ObjectId>
 			<Damage>104</Damage>
 			<Speed>52</Speed>
 			<LifetimeMS>3000</LifetimeMS>
 			<Size>110</Size>
 		</Projectile>
 		<Projectile id="4">
-			<ObjectId>Beach Ball Bullet</ObjectId>
+			<ObjectId>Elder Shot: Beach Ball</ObjectId>
 			<Damage>136</Damage>
 			<Speed>62</Speed>
 			<LifetimeMS>2600</LifetimeMS>
 			<Size>200</Size>
 		</Projectile>
 		<Projectile id="5">
-			<ObjectId>Party Note</ObjectId>
+			<ObjectId>Elder Shot: Conga Note</ObjectId>
 			<Damage>117</Damage>
 			<Speed>75</Speed>
 			<LifetimeMS>2000</LifetimeMS>
@@ -20130,10 +19847,8 @@
 		<Group>Tomb Mummies</Group>
 		<Enemy />
 		<Class>Character</Class>
-		<AnimatedTexture>
-			<File>drChars8x8rEncounters</File>
-			<Index>3</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters48x48</File><Index>0x15</Index></AnimatedTexture>
+		<Detail>1.6</Detail>
 		<HitSound>monster/mummies_hit</HitSound>
 		<DeathSound>monster/mummies_death</DeathSound>
 		<Size>80</Size>
@@ -20141,7 +19856,7 @@
 		<Defense>30</Defense>
 		<XpMult>1.4</XpMult>
 		<Projectile id="0">
-			<ObjectId>Green Star</ObjectId>
+			<ObjectId>Elder Shot: Emerald Star</ObjectId>
 			<Damage>39</Damage>
 			<Speed>40</Speed>
 			<ConditionEffect duration="2">Confused</ConditionEffect>
@@ -20149,7 +19864,7 @@
 			<Size>140</Size>
 		</Projectile>
 		<Projectile id="1">
-			<ObjectId>Green Star</ObjectId>
+			<ObjectId>Elder Shot: Emerald Star</ObjectId>
 			<Damage>39</Damage>
 			<Speed>40</Speed>
 			<LifetimeMS>3500</LifetimeMS>
@@ -20184,17 +19899,16 @@
 	</Object>
 	<Object type="0xD3A2" id="Elder Black Den Spider">
 		<Class>Character</Class>
-		<Texture>
-			<File>drLofiChar8x8</File>
-			<Index>0xc8</Index>
-		</Texture>
+		<AnimatedTexture><File>elderMonsters48x48</File><Index>0x13</Index></AnimatedTexture>
+		<Detail>1.786</Detail>
 		<HitSound>monster/spiders_hit</HitSound>
 		<DeathSound>monster/spiders_death</DeathSound>
 		<Size>145</Size>
 		<MaxHitPoints>700</MaxHitPoints>
 		<Enemy />
 		<Projectile>
-			<ObjectId>Green Magic</ObjectId>
+			<ObjectId>Elder Shot: Widow's Venom</ObjectId>
+			<Size>125</Size>
 			<Speed>50</Speed>
 			<Damage>65</Damage>
 			<LifetimeMS>2000</LifetimeMS>
@@ -20203,10 +19917,8 @@
 	</Object>
 	<Object type="0xD3A3" id="Elder Black Spotted Den Spider">
 		<Class>Character</Class>
-		<Texture>
-			<File>drLofiChar28x8</File>
-			<Index>0x10</Index>
-		</Texture>
+		<AnimatedTexture><File>elderMonsters48x48</File><Index>0x14</Index></AnimatedTexture>
+		<Detail>1.6</Detail>
 		<HitSound>monster/spiders_hit</HitSound>
 		<DeathSound>monster/spiders_death</DeathSound>
 		<Size>120</Size>
@@ -20215,7 +19927,8 @@
 		<ProjectileDamage>400</ProjectileDamage>
 		<Enemy />
 		<Projectile>
-			<ObjectId>Purple Magic</ObjectId>
+			<ObjectId>Elder Shot: Nightshade Venom</ObjectId>
+			<Size>100</Size>
 			<Speed>80</Speed>
 			<Damage>52</Damage>
 			<LifetimeMS>1250</LifetimeMS>
@@ -20226,10 +19939,8 @@
 		<Group>Pit Snakes</Group>
 		<Enemy />
 		<Class>Character</Class>
-		<Texture>
-			<File>drLofiChar8x8</File>
-			<Index>0xc5</Index>
-		</Texture>
+		<AnimatedTexture><File>elderMonsters48x48</File><Index>0xec</Index></AnimatedTexture>
+		<Detail>1.6</Detail>
 		<HitSound>monster/pit_snakes_hit</HitSound>
 		<DeathSound>monster/pit_snakes_death</DeathSound>
 		<Size>80</Size>
@@ -20237,7 +19948,8 @@
 		<Defense>10</Defense>
 		<XpMult>0.0</XpMult>
 		<Projectile>
-			<ObjectId>Green Magic</ObjectId>
+			<ObjectId>Elder Shot: Pit Venom</ObjectId>
+			<Size>80</Size>
 			<Speed>60</Speed>
 			<Damage>13</Damage>
 			<LifetimeMS>2000</LifetimeMS>
@@ -20248,10 +19960,8 @@
 		<Group>Pit Snakes</Group>
 		<Enemy />
 		<Class>Character</Class>
-		<Texture>
-			<File>drLofiChar8x8</File>
-			<Index>0xc4</Index>
-		</Texture>
+		<AnimatedTexture><File>elderMonsters48x48</File><Index>0xed</Index></AnimatedTexture>
+		<Detail>1.6</Detail>
 		<HitSound>monster/pit_snakes_hit</HitSound>
 		<DeathSound>monster/pit_snakes_death</DeathSound>
 		<Size>80</Size>
@@ -20259,7 +19969,8 @@
 		<Defense>10</Defense>
 		<XpMult>0.0</XpMult>
 		<Projectile>
-			<ObjectId>Purple Magic</ObjectId>
+			<ObjectId>Elder Shot: Asp Venom</ObjectId>
+			<Size>80</Size>
 			<Speed>60</Speed>
 			<Damage>26</Damage>
 			<LifetimeMS>2000</LifetimeMS>
@@ -20270,17 +19981,16 @@
 		<Group>Pythons</Group>
 		<Enemy />
 		<Class>Character</Class>
-		<Texture>
-			<File>drLofiChar8x8</File>
-			<Index>0xef</Index>
-		</Texture>
+		<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x12</Index></AnimatedTexture>
+		<Detail>1.6</Detail>
 		<HitSound>monster/pythons_hit</HitSound>
 		<DeathSound>monster/pythons_death</DeathSound>
 		<Size>100</Size>
 		<MaxHitPoints>400</MaxHitPoints>
 		<Defense>15</Defense>
 		<Projectile>
-			<ObjectId>Green Bolt</ObjectId>
+			<ObjectId>Elder Shot: Spat Venom</ObjectId>
+			<Size>85</Size>
 			<Speed>80</Speed>
 			<Damage>32</Damage>
 			<LifetimeMS>3000</LifetimeMS>
@@ -20291,17 +20001,16 @@
 		<Group>Lair Skeletons</Group>
 		<Enemy />
 		<Class>Character</Class>
-		<Texture>
-			<File>drLofiChar8x8</File>
-			<Index>0x60</Index>
-		</Texture>
+		<AnimatedTexture><File>elderMonsters48x48</File><Index>0xb3</Index></AnimatedTexture>
+		<Detail>1.6</Detail>
 		<HitSound>monster/skeletons_hit</HitSound>
 		<DeathSound>monster/skeletons_death</DeathSound>
 		<Size>100</Size>
 		<MaxHitPoints>700</MaxHitPoints>
 		<Defense>10</Defense>
 		<Projectile id="0">
-			<ObjectId>Blade</ObjectId>
+			<ObjectId>Elder Shot: Rusted Sword</ObjectId>
+			<Size>85</Size>
 			<Damage>39</Damage>
 			<Speed>120</Speed>
 			<LifetimeMS>400</LifetimeMS>
@@ -20312,17 +20021,16 @@
 		<Group>Lair Skeletons</Group>
 		<Enemy />
 		<Class>Character</Class>
-		<Texture>
-			<File>drLofiChar8x8</File>
-			<Index>0x61</Index>
-		</Texture>
+		<AnimatedTexture><File>elderMonsters48x48</File><Index>0xb6</Index></AnimatedTexture>
+		<Detail>1.6</Detail>
 		<HitSound>monster/skeletons_hit</HitSound>
 		<DeathSound>monster/skeletons_death</DeathSound>
 		<Size>100</Size>
 		<MaxHitPoints>800</MaxHitPoints>
 		<Defense>12</Defense>
 		<Projectile id="0">
-			<ObjectId>Blade</ObjectId>
+			<ObjectId>Elder Shot: Rusted Sword</ObjectId>
+			<Size>85</Size>
 			<Damage>46</Damage>
 			<Speed>120</Speed>
 			<LifetimeMS>400</LifetimeMS>
@@ -20333,17 +20041,16 @@
 		<Group>Lair Skeletons</Group>
 		<Enemy />
 		<Class>Character</Class>
-		<Texture>
-			<File>drLofiChar8x8</File>
-			<Index>0x62</Index>
-		</Texture>
+		<AnimatedTexture><File>elderMonsters48x48</File><Index>0xb7</Index></AnimatedTexture>
+		<Detail>1.6</Detail>
 		<HitSound>monster/skeletons_hit</HitSound>
 		<DeathSound>monster/skeletons_death</DeathSound>
 		<Size>100</Size>
 		<MaxHitPoints>900</MaxHitPoints>
 		<Defense>14</Defense>
 		<Projectile id="0">
-			<ObjectId>Blade</ObjectId>
+			<ObjectId>Elder Shot: Rusted Sword</ObjectId>
+			<Size>85</Size>
 			<Damage>52</Damage>
 			<Speed>120</Speed>
 			<LifetimeMS>400</LifetimeMS>
@@ -20354,17 +20061,16 @@
 		<Group>Lair Skeletons</Group>
 		<Enemy />
 		<Class>Character</Class>
-		<Texture>
-			<File>drLofiChar8x8</File>
-			<Index>0x63</Index>
-		</Texture>
+		<AnimatedTexture><File>elderMonsters48x48</File><Index>0xb5</Index></AnimatedTexture>
+		<Detail>1.6</Detail>
 		<HitSound>monster/skeletons_hit</HitSound>
 		<DeathSound>monster/skeletons_death</DeathSound>
 		<Size>100</Size>
 		<MaxHitPoints>1000</MaxHitPoints>
 		<Defense>10</Defense>
 		<Projectile id="0">
-			<ObjectId>Blue Magic</ObjectId>
+			<ObjectId>Elder Shot: Will-o'-Wisp</ObjectId>
+			<Size>85</Size>
 			<Damage>58</Damage>
 			<Speed>60</Speed>
 			<LifetimeMS>3000</LifetimeMS>
@@ -20375,17 +20081,16 @@
 		<Group>Lair Skeletons</Group>
 		<Enemy />
 		<Class>Character</Class>
-		<Texture>
-			<File>drLofiChar8x8</File>
-			<Index>0x64</Index>
-		</Texture>
+		<AnimatedTexture><File>elderMonsters48x48</File><Index>0xb4</Index></AnimatedTexture>
+		<Detail>1.6</Detail>
 		<HitSound>monster/skeletons_hit</HitSound>
 		<DeathSound>monster/skeletons_death</DeathSound>
 		<Size>100</Size>
 		<MaxHitPoints>1200</MaxHitPoints>
 		<Defense>10</Defense>
 		<Projectile id="0">
-			<ObjectId>Blue Bolt</ObjectId>
+			<ObjectId>Elder Shot: Cold Hand</ObjectId>
+			<Size>85</Size>
 			<Damage>65</Damage>
 			<Speed>70</Speed>
 			<LifetimeMS>3000</LifetimeMS>
@@ -20396,17 +20101,16 @@
 		<Group>Lair Mummies</Group>
 		<Enemy />
 		<Class>Character</Class>
-		<Texture>
-			<File>drLofiChar8x8</File>
-			<Index>0x6a</Index>
-		</Texture>
+		<AnimatedTexture><File>elderMonsters48x48</File><Index>0xaf</Index></AnimatedTexture>
+		<Detail>1.6</Detail>
 		<HitSound>monster/mummies_hit</HitSound>
 		<DeathSound>monster/mummies_death</DeathSound>
 		<Size>100</Size>
 		<MaxHitPoints>800</MaxHitPoints>
 		<Defense>10</Defense>
 		<Projectile id="0">
-			<ObjectId>Green Magic</ObjectId>
+			<ObjectId>Elder Shot: Lich-Light</ObjectId>
+			<Size>85</Size>
 			<Damage>52</Damage>
 			<Speed>80</Speed>
 			<LifetimeMS>2000</LifetimeMS>
@@ -20417,17 +20121,16 @@
 		<Group>Lair Mummies</Group>
 		<Enemy />
 		<Class>Character</Class>
-		<Texture>
-			<File>drLofiChar8x8</File>
-			<Index>0x6b</Index>
-		</Texture>
+		<AnimatedTexture><File>elderMonsters48x48</File><Index>0xb0</Index></AnimatedTexture>
+		<Detail>1.6</Detail>
 		<HitSound>monster/mummies_hit</HitSound>
 		<DeathSound>monster/mummies_death</DeathSound>
 		<Size>100</Size>
 		<MaxHitPoints>1000</MaxHitPoints>
 		<Defense>10</Defense>
 		<Projectile id="0">
-			<ObjectId>Green Magic</ObjectId>
+			<ObjectId>Elder Shot: Lich-Light</ObjectId>
+			<Size>85</Size>
 			<Damage>65</Damage>
 			<Speed>50</Speed>
 			<LifetimeMS>3000</LifetimeMS>
@@ -20438,17 +20141,16 @@
 		<Group>Lair Mummies</Group>
 		<Enemy />
 		<Class>Character</Class>
-		<Texture>
-			<File>drLofiChar8x8</File>
-			<Index>0x6c</Index>
-		</Texture>
+		<AnimatedTexture><File>elderMonsters48x48</File><Index>0xb1</Index></AnimatedTexture>
+		<Detail>1.6</Detail>
 		<HitSound>monster/mummies_hit</HitSound>
 		<DeathSound>monster/mummies_death</DeathSound>
 		<Size>100</Size>
 		<MaxHitPoints>1200</MaxHitPoints>
 		<Defense>10</Defense>
 		<Projectile id="0">
-			<ObjectId>Green Magic</ObjectId>
+			<ObjectId>Elder Shot: Lich-Light</ObjectId>
+			<Size>85</Size>
 			<Damage>78</Damage>
 			<Speed>70</Speed>
 			<LifetimeMS>3000</LifetimeMS>
@@ -20459,17 +20161,16 @@
 		<Group>Lair Slimes</Group>
 		<Enemy />
 		<Class>Character</Class>
-		<Texture>
-			<File>drLofiChar8x8</File>
-			<Index>0xb0</Index>
-		</Texture>
+		<AnimatedTexture><File>elderMonsters48x48</File><Index>0xa4</Index></AnimatedTexture>
+		<Detail>1.786</Detail>
 		<HitSound>monster/slimes_hit</HitSound>
 		<DeathSound>monster/slimes_death</DeathSound>
 		<Size>150</Size>
 		<MaxHitPoints>600</MaxHitPoints>
 		<Defense>10</Defense>
 		<Projectile id="0">
-			<ObjectId>Black Magic</ObjectId>
+			<ObjectId>Elder Shot: Shade Bolt</ObjectId>
+			<Size>130</Size>
 			<Damage>130</Damage>
 			<Speed>80</Speed>
 			<LifetimeMS>1000</LifetimeMS>
@@ -20479,17 +20180,16 @@
 	<Object type="0xD3B0" id="Elder Lair Medium Black Slime">
 		<Enemy />
 		<Class>Character</Class>
-		<Texture>
-			<File>drLofiChar8x8</File>
-			<Index>0xb0</Index>
-		</Texture>
+		<AnimatedTexture><File>elderMonsters48x48</File><Index>0xa4</Index></AnimatedTexture>
+		<Detail>1.6</Detail>
 		<HitSound>monster/slimes_hit</HitSound>
 		<DeathSound>monster/slimes_death</DeathSound>
 		<Size>120</Size>
 		<MaxHitPoints>300</MaxHitPoints>
 		<Defense>10</Defense>
 		<Projectile id="0">
-			<ObjectId>Black Magic</ObjectId>
+			<ObjectId>Elder Shot: Shade Bolt</ObjectId>
+			<Size>100</Size>
 			<Damage>104</Damage>
 			<Speed>80</Speed>
 			<LifetimeMS>1000</LifetimeMS>
@@ -20499,17 +20199,16 @@
 	<Object type="0xD3B1" id="Elder Lair Little Black Slime">
 		<Enemy />
 		<Class>Character</Class>
-		<Texture>
-			<File>drLofiChar8x8</File>
-			<Index>0xb0</Index>
-		</Texture>
+		<AnimatedTexture><File>elderMonsters48x48</File><Index>0xa4</Index></AnimatedTexture>
+		<Detail>1.6</Detail>
 		<HitSound>monster/slimes_hit</HitSound>
 		<DeathSound>monster/slimes_death</DeathSound>
 		<Size>75</Size>
 		<MaxHitPoints>100</MaxHitPoints>
 		<Defense>10</Defense>
 		<Projectile id="0">
-			<ObjectId>Black Magic</ObjectId>
+			<ObjectId>Elder Shot: Shade Bolt</ObjectId>
+			<Size>80</Size>
 			<Damage>65</Damage>
 			<Speed>80</Speed>
 			<LifetimeMS>1000</LifetimeMS>
@@ -20520,17 +20219,16 @@
 		<Group>Lair Slimes</Group>
 		<Enemy />
 		<Class>Character</Class>
-		<Texture>
-			<File>drLofiChar8x8</File>
-			<Index>0xb1</Index>
-		</Texture>
+		<AnimatedTexture><File>elderMonsters48x48</File><Index>0xa5</Index></AnimatedTexture>
+		<Detail>1.786</Detail>
 		<HitSound>monster/slimes_hit</HitSound>
 		<DeathSound>monster/slimes_death</DeathSound>
 		<Size>150</Size>
 		<MaxHitPoints>600</MaxHitPoints>
 		<Defense>10</Defense>
 		<Projectile id="0">
-			<ObjectId>Brown Magic</ObjectId>
+			<ObjectId>Elder Shot: Grave Dirt</ObjectId>
+			<Size>130</Size>
 			<Damage>130</Damage>
 			<Speed>80</Speed>
 			<LifetimeMS>1000</LifetimeMS>
@@ -20540,17 +20238,16 @@
 	<Object type="0xD3B3" id="Elder Lair Little Brown Slime">
 		<Enemy />
 		<Class>Character</Class>
-		<Texture>
-			<File>drLofiChar8x8</File>
-			<Index>0xb1</Index>
-		</Texture>
+		<AnimatedTexture><File>elderMonsters48x48</File><Index>0xa5</Index></AnimatedTexture>
+		<Detail>1.6</Detail>
 		<HitSound>monster/slimes_hit</HitSound>
 		<DeathSound>monster/slimes_death</DeathSound>
 		<Size>75</Size>
 		<MaxHitPoints>300</MaxHitPoints>
 		<Defense>10</Defense>
 		<Projectile id="0">
-			<ObjectId>Brown Magic</ObjectId>
+			<ObjectId>Elder Shot: Grave Dirt</ObjectId>
+			<Size>80</Size>
 			<Damage>65</Damage>
 			<Speed>80</Speed>
 			<LifetimeMS>1000</LifetimeMS>
@@ -20561,10 +20258,8 @@
 		<Group>Lair Traps</Group>
 		<Enemy />
 		<Class>Character</Class>
-		<Texture>
-			<File>drLofiEnvironment</File>
-			<Index>0x61</Index>
-		</Texture>
+		<Texture><File>elderThings48x48</File><Index>0x2d</Index></Texture>
+		<Detail>2</Detail>
 		<HitSound>monster/traps_hit</HitSound>
 		<DeathSound>monster/traps_death</DeathSound>
 		<Size>100</Size>
@@ -20573,7 +20268,8 @@
 		<DrawOnGround />
 		<NoMiniMap />
 		<Projectile id="0">
-			<ObjectId>Red Fire</ObjectId>
+			<ObjectId>Elder Shot: Funeral Pyre</ObjectId>
+			<Size>85</Size>
 			<Damage>130</Damage>
 			<Speed>80</Speed>
 			<LifetimeMS>1000</LifetimeMS>
@@ -20584,10 +20280,8 @@
 		<Group>Lair Traps</Group>
 		<Enemy />
 		<Class>Character</Class>
-		<Texture>
-			<File>drLofiEnvironment</File>
-			<Index>0x51</Index>
-		</Texture>
+		<Texture><File>elderThings48x48</File><Index>0x2a</Index></Texture>
+		<Detail>2</Detail>
 		<HitSound>monster/traps_hit</HitSound>
 		<DeathSound>monster/traps_death</DeathSound>
 		<Size>100</Size>
@@ -20596,7 +20290,8 @@
 		<DrawOnGround />
 		<NoMiniMap />
 		<Projectile id="0">
-			<ObjectId>Red Fire</ObjectId>
+			<ObjectId>Elder Shot: Funeral Pyre</ObjectId>
+			<Size>85</Size>
 			<Damage>130</Damage>
 			<Speed>80</Speed>
 			<LifetimeMS>1000</LifetimeMS>
@@ -20607,17 +20302,16 @@
 		<Group>Lair Reapers</Group>
 		<Enemy />
 		<Class>Character</Class>
-		<Texture>
-			<File>drLofiChar8x8</File>
-			<Index>0x6d</Index>
-		</Texture>
+		<AnimatedTexture><File>elderMonsters48x48</File><Index>0xb2</Index></AnimatedTexture>
+		<Detail>1.6</Detail>
 		<HitSound>monster/ghosts_hit</HitSound>
 		<DeathSound>monster/ghosts_death</DeathSound>
 		<Size>100</Size>
 		<MaxHitPoints>1600</MaxHitPoints>
 		<Defense>30</Defense>
 		<Projectile id="0">
-			<ObjectId>Fire Bolt</ObjectId>
+			<ObjectId>Elder Shot: Pyre Bolt</ObjectId>
+			<Size>85</Size>
 			<Damage>52</Damage>
 			<Speed>120</Speed>
 			<LifetimeMS>200</LifetimeMS>
@@ -20628,24 +20322,24 @@
 		<Group>Lair Vampires</Group>
 		<Enemy />
 		<Class>Character</Class>
-		<Texture>
-			<File>drLofiChar8x8</File>
-			<Index>0x6e</Index>
-		</Texture>
+		<AnimatedTexture><File>elderMonsters48x48</File><Index>0xb8</Index></AnimatedTexture>
+		<Detail>1.6</Detail>
 		<HitSound>monster/ghosts_hit</HitSound>
 		<DeathSound>monster/ghosts_death</DeathSound>
 		<Size>100</Size>
 		<MaxHitPoints>600</MaxHitPoints>
 		<Defense>10</Defense>
 		<Projectile id="0">
-			<ObjectId>Green Star</ObjectId>
+			<ObjectId>Elder Shot: Lich's Star</ObjectId>
+			<Size>85</Size>
 			<Damage>104</Damage>
 			<Speed>100</Speed>
 			<LifetimeMS>2000</LifetimeMS>
 			<ConditionEffect duration="3">Slowed</ConditionEffect>
 		</Projectile>
 		<Projectile id="1">
-			<ObjectId>Green Bolt</ObjectId>
+			<ObjectId>Elder Shot: Lich Bolt</ObjectId>
+			<Size>85</Size>
 			<Damage>130</Damage>
 			<Speed>100</Speed>
 			<LifetimeMS>200</LifetimeMS>
@@ -20656,24 +20350,24 @@
 		<Group>Lair Vampires</Group>
 		<Enemy />
 		<Class>Character</Class>
-		<Texture>
-			<File>drLofiChar8x8</File>
-			<Index>0x6f</Index>
-		</Texture>
+		<AnimatedTexture><File>elderMonsters48x48</File><Index>0xb9</Index></AnimatedTexture>
+		<Detail>1.6</Detail>
 		<HitSound>monster/ghosts_hit</HitSound>
 		<DeathSound>monster/ghosts_death</DeathSound>
 		<Size>100</Size>
 		<MaxHitPoints>800</MaxHitPoints>
 		<Defense>10</Defense>
 		<Projectile id="0">
-			<ObjectId>Grey Star</ObjectId>
+			<ObjectId>Elder Shot: Bone Star</ObjectId>
+			<Size>85</Size>
 			<Damage>104</Damage>
 			<Speed>100</Speed>
 			<LifetimeMS>2000</LifetimeMS>
 			<ConditionEffect duration="3">Quiet</ConditionEffect>
 		</Projectile>
 		<Projectile id="1">
-			<ObjectId>Green Bolt</ObjectId>
+			<ObjectId>Elder Shot: Lich Bolt</ObjectId>
+			<Size>85</Size>
 			<Damage>156</Damage>
 			<Speed>100</Speed>
 			<LifetimeMS>200</LifetimeMS>
@@ -20683,10 +20377,8 @@
 	<Object type="0xD3B9" id="Elder Abyss Idol">
 		<Class>Character</Class>
 		<Enemy />
-		<Texture>
-			<File>drLofiObjBig</File>
-			<Index>0x2c</Index>
-		</Texture>
+		<AnimatedTexture><File>elderMonsters48x48</File><Index>0x00</Index></AnimatedTexture>
+		<Detail>1.786</Detail>
 		<MaxHitPoints>50000</MaxHitPoints>
 		<XpMult>0.35</XpMult>
 		<Size>120</Size>
@@ -20695,14 +20387,14 @@
 		<HitSound>monster/stone_walls_hit</HitSound>
 		<DeathSound>monster/stone_walls_hit</DeathSound>
 		<Projectile id="0">
-			<ObjectId>Idol Wave</ObjectId>
+			<ObjectId>Elder Shot: Idol's Roar</ObjectId>
 			<Speed>30</Speed>
 			<Damage>84</Damage>
 			<LifetimeMS>400</LifetimeMS>
 			<Size>140</Size>
 		</Projectile>
 		<Projectile id="2">
-			<ObjectId>Idol Blast</ObjectId>
+			<ObjectId>Elder Shot: Idol's Wrath</ObjectId>
 			<Speed>50</Speed>
 			<Damage>130</Damage>
 			<LifetimeMS>1600</LifetimeMS>
@@ -20710,7 +20402,7 @@
 			<ConditionEffect duration=".8">Paralyzed</ConditionEffect>
 		</Projectile>
 		<Projectile id="3">
-			<ObjectId>Idol Blast</ObjectId>
+			<ObjectId>Elder Shot: Idol's Wrath</ObjectId>
 			<Speed>60</Speed>
 			<Damage>91</Damage>
 			<LifetimeMS>1600</LifetimeMS>
@@ -20752,10 +20444,8 @@
 		<Class>Character</Class>
 		<Enemy />
 		<DisplayId>Ghost Ship Rat</DisplayId>
-		<AnimatedTexture>
-			<File>drChars8x8rEncounters</File>
-			<Index>34</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters48x48</File><Index>0x45</Index></AnimatedTexture>
+		<Detail>1.6</Detail>
 		<HitSound>monster/bats_hit</HitSound>
 		<DeathSound>monster/flayers_hit</DeathSound>
 		<XpMult>1.0</XpMult>
@@ -20763,7 +20453,7 @@
 		<MaxHitPoints>1300</MaxHitPoints>
 		<Defense>15</Defense>
 		<Projectile id="0">
-			<ObjectId>Rat Tail</ObjectId>
+			<ObjectId>Elder Shot: Rat's Tail</ObjectId>
 			<Speed>45</Speed>
 			<Damage>58</Damage>
 			<LifetimeMS>1500</LifetimeMS>
@@ -20776,15 +20466,11 @@
 		<Class>Character</Class>
 		<Group>GhostShip Group</Group>
 		<Enemy />
-		<AnimatedTexture>
-			<File>drChars8x8rEncounters</File>
-			<Index>33</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters48x48</File><Index>0xbd</Index></AnimatedTexture>
+		<Detail>1.6</Detail>
+		<Restless/>
 		<AltTexture id="1">
-			<AnimatedTexture>
-				<File>drChars8x8rEncounters</File>
-				<Index>33</Index>
-			</AnimatedTexture>
+			<AnimatedTexture><File>elderMonsters48x48</File><Index>0xbd</Index></AnimatedTexture>
 			<Effect particle="SwirlingMist" cooldown="0.2">XMLEffect</Effect>
 		</AltTexture>
 		<NoMiniMap />
@@ -20795,7 +20481,7 @@
 		<HitSound>monster/ghosts_death</HitSound>
 		<DeathSound>monster/flaming_skulls_hit</DeathSound>
 		<Projectile id="0">
-			<ObjectId>Ghost Swipe</ObjectId>
+			<ObjectId>Elder Shot: Drowned Grasp</ObjectId>
 			<Speed>66</Speed>
 			<Damage>65</Damage>
 			<LifetimeMS>1700</LifetimeMS>
@@ -20805,10 +20491,9 @@
 	</Object>
 	<Object type="0xD3BE" id="Elder Violent Spirit">
 		<Class>Character</Class>
-		<AnimatedTexture>
-			<File>drChars8x8rEncounters</File>
-			<Index>36</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x10</Index></AnimatedTexture>
+		<Detail>1.6</Detail>
+		<Restless/>
 		<HitSound>monster/flaming_skulls_hit</HitSound>
 		<DeathSound>monster/beholder_death</DeathSound>
 		<MaxHitPoints>2400</MaxHitPoints>
@@ -20818,10 +20503,10 @@
 		<Z>0.3</Z>
 		<Flying />
 		<Projectile>
-			<ObjectId>Ghostly Arrow</ObjectId>
+			<ObjectId>Elder Shot: Harpoon</ObjectId>
 			<Speed>80</Speed>
 			<Damage>52</Damage>
-			<Size>50</Size>
+			<Size>80</Size>
 			<LifetimeMS>400</LifetimeMS>
 		</Projectile>
 		<XpBonus>2</XpBonus>
@@ -20830,10 +20515,8 @@
 		<Class>Character</Class>
 		<Group>GhostShip Group</Group>
 		<Enemy />
-		<AnimatedTexture>
-			<File>drChars8x8rEncounters</File>
-			<Index>32</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x15</Index></AnimatedTexture>
+		<Detail>1.6</Detail>
     5171081
     <XpMult>1.0</XpMult>
 		<Size>110</Size>
@@ -20844,7 +20527,7 @@
 		<BloodProb>0.5</BloodProb>
 		<BloodColor>0x50d71b</BloodColor>
 		<Projectile id="0">
-			<ObjectId>Zombie Shot</ObjectId>
+			<ObjectId>Elder Shot: Bilge Glob</ObjectId>
 			<Speed>33</Speed>
 			<Damage>65</Damage>
 			<LifetimeMS>1700</LifetimeMS>
@@ -20856,15 +20539,10 @@
 		<Class>Character</Class>
 		<Group>GhostShip Group</Group>
 		<Enemy />
-		<AnimatedTexture>
-			<File>drChars16x16rEncounters</File>
-			<Index>34</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x16</Index></AnimatedTexture>
+		<Detail>1.786</Detail>
 		<AltTexture id="1">
-			<AnimatedTexture>
-				<File>drChars16x16rEncounters</File>
-				<Index>35</Index>
-			</AnimatedTexture>
+			<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x17</Index></AnimatedTexture>
 		</AltTexture>
 		<BloodProb>0.5</BloodProb>
 		<BloodColor>0x50d71b</BloodColor>
@@ -20875,7 +20553,7 @@
 		<HitSound>monster/pirates_hit</HitSound>
 		<DeathSound>monster/undead_hobbits_death</DeathSound>
 		<Projectile id="0">
-			<ObjectId>Zombie Shot</ObjectId>
+			<ObjectId>Elder Shot: Bilge Glob</ObjectId>
 			<Speed>55</Speed>
 			<Damage>86</Damage>
 			<LifetimeMS>1700</LifetimeMS>
@@ -20887,10 +20565,9 @@
 		<Class>Character</Class>
 		<Group>GhostShip Group</Group>
 		<Enemy />
-		<AnimatedTexture>
-			<File>drChars8x8rEncounters</File>
-			<Index>31</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters48x48</File><Index>0xf4</Index></AnimatedTexture>
+		<Detail>1.6</Detail>
+		<Restless/>
 		<XpMult>1.0</XpMult>
 		<Size>110</Size>
 		<MaxHitPoints>3200</MaxHitPoints>
@@ -20899,7 +20576,7 @@
 		<HitSound>monster/cubes_death</HitSound>
 		<DeathSound>monster/dark_elves_death</DeathSound>
 		<Projectile id="0">
-			<ObjectId>Fish Shot</ObjectId>
+			<ObjectId>Elder Shot: Dead Fish Scale</ObjectId>
 			<Speed>40</Speed>
 			<Damage>65</Damage>
 			<LifetimeMS>1300</LifetimeMS>
@@ -20911,10 +20588,9 @@
 		<Class>Character</Class>
 		<Group>GhostShip Group</Group>
 		<Enemy />
-		<AnimatedTexture>
-			<File>drChars16x16rEncounters</File>
-			<Index>33</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters48x48</File><Index>0x44</Index></AnimatedTexture>
+		<Detail>1.786</Detail>
+		<Restless/>
 		<XpMult>1.0</XpMult>
 		<Size>120</Size>
 		<MaxHitPoints>4600</MaxHitPoints>
@@ -20923,14 +20599,14 @@
 		<HitSound>monster/ghosts_death</HitSound>
 		<DeathSound>monster/flaming_skulls_hit</DeathSound>
 		<Projectile id="0">
-			<ObjectId>Roger Blast</ObjectId>
+			<ObjectId>Elder Shot: Jolly Roger</ObjectId>
 			<Speed>65</Speed>
 			<Damage>143</Damage>
 			<LifetimeMS>2000</LifetimeMS>
 			<Size>100</Size>
 		</Projectile>
 		<Projectile id="1">
-			<ObjectId>Skull Bolt</ObjectId>
+			<ObjectId>Elder Shot: Drowned Skull</ObjectId>
 			<Speed>70</Speed>
 			<Damage>65</Damage>
 			<LifetimeMS>1000</LifetimeMS>
@@ -20942,28 +20618,9 @@
 		<Class>Character</Class>
 		<Group>GhostShip Group</Group>
 		<Enemy />
-		<Texture>
-			<File>drLofiObj3</File>
-			<Index>0xbc</Index>
-		</Texture>
-		<Animation prob="1.0" period="0.0">
-			<Frame time="0.2">
-				<RandomTexture>
-					<Texture>
-						<File>drLofiObj3</File>
-						<Index>0xbc</Index>
-					</Texture>
-					<Texture>
-						<File>drLofiObj3</File>
-						<Index>0xbd</Index>
-					</Texture>
-					<Texture>
-						<File>drLofiObj3</File>
-						<Index>0xbe</Index>
-					</Texture>
-				</RandomTexture>
-			</Frame>
-		</Animation>
+		<AnimatedTexture><File>elderMonsters48x48</File><Index>0xc8</Index></AnimatedTexture>
+		<Detail>1.6</Detail>
+		<Restless/>
 		<XpMult>0</XpMult>
 		<Size>90</Size>
 		<ShadowSize>80</ShadowSize>
@@ -20972,10 +20629,10 @@
 		<Z>0.33</Z>
 		<DeathSound>monster/flaming_skulls_hit</DeathSound>
 		<Projectile id="0">
-			<ObjectId>Spirit Bolt</ObjectId>
+			<ObjectId>Elder Shot: Lost Sailor</ObjectId>
 			<Damage>52</Damage>
 			<Speed>35</Speed>
-			<Size>50</Size>
+			<Size>80</Size>
 			<LifetimeMS>600</LifetimeMS>
 		</Projectile>
 		<XpBonus>2</XpBonus>
@@ -20984,10 +20641,9 @@
 		<Group>Lair Bats</Group>
 		<Enemy />
 		<Class>Character</Class>
-		<Texture>
-			<File>drLofiChar8x8</File>
-			<Index>0xce</Index>
-		</Texture>
+		<AnimatedTexture><File>elderMonsters48x48</File><Index>0xa7</Index></AnimatedTexture>
+		<Detail>1.6</Detail>
+		<Restless/>
 		<HitSound>monster/bats_hit</HitSound>
 		<DeathSound>monster/bats_death</DeathSound>
 		<Size>50</Size>
@@ -20995,7 +20651,8 @@
 		<Defense>10</Defense>
 		<Flying />
 		<Projectile id="0">
-			<ObjectId>Blue Magic</ObjectId>
+			<ObjectId>Elder Shot: Will-o'-Wisp</ObjectId>
+			<Size>80</Size>
 			<Damage>65</Damage>
 			<Speed>100</Speed>
 			<LifetimeMS>200</LifetimeMS>
@@ -21006,10 +20663,9 @@
 		<Group>Lair Bats</Group>
 		<Enemy />
 		<Class>Character</Class>
-		<Texture>
-			<File>drLofiChar8x8</File>
-			<Index>0x79</Index>
-		</Texture>
+		<AnimatedTexture><File>elderMonsters48x48</File><Index>0xab</Index></AnimatedTexture>
+		<Detail>1.6</Detail>
+		<Restless/>
 		<HitSound>monster/bats_hit</HitSound>
 		<DeathSound>monster/bats_death</DeathSound>
 		<Size>50</Size>
@@ -21017,7 +20673,8 @@
 		<Defense>40</Defense>
 		<Flying />
 		<Projectile id="0">
-			<ObjectId>Blue Magic</ObjectId>
+			<ObjectId>Elder Shot: Will-o'-Wisp</ObjectId>
+			<Size>80</Size>
 			<Damage>65</Damage>
 			<Speed>100</Speed>
 			<LifetimeMS>200</LifetimeMS>
@@ -21028,10 +20685,9 @@
 		<Group>Lair Spectres</Group>
 		<Enemy />
 		<Class>Character</Class>
-		<Texture>
-			<File>drLofiChar8x8</File>
-			<Index>0x78</Index>
-		</Texture>
+		<AnimatedTexture><File>elderMonsters48x48</File><Index>0xba</Index></AnimatedTexture>
+		<Detail>1.786</Detail>
+		<Restless/>
 		<HitSound>monster/ghosts_hit</HitSound>
 		<DeathSound>monster/ghosts_death</DeathSound>
 		<Size>130</Size>
@@ -21039,7 +20695,8 @@
 		<Defense>10</Defense>
 		<Flying />
 		<Projectile id="0">
-			<ObjectId>Pink Bolt</ObjectId>
+			<ObjectId>Elder Shot: Heart's Blood Bolt</ObjectId>
+			<Size>110</Size>
 			<Damage>182</Damage>
 			<Speed>70</Speed>
 			<LifetimeMS>2000</LifetimeMS>
@@ -21050,17 +20707,16 @@
 		<Group>Lair Ghosts</Group>
 		<Enemy />
 		<Class>Character</Class>
-		<Texture>
-			<File>drLofiChar8x8</File>
-			<Index>0x7a</Index>
-		</Texture>
+		<AnimatedTexture><File>elderMonsters48x48</File><Index>0xaa</Index></AnimatedTexture>
+		<Detail>1.6</Detail>
+		<Restless/>
 		<HitSound>monster/ghosts_hit</HitSound>
 		<DeathSound>monster/ghosts_death</DeathSound>
 		<Size>100</Size>
 		<MaxHitPoints>1400</MaxHitPoints>
 		<Defense>25</Defense>
 		<Projectile id="0">
-			<ObjectId>Blue Arrow</ObjectId>
+			<ObjectId>Elder Shot: Barrow Arrow</ObjectId>
 			<Damage>78</Damage>
 			<Speed>60</Speed>
 			<LifetimeMS>2500</LifetimeMS>
@@ -21072,17 +20728,17 @@
 		<Group>Lair Ghosts</Group>
 		<Enemy />
 		<Class>Character</Class>
-		<Texture>
-			<File>drLofiChar8x8</File>
-			<Index>0x7b</Index>
-		</Texture>
+		<AnimatedTexture><File>elderMonsters48x48</File><Index>0x43</Index></AnimatedTexture>
+		<Detail>1.6</Detail>
+		<Restless/>
 		<HitSound>monster/ghosts_hit</HitSound>
 		<DeathSound>monster/ghosts_death</DeathSound>
 		<Size>100</Size>
 		<MaxHitPoints>800</MaxHitPoints>
 		<Defense>25</Defense>
 		<Projectile id="0">
-			<ObjectId>Blade</ObjectId>
+			<ObjectId>Elder Shot: Rusted Sword</ObjectId>
+			<Size>85</Size>
 			<Damage>46</Damage>
 			<Speed>120</Speed>
 			<LifetimeMS>400</LifetimeMS>
@@ -21093,17 +20749,17 @@
 		<Group>Lair Ghosts</Group>
 		<Enemy />
 		<Class>Character</Class>
-		<Texture>
-			<File>drLofiChar8x8</File>
-			<Index>0x7c</Index>
-		</Texture>
+		<AnimatedTexture><File>elderMonsters48x48</File><Index>0x3f</Index></AnimatedTexture>
+		<Detail>1.6</Detail>
+		<Restless/>
 		<HitSound>monster/ghosts_hit</HitSound>
 		<DeathSound>monster/ghosts_death</DeathSound>
 		<Size>100</Size>
 		<MaxHitPoints>800</MaxHitPoints>
 		<Defense>25</Defense>
 		<Projectile id="0">
-			<ObjectId>Blue Bolt</ObjectId>
+			<ObjectId>Elder Shot: Cold Hand</ObjectId>
+			<Size>85</Size>
 			<Damage>52</Damage>
 			<Speed>50</Speed>
 			<LifetimeMS>3000</LifetimeMS>
@@ -21114,17 +20770,17 @@
 		<Group>Lair Ghosts</Group>
 		<Enemy />
 		<Class>Character</Class>
-		<Texture>
-			<File>drLofiChar8x8</File>
-			<Index>0x7d</Index>
-		</Texture>
+		<AnimatedTexture><File>elderMonsters48x48</File><Index>0x42</Index></AnimatedTexture>
+		<Detail>1.6</Detail>
+		<Restless/>
 		<HitSound>monster/ghosts_hit</HitSound>
 		<DeathSound>monster/ghosts_death</DeathSound>
 		<Size>100</Size>
 		<MaxHitPoints>800</MaxHitPoints>
 		<Defense>25</Defense>
 		<Projectile id="0">
-			<ObjectId>Blade</ObjectId>
+			<ObjectId>Elder Shot: Rusted Sword</ObjectId>
+			<Size>85</Size>
 			<Damage>39</Damage>
 			<Speed>120</Speed>
 			<LifetimeMS>400</LifetimeMS>
@@ -21135,17 +20791,17 @@
 		<Group>Lair Ghosts</Group>
 		<Enemy />
 		<Class>Character</Class>
-		<Texture>
-			<File>drLofiChar8x8</File>
-			<Index>0x7e</Index>
-		</Texture>
+		<AnimatedTexture><File>elderMonsters48x48</File><Index>0xad</Index></AnimatedTexture>
+		<Detail>1.6</Detail>
+		<Restless/>
 		<HitSound>monster/ghosts_hit</HitSound>
 		<DeathSound>monster/ghosts_death</DeathSound>
 		<Size>100</Size>
 		<MaxHitPoints>800</MaxHitPoints>
 		<Defense>25</Defense>
 		<Projectile id="0">
-			<ObjectId>Blade</ObjectId>
+			<ObjectId>Elder Shot: Rusted Sword</ObjectId>
+			<Size>85</Size>
 			<Damage>52</Damage>
 			<Speed>120</Speed>
 			<LifetimeMS>400</LifetimeMS>
@@ -21156,17 +20812,17 @@
 		<Group>Lair Ghosts</Group>
 		<Enemy />
 		<Class>Character</Class>
-		<Texture>
-			<File>drLofiChar8x8</File>
-			<Index>0x7f</Index>
-		</Texture>
+		<AnimatedTexture><File>elderMonsters48x48</File><Index>0xac</Index></AnimatedTexture>
+		<Detail>1.6</Detail>
+		<Restless/>
 		<HitSound>monster/ghosts_hit</HitSound>
 		<DeathSound>monster/ghosts_death</DeathSound>
 		<Size>100</Size>
 		<MaxHitPoints>800</MaxHitPoints>
 		<Defense>25</Defense>
 		<Projectile id="0">
-			<ObjectId>Blade</ObjectId>
+			<ObjectId>Elder Shot: Rusted Sword</ObjectId>
+			<Size>85</Size>
 			<Damage>65</Damage>
 			<Speed>120</Speed>
 			<LifetimeMS>400</LifetimeMS>
@@ -21177,10 +20833,9 @@
 		<Group>Lair Ghosts</Group>
 		<Enemy />
 		<Class>Character</Class>
-		<Texture>
-			<File>drLofiChar8x8</File>
-			<Index>0x7b</Index>
-		</Texture>
+		<AnimatedTexture><File>elderMonsters48x48</File><Index>0x43</Index></AnimatedTexture>
+		<Detail>1.6</Detail>
+		<Restless/>
 		<HitSound>monster/ghosts_hit</HitSound>
 		<DeathSound>monster/ghosts_death</DeathSound>
 		<Size>120</Size>
@@ -21188,7 +20843,8 @@
 		<Defense>30</Defense>
 		<XpMult>0</XpMult>
 		<Projectile id="0">
-			<ObjectId>Blade</ObjectId>
+			<ObjectId>Elder Shot: Rusted Sword</ObjectId>
+			<Size>100</Size>
 			<Damage>46</Damage>
 			<Speed>120</Speed>
 			<LifetimeMS>400</LifetimeMS>
@@ -21199,10 +20855,9 @@
 		<Group>Lair Ghosts</Group>
 		<Enemy />
 		<Class>Character</Class>
-		<Texture>
-			<File>drLofiChar8x8</File>
-			<Index>0x7c</Index>
-		</Texture>
+		<AnimatedTexture><File>elderMonsters48x48</File><Index>0x3f</Index></AnimatedTexture>
+		<Detail>1.6</Detail>
+		<Restless/>
 		<HitSound>monster/ghosts_hit</HitSound>
 		<DeathSound>monster/ghosts_death</DeathSound>
 		<Size>120</Size>
@@ -21210,7 +20865,8 @@
 		<Defense>30</Defense>
 		<XpMult>0</XpMult>
 		<Projectile id="0">
-			<ObjectId>Blue Bolt</ObjectId>
+			<ObjectId>Elder Shot: Cold Hand</ObjectId>
+			<Size>100</Size>
 			<Damage>52</Damage>
 			<Speed>50</Speed>
 			<LifetimeMS>3000</LifetimeMS>
@@ -21221,10 +20877,9 @@
 		<Group>Lair Ghosts</Group>
 		<Enemy />
 		<Class>Character</Class>
-		<Texture>
-			<File>drLofiChar8x8</File>
-			<Index>0x7d</Index>
-		</Texture>
+		<AnimatedTexture><File>elderMonsters48x48</File><Index>0x42</Index></AnimatedTexture>
+		<Detail>1.6</Detail>
+		<Restless/>
 		<HitSound>monster/ghosts_hit</HitSound>
 		<DeathSound>monster/ghosts_death</DeathSound>
 		<Size>120</Size>
@@ -21232,7 +20887,8 @@
 		<Defense>30</Defense>
 		<XpMult>0</XpMult>
 		<Projectile id="0">
-			<ObjectId>Blade</ObjectId>
+			<ObjectId>Elder Shot: Rusted Sword</ObjectId>
+			<Size>100</Size>
 			<Damage>39</Damage>
 			<Speed>120</Speed>
 			<LifetimeMS>400</LifetimeMS>
@@ -21253,7 +20909,7 @@
 		<ShadowSize>0</ShadowSize>
 		<StasisImmune />
 		<Projectile>
-			<ObjectId>Snakepit Dart</ObjectId>
+			<ObjectId>Elder Shot: Fang Dart</ObjectId>
 			<Speed>50</Speed>
 			<Damage>52</Damage>
 			<LifetimeMS>3000</LifetimeMS>
@@ -21266,10 +20922,8 @@
 		<Class>Character</Class>
 		<Enemy />
 		<NoMiniMap />
-		<AnimatedTexture>
-			<File>drChars16x16dEncounters2</File>
-			<Index>39</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters48x48</File><Index>0xf7</Index></AnimatedTexture>
+		<Detail>1.786</Detail>
 		<XpMult>0.0</XpMult>
 		<Size>0</Size>
 		<MaxHitPoints>200</MaxHitPoints>
@@ -21280,16 +20934,15 @@
 		<Group>Ocean Trench</Group>
 		<Enemy />
 		<Class>Character</Class>
-		<AnimatedTexture>
-			<File>drChars8x8dEncounters</File>
-			<Index>19</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters48x48</File><Index>0x54</Index></AnimatedTexture>
+		<Detail>1.786</Detail>
+		<Restless/>
 		<HitSound>monster/slimes_hit</HitSound>
 		<DeathSound>monster/slimes_death</DeathSound>
 		<MaxHitPoints>4000</MaxHitPoints>
 		<Flying />
 		<Projectile id="0">
-			<ObjectId>Ink Blot</ObjectId>
+			<ObjectId>Elder Shot: Ink Cloud</ObjectId>
 			<Speed>10</Speed>
 			<Damage>65</Damage>
 			<Size>100</Size>
@@ -21305,10 +20958,9 @@
 	<Object type="0xD3D3" id="Elder Vampire Bat Swarmer">
 		<Enemy />
 		<Class>Character</Class>
-		<AnimatedTexture>
-			<File>drChars8x8rEncounters</File>
-			<Index>26</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x0f</Index></AnimatedTexture>
+		<Detail>1.6</Detail>
+		<Restless/>
 		<HitSound>monster/bats_hit</HitSound>
 		<DeathSound>monster/bats_death</DeathSound>
 		<MaxHitPoints>250</MaxHitPoints>
@@ -21331,10 +20983,8 @@
 	<Object type="0xD3D4" id="Elder Nosferatu">
 		<Enemy />
 		<Class>Character</Class>
-		<AnimatedTexture>
-			<File>drChars16x16rEncounters</File>
-			<Index>19</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters48x48</File><Index>0xe5</Index></AnimatedTexture>
+		<Detail>1.786</Detail>
 		<HitSound>monster/mummies_death</HitSound>
 		<DeathSound>monster/cyclops_death</DeathSound>
 		<MaxHitPoints>2200</MaxHitPoints>
@@ -21343,7 +20993,7 @@
 		<Size>100</Size>
 		<ShadowSize>60</ShadowSize>
 		<Projectile id="0">
-			<ObjectId>Bone Swipe</ObjectId>
+			<ObjectId>Elder Shot: Bone Swipe Arc</ObjectId>
 			<Damage>104</Damage>
 			<Speed>40</Speed>
 			<Size>100</Size>
@@ -21351,7 +21001,7 @@
 			<ConditionEffect duration="3">Weak</ConditionEffect>
 		</Projectile>
 		<Projectile id="1">
-			<ObjectId>Vampire Magic</ObjectId>
+			<ObjectId>Elder Shot: Blood Drop</ObjectId>
 			<Damage>78</Damage>
 			<Speed>55</Speed>
 			<Size>80</Size>
@@ -21362,10 +21012,8 @@
 	<Object type="0xD3D5" id="Elder Armor Guard">
 		<Enemy />
 		<Class>Character</Class>
-		<AnimatedTexture>
-			<File>drChars16x16rEncounters</File>
-			<Index>20</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters48x48</File><Index>0x0d</Index></AnimatedTexture>
+		<Detail>1.786</Detail>
 		<HitSound>monster/elves_death</HitSound>
 		<DeathSound>monster/golems_death</DeathSound>
 		<MaxHitPoints>1800</MaxHitPoints>
@@ -21374,14 +21022,14 @@
 		<Size>100</Size>
 		<ShadowSize>60</ShadowSize>
 		<Projectile id="0">
-			<ObjectId>ArmorGuard Attack</ObjectId>
+			<ObjectId>Elder Shot: Halberd Sweep</ObjectId>
 			<Damage>117</Damage>
 			<Speed>35</Speed>
 			<Size>100</Size>
 			<LifetimeMS>3400</LifetimeMS>
 		</Projectile>
 		<Projectile id="1">
-			<ObjectId>Rockbomb Spike</ObjectId>
+			<ObjectId>Elder Shot: Gargoyle Shard</ObjectId>
 			<Damage>84</Damage>
 			<Speed>55</Speed>
 			<Size>80</Size>
@@ -21392,10 +21040,9 @@
 	<Object type="0xD3D6" id="Elder RockBomb">
 		<Enemy />
 		<Class>Character</Class>
-		<Texture>
-			<File>drLofiObj2</File>
-			<Index>0x4d</Index>
-		</Texture>
+		<AnimatedTexture><File>elderMonsters48x48</File><Index>0xf2</Index></AnimatedTexture>
+		<Detail>1.6</Detail>
+		<Restless/>
 		<HitSound>monster/stone_walls_hit</HitSound>
 		<DeathSound>monster/stone_walls_death</DeathSound>
 		<MaxHitPoints>800</MaxHitPoints>
@@ -21404,7 +21051,7 @@
 		<Size>80</Size>
 		<ShadowSize>60</ShadowSize>
 		<Projectile id="0">
-			<ObjectId>Rockbomb Spike</ObjectId>
+			<ObjectId>Elder Shot: Gargoyle Shard</ObjectId>
 			<Damage>72</Damage>
 			<Speed>55</Speed>
 			<Size>90</Size>
@@ -21415,10 +21062,8 @@
 	<Object type="0xD3D7" id="Elder Hellhound">
 		<Enemy />
 		<Class>Character</Class>
-		<AnimatedTexture>
-			<File>drChars16x16rEncounters</File>
-			<Index>21</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters48x48</File><Index>0x4f</Index></AnimatedTexture>
+		<Detail>1.786</Detail>
 		<HitSound>monster/abyss_brutes_hit</HitSound>
 		<DeathSound>monster/abyss_brutes_death</DeathSound>
 		<MaxHitPoints>1200</MaxHitPoints>
@@ -21427,7 +21072,7 @@
 		<Size>100</Size>
 		<ShadowSize>60</ShadowSize>
 		<Projectile id="0">
-			<ObjectId>HellHoundAttack</ObjectId>
+			<ObjectId>Elder Shot: Hound's Fire</ObjectId>
 			<Damage>84</Damage>
 			<Speed>80</Speed>
 			<Size>100</Size>
@@ -21439,10 +21084,8 @@
 	<Object type="0xD3D8" id="Elder Lesser Bald Vampire">
 		<Enemy />
 		<Class>Character</Class>
-		<AnimatedTexture>
-			<File>drChars8x8rEncounters</File>
-			<Index>27</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters48x48</File><Index>0xbb</Index></AnimatedTexture>
+		<Detail>1.6</Detail>
 		<HitSound>monster/medusa_hit</HitSound>
 		<DeathSound>monster/undead_dwarves_hit</DeathSound>
 		<MaxHitPoints>800</MaxHitPoints>
@@ -21451,7 +21094,7 @@
 		<Size>100</Size>
 		<ShadowSize>100</ShadowSize>
 		<Projectile id="0">
-			<ObjectId>Vampire Magic Ball</ObjectId>
+			<ObjectId>Elder Shot: Orb of Blood</ObjectId>
 			<Damage>65</Damage>
 			<Speed>55</Speed>
 			<Size>80</Size>
@@ -21462,10 +21105,8 @@
 	<Object type="0xD3D9" id="Elder Coffin">
 		<Enemy />
 		<Class>Character</Class>
-		<Texture>
-			<File>drLofiObjBig</File>
-			<Index>0x22</Index>
-		</Texture>
+		<AnimatedTexture><File>elderMonsters48x48</File><Index>0x2b</Index></AnimatedTexture>
+		<Detail>2</Detail>
 		<HitSound>monster/wooden_walls_hit</HitSound>
 		<DeathSound>monster/stone_walls_death</DeathSound>
 		<MaxHitPoints>40000</MaxHitPoints>
@@ -21477,10 +21118,8 @@
 	<Object type="0xD3DA" id="Elder Lil Feratu">
 		<Enemy />
 		<Class>Character</Class>
-		<AnimatedTexture>
-			<File>drChars8x8rEncounters</File>
-			<Index>28</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters48x48</File><Index>0xbc</Index></AnimatedTexture>
+		<Detail>1.6</Detail>
 		<HitSound>monster/medusa_hit</HitSound>
 		<DeathSound>monster/undead_dwarves_hit</DeathSound>
 		<MaxHitPoints>960</MaxHitPoints>
@@ -21489,7 +21128,7 @@
 		<Size>100</Size>
 		<ShadowSize>100</ShadowSize>
 		<Projectile id="0">
-			<ObjectId>Vampire Magic</ObjectId>
+			<ObjectId>Elder Shot: Blood Drop</ObjectId>
 			<Damage>84</Damage>
 			<Speed>55</Speed>
 			<Size>80</Size>
@@ -21501,10 +21140,8 @@
 		<Group>Scarabs</Group>
 		<Enemy />
 		<Class>Character</Class>
-		<AnimatedTexture>
-			<File>drChars8x8rEncounters</File>
-			<Index>4</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters48x48</File><Index>0xf3</Index></AnimatedTexture>
+		<Detail>1.6</Detail>
 		<HitSound>monster/spiders_hit</HitSound>
 		<DeathSound>monster/spiders_death</DeathSound>
 		<Size>60</Size>
@@ -21512,18 +21149,19 @@
 		<Defense>10</Defense>
 		<XpMult>0.0</XpMult>
 		<Projectile id="0">
-			<ObjectId>Green Magic</ObjectId>
+			<ObjectId>Elder Shot: Canopic Bile</ObjectId>
+			<Size>80</Size>
 			<Damage>65</Damage>
 			<Speed>70</Speed>
 			<LifetimeMS>200</LifetimeMS>
 		</Projectile>
 		<Projectile id="1">
-			<ObjectId>Violet Claw</ObjectId>
+			<ObjectId>Elder Shot: Veteran's Claw</ObjectId>
 			<Damage>26</Damage>
 			<Speed>70</Speed>
 			<LifetimeMS>200</LifetimeMS>
 			<ConditionEffect duration="0.8">Paralyzed</ConditionEffect>
-			<Size>40</Size>
+			<Size>80</Size>
 		</Projectile>
 		<XpBonus>2</XpBonus>
 	</Object>
@@ -21543,7 +21181,8 @@
 			</Texture>
 		</AltTexture>
 		<Projectile>
-			<ObjectId>Hellfire</ObjectId>
+			<ObjectId>Elder Shot: Sun's Wrath</ObjectId>
+			<Size>85</Size>
 			<Speed>100</Speed>
 			<MinDamage>39</MinDamage>
 			<MaxDamage>91</MaxDamage>
@@ -21568,7 +21207,8 @@
 			</Texture>
 		</AltTexture>
 		<Projectile>
-			<ObjectId>Thunderbolt</ObjectId>
+			<ObjectId>Elder Shot: Wrath of Set</ObjectId>
+			<Size>85</Size>
 			<Speed>40</Speed>
 			<MinDamage>13</MinDamage>
 			<MaxDamage>130</MaxDamage>
@@ -21594,7 +21234,8 @@
 			</Texture>
 		</AltTexture>
 		<Projectile>
-			<ObjectId>Ice Spinner</ObjectId>
+			<ObjectId>Elder Shot: Sapphire Ankh</ObjectId>
+			<Size>85</Size>
 			<Speed>80</Speed>
 			<Damage>91</Damage>
 			<LifetimeMS>1400</LifetimeMS>
@@ -21612,22 +21253,20 @@
 		<XpMult>0.1</XpMult>
 		<HitSound>monster/wooden_walls_hit</HitSound>
 		<DeathSound>monster/stone_walls_death</DeathSound>
-		<AnimatedTexture>
-			<File>drChars8x8rEncounters</File>
-			<Index>20</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters48x48</File><Index>0x4a</Index></AnimatedTexture>
+		<Detail>1.6</Detail>
 		<Projectile id="0">
-			<ObjectId>Snake Shot Yellow</ObjectId>
+			<ObjectId>Elder Shot: Amber Fang</ObjectId>
 			<Damage>26</Damage>
 			<Speed>55</Speed>
-			<Size>60</Size>
+			<Size>80</Size>
 			<LifetimeMS>800</LifetimeMS>
 		</Projectile>
 		<Projectile id="1">
-			<ObjectId>Snake Shot Yellow</ObjectId>
+			<ObjectId>Elder Shot: Amber Fang</ObjectId>
 			<Damage>20</Damage>
 			<Speed>45</Speed>
-			<Size>60</Size>
+			<Size>80</Size>
 			<LifetimeMS>800</LifetimeMS>
 		</Projectile>
 		<XpBonus>2</XpBonus>
@@ -21642,36 +21281,9 @@
 		<XpMult>0.0</XpMult>
 		<HitSound>monster/wooden_walls_hit</HitSound>
 		<DeathSound>monster/stone_walls_death</DeathSound>
-		<Texture>
-			<File>drLofiEnvironment3</File>
-			<Index>0x8a</Index>
-		</Texture>
-		<Animation prob="1.0" period="0.0">
-			<Frame time="0.4">
-				<Texture>
-					<File>drLofiEnvironment3</File>
-					<Index>0x2f</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.2">
-				<Texture>
-					<File>drLofiEnvironment3</File>
-					<Index>0x36</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.2">
-				<Texture>
-					<File>drLofiEnvironment3</File>
-					<Index>0x37</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.2">
-				<Texture>
-					<File>drLofiEnvironment3</File>
-					<Index>0x36</Index>
-				</Texture>
-			</Frame>
-		</Animation>
+		<AnimatedTexture><File>elderMonsters48x48</File><Index>0x49</Index></AnimatedTexture>
+		<Detail>1.6</Detail>
+		<Restless/>
 		<XpBonus>2</XpBonus>
 	</Object>
 	<Object type="0xD3E1" id="Elder Great Coil Snake">
@@ -21687,19 +21299,17 @@
 		<XpMult>3.0</XpMult>
 		<HitSound>monster/wooden_walls_hit</HitSound>
 		<DeathSound>monster/stone_walls_death</DeathSound>
-		<AnimatedTexture>
-			<File>drChars16x16rEncounters</File>
-			<Index>15</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters48x48</File><Index>0x48</Index></AnimatedTexture>
+		<Detail>1.786</Detail>
 		<Projectile id="0">
-			<ObjectId>Snake Shot</ObjectId>
+			<ObjectId>Elder Shot: Emerald Fang</ObjectId>
 			<Damage>65</Damage>
 			<Speed>65</Speed>
 			<Size>100</Size>
 			<LifetimeMS>16000</LifetimeMS>
 		</Projectile>
 		<Projectile id="1">
-			<ObjectId>Ghost Shot</ObjectId>
+			<ObjectId>Elder Shot: Ancestor's Shade</ObjectId>
 			<Damage>52</Damage>
 			<Speed>45</Speed>
 			<Size>90</Size>

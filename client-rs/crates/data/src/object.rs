@@ -115,6 +115,46 @@ pub struct Trail {
     pub life: i32,
 }
 
+impl Trail {
+    fn of(xml: &Element) -> Option<Trail> {
+        xml.child("ParticleTrail").map(|t| {
+            let color = crate::xml::as3_int(t.text.trim()) as u32 & 0xFF_FFFF;
+            Trail {
+                color: if color == 0 { 0xFF00FF } else { color },
+                intensity: t.attr_number("intensity", 1.0).clamp(0.05, 4.0),
+                life: t.attr_int("lifetimeMS", 600).clamp(50, 3000),
+            }
+        })
+    }
+}
+
+/// What a shot's look is besides its picture (the Elder dungeons' shots: tools/elder/shots.py).
+#[derive(Debug, Clone, Copy, PartialEq, Default)]
+pub struct ShotLook {
+    /// `<Body w="32" back="8"/>`: only so many pixels of its picture's width are the shot, the rest
+    /// its wake, so its `Size` is measured by them; and the shot's middle, where it hits, is
+    /// `back` pixels ahead of the picture's.
+    pub body: Option<(i32, i32)>,
+    /// `<Glow size="1.2" strength="0.4">0xff8030</Glow>`: the light it throws on the floor under it:
+    /// its colour, how wide next to the shot's body and how strong.
+    pub glow: Option<(u32, f32, f32)>,
+    /// `<ParticleTrail>` on the look: the sparks every such shot leaves, whoever fires it.
+    pub trail: Option<Trail>,
+}
+
+impl ShotLook {
+    fn of(xml: &Element) -> ShotLook {
+        ShotLook {
+            body: xml.child("Body").map(|b| (b.attr_int("w", 32).clamp(1, 256), b.attr_int("back", 0).clamp(-128, 128))),
+            glow: xml.child("Glow").map(|g| {
+                let color = crate::xml::as3_int(g.text.trim()) as u32 & 0xFF_FFFF;
+                (color, g.attr_number("size", 1.0).clamp(0.1, 6.0) as f32, g.attr_number("strength", 0.4).clamp(0.0, 1.0) as f32)
+            }),
+            trail: Trail::of(xml),
+        }
+    }
+}
+
 impl ProjectileDesc {
     /// How far along its path it is `elapsed` ms after it was fired, at `speed_mul` times its speed
     /// (`ProjectileDesc.Distance` on the server).
@@ -164,15 +204,79 @@ impl ProjectileDesc {
             acceleration_delay: xml.number("AccelerationDelay", 0.0),
             speed_clamp: xml.number("SpeedClamp", 0.0),
             harmless: xml.has("Harmless"),
-            trail: xml.child("ParticleTrail").map(|t| {
-                let color = crate::xml::as3_int(t.text.trim()) as u32 & 0xFF_FFFF;
-                Trail {
-                    color: if color == 0 { 0xFF00FF } else { color },
-                    intensity: t.attr_number("intensity", 1.0).clamp(0.05, 4.0),
-                    life: t.attr_int("lifetimeMS", 600).clamp(50, 3000),
-                }
-            }),
+            trail: Trail::of(xml),
         }
+    }
+}
+
+/// How an object's 3D model looks (the Nexus's scenery, tools/nexus_garden/scenery3d.py). Copies of
+/// one object differ by where they stand (`pick`), so a grove isn't one tree over and over and
+/// each looks the same every time.
+#[derive(Debug, Clone, PartialEq)]
+pub struct ModelLook {
+    /// `<Model>` and any more of them: one is picked for each copy.
+    pub models: Vec<String>,
+    /// `<ModelTexture>`s: the model's own, the object's `<Texture>` being its sprite (the wiki's
+    /// picture of it). One is picked for each copy, or with `times` they're shown in turn. None:
+    /// the object's `<Texture>` is the model's.
+    pub textures: Vec<TextureData>,
+    /// `<ModelTexture time="0.5">`: how long each is shown, in ms.
+    pub times: Vec<i32>,
+    /// `<ModelTurns>`: how many ways round a copy may stand, one if not said.
+    pub turns: u32,
+    /// `<ModelContrast>`: how much of the light on it comes from one side.
+    pub contrast: f64,
+    /// `<ModelShadow>`: how dark its shadow on the ground is.
+    pub shadow: f32,
+    /// `<ModelDepthSort/>`: its faces drawn back to front for the view, not lowest first.
+    pub depth_sort: bool,
+}
+
+impl ModelLook {
+    fn from_xml(xml: &Element) -> Self {
+        let textures: Vec<&Element> = xml.children_named("ModelTexture").collect();
+        let times: Vec<i32> = textures.iter().filter_map(|t| t.attr("time")?.parse::<f64>().ok()).map(|s| (s * 1000.0).max(1.0) as i32).collect();
+        ModelLook {
+            models: xml.children_named("Model").map(|m| m.text.trim().to_owned()).collect(),
+            times: if times.len() == textures.len() { times } else { Vec::new() },
+            textures: textures.into_iter().map(TextureData::image).collect(),
+            turns: xml.int("ModelTurns", 1).max(1) as u32,
+            contrast: xml.number("ModelContrast", 0.25),
+            shadow: xml.number("ModelShadow", 0.0) as f32,
+            depth_sort: xml.has("ModelDepthSort"),
+        }
+    }
+
+    /// A number for the copy standing at (x, y), the same every time: what's picked for it.
+    pub fn pick(x: f64, y: f64) -> u32 {
+        let h = (x.floor() as i32 as u32).wrapping_mul(0x9E37_79B1) ^ (y.floor() as i32 as u32).wrapping_mul(0x85EB_CA77);
+        let h = (h ^ (h >> 15)).wrapping_mul(0x2C1B_3C6D);
+        h ^ (h >> 13)
+    }
+
+    /// The model of the copy at (x, y).
+    pub fn model(&self, pick: u32) -> Option<&str> {
+        self.models.get(pick as usize % self.models.len().max(1)).map(String::as_str)
+    }
+
+    /// How far round it's turned, in degrees, over the object's own `<Rotation>`.
+    pub fn turn(&self, pick: u32) -> f64 {
+        ((pick >> 8) % self.turns) as f64 * 360.0 / self.turns as f64
+    }
+
+    /// Its own texture at `time` (ms), if it has one.
+    pub fn texture(&self, pick: u32, time: i32) -> Option<&TextureData> {
+        if self.times.is_empty() {
+            return self.textures.get((pick >> 16) as usize % self.textures.len().max(1));
+        }
+        // (each copy at its own point of the round, so a row of lanterns doesn't blink as one)
+        let round: i32 = self.times.iter().sum();
+        let mut at = time.wrapping_add((pick % 60_000) as i32).rem_euclid(round);
+        let shown = self.times.iter().position(|&t| {
+            at -= t;
+            at < 0
+        });
+        self.textures.get(shown?)
     }
 }
 
@@ -190,6 +294,8 @@ pub struct ObjectDesc {
     pub wall_base: Option<TextureData>,
     /// `<Model>`: the name of a 3D model.
     pub model: Option<String>,
+    /// How that model is dressed, turned and lit (`ModelLook`).
+    pub model_look: ModelLook,
     pub shadow_size: i32,
     pub player: bool,
     pub enemy: bool,
@@ -211,6 +317,21 @@ pub struct ObjectDesc {
     pub color: Option<u32>,
     pub show_name: bool,
     pub dont_face_attacks: bool,
+    /// `<Restless/>`: it goes through its walking frames where it stands too, slowly (the upper
+    /// Crucible's champions, whose cloaks and lightning never hold still; a lit storm rod).
+    pub restless: bool,
+    /// `<Detail>`: its pictures are this many times finer than its size counts on, and drawn as many
+    /// times smaller, so its `Size` (which its fight may set) stays what it was with old, coarser
+    /// pictures (the Elder bosses': tools/elder/looks.py).
+    pub detail: f32,
+    /// `<Heading/>`: seen from above, its art pointing right, and drawn turned the way it's going, a
+    /// little off the ground (Ouroveth, the Crucible's serpent, and every length of him): for its
+    /// looks up to this `AltTexture`; past it, it stands as others do.
+    pub heading: Option<i32>,
+    /// `<Afterimage>`: a shot's look leaves this many copies of itself fading behind it in flight.
+    pub afterimages: i32,
+    /// A shot's look, besides its picture.
+    pub shot: ShotLook,
     pub dont_face_movement: bool,
     pub min_size: i32,
     pub max_size: i32,
@@ -382,6 +503,7 @@ impl ObjectDesc {
             top: xml.child("Top").map(TextureData::from_xml),
             wall_base: xml.child("WallBase").map(TextureData::from_xml),
             model: xml.text_of("Model").map(str::to_owned),
+            model_look: ModelLook::from_xml(xml),
             shadow_size: xml.int("ShadowSize", 100),
             player: xml.has("Player"),
             enemy: xml.has("Enemy"),
@@ -399,6 +521,11 @@ impl ObjectDesc {
             color: xml.child("Color").map(|c| crate::xml::as3_int(&c.text) as u32),
             show_name: xml.has("ShowName"),
             dont_face_attacks: xml.has("DontFaceAttacks"),
+            restless: xml.has("Restless"),
+            detail: xml.number("Detail", 1.0).max(0.1) as f32,
+            heading: xml.child("Heading").map(|h| crate::xml::as3_int(&h.text)),
+            afterimages: xml.int("Afterimage", 0).clamp(0, 6),
+            shot: ShotLook::of(xml),
             dont_face_movement: xml.has("DontFaceMovement"),
             min_size,
             max_size,
@@ -427,5 +554,50 @@ pub(crate) fn display_name(display_id: Option<&str>, id: Option<&str>) -> String
     match display_id {
         Some(d) if !(d.starts_with('{') && d.ends_with('}')) => d.to_owned(),
         _ => id.or(display_id).unwrap_or("").to_owned(),
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn copies_of_a_model_differ_by_where_they_stand() {
+        let look = |s: &str| {
+            let doc = roxmltree::Document::parse(s).unwrap();
+            ModelLook::from_xml(&Element::from_node(doc.root_element()))
+        };
+        let tree = look(r#"<Object><Model>A</Model><Model>B</Model><ModelTurns>8</ModelTurns><ModelDepthSort/>
+            <ModelTexture><File>f</File><Index>0x01</Index></ModelTexture><ModelTexture><File>f</File><Index>0x02</Index></ModelTexture></Object>"#);
+        let picks: Vec<u32> = (0..400).map(|k| ModelLook::pick((k % 20) as f64 + 0.5, (k / 20) as f64 + 0.5)).collect();
+        // the same place, the same look; and every look there is turns up among 400 of them
+        assert_eq!(ModelLook::pick(3.5, 7.5), ModelLook::pick(3.2, 7.9));
+        let count = |f: &dyn Fn(u32) -> String| picks.iter().map(|&p| f(p)).collect::<std::collections::HashSet<_>>().len();
+        assert_eq!(count(&|p| tree.model(p).unwrap().to_owned()), 2);
+        assert_eq!(count(&|p| tree.turn(p).to_string()), 8);
+        assert_eq!(count(&|p| format!("{:?}", tree.texture(p, 0))), 2);
+        // shown in turn, each for its time
+        let lamp = look(r#"<Object><Model>L</Model><ModelTexture time="0.6"><File>f</File><Index>1</Index></ModelTexture>
+            <ModelTexture time="0.2"><File>f</File><Index>2</Index></ModelTexture></Object>"#);
+        assert_eq!((lamp.times.clone(), lamp.turn(77)), (vec![600, 200], 0.0));
+        let lit = (0..800).filter(|&t| lamp.texture(5, t) == Some(&lamp.textures[0])).count();
+        assert_eq!(lit, 600);
+        // a building as before: one model, its own texture, no turning
+        let house = look("<Object><Model>NG House</Model><ModelContrast>0.5</ModelContrast></Object>");
+        assert_eq!((house.model(9), house.turn(9), house.contrast, house.depth_sort), (Some("NG House"), 0.0, 0.5, false));
+        assert!(house.texture(9, 0).is_none());
+    }
+
+    #[test]
+    fn a_shot_look_has_a_body_and_a_glow() {
+        let look = |s: &str| {
+            let doc = roxmltree::Document::parse(s).unwrap();
+            ShotLook::of(&Element::from_node(doc.root_element()))
+        };
+        let all = look(r#"<Object><Body w="32" back="8"/><Glow size="1.1" strength="0.5">0xFF8000</Glow><ParticleTrail intensity="0.2" lifetimeMS="300">0x00FF00</ParticleTrail></Object>"#);
+        assert_eq!((all.body, all.glow), (Some((32, 8)), Some((0xFF8000, 1.1, 0.5))));
+        assert!(all.trail.is_some());
+        let plain = look("<Object/>");
+        assert!(plain.body.is_none() && plain.glow.is_none() && plain.trail.is_none());
     }
 }

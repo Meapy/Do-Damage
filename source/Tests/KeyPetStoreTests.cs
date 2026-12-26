@@ -127,6 +127,10 @@ namespace Tests
             KeyPetKind? Of(string id) => KeyPetStore.KindOf(data.Items[data.IdToObjectType[id]]);
             foreach (var key in new[] { "Elder Tomb Key", "Elder Lost Halls Key", "Ancient Ruins Key", "Shatters Enchanted Key" })
                 Assert.Equal(KeyPetKind.Key, Of(key));
+            // and what unlocks the way to a dungeon
+            foreach (var unlock in new[] { "Vial of Pure Darkness", "Hash Cellar Incantation", "Doomed Cellar Incantation",
+                "Oryx Sanctuary Key", "Wine Cellar Incantation", "Wine Cellar Key", "Sword Rune", "Shield Rune", "Helmet Rune" })
+                Assert.Equal(KeyPetKind.Key, Of(unlock));
             foreach (var pet in new[] { "Grey Cat Generator", "Lil' Vesper Generator", "Lantern Wisp Generator", "Kitsune Spirit Generator" })
                 Assert.Equal(KeyPetKind.Pet, Of(pet));
             // staff's permanent keys, piles of snowballs, summons, skins and potions

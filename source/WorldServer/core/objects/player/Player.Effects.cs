@@ -63,6 +63,9 @@ namespace WorldServer.core.objects
                     RemoveCondition(ConditionEffectIndex.NinjaSpeedy);
             }
 
+            // Nocthul's Brush paints where they run (Player.CruciblePowers.cs)
+            BrushPaint(ref time);
+
             if (HasConditionEffect(ConditionEffectIndex.ManaDeplete))
             {
                 var abil = Inventory[1];

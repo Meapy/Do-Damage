@@ -1172,6 +1172,10 @@ def main():
             f.write(xml)
         # the party buffs reach further (tools/rework_buff_auras.py)
         rework_buff_auras.rework_file(path)
+    # the raised bosses' own looks and shots (tools/elder)
+    from elder import looks, shots
+    looks.apply(("Resurrection.xml",))
+    shots.apply(("Resurrection.xml",))
     with open(CONFIG, "w", encoding="utf-8", newline="\n") as f:
         json.dump(cfg, f, indent=1)
         f.write("\n")

@@ -90,7 +90,7 @@ NEXUS_PLACES = [
     ("The Chronicler", "The Chronicler", "The daily login reward and your achievements.", "quests.html#the-daily-reward"),
     ("NG Guild Register", "Guild Register", "Make a guild or leave yours. The Guild Hall beside it leads to your guild's hall.", "guilds.html"),
     ("Battle Arena Portal", "Arena", "Waves of bosses that get harder until everyone has fallen.", "arena.html"),
-    ("Crucible Portal", "The Crucible", "Five floors, five champions, one climb a day.", "arena.html#the-crucible"),
+    ("Crucible Portal", "The Crucible", "A tower of champions, one on each floor. One climb a day.", "arena.html#the-crucible"),
     ("The Warcaller", "The Warcaller", "The whole server's weekly community goals.", "quests.html#community-goals"),
     ("The Wayfarer", "The Wayfarer", "The Realm Pass: a new season of rewards every month.", "realm-pass.html"),
     ("The Pen Keeper", "The Pen Keeper", "Feed your pet to level it up, and grow it.", "pets.html"),

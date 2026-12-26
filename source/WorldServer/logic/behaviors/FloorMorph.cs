@@ -34,7 +34,9 @@ namespace WorldServer.logic.behaviors
 
         private readonly World _world;
         private readonly Position _c;
-        private readonly int _reach, _spreadMs, _warnMs, _damage, _beatMs;
+        private readonly int _reach, _damage, _beatMs, _spread0, _warn0;
+        // how long the form it's changing to takes to come in: nothing, for one that's there at once
+        private int _spreadMs, _warnMs;
         private readonly bool _moveFoes;
         private readonly LayoutOf _layout;
         private readonly Func<string, bool> _moves;
@@ -59,8 +61,8 @@ namespace WorldServer.logic.behaviors
             _reach = reach;
             _layout = layout;
             _moves = moves;
-            _spreadMs = spreadMs;
-            _warnMs = warnMs;
+            _spreadMs = _spread0 = spreadMs;
+            _warnMs = _warn0 = warnMs;
             _damage = damage;
             _moveFoes = moveFoes;
             _beatMs = Math.Max(beatMs, warnMs + 500);
@@ -102,7 +104,10 @@ namespace WorldServer.logic.behaviors
             var sky = Ground("Empty");
             if (form != _form)
             {
-                // a new form: the change spreads out from the middle
+                // a new form: the change spreads out from the middle, or is there at once (behind
+                // Ouroveth's shut jaws)
+                var once = AtOnce(_form) || AtOnce(form);
+                (_spreadMs, _warnMs) = once ? (0, 0) : (_spread0, _warn0);
                 _form = form;
                 _began = _now;
                 foreach (var key in _map0.Keys)
@@ -133,6 +138,47 @@ namespace WorldServer.logic.behaviors
             }
             Apply(time, sky, host);
         }
+
+        // the forms nobody sees come or go: the climbers are swallowed into this one, and spat out
+        internal static bool AtOnce(string form) => form == "gullet";
+
+        // some of the floor as it is now gone to the sky for a while (Ouroveth's bites, Wyrmcoil.cs),
+        // cracking for `warnMs` first, and back `inMs` from now as the form has it. A new form brings
+        // it all back.
+        public void Cut(IEnumerable<(int, int)> squares, int warnMs)
+        {
+            var sky = Ground("Empty");
+            foreach (var q in squares)
+                if (_shown.ContainsKey(q))
+                    Schedule(q, sky, 0, false, _now + warnMs, _now, sky);
+        }
+
+        public void Mend(IEnumerable<(int, int)> squares, int inMs)
+        {
+            var sky = Ground("Empty");
+            foreach (var q in squares)
+                if (_shown.ContainsKey(q))
+                {
+                    var (g, o, decor) = Target(q);
+                    Schedule(q, g, o, decor, _now + inMs, _now, sky);
+                }
+        }
+
+        // the squares of the form there is ground on, and that aren't only to be seen: cut ones too
+        public IReadOnlyCollection<(int X, int Y)> Squares
+        {
+            get
+            {
+                if (_squares.Of != _form || _squares.All == null)
+                {
+                    var sky = Ground("Empty");
+                    _squares = (_form, _map0.Keys.Where(q => Target(q) is var (g, _, decor) && g != sky && g != 0 && !decor).ToHashSet());
+                }
+                return _squares.All;
+            }
+        }
+
+        private (string Of, HashSet<(int X, int Y)> All) _squares;
 
         private Dictionary<(int, int), ArenaForms.Look> Layout(int ms)
         {

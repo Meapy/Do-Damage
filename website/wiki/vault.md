@@ -23,7 +23,8 @@ vault chest is **safe when a character dies**, so keep your best things here.
   key and {{v:keypet_base}} of each pet to start. Holding 1 more of every key, or of every pet, costs
   {{v:keypet_fame}} fame or {{v:keypet_gold}} gold, and the two are upgraded separately. The fame price
   doubles after every {{v:unlock_doubles}} bought with fame; the gold price stays. Pets keep their
-  level in there. Take a key or a pet out to use it.
+  level in there. What unlocks the way to a dungeon counts as a key: the Vial of Pure Darkness, Oryx's
+  incantations and the Sword, Shield and Helmet Runes. Take a key or a pet out to use it.
 - **The Collection** is a golden trophy showing every piece of gear in the game, lit up once your
   account has had it.
 - **A Training Dummy** tells you your damage a second when you shoot it.

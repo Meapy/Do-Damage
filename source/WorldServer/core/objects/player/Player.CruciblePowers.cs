@@ -1,4 +1,6 @@
 using System;
+using System.Collections.Generic;
+using System.Linq;
 using Shared.resources;
 using WorldServer.core.net.datas;
 using WorldServer.core.structures;
@@ -10,7 +12,9 @@ namespace WorldServer.core.objects
 {
     // The Crucible's white bags (tools/build_crucible.py, WHITES; 1% each from its champion):
     // Ferrogrim's Bastion Turret (Mechanic), Nerissa's Tidepearl (Druid), Pyrrhax's Meteor Mortar
-    // (Pirate), Chronarch's Coat of Stolen Hours (Blademaster) and Vaelith's Final Aria (Bard).
+    // (Pirate), Chronarch's Coat of Stolen Hours (Blademaster), Vaelith's Final Aria (Bard),
+    // Tavrex's Conductor (Sorcerer), Nocthul's Brush (Ninja), Ouroveth's Fang (Summoner)
+    // and Mirabel's Marked Deck (Trickster).
     // What each does beyond its numbers, by its <RelicPower>: CrucibleAbility runs when the ability
     // is used (the turret is a Mechanic's turret, Player.Turrets.cs, slamming as Turret.Slam). The numbers here
     // are the ones their tooltips give: change both together.
@@ -65,6 +69,318 @@ namespace WorldServer.core.objects
         private const float HoursRadius = 6;
         private const uint HoursColor = 0xFF4AF0FF;
 
+        // Tavrex's Conductor (Sorcerer): a cast with no rod standing plants one where it's aimed
+        // (ConductorRange at most) for ConductorMs; each cast while it stands also bursts from it,
+        // ConductorDamage to the enemies within ConductorRadius, the third its last, ConductorLast and
+        // a moment's paralysis (its tooltip, build_crucible.py's WHITES, says the same)
+        private const float ConductorRange = 8, ConductorRadius = 5;
+        private const int ConductorMs = 6000, ConductorBursts = 3, ConductorDamage = 420, ConductorLast = 900, ConductorStunMs = 1000;
+        private Position _conductor;
+        private World _conductorWorld;
+        private long _conductorUntil;
+        private int _conductorLeft;
+
+        private void Conductor(Position aimed, ref TickTime time)
+        {
+            if (_conductorWorld != World || _conductorLeft <= 0 || time.TotalElapsedMs >= _conductorUntil)
+            {
+                _conductor = ClampAbilityTarget(aimed, ConductorRange);
+                _conductorWorld = World;
+                _conductorUntil = time.TotalElapsedMs + ConductorMs;
+                _conductorLeft = ConductorBursts;
+                Stormspire.Fx(World, Stormspire.Planted, _conductor, 1, Id, ConductorMs, Stormspire.Gold);
+                return;
+            }
+            var last = --_conductorLeft == 0;
+            Stormspire.Fx(World, Stormspire.Burst, _conductor, ConductorRadius, Id, color: Stormspire.Gold);
+            foreach (var e in EnemiesNear(_conductor.X, _conductor.Y, ConductorRadius))
+            {
+                RelicDamage(e, last ? ConductorLast : ConductorDamage, ref time, false);
+                if (last)
+                    e.ApplyConditionEffect(ConditionEffectIndex.Paralyzed, ConductorStunMs);
+            }
+            if (last)
+                Stormspire.Fx(World, Stormspire.Planted, _conductor, 1, Id, 1, Stormspire.Gold); // gone
+        }
+
+        // Nocthul's Brush (Ninja): while it's held (NinjaSpeedy) the ninja paints where they run, a
+        // dab every BrushGap tiles at most BrushDabs of them, each wet for BrushMs: every BrushEveryMs
+        // the enemies within BrushRadius of any take BrushDamage, and allies on it are Speedy. Let go,
+        // it throws its star (its tooltip, build_crucible.py's WHITES, says the same)
+        private const float BrushRadius = 1.4f, BrushGap = 1.1f;
+        private const int BrushMs = 3000, BrushEveryMs = 500, BrushDamage = 130, BrushDabs = 24, BrushSpeedyMs = 1000;
+        private readonly System.Collections.Generic.List<(Position At, long Until)> _brush = new();
+        private World _brushWorld;
+        private long _brushTick;
+
+        private void BrushPaint(ref TickTime time)
+        {
+            var now = time.TotalElapsedMs;
+            if (_brushWorld != World)
+            {
+                _brush.Clear();
+                _brushWorld = World;
+            }
+            if (HasConditionEffect(ConditionEffectIndex.NinjaSpeedy) && Inventory[1]?.RelicPower == "Brush"
+                && (_brush.Count == 0 || this.DistTo(_brush[^1].At.X, _brush[^1].At.Y) >= BrushGap))
+            {
+                if (_brush.Count >= BrushDabs)
+                    _brush.RemoveAt(0);
+                var at = new Position(X, Y);
+                _brush.Add((at, now + BrushMs));
+                Gallery.Fx(World, Gallery.Trail, at, BrushRadius, Id, BrushMs, Gallery.Glow);
+            }
+            if (_brush.Count == 0)
+                return;
+            _brush.RemoveAll(b => now >= b.Until);
+            if (now < _brushTick)
+                return;
+            _brushTick = now + BrushEveryMs;
+            var struck = new System.Collections.Generic.HashSet<Enemy>();
+            foreach (var (at, _) in _brush)
+            {
+                foreach (var e in EnemiesNear(at.X, at.Y, BrushRadius))
+                    struck.Add(e);
+                foreach (var p in World.Players.Values)
+                    if (!p.Dead && p.DistTo(at.X, at.Y) <= BrushRadius)
+                        p.ApplyConditionEffect(ConditionEffectIndex.Speedy, BrushSpeedyMs);
+            }
+            foreach (var e in struck)
+                RelicDamage(e, BrushDamage, ref time, false);
+        }
+
+        // The First Climber's Band (a ring for anyone): in a fight, every ClimbMs nothing hurts its
+        // wearer is a step up, ClimbSteps at most; each adds ClimbEach percent to their weapon's hits.
+        // A blow costs ClimbSlips of them. On the last step they're Speedy, and every ClimbDawn hits
+        // the sun comes down on what they struck: ClimbBurst within ClimbReach (its tooltip,
+        // build_crucible.py's WHITES, says the same). Out of combat they're back at the foot
+        private const int ClimbMs = 3000, ClimbSteps = 10, ClimbSlips = 4, ClimbDawn = 12, ClimbBurst = 900, ClimbShownMs = 5000;
+        private const double ClimbEach = 0.025;
+        private const float ClimbReach = 2.5f;
+        private int _climb, _climbHits;
+        private long _climbAt, _climbShown;
+
+        internal static int ClimbAfter(int steps) => Math.Max(0, steps - ClimbSlips);
+
+        private void ClimbTick()
+        {
+            if (Power(3) != "FirstClimb" || OutOfCombat || Health <= 0)
+            {
+                if (_climb > 0)
+                    ClimbTo(0);
+                _climbAt = Now + ClimbMs;
+                return;
+            }
+            if (_climb < ClimbSteps && Now >= _climbAt)
+            {
+                _climbAt = Now + ClimbMs;
+                ClimbTo(_climb + 1);
+            }
+            else if (_climb > 0 && Now >= _climbShown)
+                ClimbTo(_climb);
+            if (_climb == ClimbSteps && !HasConditionEffect(ConditionEffectIndex.Speedy))
+                ApplyConditionEffect(ConditionEffectIndex.Speedy, 1000);
+        }
+
+        // hurt by anything
+        private void ClimbSlip()
+        {
+            if (Power(3) != "FirstClimb")
+                return;
+            _climbAt = Now + ClimbMs;
+            if (_climb > 0)
+                ClimbTo(ClimbAfter(_climb));
+        }
+
+        private void ClimbTo(int steps)
+        {
+            var up = steps > _climb;
+            _climb = steps;
+            _climbShown = Now + ClimbShownMs - 600;
+            Summit.Fx(World, Summit.Steps, Here, up && steps == ClimbSteps ? 1 : 0, Id, steps == 0 ? 0 : ClimbShownMs, Summit.Gold, steps);
+        }
+
+        // their weapon struck `enemy` for `dmg`
+        private void ClimbHit(Enemy enemy, int dmg, ref TickTime time)
+        {
+            if (_climb == 0 || Power(3) != "FirstClimb")
+                return;
+            RelicDamage(enemy, Math.Max(1, (int)(dmg * ClimbEach * _climb)), ref time, true);
+            if (_climb < ClimbSteps || ++_climbHits < ClimbDawn)
+                return;
+            _climbHits = 0;
+            var at = PosOf(enemy);
+            Summit.Fx(World, Summit.Noon, at, ClimbReach, Id, 0, Summit.Gold);
+            foreach (var e in EnemiesNear(at.X, at.Y, ClimbReach))
+                RelicDamage(e, ClimbBurst, ref time, false);
+        }
+
+        // Ouroveth's Fang (Summoner): the first cast calls its wyrmling, a head and a tail that
+        // hunt for WyrmlingMs (its behaviours in BehaviorDb.CrucibleUpper.cs); each after sends it
+        // diving where it's aimed, WyrmlingReach tiles at most: WyrmlingBite within WyrmlingMaw, its
+        // time from the start again. Every bite that lands and every enemy that dies within
+        // WyrmlingSmell of it makes it a length longer, WyrmlingMost at most, each WyrmlingGrowth
+        // percent to its damage (its tooltip, build_crucible.py's WHITES, says the same)
+        public const string WyrmlingHead = "Wyrmling Summon", WyrmlingCoil = "Wyrmling Coil", WyrmlingTail = "Wyrmling Tail";
+        private const int WyrmlingMs = 30000, WyrmlingBite = 700, WyrmlingMost = 6, WyrmlingGrowth = 15, WyrmlingDiveMs = 320;
+        private const float WyrmlingReach = 9, WyrmlingMaw = 2.5f, WyrmlingSmell = 12;
+        private Entity _wyrmling;
+        private readonly System.Collections.Generic.List<Entity> _wyrmlingBody = new();
+        private int _wyrmlingBase, _wyrmlingLife;
+
+        private bool WyrmlingOut => _wyrmling is { Dead: false } w && w.World != null && w.World == World;
+
+        private void Wyrmling(Position pos, Item item)
+        {
+            if (!WyrmlingOut)
+            {
+                _wyrmlingBody.Clear();
+                _summons.RemoveAll(s => s.Dead || s.World != World);
+                var at = new Position(X, Y);
+                _wyrmling = SpawnAlly(WyrmlingHead, at, 0);
+                if (_wyrmling == null)
+                    return;
+                _wyrmlingBase = _wyrmling.AllyDamagePercent = WisAllyPercent(RealmAllyPercent(item));
+                _summons.Add(_wyrmling);
+                if (WyrmlingLength(WyrmlingTail, _wyrmling) is { } tail)
+                    _wyrmlingBody.Add(tail);
+                WyrmlingGrow();
+                WyrmlingStays();
+                return;
+            }
+            var to = ClampAbilityTarget(pos, WyrmlingReach);
+            var head = _wyrmling;
+            WyrmlingStays();
+            Strike.Glide(head, to, WyrmlingDiveMs, () => { });
+            After(WyrmlingDiveMs, (w, t) =>
+            {
+                if (!WyrmlingOut || _wyrmling != head)
+                    return;
+                Gallery.Fx(World, Serpent.Bite, to, WyrmlingMaw, Id, (int)(System.Math.Atan2(to.Y - Y, to.X - X) * 1000), Serpent.Glow, Serpent.Look);
+                var bit = false;
+                foreach (var e in EnemiesNear(to.X, to.Y, WyrmlingMaw))
+                {
+                    RelicDamage(e, head.AllyDamage(WyrmlingBite), ref t, false);
+                    bit = true;
+                }
+                if (bit)
+                    WyrmlingGrow();
+            });
+        }
+
+        // its time from the start again (whichever timer was running finds it's had more)
+        private void WyrmlingStays()
+        {
+            var (head, life) = (_wyrmling, ++_wyrmlingLife);
+            World.StartNewTimer(WyrmlingMs, (w, t) =>
+            {
+                if (life == _wyrmlingLife && head.World == w)
+                    w.LeaveWorld(head); // (its body goes with it: WormSegment)
+            });
+        }
+
+        private Entity WyrmlingLength(string id, Entity ahead)
+        {
+            var e = SpawnAlly(id, new Position(ahead.X, ahead.Y), 0);
+            if (e is Enemy self)
+                self.ParentEntity = ahead as Enemy;
+            return e;
+        }
+
+        private void WyrmlingGrow()
+        {
+            var coils = _wyrmlingBody.Count - 1;
+            if (!WyrmlingOut || coils < 0 || coils >= WyrmlingMost)
+                return;
+            // behind the last of its coils, before its tail
+            var ahead = coils == 0 ? _wyrmling : _wyrmlingBody[coils - 1];
+            if (WyrmlingLength(WyrmlingCoil, ahead) is not Enemy coil)
+                return;
+            if (_wyrmlingBody[coils] is Enemy tail)
+                tail.ParentEntity = coil;
+            _wyrmlingBody.Insert(coils, coil);
+            _wyrmling.AllyDamagePercent = _wyrmlingBase * (100 + WyrmlingGrowth * coils) / 100;
+            Gallery.Fx(World, Serpent.Grew, new Position(_wyrmling.X, _wyrmling.Y), 1.4f, _wyrmling.Id, 0, Serpent.Glow, Serpent.Look);
+        }
+
+        // an enemy died (Enemy.Death)
+        public void WyrmlingFeeds(Enemy victim)
+        {
+            if (WyrmlingOut && victim.World == World && victim.ObjectDesc.Enemy && _wyrmling.DistTo(victim.X, victim.Y) <= WyrmlingSmell)
+                WyrmlingGrow();
+        }
+
+        // Mirabel's Marked Deck (Trickster): one card of each suit, shuffled; each use plays the top
+        // one and shows the next over the Trickster's head, so it can be planned for. Hearts heal and
+        // clubs quicken whoever is within DeckAllies; diamonds rain where it's aimed; spades put the
+        // Trickster there, and burst where they stood, a likeness of them left in it (its tooltip,
+        // build_crucible.py's WHITES, says the same)
+        private const float DeckAllies = 7, DeckAim = 9, DeckRain = 3, DeckLeap = 7, DeckBurst = 3.5f;
+        private const int DeckHeal = 180, DeckRainDamage = 950, DeckRainMs = 450, DeckBuffMs = 4000, DeckBurstDamage = 700, DeckDecoyMs = 2500, DeckShownMs = 20000;
+        private readonly List<Suit> _marked = new();
+
+        private void DealMarked(Position aimed, ref TickTime time)
+        {
+            if (_marked.Count == 0)
+                _marked.AddRange(MarkedShuffle(Random.Shared, null));
+            var suit = _marked[0];
+            _marked.RemoveAt(0);
+            if (_marked.Count == 0)
+                _marked.AddRange(MarkedShuffle(Random.Shared, suit));
+            var here = new Position(X, Y);
+            switch (suit)
+            {
+                case Suit.Hearts:
+                case Suit.Clubs:
+                    House.Fx(World, House.Purse, here, DeckAllies, Id, 0, suit == Suit.Hearts ? House.Red : 0xFF5CE08C);
+                    foreach (var p in World.Players.Values.Where(p => !p.Dead && p.DistTo(X, Y) <= DeckAllies))
+                        if (suit == Suit.Hearts)
+                            ActivateHealHp(p, DeckHeal, from: this);
+                        else
+                        {
+                            p.ApplyConditionEffect(ConditionEffectIndex.Damaging, DeckBuffMs);
+                            p.ApplyConditionEffect(ConditionEffectIndex.Berserk, DeckBuffMs);
+                        }
+                    break;
+                case Suit.Diamonds:
+                {
+                    var to = ClampAbilityTarget(aimed, DeckAim);
+                    Mark(to, DeckRain, DeckRainMs, House.Gold);
+                    After(DeckRainMs, (w, t) =>
+                    {
+                        House.Fx(w, House.Purse, to, DeckRain, 0);
+                        foreach (var e in EnemiesNear(to.X, to.Y, DeckRain))
+                            RelicDamage(e, DeckRainDamage, ref t, false);
+                    });
+                    break;
+                }
+                case Suit.Spades:
+                {
+                    var to = ClampAbilityTarget(aimed, DeckLeap);
+                    var decoy = new Decoy(this, DeckDecoyMs, 0, here, 0);
+                    decoy.Move(X, Y);
+                    decoy.Z = Z;
+                    World.EnterWorld(decoy);
+                    House.Fx(World, House.Flutter, here, DeckBurst, Id, 0, House.Violet);
+                    foreach (var e in EnemiesNear(X, Y, DeckBurst))
+                        RelicDamage(e, DeckBurstDamage, ref time, false);
+                    if (World.IsPassable(to.X, to.Y))
+                        TeleportPosition(time, to, true);
+                    break;
+                }
+            }
+            House.Fx(World, House.Suit, here, 1, Id, DeckShownMs, House.Gold, (int)_marked[0]);
+        }
+
+        // the four, shuffled, never beginning with the one just played
+        internal static List<Suit> MarkedShuffle(Random rng, Suit? last)
+        {
+            var four = new[] { Suit.Hearts, Suit.Diamonds, Suit.Clubs, Suit.Spades }.OrderBy(_ => rng.Next()).ToList();
+            if (four[0] == last)
+                (four[0], four[3]) = (four[3], four[0]);
+            return four;
+        }
+
         private void CrucibleAbility(Position pos, ref TickTime time)
         {
             if (World == null)
@@ -75,6 +391,19 @@ namespace WorldServer.core.objects
                 // a Bard's song (the item's Ballad): the aria is its Finale (FinalAria, from
                 // Player.Ballad.cs)
                 case "FinalAria":
+                    break;
+                // the scepter's lightning is its own Lightning; then the rod
+                case "Conductor":
+                    Conductor(pos, ref time);
+                    break;
+                // the brush paints while it's held (BrushPaint, from Player.Effects.cs)
+                case "Brush":
+                    break;
+                case "Wyrmling":
+                    Wyrmling(pos, item);
+                    break;
+                case "MarkedDeck":
+                    DealMarked(pos, ref time);
                     break;
                 // the shell arcs to where it's aimed (9 tiles at most), its landing marked; it
                 // bursts, meteors rain round the crater, and a pool of slag burns on in it

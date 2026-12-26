@@ -58,16 +58,16 @@ const MOON_SHADE: u32 = 0x3A2C6E;
 /// The rainbow, round.
 const RAINBOW: [u32; 7] = [0xFF6A7E, 0xFFAE5A, 0xFFE87A, 0x7EE89A, 0x6AD0FF, 0x9A8CFF, 0xFF6A7E];
 /// Flame from its root to its tip.
-const FLAME: [u32; 5] = [0xFFF6D0, 0xFFD066, 0xFF9A3A, 0xF0542A, 0x9A1E2A];
+pub(crate) const FLAME: [u32; 5] = [0xFFF6D0, 0xFFD066, 0xFF9A3A, 0xF0542A, 0x9A1E2A];
 
 /// Smoothly in and out: 0 at 0 and 1, 1 in the middle.
-fn bell(t: f32) -> f32 {
+pub(crate) fn bell(t: f32) -> f32 {
     let s = (t * PI).sin();
     s * s
 }
 
 /// A soft round light: full `rgb` in the middle fading to nothing at its edge (an ellipse).
-fn blob(p: &mut Pen, x: f32, y: f32, rx: f32, ry: f32, rgb: u32, a: f32) {
+pub(crate) fn blob(p: &mut Pen, x: f32, y: f32, rx: f32, ry: f32, rgb: u32, a: f32) {
     let a = a * p.alpha;
     if a <= 0.004 || rx < 0.3 {
         return;
@@ -85,14 +85,14 @@ fn blob(p: &mut Pen, x: f32, y: f32, rx: f32, ry: f32, rgb: u32, a: f32) {
 }
 
 /// A mote of light: a wide faint halo, a body, and a white-hot heart.
-fn orb(p: &mut Pen, x: f32, y: f32, rad: f32, rgb: u32, a: f32) {
+pub(crate) fn orb(p: &mut Pen, x: f32, y: f32, rad: f32, rgb: u32, a: f32) {
     blob(p, x, y, rad * 3.0, rad * 3.0, rgb, 0.22 * a);
     blob(p, x, y, rad * 1.4, rad * 1.4, mix(rgb, 0xFFFFFF, 0.35), 0.8 * a);
     blob(p, x, y, rad * 0.6, rad * 0.6, 0xFFFFFF, a);
 }
 
 /// A slim four-pointed star, its long arms up and down, with a soft light behind it.
-fn star(p: &mut Pen, x: f32, y: f32, len: f32, rgb: u32, a: f32) {
+pub(crate) fn star(p: &mut Pen, x: f32, y: f32, len: f32, rgb: u32, a: f32) {
     if len < 0.6 {
         return;
     }
@@ -110,7 +110,7 @@ fn star(p: &mut Pen, x: f32, y: f32, len: f32, rgb: u32, a: f32) {
 /// A painted stroke along `pts`, from radius `r0` to `r1`, coloured along `colors`, from alpha
 /// `a0` to `a1`: soft round dabs a third of their width apart, so they run together.
 #[allow(clippy::too_many_arguments)]
-fn stroke(p: &mut Pen, pts: &[[f32; 2]], r0: f32, r1: f32, colors: &[u32], a0: f32, a1: f32) {
+pub(crate) fn stroke(p: &mut Pen, pts: &[[f32; 2]], r0: f32, r1: f32, colors: &[u32], a0: f32, a1: f32) {
     let segs: Vec<f32> = pts.windows(2).map(|s| (s[1][0] - s[0][0]).hypot(s[1][1] - s[0][1])).collect();
     let total: f32 = segs.iter().sum();
     if total <= 0.0 {
@@ -303,9 +303,9 @@ pub fn air(r: &mut Renderer, w: &PetWearer, now: i32) {
     }
 }
 
-/// Two wings of flame from a pet's back, beating slowly: each a fan of curved feathers painted in
+/// Two wings of flame from a pet's back (or the Phoenix's, `auras.rs`), beating slowly: each a fan of curved feathers painted in
 /// soft light, gold at the root, crimson at the tip, the upper ones longest.
-fn wings(p: &mut Pen, x: f32, y: f32, t: f32, ms: f32) {
+pub(crate) fn wings(p: &mut Pen, x: f32, y: f32, t: f32, ms: f32) {
     // a slow beat that lingers up and sweeps down
     let raw = (ms * 0.0042).sin();
     let beat = raw.signum() * raw.abs().powf(0.7);

@@ -1,5 +1,6 @@
 using System;
 using System.Linq;
+using System.Threading;
 using System.Threading.Tasks;
 using Shared.database;
 using StackExchange.Redis;
@@ -51,12 +52,14 @@ namespace Tests
         }
 
         [Fact]
-        public void CreditsRacingEachOtherPayOnce()
+        public async Task CreditsRacingEachOtherPayOnce()
         {
             GoldStore.AddOrder(_db, Order, 7, Chest, "USD", Now);
-            var results = Enumerable.Range(0, 16)
-                .Select(_ => Task.Run(() => GoldStore.Credit(_db, Order, "CAP1", "", Now, out var _)))
-                .Select(t => t.Result).ToList();
+            // all started before any is waited for, so they do race; on threads of their own, as 16
+            // blocked pool threads would leave the other tests' Redis calls to time out
+            var results = await Task.WhenAll(Enumerable.Range(0, 16)
+                .Select(_ => Task.Factory.StartNew(() => GoldStore.Credit(_db, Order, "CAP1", "", Now, out var _),
+                    CancellationToken.None, TaskCreationOptions.LongRunning, TaskScheduler.Default)));
             Assert.Single(results, r => r == GoldStore.CreditResult.Credited);
             Assert.Equal(1140, Gold());
         }

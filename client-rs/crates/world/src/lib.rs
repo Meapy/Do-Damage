@@ -98,6 +98,8 @@ pub struct GameObj {
     pub walk_speed: f64,
     /// The direction it last moved in, radians (for facing).
     pub facing: f64,
+    /// The way it's going, easing round as it turns (`<Heading/>`: art seen from above).
+    pub heading: Option<f64>,
     /// When it last attacked and toward which world angle (for the attack frames).
     pub attack_start: i32,
     pub attack_angle: f64,
@@ -640,6 +642,7 @@ impl World {
             walk_until: i32::MIN / 2,
             walk_speed: 0.0,
             facing: 0.0,
+            heading: None,
             attack_start: i32::MIN / 2,
             attack_angle: 0.0,
             attack_cycle_start: i32::MIN / 2,
@@ -795,6 +798,12 @@ impl World {
             if o.move_x == 0.0 && o.move_y == 0.0 {
                 continue;
             }
+            let to = o.move_y.atan2(o.move_x);
+            o.heading = Some(o.heading.map_or(to, |h| {
+                use std::f64::consts::PI;
+                let off = (to - h + PI).rem_euclid(2.0 * PI) - PI;
+                h + off * (1.0 - (-dt.max(0) as f64 / 70.0).exp())
+            }));
             let tick_dt = (time - o.last_tick_update_time).max(0) as f64;
             let (nx, ny) = if tick_dt >= o.glide_ms {
                 // Arrived: it waits there for the next tick.

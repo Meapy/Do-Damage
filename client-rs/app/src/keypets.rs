@@ -105,7 +105,8 @@ fn inside(r: [f32; 4], (x, y): (f64, f64)) -> bool {
     x >= r[0] && y >= r[1] && x < r[0] + r[2] && y < r[1] + r[3]
 }
 
-/// Which half an item goes in, or none (the server's `KeyPetStore.KindOf`).
+/// Which half an item goes in, or none (the server's `KeyPetStore.KindOf`). What unlocks the way to
+/// a dungeon (`ChangeObject`: the Vial of Pure Darkness, Oryx's incantations and runes) is a key.
 pub fn half_of(data: &bsk_data::GameData, item: i32) -> Option<Half> {
     let xml = &data.objects.get(&u16::try_from(item).ok()?)?.xml;
     if !xml.has("Consumable") || xml.has("SuccessorId") || xml.int("Quantity", 0) > 0 {
@@ -113,7 +114,7 @@ pub fn half_of(data: &bsk_data::GameData, item: i32) -> Option<Half> {
     }
     xml.children_named("Activate").find_map(|a| match a.text.trim() {
         "PermaPet" => Some(Half::Pets),
-        "CreatePortal" | "MysteryPortal" => Some(Half::Keys),
+        "CreatePortal" | "MysteryPortal" | "ChangeObject" => Some(Half::Keys),
         _ => None,
     })
 }

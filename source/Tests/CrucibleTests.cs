@@ -1,3 +1,4 @@
+using WorldServer.logic.behaviors;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -9,6 +10,7 @@ using Shared.resources;
 using WorldServer.core;
 using WorldServer.core.objects;
 using WorldServer.logic;
+using WorldServer.logic.loot;
 using Xunit;
 using Xunit.Abstractions;
 
@@ -52,11 +54,431 @@ namespace Tests
         }
 
         [Fact]
-        public void FiveFloorsInOrderEachWithItsOwnHeartAndChampion()
+        public void TheFloorsAreInOrderEachWithItsOwnHeartAndChampion()
         {
-            Assert.Equal(new[] { 1, 2, 3, 4, 5 }, CrucibleRules.Floors.Select(f => f.Number));
-            Assert.Equal(5, CrucibleRules.Floors.Select(f => f.Heart).Distinct().Count());
-            Assert.Equal(5, CrucibleRules.Champions.Distinct().Count());
+            var n = CrucibleRules.Floors.Count;
+            Assert.True(n > CrucibleRules.ExitFloor);
+            Assert.Equal(Enumerable.Range(1, n), CrucibleRules.Floors.Select(f => f.Number));
+            Assert.Equal(n, CrucibleRules.Floors.Select(f => f.Heart).Distinct().Count());
+            Assert.Equal(n, CrucibleRules.Champions.Distinct().Count());
+        }
+
+        // the numbers the clients are sent: 10 and 11 are the encounters outside the Crucible
+        /// each champion's own music, with its file
+        [Fact]
+        public void EveryFloorHasItsMusic()
+        {
+            var tracks = CrucibleRules.Floors.Select(f => CrucibleRules.Music(f.Number)).ToList();
+            Assert.All(tracks, t => Assert.True(File.Exists(Path.Combine(AppContext.BaseDirectory, "resources", "web", "music", t + ".mp3")), t));
+            Assert.DoesNotContain(CrucibleRules.TowerMusic, tracks);
+            Assert.Equal(tracks.Count, tracks.Distinct().Count());
+        }
+
+        [Fact]
+        public void NoFloorIsSentAsAnEncounter()
+        {
+            var sent = Enumerable.Range(0, 11).Select(CrucibleRules.WireFloor).ToList();
+            Assert.Equal(11, sent.Distinct().Count());
+            Assert.DoesNotContain((byte)CrucibleCues.IceTombFloor, sent);
+            Assert.DoesNotContain((byte)CrucibleCues.DuatFloor, sent);
+            Assert.Equal(6, CrucibleRules.WireFloor(6));
+        }
+
+        // a climb's entries on the board: those there for its last floor who never fell share one;
+        // from the fifth floor up, whoever left by the portal or fell higher keeps the floor they cleared
+        [Fact]
+        public void ClearedFloorsAreKeptFromTheFifth()
+        {
+            static string Show(IEnumerable<CrucibleStanding> s) => string.Join("; ", s.Select(e => $"{e.Floor} {e.Seconds} {string.Join(",", e.Players)}"));
+            var none = new HashSet<string>();
+            Assert.Equal("3 300 A,B", Show(CrucibleRules.Standings(new Dictionary<string, (int, int)> { ["B"] = (3, 300), ["A"] = (3, 300) }, 3, none)));
+            // fell on the way below the fifth: nothing, whoever goes on
+            Assert.Equal("4 400 A", Show(CrucibleRules.Standings(new Dictionary<string, (int, int)> { ["A"] = (4, 400), ["B"] = (2, 200) }, 4, new HashSet<string> { "B" })));
+            Assert.Equal("", Show(CrucibleRules.Standings(new Dictionary<string, (int, int)> { ["A"] = (4, 400) }, 4, new HashSet<string> { "A" })));
+            // left at the fifth, fell on the seventh, and climbed on
+            Assert.Equal("7 900 A; 6 700 C; 5 500 B", Show(CrucibleRules.Standings(
+                new Dictionary<string, (int, int)> { ["A"] = (7, 900), ["B"] = (5, 500), ["C"] = (6, 700) }, 7, new HashSet<string> { "C" })));
+        }
+
+        // the Blackout: every kind of sweep leaves at least two fifths of the floor safe, and no
+        // square further than a few steps from it
+        [Theory]
+        [InlineData(0)]
+        [InlineData(1)]
+        [InlineData(2)]
+        public void EveryFlashLeavesSomewhereToStand(int kind)
+        {
+            const int reach = 17;
+            for (var turn = 0.0; turn < 6.2; turn += 0.37)
+                for (var shift = 0; shift < 2; shift++)
+                {
+                    var squares = (from x in Enumerable.Range(-reach, 2 * reach + 1) from y in Enumerable.Range(-reach, 2 * reach + 1)
+                                   where x * x + y * y <= reach * reach select (x, y)).ToList();
+                    var safe = squares.Where(q => !WorldServer.logic.behaviors.FlashSweeps.Struck(kind, q.x, q.y, turn, shift)).ToList();
+                    Assert.InRange(safe.Count / (double)squares.Count, 0.35, 0.65);
+                    foreach (var (x, y) in squares)
+                        Assert.True(safe.Min(s => (s.x - x) * (s.x - x) + (s.y - y) * (s.y - y)) <= 49, $"kind {kind}, turn {turn}: ({x}, {y})");
+                }
+        }
+
+        private static WorldServer.logic.behaviors.InkCanvas NewCanvas(int reach = 17) => new(
+            from x in Enumerable.Range(-reach, 2 * reach + 1) from y in Enumerable.Range(-reach, 2 * reach + 1)
+            where x * x + y * y <= 16.8 * 16.8 select (x, y));
+
+        // Nocthul's canvas: one climber at a run lights two thirds of it within a climb's patience,
+        // and four don't do it four times as fast
+        [Theory]
+        [InlineData(1, 10, 35)]
+        [InlineData(4, 4, 20)]
+        public void TheCanvasCanBeLit(int climbers, int fastest, int slowest)
+        {
+            var canvas = NewCanvas();
+            var (now, reach) = (0, WorldServer.logic.behaviors.InkCanvas.Reach(climbers));
+            while (canvas.Lit < 0.66 && now < 120000)
+            {
+                now += 100;
+                for (var k = 0; k < climbers; k++)
+                {
+                    // out along a spiral at 8 tiles a second, a turn every twice their reach
+                    var pitch = 2 * reach * climbers / (2 * Math.PI);
+                    var a = Math.Sqrt(2 * 8 * now / 1000.0 / pitch);
+                    canvas.Walk(Math.Cos(a + k * 2 * Math.PI / climbers) * pitch * a, Math.Sin(a + k * 2 * Math.PI / climbers) * pitch * a, reach, now, 100);
+                }
+            }
+            Assert.InRange(now / 1000, fastest, slowest);
+        }
+
+        // Negative: whatever is lit when it turns burns, so there is always ink a few steps from
+        // everyone, even with the whole canvas lit; then the two change places
+        [Fact]
+        public void TheNegativeAlwaysLeavesARefuge()
+        {
+            for (var seed = 0; seed < 60; seed++)
+            {
+                var (canvas, rng) = (NewCanvas(), new Random(seed));
+                canvas.Fill(WorldServer.logic.behaviors.InkCanvas.Paint.Light, 0);
+                var (a, d) = (rng.NextDouble() * 6.28, rng.NextDouble() * 16);
+                var at = (X: Math.Cos(a) * d, Y: Math.Sin(a) * d);
+                var burning = canvas.Omen(new[] { at }, rng.NextDouble, 0).ToHashSet();
+                Assert.Contains(canvas.Squares.Keys, q => !burning.Contains(q) && Math.Sqrt((q.X - at.X) * (q.X - at.X) + (q.Y - at.Y) * (q.Y - at.Y)) <= 5);
+                var lit = canvas.Lit;
+                canvas.Swap(100);
+                Assert.Equal(1 - lit, canvas.Lit, 6);
+                Assert.All(burning, q => Assert.True(canvas.Is(q, WorldServer.logic.behaviors.InkCanvas.Paint.Ink)));
+            }
+        }
+
+        // and a turn never unveils him by itself, however dark the canvas was left
+        [Theory]
+        [InlineData(0.0)]
+        [InlineData(0.3)]
+        [InlineData(1.0)]
+        public void ATurnNeverUnveilsByItself(double lit)
+        {
+            var canvas = NewCanvas();
+            canvas.SetAll(canvas.Squares.Keys.OrderBy(q => q.X).Take((int)(canvas.Count * lit)).ToList(), WorldServer.logic.behaviors.InkCanvas.Paint.Light, 0);
+            canvas.Swap(100);
+            canvas.WellUp(3, 2, WorldServer.logic.behaviors.TurnOver.LeavesLit, 100);
+            Assert.InRange(canvas.Lit, 0, WorldServer.logic.behaviors.TurnOver.LeavesLit);
+            Assert.True(WorldServer.logic.behaviors.TurnOver.LeavesLit < WorldServer.logic.behaviors.InkFloor.NeededInBlot);
+        }
+
+        // Blot: the pools show before they devour, stop at their share, never open under anyone, and
+        // are cut back by standing beside them
+        [Fact]
+        public void ThePoolsKeepTheirShare()
+        {
+            var (canvas, rng) = (NewCanvas(), new Random(4));
+            var climber = new List<(double X, double Y)> { (0, 0) };
+            var seeds = new[] { (10, 0), (-5, 9), (-5, -9) };
+            for (var now = 0; now < 60000; now += 350)
+            {
+                var before = canvas.Squares.Where(e => e.Value < WorldServer.logic.behaviors.InkCanvas.Paint.Omen).Select(e => e.Key).ToList();
+                canvas.Spread(9, 0.40, climber, seeds, rng, now, 1200);
+                Assert.DoesNotContain(before, q => canvas.Is(q, WorldServer.logic.behaviors.InkCanvas.Paint.Devouring));
+                Assert.True(canvas.Near(0, 0, 2.5).All(q => canvas.Squares[q] < WorldServer.logic.behaviors.InkCanvas.Paint.Omen));
+            }
+            Assert.InRange(canvas.Share(WorldServer.logic.behaviors.InkCanvas.Paint.Devouring), 0.30, 0.43);
+            var pool = canvas.Squares.First(e => e.Value == WorldServer.logic.behaviors.InkCanvas.Paint.Devouring).Key;
+            canvas.Walk(pool.X, pool.Y, 0.5, 60000, 100);
+            Assert.True(canvas.Is(pool, WorldServer.logic.behaviors.InkCanvas.Paint.Devouring));
+            for (var i = 0; i < 4; i++)
+                canvas.Walk(pool.X, pool.Y, 0.5, 60100 + i * 100, 100);
+            Assert.True(canvas.Is(pool, WorldServer.logic.behaviors.InkCanvas.Paint.Light));
+        }
+
+        // Lights Out: a trail walked right round him burns him, one with a gap in it doesn't, and one
+        // climber can close it before it fades
+        [Theory]
+        [InlineData(360, true)]
+        [InlineData(290, false)]
+        public void ARingOfLightClosesRoundHim(int degrees, bool closed)
+        {
+            var canvas = NewCanvas();
+            var now = 0;
+            const double ring = 5, speed = 7;
+            for (var a = 0.0; a <= degrees * Math.PI / 180; a += speed / ring * 0.1)
+            {
+                canvas.Walk(Math.Cos(a) * ring, Math.Sin(a) * ring, WorldServer.logic.behaviors.InkCanvas.Reach(1), now += 100, 100);
+                canvas.Fade(now, 5500);
+            }
+            var inside = canvas.Ringed(0, 0);
+            Assert.Equal(closed, inside != null);
+            if (closed)
+                Assert.InRange(inside.Count, 5, 60);
+            canvas.Fade(now + 6000, 5500);
+            Assert.Equal(0, canvas.Lit);
+        }
+
+        // Every form of Nocthul's floor holds the whole canvas, but for his palette's thumb hole
+        [Theory]
+        [InlineData("palette")]
+        [InlineData("blot")]
+        [InlineData("iris")]
+        public void EveryGalleryFormHoldsTheCanvas(string form)
+        {
+            var layout = WorldServer.logic.behaviors.ArenaForms.Layout(form, 0, 32, out _);
+            Assert.InRange(NewCanvas().Squares.Keys.Count(q => !layout.ContainsKey(q)), 0, 12);
+        }
+
+        // Tavrex's rods stand on every form of his floor they're used on, wherever they've turned to
+        [Theory]
+        [InlineData("dynamo")]
+        [InlineData("thunderhead")]
+        public void TheRodsAlwaysHaveFloorBeside(string form)
+        {
+            foreach (var ms in new[] { 0, 7300, 23900, 41700 })
+            {
+                var layout = WorldServer.logic.behaviors.ArenaForms.Layout(form, ms, 32, out _);
+                for (var deg = 0; deg < 360; deg += 5)
+                {
+                    var (x, y) = (Math.Cos(deg * Math.PI / 180) * 8.5 * WorldServer.logic.behaviors.ArenaForms.Grow, Math.Sin(deg * Math.PI / 180) * 8.5 * WorldServer.logic.behaviors.ArenaForms.Grow);
+                    Assert.True(layout.ContainsKey(((int)Math.Floor(x), (int)Math.Floor(y))), $"{form} at {ms} ms, {deg} degrees");
+                }
+            }
+        }
+
+        // Ouroveth's bites: whatever he's eaten, never more than three slices nor two together, and
+        // what's left is most of the floor, in one piece
+        [Fact]
+        public void TheWyrmcoilIsNeverBittenInTwo()
+        {
+            const int r = 18;
+            var floor = (from x in Enumerable.Range(-r, 2 * r + 1) from y in Enumerable.Range(-r, 2 * r + 1) where x * x + y * y <= r * r select (x, y)).ToHashSet();
+            for (var seed = 0; seed < 40; seed++)
+            {
+                var rng = new Random(seed);
+                var eaten = new HashSet<int>();
+                foreach (var slice in Enumerable.Range(0, WyrmRules.Slices).OrderBy(_ => rng.Next()))
+                    if (WyrmRules.MayEat(slice, eaten))
+                        eaten.Add(slice);
+                Assert.InRange(eaten.Count, 2, WyrmRules.MostEaten);
+                foreach (var e in eaten)
+                    Assert.DoesNotContain((e + 1) % WyrmRules.Slices, eaten);
+                var left = floor.Where(q => !eaten.Any(e => WyrmRules.InSlice(e, q.x, q.y))).ToHashSet();
+                Assert.True(left.Count >= floor.Count * 0.7, $"{left.Count} of {floor.Count}");
+                Assert.Equal(left.Count, Reached(left, (0, 0)));
+            }
+        }
+
+        private static int Reached(HashSet<(int x, int y)> floor, (int x, int y) from)
+        {
+            var (seen, next) = (new HashSet<(int, int)> { from }, new Queue<(int x, int y)>());
+            next.Enqueue(from);
+            while (next.Count > 0)
+            {
+                var (x, y) = next.Dequeue();
+                foreach (var q in new[] { (x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1) })
+                    if (floor.Contains(q) && seen.Add(q))
+                        next.Enqueue(q);
+            }
+            return seen.Count;
+        }
+
+        // his body lies along the way his head came, evenly, and on in a line past where it began
+        [Fact]
+        public void HisBodyFollowsHisHead()
+        {
+            var trail = Enumerable.Range(0, 200).Select(i => (Math.Cos(i * 0.02) * 12, Math.Sin(i * 0.02) * 12)).ToList();
+            var body = WyrmRules.Along(trail, 1.6, 40);
+            Assert.Equal(40, body.Count);
+            for (var i = 0; i < 28; i++)
+                Assert.InRange(Math.Sqrt(body[i].X * body[i].X + body[i].Y * body[i].Y), 11.9, 12.1);
+            for (var i = 1; i < 40; i++)
+                Assert.InRange(Math.Sqrt(Math.Pow(body[i].X - body[i - 1].X, 2) + Math.Pow(body[i].Y - body[i - 1].Y, 2)), 1.55, 1.61);
+        }
+
+        // a tide of acid always has a way through it, and is seen coming for over a second
+        [Fact]
+        public void EveryTideHasAWayThrough()
+        {
+            for (var front = -20.0; front < 20; front += 0.5)
+                for (var across = -12; across <= 12; across++)
+                {
+                    var wet = WyrmRules.Tide(front - 1, across, front, 4);
+                    Assert.Equal(Math.Abs(across - 4) <= WyrmRules.Gap ? 0 : 2, wet);
+                }
+            Assert.True(WyrmRules.Froth / WyrmRules.Speed >= 1.2);
+        }
+
+        // Mirabel's deals: the card with most on it wins, nobody on any leaves it to the house, a tie
+        // is drawn among the tied; each spot is its own, with floor under it wherever she deals
+        [Fact]
+        public void TheCardWithMostOnItIsTaken()
+        {
+            var rng = new Random(9);
+            Assert.Equal(-1, WagerRules.Chosen(new[] { 0, 0, 0 }, rng));
+            Assert.Equal(1, WagerRules.Chosen(new[] { 1, 3, 2 }, rng));
+            Assert.Equal(new[] { 0, 2 }, Enumerable.Range(0, 60).Select(_ => WagerRules.Chosen(new[] { 2, 1, 2 }, rng)).Distinct().OrderBy(k => k));
+            for (var k = 0; k < 3; k++)
+            {
+                var (x, y) = WagerRules.Spot(k);
+                Assert.Equal(k, WagerRules.On(x, y));
+                var club = ArenaForms.Layout("club", 0, 32, out _);
+                for (var a = 0.0; a < 6.28; a += 0.3)
+                    Assert.True(club.ContainsKey(((int)Math.Round(x + Math.Cos(a) * WagerRules.SpotReach), (int)Math.Round(y + Math.Sin(a) * WagerRules.SpotReach))));
+            }
+            Assert.Equal(-1, WagerRules.On(0, 0));
+        }
+
+        // a deal is three different cards, none already in play; the Joker is two others' halves
+        [Fact]
+        public void EveryDealIsThreeNewCards()
+        {
+            var rng = new Random(3);
+            for (var i = 0; i < 200; i++)
+            {
+                var hand = WagerRules.Draw(2, Array.Empty<Card>(), rng);
+                var three = WagerRules.Draw(3, hand, rng);
+                Assert.Equal(3, three.Distinct().Count());
+                Assert.Empty(three.Intersect(hand));
+                var (gain, price) = WagerRules.Faces(Card.Joker, rng);
+                Assert.True(gain != price && gain != Card.Joker && price != Card.Joker);
+            }
+            Assert.Equal((Card.HighTide, Card.HighTide), WagerRules.Faces(Card.HighTide, rng));
+            // the look of each is its picture on the Dealt Card
+            var data = Game.Value.Item1;
+            Assert.Equal(WagerRules.Deck, Enum.GetValues<Card>().Length - 1);
+            Assert.True(data.IdToObjectType.ContainsKey(House.Dealt) && data.IdToObjectType.ContainsKey(House.Knave));
+        }
+
+        // every square of the wheel past its hub is in one pocket, as big as the others and all in
+        // reach of the next in the time it shows; a Short Stack leaves the table in one piece
+        [Fact]
+        public void TheWheelAndTheTableAreFair()
+        {
+            var wheel = ArenaForms.Layout("roulette", 0, 32, out _).Keys.ToList();
+            var sizes = Enumerable.Range(0, WagerRules.Pockets).Select(p => wheel.Count(q => WagerRules.In(p, q.Item1, q.Item2))).ToList();
+            Assert.True(sizes.Min() >= 60 && sizes.Max() <= sizes.Min() * 1.35, string.Join(" ", sizes));
+            for (var p = 0; p < WagerRules.Pockets; p++)
+                Assert.Equal(p, WagerRules.Pocket(WagerRules.Middle(p)));
+            foreach (var form in new[] { "club", "chip" })
+            {
+                var floor = ArenaForms.Layout(form, 0, 32, out _).Keys.Select(q => (x: q.Item1, y: q.Item2)).ToHashSet();
+                var left = floor.Except(WagerRules.EdgeOf(floor, WagerRules.Rail)).Select(q => (x: q.Item1, y: q.Item2)).ToHashSet();
+                Assert.True(left.Count > floor.Count / 2 && Reached(left, (0, 0)) == left.Count, form);
+            }
+        }
+
+        // the Marked Deck deals all four suits before it shuffles, and never one twice running
+        [Fact]
+        public void TheMarkedDeckDealsEverySuit()
+        {
+            var rng = new Random(5);
+            Suit? last = null;
+            for (var i = 0; i < 100; i++)
+            {
+                var four = Player.MarkedShuffle(rng, last);
+                Assert.Equal(4, four.Distinct().Count());
+                Assert.NotEqual(last, four[0]);
+                last = four[3];
+            }
+        }
+
+        // Caedryn calls a craft of the party's more often than not, never the same twice running, and
+        // everyone's ability is somebody's craft
+        [Fact]
+        public void HeKnowsTheirCraft()
+        {
+            var rng = new Random(9);
+            Craft? last = null;
+            var theirs = 0;
+            for (var i = 0; i < 4000; i++)
+            {
+                var next = SummitRules.Next(new[] { Craft.Bow, Craft.Faith }, last, rng);
+                Assert.NotEqual(last, next);
+                theirs += next is Craft.Bow or Craft.Faith ? 1 : 0;
+                last = next;
+            }
+            Assert.InRange(theirs, 2800, 3700);
+            // alone, with one craft, the others still get their turn
+            Assert.Contains(Craft.Arcane, Enumerable.Range(0, 200).Select(_ => SummitRules.Next(new[] { Craft.Blade }, Craft.Blade, rng)));
+            var crafts = Game.Value.Item1.Classes.Values.Select(c => SummitRules.Of(c.SlotTypes[1])).ToList();
+            Assert.All(Enum.GetValues<Craft>(), c => Assert.Contains(c, crafts));
+            Assert.True(SummitRules.Beaten(0, 1) && !SummitRules.Beaten(1, 1) && !SummitRules.Beaten(1, 2) && SummitRules.Beaten(1, 3) && !SummitRules.Beaten(2, 4));
+        }
+
+        // the last stair: somewhere to stand on every step of it, a way across at least two squares
+        // wide past each gap, its lights on it, and only one turn of it there at a time
+        [Fact]
+        public void TheLastStairCanBeClimbed()
+        {
+            Assert.InRange(SummitRules.Length, 130, 200);
+            var squares = ArenaForms.Layout("ascent", 0, 32, out _).Keys.Select(q => (x: q.Item1, y: q.Item2))
+                .Select(q => (q.x, q.y, on: SummitRules.On(q.x / ArenaForms.Grow, q.y / ArenaForms.Grow))).Where(q => q.on != null).ToList();
+            for (var s = 0; s + 3 < SummitRules.Length; s++)
+            {
+                var row = squares.Where(q => q.on.Value.S >= s && q.on.Value.S < s + 3).Select(q => (q.x, q.y)).ToHashSet();
+                Assert.True(row.Count >= 6, $"{row.Count} squares at {s}");
+            }
+            // any window of it is one piece
+            for (var s = 0.0; s + 42 < SummitRules.Length; s += 5)
+            {
+                var part = squares.Where(q => q.on.Value.S >= s && q.on.Value.S < s + 42).Select(q => (q.x, q.y)).ToHashSet();
+                Assert.InRange(part.Count - Reached(part, part.First()), 0, 4);
+            }
+            foreach (var (s, off) in SummitRules.Lights())
+            {
+                var (x, y, _) = SummitRules.At(s, off);
+                Assert.Contains(squares, q => q.x == (int)Math.Floor(x + 0.5) && q.y == (int)Math.Floor(y + 0.5));
+            }
+            var (ex, ey, _) = SummitRules.At(SummitRules.Length);
+            Assert.True(Math.Sqrt(ex * ex + ey * ey) < 12);
+        }
+
+        // a lane strikes along it and no further
+        [Theory]
+        [InlineData(5, 0.9, true)]
+        [InlineData(5, 1.1, false)]
+        [InlineData(-0.5, 0, true)]
+        [InlineData(-1.5, 0, false)]
+        [InlineData(10.9, 0, true)]
+        [InlineData(11.1, 0, false)]
+        public void ALaneStrikesAlongIt(double along, double off, bool struck)
+        {
+            foreach (var a in new[] { 0, 1.1, 2.9, -2 })
+                Assert.Equal(struck, SummitRules.OnLane(3 + along * Math.Cos(a) - off * Math.Sin(a), 4 + along * Math.Sin(a) + off * Math.Cos(a), 3, 4, a, 10, 1));
+        }
+
+        // the change to his throat and back is behind his jaws, so it's there at once
+        [Fact]
+        public void HisThroatIsThereAtOnce()
+        {
+            Assert.True(FloorMorph.AtOnce("gullet"));
+            Assert.False(FloorMorph.AtOnce("bitten"));
+            Assert.False(FloorMorph.AtOnce(null));
+        }
+
+        // his heart's arteries stand in his throat, wherever they've grown back
+        [Fact]
+        public void TheArteriesStandInHisThroat()
+        {
+            var layout = ArenaForms.Layout("gullet", 0, 32, out _);
+            for (var deg = 0; deg < 360; deg += 30)
+            {
+                var (x, y) = (Math.Cos(deg * Math.PI / 180) * 6.4 * ArenaForms.Grow, Math.Sin(deg * Math.PI / 180) * 6.4 * ArenaForms.Grow);
+                Assert.True(layout.ContainsKey(((int)Math.Floor(x), (int)Math.Floor(y))), $"{deg} degrees");
+            }
         }
 
         [Fact]
@@ -176,14 +598,14 @@ namespace Tests
             foreach (var name in new[] { CrucibleRules.PortalName, "Ascension Sigil", "Bastion Grate", "Nexus Portal" })
                 Assert.True(data.IdToObjectType.ContainsKey(name), name);
             foreach (var tile in new[] { "Grinding Blade", "Molten Grate", "Surging Tide", "Deep Tide", "Forge Lava", "Cooling Slag",
-                "Chime Light", "Hour Hand", "Sovereign Flame", "Crumbling Floor", "Crucible Warning", "Empty" })
+                "Chime Light", "Hour Hand", "Sovereign Flame", "Live Wire", "Storm Omen", "Lit Thunderhead", "Living Ink", "Devouring Ink", "Gallery Light", "Ink Omen", "Ink Turning", "Fang Mark", "Throat Flesh", "Throat Rib", "Stomach Acid", "Acid Froth", "Crumbling Floor", "Crucible Warning", "Empty" })
                 Assert.True(data.IdToTileType.ContainsKey(tile), tile);
         }
 
         [Fact]
         public void EveryCueHasAName()
         {
-            for (byte c = 1; c <= 28; c++)
+            foreach (var c in Enumerable.Range(1, 28).Concat(Enumerable.Range(64, 19)).Select(c => (byte)c))
                 Assert.False(string.IsNullOrEmpty(CrucibleCues.Name(c)), "cue " + c);
             Assert.Equal(CrucibleCues.Names.Count, CrucibleCues.Names.Values.Distinct().Count());
         }
@@ -234,6 +656,11 @@ namespace Tests
         [InlineData("Pyrrhax's Meteor Mortar", 5005, "MeteorMortar", "Pyrrhax, the Forge Tyrant")]
         [InlineData("Chronarch's Coat of Stolen Hours", 37, "StolenHours", "Chronarch, the Hour Thief")]
         [InlineData("Vaelith's Final Aria", 28, "FinalAria", "Vaelith, the Crucible Sovereign")]
+        [InlineData("Tavrex's Conductor", 23, "Conductor", "Tavrex, the Storm Warden")]
+        [InlineData("Nocthul's Brush", 25, "Brush", "Nocthul, the Unlit")]
+        [InlineData("Ouroveth's Fang", 128, "Wyrmling", "Ouroveth, the Sky-Eater")]
+        [InlineData("Mirabel's Marked Deck", 22, "MarkedDeck", "Mirabel, the Last Wager")]
+        [InlineData("The First Climber's Band", 9, "FirstClimb", "Caedryn, the First Climber")]
         public void EachChampionHasItsWhiteBag(string item, int slot, string power, string champion)
         {
             var (data, db) = Game.Value;
@@ -250,10 +677,28 @@ namespace Tests
             Assert.True(CrucibleRules.IsWhiteBag(item));
         }
 
+        // every champion drops the little copy of itself: 1 in 200 (Loot.PetDropRate halves a pet's chance)
         [Fact]
-        public void OnlyTheFiveAreWhiteBags()
+        public void EveryChampionDropsItsLittlePet()
         {
-            Assert.Equal(5, CrucibleRules.Floors.Select(f => f.WhiteBag).Distinct().Count());
+            var (data, db) = Game.Value;
+            Assert.All(CrucibleRules.Floors, floor =>
+            {
+                var pet = $"Lil' {floor.Champion.Split(',')[0]}";
+                var drops = new List<LootDef>();
+                foreach (var loot in db.Definitions[data.IdToObjectType[floor.Champion]].Item2)
+                    loot.Populate(drops);
+                var drop = Assert.Single(drops.Where(d => d.Item == $"{pet} Generator"));
+                Assert.Equal(0.005, drop.Probabilty * Loot.PetDropRate, 6);
+                Assert.Contains($"{pet} Generator", data.Items.Values.Select(i => i.ObjectId));
+                Assert.Contains(pet, data.IdToObjectType.Keys);
+            });
+        }
+
+        [Fact]
+        public void EachFloorHasAWhiteBagOfItsOwn()
+        {
+            Assert.Equal(CrucibleRules.Floors.Count, CrucibleRules.Floors.Select(f => f.WhiteBag).Distinct().Count());
             Assert.False(CrucibleRules.IsWhiteBag("Lil' Ferrogrim Generator"));
             Assert.False(CrucibleRules.IsWhiteBag("Potion of Life"));
             Assert.False(CrucibleRules.IsWhiteBag(null));

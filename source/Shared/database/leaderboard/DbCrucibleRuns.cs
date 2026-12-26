@@ -25,7 +25,8 @@ namespace Shared.database.leaderboard
     /// them): the sorted set `crucible.climbs`, scored by floors cleared plus a fraction below 0.1
     /// that's larger the quicker the climb, so the quickest of the highest ranks first. A member is
     /// "<unix ms>|<seconds>|<solo or group>|<players>", players joined by ", ": those there when its
-    /// last floor fell who never fell themselves. A climb an admin was in isn't added. The board
+    /// last floor fell who never fell themselves (and, from the fifth floor up, one more for each
+    /// lower floor somebody left at or fell above: CrucibleRules.Standings). A climb an admin was in isn't added. The board
     /// began again with 2.6.5: the climbs from before (admins' among them, and everyone who began
     /// one) are kept in `crucible.runs`, which nothing reads.
     public static class DbCrucibleRuns

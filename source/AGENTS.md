@@ -34,6 +34,11 @@ dotnet test source\Tests                                                        
 - **Slow tests:** an `Assert.True(cond, $"...")` message is built every time, even when the check
   passes (a map drawing in one made a 40-seed test take minutes a seed). Build such messages only
   on failure: `if (!cond) Assert.Fail(...)`.
+- **Running the tests in parts at once** (`dotnet test --no-build --filter`): keep every class that
+  uses `MarketRedis` in one process. Each picks a free port and lets go of it before its Redis
+  takes it, so two processes can end up on one Redis and fail at random. A test with many blocking
+  Redis calls at once needs `TaskCreationOptions.LongRunning`, or it holds the thread pool and
+  other classes' calls time out.
 - **Floor shapes** (the Arena's stages, `ArenaStages`): `BSK_STAGE_DUMP=<folder> dotnet test Tests
   --filter ArenaSeason3` writes three draws of each stage as text (`.` floor, `~` lava, `P`
   pillar...) and `summary.txt`, each stage's share of standable floor where monsters spawn (the

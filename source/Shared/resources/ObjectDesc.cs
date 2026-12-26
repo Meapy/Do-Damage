@@ -45,6 +45,9 @@ namespace Shared.resources
         public readonly bool ProtectFromGroundDamage;
         public readonly bool ProtectFromSink;
         public readonly bool Quest;
+        // what a rare roll adds to Size, twice for an epic, three times for a legendary (Enemy.ClasifyEnemy).
+        // Sprites on big cells have small Sizes, so theirs is less, to grow by the same share.
+        public readonly int RollSize;
         public readonly int Size;
         public readonly int SizeStep;
         public readonly int[] SlotTypes;
@@ -95,6 +98,7 @@ namespace Shared.resources
             Loot = e.HasElement("Loot");
             HealthBarBoss = e.HasElement("HealthBarBoss");
             Size = e.GetValue("Size", 100);
+            RollSize = e.GetValue("RollSize", 25);
             Enemy = e.HasElement("Enemy");
             MaxHP = e.GetValue<int>("MaxHitPoints");
             Defense = e.GetValue<int>("Defense");

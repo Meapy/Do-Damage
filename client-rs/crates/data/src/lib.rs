@@ -12,10 +12,10 @@ pub mod texture;
 pub mod wisdom;
 pub mod xml;
 
-pub use animation::{AnimationData, Animations};
+pub use animation::{shot_frame, AnimationData, Animations};
 pub use ground::{Animate, AnimateKind, Ground};
 pub use model::{Model, ModelFace};
-pub use object::{EffectProps, ObjectClass, ObjectDesc, ParticleDesc, ProjectileDesc};
+pub use object::{EffectProps, ModelLook, ObjectClass, ObjectDesc, ParticleDesc, ProjectileDesc, ShotLook, Trail};
 pub use texture::{TextureData, TextureRef};
 
 use bsk_assets::{AssetSource, Manifest};
@@ -189,5 +189,45 @@ mod tests {
             }
         }
         assert!(missing.is_empty(), "{missing:?}");
+    }
+
+    /// A finer picture stands no taller (`<Detail>`), and everything the Elder dungeons' monsters fire
+    /// is an object of its own with a size of its own (tools/elder).
+    #[test]
+    fn elder_bosses_and_their_shots() {
+        let source = AssetSource::locate().expect("run inside the repository");
+        let manifest = pollster::block_on(source.manifest()).unwrap();
+        let data = pollster::block_on(GameData::load(&source, &manifest)).unwrap();
+        let by_id = |id: &str| data.objects.values().find(|o| o.id == id);
+        let queen = by_id("Elder Stheno the Snake Queen").unwrap();
+        assert!(queen.detail > 1.0, "{}", queen.detail);
+        assert_eq!(by_id("Snake").map_or(1.0, |o| o.detail), 1.0);
+        let shots: std::collections::HashSet<&str> = data.objects.values().map(|o| o.id.as_str()).collect();
+        let mut wrong = Vec::new();
+        for o in data.objects.values() {
+            for p in o.xml.children_named("Projectile") {
+                let shot = p.text_of("ObjectId").unwrap_or_default();
+                if (shot.starts_with("Elder Shot: ") || shot.starts_with("Raised Shot: ")) && (!shots.contains(shot) || !p.has("Size")) {
+                    wrong.push(format!("{}: {shot}", o.id));
+                }
+            }
+        }
+        assert!(wrong.is_empty(), "{wrong:?}");
+        // every picture they name is in a sheet the client loads
+        fn files(e: &xml::Element, out: &mut Vec<String>) {
+            if e.name == "Texture" || e.name == "AnimatedTexture" {
+                out.extend(e.text_of("File").map(str::to_string));
+            }
+            e.children.iter().for_each(|c| files(c, out));
+        }
+        let sheets: std::collections::HashSet<&str> =
+            manifest.image_sets.iter().map(|s| s.name.as_str()).chain(manifest.animated_chars.iter().map(|c| c.name.as_str())).collect();
+        for o in data.objects.values() {
+            let mut named = Vec::new();
+            files(&o.xml, &mut named);
+            named.retain(|f| (f.starts_with("elder") || f.starts_with("raised")) && !sheets.contains(f.as_str()));
+            wrong.extend(named.iter().map(|f| format!("{}: {f}", o.id)));
+        }
+        assert!(wrong.is_empty(), "{wrong:?}");
     }
 }

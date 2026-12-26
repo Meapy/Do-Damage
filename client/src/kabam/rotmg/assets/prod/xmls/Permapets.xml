@@ -1001,13 +1001,14 @@
    <Object type="0x6c0c" id="Abyssal Krakenling">
       <Class>Character</Class>
       <AnimatedTexture>
-         <File>realm2Chars16x16</File>
-         <Index>53</Index>
+         <File>realm2Chars80x80</File>
+         <Index>9</Index>
       </AnimatedTexture>
       <NoMiniMap/>
       <Projectile id="0">
          <ObjectId>Deep Sea Blast</ObjectId>
          <Damage>198</Damage>
+         <Size>70</Size>
          <Speed>100</Speed>
          <LifetimeMS>800</LifetimeMS>
          <Wavy />
@@ -1015,10 +1016,11 @@
       <Projectile id="1">
          <ObjectId>Black Missile</ObjectId>
          <Damage>397</Damage>
+         <Size>70</Size>
          <Speed>140</Speed>
          <LifetimeMS>800</LifetimeMS>
       </Projectile>
-      <Size>70</Size>
+      <Size>14</Size>
       <ShadowSize>100</ShadowSize>
    </Object>
    <Object type="0x6c0d" id="Abyssal Krakenling Generator">
@@ -1026,8 +1028,8 @@
       <Class>Equipment</Class>
       <Item/>
       <AnimatedTexture>
-         <File>realm2Chars16x16</File>
-         <Index>53</Index>
+         <File>realm2Chars80x80</File>
+         <Index>9</Index>
       </AnimatedTexture>
       <SlotType>10</SlotType>
       <Soulbound/>
@@ -1041,13 +1043,14 @@
    <Object type="0x6c0e" id="Ember Matriarch">
       <Class>Character</Class>
       <AnimatedTexture>
-         <File>realm2Chars16x16</File>
-         <Index>54</Index>
+         <File>realm2Chars80x80</File>
+         <Index>16</Index>
       </AnimatedTexture>
       <NoMiniMap/>
       <Projectile id="0">
          <ObjectId>Dragon Attack Red Firewave</ObjectId>
          <Damage>209</Damage>
+         <Size>70</Size>
          <Speed>90</Speed>
          <LifetimeMS>1000</LifetimeMS>
          <MultiHit />
@@ -1055,11 +1058,12 @@
       <Projectile id="1">
          <ObjectId>Fire Bolt</ObjectId>
          <Damage>209</Damage>
+         <Size>70</Size>
          <Speed>140</Speed>
          <LifetimeMS>700</LifetimeMS>
          <Bleed duration="3">83</Bleed>
       </Projectile>
-      <Size>70</Size>
+      <Size>14</Size>
       <ShadowSize>100</ShadowSize>
    </Object>
    <Object type="0x6c0f" id="Ember Matriarch Generator">
@@ -1067,8 +1071,8 @@
       <Class>Equipment</Class>
       <Item/>
       <AnimatedTexture>
-         <File>realm2Chars16x16</File>
-         <Index>54</Index>
+         <File>realm2Chars80x80</File>
+         <Index>16</Index>
       </AnimatedTexture>
       <SlotType>10</SlotType>
       <Soulbound/>
@@ -1254,13 +1258,14 @@
    <Object type="0x6c1a" id="Kitsune Spirit">
       <Class>Character</Class>
       <AnimatedTexture>
-         <File>realm2Chars16x16</File>
-         <Index>55</Index>
+         <File>realm2Chars48x48</File>
+         <Index>31</Index>
       </AnimatedTexture>
       <NoMiniMap/>
       <Projectile id="0">
          <ObjectId>Cyan Magic</ObjectId>
          <Damage>125</Damage>
+         <Size>55</Size>
          <Speed>100</Speed>
          <LifetimeMS>800</LifetimeMS>
          <Wavy />
@@ -1268,11 +1273,12 @@
       <Projectile id="1">
          <ObjectId>Pink Bolt</ObjectId>
          <Damage>188</Damage>
+         <Size>55</Size>
          <Speed>90</Speed>
          <LifetimeMS>1300</LifetimeMS>
          <Boomerang />
       </Projectile>
-      <Size>55</Size>
+      <Size>20</Size>
       <ShadowSize>100</ShadowSize>
    </Object>
    <Object type="0x6c1b" id="Kitsune Spirit Generator">
@@ -1280,8 +1286,8 @@
       <Class>Equipment</Class>
       <Item/>
       <AnimatedTexture>
-         <File>realm2Chars16x16</File>
-         <Index>55</Index>
+         <File>realm2Chars48x48</File>
+         <Index>31</Index>
       </AnimatedTexture>
       <SlotType>10</SlotType>
       <Soulbound/>
@@ -1295,13 +1301,14 @@
    <Object type="0x6c1c" id="Jade Golem">
       <Class>Character</Class>
       <AnimatedTexture>
-         <File>realm2Chars16x16</File>
-         <Index>56</Index>
+         <File>realm2Chars80x80</File>
+         <Index>15</Index>
       </AnimatedTexture>
       <NoMiniMap/>
       <Projectile id="0">
          <ObjectId>Crystal Green Shard</ObjectId>
          <Damage>155</Damage>
+         <Size>50</Size>
          <Speed>100</Speed>
          <LifetimeMS>800</LifetimeMS>
          <MultiHit />
@@ -1310,10 +1317,11 @@
       <Projectile id="1">
          <ObjectId>Green Bolt</ObjectId>
          <Damage>124</Damage>
+         <Size>50</Size>
          <Speed>100</Speed>
          <LifetimeMS>800</LifetimeMS>
       </Projectile>
-      <Size>50</Size>
+      <Size>11</Size>
       <ShadowSize>100</ShadowSize>
    </Object>
    <Object type="0x6c1d" id="Jade Golem Generator">
@@ -1321,8 +1329,8 @@
       <Class>Equipment</Class>
       <Item/>
       <AnimatedTexture>
-         <File>realm2Chars16x16</File>
-         <Index>56</Index>
+         <File>realm2Chars80x80</File>
+         <Index>15</Index>
       </AnimatedTexture>
       <SlotType>10</SlotType>
       <Soulbound/>
@@ -1336,18 +1344,19 @@
    <Object type="0x6c1e" id="Ember Wyrmling">
       <Class>Character</Class>
       <AnimatedTexture>
-         <File>realm2Chars16x16</File>
-         <Index>57</Index>
+         <File>realm2Chars48x48</File>
+         <Index>35</Index>
       </AnimatedTexture>
       <NoMiniMap/>
       <Projectile id="0">
          <ObjectId>Dragon Attack Red Spinning Fireball</ObjectId>
          <Damage>100</Damage>
+         <Size>50</Size>
          <Speed>100</Speed>
          <LifetimeMS>800</LifetimeMS>
          <Bleed duration="2">30</Bleed>
       </Projectile>
-      <Size>50</Size>
+      <Size>20</Size>
       <ShadowSize>100</ShadowSize>
    </Object>
    <Object type="0x6c1f" id="Ember Wyrmling Generator">
@@ -1355,8 +1364,8 @@
       <Class>Equipment</Class>
       <Item/>
       <AnimatedTexture>
-         <File>realm2Chars16x16</File>
-         <Index>57</Index>
+         <File>realm2Chars48x48</File>
+         <Index>35</Index>
       </AnimatedTexture>
       <SlotType>10</SlotType>
       <Soulbound/>
@@ -1370,24 +1379,26 @@
    <Object type="0x6c20" id="Oni Warlord">
       <Class>Character</Class>
       <AnimatedTexture>
-         <File>realm2Chars16x16</File>
-         <Index>58</Index>
+         <File>realm2Chars80x80</File>
+         <Index>14</Index>
       </AnimatedTexture>
       <NoMiniMap/>
       <Projectile id="0">
          <ObjectId>Red Fire</ObjectId>
          <Damage>124</Damage>
+         <Size>50</Size>
          <Speed>100</Speed>
          <LifetimeMS>800</LifetimeMS>
       </Projectile>
       <Projectile id="1">
          <ObjectId>Silver Shield</ObjectId>
          <Damage>248</Damage>
+         <Size>50</Size>
          <Speed>100</Speed>
          <LifetimeMS>800</LifetimeMS>
          <ConditionEffect duration="1">Armor Broken</ConditionEffect>
       </Projectile>
-      <Size>50</Size>
+      <Size>11</Size>
       <ShadowSize>100</ShadowSize>
    </Object>
    <Object type="0x6c21" id="Oni Warlord Generator">
@@ -1395,8 +1406,8 @@
       <Class>Equipment</Class>
       <Item/>
       <AnimatedTexture>
-         <File>realm2Chars16x16</File>
-         <Index>58</Index>
+         <File>realm2Chars80x80</File>
+         <Index>14</Index>
       </AnimatedTexture>
       <SlotType>10</SlotType>
       <Soulbound/>
@@ -1410,18 +1421,19 @@
    <Object type="0x6c22" id="Lantern Wisp">
       <Class>Character</Class>
       <AnimatedTexture>
-         <File>realm2Chars16x16</File>
-         <Index>59</Index>
+         <File>realm2Chars48x48</File>
+         <Index>32</Index>
       </AnimatedTexture>
       <NoMiniMap/>
       <Projectile id="0">
          <ObjectId>Fire Bullet</ObjectId>
          <Damage>179</Damage>
+         <Size>55</Size>
          <Speed>100</Speed>
          <LifetimeMS>800</LifetimeMS>
          <Wavy />
       </Projectile>
-      <Size>55</Size>
+      <Size>20</Size>
       <ShadowSize>100</ShadowSize>
    </Object>
    <Object type="0x6c23" id="Lantern Wisp Generator">
@@ -1429,8 +1441,8 @@
       <Class>Equipment</Class>
       <Item/>
       <AnimatedTexture>
-         <File>realm2Chars16x16</File>
-         <Index>59</Index>
+         <File>realm2Chars48x48</File>
+         <Index>32</Index>
       </AnimatedTexture>
       <SlotType>10</SlotType>
       <Soulbound/>

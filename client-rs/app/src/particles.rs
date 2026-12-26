@@ -28,6 +28,11 @@ pub(crate) mod ballad;
 mod between;
 mod flow;
 mod realm;
+mod ink;
+mod storm;
+mod summit;
+mod wager;
+mod wyrm;
 mod tide;
 
 #[derive(Clone, Debug)]
@@ -172,6 +177,21 @@ pub struct Particles {
     pet_line: Option<(i32, u32)>,
     /// Objects' own effects (`<Effect>`), by object id.
     emitters: HashMap<i32, Emitter>,
+    /// The Conductors standing (`storm.rs`): whose, where and until when.
+    conductors: Vec<(i32, f64, f64, i32)>,
+    /// Strokes of lightning (`storm.rs`).
+    bolts: Vec<storm::Bolt>,
+    /// Nocthul's brush strokes (`ink.rs`).
+    sweeps: Vec<ink::Sweep>,
+    /// Ouroveth's jaws, shutting on the floor (`wyrm.rs`).
+    bites: Vec<wyrm::Bite>,
+    /// Mirabel's cards, dice and ball in the air (`wager.rs`).
+    table: wager::Table,
+    /// Caedryn's crafts and what else is drawn on the Summit (`summit.rs`).
+    top: summit::Top,
+    /// How dark the floor is (0 to 1): what stands on it, and what gives its own light, isn't
+    /// (`Climb::darkness`).
+    pub gloom: f32,
     /// Where players in a skin walked (`auras.rs` leaves footprints and trails there).
     pub trails: crate::auras::Trails,
     /// On stacked floors, our height: the floor new particles are made on.
@@ -284,6 +304,8 @@ struct GroundMark {
     style: u8,
     /// A charge mark's part filled, 0 to 1.
     part: f64,
+    /// Who it follows (pos2.y -10): Tavrex's bolt hunting a climber (style 6).
+    follow: Option<i32>,
     /// The height it lies at (ours when it came) and so its floor, on stacked floors: drawn with
     /// that floor's ground, not under a raised one.
     z: f64,
@@ -382,6 +404,12 @@ impl Particles {
     /// A new world: nothing carries over.
     pub fn clear(&mut self) {
         self.marks.clear();
+        self.conductors.clear();
+        self.bolts.clear();
+        self.sweeps.clear();
+        self.bites.clear();
+        self.table_clear();
+        self.top_clear();
         self.decals.clear();
         self.auras.clear();
         self.delayed.clear();
@@ -722,6 +750,8 @@ impl Particles {
                 let radius = (p2.0).clamp(0.2, 20.0);
                 let style = if p2.1 >= 0.5 {
                     1
+                } else if p2.1 <= -9.5 {
+                    6
                 } else if p2.1 <= -3.5 {
                     5
                 } else if p2.1 <= -2.5 {
@@ -736,7 +766,7 @@ impl Particles {
                 let z = world.my_z();
                 let level = world.levels.as_ref().map_or(0, |l| ((z + 0.01) / l.height).floor().max(0.0) as u8);
                 let part = if style == 5 { (-p2.1 - 4.0).clamp(0.0, 1.0) } else { 0.0 };
-                self.marks.push(GroundMark { x: p1.0, y: p1.1, radius, color, start: now, ms: e.duration.clamp(1, 20_000), style, part, z, level });
+                self.marks.push(GroundMark { x: p1.0, y: p1.1, radius, color, start: now, ms: e.duration.clamp(1, 20_000), style, part, follow: (style == 6).then_some(e.target_object_id), z, level });
             }
             // a Necromantic item's power at work (`relic`)
             41 => self.relic(e, world, now),
@@ -798,6 +828,17 @@ impl Particles {
         self.floor = world.my_z();
         self.now = now;
         self.marks.retain(|m| now - m.start < m.ms + if m.style >= 3 { 0 } else { MARK_FLASH });
+        for m in &mut self.marks {
+            if let Some(o) = m.follow.and_then(|id| world.objects.get(&id)) {
+                (m.x, m.y) = (o.x, o.y);
+            }
+        }
+        self.conductor_auras(now, dt);
+        self.bolts.retain(|b| now < b.start + b.ms);
+        self.sweeps.retain(|s| !s.over(now));
+        self.bites.retain(|b| !b.over(now));
+        self.table_update(world, now);
+        self.top_update(world, now);
         for (_, e) in self.delayed.extract_if(.., |(at, _)| *at <= now).collect::<Vec<_>>() {
             self.relic(&e, world, now);
         }
@@ -1094,8 +1135,16 @@ impl Particles {
         }
         self.floor = world.my_z();
         let mut due = Vec::new();
+        // a look's own sparks thin out when the air is full of shots
+        let crowd = (150.0 / world.projectiles.len().max(1) as f64).min(1.0);
         for p in &world.projectiles {
-            let Some(trail) = world.projectile_desc(p, data).and_then(|d| d.trail) else { continue };
+            let Some(desc) = world.projectile_desc(p, data) else { continue };
+            let look = || {
+                let t = p.look.or_else(|| data.object_ids.get(&desc.object_id).copied())?;
+                let trail = data.objects.get(&t)?.shot.trail?;
+                Some(bsk_data::Trail { intensity: trail.intensity * crowd, ..trail })
+            };
+            let Some(trail) = desc.trail.or_else(look) else { continue };
             let ally = !p.damages_players && Some(p.owner_id) != world.me;
             if (ally && self.others <= 0.0) || (world.pet_shot(p, data) && (self.hide_pets || self.pet_shots == crate::options::PetShots::Hidden)) {
                 continue;
@@ -1288,6 +1337,9 @@ impl Particles {
         self.draw_blades_ground(cam, renderer, level);
         self.draw_realm_ground(cam, renderer, level);
         self.draw_between_ground(cam, renderer, level);
+        if level == 0 {
+            self.draw_top_ground(cam, renderer);
+        }
         for m in self.marks.iter().filter(|m| m.level == level) {
             let t = (self.now - m.start) as f64 / m.ms as f64;
             let fill = t.clamp(0.0, 1.0);
@@ -1300,6 +1352,25 @@ impl Particles {
                     renderer.triangle(renderer.white(), [centre, at(r, a0), at(r, a1)], [[0.5, 0.5]; 3], Tint::color(rgb, alpha));
                 }
             };
+            // a bolt hunting whoever it follows: a broken ring turning on them, closing to its size
+            // as it settles, four marks pointing in
+            if m.style == 6 {
+                let k = 1.0 + 0.8 * (1.0 - fill).powi(2);
+                let turn = self.now as f64 / 260.0;
+                disc(renderer, m.radius * k, m.color, 0.08 + 0.1 * fill as f32);
+                for q in 0..4 {
+                    let a = turn + q as f64 * PI / 2.0;
+                    for i in 0..8 {
+                        let (a0, a1) = (a + i as f64 * 0.13, a + (i + 1) as f64 * 0.13);
+                        let (r1, r0) = (m.radius * k, m.radius * k - 0.16);
+                        renderer.triangle(renderer.white(), [at(r1, a0), at(r1, a1), at(r0, a1)], [[0.5, 0.5]; 3], Tint::color(m.color, 0.95));
+                        renderer.triangle(renderer.white(), [at(r1, a0), at(r0, a1), at(r0, a0)], [[0.5, 0.5]; 3], Tint::color(m.color, 0.95));
+                    }
+                    let b = a + 0.52;
+                    renderer.triangle(renderer.white(), [at(m.radius * k - 0.2, b - 0.16), at(m.radius * k - 0.2, b + 0.16), at(m.radius * k - 0.75, b)], [[0.5, 0.5]; 3], Tint::color(0xFFFFFF, 0.9));
+                }
+                continue;
+            }
             // the steady ones: a tint, or a ring, for as long as they last
             if m.style == 3 {
                 disc(renderer, m.radius, m.color, 0.2);

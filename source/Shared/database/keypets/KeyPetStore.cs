@@ -44,8 +44,9 @@ namespace Shared.database.keypets
 
         public KeyPetStore(IDatabase db) => _db = db;
 
-        // Which half this item goes in, or null for one that isn't kept here: a key opens a dungeon,
-        // a pet stone gives a pet. Only ones used up when used (not the staff's permanent keys), nor
+        // Which half this item goes in, or null for one that isn't kept here: a key opens a dungeon
+        // or unlocks the way to one (the Vial of Pure Darkness, Oryx's incantations and runes: every
+        // ChangeObject item), a pet stone gives a pet. Only ones used up when used (not the staff's permanent keys), nor
         // ones that become another (the piles of snowballs).
         public static KeyPetKind? KindOf(Item item)
         {
@@ -58,6 +59,7 @@ namespace Shared.database.keypets
                         return KeyPetKind.Pet;
                     case ActivateEffects.CreatePortal:
                     case ActivateEffects.MysteryPortal:
+                    case ActivateEffects.ChangeObject:
                         return KeyPetKind.Key;
                 }
             return null;

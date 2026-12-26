@@ -213,6 +213,8 @@ def start(args):
         d["serverInfo"]["address"] = "127.0.0.1"
         # every character maxed, with a Lil' Oryx (Player.TestStackStart)
         d["serverSettings"]["testStack"] = not args.no_max
+        # which season's maps play (MapEvents.cs): the calendar's unless one is named
+        d["serverSettings"]["mapEvent"] = args.map_event
     if not args.rolling:
         set_json(os.path.join(world_dir, "wServer.json"), world_cfg)
 
@@ -322,6 +324,7 @@ def main():
     s = sub.add_parser("start")
     s.add_argument("--fresh-data", action="store_true", help="copy the live database again")
     s.add_argument("--no-max", action="store_true", help="leave characters as they are, not at level 20 with a Lil' Oryx")
+    s.add_argument("--map-event", default="", help="play this season's maps whatever the date: Christmas, or none for the everyday ones")
     s.add_argument("--no-build", action="store_true", help="reuse the last build in build/iso")
     s.add_argument("--data-from", help="copy the Redis data from this folder")
     s.add_argument("--main-data", action="store_true",

@@ -46,9 +46,15 @@ RS_ONLY_SETS = [
     ("crucible8x8", "kabam/rotmg/assets/custom/images/Crucible8x8.png", 8, 8),
     ("crucible16x16", "kabam/rotmg/assets/custom/images/Crucible16x16.png", 16, 16),
     ("crucible32x32", "kabam/rotmg/assets/custom/images/Crucible32x32.png", 32, 32),
+    # its upper floors' (VI to X): their floors' mosaics, their shots and their scenery
+    ("crucibleTiles16x16", "kabam/rotmg/assets/custom/images/CrucibleTiles16x16.png", 16, 16),
+    ("crucibleShots32x32", "kabam/rotmg/assets/custom/images/CrucibleShots32x32.png", 32, 32),
+    ("crucible48x48", "kabam/rotmg/assets/custom/images/Crucible48x48.png", 48, 48),
     # the Ice Tomb's floors, walls, scenery and shots (tools/build_ice_tomb.py)
     ("iceTomb8x8", "kabam/rotmg/assets/custom/images/IceTomb8x8.png", 8, 8),
     ("iceTomb16x16", "kabam/rotmg/assets/custom/images/IceTomb16x16.png", 16, 16),
+    ("iceTombShots32x32", "kabam/rotmg/assets/custom/images/IceTombShots32x32.png", 32, 32),
+    ("iceTomb48x48", "kabam/rotmg/assets/custom/images/IceTomb48x48.png", 48, 48),
     # the Duat's floors and temple, its shots, the trials' things and the sealed Rift (tools/build_duat.py)
     ("duat8x8", "kabam/rotmg/assets/custom/images/Duat8x8.png", 8, 8),
     ("duat16x16", "kabam/rotmg/assets/custom/images/Duat16x16.png", 16, 16),
@@ -153,10 +159,17 @@ RS_ONLY_SETS = [
     ("realmLines16x16", "kabam/rotmg/assets/custom/images/RealmLines16x16.png", 16, 16),
     # ability shots recoloured for items of their own (tools/draw_ability_fx.py)
     ("abilityFx8x8", "kabam/rotmg/assets/custom/images/AbilityFx8x8.png", 8, 8),
+    # what the Elder bosses change to in their fights (tools/elder/looks.py)
+    ("elderStates48x48", "kabam/rotmg/assets/custom/images/ElderStates48x48.png", 48, 48),
+    ("elderThings48x48", "kabam/rotmg/assets/custom/images/ElderThings48x48.png", 48, 48),
+    ("elderShots48x48", "kabam/rotmg/assets/custom/images/ElderShots48x48.png", 48, 48),
+    ("elderTiles16x16", "kabam/rotmg/assets/custom/images/ElderTiles16x16.png", 16, 16),
     # Realm 2's grounds, scenery, walls, key and portal (tools/build_realm2.py)
     ("realm2Env8x8", "kabam/rotmg/assets/custom/images/Realm2Env8x8.png", 8, 8),
     ("realm2Env16x16", "kabam/rotmg/assets/custom/images/Realm2Env16x16.png", 16, 16),
     ("realm2Env32x32", "kabam/rotmg/assets/custom/images/Realm2Env32x32.png", 32, 32),
+    ("realm2Scenery48x48", "kabam/rotmg/assets/custom/images/Realm2Scenery48x48.png", 48, 48),
+    ("realm2Shots32x32", "kabam/rotmg/assets/custom/images/Realm2Shots32x32.png", 32, 32),
     ("realm2Floors128x128", "kabam/rotmg/assets/custom/images/Realm2Floors128x128.png", 128, 128),
     ("realm2Models128x128", "kabam/rotmg/assets/custom/images/Realm2Models128x128.png", 128, 128),
     # the Nexus garden's grounds, scenery, floor portals and models' textures
@@ -267,10 +280,15 @@ RS_ONLY_CHARS = [
     # Oryx's Elysium's Ascended Host and guardians, and Oryx 5 (tools/build_elysium.py)
     ("elysiumChars16x16", "kabam/rotmg/assets/custom/images/ElysiumChars16x16.png", 16, 16, 112, 16, "right"),
     ("elysiumOryx16x16", "kabam/rotmg/assets/custom/images/ElysiumOryx16x16.png", 16, 16, 112, 16, "down"),
+    # the Elder bosses and their Necromantic forms (tools/elder/looks.py)
+    ("elderBosses48x48", "kabam/rotmg/assets/custom/images/ElderBosses48x48.png", 48, 48, 336, 48, "right"),
+    ("raisedBosses48x48", "kabam/rotmg/assets/custom/images/RaisedBosses48x48.png", 48, 48, 336, 48, "right"),
+    # and the dungeons' smaller monsters (tools/elder/monsters.py)
+    ("elderMonsters48x48", "kabam/rotmg/assets/custom/images/ElderMonsters48x48.png", 48, 48, 336, 48, "right"),
+    ("elderMonsters2x48x48", "kabam/rotmg/assets/custom/images/ElderMonsters2x48x48.png", 48, 48, 336, 48, "right"),
     # Realm 2's monsters and quest monsters (tools/build_realm2.py)
-    ("realm2Chars8x8", "kabam/rotmg/assets/custom/images/Realm2Chars8x8.png", 8, 8, 56, 8, "right"),
-    ("realm2Chars16x16", "kabam/rotmg/assets/custom/images/Realm2Chars16x16.png", 16, 16, 112, 16, "right"),
-    ("realm2Chars32x32", "kabam/rotmg/assets/custom/images/Realm2Chars32x32.png", 32, 32, 224, 32, "right"),
+    ("realm2Chars48x48", "kabam/rotmg/assets/custom/images/Realm2Chars48x48.png", 48, 48, 336, 48, "right"),
+    ("realm2Chars80x80", "kabam/rotmg/assets/custom/images/Realm2Chars80x80.png", 80, 80, 560, 80, "right"),
     # the Nexus's villagers and bees (tools/build_nexus_garden.py)
     ("nexusGardenChars8x8", "kabam/rotmg/assets/custom/images/NexusGardenChars8x8.png", 8, 8, 56, 8, "right"),
     ("nexusGardenChars16x16", "kabam/rotmg/assets/custom/images/NexusGardenChars16x16.png", 16, 16, 112, 16, "right"),
@@ -281,10 +299,12 @@ RS_ONLY_CHARS = [
     ("blackBetweenChars32x32", "kabam/rotmg/assets/custom/images/BlackBetweenChars32x32.png", 32, 32, 224, 32, "right"),
     # the Crucible's champions, their echoes and its minions (tools/build_crucible.py)
     ("crucibleChars16x16", "kabam/rotmg/assets/custom/images/CrucibleChars16x16.png", 16, 16, 112, 16, "right"),
-    ("crucibleChars32x32", "kabam/rotmg/assets/custom/images/CrucibleChars32x32.png", 32, 32, 224, 32, "right"),
+    ("crucibleFirst80x80", "kabam/rotmg/assets/custom/images/CrucibleFirst80x80.png", 80, 80, 560, 80, "right"),
+    ("crucibleChars48x48", "kabam/rotmg/assets/custom/images/CrucibleChars48x48.png", 48, 48, 336, 48, "right"),
+    ("crucibleChars80x80", "kabam/rotmg/assets/custom/images/CrucibleChars80x80.png", 80, 80, 560, 80, "right"),
     # the Ice Tomb's monsters, keepers and the Frozen Court (tools/build_ice_tomb.py)
-    ("iceTombChars16x16", "kabam/rotmg/assets/custom/images/IceTombChars16x16.png", 16, 16, 112, 16, "right"),
-    ("iceTombChars32x32", "kabam/rotmg/assets/custom/images/IceTombChars32x32.png", 32, 32, 224, 32, "right"),
+    ("iceTombChars48x48", "kabam/rotmg/assets/custom/images/IceTombChars48x48.png", 48, 48, 336, 48, "right"),
+    ("iceTombChars80x80", "kabam/rotmg/assets/custom/images/IceTombChars80x80.png", 80, 80, 560, 80, "right"),
     # Kheperu, his copies, the keepers and the minions of the Duat (tools/build_duat.py)
     ("duatChars16x16", "kabam/rotmg/assets/custom/images/DuatChars16x16.png", 16, 16, 112, 16, "right"),
     ("duatChars32x32", "kabam/rotmg/assets/custom/images/DuatChars32x32.png", 32, 32, 224, 32, "right"),
@@ -292,9 +312,14 @@ RS_ONLY_CHARS = [
     ("ringbornChars8x8", "kabam/rotmg/assets/custom/images/RingbornChars8x8.png", 8, 8, 56, 8, "right"),
     ("ringbornChars16x16", "kabam/rotmg/assets/custom/images/RingbornChars16x16.png", 16, 16, 112, 16, "right"),
 ]
-# (name, file): 3D models only the Rust client draws: the Nexus garden's houses, teahouse,
+# The Nexus's scenery (tools/nexus_garden/scenery3d.py), as its scripts list it.
+SCENERY_MODELS = os.path.join(ROOT, "tools", "nexus_garden", "scenery_models.json")
+# (name, file): 3D models only the Rust client draws: that scenery, the Nexus garden's houses, teahouse,
 # storehouse, pagoda, smithy, torii, railings and fences (tools/build_nexus_garden.py)
 RS_ONLY_MODELS = [
+    (name, "kabam/rotmg/assets/custom/objects/" + file)
+    for models in json.load(open(SCENERY_MODELS)).values() for name, file in models
+] + [
     (name, "kabam/rotmg/assets/custom/objects/nexusGarden%s.obj" % name[3:].replace(" ", ""))
     for name in ("NG House", "NG Teahouse", "NG Storehouse", "NG Pagoda", "NG Smithy", "NG Torii", "NG Wood Rail",
                  "NG Stone Rail", "NG Bamboo Fence", "NG Yatai", "NG Cart Stall", "NG Parasol Stall", "NG Arch Bridge",
@@ -343,6 +368,7 @@ RS_ONLY_OBJECT_XML = ["kabam/rotmg/assets/custom/xmls/HashCellarObjects.xml",
                       "kabam/rotmg/assets/custom/xmls/NexusGardenObjects.xml",
                       "kabam/rotmg/assets/custom/xmls/NexusIslandsObjects.xml",
                       "kabam/rotmg/assets/custom/xmls/NexusChristmasObjects.xml",
+                      "kabam/rotmg/assets/custom/xmls/ElderShots.xml",
                       "kabam/rotmg/assets/custom/xmls/Resurrection.xml",
                       "kabam/rotmg/assets/custom/xmls/BlackBetweenObjects.xml",
                       "kabam/rotmg/assets/custom/xmls/CrucibleObjects.xml",

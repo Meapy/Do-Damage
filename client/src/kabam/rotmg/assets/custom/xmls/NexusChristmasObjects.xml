@@ -22,6 +22,16 @@
 		<Static />
 		<OccupySquare />
 		<EnemyOccupySquare />
+		<Model>NX Fir 1</Model>
+		<Model>NX Fir 2</Model>
+		<ModelTexture>
+			<File>nexusChristmasModels128x128</File>
+			<Index>0x01</Index>
+		</ModelTexture>
+		<ModelTurns>8</ModelTurns>
+		<ModelContrast>0.28</ModelContrast>
+		<ModelShadow>0.16</ModelShadow>
+		<ModelDepthSort />
 	</Object>
 	<Object type="0xD501" id="NX Lit Fir">
 		<DisplayId>Christmas Fir</DisplayId>
@@ -55,6 +65,16 @@
 		<Static />
 		<OccupySquare />
 		<EnemyOccupySquare />
+		<Model>NX Lit Fir 1</Model>
+		<Model>NX Lit Fir 2</Model>
+		<ModelTexture>
+			<File>nexusChristmasModels128x128</File>
+			<Index>0x02</Index>
+		</ModelTexture>
+		<ModelTurns>8</ModelTurns>
+		<ModelContrast>0.28</ModelContrast>
+		<ModelShadow>0.16</ModelShadow>
+		<ModelDepthSort />
 	</Object>
 	<Object type="0xD502" id="NX Lit Fir B">
 		<DisplayId>Christmas Fir</DisplayId>
@@ -88,6 +108,16 @@
 		<Static />
 		<OccupySquare />
 		<EnemyOccupySquare />
+		<Model>NX Lit Fir B 1</Model>
+		<Model>NX Lit Fir B 2</Model>
+		<ModelTexture>
+			<File>nexusChristmasModels128x128</File>
+			<Index>0x03</Index>
+		</ModelTexture>
+		<ModelTurns>8</ModelTurns>
+		<ModelContrast>0.28</ModelContrast>
+		<ModelShadow>0.16</ModelShadow>
+		<ModelDepthSort />
 	</Object>
 	<Object type="0xD503" id="NX Young Fir">
 		<DisplayId>Young Fir</DisplayId>
@@ -110,6 +140,16 @@
 		<Static />
 		<OccupySquare />
 		<EnemyOccupySquare />
+		<Model>NX Young Fir 1</Model>
+		<Model>NX Young Fir 2</Model>
+		<ModelTexture>
+			<File>nexusChristmasModels128x128</File>
+			<Index>0x04</Index>
+		</ModelTexture>
+		<ModelTurns>8</ModelTurns>
+		<ModelContrast>0.28</ModelContrast>
+		<ModelShadow>0.16</ModelShadow>
+		<ModelDepthSort />
 	</Object>
 	<Object type="0xD504" id="NX Grand Fir">
 		<DisplayId>Christmas Tree</DisplayId>
@@ -143,6 +183,14 @@
 		<Static />
 		<OccupySquare />
 		<EnemyOccupySquare />
+		<Model>NX Grand Fir</Model>
+		<ModelTexture>
+			<File>nexusChristmasModels128x128</File>
+			<Index>0x05</Index>
+		</ModelTexture>
+		<ModelContrast>0.28</ModelContrast>
+		<ModelShadow>0.16</ModelShadow>
+		<ModelDepthSort />
 	</Object>
 	<Object type="0xD506" id="NX Present">
 		<DisplayId>Present</DisplayId>
@@ -178,6 +226,35 @@
 		<Static />
 		<OccupySquare />
 		<EnemyOccupySquare />
+		<Model>NX Present</Model>
+		<ModelTexture>
+			<File>nexusChristmasModels128x128</File>
+			<Index>0x06</Index>
+		</ModelTexture>
+		<ModelTexture>
+			<File>nexusChristmasModels128x128</File>
+			<Index>0x07</Index>
+		</ModelTexture>
+		<ModelTexture>
+			<File>nexusChristmasModels128x128</File>
+			<Index>0x08</Index>
+		</ModelTexture>
+		<ModelTexture>
+			<File>nexusChristmasModels128x128</File>
+			<Index>0x09</Index>
+		</ModelTexture>
+		<ModelTexture>
+			<File>nexusChristmasModels128x128</File>
+			<Index>0x0a</Index>
+		</ModelTexture>
+		<ModelTexture>
+			<File>nexusChristmasModels128x128</File>
+			<Index>0x0b</Index>
+		</ModelTexture>
+		<ModelTurns>16</ModelTurns>
+		<ModelContrast>0.45</ModelContrast>
+		<ModelShadow>0.16</ModelShadow>
+		<ModelDepthSort />
 	</Object>
 	<Object type="0xD507" id="NX Present Pile">
 		<DisplayId>Presents</DisplayId>
@@ -191,6 +268,14 @@
 		<Static />
 		<OccupySquare />
 		<EnemyOccupySquare />
+		<Model>NX Present Pile</Model>
+		<ModelTexture>
+			<File>nexusChristmasModels128x128</File>
+			<Index>0x0c</Index>
+		</ModelTexture>
+		<ModelContrast>0.45</ModelContrast>
+		<ModelShadow>0.16</ModelShadow>
+		<ModelDepthSort />
 	</Object>
 	<Object type="0xD508" id="NX Snowman">
 		<DisplayId>Snowman</DisplayId>
@@ -210,6 +295,15 @@
 		<Static />
 		<OccupySquare />
 		<EnemyOccupySquare />
+		<Model>NX Snowman 1</Model>
+		<Model>NX Snowman 2</Model>
+		<ModelTexture>
+			<File>nexusChristmasModels128x128</File>
+			<Index>0x0d</Index>
+		</ModelTexture>
+		<ModelContrast>0.3</ModelContrast>
+		<ModelShadow>0.16</ModelShadow>
+		<ModelDepthSort />
 	</Object>
 	<Object type="0xD509" id="NX Candy Cane">
 		<DisplayId>Candy Cane</DisplayId>
@@ -223,6 +317,14 @@
 		<Static />
 		<OccupySquare />
 		<EnemyOccupySquare />
+		<Model>NX Candy Cane</Model>
+		<ModelTexture>
+			<File>nexusChristmasModels128x128</File>
+			<Index>0x0e</Index>
+		</ModelTexture>
+		<ModelContrast>0.45</ModelContrast>
+		<ModelShadow>0.16</ModelShadow>
+		<ModelDepthSort />
 	</Object>
 	<Object type="0xD50A" id="NX Holly">
 		<DisplayId>Holly</DisplayId>
@@ -245,6 +347,16 @@
 		<Static />
 		<OccupySquare />
 		<EnemyOccupySquare />
+		<Model>NX Holly 1</Model>
+		<Model>NX Holly 2</Model>
+		<ModelTexture>
+			<File>nexusChristmasModels128x128</File>
+			<Index>0x0f</Index>
+		</ModelTexture>
+		<ModelTurns>8</ModelTurns>
+		<ModelContrast>0.3</ModelContrast>
+		<ModelShadow>0.16</ModelShadow>
+		<ModelDepthSort />
 	</Object>
 	<Object type="0xD50B" id="NX Snow Drift">
 		<DisplayId>Snow</DisplayId>
@@ -267,6 +379,16 @@
 		<NoMiniMap />
 		<ShadowSize>0</ShadowSize>
 		<Static />
+		<Model>NX Snow Drift 1</Model>
+		<Model>NX Snow Drift 2</Model>
+		<ModelTexture>
+			<File>nexusChristmasModels128x128</File>
+			<Index>0x10</Index>
+		</ModelTexture>
+		<ModelTurns>8</ModelTurns>
+		<ModelContrast>0.25</ModelContrast>
+		<ModelShadow>0.1</ModelShadow>
+		<ModelDepthSort />
 	</Object>
 	<Object type="0xD51E" id="NX XP Duck">
 		<DisplayId>XP Duck</DisplayId>
@@ -328,6 +450,16 @@
 		<Static />
 		<OccupySquare />
 		<EnemyOccupySquare />
+		<Model>NX Snowy Black Pine 1</Model>
+		<Model>NX Snowy Black Pine 2</Model>
+		<ModelTexture>
+			<File>nexusChristmasModels128x128</File>
+			<Index>0x11</Index>
+		</ModelTexture>
+		<ModelTurns>2</ModelTurns>
+		<ModelContrast>0.35</ModelContrast>
+		<ModelShadow>0.16</ModelShadow>
+		<ModelDepthSort />
 	</Object>
 	<Object type="0xD50D" id="NX Snowy Bamboo">
 		<Class>GameObject</Class>
@@ -349,6 +481,16 @@
 		<Static />
 		<OccupySquare />
 		<EnemyOccupySquare />
+		<Model>NX Snowy Bamboo 1</Model>
+		<Model>NX Snowy Bamboo 2</Model>
+		<ModelTexture>
+			<File>nexusChristmasModels128x128</File>
+			<Index>0x12</Index>
+		</ModelTexture>
+		<ModelTurns>4</ModelTurns>
+		<ModelContrast>0.2</ModelContrast>
+		<ModelShadow>0.16</ModelShadow>
+		<ModelDepthSort />
 	</Object>
 	<Object type="0xD50E" id="NX Snowy Boulder">
 		<Class>GameObject</Class>
@@ -370,6 +512,16 @@
 		<Static />
 		<OccupySquare />
 		<EnemyOccupySquare />
+		<Model>NX Snowy Boulder 1</Model>
+		<Model>NX Snowy Boulder 2</Model>
+		<ModelTexture>
+			<File>nexusChristmasModels128x128</File>
+			<Index>0x13</Index>
+		</ModelTexture>
+		<ModelTurns>8</ModelTurns>
+		<ModelContrast>0.28</ModelContrast>
+		<ModelShadow>0.16</ModelShadow>
+		<ModelDepthSort />
 	</Object>
 	<Object type="0xD50F" id="NX Snowy Bench">
 		<Class>GameObject</Class>
@@ -381,6 +533,14 @@
 		<Static />
 		<OccupySquare />
 		<EnemyOccupySquare />
+		<Model>NX Snowy Bench</Model>
+		<ModelTexture>
+			<File>nexusChristmasModels128x128</File>
+			<Index>0x14</Index>
+		</ModelTexture>
+		<ModelContrast>0.3</ModelContrast>
+		<ModelShadow>0.16</ModelShadow>
+		<ModelDepthSort />
 	</Object>
 	<Object type="0xD510" id="NX Snowy Stone Lantern">
 		<Class>GameObject</Class>
@@ -406,6 +566,18 @@
 		<Static />
 		<OccupySquare />
 		<EnemyOccupySquare />
+		<Model>NX Snowy Stone Lantern</Model>
+		<ModelTexture time="0.6">
+			<File>nexusChristmasModels128x128</File>
+			<Index>0x15</Index>
+		</ModelTexture>
+		<ModelTexture time="0.2">
+			<File>nexusChristmasModels128x128</File>
+			<Index>0x16</Index>
+		</ModelTexture>
+		<ModelContrast>0.3</ModelContrast>
+		<ModelShadow>0.16</ModelShadow>
+		<ModelDepthSort />
 	</Object>
 	<Object type="0xD511" id="NX Snowy Paper Lantern">
 		<Class>GameObject</Class>
@@ -431,6 +603,18 @@
 		<Static />
 		<OccupySquare />
 		<EnemyOccupySquare />
+		<Model>NX Snowy Paper Lantern</Model>
+		<ModelTexture time="0.7">
+			<File>nexusChristmasModels128x128</File>
+			<Index>0x17</Index>
+		</ModelTexture>
+		<ModelTexture time="0.15">
+			<File>nexusChristmasModels128x128</File>
+			<Index>0x18</Index>
+		</ModelTexture>
+		<ModelContrast>0.3</ModelContrast>
+		<ModelShadow>0.16</ModelShadow>
+		<ModelDepthSort />
 	</Object>
 	<Object type="0xD512" id="NX Snowy Paper Lantern L">
 		<DisplayId>Paper Lantern</DisplayId>
@@ -457,6 +641,18 @@
 		<Static />
 		<OccupySquare />
 		<EnemyOccupySquare />
+		<Model>NX Snowy Paper Lantern L</Model>
+		<ModelTexture time="0.7">
+			<File>nexusChristmasModels128x128</File>
+			<Index>0x19</Index>
+		</ModelTexture>
+		<ModelTexture time="0.15">
+			<File>nexusChristmasModels128x128</File>
+			<Index>0x1a</Index>
+		</ModelTexture>
+		<ModelContrast>0.3</ModelContrast>
+		<ModelShadow>0.16</ModelShadow>
+		<ModelDepthSort />
 	</Object>
 	<Object type="0xD513" id="NX Snowy Wayside Shrine">
 		<Class>GameObject</Class>
@@ -468,6 +664,14 @@
 		<Static />
 		<OccupySquare />
 		<EnemyOccupySquare />
+		<Model>NX Snowy Wayside Shrine</Model>
+		<ModelTexture>
+			<File>nexusChristmasModels128x128</File>
+			<Index>0x1b</Index>
+		</ModelTexture>
+		<ModelContrast>0.3</ModelContrast>
+		<ModelShadow>0.16</ModelShadow>
+		<ModelDepthSort />
 	</Object>
 	<Object type="0xD514" id="NX Snowy Weapon Rack">
 		<Class>GameObject</Class>
@@ -479,6 +683,14 @@
 		<Static />
 		<OccupySquare />
 		<EnemyOccupySquare />
+		<Model>NX Snowy Weapon Rack</Model>
+		<ModelTexture>
+			<File>nexusChristmasModels128x128</File>
+			<Index>0x1c</Index>
+		</ModelTexture>
+		<ModelContrast>0.3</ModelContrast>
+		<ModelShadow>0.16</ModelShadow>
+		<ModelDepthSort />
 	</Object>
 	<Object type="0xD515" id="NX Snowy Straw Dummy">
 		<Class>GameObject</Class>
@@ -490,6 +702,14 @@
 		<Static />
 		<OccupySquare />
 		<EnemyOccupySquare />
+		<Model>NX Snowy Straw Dummy</Model>
+		<ModelTexture>
+			<File>nexusChristmasModels128x128</File>
+			<Index>0x1d</Index>
+		</ModelTexture>
+		<ModelContrast>0.3</ModelContrast>
+		<ModelShadow>0.16</ModelShadow>
+		<ModelDepthSort />
 	</Object>
 	<Object type="0xD516" id="NX Snowy Taiko">
 		<Class>GameObject</Class>
@@ -501,6 +721,14 @@
 		<Static />
 		<OccupySquare />
 		<EnemyOccupySquare />
+		<Model>NX Snowy Taiko</Model>
+		<ModelTexture>
+			<File>nexusChristmasModels128x128</File>
+			<Index>0x1e</Index>
+		</ModelTexture>
+		<ModelContrast>0.3</ModelContrast>
+		<ModelShadow>0.16</ModelShadow>
+		<ModelDepthSort />
 	</Object>
 	<Object type="0xD517" id="NX Snowy Anvil">
 		<Class>GameObject</Class>
@@ -512,6 +740,14 @@
 		<Static />
 		<OccupySquare />
 		<EnemyOccupySquare />
+		<Model>NX Snowy Anvil</Model>
+		<ModelTexture>
+			<File>nexusChristmasModels128x128</File>
+			<Index>0x1f</Index>
+		</ModelTexture>
+		<ModelContrast>0.3</ModelContrast>
+		<ModelShadow>0.16</ModelShadow>
+		<ModelDepthSort />
 	</Object>
 	<Object type="0xD518" id="NX Snowy Nobori Red">
 		<Class>GameObject</Class>
@@ -538,6 +774,18 @@
 		<Static />
 		<OccupySquare />
 		<EnemyOccupySquare />
+		<Model>NX Snowy Nobori Red</Model>
+		<ModelTexture time="0.5">
+			<File>nexusChristmasModels128x128</File>
+			<Index>0x20</Index>
+		</ModelTexture>
+		<ModelTexture time="0.5">
+			<File>nexusChristmasModels128x128</File>
+			<Index>0x21</Index>
+		</ModelTexture>
+		<ModelContrast>0.2</ModelContrast>
+		<ModelShadow>0.16</ModelShadow>
+		<ModelDepthSort />
 	</Object>
 	<Object type="0xD519" id="NX Snowy Nobori Indigo">
 		<Class>GameObject</Class>
@@ -564,6 +812,18 @@
 		<Static />
 		<OccupySquare />
 		<EnemyOccupySquare />
+		<Model>NX Snowy Nobori Indigo</Model>
+		<ModelTexture time="0.55">
+			<File>nexusChristmasModels128x128</File>
+			<Index>0x22</Index>
+		</ModelTexture>
+		<ModelTexture time="0.55">
+			<File>nexusChristmasModels128x128</File>
+			<Index>0x23</Index>
+		</ModelTexture>
+		<ModelContrast>0.2</ModelContrast>
+		<ModelShadow>0.16</ModelShadow>
+		<ModelDepthSort />
 	</Object>
 	<Object type="0xD51A" id="NX Snowy Samurai Statue">
 		<Class>GameObject</Class>
@@ -576,6 +836,14 @@
 		<Static />
 		<OccupySquare />
 		<EnemyOccupySquare />
+		<Model>NX Snowy Samurai Statue</Model>
+		<ModelTexture>
+			<File>nexusChristmasModels128x128</File>
+			<Index>0x24</Index>
+		</ModelTexture>
+		<ModelContrast>0.3</ModelContrast>
+		<ModelShadow>0.2</ModelShadow>
+		<ModelDepthSort />
 	</Object>
 	<Object type="0xD51B" id="NX Snowy Grass Tuft">
 		<Class>GameObject</Class>
@@ -612,6 +880,15 @@
 		<Static />
 		<OccupySquare />
 		<EnemyOccupySquare />
+		<Model>NX Snowy Bar Stool</Model>
+		<ModelTexture>
+			<File>nexusChristmasModels128x128</File>
+			<Index>0x25</Index>
+		</ModelTexture>
+		<ModelTurns>8</ModelTurns>
+		<ModelContrast>0.45</ModelContrast>
+		<ModelShadow>0.16</ModelShadow>
+		<ModelDepthSort />
 	</Object>
 	<Object type="0xD51D" id="NX Snowy Telescope">
 		<DisplayId>Telescope</DisplayId>
@@ -625,6 +902,14 @@
 		<Static />
 		<OccupySquare />
 		<EnemyOccupySquare />
+		<Model>NX Snowy Telescope</Model>
+		<ModelTexture>
+			<File>nexusChristmasModels128x128</File>
+			<Index>0x26</Index>
+		</ModelTexture>
+		<ModelContrast>0.45</ModelContrast>
+		<ModelShadow>0.16</ModelShadow>
+		<ModelDepthSort />
 	</Object>
 	<Object type="0xD505" id="NX Great Christmas Tree">
 		<DisplayId>The Great Christmas Tree</DisplayId>

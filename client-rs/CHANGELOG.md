@@ -12,6 +12,44 @@ Keep each version short: changes go under `### ` group headings (Oryx 5, Arena, 
 on), one line per change players notice, summed up rather than item by item (the wiki has the
 details). Add to a group's line when a change adds to it, rather than adding another line.
 
+## 2.7.9 (2026-12-26)
+
+### The Crucible
+- **The tower goes on past Vaelith:** the way up now builds itself on from the Apex, to harder champions, each with a trick of their own that you can turn against them. A portal home opens after the fifth floor, and your climb counts for every floor you cleared, even if you fall further up.
+- **VI. The Stormspire, Tavrex, the Storm Warden:** his lightning follows you. Lead it to the storm rods, and three charged rods strike him instead. He drops a Life potion for certain, a new Sorcerer scepter, **Tavrex's Conductor**, which plants a rod your next casts burst from, and a pet, Lil' Tavrex.
+- **VII. The Lightless Gallery, Nocthul, the Unlit:** he floods the floor with living ink, and wherever you walk it turns to light. Light enough of it and he is laid bare. He drops a Mana potion for certain, a new Ninja star, **Nocthul's Brush**, which paints a trail that hurts enemies and speeds up allies while you hold it, and a pet, Lil' Nocthul.
+- **VIII. The Wyrmcoil, Ouroveth, the Sky-Eater:** a serpent as long as the arena who eats the floor out from under you, and then eats you: part of the fight is inside him, against his heart. Burst the length of him a bite went into and the floor falls back. He drops a Life potion for certain, a new Summoner's summon, **Ouroveth's Fang**, a young sky-eater that grows with everything it's fed, and a pet, Lil' Ouroveth.
+- **IX. The Gilded Table, Mirabel, the Last Wager:** she deals three cards, each with a gain for you and one for her, and you choose by standing on one. Ride her roulette wheel, and catch her cheating: stay on the marked card and you call her bluff. She drops a Mana potion for certain, a new Trickster prism, **Mirabel's Marked Deck**, which deals a different suit each time you use it and shows you the next, and a pet, Lil' Mirabel.
+- **X. The Summit, Caedryn, the First Climber:** the top of the tower, with the sun coming up as you fight. He knows your class's craft and uses it on you. Dodge it and he's off balance. Then the whole tower comes back to fight beside him, and there's one more stair to climb while it falls away behind you. He drops a Life potion for certain, a new ring for any class, **The First Climber's Band**, which makes you stronger for every few seconds you go unhurt, and a pet, Lil' Caedryn.
+- **Hear them:** all ten champions now have music of their own, sounds for what they do and a voice as they speak, from Ferrogrim's marching anvils, Nerissa's siren song, Pyrrhax's drums, Chronarch's clockwork fugue (played backwards when he turns time back) and Vaelith's great organ, which brings back the tune of each champion she calls up, to a storm in drums and guitars, a music box in the dark, a hunt that goes quiet inside the serpent, a swing band, and the tower's own theme rising with the sun.
+- **The first five champions, redrawn:** Ferrogrim, Nerissa, Pyrrhax, Chronarch and Vaelith now stand as tall and as detailed as the champions above them, in every form they take, and all thirty of their shots are new and animated. Their pets, and their echoes on the Apex, wear the new look too.
+
+### The Ice Tomb
+- **Redrawn from the door to the thrones:** Kaldrun, Ysolde and Hrimgar are drawn as finely as the Crucible's champions, in the ice, out of it and in their second forms. So are the Seal Keepers, every monster, relic, seal, coffin and brazier, and all fourteen kinds of shot, which are animated now. Their pets wear the new look too. The fights, loot and everything's size are the same.
+
+### Elder dungeons
+- **The Elder bosses, sharper and fiercer:** all 29 are the bosses you know, in twice the detail and a little bigger, with burning eyes, fire, frost and smoke about them, and a proper strike: Dreadstump's pistol goes off, Stheno's snakes lash out, the dragons breathe right across the room. Raise one with a Necromantic Relic and the same boss comes back grey and cracked, soul-fire burning in it. They fight the same.
+- **Their dungeons' monsters too:** the pirates, demons, skeletons, cultists, snakes, sprites and the rest, more than 350 of them, are the ones you know in twice the detail, with lit eyes, embers and spirits about them and a strike of their own. Many that slid about on a single picture now walk, float, flap or slither. The smallest stand a little taller so you can see them; all hit and are hit as before.
+- **Shots of their own:** each Elder dungeon's monsters now throw things of its own, all animated: doubloons and boarding cutlasses in the Pirate Cave, coffins and blood bats in the Manor, ankhs and khopeshes in the Tomb, trapped breath and coral tridents in the Trench. Each has a faint light and a short trail. A raised boss fires the dead version of the same shot, in soul-green and grave-violet. They hit as they did.
+- **Floors and walls that suit the place:** no more brown stone everywhere. Every floor is laid out as one big picture in quiet colours: paving with serpents, suns and skulls carved into it, dunes, planks, meadows, marble with gold running through. Lava, seas and the void flow. Walls stand in heavy courses under dark tops, so you can see at a glance where you can walk: mossy jade in the Snake Pit, cold crypts in the Undead Lair, glowing seams in the Abyss, portraits in the Manor, each dragon's scales in the Lair of Draconis.
+
+### Realm 2
+- **Every one of its own monsters redrawn:** all 167, each with a drawing of its own, far more detail and its own way of striking. That's both quest bosses of every land, from the Tesseract and the Abyssal Kraken to the Tyrant King; the Plague Doctor, Possessed Pumpkin and Ancient Kaiju; the bosses waiting in the camps and by the waystones; Loki, Chronos, Raijin, Apollo, Artemis and Fenrir; and everything smaller, down to the Cubelets. Bosses stand as tall as they did and the smallest a little taller so you can see them; all hit and are hit as before. Pets made in their likeness match.
+- **Its lands and shots redrawn too:** all 192 of its monsters' shots are new and animated, and so are the trees, ruins, corals, tombs and braziers of every land, its floors and its walls. Floors now fade into one another where they meet.
+
+### Realm Pass
+- **Frostfall's skins remade:** the Frostcrown Archmage, the Winterguard and the Aurora Ranger are drawn anew, each still its class at a glance: a crown of ice shards and a snowflake staff, horns of ice and a sword hewn from a glacier, a fox's ears and a tail of northern lights. They walk, wind up and strike in every direction, each in a way of its own.
+- **Auras and skin effects in finer light:** all six auras and the effects of the season skins are redrawn, with snowflakes, standing crystals, real flames and stars that pass behind you and in front. The Phoenix Reborn has new wings.
+
+### The Nexus
+- **The gardens stand up in 3D:** every tree, bush, rock and lantern, the Elder Sakura over the realm portal, the banners, statue, drums and shrines, the Armoire and the Guild Register are solid now and turn with your camera, no two trees in a grove quite alike. So is everything in the snow: the firs and their lights, the presents, snowmen, holly and candy canes. The guild halls and vaults they stand in change with them.
+
+### Your vault
+- **Key & Pet Storage takes more:** Vials of Pure Darkness, Oryx's incantations (the Inferno's and Elysium's among them) and the Sword, Shield and Helmet Runes now go in with your keys.
+
+### Game
+- **Ghosts shake off what killed them:** lingering at your grave, you no longer stay slowed, paralyzed or under any other effect you died with.
+
 ## 2.7.8 (2026-12-23)
 
 ### Your vault

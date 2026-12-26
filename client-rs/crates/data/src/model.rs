@@ -3,7 +3,9 @@
 //! texture; those whose material starts with "Glow" give off their own light, so they're drawn
 //! unshaded (lit windows and lanterns: the Nexus garden's models, tools/build_nexus_garden.py),
 //! and "GlowTwinkle0" to "GlowTwinkle3" glow and twinkle, each in its own turn (the Great
-//! Christmas Tree's lights, tools/build_nexus_christmas.py). Faces are kept in `ModelFace3D.compare` order (lowest first), which is the order
+//! Christmas Tree's lights, tools/build_nexus_christmas.py). "Decal" before any of these lies flat
+//! on the face behind it: drawn just after it where the faces are sorted for the view
+//! (`<ModelDepthSort/>`). Faces are kept in `ModelFace3D.compare` order (lowest first), which is the order
 //! they're drawn in.
 
 #[derive(Debug, Clone, PartialEq)]
@@ -15,6 +17,8 @@ pub struct ModelFace {
     pub glow: bool,
     /// A light that twinkles: its turn (0 to 3) in the twinkling, `twinkle`.
     pub twinkle: Option<u8>,
+    /// Lies flat on what's behind it.
+    pub decal: bool,
 }
 
 /// How bright a twinkling light (`ModelFace::twinkle`) is at `time` (ms): each of the four turns
@@ -91,10 +95,12 @@ impl Model {
         }
         for (keys, mtl) in faces {
             let indices = keys.iter().map(|k| corner_of[key_index[k]]).collect();
+            let decal = mtl.as_ref().is_some_and(|m| m.starts_with("Decal"));
+            let mtl = mtl.map(|m| m.strip_prefix("Decal").map(str::to_owned).unwrap_or(m));
             let textured = mtl.as_ref().is_none_or(|m| !m.starts_with("Solid"));
             let glow = mtl.as_ref().is_some_and(|m| m.starts_with("Glow"));
             let twinkle = mtl.as_ref().and_then(|m| m.strip_prefix("GlowTwinkle")).and_then(|n| n.parse::<u8>().ok()).map(|n| n % 4);
-            model.faces.push(ModelFace { indices, textured, glow, twinkle });
+            model.faces.push(ModelFace { indices, textured, glow, twinkle, decal });
         }
         // ModelFace3D.compare: by lowest z, then highest z. The sort is stable, as is
         // Array.sort for equal keys in practice.

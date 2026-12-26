@@ -431,8 +431,8 @@
 	<!-- the Crucible, the boss-only tower over the Arena; built by tools/build_crucible.py, run by
 	     CrucibleWorld.cs -->
 	<World id="The Crucible">
-		<Width>48</Width>
-		<Height>460</Height>
+		<Width>72</Width>
+		<Height>811</Height>
 		<MapJM>Dungeons/The Crucible/The Crucible.jm</MapJM>
 		<!-- the Rust client's ember sky (cruciblesky.rs SKY_CRUCIBLE) and the floors' undersides -->
 		<Background>9</Background>

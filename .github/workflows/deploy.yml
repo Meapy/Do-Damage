@@ -77,7 +77,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - uses: ./.github/actions/toolchain
       - name: Build the bundle (nothing is sent)
         run: python deploy/deploy.py --config deploy/vps.example.json --dry-run --no-publish --no-releases
@@ -101,7 +101,7 @@ jobs:
         run: |
           echo "sign=$HAS_KEY" >> "$GITHUB_OUTPUT"
           [ "$HAS_KEY" = true ] || echo "No CLIENT_UPDATE_KEY secret: the client isn't published here." >> "$GITHUB_STEP_SUMMARY"
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         if: steps.key.outputs.sign == 'true'
         with:
           fetch-depth: 0
@@ -109,7 +109,7 @@ jobs:
         if: steps.key.outputs.sign == 'true'
         with:
           workspaces: client-rs
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         if: steps.key.outputs.sign == 'true'
         with:
           python-version: "3.12"
@@ -132,7 +132,7 @@ jobs:
       - name: Forget the secrets
         if: always()
         run: rm -f build/client-update.key deploy/vps.local.json deploy/discord.local.env ~/.ssh/dodmg_deploy
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         if: steps.publish.outputs.published == 'true'
         with:
           name: client-releases
@@ -149,7 +149,7 @@ jobs:
     environment: production
     timeout-minutes: 90
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           fetch-depth: 0
       - uses: ./.github/actions/toolchain
@@ -163,7 +163,7 @@ jobs:
         run: python deploy/ci_setup.py
       - name: The client releases just published
         if: needs.client.outputs.published == 'true'
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v7
         with:
           name: client-releases
           path: dist

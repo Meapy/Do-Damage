@@ -135,6 +135,8 @@ python tools\testclient\iso_stack.py --slot 1 stop
   has `NexusGuide.OpenDungeon` (`RealmManager.Restore` or `opened again` don't always show).
   Before that the account server lists no world servers and the client stops at the server list,
   and a client started the moment `start` returned has hung at sign-in: give it about 8 s.
+- `start --map-event none` plays the everyday maps in December, `--map-event Christmas` the snowed-in
+  ones in June.
 - Each `start --data-from` copies the data again: changes made to the test copy are lost.
 - A world server that dies at start with `SocketException (10048)` in `ws.out` found its port
   taken, sometimes by another program's outgoing connection (`netstat -ano` shows the port as a
@@ -262,6 +264,24 @@ Example, the Arena (portal in the shrine's floor north-west of the spawn; monste
   picture is past the end of its sheet, or the sheet isn't in the manifest): after new art, look for
   the monsters themselves in a `--shot`. In `tools/gen_rs_manifest.py` an animated sheet's last two
   sizes are one character's block (56x8 for a row of 8x8), not the whole sheet's.
+- **Comparing frame rates:** give the old client the old assets: it reads the checkout it's started
+  in, so unpack `git archive HEAD client/src client-rs/assets` somewhere and start it from there.
+  Compare `v.objects` (or the section you changed) and `tri verts`, not only fps, which swings by a
+  third with what else the PC is doing, and run old and new in turn. After a `pointer shown` in the
+  log, drop the rest: someone's mouse came into the window, and a click walks the character off.
+- **Timing the browser client:** serve each build with its own gateway and drive a headless Edge
+  (`--disable-frame-rate-limit --disable-gpu-vsync`; it uses the real graphics card), wrapping
+  `requestAnimationFrame` before the page loads to time each frame. `window.bskLogin` signs in but
+  stops at the character list: click a card, or what you type goes in its search box and you time
+  the menu. Separate runs differ by 20% with what else the PC does: for a small change, build a
+  throwaway client that switches it on and off every 128 frames and compare neighbouring stretches
+  (wrap `GPURenderPassEncoder.prototype.draw` to tell them apart), and take a CPU profile
+  (`Profiler.start`; the wasm keeps its function names). What costs there is the bytes sent each frame
+  (`writeBuffer` and wgpu's copy for it: 30% of the work in the Nexus's forest), not draw calls:
+  joining 168 into 46 saved nothing, a corner of 32 bytes instead of 56 saved 1.3 ms of 7.6. Try
+  WebGL2 too, with `navigator.gpu` hidden before the page loads.
+- **The camera's angle is saved** (`cameraAngle` in `settings.txt`): delete the line for the angle
+  players start at (315 degrees). Models show their backs from the other side; sprites never do.
 - **A `--shot` that opens black** may be 1x1 pixels: the window had no size then (seen when a client
   started the moment the last one quit). Check the picture's size, leave 5 s between runs and take
   it again.
@@ -293,10 +313,26 @@ Example, the Arena (portal in the shrine's floor north-west of the spawn; monste
   little-endian int32s: the 8 shards, Realmstone, then the 15 cores) through `redis-cli -x`.
 - **Looking at monsters:** Tester's character on the copied data is a Mechanic, and its turrets
   and pet kill what you `/spawn` in a vault within seconds (a Court boss inside 20 s), and the
-  monsters crowd onto you. For a sprite's look, render the sheet with an outline instead (as
-  `tools/ice_tomb/pixels.py`'s were checked); for a shot in game, take it a few seconds after the
+  monsters crowd onto you. For a sprite's look, render the sheet with an outline instead
+  (`outlined` in `tools/crucible/forge.py`); for a shot in game, take it a few seconds after the
   last `/spawn`. For a target that lasts, give it the health:
-  `/spawn {"spawns":[{"name":"Skull Shrine","hp":5000000}]}`.
+  `/spawn {"spawns":[{"name":"Skull Shrine","hp":5000000}]}`. A quest
+  monster larger than its `Size` is a rare, epic or legendary roll (`RollSize`), one in five. The Ice Tomb's Court needs no seals broken: in the
+  tomb, `/spawn` the Heart of Winter and the three, then `/smite 10 24000` breaks the Heart.
+- **A whole fight in one run:** `python tools/testclient/film.py <prefix> <seconds,...> <client flags>`
+  runs the debug client and saves its own window at each of those seconds after it joins (a `--shot`
+  saves one frame and quits). For the Crucible, `--say "/crucible;;/god;;/crucible floor 6;;/nothing;;/nothing;;/smite 40 140000;;..."`:
+  the champion comes about 8 s after `floor`, can't be hurt for 3 s, and `/smite` past two phases at once skips the first.
+  For an aura or a pass skin: `--say "/vault;;/removepet;;/passadmin look <aura> [skin]"` (the test's Lil' Oryx
+  otherwise stands on you), a line about every 3 s from the first picture's clock; the skin must be your class's, so set
+  `charType` on `char.1.<id>` in the stack's own Redis (the character it joins with) while offline.
+  It uses this PC's saved options (Music off there is off in the test): set `CLIENT_APPDATA` to a
+  folder with its own `betterSkillys-rs/settings.txt` for others. `music:` and `sound:` lines in the log
+  say what played. `/tppos x y` puts you where a phase wants you (whole numbers, on ground that's there:
+  onto a realm's sea it does nothing and says nothing, so follow it with `/pos`). To see monsters side by side, `/spawn
+  {"spawns":[{"name":"..","x":[..],"y":[..]}]}` round that spot; `/realm2 camp <name>` stops at the
+  camp's edge, its boss out of sight. A whole climb:
+  `/crucible;;/god;;GO;;/crucible up` (walks you up every way) and a `/smite 60 9999999` every line after.
 - **The Arena's fights:** `--say "/arena;;/god;;/arenatest probe 70 <names, split by commas>"`
   with the bot, then read `ArenaProbe:` in `build/iso<N>/ws/logs` (about 25 s a boss). A boss whose
   helpers heal themselves can time out with only those left, as the probe's strikes are weak. For one

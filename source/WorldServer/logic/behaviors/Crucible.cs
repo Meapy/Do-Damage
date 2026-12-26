@@ -59,6 +59,30 @@ namespace WorldServer.logic.behaviors
         // fills r.Want: square offset from the centre -> the ground it shows now
         protected internal abstract void Shape(Entity host, Run r);
 
+        // how often it strikes and how long it warns first, for what's heard (0: once)
+        protected virtual (int EveryMs, int WarnMs) Beat => (0, 0);
+        private byte _strikes, _warns;
+
+        // heard (ChampionSounds) each time it strikes, and as it warns
+        public CrucibleFloor Heard(byte strikes, byte warns = 0)
+        {
+            _strikes = strikes;
+            _warns = warns;
+            return this;
+        }
+
+        // whatever was due since `was` ms into the state
+        protected internal virtual void Listen(Entity host, int was, int now)
+        {
+            var (every, warn) = Beat;
+            bool Due(int at) => now >= at && (was < at || every > 0 && (now - at) / every > (was - at) / every);
+            var here = new Position(host.X, host.Y);
+            if (_warns != 0 && Due(0))
+                ChampionSounds.Play(host.World, host.Id, here, _warns);
+            if (_strikes != 0 && Due(warn))
+                ChampionSounds.Play(host.World, host.Id, here, _strikes);
+        }
+
         // after each step: anything else the behaviour does (rescuing whoever stands on sky, say)
         protected internal virtual void After(Entity host, Run r, TickTime time) { }
 
@@ -68,6 +92,7 @@ namespace WorldServer.logic.behaviors
             state = r;
             Begin(host, r);
             Apply(host, r, time);
+            Listen(host, -1, 0);
         }
 
         protected override void TickCore(Entity host, TickTime time, ref object state)
@@ -75,6 +100,7 @@ namespace WorldServer.logic.behaviors
             if (state is not Run r)
                 return;
             r.Elapsed += time.ElapsedMsDelta;
+            Listen(host, r.Elapsed - time.ElapsedMsDelta, r.Elapsed);
             if (r.Elapsed < r.Next)
                 return;
             r.Next = r.Elapsed + _stepMs;
@@ -202,6 +228,9 @@ namespace WorldServer.logic.behaviors
             _curve = curve;
         }
 
+        // (they never stop: heard again every so often)
+        protected override (int, int) Beat => (4000, _warnMs);
+
         protected internal override void Begin(Entity host, Run r) => r.Data = (Disc(_inner, _outer), r.Rng.NextDouble() * 360);
 
         protected internal override void Shape(Entity host, Run r)
@@ -242,6 +271,8 @@ namespace WorldServer.logic.behaviors
             _everyMs = everyMs;
             _thickness = thickness;
         }
+
+        protected override (int, int) Beat => (_everyMs, 0);
 
         protected internal override void Begin(Entity host, Run r) => r.Data = (Disc(0.5, _reach), new List<double[]>());
 
@@ -305,6 +336,8 @@ namespace WorldServer.logic.behaviors
             public double Ux, Uy;
             public double[] Gaps;
         }
+
+        protected override (int, int) Beat => (_everyMs, _warnMs);
 
         protected internal override void Begin(Entity host, Run r) => r.Data = (Disc(0, _reach), new List<Sweep>());
 
@@ -379,6 +412,8 @@ namespace WorldServer.logic.behaviors
             _burnMs = burnMs;
             _coolMs = coolMs;
         }
+
+        protected override (int, int) Beat => (_everyMs, _warnMs);
 
         protected internal override void Begin(Entity host, Run r) => r.Data = new List<(int Born, List<(int X, int Y)> Path)>();
 
@@ -487,6 +522,8 @@ namespace WorldServer.logic.behaviors
             // each lit hour's caster and the square its warning spreads from
             public readonly Dictionary<int, (Entity By, int Dx, int Dy)> From = new();
         }
+
+        protected override (int, int) Beat => (_warnMs + _litMs + _gapMs, _warnMs);
 
         protected internal override void Begin(Entity host, Run r) => r.Data = new Chime { Disc = Disc(_inner, _outer) };
 
@@ -651,6 +688,8 @@ namespace WorldServer.logic.behaviors
             r.Data = (squares, new List<(int Side, double U)[]>());
         }
 
+        protected override (int, int) Beat => (_everyMs, _warnMs);
+
         protected internal override void Shape(Entity host, Run r)
         {
             var (squares, gates) = ((List<(int Dx, int Dy)>, List<(int Side, double U)[]>))r.Data;
@@ -719,6 +758,8 @@ namespace WorldServer.logic.behaviors
             public int Cycle = -1, Moved;
             public double X, Y, Tx, Ty;
         }
+
+        protected override (int, int) Beat => (_warnMs + _pourMs + _restMs, _warnMs);
 
         protected internal override void Begin(Entity host, Run r) => r.Data = new Isle { Disc = Disc(0, _reach) };
 
@@ -820,6 +861,12 @@ namespace WorldServer.logic.behaviors
         private readonly CrucibleFloor[] _layers;
 
         public FloorLayers(params CrucibleFloor[] layers) : base(100) => _layers = layers;
+
+        protected internal override void Listen(Entity host, int was, int now)
+        {
+            foreach (var layer in _layers)
+                layer.Listen(host, was, now);
+        }
 
         protected internal override void Begin(Entity host, Run r)
         {
@@ -1056,6 +1103,7 @@ namespace WorldServer.logic.behaviors
             {
                 Crucible.Slam(host, _radius, _damage, _color);
                 Crucible.Shake(host.World);
+                ChampionSounds.Play(host.World, host.Id, new Position(host.X, host.Y), ChampionSounds.Slam);
                 state = -1;
                 return;
             }

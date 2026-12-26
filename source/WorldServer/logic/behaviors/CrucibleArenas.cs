@@ -39,6 +39,21 @@ namespace WorldServer.logic.behaviors
                 ["Decree"] = null, ["Iron"] = "fort", ["Tide"] = "isles", ["Forge"] = "cross",
                 ["Hours"] = "orrery", ["Breaks"] = "shards", ["Unbound"] = "halo", ["Aria"] = "halo",
             },
+            // Tavrex: the pinwheel, then a dynamo's wheel, the thundercloud under the deck, and at the
+            // last its eye, the rest of the cloud adrift round it
+            ["Stormspire Heart"] = new() { ["Static"] = null, ["Blackout"] = null, ["Wires"] = "dynamo", ["Thunderhead"] = "thunderhead", ["Grounded"] = "eye" },
+            // Nocthul: the gallery round his canvas, then his palette, a blot of ink, and at the last an
+            // iris, open in the dark. The canvas itself is the same in all of them (InkFloor paints it)
+            ["Gallery Heart"] = new() { ["Stroke"] = null, ["Portraits"] = null, ["Negative"] = "palette", ["Blot"] = "blot", ["Dark"] = "iris" },
+            // Ouroveth: his ring of stone, down his throat, then spat back out on what he has left of the
+            // floor, and at the last a round of it for him to close his jaws about
+            ["Wyrmcoil Heart"] = new() { ["Sky"] = null, ["Coiled"] = null, ["Throat"] = "gullet", ["Thrash"] = "bitten", ["Ring"] = "ring" },
+            // Mirabel: her table, then her wheel, a club with a card dealt on each leaf, and the last
+            // chip she has
+            ["Table Heart"] = new() { ["Bets"] = null, ["Wheel"] = "roulette", ["Stakes"] = "club", ["AllIn"] = "chip" },
+            // Caedryn: the mountain's top, then a compass of it, a rose of nine petals for the nine
+            // below, the last stair (Summit.cs SummitRules), and the crown it leads to
+            ["Summit Heart"] = new() { ["Duel"] = null, ["Relics"] = "compass", ["Tower"] = "rose", ["Stair"] = "ascent", ["Crown"] = "crown" },
         };
 
         // The forms below are drawn at the floors' design size and grown this many times onto the
@@ -58,7 +73,7 @@ namespace WorldServer.logic.behaviors
         public static readonly Dictionary<string, double> Spin = new()
         {
             ["starfort"] = 3, ["wheel"] = 2.5, ["grate"] = 2.5, ["anvil"] = 3, ["crucible"] = 4,
-            ["shards"] = 5, ["halo"] = 3,
+            ["shards"] = 5, ["halo"] = 3, ["dynamo"] = 4, ["thunderhead"] = 2, ["eye"] = -3,
         };
 
         public static bool Moves(string form) => form != null && (TurnsItself.Contains(form) || Spin.ContainsKey(form));
@@ -408,8 +423,154 @@ namespace WorldServer.logic.behaviors
             return false;
         }
 
+        // ---- Tavrex's Stormspire ----
+
+        // Live Wires: a hub and a rim, six poles between them
+        private static bool Dynamo(int dx, int dy)
+        {
+            var r = Hyp(dx, dy);
+            if (r <= 10 || r >= 12.6 && r <= 15.6)
+                return true;
+            if (r > 15.6)
+                return false;
+            var a = Math.Atan2(dy, dx);
+            for (var k = 0; k < 6; k++)
+                if (Ang(a, Math.PI / 3 * k) * r <= 2)
+                    return true;
+            return false;
+        }
+
+        // Thunderhead: the cloud the deck stood on, its edge billowing
+        private static bool Cloud(int dx, int dy) => Hyp(dx, dy) <= 12 + 1.1 * Math.Sin(7 * Math.Atan2(dy, dx));
+
+        // Grounded: the eye of the storm; past it pieces of the cloud adrift
+        private static bool Eye(int dx, int dy, out bool adrift)
+        {
+            adrift = false;
+            if (Hyp(dx, dy) <= 10)
+                return true;
+            for (var k = 0; k < 7; k++)
+            {
+                var a = 2 * Math.PI / 7 * k;
+                var d = 14.5 + k % 3;
+                if (Hyp(dx - Math.Cos(a) * d, dy - Math.Sin(a) * d) <= 1.3 + k % 2 * 0.8)
+                    return adrift = true;
+            }
+            return false;
+        }
+
+        // ---- Nocthul's Lightless Gallery: every one of them whole over the canvas, 12 squares out ----
+
+        // Negative: a painter's palette, its thumb hole off to one side and wells of colour round it
+        private static bool Palette(int dx, int dy) =>
+            Hyp(dx / 17.0, dy / 13.2) <= 1 && Hyp(dx - 14, dy - 2) > 1.6 && Hyp(dx - 12, dy - 12.5) > 5;
+
+        // Blot: a splash, five arms run out from it and a drop flung off past each
+        private static bool Splash(int dx, int dy, out bool drop)
+        {
+            var (r, a) = (Hyp(dx, dy), Math.Atan2(dy, dx));
+            drop = false;
+            if (r <= 12.4 + 3.4 * Math.Pow(Math.Max(0, Math.Cos(5 * a + 0.4)), 3))
+                return true;
+            for (var k = 0; k < 5; k++)
+            {
+                var b = (2 * Math.PI * k - 0.4) / 5;
+                if (Hyp(dx - Math.Cos(b) * 18.6, dy - Math.Sin(b) * 18.6) <= 1.3 + k % 2 * 0.6)
+                    return drop = true;
+            }
+            return false;
+        }
+
+        // Lights Out: an iris, and four empty frames adrift in the dark round it
+        private static bool Iris(int dx, int dy, out bool frame)
+        {
+            var (ax, ay) = (Math.Abs(dx), Math.Abs(dy));
+            frame = Hyp(dx, dy) > 13.6 && Math.Max(Math.Abs(ax - 13), Math.Abs(ay - 13)) <= 2;
+            if (frame)
+                return Math.Max(Math.Abs(ax - 13), Math.Abs(ay - 13)) == 2;
+            return Hyp(dx, dy) <= 13.4;
+        }
+
+        // ---- Ouroveth's Wyrmcoil ----
+
+        // his throat: a long gut, narrowing and swelling by its ribs
+        private static bool Gullet(int dx, int dy) =>
+            Math.Abs(dx) <= 16 && Math.Abs(dy) <= 10.4 + 1.5 * Math.Cos(dx * Math.PI / 4) - Math.Max(0, Math.Abs(dx) - 12) * 1.1;
+
+        // Thrash: the floor with bites out of its edge, the crumbs still falling round it
+        private static bool Bitten(int dx, int dy, out bool crumb)
+        {
+            crumb = false;
+            for (var k = 0; k < 5; k++)
+            {
+                var a = 2 * Math.PI * k / 5 + 0.3;
+                var (x, y) = (dx - Math.Cos(a) * 14, dy - Math.Sin(a) * 14);
+                if (Hyp(x - Math.Cos(a) * 1.5, y - Math.Sin(a) * 1.5) <= 0.8)
+                    return crumb = true;
+                // round, with teeth marks along it
+                if (Hyp(x, y) <= 3.9 + 0.7 * Math.Cos(9 * Math.Atan2(y, x)))
+                    return false;
+            }
+            return Hyp(dx, dy) <= 13;
+        }
+
+        // ---- Mirabel's Gilded Table ----
+
+        // High Stakes: a club, a leaf under each of the three cards she deals (WagerRules.Spot), its
+        // stem running out between the lower two
+        private static bool Club(int dx, int dy)
+        {
+            for (var k = 0; k < 3; k++)
+            {
+                var a = (-90 + 120 * k) * Math.PI / 180;
+                if (Hyp(dx - Math.Cos(a) * 6.6, dy - Math.Sin(a) * 6.6) <= 5.6)
+                    return true;
+            }
+            return Hyp(dx, dy) <= 5 || dy > 0 && dy <= 13 && Math.Abs(dx) <= 1.6 + Math.Max(0, dy - 8) * 0.7;
+        }
+
+        // All In: a chip, notched round its edge
+        private static bool Chip(int dx, int dy) =>
+            Hyp(dx, dy) <= 9.6 + (Math.Cos(8 * Math.Atan2(dy, dx)) > 0 ? 1.4 : 0);
+
+        // ---- Caedryn's Summit ----
+
+        // Five Relics: a compass, its four quarters longer than the points between
+        private static bool Compass(int dx, int dy)
+        {
+            var (r, a) = (Hyp(dx, dy), Math.Atan2(dy, dx));
+            return r <= 11.6 + 4.6 * Math.Pow(Math.Max(0, Math.Cos(4 * a)), 2) || r <= 13 + 2 * Math.Cos(8 * a);
+        }
+
+        // The Tower Remembers: a rose, a petal for each floor under this one
+        private static double Petal(int dx, int dy) => 13.7 + 1.5 * Math.Abs(Math.Cos(4.5 * (Math.Atan2(dy, dx) + Math.PI / 2)));
+
+        // The Last Ascent: the stair with its gaps, and the crown it winds in to
+        private static bool Ascent(int dx, int dy) =>
+            Hyp(dx, dy) <= SummitRules.CrownReach || SummitRules.On(dx, dy) is var (s, off) && !SummitRules.Gone(s, off);
+
+        // The Crown: six points round it
+        private static bool Crown(int dx, int dy) =>
+            Hyp(dx, dy) <= 8.4 + 2.2 * Math.Pow(Math.Max(0, Math.Cos(6 * Math.Atan2(dy, dx))), 1.5);
+
         private static bool Inside(string form, int dx, int dy, int ms) => form switch
         {
+            "compass" => Compass(dx, dy),
+            "rose" => Hyp(dx, dy) <= Petal(dx, dy),
+            "ascent" => Ascent(dx, dy),
+            "crown" => Crown(dx, dy),
+            "roulette" => Hyp(dx, dy) <= 13.4,
+            "club" => Club(dx, dy),
+            "chip" => Chip(dx, dy),
+            "palette" => Palette(dx, dy),
+            "blot" => Splash(dx, dy, out _),
+            "iris" => Iris(dx, dy, out _),
+            "gullet" => Gullet(dx, dy),
+            "bitten" => Bitten(dx, dy, out _),
+            "ring" => Hyp(dx, dy) <= 9.2,
+            "dynamo" => Dynamo(dx, dy),
+            "thunderhead" => Cloud(dx, dy),
+            "eye" => Eye(dx, dy, out _),
             "towers" => Towers(dx, dy),
             "gear" => Gear(dx, dy, ms),
             "starfort" => StarFort(dx, dy),
@@ -496,6 +657,100 @@ namespace WorldServer.logic.behaviors
             var a = Math.Atan2(dy, dx);
             switch (form)
             {
+                case "dynamo":
+                    if (edge)
+                        return new Look("Storm Rim");
+                    // windings of storm-glass round the hub and along the rim
+                    return new Look(Math.Abs(r - 4) < 0.5 || Math.Abs(r - 8.5) < 0.5 || r > 12.6 && (int)Math.Floor((a + Math.PI) / (Math.PI / 12)) % 2 == 0
+                        ? "Storm Glass" : "Storm Deck");
+                case "thunderhead":
+                case "eye":
+                {
+                    var adrift = false;
+                    if (form == "eye")
+                        Eye(dx, dy, out adrift);
+                    // lit from within along two arms of a spiral
+                    var arm = (a + r * 0.42 + 2 * Math.PI) % Math.PI;
+                    return new Look(!adrift && !edge && r > 2 && arm < 0.42 ? "Lit Thunderhead" : "Packed Thunderhead", Decor: adrift);
+                }
+                // (the canvas is ink from the moment it forms; round it, the gallery's marble)
+                case "palette":
+                {
+                    if (edge)
+                        return new Look("Gallery Rim");
+                    // wells of paint along its far side
+                    for (var k = 0; k < 4; k++)
+                        if (r > 12 && Hyp(dx + 14.2 - k * 0.4 * k, dy - (k * 4 - 6)) <= 1.2)
+                            return new Look("Gallery Inlay");
+                    return new Look(r <= 12 ? "Bare Canvas" : "Gallery Marble");
+                }
+                case "blot":
+                {
+                    Splash(dx, dy, out var drop);
+                    return new Look(r <= 12 ? "Bare Canvas" : "Gallery Inlay", Decor: drop);
+                }
+                case "iris":
+                {
+                    Iris(dx, dy, out var frame);
+                    return new Look(frame || edge ? "Gallery Rim" : r <= 12 ? "Bare Canvas" : "Gallery Inlay", Decor: frame);
+                }
+                case "gullet":
+                    // rings of gristle, the flesh between them
+                    return new Look(edge || (dx % 4 + 4) % 4 == 0 ? "Throat Rib" : "Throat Flesh");
+                case "bitten":
+                {
+                    Bitten(dx, dy, out var crumb);
+                    return new Look(crumb ? "Coil Stone" : edge ? "Coil Scale" : Math.Abs(r - 6) < 0.6 ? "Coil Scale" : "Coil Stone", Decor: crumb);
+                }
+                // (twelve pockets, red and black by turns, WagerRules.Pocket; the hub inside them)
+                case "roulette":
+                    return new Look(edge ? "Table Rail" : r <= 3.2 ? r < 1.6 ? "Table Felt" : "Table Inlay" : r > 11.9 ? "Table Inlay"
+                        : ((int)Math.Floor(a / (Math.PI / 6)) & 1) == 0 ? "Wheel Red" : "Wheel Black");
+                case "club":
+                {
+                    if (edge)
+                        return new Look("Table Rail");
+                    for (var k = 0; k < 3; k++)
+                    {
+                        var s = (-90 + 120 * k) * Math.PI / 180;
+                        if (Math.Abs(Hyp(dx - Math.Cos(s) * 5.7, dy - Math.Sin(s) * 5.7) - 2) < 0.5)
+                            return new Look("Table Inlay");
+                    }
+                    return new Look("Table Felt");
+                }
+                case "chip":
+                    return new Look(edge ? "Table Rail" : r > 8 ? Math.Cos(8 * a) > 0 ? "Wheel Red" : "Wheel Black"
+                        : Math.Abs(r - 7.4) < 0.6 || r < 1.6 ? "Table Inlay" : "Table Felt");
+                case "compass":
+                {
+                    if (edge)
+                        return new Look("Summit Snow");
+                    // its needles: gold down the middle of each quarter, a ring round the hub
+                    var needle = Ang(a, Math.Round(a / (Math.PI / 2)) * (Math.PI / 2)) * r <= Math.Max(0.4, 2.2 - r * 0.15) && r > 4 && r < 14;
+                    var between = Ang(a, Math.Round((a - Math.PI / 4) / (Math.PI / 2)) * (Math.PI / 2) + Math.PI / 4) * r <= 0.5 && r > 6 && r < 11;
+                    return new Look(needle || between || Math.Abs(r - 3.2) < 0.6 || Math.Abs(r - 9.5) < 0.45 ? "Summit Sigil" : "Summit Stone");
+                }
+                case "rose":
+                {
+                    if (edge)
+                        return new Look("Summit Snow");
+                    // each petal's outline in gold, and the round they grow from
+                    var petal = Math.Abs(Math.Cos(4.5 * (a + Math.PI / 2)));
+                    var seam = r > 4.4 && r < 12.4 && petal * r < 0.75;
+                    return new Look(seam || Math.Abs(r - 3.8) < 0.6 || Math.Abs(r - (10.6 + 1.6 * petal)) < 0.5 ? "Summit Sigil" : r <= 3.2 ? "Crown Stone" : "Summit Stone");
+                }
+                case "ascent":
+                {
+                    if (r <= SummitRules.CrownReach)
+                        return new Look(Math.Abs(r - 4.4) < 0.6 ? "Summit Sigil" : "Crown Stone");
+                    // snow along both its edges, treads between, the light down the middle every few
+                    var (up, off) = SummitRules.On(dx, dy) ?? default;
+                    return new Look(Math.Abs(off) > 1.75 ? "Summit Snow" : Math.Abs(off) < 0.55 && up % 6 < 2.2 ? "Summit Sigil" : "Ascent Step");
+                }
+                case "crown":
+                    return new Look(edge ? "Summit Sigil" : Math.Abs(r - 5.4) < 0.55 || r < 1.6 || r > 5.6 && Ang(a, Math.Round(a / (Math.PI / 3)) * (Math.PI / 3)) * r < 0.5 ? "Summit Sigil" : "Crown Stone");
+                case "ring":
+                    return new Look(edge ? "Coil Rim" : Math.Abs(r - 7) < 0.6 || r < 1.5 ? "Coil Scale" : "Coil Stone");
                 case "towers":
                 {
                     var obj = ax == 13 && ay == 13 ? "Bastion Pillar" : null;
@@ -713,6 +968,11 @@ namespace WorldServer.logic.behaviors
         private readonly int _reach, _spreadMs, _warnMs, _damage, _beatMs;
         private readonly bool _moveFoes;
 
+        private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<World, FloorMorph> Now = new();
+
+        // the floor of the fight on in `world`, for what bites pieces out of it (Wyrmcoil.cs)
+        public static FloorMorph Of(World world) => world != null && Now.TryGetValue(world, out var m) ? m : null;
+
         public ArenaForm(int reach = 22, int spreadMs = 2400, int warnMs = 1600, int damage = 50, bool moveFoes = true, int beatMs = 4000)
         {
             _reach = (int)Math.Ceiling(reach * ArenaForms.Grow);
@@ -731,6 +991,7 @@ namespace WorldServer.logic.behaviors
             state = new FloorMorph(host.World, host.SpawnPoint.Value, reach,
                 (form, ms) => ArenaForms.Layout(form, ms, reach, out _), ArenaForms.Moves,
                 _spreadMs, _warnMs, _damage, _moveFoes, _beatMs);
+            Now.AddOrUpdate(host.World, (FloorMorph)state);
         }
 
         protected override void TickCore(Entity host, TickTime time, ref object state)
@@ -743,7 +1004,11 @@ namespace WorldServer.logic.behaviors
         {
             // the fight over: the floor as the map has it
             if (state is FloorMorph morph && host.World != null)
+            {
                 morph.Restore();
+                if (Of(host.World) == morph)
+                    Now.Remove(host.World);
+            }
             state = null;
         }
     }

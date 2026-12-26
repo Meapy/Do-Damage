@@ -14,6 +14,7 @@ namespace WorldServer.core.commands
         // /crucible: into the climb the Nexus's Crucible portal leads to (as /arena), once it's open
         // to you; /crucible status: whether it is and the best climbs. Admins, in a Crucible:
         // /crucible floor <n> jumps the climb to that floor (a test, kept off the leaderboard);
+        // /crucible up walks you up every way from there on (again: stops), to test a whole climb;
         // /crucible equip <item> puts an item in the ability slot (testing the white bags).
         internal class CrucibleCommand : Command
         {
@@ -27,10 +28,15 @@ namespace WorldServer.core.commands
                 {
                     if (player.World is not CrucibleWorld climb || parts.Length < 2 || !int.TryParse(parts[1], out var floor) || !climb.ForceFloor(floor))
                     {
-                        player.SendError("In a Crucible: /crucible floor <1-5>.");
+                        player.SendError($"In a Crucible: /crucible floor <1-{CrucibleRules.Floors.Count}>.");
                         return false;
                     }
                     player.SendInfo($"To floor {floor}.");
+                    return true;
+                }
+                if (what == "up" && CrucibleAccess.IsAdmin(player.Client.Account) && player.World is CrucibleWorld up)
+                {
+                    up.Carry(player);
                     return true;
                 }
                 // admins, testing the white bags: one straight into the ability slot (an admin may

@@ -754,13 +754,31 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
 
 ## Changes from upstream
 
+- **The Nexus's scenery in 3D** (2026-12-25, 2.7.9; `tools/nexus_garden/scenery3d.py`, `pieces3d.py`,
+  `solid.py`, `look.py`; the Rust client's `ModelLook` in `crates/data/src/object.rs` and `ModelView`
+  in `view.rs`): the trees, bushes, rocks, lanterns, garden pieces and Christmas things of both
+  Nexus maps are models, not billboards, wherever they stand (guild halls, vaults, Oryx's Chamber at
+  Christmas too). Still flat: ground flowers, grass, lily pads, frogs, smoke, people, portals, chests.
+  - Each keeps its sprite as `<Texture>` (the wiki's picture, and what older clients draw) and has
+    `<Model>`s, `<ModelTexture>`s of its own (one picked for each copy, or shown in turn if they have a
+    `time`), `<ModelTurns>` (how many ways round a copy may stand), `<ModelContrast>`,
+    `<ModelShadow>` and `<ModelDepthSort/>`. What a copy gets comes from its square (`ModelLook::pick`).
+  - To change or add one: its builder and its line in `garden()`, `islands()` or `christmas()`, look at
+    it (`python tools/nexus_garden/scenery3d.py out.png "nx fir"`), then `build_nexus_garden.py`,
+    `build_nexus_islands.py` (which runs the Christmas one) and `gen_rs_manifest.py`.
+  - A tree's builder ends with `m.thin()`, which leaves out the faces its clumps hide from every side.
+    Much more than its default share opens holes between the clumps: compare before and after.
+  - The camera looks down as steeply as across and can stand anywhere: a front eave hides the wall
+    under it, a flat disc looks round, and a sign needs its picture on both sides.
 - **Key & Pet Storage** (2026-12-23, 2.7.8; `Shared/database/keypets/KeyPetStore.cs`,
   `core/keypets/KeyPetStorage.cs`, the Rust client's `keypets.rs`): a cabinet beside the Potion
   Storage in the vault and guild halls 3 and 4 (`Key and Pet Storage`, 0x4991), holding 1 of each
   dungeon key and 1 of each pet stone.
   - Each half is upgraded by itself, 1 more of everything in it: `UnlockPrices.StorageFame` (500,
     doubling every five bought with fame, as chests and slots do) or `StorageGold` (100, flat).
-  - `KeyPetStore.KindOf` says what goes in; the client's `keypets.rs` `half_of` must agree.
+  - `KeyPetStore.KindOf` says what goes in; the client's `keypets.rs` `half_of` must agree. Since
+    2.7.9 that includes what unlocks the way to a dungeon (every consumable `ChangeObject` item: the
+    Vial of Pure Darkness, Oryx's incantations and the three runes), kept with the keys.
   - Redis: `keyPets.<account>`, a hash of item type to a JSON list of each copy's `ItemData` (null
     for a plain one), and the account's `keyStorageLevel`, `petStorageLevel`, `keyStorageFame` and
     `petStorageFame`. Moves are one script with the character's inventory, under the account's lock.
@@ -800,7 +818,7 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
     says it was seen (`PassAct` 8). It happens to players online too, with no relog; unlocking is
     refused for 10 s after it (`PassCode.SeasonChanged`). In the last 7 days `PASS_DATA` carries the
     next season (the Coming next tab) and the Nexus reminds once a day.
-  - Skins: a standing drawing each way in `tools/pass_skins/emberwake.py` or `starfall.py`, posed by
+  - Skins: a standing drawing each way in `tools/pass_skins/` (`frostfall.py`, `emberwake.py`, `starfall.py`), posed by
     `rig.py` (the First White Star's way), each with a weapon class of its own there that draws its
     wind-up and blow; run `tools/draw_pass_skins.py`. A new skin needs a `SkinLook` in `auras.rs`
     and a line in `SKIN_TEXT` (`tools/wiki_pass.py`).
@@ -1025,6 +1043,9 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   "N tiles". The format is in source/AGENTS.md, "Content". The wiki's gear cards show the same
   rows, keywords and powers, and tag Oryx's top gear Enthroned as the game does. Client and
   website only: the world server reads none of this text.
+- **A ghost's effects are cleared** (2026-12-25, 2.7.9; `Player.ArenaPowers.cs`): `Player` had a
+  `RemoveCondition` of its own that a ghost refused, so it kept what it died with (Slowed,
+  Paralyzed). `Entity`'s is the only one now.
 - **A ghost earns nothing after its death** (2026-12-09, 2.7.3; `DamageCounter.Death`,
   `Client.Save`): a kill near a ghost at its grave no longer gives it experience, fame, assists,
   quest or quest book progress, and a ghost moving on doesn't save its dead character again (the
@@ -1902,7 +1923,7 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   `client-rs/app/sounds/lute/`, built into the client and pitched to the song there;
   the beat under our own Bard, notes heard as pressed, fuller with each Perfect note in a row.
 - **The newer Godlands gods** (2026-12-03; `logic/db/BehaviorDb.Godlands.cs`, drawn and written by
-  `tools/build_realm2.py` with the realm events' monsters: `tools/realm2/art.py`, flag `o` for the
+  `tools/build_realm2.py` with the realm events' monsters: `tools/realm2/drawn/gods.py`, flag `o` for the
   group Gods, `OWN_SOUNDS`): five gods from the old myths in RealmManager's Mountains table, at
   5.5% each beside the older gods' 6.5%, each spawning alone. Loki (id `Trickster Loki`, as
   `Loki` is a player skin) picks a random trick every few seconds, one of them a backfire that
@@ -2121,7 +2142,7 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   (between the T14's 278 and the T15's 346), the slash alone 200 at range (a T9's, for twice a
   sword's reach); was 170-190 at 150% and range 8, 270 a second. Its type code is kept; its icon,
   once a gold sword (`drLofiObj4` 0xaa), is the tomb's own now: platinum with a teal guard, drawn
-  in `tools/ice_tomb/art.py` (`PLATINUM_SWORD`) onto `IceTomb8x8.png` at 0x80 by
+  in `tools/ice_tomb/art.py` (`PLATINUM_SWORD`) onto `IceTomb8x8.png` at 0x00 by
   `tools/build_ice_tomb.py`, which stops if the cell moves (`PLATINUM_SWORD_CELL`).
 - **The Ice Tomb harder, taller, busier and guided** (2026-11-27; `Dungeons.xml`, `tools/build_ice_tomb.py`,
   `tools/ice_tomb/art.py`, `custom/IceTomb*.xml`, `BehaviorDb.IceTomb.cs`, `IceTomb.cs`
@@ -2154,6 +2175,52 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   all from a Megalodon, `Player.Frozen`, and Slowed 2 s on all; 360 / 620 within 3.25, 55 HP).
   An untiered scepter or spell takes the top tier's look and its Activate's `color`. World server
   and client together (the cues, walls and items' icons are the client's).
+- **The Elder dungeons and the Necromantic bosses redrawn** (2026-12-25; `tools/elder/`): the bosses, living and
+  raised, and their fights' states from their own 16x16 pictures (`looks.py`: `RAISABLE` and `OTHERS` name
+  each one's painter, `originals.json` its pictures; `drawn/lift.py` makes a pose twice as fine and lights
+  it, `drawn/bosses.py` adds its eyes, fire and strike; all-new 80x80 drawings were turned down as too far
+  from the bosses players know), a shot for each stock shot of each dungeon (`shots.py`,
+  `drawn/shots.py` `THEMES`, `raised()` for the Necromantic one, `custom/ElderShots.xml`: 32x32 in a 48x48 cell,
+  with the wake `drawn/charge.py` draws round it), and their floors and walls at 16x16 a square (`tiles.py`;
+  `drawn/floors.py` `FLOORS`: pictures up to eight squares wide on `ground.py`'s toolkit; `drawn/walls.py`
+  `WALLS`: looks, frames and the time each is up). They're kept quiet on purpose (a louder version was turned
+  down): `REACH` and `SPREAD` in `charge.py`, `CALM` in `ground.py`, `SOFT` in `walls.py`. Each script draws its sheet and points
+  the XML at it; `make_elder.py` and `build_resurrection.py` run them last. A new Elder monster goes in
+  `dungeons.json`, and a stock shot its dungeon doesn't have yet in `THEMES` (the build stops and says so).
+  The smaller monsters, traps and scenery are `monsters.py`'s, made the same way from their own 8x8 and 16x16
+  pictures (`originals_small.json`): `drawn/small.py` `WHAT` gives each its move, when it has only one picture
+  (`MOVES`), and its steps (eyes, glow, fire, motes, strike); one not named there takes the steps of the one
+  whose picture it wears, and one with neither stops it. A new Elder monster needs an entry in both, or it
+  keeps the stock picture.
+  `<Detail>` on an object says how many times finer its picture is than its `Size` counts on, so a boss whose
+  behaviour or shots use its `Size` keeps it (`object.rs`, `view.rs`).
+- **Realm 2's monsters redrawn** (2026-12-24; `tools/realm2/drawn/`, `tools/build_realm2.py`,
+  `custom/Realm2Objects.xml`): all 167, the small ones and helpers at 48x48 (`realm2Chars48x48`), the
+  bosses and gods at 80x80 (`realm2Chars80x80`), each a function of its pose: `lands1.py` to
+  `lands3.py`, `camps.py`, `gods.py`, `events.py`, and the lands', camps' and newest events' bosses in
+  `bosses1.py` to `bosses5.py`, on the body parts of `kit.py`. The waystones stay 32x32
+  (`waystone.py`, `big.py`). The pets and allies that borrow a picture are pointed at it by the
+  builder's `LOOKALIKES`, with a `Size` of their own there. Running the builder also rewrites the
+  models and `types.json` with LF endings: check `git diff --ignore-cr-at-eol` before staging those.
+- **Realm 2's shots, scenery, floors and walls redrawn** (2026-12-25; the same builder,
+  `tools/realm2/drawn/`): shots at 32x32 (`shots.py`, `shots2.py`, sheet `realm2Shots32x32`), scenery at
+  48x48 (`props.py`, `props2.py`, `realm2Scenery48x48`), floors and walls at 16x16 (`floors.py`,
+  `realm2Env16x16`). A shot with no `<Size>` is drawn at its shooter's `Size`, so the builder gives every
+  one its own (`shot_size`). `ground.rs` blends floors finer than 8x8 at the finest one's detail.
+- **The Realm Pass's effects in soft light, Frostfall's skins remade** (2026-12-25; `auras.rs`,
+  `petfx.rs`, `tools/pass_skins/frostfall.py`): what circles a player is drawn in two halves, the far one
+  in `ground` (behind them), the near one in `air`. A 16x16 skin's head tops out about 0.8 of `t`
+  above its feet, its eyes at 0.53.
+- **The Ice Tomb redrawn** (2026-12-24; `tools/ice_tomb/court.py`, `dead.py`, `props.py`,
+  `shots.py`, `tools/build_ice_tomb.py`, `custom/IceTomb*.xml`): the Court and the Seal Keepers at
+  80x80, monsters, relics and scenery at 48x48, shots at 32x32 with three frames, all drawn with
+  `tools/crucible/forge.py`; `art.py` keeps the 8x8 floors and walls and three item icons. A
+  character's or a prop's `Size` goes down as its cells grow (80px at 53 stands as tall as 32px at
+  130); a shot's doesn't depend on its cell. A quest
+  monster's rare roll adds a flat 25 to `Size` a step, so one on big cells needs a smaller
+  `<RollSize>` (`ObjectDesc`, `Enemy.ClasifyEnemy`; the Crucible's champions have one too). The icons other XML names by cell (Platinum Sword,
+  Edict, Rimejaw) come first on their sheets, so they never move. Realm 2 and the Ringborn use some
+  of the shots and props by name. World server and client together.
 - **The Ice Tomb remade** (2026-11-27; `tools/build_ice_tomb.py`, `tools/ice_tomb/`,
   `Dungeons/Ice Tomb.jm`, `custom/IceTomb*.xml`, `Dungeons.xml`, `BehaviorDb.IceTomb.cs`,
   `IceTomb.cs`, `IceCourt.cs`, `Tests/IceTombTests.cs`): a random layout of twenty shaped rooms
@@ -2491,13 +2558,93 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   so browser and https players picking Testing landed on Europe 2 (`client-rs/gateway/src/world.rs`,
   `is_local_proxy`). Testing lets in rank 6 as well as the `admin` flag (`DbAccount.IsAdmin`, in
   `HelloHandler` and `MessageHandlers.IsEnabledOrAdminOnly`).
-- **The Crucible** (2026-11-21): a boss-only tower over the Arena, five floors of one map
-  (`Dungeons/The Crucible/The Crucible.jm`, 56x460, `<World id="The Crucible">` in Dungeons.xml:
+- **The Crucible's upper floors** (2026-12-24): the tower grows past the Apex; the first five floors fight as
+  they did, their champions and shots redrawn to match. `CrucibleRules.Floors` has them all; `ExitFloor` (5) is where a way home first opens (a
+  Nexus Portal four south of the middle, `CrucibleWorld.OpenExit`, after each floor from there on).
+  - **The board:** each floor cleared banks it for everyone standing (`_banked`), and
+    `CrucibleRules.Standings` makes the climb's entries as the world closes: falling below the fifth
+    loses the climb, from there up you keep the floors you cleared.
+  - **Floor numbers sent:** 10 and 11 were taken by the Ice Tomb and the Duat, so the tenth floor goes
+    as 20 (`CrucibleRules.WireFloor`, the client's `crucible.rs` `step`). Cues 64 and up are theirs.
+  - **Art:** `tools/crucible/forge.py` (the drawing engine: shapes shaded by a light, outlines in a
+    darker shade of their own colour), `first.py` and `upper.py` (the champions, 80x80, strikes 160x80, and the first five's shots) and a module a
+    floor (`stormspire.py`: shots, props, scenery, tiles), built by `tools/build_crucible.py` into
+    `CrucibleTiles16x16`, `CrucibleShots32x32`, `Crucible48x48`, `CrucibleChars48x48` and
+    `CrucibleChars80x80` (the first five on `CrucibleFirst80x80`). The client puts black under every
+    see-through pixel of a character or shot, so a glow shows only on what's solid (`Figure.halo`). The map grows northward: a floor's middle is counted up from the south edge
+    (`RISE`); the size in Dungeons.xml has to match `W, H`.
+  - **What the Rust client reads for them:** `<Mosaic w h/>` on a ground (its pictures are one, laid by
+    position), `<Lit/>` (bright on a darkened floor), `<Animation>` and `<Afterimage>` on a shot's object
+    (it plays its frames, and leaves fading copies of itself), `<Restless/>` (a character that moves while standing). Older clients
+    draw all of it plainly.
+  - **And for the Elder dungeons:** on a ground, `<Mosaic w h run="true"/>` with one `<Texture>` (the rest follow
+    it in the sheet), also inside its `<Top>`; either may flow (`<Animate>`, `<TopAnimate>`) without a seam.
+    `<Light>r,g,b</Light>` multiplies its colours, and `<TopOnGround/>` draws its `<Top>` over a floor you walk on
+    (a floor that hurts always has it). On a shot's object, `<Body>` (how big the shot is in its picture, the
+    rest being its wake), `<Glow>` and `<ParticleTrail>`, whoever fires it. A wall plays its `<Animation>`, the
+    stock torches' and candles' too.
+  - **What the champions sound like:** `tools/crucible/boss_sound.py [name]` writes each champion's
+    music (`web/music/crucible_<name>.mp3`), sounds and wordless voice (`web/sfx/crucible/`) from
+    `sound_<name>.py` and `boss_voice.py`, all with the instruments in `synth.py` (needs numpy, scipy
+    and ffmpeg). The world plays the track as the champion comes (`CrucibleRules.Music`,
+    `SwitchMusic`) and the tower's once they fall; the client fades between tracks (`audio.rs`) and
+    picks sounds by effect, cue and spoken line (`bosssound.rs`, whose test wants every file used and
+    every sound there). Older clients hear the music and their hit and death sounds. The upper five's
+    sounds go with effects of their own; the first five's come from `ChampionSounds.cs` (a `ShowEffect`
+    that shows nothing, look 137): `.Heard(strikes, warns)` on a `CrucibleFloor`, `heard:` on a
+    `Starfall` or `LeapStrike`, or a `ChampionSound` in a state.
+    `/crucible up` (admins) walks you up every way, to test a whole climb.
+  - **VI, Tavrex** (`BehaviorDb.CrucibleUpper.cs`, `behaviors/Stormspire.cs`): `BaitedBolts` (a ground
+    mark that follows its target, `ShowEffect` GroundMark with pos2.y -10, then an ordinary one),
+    the rods' charge kept as their `AltTextureIndex`, `LiveWires`, `FlashSweeps`; forms `dynamo`,
+    `thunderhead`, `eye`. Look 132 (`particles/storm.rs`) draws his lightning, and the client darkens
+    the floor from cue 65 to the next (`Climb::darkness`, `Particles::gloom`). Tavrex's Conductor:
+    `Player.CruciblePowers.cs`.
+  - **VII, Nocthul** (`behaviors/Gallery.cs`; the canvas's rules, tested, in `InkCanvas.cs`): the Gallery
+    Heart's `InkFloor` paints the canvas for the whole fight, its state's name saying what the ink does,
+    and his own behaviours (`BrushStrokes`, `InkBlots`, `TurnOver`, `UnfinishedPortraits`) change it
+    through `Gallery.Of(world)`. Forms `palette`, `blot`, `iris`. The bar is `CrucibleMessage` kind 10
+    (`CanvasLit`; older clients ignore it), his looks 133 (`particles/ink.rs`), and cue 74 darkens the
+    floor as 65 does. Nocthul's Brush paints from `Player.Effects.cs` while it's held (`BrushPaint`).
+  - **VIII, Ouroveth** (`behaviors/Wyrmcoil.cs`; its rules, tested, in `WyrmRules`): he is the head, and
+    `Serpent.Of(world)` lays his body (`Wyrmcoil`, `Wyrmcoil Tail`: enemies of their own, Invincible
+    unless open) along the way the head came. A state gives him a course (`Flies`: `Weave`, `Round`,
+    `Lie`), and bites and dives go first as errands. He bites slices out of the floor as the form has
+    it (`FloorMorph.Cut` / `Mend`), so the heart's `ArenaForm` has `moveFoes: false`. Forms `gullet`
+    (there at once, `FloorMorph.AtOnce`: it changes behind his jaws), `bitten`, `ring`; `WyrmFloor`
+    paints the marks and the acid. In the client: `<Heading>n` on an object (seen from above, art
+    pointing right, drawn turned the way it goes, for its looks up to `AltTexture` n), look 134
+    (`particles/wyrm.rs`), and from cue 78 to 79 his jaws over the screen and his throat for a sky
+    (`crucible.rs` `draw_jaws`, `cruciblesky::THROAT`). Older clients draw him unturned. Ouroveth's Fang:
+    `Player.CruciblePowers.cs`, its wyrmling fed from `Enemy.Death`.
+  - **IX, Mirabel** (`behaviors/Wager.cs`; its rules, tested, in `WagerRules`): `House.Of(world)` holds
+    what's in play. `TheDeal` lays three `Dealt Card`s (their `AltTextureIndex` the face, in the order of
+    `Card`, `tools/crucible/table.py` `FACES` and the client's `wager.rs` `DECK`: change all together) and
+    settles them by who stands where; `CardsInPlay` does what each card does, so a new one is a line in
+    `Card`, there, the art and the client's table; `DealerShots` fires all her shots, so that a card can
+    change their pace and count. `Roulette` runs the wheel (form `roulette`, twelve pockets), `TableFloor`
+    paints it and the running felt (`<Push/>`), and Short Stack cuts the edge off the form
+    (`FloorMorph.Cut`). Forms `club` (a leaf under each card) and `chip`. `Enemy.HitsTaken` counts hits for
+    Blackjack. In the client: `CrucibleMessage` kinds 11 to 13 (`Deal`, `Hand`, `Votes`; older clients
+    ignore them and see only the cards on the floor), the panel in `wager.rs`, look 135
+    (`particles/wager.rs`), Blind Bet darkening the floor as a Blackout does. Mirabel's Marked Deck:
+    `Player.CruciblePowers.cs`.
+  - **X, Caedryn** (`behaviors/Summit.cs`; its rules, tested, in `SummitRules`): `FirstClimber` calls the
+    crafts (`Craft`, from the party's ability slots: a new class's slot goes in `SummitRules.Of`), each
+    marked, counts whom it hit and puts him off balance when it hit nobody. `FiveRelics` and
+    `Remembers` bring back the nine floors under him; the last four reuse those floors' own behaviours
+    (`BaitedBolts(grounded: true)`, `TheDeal`, `CardsInPlay`). `LastAscent` runs the stair: the whole of it is
+    the form `ascent`, cut and mended a window at a time as it moves on. Forms `compass`, `rose`, `ascent`,
+    `crown`. In the client: look 136 (`particles/summit.rs`), `Particles::shown` hides him in his smoke,
+    and the Summit's sky takes the sun's height from his phase's cue (`Climb::dawn`,
+    `cruciblesky.rs` `summit`). The First Climber's Band: `Player.CruciblePowers.cs` (`ClimbTick`).
+- **The Crucible** (2026-11-21): a boss-only tower over the Arena, at first five floors of one map
+  (`Dungeons/The Crucible/The Crucible.jm`, 72 wide, `<World id="The Crucible">` in Dungeons.xml:
   Background 9, DefeatToNexus, Capacity 4 (`CrucibleRules.MaxClimbers`), music `the_crucible`). Everything of its own is made by
   `tools/build_crucible.py` (the map, `CrucibleGrounds.xml` and `CrucibleObjects.xml` in both
-  copies, the sheets `Crucible8x8`, `Crucible16x16`, `Crucible32x32`, `CrucibleChars16x16`, `CrucibleChars32x32`;
-  art in `tools/crucible/bosses.py` and `small.py`, type numbers kept in `tools/crucible/types.json`,
-  0xC600-0xC7FF) and `tools/crucible/sound.py` (the music; needs numpy). Rules in
+  copies, the sheets `Crucible8x8`, `Crucible16x16`, `Crucible32x32`, `CrucibleChars16x16`;
+  art in `tools/crucible/small.py`, the champions' in `first.py`, type numbers kept in `tools/crucible/types.json`,
+  0xC600-0xC73F) and `tools/crucible/sound.py` (the tower's music, between the fights; needs numpy). Rules in
   `Shared/crucible/CrucibleRules.cs`: open at Arena round 50 (`DbAccount.arenaBest`, kept as rounds
   begin and filled once from every season's leaderboard) or a Gilded pass, admins always; one climb
   a UTC day, two Gilded (`crucibleDay`, `crucibleClimbs`, spent as a climb begins). The world
@@ -2874,17 +3021,17 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   stands, each `TransformOnDeath` into a Herald's Dead; it raises them again 20 s after they fall
   (or 30 s on); below 30% a whiteout, then it stalks and charges under `Starfall` hail. Its land,
   the Frozen Barrow (`frost`), has Barrow Mummies (with Ice Mites), Rime Wraiths and Frostfang
-  Wolves, adapted from the Ice Tomb's art (`tools/realm2/adapted.py`), and quests the Barrow
+  Wolves (`tools/realm2/drawn/lands3.py`, the Ice Tomb's own dead), and quests the Barrow
   Colossus and Frostfang Packmother (Ice Cave Portal, 0.3); it drops the Ice Tomb's Frozen Wand,
   Arctic Bow and Tome of Frigid Protection (0.4%). Admins: `/realmevent <word> [here] [empowered]` starts one of the realm's events nearby (with `here`, 8 tiles east of you;
   with `empowered`, Empowered), `/realm2 next <land> [empowered]` brings that land next.
 
 - **Three more lands and events** (2026-12-17; `BehaviorDb.Realm2NewLands.cs`, `Realm2Themes`,
-  `RealmEventGrounds`, art `tools/realm2/lands32c.py`, `land_scenery2.py` (15 models, 3 floors)): the Plague
+  `RealmEventGrounds`, art `tools/realm2/drawn/bosses5.py`, `land_scenery2.py` (15 models, 3 floors)): the Plague
   Doctor (`plague`, the Plaguebound Church; Toxic Sewers Portal), the Possessed Pumpkin (`hollow`, the Haunted
   Hollow; Haunted Cemetery Portal) and the Ancient Kaiju (`primal`, the Primeval Jungle; Secluded Thicket
   Portal), after Exalted Sanctum's bosses of those names (AGPL-3.0; art, shots, health, loot and the lands'
-  monsters are ours). Every monster is 32x32, most scenery solid. They come in both realms. The Doctor's
+  monsters are ours). Most scenery is solid. They come in both realms. The Doctor's
   `Plague Cure` boils over after 17 s, or broken `TransformOnDeath` into a `Spilt Cure` that heals 70 every
   0.8 s for 7 s; the pumpkin is shielded at 60% until its six `Possessed Pumpkinling` fall or 22 s pass. They
   have lines of their own since (below).
@@ -2933,7 +3080,7 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   (`Realm2Layout.LairOf`). Each land follows the quests it placed (`Realm2Area.Quests`), wherever they
   go, and brings another only once that one is gone. They come from the land's seed, so
   the snapshot needn't keep them, but a change to the painter must raise `Realm2Generator.Version`. The
-  fights are `BehaviorDb.Realm2Quests.cs`, the art `tools/realm2/lands32.py`, `lands32b.py` and
+  fights are `BehaviorDb.Realm2Quests.cs`, the art `tools/realm2/drawn/bosses1.py` to `bosses3.py` and
   `land_scenery.py`. Admins: `/realm2 lair [land] [1|2]` goes to one.
   **Everything counts** (`RealmManager.Score.cs`): an event is 200, a waystone's guardian 50, a camp 40, a
   land's quest 12, a god or a land's monster 1, the rest capped at 5 events' worth (`BonusEvents`) and
@@ -3823,7 +3970,7 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
     tab (`forge/imprints.rs`): the colour tabs 94 units under its header (clear of the Enchanter's
     picture), the list centred between them and the price when it all fits; `hud::draw_imprint_marks`
     draws each mark as its colour filling a gold frame on whole pixels.
-  - *Art* (`tools/realm2/adapt.py`, `adapted.py`, `art.py`'s `MOBS16`): 42 monsters redrawn 16 by 16,
+  - *Art* (replaced 2026-12-24 by `tools/realm2/drawn/`, above): 42 monsters redrawn 16 by 16,
     most adapted from the game's own art (a base monster's seven frames recoloured into the land's
     palette by brightness, rule by rule: `adapted.ADAPTED` names each base), seven drawn new in
     `art.py` where a recolour stayed too close to its original: the Shard Walker and Hypercube Warden
@@ -4932,7 +5079,8 @@ XML in step.
 - **Elder dungeons:** `tools/make_elder.py` builds them from the regular dungeon (`DUNGEONS`): the
   darker "Elder" grounds and walls with "Lit 1" to "Lit 6" floors, onto `ElderAssets8x8.png`, and
   an "Elder" copy of every monster and spawner that has none (`ElderGrounds.xml`,
-  `ElderObjects.xml`; type codes in `tools/elder/types.json`). Elder monsters have twice the
+  `ElderObjects.xml`; type codes in `tools/elder/types.json`), then `tools/elder/` gives them their own
+  looks. Elder monsters have twice the
   regular one's health, its defense + 10, 1.3 times its projectile damage and twice the experience
   (`rebalance_elders`). `make_elder.py map <WorldClass> ["<file>.jm"]` writes an Elder dungeon's
   map: the regular map swapped for its Elder versions, with braziers whose light is baked into the

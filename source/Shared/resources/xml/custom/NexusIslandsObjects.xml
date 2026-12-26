@@ -12,6 +12,15 @@
 		<Static />
 		<OccupySquare />
 		<EnemyOccupySquare />
+		<Model>NI Bar Stool</Model>
+		<ModelTexture>
+			<File>nexusIslandsModels128x128</File>
+			<Index>0x02</Index>
+		</ModelTexture>
+		<ModelTurns>8</ModelTurns>
+		<ModelContrast>0.45</ModelContrast>
+		<ModelShadow>0.16</ModelShadow>
+		<ModelDepthSort />
 	</Object>
 	<Object type="0x9D81" id="NI Telescope">
 		<DisplayId>Telescope</DisplayId>
@@ -25,6 +34,14 @@
 		<Static />
 		<OccupySquare />
 		<EnemyOccupySquare />
+		<Model>NI Telescope</Model>
+		<ModelTexture>
+			<File>nexusIslandsModels128x128</File>
+			<Index>0x03</Index>
+		</ModelTexture>
+		<ModelContrast>0.45</ModelContrast>
+		<ModelShadow>0.16</ModelShadow>
+		<ModelDepthSort />
 	</Object>
 	<Object type="0x9D82" id="NI Thrown Sake">
 		<DisplayId>Sake</DisplayId>

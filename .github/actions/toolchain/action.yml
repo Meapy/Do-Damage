@@ -3,7 +3,7 @@ description: What deploy/deploy.py builds with on Linux - .NET 8, Rust with the 
 runs:
   using: composite
   steps:
-    - uses: actions/setup-dotnet@v4
+    - uses: actions/setup-dotnet@v5
       with:
         dotnet-version: "8.0.x"
     - uses: dtolnay/rust-toolchain@stable
@@ -21,6 +21,6 @@ runs:
     - uses: taiki-e/install-action@v2
       with:
         tool: wasm-bindgen-cli@${{ env.WASM_BINDGEN }}
-    - uses: actions/setup-python@v5
+    - uses: actions/setup-python@v6
       with:
         python-version: "3.12"

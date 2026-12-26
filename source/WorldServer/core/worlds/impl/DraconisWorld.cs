@@ -148,7 +148,7 @@ namespace WorldServer.core.worlds.impl
 
         internal Entity Add(string name, float x, float y)
         {
-            var e = CreateNewEntity(Id(name), x, y);
+            var e = CreateNewEntity(IdHere(name), x, y);
             if (e == null) throw new InvalidOperationException("no object called " + name);
             return e;
         }
@@ -191,10 +191,10 @@ namespace WorldServer.core.worlds.impl
             });
         }
 
-        internal ushort Type(string id) => GameServer.Resources.GameData.IdToObjectType[Id(id)];
+        internal ushort Type(string id) => GameServer.Resources.GameData.IdToObjectType[IdHere(id)];
 
         // a monster, wall or tile's id here: its Elder copy's in the Elder lair, where it has one
-        private string Id(string id)
+        private string IdHere(string id)
         {
             if (!Elder) return id;
             if (id == Wyvern) return ElderWyvern;
@@ -210,7 +210,7 @@ namespace WorldServer.core.worlds.impl
             return id == ElderWyvern ? Wyvern : id.StartsWith("Elder LOD ", StringComparison.Ordinal) ? id.Substring(6) : id;
         }
 
-        internal ushort Ground(string id) => GameServer.Resources.GameData.IdToTileType[Id(id)];
+        internal ushort Ground(string id) => GameServer.Resources.GameData.IdToTileType[IdHere(id)];
 
         /// <summary>A line to everyone in the world under the speaker's name.</summary>
         internal void Say(Entity who, string name, string text, int bubble = 10)

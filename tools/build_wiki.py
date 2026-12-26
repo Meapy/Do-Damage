@@ -291,19 +291,22 @@ def markdown(text, generate):
         m = re.match(r"(-|\d+\.)\s+", s)
         if m:
             ordered = m.group(1) != "-"
-            items = []
+            items = []  # [text, then what's listed under it (indented by four)]
             while i < len(lines):
                 t = lines[i]
                 mm = re.match(r"\s*(-|\d+\.)\s+(.*)$", t)
-                if mm and not t.startswith("    "):
-                    items.append(mm.group(2))
+                if mm and items and t.startswith("    "):
+                    items[-1].append(mm.group(2))
+                elif mm:
+                    items.append([mm.group(2)])
                 elif t.startswith("  ") and t.strip() and items:
-                    items[-1] += " " + t.strip()
+                    items[-1][-1] += " " + t.strip()
                 else:
                     break
                 i += 1
             tag = "ol" if ordered else "ul"
-            out.append("<%s>%s</%s>" % (tag, "".join("<li>%s</li>" % inline(x) for x in items), tag))
+            out.append("<%s>%s</%s>" % (tag, "".join("<li>%s%s</li>" % (
+                inline(x[0]), "<ul>%s</ul>" % "".join("<li>%s</li>" % inline(y) for y in x[1:]) if x[1:] else "") for x in items), tag))
             continue
         para = [s]
         i += 1

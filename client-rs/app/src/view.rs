@@ -11,7 +11,7 @@ use crate::redraw::{Dye, Redrawer, PAD};
 use crate::sprites::{SrcRect, Sprites};
 use crate::text::{Fonts, Style, Text};
 use bsk_assets::Facing;
-use bsk_data::{GameData, Model, ModelFace, ObjectClass, ObjectDesc, TextureData, TextureRef};
+use bsk_data::{GameData, Model, ModelLook, ObjectClass, ObjectDesc, TextureData, TextureRef};
 use bsk_render::{Filter, Quad, Renderer, Tint};
 use bsk_world::condition::{self, has};
 use bsk_world::{GameObj, Projectile, World};
@@ -114,10 +114,16 @@ fn shade_with(normal: [f64; 3], contrast: f64) -> f32 {
 /// The ground under a model in shadow (`<ModelShadow>` its opacity): every corner cast down onto
 /// the ground away from the light, toward the south-west so it shows past the model in this
 /// view, and the outline of all of them filled. Drawn before anything stands on the ground.
-fn draw_model_shadow(scene: &Scene, renderer: &mut Renderer, obj: &GameObj, desc: &ObjectDesc, model: &Model, alpha: f32) {
+fn draw_model_shadow(scene: &Scene, renderer: &mut Renderer, obj: &GameObj, desc: &ObjectDesc, model: &Model, alpha: f32, screen: [f32; 4]) {
     let cam = scene.camera;
-    let hull = shadow_hull(model, desc.rotation);
+    let hull = shadow_hull(model, desc.rotation + desc.model_look.turn(ModelLook::pick(obj.x, obj.y)));
     if hull.len() < 3 {
+        return;
+    }
+    // off the screen altogether (its corners are all within its furthest one's reach)
+    let reach = (hull.iter().fold(0.0f64, |m, p| m.max(p[0].hypot(p[1]))) * cam.scale) as f32;
+    let [cx, cy] = cam.to_screen(obj.x, obj.y, if scene.world.levels.is_some() { obj.z } else { 0.0 });
+    if cx + reach < screen[0] || cy + reach < screen[1] || cx - reach > screen[2] || cy - reach > screen[3] {
         return;
     }
     let white = renderer.white();
@@ -428,7 +434,8 @@ impl Scene<'_> {
         let attack_phase = obj.attack_phase(self.time);
         let attacking = attack_phase.is_some();
         let facing = if attacking && !desc.dont_face_attacks { obj.attack_angle } else { obj.facing };
-        let rel = bound_to_pi(facing - self.camera.angle);
+        // (turned by hand, its one row is always the one that points right)
+        let rel = if desc.heading.is_some() { 0.0 } else { bound_to_pi(facing - self.camera.angle) };
         let sec = ((rel / std::f64::consts::FRAC_PI_4 + 4.0) as i32).rem_euclid(8) as usize;
         let dirs = SEC_TO_DIRS[sec];
         let (dir, (row, mirror)) = dirs.iter().find_map(|&d| row_of(d).map(|r| (d, r)))?;
@@ -454,6 +461,9 @@ impl Scene<'_> {
             } else {
                 0
             }
+        } else if desc.restless {
+            // a slow breath through all three: stand, first, second, first
+            [0, 1, 2, 1][((self.time + obj.id * 97).rem_euclid(880) / 220) as usize]
         } else {
             0
         };
@@ -783,6 +793,8 @@ struct Chunk {
 /// deck's corners on the screen.
 struct TopDraw {
     base: Option<(bsk_render::AtlasRect, bsk_data::AnimateKind, f64, f64)>,
+    /// Which part of the base's picture is this square's.
+    part: crate::ground::Part,
     overlay: Option<bsk_render::AtlasRect>,
     quad: Quad,
     corners: Option<[[f32; 2]; 4]>,
@@ -797,10 +809,13 @@ impl TopDraw {
     fn draw(&self, renderer: &mut Renderer, rect: bsk_render::AtlasRect, scroll: Option<(f64, f64)>) {
         match (self.corners, scroll) {
             (Some(c), _) => {
-                renderer.triangle(rect, [c[0], c[1], c[2]], [[0.0, 0.0], [1.0, 0.0], [1.0, 1.0]], self.tint);
-                renderer.triangle(rect, [c[0], c[2], c[3]], [[0.0, 0.0], [1.0, 1.0], [0.0, 1.0]], self.tint);
+                // (only its own picture is cut up: a blended corner is all this square's)
+                let part = if scroll.is_some() { self.part } else { crate::ground::Part::WHOLE };
+                let uv = |u: f64, v: f64| [(part.at[0] + u * part.size[0]) as f32, (part.at[1] + v * part.size[1]) as f32];
+                renderer.triangle(rect, [c[0], c[1], c[2]], [uv(0.0, 0.0), uv(1.0, 0.0), uv(1.0, 1.0)], self.tint);
+                renderer.triangle(rect, [c[0], c[2], c[3]], [uv(0.0, 0.0), uv(1.0, 1.0), uv(0.0, 1.0)], self.tint);
             }
-            (None, Some((ox, oy))) => crate::ground::draw_scrolled(renderer, rect, self.quad, ox, oy, self.tint),
+            (None, Some((ox, oy))) => crate::ground::draw_scrolled(renderer, rect, self.part, self.quad, ox, oy, self.tint),
             (None, None) => renderer.sprite(rect, self.quad, self.tint),
         }
     }
@@ -1093,7 +1108,7 @@ fn floors(scene: &Scene, renderer: &mut Renderer, ground: &mut Ground, x0: i32, 
                         Some(u) => {
                             let Some(g) = data.grounds.get(&u) else { continue };
                             let Some(rect) = crate::ground::plain(data, scene.sprites, u, t.x, t.y) else { continue };
-                            crate::ground::TileLayers { base: Some((rect, g.animate.kind, g.animate.dx, g.animate.dy)), overlay: None, roof: None, film: None, sink: 0 }
+                            crate::ground::TileLayers { base: Some((rect, g.animate.kind, g.animate.dx, g.animate.dy)), base_part: crate::ground::Part::WHOLE, film_part: crate::ground::Part::WHOLE, light: g.light, overlay: None, roof: None, film: None, sink: 0 }
                         }
                         None => {
                             let Some(layers) = ground.layers_on(world, data, scene.sprites, renderer, level, t.x, t.y) else { continue };
@@ -1107,7 +1122,7 @@ fn floors(scene: &Scene, renderer: &mut Renderer, ground: &mut Ground, x0: i32, 
                     });
                     let tint = Tint { mul: [lit, lit, lit, alpha(keep(t.solid, t.s))], add: [0.0; 3] };
                     let raised = t.s - level as f64 * floor_h;
-                    tops[level as usize].push(TopDraw { base: layers.base, overlay: layers.overlay, quad, corners, tint, raised });
+                    tops[level as usize].push(TopDraw { base: layers.base, part: layers.base_part, overlay: layers.overlay, quad, corners, tint: if layers.base.is_some() { lamplit(tint, layers.light) } else { tint }, raised });
                 }
                 for e in &chunk.edges {
                     let (a, b) = (e.a, e.b);
@@ -1239,6 +1254,7 @@ pub fn draw(scene: &Scene, renderer: &mut Renderer, redrawer: &mut Redrawer, gro
         renderer.set_clip(scene.inset);
     }
     let cam = scene.camera;
+    let screen = [vx, vy, vx + vw, vy + vh];
     let (w, h) = ((vx + vw) as u32, (vy + vh) as u32);
     let radius = cam.radius_in([vx as f64, vy as f64, vw as f64, vh as f64]);
     let world = scene.world;
@@ -1268,8 +1284,13 @@ pub fn draw(scene: &Scene, renderer: &mut Renderer, redrawer: &mut Redrawer, gro
         if (obj.x - cam.x).abs() > reach || (obj.y - cam.y).abs() > reach {
             continue;
         }
-        let depth = cam.to_screen(obj.x, obj.y, 0.0)[1];
-        let model = desc.model.as_ref().and_then(|m| scene.data.models.get(m));
+        let mut depth = cam.to_screen(obj.x, obj.y, 0.0)[1];
+        // a serpent's head goes over the neck behind it, whichever way it's going
+        if desc.heading.is_some() && !desc.id.contains("coil") && !desc.id.contains("Coil") && !desc.id.contains("Tail") {
+            depth += (1.4 * cam.scale) as f32 * obj.stat_int(2).unwrap_or(desc.min_size) as f32 / 62.0;
+        }
+        // one of its models, by where it stands (`ModelLook`)
+        let model = desc.model.as_ref().and_then(|_| scene.data.models.get(desc.model_look.model(ModelLook::pick(obj.x, obj.y))?));
         if let Some(model) = model {
             items.push((depth, Item::Model { obj, desc, model }));
         } else if matches!(desc.class, ObjectClass::ConnectedWall | ObjectClass::CaveWall) {
@@ -1371,7 +1392,7 @@ pub fn draw(scene: &Scene, renderer: &mut Renderer, redrawer: &mut Redrawer, gro
     }
     for (_, item) in items.iter().filter(|(_, i)| sky_under(i)) {
         if let Item::Model { obj, desc, model } = item {
-            draw_model(scene, renderer, obj, desc, model);
+            draw_model(scene, renderer, obj, desc, model, screen);
         }
     }
     crate::prof::mark("v.sky");
@@ -1414,6 +1435,8 @@ pub fn draw(scene: &Scene, renderer: &mut Renderer, redrawer: &mut Redrawer, gro
             }
         } else {
         // Ground: all base faces, then the blended overlays (Map.draw's two passes).
+        let gloom = scene.particles.gloom;
+        let dim = Tint { mul: [1.0 - 0.78 * gloom, 1.0 - 0.78 * gloom, 1.0 - 0.66 * gloom, 1.0], add: [0.0; 3] };
         let mut overlays = Vec::new();
         let mut films = Vec::new();
         let (o, ex, ey) = cam.affine();
@@ -1447,34 +1470,53 @@ pub fn draw(scene: &Scene, renderer: &mut Renderer, redrawer: &mut Redrawer, gro
                     continue;
                 }
                 let Some(layers) = ground.layers(world, scene.data, scene.sprites, renderer, tx, ty) else { continue };
+                // the dark on the floor, which what gives its own light burns through
+                let lit = gloom <= 0.0 || world.tile(tx, ty).and_then(|t| scene.data.grounds.get(&t)).is_some_and(|g| g.lit);
+                let tint = if lit { Tint::NONE } else { dim };
                 let origin = [(o[0] + x * ex[0] + y * ey[0]) as f32, (o[1] + x * ex[1] + y * ey[1]) as f32];
                 let quad = Quad { origin, x_axis: [ex[0] as f32, ex[1] as f32], y_axis: [ey[0] as f32, ey[1] as f32] };
                 if let Some((rect, kind, dx, dy)) = layers.base {
                     let (ox, oy) = crate::ground::scroll(kind, dx, dy, scene.time);
-                    crate::ground::draw_scrolled(renderer, rect, quad, ox, oy, Tint::NONE);
+                    crate::ground::draw_scrolled(renderer, rect, layers.base_part, quad, ox, oy, lamplit(tint, layers.light));
                 }
                 if let Some(rect) = layers.overlay {
-                    overlays.push((rect, quad));
+                    overlays.push((rect, quad, tint));
                 }
                 if let Some(film) = layers.film {
-                    films.push((film, quad));
+                    if layers.film_part == crate::ground::Part::WHOLE {
+                        films.push((film, layers.film_part, quad));
+                    } else {
+                        // a flowing mosaic's (the crust on the lava): under the shore's corners
+                        let (rect, kind, dx, dy) = film;
+                        let (ox, oy) = crate::ground::scroll(kind, dx, dy, scene.time);
+                        crate::ground::draw_scrolled(renderer, rect, layers.film_part, quad, ox, oy, tint);
+                    }
                 }
                 if let Some(roof) = layers.roof {
                     roofs.push((roof, cam.quad([x, y, 1.0], [x + 1.0, y, 1.0], [x, y + 1.0, 1.0])));
                 }
             }
         }
-        for (rect, quad) in overlays {
-            renderer.sprite(rect, quad, Tint::NONE);
+        for (rect, quad, tint) in overlays {
+            renderer.sprite(rect, quad, tint);
         }
-        for ((rect, kind, dx, dy), quad) in films {
+        for ((rect, kind, dx, dy), part, quad) in films {
             let (ox, oy) = crate::ground::scroll(kind, dx, dy, scene.time);
-            crate::ground::draw_scrolled(renderer, rect, quad, ox, oy, Tint::NONE);
+            crate::ground::draw_scrolled(renderer, rect, part, quad, ox, oy, Tint::NONE);
         }
         crate::prof::mark("v.ground");
         }
         // the ground marks (the bosses' telegraphs, the Black Between's gear) on this floor's ground
         scene.particles.draw_marks(&cam, renderer, level);
+        if !scene.particles.disabled {
+            for (_, item) in &items {
+                if let Item::Projectile(p) = item {
+                    if item_level(item) == level {
+                        shot_light(scene, renderer, redrawer, p);
+                    }
+                }
+            }
+        }
         let here = |item: &Item| item_level(item) == level && !sky_under(item);
         for (_, item) in items.iter().filter(|(_, i)| under(i) && here(i)) {
             match item {
@@ -1484,16 +1526,16 @@ pub fn draw(scene: &Scene, renderer: &mut Renderer, redrawer: &mut Redrawer, gro
                     }
                     draw_turret_head(scene, renderer, redrawer, obj, desc);
                 }
-                Item::Model { obj, desc, model } => draw_model(scene, renderer, obj, desc, model),
+                Item::Model { obj, desc, model } => draw_model(scene, renderer, obj, desc, model, screen),
                 _ => {}
             }
         }
         if scene.show.shadows {
             for (_, item) in items.iter().filter(|(_, i)| here(i)) {
                 if let Item::Model { obj, desc, model } = item {
-                    let alpha = desc.xml.number("ModelShadow", 0.0) as f32;
+                        let alpha = desc.model_look.shadow;
                     if alpha > 0.0 {
-                        draw_model_shadow(scene, renderer, obj, desc, model, alpha);
+                        draw_model_shadow(scene, renderer, obj, desc, model, alpha, screen);
                     }
                 }
             }
@@ -1534,7 +1576,7 @@ pub fn draw(scene: &Scene, renderer: &mut Renderer, redrawer: &mut Redrawer, gro
             match item {
                 Item::Wall { obj, desc } => draw_wall(scene, renderer, obj, desc),
                 Item::Connected { obj, desc } => draw_connected(scene, renderer, ground, obj, desc),
-                Item::Model { obj, desc, model } => draw_model(scene, renderer, obj, desc, model),
+                Item::Model { obj, desc, model } => draw_model(scene, renderer, obj, desc, model, screen),
                 Item::Projectile(p) => {
                     // a Shiny weapon's shots glow
                     if !p.damages_players && shiny_shooters.get(&p.owner_id) == Some(&(p.container_type as i32)) {
@@ -1562,7 +1604,7 @@ pub fn draw(scene: &Scene, renderer: &mut Renderer, redrawer: &mut Redrawer, gro
     }
     for ((rect, kind, dx, dy), quad) in roofs {
         let (ox, oy) = crate::ground::scroll(kind, dx, dy, scene.time);
-        crate::ground::draw_scrolled(renderer, rect, quad, ox, oy, Tint::NONE);
+        crate::ground::draw_scrolled(renderer, rect, crate::ground::Part::WHOLE, quad, ox, oy, Tint::NONE);
     }
     // under see-through floors drawn over us, ourselves again over them, faint, so we're never
     // lost under them (inside a tower, under the bar)
@@ -1581,6 +1623,8 @@ pub fn draw(scene: &Scene, renderer: &mut Renderer, redrawer: &mut Redrawer, gro
     scene.particles.draw_between_air(&cam, renderer);
     // and the Blademasters' cuts
     scene.particles.draw_blades_air(&cam, renderer);
+    // and the Stormspire's lightning
+    scene.particles.draw_bolts(&cam, renderer);
     crate::prof::mark("v.particles");
     // the Realm Pass's auras and skins: what floats round their wearers
     for (_, item) in items.iter() {
@@ -1901,7 +1945,8 @@ pub fn draw(scene: &Scene, renderer: &mut Renderer, redrawer: &mut Redrawer, gro
     let my_party = me.and_then(|m| m.stat_int(121)).filter(|&p| p != 0);
     let mut classes = None;
     for (_, item) in &items {
-        let Item::Sprite { obj, desc } = item else { continue };
+        // (a model's too: the Guild Register)
+        let (Item::Sprite { obj, desc } | Item::Model { obj, desc, .. }) = item else { continue };
         let player = desc.player && Some(obj.id) != world.me;
         // Portal.draw: the Nexus's realm portals show their name and player count.
         let realm_portal = desc.class == ObjectClass::Portal && desc.xml.has("NexusPortal");
@@ -1993,7 +2038,8 @@ fn fade(scene: &Scene, obj: &GameObj, desc: &ObjectDesc) -> f32 {
     } else if Some(obj.id) == scene.world.me {
         scene.me_alpha
     } else {
-        1.0
+        // (gone in smoke: Caedryn's Shadow craft)
+        scene.particles.shown(obj.id)
     };
     let (remaining, warning_ms) = if matches!(desc.class, ObjectClass::Portal | ObjectClass::GuildHallPortal) {
         (
@@ -2099,6 +2145,9 @@ fn draw_sprite_faded(scene: &Scene, renderer: &mut Renderer, redrawer: &mut Redr
         return None;
     }
     let mut look = scene.look(obj, desc)?;
+    if headed(obj, desc) {
+        return draw_headed(scene, renderer, redrawer, obj, desc, look.src, alpha);
+    }
     if desc.draw_on_ground {
         // Flat on its square, like a tile; or, `GroundSize` tiles across, centred on it. On
         // stacked floors, on its floor.
@@ -2113,7 +2162,7 @@ fn draw_sprite_faded(scene: &Scene, renderer: &mut Renderer, redrawer: &mut Redr
         renderer.sprite(rect, quad, Tint::NONE);
         return None;
     }
-    let mut size = obj.stat_int(2).unwrap_or(desc.min_size);
+    let mut size = (obj.stat_int(2).unwrap_or(desc.min_size) as f32 / desc.detail).round() as i32;
     // Hallucinating: a random character instead (getHallucinatingTexture), one per object.
     if scene.hallucinating {
         let pick = ((obj.id as u32).wrapping_mul(2_654_435_761) >> 8) % 239;
@@ -2219,6 +2268,30 @@ fn draw_sprite_faded(scene: &Scene, renderer: &mut Renderer, redrawer: &mut Redr
     Some([px.round(), quad.origin[1]])
 }
 
+/// Whether it's drawn turned the way it's going now (`<Heading/>`), by its look.
+fn headed(obj: &GameObj, desc: &ObjectDesc) -> bool {
+    desc.heading.is_some_and(|most| obj.stat_int(61).unwrap_or(0) <= most)
+}
+
+/// Something seen from above that flies (`<Heading/>`): its art, which points right, turned the way
+/// it's going, centred over its spot at the height its shots leave from. Returns where its bars go.
+fn draw_headed(scene: &Scene, renderer: &mut Renderer, redrawer: &mut Redrawer, obj: &GameObj, desc: &ObjectDesc, src: SrcRect, alpha: f32) -> Option<[f32; 2]> {
+    let size = obj.stat_int(2).unwrap_or(desc.min_size);
+    let sprite = redrawer.get_padded(scene.sprites, renderer, src, false, size, None, true)?;
+    let cam = scene.camera;
+    let k = (cam.scale / TILE_PX) as f32;
+    // it rides up and down a little, each length after the one before
+    let bob = (scene.time as f64 / 420.0 - obj.id as f64 * 0.55).sin() * 0.07;
+    let [px, py] = cam.to_screen(obj.x, obj.y, scene.height(obj) + 0.5 + 0.35 * size as f64 / 62.0 + bob);
+    let (w, h) = (sprite.w as f32 * k, sprite.h as f32 * k);
+    let quad = Quad::rotated(px, py, w, h, (obj.heading.unwrap_or(0.0) - cam.angle) as f32);
+    let mut tint = scene.particles.flash_tint(obj.id, scene.time).unwrap_or(Tint::NONE);
+    tint.mul[3] *= alpha;
+    let filter = if has(obj.conditions(), condition::STASIS) { Filter::Grey } else { Filter::None };
+    renderer.sprite_filtered(sprite.rect, [0.0, 0.0, 1.0, 1.0], quad, tint, filter);
+    Some([px.round(), py - h * 0.42])
+}
+
 /// A Mechanic's turret's head (`<TurretHead>`, an index in its texture's sheet): seen from above,
 /// turned the way it aims (particles/turret.rs), kicked back by a shot, on its base's turntable
 /// `turret::HEAD_Z` tiles up, where its shots leave the barrel.
@@ -2242,6 +2315,42 @@ fn draw_turret_head(scene: &Scene, renderer: &mut Renderer, redrawer: &mut Redra
     renderer.sprite(sprite.rect, quad, tint);
 }
 
+/// A tile's tint with a lamp's light on it (`Ground::light`).
+fn lamplit(mut tint: Tint, light: Option<[f32; 3]>) -> Tint {
+    if let Some(light) = light {
+        for (c, l) in light.iter().enumerate() {
+            tint.mul[c] *= l;
+        }
+    }
+    tint
+}
+
+/// A shot's `<Size>`, or whoever fired it's.
+fn shot_size(scene: &Scene, p: &Projectile, desc: &bsk_data::ProjectileDesc) -> i32 {
+    if desc.size > 0 {
+        desc.size
+    } else {
+        scene.data.objects.get(&p.container_type).map_or(100, |c| c.xml.int("Size", 100))
+    }
+}
+
+/// The light a shot throws on the floor under it (its look's `<Glow>`), flickering a little; none
+/// from a pet's or another player's, which are drawn faint.
+fn shot_light(scene: &Scene, renderer: &mut Renderer, redrawer: &mut Redrawer, p: &Projectile) {
+    if !p.damages_players {
+        return;
+    }
+    let Some(desc) = scene.world.projectile_desc(p, scene.data) else { return };
+    let look = p.look.or_else(|| scene.data.object_ids.get(&desc.object_id).copied());
+    let Some((color, wide, strong)) = look.and_then(|t| scene.data.objects.get(&t)).and_then(|d| d.shot.glow) else { return };
+    let Some(light) = redrawer.shadow(renderer) else { return };
+    let flicker = 1.0 + 0.1 * ((scene.time.wrapping_add(p.bullet_id.wrapping_mul(271)) as f64) / 70.0).sin() as f32;
+    // the shot is 40 of a tile's 50 pixels across at a Size of 100
+    let r = scene.camera.scale as f32 * 0.8 * shot_size(scene, p, desc) as f32 / 100.0 * wide * flicker;
+    let [x, y] = scene.camera.to_screen(p.x, p.y, p.z + p.floor);
+    renderer.sprite(light, Quad::rect(x - r, y - r, 2.0 * r, 2.0 * r), Tint::color(color, strong * flicker));
+}
+
 /// `Projectile.draw` with projOutline (the AIR client's default): the outlined texture centred
 /// on the projectile (half a tile up), turned the way it's moving (plus the object's
 /// AngleCorrection, and its spin if it has a Rotation).
@@ -2252,14 +2361,14 @@ fn draw_projectile(scene: &Scene, renderer: &mut Renderer, redrawer: &mut Redraw
     let Some(look_desc) = look.and_then(|t| scene.data.objects.get(&t)) else {
         return;
     };
-    let Some(src) = scene.texture_src(&look_desc.texture, p.bullet_id) else { return };
-    let mut size = if desc.size > 0 {
-        desc.size
-    } else {
-        scene.data.objects.get(&p.container_type).map_or(100, |c| c.xml.int("Size", 100))
-    };
-    if src.w >= 16 {
-        size = (size as f64 / (src.w as f64 / 8.0)) as i32;
+    let mut size = shot_size(scene, p, desc);
+    // the frame of its own animation, if it has one (the upper Crucible's shots crackle as they fly)
+    let texture = bsk_data::shot_frame(&look_desc.animations, scene.time, p.bullet_id).unwrap_or(&look_desc.texture);
+    let Some(src) = scene.texture_src(texture, p.bullet_id) else { return };
+    // (its wake, round the shot itself, doesn't count)
+    let (body, back) = look_desc.shot.body.unwrap_or((src.w as i32, 0));
+    if body >= 16 {
+        size = (size as f64 / (body as f64 / 8.0)) as i32;
     }
     // Pets' shots (a boss pet's are its boss's) smaller and see-through, as the options say:
     // never as solid as a monster's, so they don't hide the fight or pass for a danger.
@@ -2277,83 +2386,156 @@ fn draw_projectile(scene: &Scene, renderer: &mut Renderer, redrawer: &mut Redraw
     let spin = if look_desc.rotation == 0.0 { 0.0 } else { scene.time as f64 / look_desc.rotation };
     let angle = p.heading - cam.angle + look_desc.angle_correction + spin;
     let k = (cam.scale / TILE_PX) as f32;
-    let [px, py] = cam.to_screen(p.x, p.y, p.z + p.floor);
-    let quad = Quad::rotated(px, py, sprite.w as f32 * k, sprite.h as f32 * k, angle as f32);
-    renderer.sprite(sprite.rect, quad, tint);
+    // how far the picture's middle trails the shot's, on the screen
+    let behind = back as f32 * size as f32 / 100.0 * 5.0 * k;
+    let (bx, by) = (angle.cos() as f32 * behind, angle.sin() as f32 * behind);
+    let mut at = |x: f64, y: f64, tint: Tint| {
+        let [px, py] = cam.to_screen(x, y, p.z + p.floor);
+        let quad = Quad::rotated(px - bx, py - by, sprite.w as f32 * k, sprite.h as f32 * k, angle as f32);
+        renderer.sprite(sprite.rect, quad, tint);
+    };
+    // the copies fading behind it, the furthest first: only a look, the shot itself is what hits
+    let step = 0.2 * sprite.w as f64 / TILE_PX;
+    for i in (1..=look_desc.afterimages).rev() {
+        let mut ghost = tint;
+        ghost.mul[3] *= 0.42 * (1.0 - i as f32 / (look_desc.afterimages + 1) as f32);
+        at(p.x - p.heading.cos() * step * i as f64, p.y - p.heading.sin() * step * i as f64, ghost);
+    }
+    at(p.x, p.y, tint);
 }
 
-/// `Object3D.draw`: the model turned by the object's Rotation (degrees) and placed at it; faces
-/// in model order, those facing away skipped, each lit like a wall face. Textured faces show
-/// the object's texture; "Solid" ones its colour.
-fn draw_model(scene: &Scene, renderer: &mut Renderer, obj: &GameObj, desc: &ObjectDesc, model: &Model) {
-    let cam = scene.camera;
-    // on stacked floors, see-through with its floor when that floor is over us (the bar, the
-    // tower's cap)
-    let alpha = under_roof(scene, obj);
-    let texture = scene.texture_src(&desc.texture, obj.id).and_then(|s| scene.sprites.atlas(s));
-    let contrast = desc.xml.number("ModelContrast", 0.25);
-    let (s, c) = desc.rotation.to_radians().sin_cos();
+/// `Object3D.draw`: the model turned by the object's Rotation (degrees) and its own turn
+/// (`ModelLook::turn`), and placed at it; faces in model order, those facing away skipped, each lit
+/// like a wall face. Textured faces show the object's texture; "Solid" ones its colour. Nothing of
+/// one that's off the `screen` (left, top, right, bottom) is drawn.
+fn draw_model(scene: &Scene, renderer: &mut Renderer, obj: &GameObj, desc: &ObjectDesc, model: &Model, screen: [f32; 4]) {
+    let look = &desc.model_look;
+    let pick = ModelLook::pick(obj.x, obj.y);
     // on stacked floors, up on its floor
     let base = if scene.world.levels.is_some() { obj.z } else { 0.0 };
-    // (into buffers kept between models and frames: every model on screen is drawn each frame)
-    let (mut world, mut screen, mut order) = MODEL_SCRATCH.with(|b| b.take());
-    world.clear();
-    world.extend(model.vertices.iter().map(|(p, _)| [p[0] * c - p[1] * s + obj.x, p[0] * s + p[1] * c + obj.y, p[2] + base]));
-    screen.clear();
-    screen.extend(world.iter().map(|p| cam.to_screen(p[0], p[1], p[2])));
-    // `<ModelDepthSort/>`: back to front for this view, for a model whose parts overlap at the
-    // same heights (the White Star Monument's statue); otherwise lowest first, as the model sorts
-    order.clear();
-    order.extend(0..model.faces.len());
-    if desc.xml.has("ModelDepthSort") {
-        let near = |f: &ModelFace| {
-            let n = f.indices.len() as f64;
-            let (mut x, mut y, mut z) = (0.0, 0.0, 0.0);
-            for &i in &f.indices {
-                x += world[i][0];
-                y += world[i][1];
-                z += world[i][2];
-            }
-            // toward the viewer: down the screen on the ground, and up
-            -x / n * cam.sin + y / n * cam.cos + z / n
-        };
-        order.sort_by(|&a, &b| near(&model.faces[a]).total_cmp(&near(&model.faces[b])));
-    }
-    for &f in &order {
-        let face = &model.faces[f];
-        let ix = &face.indices;
-        let (i0, i1, il) = (ix[0], ix[1], ix[ix.len() - 1]);
-        let (u, v) = (sub(screen[i1], screen[i0]), sub(screen[il], screen[i0]));
-        if u[0] * v[1] - u[1] * v[0] < 0.0 {
-            continue;
+    let [ox, oy] = scene.camera.to_screen(obj.x, obj.y, base);
+    MODEL_VIEWS.with(|views| {
+        let mut views = views.borrow_mut();
+        let view = views.entry(ModelView::key(model, desc, pick)).or_default();
+        view.see(scene.camera, model, desc.rotation + look.turn(pick), look);
+        let [x0, y0, x1, y1] = view.bounds;
+        if ox + x1 < screen[0] || oy + y1 < screen[1] || ox + x0 > screen[2] || oy + y0 > screen[3] {
+            return;
         }
-        let shade = match face.twinkle {
-            Some(turn) => bsk_data::model::twinkle(turn, scene.time),
-            None if face.glow => 1.0,
-            None => shade_with(normal(world[i0], world[i1], world[il]), contrast),
-        };
-        let (src, tint) = match (face.textured, texture) {
-            (true, Some(t)) => (t, Tint { mul: [shade, shade, shade, alpha], add: [0.0; 3] }),
-            _ => {
-                let [r, g, b] = bsk_render::rgb_f32(desc.color.unwrap_or(0));
-                (renderer.white(), Tint { mul: [r * shade, g * shade, b * shade, alpha], add: [0.0; 3] })
-            }
-        };
-        let uv = |i: usize| {
-            let t = model.vertices[i].1;
-            [t[0] as f32, t[1] as f32]
-        };
-        for k in 1..ix.len() - 1 {
-            let (a, b) = (ix[k], ix[k + 1]);
-            renderer.triangle(src, [screen[i0], screen[a], screen[b]], [uv(i0), uv(a), uv(b)], tint);
+        // on stacked floors, see-through with its floor when that floor is over us (the bar, the
+        // tower's cap)
+        let alpha = under_roof(scene, obj);
+        let texture = scene.texture_src(look.texture(pick, scene.time).unwrap_or(&desc.texture), obj.id).and_then(|s| scene.sprites.atlas(s));
+        let lit = |t: &ModelTri| t.twinkle.map_or(t.lit, |turn| bsk_data::model::twinkle(turn, scene.time));
+        if let (Some(src), true) = (texture, view.textured) {
+            renderer.triangles(src, [ox, oy], alpha, view.tris.iter().map(|t| (t.points, t.uvs, lit(t))));
+            return;
         }
-    }
-    MODEL_SCRATCH.with(|b| b.replace((world, screen, order)));
+        // some of its faces in the object's own colour
+        let [r, g, b] = bsk_render::rgb_f32(desc.color.unwrap_or(0));
+        for t in &view.tris {
+            let shade = lit(t);
+            let (src, mul) = match texture {
+                Some(src) if t.textured => (src, [shade, shade, shade, alpha]),
+                _ => (renderer.white(), [r * shade, g * shade, b * shade, alpha]),
+            };
+            renderer.triangle(src, t.points.map(|[x, y]| [ox + x, oy + y]), t.uvs, Tint { mul, add: [0.0; 3] });
+        }
+    });
+}
+
+/// How a model looks from the camera at one turn, about its own spot: the same wherever it
+/// stands, so it's worked out once for all its copies, and again only when the camera turns or
+/// zooms. A grove costs little more than its triangles.
+#[derive(Default)]
+struct ModelView {
+    /// The camera's angle and scale it was worked out for (none yet: a scale of 0).
+    seen: (f64, f64),
+    /// The faces turned our way, cut into triangles, in the order they're drawn.
+    tris: Vec<ModelTri>,
+    /// Every one of them shows the texture.
+    textured: bool,
+    /// What it covers (left, top, right, bottom), in pixels from its spot.
+    bounds: [f32; 4],
+}
+
+struct ModelTri {
+    /// In pixels from the model's spot.
+    points: [[f32; 2]; 3],
+    uvs: [[f32; 2]; 3],
+    lit: f32,
+    twinkle: Option<u8>,
+    textured: bool,
 }
 
 thread_local! {
-    /// `draw_model`'s working buffers: corners in the world, on the screen, and the faces' order.
-    static MODEL_SCRATCH: std::cell::RefCell<(Vec<[f64; 3]>, Vec<[f32; 2]>, Vec<usize>)> = Default::default();
+    /// By the model (its vertex list's address: models live as long as the game data), its turn
+    /// and how it's lit and sorted (`ModelView::key`).
+    static MODEL_VIEWS: std::cell::RefCell<std::collections::HashMap<(usize, u32, u32, bool), ModelView>> = Default::default();
+}
+
+/// How far a decal is drawn in front of its place (tiles toward the viewer), over the face it
+/// lies on.
+const DECAL_LIFT: f64 = 0.6;
+
+impl ModelView {
+    fn key(model: &Model, desc: &ObjectDesc, pick: u32) -> (usize, u32, u32, bool) {
+        let look = &desc.model_look;
+        (model.vertices.as_ptr() as usize, ((desc.rotation + look.turn(pick)) as f32).to_bits(), (look.contrast as f32).to_bits(), look.depth_sort)
+    }
+
+    fn see(&mut self, cam: Camera, model: &Model, rotation: f64, look: &ModelLook) {
+        if self.seen == (cam.angle, cam.scale) {
+            return;
+        }
+        self.seen = (cam.angle, cam.scale);
+        let (s, c) = rotation.to_radians().sin_cos();
+        let world: Vec<[f64; 3]> = model.vertices.iter().map(|(p, _)| [p[0] * c - p[1] * s, p[0] * s + p[1] * c, p[2]]).collect();
+        let corners: Vec<[f32; 2]> = world
+            .iter()
+            .map(|p| {
+                let (x, y) = (p[0] * cam.cos + p[1] * cam.sin, -p[0] * cam.sin + p[1] * cam.cos - p[2]);
+                [(x * cam.scale) as f32, (y * cam.scale) as f32]
+            })
+            .collect();
+        self.bounds = corners.iter().fold([f32::MAX, f32::MAX, f32::MIN, f32::MIN], |b, p| [b[0].min(p[0]), b[1].min(p[1]), b[2].max(p[0]), b[3].max(p[1])]);
+        // `<ModelDepthSort/>`: back to front for this view, for a model whose parts overlap at the
+        // same heights (the White Star Monument's statue, a tree's crown); otherwise lowest
+        // first, as the model sorts
+        let mut shown: Vec<(f64, u32, f32)> = Vec::with_capacity(model.faces.len());
+        for (f, face) in model.faces.iter().enumerate() {
+            let ix = &face.indices;
+            let (i0, i1, il) = (ix[0], ix[1], ix[ix.len() - 1]);
+            let (u, v) = (sub(corners[i1], corners[i0]), sub(corners[il], corners[i0]));
+            if u[0] * v[1] - u[1] * v[0] < 0.0 {
+                continue;
+            }
+            let lit = if face.glow { 1.0 } else { shade_with(normal(world[i0], world[i1], world[il]), look.contrast) };
+            let mut near = 0.0;
+            if look.depth_sort {
+                // toward the viewer: down the screen on the ground, and up
+                near = ix.iter().map(|&i| -world[i][0] * cam.sin + world[i][1] * cam.cos + world[i][2]).sum::<f64>() / ix.len() as f64;
+                if face.decal {
+                    near += DECAL_LIFT;
+                }
+            }
+            shown.push((near, f as u32, lit));
+        }
+        if look.depth_sort {
+            shown.sort_by(|a, b| a.0.total_cmp(&b.0));
+        }
+        self.tris.clear();
+        for &(_, f, lit) in &shown {
+            let face = &model.faces[f as usize];
+            let ix = &face.indices;
+            let uv = |i: usize| model.vertices[i].1.map(|v| v as f32);
+            self.tris.extend((1..ix.len() - 1).map(|k| {
+                let c = [ix[0], ix[k], ix[k + 1]];
+                ModelTri { points: c.map(|i| corners[i]), uvs: c.map(uv), lit, twinkle: face.twinkle, textured: face.textured }
+            }));
+        }
+        self.textured = self.tris.iter().all(|t| t.textured);
+    }
 }
 
 /// `ConnectedObject.draw`: the faces for the shape the CONNECT stat gives, turned to fit. Faces
@@ -2481,7 +2663,9 @@ fn draw_wall(scene: &Scene, renderer: &mut Renderer, obj: &GameObj, desc: &Objec
     let (xi, yi) = (obj.x.floor(), obj.y.floor());
     // on stacked floors, up on its floor
     let z = if scene.world.levels.is_some() { obj.z } else { 0.0 };
-    let side = scene.texture_src(&desc.texture, obj.id).and_then(|s| scene.sprites.atlas(s));
+    // the frame of its <Animation> that plays, if one does: a torch on it burning
+    let face = obj.anim_frame.and_then(|(a, f)| desc.animations.get(a)?.frames.get(f)).map_or(&desc.texture, |f| &f.texture);
+    let side = scene.texture_src(face, obj.id).and_then(|s| scene.sprites.atlas(s));
     let top = desc
         .top
         .as_ref()

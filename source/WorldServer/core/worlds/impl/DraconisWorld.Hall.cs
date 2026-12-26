@@ -59,7 +59,7 @@ namespace WorldServer.core.worlds.impl
 
         internal int Count(string name)
         {
-            if (!GameServer.Resources.GameData.IdToObjectType.TryGetValue(Id(name), out var type)) return 0;
+            if (!GameServer.Resources.GameData.IdToObjectType.TryGetValue(IdHere(name), out var type)) return 0;
             return Everything.Count(e => e.ObjectType == type && Here(e));
         }
 
@@ -70,7 +70,7 @@ namespace WorldServer.core.worlds.impl
         {
             foreach (var name in names)
             {
-                if (!GameServer.Resources.GameData.IdToObjectType.TryGetValue(Id(name), out var type)) continue;
+                if (!GameServer.Resources.GameData.IdToObjectType.TryGetValue(IdHere(name), out var type)) continue;
                 foreach (var e in Everything.Where(e => e.ObjectType == type).ToList()) Remove(e);
             }
         }

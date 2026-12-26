@@ -23,7 +23,7 @@ namespace WorldServer.core.commands
         {
             public override RankingType RankRequirement => RankingType.Admin;
             public override string CommandName => "duat";
-            private static readonly Logger Log = LogManager.GetCurrentClassLogger();
+            private static new readonly Logger Log = LogManager.GetCurrentClassLogger();
 
             protected override bool Process(Player player, TickTime time, string args)
             {

@@ -3,21 +3,22 @@
 //! whose XML has `<PassSkin>`, or an Armoire skin's `<SkinLook>`, by its look). Everything here is drawn afresh each frame from the
 //! time, glowing, like the Father's ward (`ward.rs`): a part on the ground under the player
 //! (`ground`, with the shadows) and a part in the air round them (`air`, over the objects). Only
-//! the footprints and trails need memory (`Trails`).
+//! the footprints and trails need memory (`Trails`). The pass's own are soft light, with the pets'
+//! brushes (`petfx.rs`); what circles a player passes behind them (`ground`) and in front (`air`).
 //!
-//! - Snowfall: snowflakes drifting down round you, a ring of frost under you.
-//! - Frostcrown: six ice shards wheeling round you over a turning rune circle, frost rising.
-//! - Cinders: embers rising off you, a warm glow under you.
-//! - Emberheart: a ring of flame round your feet, three fire wisps circling you, sparks.
-//! - Stardust: stars twinkling in and out round you.
-//! - Constellation: seven stars wheeling round you, joined by lines of light, a shooting star now
-//!   and then, over a violet glow.
-//! - The Frostcrown Archmage: frost motes spiralling up round him, his crown glinting, cold mist
-//!   at his feet, ice crystals in his footsteps.
-//! - The Winterguard: frost mist rolling round his feet, ice falling from his mantle, his breath
-//!   steaming, frozen footprints behind him.
-//! - The Aurora Ranger: the northern lights rippling over her head and streaming behind her as
-//!   she runs, motes of it drifting.
+//! - Snowfall: snowflakes drifting down round you, one of light turning under you.
+//! - Frostcrown: six shards of ice wheeling round you over a turning rune circle, frost rising.
+//! - Cinders: embers rising off you, coals flaring round your feet.
+//! - Emberheart: a ring of flame round your feet, three wisps of fire circling you, sparks.
+//! - Stardust: slim stars blooming and fading round you, dust winding round your feet.
+//! - Constellation: seven stars wheeling round you, light running along the lines between them,
+//!   over a chart of the sky; a shooting star now and then.
+//! - The Frostcrown Archmage: a frost rune turning under him, motes spiralling up, his crown
+//!   catching the light, ice crystals growing in his footsteps.
+//! - The Winterguard: frost mist rolling round his feet, a flurry blowing round him, his breath
+//!   steaming, snowflakes frozen into his footprints.
+//! - The Aurora Ranger: the northern lights rippling over her head and hanging along the way she
+//!   ran, motes of them drifting.
 //!
 //! Emberwake's skins (tools/pass_skins/emberwake.py):
 //! - The Cinderblade Ronin: his blade's heat shimmering up beside him, a line of fire left where he
@@ -105,6 +106,7 @@
 //! the white star turning on the ground under him in a ring of gold on pale light, small stars
 //! rising off him, and stars left glinting where he stepped.
 
+use crate::petfx::{bell, blob, orb, star, stroke, wings, FLAME};
 use bsk_render::{Renderer, Tint};
 use std::collections::{HashMap, VecDeque};
 use std::f32::consts::{PI, TAU};
@@ -482,7 +484,6 @@ impl Pen<'_> {
     }
 }
 
-pub(crate) const FROST: [u32; 4] = [0x3C8CE0, 0x8FD0FF, 0xCFEFFF, 0xFFFFFF];
 pub(crate) const FIRE: [u32; 4] = [0xFFF2A0, 0xFFB040, 0xFF6020, 0xB02010];
 pub(crate) const STARS: [u32; 3] = [0xFFFFFF, 0xE6D8FF, 0xFFE9A8];
 pub(crate) const VIOLET: u32 = 0xB89BFF;
@@ -492,6 +493,205 @@ const AURORA: [u32; 4] = [0x6EF0BA, 0x30AA96, 0x7FA0FF, 0xA478F0];
 fn night(p: &mut Pen, x: f32, y: f32, r: f32, rgb: u32, a: f32) {
     p.glow(x, y, r, 0.43 * r, rgb, a);
     p.glow(x, y, 0.8 * r, 0.34 * r, rgb, 0.6 * a);
+}
+
+const ICE: u32 = 0xBFE8FF;
+const ICE_DEEP: u32 = 0x4E9CF0;
+
+/// A mote of light, `size` across (soft, where a square was).
+fn mote(p: &mut Pen, x: f32, y: f32, size: f32, rgb: u32, a: f32) {
+    orb(p, x, y, size * 0.5, rgb, a);
+}
+
+/// A slim star catching the light, about as big as a `twinkle` of this `len`.
+fn glint(p: &mut Pen, x: f32, y: f32, len: f32, rgb: u32, a: f32) {
+    star(p, x, y, len * 1.5, rgb, a);
+}
+
+/// A snowflake: six arms with two pairs of barbs each. `flat` as high as it's wide (1 upright).
+fn flake(p: &mut Pen, x: f32, y: f32, r: f32, flat: f32, turn: f32, rgb: u32, a: f32) {
+    if r < 1.0 {
+        return;
+    }
+    let w = (0.09 * r).max(0.9);
+    let at = |d: f32, ang: f32| [x + d * ang.cos(), y + flat * d * ang.sin()];
+    for i in 0..6 {
+        let ang = turn + i as f32 * TAU / 6.0;
+        p.line([x, y], at(r, ang), w, rgb, a);
+        for (from, to, off) in [(0.42, 0.68, 0.3), (0.68, 0.9, 0.19)] {
+            p.line(at(from * r, ang), at(to * r, ang + off), 0.8 * w, rgb, 0.85 * a);
+            p.line(at(from * r, ang), at(to * r, ang - off), 0.8 * w, rgb, 0.85 * a);
+        }
+    }
+}
+
+/// A crystal of ice standing at (x, y), its middle: two faces, a bright ridge, a light behind it.
+fn crystal(p: &mut Pen, x: f32, y: f32, w: f32, ht: f32, tilt: f32, a: f32) {
+    let (s, c) = tilt.sin_cos();
+    let at = |dx: f32, dy: f32| [x + dx * c - dy * s, y + dx * s + dy * c];
+    blob(p, x, y, 0.75 * ht, 0.75 * ht, 0x7CC8FF, 0.4 * a);
+    let (top, bot) = (at(0.1 * w, -0.5 * ht), at(-0.05 * w, 0.5 * ht));
+    let (l, r, m) = (at(-0.5 * w, -0.12 * ht), at(0.5 * w, -0.2 * ht), at(-0.1 * w, -0.08 * ht));
+    p.tri([top, l, m], 0xD6F4FF, a);
+    p.tri([bot, l, m], 0x86CCFF, a);
+    p.tri([top, r, m], 0x6AB8FA, a);
+    p.tri([bot, r, m], 0x3C86DC, a);
+    p.line(top, m, (0.12 * w).max(0.8), 0xFFFFFF, a);
+}
+
+/// A tongue of flame standing on (x, y), `half` its width at the root's middle and `ht` tall, its
+/// tip leaning `lean` across: soft all round, white-gold within.
+fn flame(p: &mut Pen, x: f32, y: f32, half: f32, ht: f32, lean: f32, a: f32) {
+    let a = (a * p.alpha).min(1.0);
+    if a <= 0.004 || ht < 1.0 {
+        return;
+    }
+    let white = p.r.white();
+    for (k, rgb, al) in [(1.0, 0xF0502A, 0.75), (0.72, 0xFF9A3A, 0.85), (0.42, 0xFFF0B0, 0.95)] {
+        let (w, h) = (1.5 * half * k, ht * k);
+        let mid = Tint::color(rgb, a * al).mul;
+        let edge = Tint::color(rgb, 0.0).mul;
+        let heart = [x + 0.12 * lean * k, y - 0.28 * h];
+        const N: usize = 7;
+        for side in [-1.0f32, 1.0] {
+            let at = |i: usize| {
+                let u = i as f32 / N as f32;
+                // broad low down, drawn in to a point
+                let wide = w * (PI * (0.12 + 0.88 * u).powf(0.6)).sin().max(0.0);
+                [x + side * wide + lean * k * u * u, y + 0.08 * h - 1.08 * h * u]
+            };
+            for i in 0..N {
+                p.r.triangle_colors(white, [heart, at(i), at(i + 1)], [[0.5, 0.5]; 3], [mid, edge, edge]);
+            }
+        }
+    }
+}
+
+/// A hanging curtain of light along `hung`: each its foot, height, colour and how strong. Bright
+/// near its foot, gone at its top.
+fn veil(p: &mut Pen, hung: &[([f32; 2], f32, u32, f32)]) {
+    let white = p.r.white();
+    for m in hung.windows(2) {
+        let ((a, ta, ca, sa), (b, tb, cb, sb)) = (m[0], m[1]);
+        if (a[0] - b[0]).hypot(a[1] - b[1]) > 4.0 * ta.max(tb) {
+            continue;
+        }
+        // from just under its foot, up: how high, and how bright there
+        let rows = [(-0.12, 0.0), (0.06, 1.0), (0.42, 0.5), (1.0, 0.0)];
+        for r in rows.windows(2) {
+            let ((h0, l0), (h1, l1)) = (r[0], r[1]);
+            let at = |q: [f32; 2], tall: f32, up: f32| [q[0], q[1] - tall * up];
+            let col = |c: u32, s: f32, l: f32| Tint::color(c, (s * l * p.alpha).clamp(0.0, 1.0)).mul;
+            let (a0, a1, b0, b1) = (at(a, ta, h0), at(a, ta, h1), at(b, tb, h0), at(b, tb, h1));
+            let (ka0, ka1, kb0, kb1) = (col(ca, sa, l0), col(ca, sa, l1), col(cb, sb, l0), col(cb, sb, l1));
+            p.r.triangle_colors(white, [a0, b0, b1], [[0.5, 0.5]; 3], [ka0, kb0, kb1]);
+            p.r.triangle_colors(white, [a0, b1, a1], [[0.5, 0.5]; 3], [ka0, kb1, ka1]);
+        }
+    }
+}
+
+/// Frostcrown's six shards wheeling round them: those on the far side (`front` false, drawn with
+/// the ground, behind them) or the near side.
+fn shards(p: &mut Pen, x: f32, y: f32, t: f32, ms: f32, front: bool) {
+    for i in 0..6 {
+        let a = ms * 0.0009 + i as f32 * TAU / 6.0;
+        let depth = a.sin();
+        if (depth >= 0.0) != front {
+            continue;
+        }
+        let at = |b: f32| [x + 0.72 * t * b.cos(), y - 0.58 * t + 0.2 * t * b.sin() + 0.04 * t * (ms * 0.0025 + i as f32).sin()];
+        let lit = 0.75 + 0.25 * depth;
+        for k in 1..7 {
+            let q = at(a - k as f32 * 0.075);
+            let fade = 1.0 - k as f32 / 7.0;
+            blob(p, q[0], q[1], 0.09 * t * fade, 0.09 * t * fade, 0x8FD0FF, 0.35 * lit * fade);
+        }
+        let q = at(a);
+        let size = 1.0 + 0.15 * depth;
+        crystal(p, q[0], q[1], 0.13 * t * size, 0.36 * t * size, 0.18 * a.cos(), lit);
+        // each in turn catching the light
+        let g = (ms * 0.0016 - i as f32 * TAU / 6.0).sin();
+        if front && g > 0.9 {
+            let k = (g - 0.9) / 0.1;
+            star(p, q[0], q[1] - 0.14 * t, 0.15 * t * k, ICE, k);
+        }
+    }
+}
+
+/// A ring of flame round their feet, its far half (`front` false) behind them.
+fn fire_ring(p: &mut Pen, x: f32, y: f32, t: f32, ms: f32, front: bool) {
+    const N: usize = 20;
+    for i in 0..N {
+        let a = i as f32 * TAU / N as f32 + ms * 0.00035;
+        if (a.sin() >= 0.0) != front {
+            continue;
+        }
+        let k = i as f32;
+        let tall = (0.27 + 0.09 * (ms * 0.0063 + k * 2.4).sin() + 0.05 * (ms * 0.0141 + k * 1.3).sin()) * t;
+        // the near ones lower, so the figure shows
+        let tall = if front { 0.7 * tall } else { tall };
+        flame(p, x + 0.72 * t * a.cos(), y + 0.31 * t * a.sin(), 0.075 * t, tall, 0.05 * t * (ms * 0.005 + k * 1.7).sin(), 0.9);
+    }
+}
+
+/// Emberheart's three wisps of fire circling them, tails streaming; far side and near as `shards`.
+fn wisps(p: &mut Pen, x: f32, y: f32, t: f32, ms: f32, front: bool) {
+    for i in 0..3 {
+        let a = ms * 0.0016 + i as f32 * TAU / 3.0;
+        if (a.sin() >= 0.0) != front {
+            continue;
+        }
+        let at = |b: f32| [x + 0.64 * t * b.cos(), y - 0.6 * t + 0.21 * t * b.sin() + 0.05 * t * (b * 2.0 + i as f32).sin()];
+        let tail: Vec<[f32; 2]> = (0..9).map(|k| at(a - k as f32 * 0.13)).collect();
+        stroke(p, &tail, 0.085 * t, 0.015 * t, &FLAME[1..], 0.55, 0.05);
+        let q = at(a);
+        blob(p, q[0], q[1], 0.2 * t, 0.2 * t, 0xFF8A30, 0.45);
+        orb(p, q[0], q[1], 0.05 * t, 0xFFD066, 1.0);
+    }
+}
+
+/// Constellation's seven stars wheeling round them, light running along the lines between; far
+/// side and near as `shards`.
+fn figure(p: &mut Pen, x: f32, y: f32, t: f32, ms: f32, front: bool) {
+    const LIFT: [f32; 7] = [0.0, 0.2, 0.05, 0.28, 0.1, 0.24, 0.02];
+    let spin = ms * 0.00045;
+    let at = |i: usize| {
+        let a = spin + (i % 7) as f32 * TAU / 7.0;
+        ([x + 0.78 * t * a.cos(), y - (0.55 + LIFT[i % 7]) * t + 0.25 * t * a.sin()], a.sin())
+    };
+    for i in 0..7 {
+        let ((a, da), (b, db)) = (at(i), at(i + 1));
+        if (da + db >= 0.0) != front {
+            continue;
+        }
+        p.line(a, b, 0.05 * t, 0x5A3CC8, 0.3);
+        p.line(a, b, 0.018 * t, 0xD8CCFF, 0.7);
+        let k = (ms * 0.0006 + i as f32 / 7.0).fract();
+        orb(p, a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, 0.018 * t, 0xE6D8FF, bell(k));
+    }
+    for i in 0..7 {
+        let (q, d) = at(i);
+        if (d >= 0.0) != front {
+            continue;
+        }
+        let tw = 0.8 + 0.2 * (ms * 0.003 + i as f32 * 1.7).sin();
+        blob(p, q[0], q[1], 0.17 * t, 0.17 * t, VIOLET, 0.5 * tw);
+        star(p, q[0], q[1], (0.15 + 0.03 * d) * t * tw, if i % 3 == 0 { 0xFFE9A8 } else { 0xE6D8FF }, 0.8 + 0.2 * d);
+    }
+}
+
+/// A shooting star over their head, early in each life of `cycle`, now from one side, now the other.
+fn falling_star(p: &mut Pen, x: f32, y: f32, t: f32, (ph, c): (f32, u32)) {
+    if ph >= 0.24 {
+        return;
+    }
+    let k = ph / 0.24;
+    let dir = if h(c, 7) < 0.5 { 1.0 } else { -1.0 };
+    let (sx, sy) = (x - dir * (1.0 - 1.9 * k) * t, y - (1.75 - 0.5 * k) * t);
+    let a = bell(k).sqrt();
+    let back = 0.6 * t * a;
+    stroke(p, &[[sx, sy], [sx - dir * back, sy - 0.27 * back]], 0.045 * t, 0.008 * t, &[0xFFFFFF, 0xD8C8FF, 0x8C6CF0], 0.8 * a, 0.0);
+    star(p, sx, sy, 0.13 * t, 0xFFFFFF, a);
 }
 
 /// Pyreheart's heart, a beat every 1.4 s: two quick thumps, then rest (0 to 1).
@@ -509,57 +709,78 @@ pub fn ground(r: &mut Renderer, w: &Wearer, trails: &Trails, to_screen: &dyn Fn(
     let ms = now as f32;
     match w.aura {
         SNOWFALL => {
-            p.glow(x, y, 0.62 * t, 0.28 * t, 0xCFEFFF, 0.22 + 0.06 * (ms * 0.002).sin());
-            for i in 0..8u32 {
-                let a = i as f32 * TAU / 8.0 + ms * 0.0003;
-                let tw = (ms * 0.004 + i as f32 * 1.7).sin().max(0.0);
-                p.twinkle(x + 0.55 * t * a.cos(), y + 0.24 * t * a.sin(), 0.05 * t * tw, 0xFFFFFF, 0.8 * tw);
-            }
+            // a snowflake of light lying under them, turning
+            blob(&mut p, x, y, 0.72 * t, 0.31 * t, ICE, 0.3 + 0.05 * (ms * 0.002).sin());
+            flake(&mut p, x, y, 0.56 * t, 0.43, ms * 0.00025, 0xE8F8FF, 0.5);
         }
         FROSTCROWN => {
-            p.glow(x, y, 0.8 * t, 0.36 * t, 0x8FD0FF, 0.28);
-            let spin = ms * 0.0006;
-            p.band(x, y, 0.72 * t, 0.32 * t, 0.9, 1.0, 0.0, TAU, 0x8FD0FF, 0.55);
-            p.band(x, y, 0.72 * t, 0.32 * t, 0.62, 0.68, 0.0, TAU, 0xCFEFFF, 0.4);
-            // the runes: ticks between the rings, turning
+            blob(&mut p, x, y, 0.95 * t, 0.41 * t, ICE_DEEP, 0.4);
+            let spin = ms * 0.0004;
+            p.band(x, y, 0.76 * t, 0.33 * t, 0.94, 1.0, 0.0, TAU, 0xBFE8FF, 0.7);
+            p.band(x, y, 0.76 * t, 0.33 * t, 0.72, 0.75, 0.0, TAU, 0xBFE8FF, 0.45);
+            // the runes between its rings, turning, each lighting in its turn
             for i in 0..12 {
                 let a = spin + i as f32 * TAU / 12.0;
-                p.band(x, y, 0.72 * t, 0.32 * t, 0.7, 0.88, a, a + 0.12, if i % 3 == 0 { 0xFFFFFF } else { 0xCFEFFF }, 0.6);
+                let lit = (ms * 0.002 - i as f32 * TAU / 12.0).sin().max(0.0);
+                p.band(x, y, 0.76 * t, 0.33 * t, 0.79, 0.9, a, a + if i % 3 == 0 { 0.2 } else { 0.09 }, 0xF4FCFF, 0.35 + 0.6 * lit);
             }
-            for i in 0..3 {
-                let a = -spin * 1.6 + i as f32 * TAU / 3.0;
-                p.band(x, y, 0.72 * t, 0.32 * t, 0.4, 0.5, a, a + 0.9, 0x8FD0FF, 0.35);
-            }
+            flake(&mut p, x, y, 0.5 * t, 0.43, -spin * 1.5, 0xE8F8FF, 0.6);
+            // cold going out from under them
+            let (ph, _) = cycle(now, 0, 2600);
+            p.band(x, y, (0.2 + 0.7 * ph) * t, (0.09 + 0.3 * ph) * t, 0.92, 1.0, 0.0, TAU, 0xE8F8FF, 0.45 * bell(ph));
+            shards(&mut p, x, y, t, ms, false);
         }
         CINDERS => {
-            let flick = 0.8 + 0.2 * (ms * 0.017).sin() * (ms * 0.011).cos();
-            p.glow(x, y, 0.6 * t, 0.26 * t, 0xFF8030, 0.26 * flick);
+            let breathe = 0.85 + 0.15 * (ms * 0.0021).sin() * (ms * 0.0013).cos();
+            blob(&mut p, x, y, 0.78 * t, 0.34 * t, 0xFF6A2A, 0.34 * breathe);
+            blob(&mut p, x, y, 0.4 * t, 0.17 * t, 0xFFC25A, 0.35 * breathe);
+            // coals round their feet, one and another flaring up
+            for i in 0..7u32 {
+                let a = i as f32 * TAU / 7.0 + 0.5 * h(i, 3);
+                let d = (0.34 + 0.2 * h(i, 5)) * t;
+                let (cx, cy) = (x + d * a.cos(), y + 0.43 * d * a.sin());
+                let heat = 0.5 + 0.5 * (ms * 0.0023 + i as f32 * 2.1).sin();
+                blob(&mut p, cx, cy, 0.07 * t, 0.04 * t, ramp(&[0xC03018, 0xFFC860], heat), 0.5 + 0.4 * heat);
+                if heat > 0.55 {
+                    flame(&mut p, cx, cy, 0.035 * t, 0.2 * t * (heat - 0.55) / 0.45, 0.02 * t * (ms * 0.012 + i as f32).sin(), 0.9);
+                }
+            }
         }
         EMBERHEART => {
-            p.glow(x, y, 0.95 * t, 0.42 * t, 0xFF6A2A, 0.32);
-            p.band(x, y, 0.75 * t, 0.33 * t, 0.86, 1.0, 0.0, TAU, 0xFF8030, 0.55);
-            // flames licking up all round the ring (the far half first)
-            for i in 0..18u32 {
-                let a = i as f32 * TAU / 18.0 + ms * 0.0004;
-                let (fx, fy) = (x + 0.75 * t * a.cos(), y + 0.33 * t * a.sin());
-                let tall = (0.16 + 0.14 * h(i, (now / 90) as u32)) * t;
-                let wide = 0.07 * t;
-                let c = ramp(&FIRE, h(i + 50, (now / 120) as u32) * 0.6);
-                p.tri([[fx - wide, fy], [fx + wide, fy], [fx + 0.02 * t * (ms * 0.01 + i as f32).sin(), fy - tall]], c, 0.75);
-                p.tri([[fx - wide * 0.5, fy], [fx + wide * 0.5, fy], [fx, fy - tall * 0.6]], 0xFFF2A0, 0.8);
-            }
+            blob(&mut p, x, y, 1.1 * t, 0.48 * t, 0xFF5A20, 0.42);
+            p.band(x, y, 0.74 * t, 0.32 * t, 0.9, 1.0, 0.0, TAU, 0xFFA040, 0.45);
+            p.band(x, y, 0.5 * t, 0.215 * t, 0.95, 1.0, 0.0, TAU, 0xFF7A30, 0.35);
+            fire_ring(&mut p, x, y, t, ms, false);
+            wisps(&mut p, x, y, t, ms, false);
         }
         STARDUST => {
-            p.glow(x, y, 0.55 * t, 0.24 * t, 0xE6D8FF, 0.18);
+            blob(&mut p, x, y, 0.62 * t, 0.27 * t, 0xB89BFF, 0.3);
+            // dust winding in round their feet
+            for i in 0..22u32 {
+                let k = i as f32 / 21.0;
+                let a = -ms * 0.0005 + (i % 2) as f32 * PI + k * 3.6;
+                let d = (0.16 + 0.5 * k) * t;
+                let tw = 0.6 + 0.4 * (ms * 0.003 + i as f32 * 2.7).sin();
+                blob(&mut p, x + d * a.cos(), y + 0.43 * d * a.sin(), 0.035 * t, 0.03 * t, STARS[(i % 3) as usize], 0.8 * tw * (1.0 - 0.5 * k));
+            }
         }
         CONSTELLATION => {
-            p.glow(x, y, 0.9 * t, 0.4 * t, VIOLET, 0.3);
-            p.band(x, y, 0.8 * t, 0.36 * t, 0.94, 1.0, 0.0, TAU, VIOLET, 0.35);
-            for i in 0..10u32 {
-                let a = i as f32 * TAU / 10.0 - ms * 0.0002;
+            night(&mut p, x, y, 1.0 * t, 0x20125C, 0.75);
+            blob(&mut p, x, y, 0.55 * t, 0.24 * t, 0x9A5CF0, 0.4);
+            // a chart of the sky: its rings, and the hours marked on them
+            p.band(x, y, 0.8 * t, 0.345 * t, 0.96, 1.0, 0.0, TAU, 0xD8C8FF, 0.6);
+            p.band(x, y, 0.54 * t, 0.23 * t, 0.95, 1.0, 0.0, TAU, VIOLET, 0.45);
+            for i in 0..12u32 {
+                let a = i as f32 * TAU / 12.0 - ms * 0.0002;
                 let tw = 0.5 + 0.5 * (ms * 0.003 + i as f32 * 2.1).sin();
-                p.twinkle(x + 0.8 * t * a.cos(), y + 0.36 * t * a.sin(), 0.05 * t * (0.5 + tw), 0xFFFFFF, 0.5 + 0.5 * tw);
+                let (sx, sy) = (x + 0.785 * t * a.cos(), y + 0.338 * t * a.sin());
+                if i % 3 == 0 {
+                    star(&mut p, sx, sy, 0.1 * t * (0.6 + 0.4 * tw), 0xE6D8FF, 0.7 + 0.3 * tw);
+                } else {
+                    blob(&mut p, sx, sy, 0.035 * t, 0.03 * t, 0xFFFFFF, 0.4 + 0.5 * tw);
+                }
             }
+            figure(&mut p, x, y, t, ms, false);
         }
         _ => {}
     }
@@ -567,39 +788,52 @@ pub fn ground(r: &mut Renderer, w: &Wearer, trails: &Trails, to_screen: &dyn Fn(
     let tile = w.tile;
     match skin {
         SkinLook::Archmage => {
-            p.glow(x, y, 0.55 * t, 0.24 * t, 0x8FD0FF, 0.2);
-            for (mx, my, age, _) in trails.marks(w.id, now) {
+            // a rune of frost under him, turning, and crystals growing in his footsteps
+            blob(&mut p, x, y, 0.66 * t, 0.28 * t, ICE_DEEP, 0.34);
+            flake(&mut p, x, y, 0.52 * t, 0.43, ms * 0.0003, 0xDFF4FF, 0.5);
+            p.band(x, y, 0.58 * t, 0.25 * t, 0.95, 1.0, 0.0, TAU, 0xBFE8FF, 0.4);
+            for (mx, my, age, left) in trails.marks(w.id, now) {
                 let [sx, sy] = to_screen(mx, my);
-                let a = 1.0 - age;
-                p.diamond(sx, sy - 0.04 * tile, 0.08 * tile, 0.16 * tile, 0.0, 0x8FD0FF, 0xFFFFFF, 0.7 * a);
-                p.twinkle(sx, sy - 0.12 * tile, 0.06 * tile * a, 0xCFEFFF, a);
+                let sx = sx + if left { -0.07 } else { 0.07 } * tile;
+                // up quickly, then melting
+                let k = (age * 8.0).min(1.0) * (1.0 - age);
+                blob(&mut p, sx, sy, 0.17 * tile, 0.08 * tile, ICE, 0.5 * k);
+                for (dx, tall, lean) in [(-0.05, 0.16, -0.35), (0.05, 0.15, 0.4), (0.0, 0.26, 0.05)] {
+                    crystal(&mut p, sx + dx * tile, sy - 0.42 * tall * k * tile, 0.07 * tile * k, tall * k * tile, lean, (1.6 * k).min(1.0));
+                }
             }
         }
         SkinLook::Winterguard => {
             // frost mist rolling round his feet
-            for i in 0..6u32 {
-                let (ph, c) = cycle(now, i, 2600);
-                let a = h(i, c) * TAU + ph * 0.8;
-                let d = (0.2 + 0.35 * h(i + 9, c)) * t;
-                p.glow(x + d * a.cos(), y + 0.45 * d * a.sin(), (0.22 + 0.2 * ph) * t, (0.1 + 0.08 * ph) * t, 0xE8F4FF, 0.22 * (ph * PI).sin());
+            blob(&mut p, x, y, 0.6 * t, 0.26 * t, ICE, 0.22);
+            for i in 0..8u32 {
+                let (ph, c) = cycle(now, i, 3200);
+                let a = h(i, c) * TAU + ph * 0.9;
+                let d = (0.2 + 0.38 * h(i + 9, c) + 0.1 * ph) * t;
+                blob(&mut p, x + d * a.cos(), y + 0.43 * d * a.sin(), (0.2 + 0.2 * ph) * t, (0.09 + 0.08 * ph) * t, 0xE8F4FF, 0.3 * bell(ph));
             }
             for (mx, my, age, left) in trails.marks(w.id, now) {
                 let [sx, sy] = to_screen(mx, my);
-                let off = if left { -0.08 } else { 0.08 } * tile;
-                p.glow(sx + off, sy, 0.09 * tile, 0.05 * tile, 0xCFEFFF, 0.7 * (1.0 - age));
-                p.dot(sx + off, sy, 0.05 * tile, 0xFFFFFF, 0.6 * (1.0 - age));
+                let sx = sx + if left { -0.09 } else { 0.09 } * tile;
+                let k = 1.0 - age;
+                blob(&mut p, sx, sy, 0.16 * tile, 0.085 * tile, ICE_DEEP, 0.5 * k);
+                p.band(sx, sy, 0.06 * tile, 0.036 * tile, 0.0, 1.0, 0.0, TAU, 0xE8F8FF, 0.65 * k);
+                flake(&mut p, sx, sy, 0.13 * tile * (0.4 + 0.6 * (age * 5.0).min(1.0)), 0.5, mx as f32, 0xFFFFFF, 0.6 * k);
             }
         }
         SkinLook::Aurora => {
-            // the lights streaming behind her
+            // the lights streaming behind her, a curtain hung along the way she came
+            blob(&mut p, x, y, 0.58 * t, 0.25 * t, 0x4EE0A8, 0.3);
             let marks = trails.marks(w.id, now);
-            for (i, (mx, my, age, _)) in marks.iter().enumerate() {
-                let [sx, sy] = to_screen(*mx, *my);
-                let c = ramp(&AURORA, (i as f32 * 0.17 + ms * 0.0005).fract());
-                p.glow(sx, sy - 0.2 * tile, 0.22 * tile, 0.14 * tile, c, 0.45 * (1.0 - age));
-                p.curtain(sx, sy - 0.05 * tile, 0.12 * tile, (0.5 + 0.2 * (ms * 0.004 + i as f32).sin()) * tile * (1.0 - age), c, 0.5 * (1.0 - age));
+            let mut hung: Vec<([f32; 2], f32, u32, f32)> = marks.iter().map(|&(mx, my, age, _)| {
+                let tall = (0.62 + 0.16 * (ms * 0.004 + age * 9.0).sin()) * tile * (1.0 - 0.5 * age);
+                (to_screen(mx, my), tall, ramp(&AURORA, (age * 0.9 + ms * 0.0002).fract()), 0.55 * (1.0 - age))
+            }).collect();
+            if !hung.is_empty() {
+                hung.push(([x, y], 0.7 * tile, ramp(&AURORA, (ms * 0.0002).fract()), 0.5));
+                hung.retain(|m| (m.0[0] - x).hypot(m.0[1] - y) < 6.0 * tile);
+                veil(&mut p, &hung);
             }
-            p.glow(x, y, 0.5 * t, 0.22 * t, 0x6EF0BA, 0.18);
         }
         SkinLook::Ronin => {
             // a line of fire where he ran, dying down
@@ -613,7 +847,7 @@ pub fn ground(r: &mut Renderer, w: &Wearer, trails: &Trails, to_screen: &dyn Fn(
             for (i, (at, age)) in marks.iter().enumerate() {
                 let k = 1.0 - age;
                 let lick = (0.1 + 0.07 * (ms * 0.012 + i as f32 * 2.3).sin().abs()) * tile * k;
-                p.tri([[at[0] - 0.04 * tile, at[1]], [at[0] + 0.04 * tile, at[1]], [at[0], at[1] - lick]], ramp(&FIRE, *age), 0.75 * k);
+                flame(&mut p, at[0], at[1], 0.06 * tile * k, 1.9 * lick, 0.03 * tile * (ms * 0.01 + i as f32).sin(), 0.9 * k);
             }
         }
         SkinLook::Slagborn => {
@@ -644,25 +878,20 @@ pub fn ground(r: &mut Renderer, w: &Wearer, trails: &Trails, to_screen: &dyn Fn(
             for (i, (mx, my, age, _)) in trails.marks(w.id, now).into_iter().enumerate() {
                 let [sx, sy] = to_screen(mx, my);
                 let k = 1.0 - age;
-                p.dot(sx + (h(i as u32, 3) - 0.5) * 0.2 * tile, sy - age * 0.3 * tile, 0.05 * tile * k, ramp(&FIRE, age), k);
+                mote(&mut p, sx + (h(i as u32, 3) - 0.5) * 0.2 * tile, sy - age * 0.3 * tile, 0.05 * tile * k, ramp(&FIRE, age), k);
                 p.glow(sx, sy, 0.14 * tile, 0.06 * tile, 0xFF6020, 0.25 * k);
             }
         }
         SkinLook::Phoenix => {
             // a ring of flame round their feet, and ash where they stepped
             p.glow(x, y, 0.72 * t, 0.31 * t, 0xFF8A2A, 0.26);
-            let spin = ms * 0.0011;
-            for i in 0..16u32 {
-                let a = spin + i as f32 * TAU / 16.0;
-                let lick = (0.1 + 0.09 * (ms * 0.009 + i as f32 * 1.9).sin().abs()) * t;
-                let (bx, by) = (x + 0.56 * t * a.cos(), y + 0.24 * t * a.sin());
-                p.tri([[bx - 0.045 * t, by], [bx + 0.045 * t, by], [bx + 0.015 * t, by - lick]], 0xFF7A28, 0.6);
-                p.tri([[bx - 0.02 * t, by], [bx + 0.02 * t, by], [bx, by - 0.6 * lick]], 0xFFF2A0, 0.8);
-            }
+            fire_ring(&mut p, x, y, 0.8 * t, ms, false);
+            // wings of fire from their back, beating slowly
+            wings(&mut p, x, y, t, 0.55 * ms);
             for (mx, my, age, _) in trails.marks(w.id, now) {
                 let [sx, sy] = to_screen(mx, my);
                 p.glow(sx, sy, 0.2 * tile, 0.09 * tile, ramp(&FIRE, age), 0.5 * (1.0 - age));
-                p.twinkle(sx, sy - 0.25 * age * tile, 0.05 * tile * (1.0 - age), 0xFFE08A, 0.8 * (1.0 - age));
+                glint(&mut p, sx, sy - 0.25 * age * tile, 0.05 * tile * (1.0 - age), 0xFFE08A, 0.8 * (1.0 - age));
             }
         }
         SkinLook::Stargazer => {
@@ -698,7 +927,7 @@ pub fn ground(r: &mut Renderer, w: &Wearer, trails: &Trails, to_screen: &dyn Fn(
                 for j in 0..5u32 {
                     let (dx, up) = (h(i as u32, j) - 0.5, h(j, i as u32 + 7));
                     let c = if j % 2 == 0 { 0xB98CFF } else { 0xFF8AE0 };
-                    p.dot(sx + dx * (0.35 + 0.3 * age) * tile, sy - up * 0.8 * tile - age * 0.15 * tile, 0.075 * tile * k, c, 0.95 * k);
+                    mote(&mut p, sx + dx * (0.35 + 0.3 * age) * tile, sy - up * 0.8 * tile - age * 0.15 * tile, 0.075 * tile * k, c, 0.95 * k);
                 }
                 p.glow(sx, sy - 0.35 * tile, 0.24 * tile, 0.46 * tile, 0x4A1E9C, 0.5 * k);
             }
@@ -716,7 +945,7 @@ pub fn ground(r: &mut Renderer, w: &Wearer, trails: &Trails, to_screen: &dyn Fn(
                 let sx = sx + if left { -0.07 } else { 0.07 } * tile;
                 p.glow(sx, sy, 0.19 * tile, 0.09 * tile, 0x3C5CC0, 0.7 * (1.0 - age));
                 p.glow(sx, sy, 0.1 * tile, 0.05 * tile, 0xF0F6FF, 0.95 * (1.0 - age));
-                p.twinkle(sx, sy - 0.3 * age * tile, 0.045 * tile * (1.0 - age), 0xFFFFFF, 0.6 * (1.0 - age));
+                glint(&mut p, sx, sy - 0.3 * age * tile, 0.045 * tile * (1.0 - age), 0xFFFFFF, 0.6 * (1.0 - age));
             }
         }
         SkinLook::Constellation => {
@@ -732,7 +961,7 @@ pub fn ground(r: &mut Renderer, w: &Wearer, trails: &Trails, to_screen: &dyn Fn(
                     let d = (0.12 + 0.62 * k) * t;
                     let tw = 0.55 + 0.45 * (ms * 0.004 + i as f32 * 2.7).sin();
                     let c = ramp(&[0xFFFFFF, 0xFFA0E2, 0xB89BFF, 0x7FA0FF], k);
-                    p.dot(x + d * a.cos(), y + 0.43 * d * a.sin(), (0.065 - 0.022 * k) * t, c, (1.0 - 0.3 * k) * tw);
+                    mote(&mut p, x + d * a.cos(), y + 0.43 * d * a.sin(), (0.065 - 0.022 * k) * t, c, (1.0 - 0.3 * k) * tw);
                 }
             }
             // its way behind it, star joined to star
@@ -742,7 +971,7 @@ pub fn ground(r: &mut Renderer, w: &Wearer, trails: &Trails, to_screen: &dyn Fn(
             }
             for (at, age) in &marks {
                 p.glow(at[0], at[1], 0.16 * tile, 0.1 * tile, 0x3C28A0, 0.7 * (1.0 - age));
-                p.twinkle(at[0], at[1], 0.11 * tile * (1.0 - age), 0xFFFFFF, 1.0 - age);
+                glint(&mut p, at[0], at[1], 0.11 * tile * (1.0 - age), 0xFFFFFF, 1.0 - age);
             }
         }
         SkinLook::Oracle => {
@@ -1026,166 +1255,137 @@ pub fn air(r: &mut Renderer, w: &Wearer, now: i32) {
     let ms = now as f32;
     match w.aura {
         SNOWFALL => {
-            for i in 0..14u32 {
-                let (ph, c) = cycle(now, i, 2800);
-                let fx = x + (h(i, c) - 0.5) * 1.4 * t + 0.08 * t * (ph * 6.0 + i as f32).sin();
-                let fy = y - (1.55 - 1.5 * ph) * t;
-                let a = (ph * PI).sin();
+            for i in 0..12u32 {
+                let (ph, c) = cycle(now, i, 4200);
+                let sway = 0.1 * t * (ph * 5.0 + i as f32 * 1.7).sin();
+                let (fx, fy) = (x + (h(i, c) - 0.5) * 1.5 * t + sway, y - (1.6 - 1.55 * ph) * t);
+                let a = bell(ph).sqrt();
                 if i % 3 == 0 {
-                    p.twinkle(fx, fy, 0.045 * t, 0xFFFFFF, a);
+                    // a flake near enough to see its arms
+                    let r = (0.075 + 0.04 * h(i + 5, c)) * t;
+                    blob(&mut p, fx, fy, 1.5 * r, 1.5 * r, ICE, 0.35 * a);
+                    flake(&mut p, fx, fy, r, 1.0, ph * 3.0 + i as f32, 0xFFFFFF, a);
                 } else {
-                    p.dot(fx, fy, 0.05 * t, if i % 2 == 0 { 0xFFFFFF } else { 0xCFEFFF }, 0.9 * a);
+                    orb(&mut p, fx, fy, (0.018 + 0.014 * h(i + 5, c)) * t, ICE, 0.9 * a);
                 }
             }
         }
         FROSTCROWN => {
-            let spin = ms * 0.0013;
-            for i in 0..6 {
-                let a = spin + i as f32 * TAU / 6.0;
-                let depth = a.sin();
-                let bob = 0.05 * t * (ms * 0.003 + i as f32).sin();
-                let (sx, sy) = (x + 0.62 * t * a.cos(), y - 0.55 * t + 0.2 * t * depth + bob);
-                let fade = 0.55 + 0.45 * (depth * 0.5 + 0.5);
-                // a wisp of frost behind each
-                for k in 1..4 {
-                    let b = a - k as f32 * 0.14;
-                    p.dot(x + 0.62 * t * b.cos(), y - 0.55 * t + 0.2 * t * b.sin() + bob, 0.04 * t, 0xCFEFFF, 0.35 * fade / k as f32);
-                }
-                p.diamond(sx, sy, 0.11 * t, 0.24 * t, 0.25 * (a * 2.0).sin(), 0x5AA8F0, 0xE8F8FF, fade);
-            }
+            shards(&mut p, x, y, t, ms, true);
             // frost rising off the circle
-            for i in 0..8u32 {
-                let (ph, c) = cycle(now, i, 1900);
-                let a = h(i, c) * TAU;
-                p.dot(x + 0.68 * t * a.cos(), y + 0.3 * t * a.sin() - ph * 0.9 * t, 0.045 * t * (1.0 - ph), 0xCFEFFF, (ph * PI).sin());
+            for i in 0..9u32 {
+                let (ph, c) = cycle(now, i, 2600);
+                let a = h(i, c) * TAU + ph * 0.8;
+                orb(&mut p, x + 0.7 * t * a.cos(), y + 0.3 * t * a.sin() - ph * 0.95 * t, (0.026 - 0.012 * ph) * t, ICE, bell(ph));
             }
         }
         CINDERS => {
-            for i in 0..16u32 {
-                let (ph, c) = cycle(now, i, 1700);
-                let fx = x + (h(i, c) - 0.5) * 0.9 * t + 0.12 * t * (ph * 5.0 + i as f32).sin() * ph;
-                let fy = y - (0.05 + 1.35 * ph) * t;
-                let flick = 0.7 + 0.3 * h(i, (now / 60) as u32);
-                p.dot(fx, fy, (0.06 - 0.035 * ph) * t, ramp(&FIRE, ph), flick * (1.0 - ph * ph));
+            blob(&mut p, x, y - 0.4 * t, 0.5 * t, 0.6 * t, 0xFF7A30, 0.08);
+            for i in 0..15u32 {
+                let (ph, c) = cycle(now, i, 2300);
+                let drift = 0.16 * t * (ph * 4.0 + i as f32).sin() * ph;
+                let (ex, ey) = (x + (h(i, c) - 0.5) * 0.95 * t + drift, y - (0.05 + 1.45 * ph) * t);
+                let flick = 0.8 + 0.2 * (ms * 0.02 + i as f32 * 2.3).sin();
+                orb(&mut p, ex, ey, (0.034 - 0.018 * ph) * t, ramp(&FLAME, 0.15 + 0.75 * ph), flick * bell(ph.sqrt()));
             }
         }
         EMBERHEART => {
-            let spin = ms * 0.0022;
-            for i in 0..3 {
-                let a = spin + i as f32 * TAU / 3.0;
-                for k in 0..7 {
-                    let b = a - k as f32 * 0.16;
-                    let (wx, wy) = (x + 0.58 * t * b.cos(), y - 0.45 * t + 0.22 * t * b.sin() - 0.03 * t * k as f32);
-                    let size = (0.12 - 0.014 * k as f32) * t;
-                    p.dot(wx, wy, size, ramp(&FIRE, k as f32 / 7.0), 0.95 - k as f32 * 0.12);
-                }
-                let (wx, wy) = (x + 0.58 * t * a.cos(), y - 0.45 * t + 0.22 * t * a.sin());
-                p.glow(wx, wy, 0.16 * t, 0.16 * t, 0xFFB040, 0.5);
-            }
-            for i in 0..12u32 {
-                let (ph, c) = cycle(now, i, 1300);
+            fire_ring(&mut p, x, y, t, ms, true);
+            wisps(&mut p, x, y, t, ms, true);
+            for i in 0..9u32 {
+                let (ph, c) = cycle(now, i, 1900);
                 let a = h(i, c) * TAU;
-                p.dot(x + 0.7 * t * a.cos() * (1.0 - 0.4 * ph), y + 0.3 * t * a.sin() - ph * 1.5 * t, 0.04 * t, ramp(&FIRE, ph * 0.8), 1.0 - ph);
+                let d = 0.7 * t * (1.0 - 0.35 * ph);
+                orb(&mut p, x + d * a.cos(), y + 0.3 * t * a.sin() - ph * 1.5 * t, (0.028 - 0.016 * ph) * t, ramp(&FLAME, 0.2 + 0.7 * ph), bell(ph.sqrt()));
             }
         }
         STARDUST => {
-            for i in 0..12u32 {
-                let (ph, c) = cycle(now, i, 1500);
-                let (sx, sy) = (x + (h(i, c) - 0.5) * 1.3 * t, y - (0.1 + h(i + 31, c) * 1.25) * t);
-                let k = (ph * PI).sin();
-                p.twinkle(sx, sy - ph * 0.15 * t, 0.07 * t * k, STARS[(i % 3) as usize], k);
+            for i in 0..8u32 {
+                let (ph, c) = cycle(now, i, 2600);
+                let k = bell(ph);
+                let (sx, sy) = (x + (h(i, c) - 0.5) * 1.35 * t, y - (0.15 + h(i + 31, c) * 1.25 + 0.12 * ph) * t);
+                star(&mut p, sx, sy, (0.09 + 0.08 * h(i + 7, c)) * t * k, STARS[(i % 3) as usize], k);
+            }
+            for i in 0..9u32 {
+                let (ph, c) = cycle(now, i + 40, 3000);
+                let sway = 0.08 * t * (ph * 5.0 + i as f32).sin();
+                let (sx, sy) = (x + (h(i, c) - 0.5) * 1.2 * t + sway, y - (0.05 + 1.3 * ph) * t);
+                orb(&mut p, sx, sy, 0.017 * t, if i % 2 == 0 { 0xE6D8FF } else { 0xFFE9A8 }, 0.85 * bell(ph));
             }
         }
         CONSTELLATION => {
-            let spin = ms * 0.0005;
-            let mut pts = Vec::with_capacity(7);
-            for i in 0..7 {
-                let a = spin + i as f32 * TAU / 7.0;
-                let lift = [0.0, 0.18, 0.05, 0.25, 0.1, 0.22, 0.02][i] * t;
-                pts.push(([x + 0.72 * t * a.cos(), y - 0.6 * t + 0.24 * t * a.sin() - lift], a.sin()));
-            }
-            for i in 0..7 {
-                let (a, da) = pts[i];
-                let (b, db) = pts[(i + 1) % 7];
-                let pulse = 0.25 + 0.15 * (ms * 0.002 + i as f32).sin();
-                p.line(a, b, 0.018 * t, VIOLET, pulse * (0.6 + 0.2 * (da + db)));
-            }
-            for (i, (pt, d)) in pts.iter().enumerate() {
-                let tw = 0.75 + 0.25 * (ms * 0.006 + i as f32 * 1.3).sin();
-                p.glow(pt[0], pt[1], 0.1 * t, 0.1 * t, VIOLET, 0.5 * tw);
-                p.twinkle(pt[0], pt[1], 0.07 * t * tw, 0xFFFFFF, 0.65 + 0.35 * d.max(0.0));
-            }
-            // now and then a shooting star over their head
-            let (ph, c) = cycle(now, 0, 3400);
-            if ph < 0.25 {
-                let k = ph / 0.25;
-                let dir = if h(c, 7) < 0.5 { 1.0 } else { -1.0 };
-                let (sx, sy) = (x - dir * (0.9 - 1.8 * k) * t, y - (1.6 - 0.3 * k) * t);
-                for j in 0..6 {
-                    let back = j as f32 * 0.06 * t;
-                    p.dot(sx - dir * back, sy - back * 0.18, (0.06 - 0.008 * j as f32) * t, if j == 0 { 0xFFFFFF } else { 0xE6D8FF }, (1.0 - j as f32 / 6.0) * (1.0 - k));
-                }
-            }
+            figure(&mut p, x, y, t, ms, true);
+            falling_star(&mut p, x, y, t, cycle(now, 0, 3600));
         }
         _ => {}
     }
     let Some(skin) = w.skin else { return };
     match skin {
         SkinLook::Archmage => {
-            // frost motes spiralling up round him
+            // motes of frost spiralling up round him
             for i in 0..10u32 {
-                let (ph, _) = cycle(now, i, 2200);
-                let a = ph * TAU * 1.5 + i as f32 * TAU / 10.0;
+                let (ph, _) = cycle(now, i, 3000);
+                let a = ph * TAU * 1.4 + i as f32 * TAU / 10.0;
                 let depth = a.sin();
-                let rad = (0.48 - 0.18 * ph) * t;
-                let (mx, my) = (x + rad * a.cos(), y - (0.05 + 1.0 * ph) * t + 0.16 * t * depth);
-                p.dot(mx, my, 0.05 * t, ramp(&FROST, 0.5 + 0.5 * depth), (ph * PI).sin() * (0.5 + 0.5 * depth.max(0.0)));
+                let rad = (0.52 - 0.2 * ph) * t;
+                let (mx, my) = (x + rad * a.cos(), y - (0.05 + 1.05 * ph) * t + 0.16 * t * depth);
+                orb(&mut p, mx, my, (0.022 + 0.008 * depth) * t, ICE, bell(ph) * (0.55 + 0.45 * depth));
             }
-            // his crown glinting, a cold light over it
-            let crown = y - 0.92 * t;
-            p.glow(x, crown, 0.22 * t, 0.16 * t, 0x8FD0FF, 0.35 + 0.1 * (ms * 0.003).sin());
-            for i in 0..3u32 {
-                let (ph, c) = cycle(now, i, 1300);
-                let k = (ph * PI).sin();
-                p.twinkle(x + (h(i, c) - 0.5) * 0.4 * t, crown - h(i + 5, c) * 0.15 * t, 0.07 * t * k, 0xFFFFFF, k);
+            // his crown's cold light, and its points catching it
+            let crown = y - 0.76 * t;
+            blob(&mut p, x, crown, 0.32 * t, 0.2 * t, 0x8FD0FF, 0.24 + 0.08 * (ms * 0.003).sin());
+            for i in 0..2u32 {
+                let (ph, c) = cycle(now, i, 2000);
+                let k = bell(ph);
+                star(&mut p, x + (h(i, c) - 0.5) * 0.42 * t, crown - (0.02 + 0.12 * h(i + 5, c)) * t, 0.13 * t * k, ICE, k);
             }
         }
         SkinLook::Winterguard => {
-            // ice falling from his mantle
-            for i in 0..8u32 {
-                let (ph, c) = cycle(now, i, 1600);
-                let side = if i % 2 == 0 { -1.0 } else { 1.0 };
-                let fx = x + side * (0.3 + 0.2 * h(i, c)) * t;
-                let fy = y - (0.55 - 0.55 * ph) * t;
-                p.diamond(fx, fy, 0.035 * t, 0.07 * t, ph * 3.0, 0x8FD0FF, 0xFFFFFF, 0.9 * (1.0 - ph));
+            // a flurry blowing round him
+            for i in 0..9u32 {
+                let (ph, c) = cycle(now, i, 2400);
+                let a = h(i, c) * TAU + ph * 2.6;
+                let depth = a.sin();
+                let rad = (0.5 + 0.12 * h(i + 3, c)) * t;
+                let (sx, sy) = (x + rad * a.cos(), y - (0.95 - 0.85 * ph) * t + 0.18 * t * depth);
+                let al = bell(ph).sqrt() * (0.5 + 0.5 * depth);
+                if i % 3 == 0 {
+                    crystal(&mut p, sx, sy, 0.05 * t, 0.11 * t, ph * 5.0, al);
+                } else {
+                    orb(&mut p, sx, sy, 0.018 * t, ICE, al);
+                }
             }
             // his breath steaming from the helm, every couple of seconds
-            let (ph, _) = cycle(now, 3, 2400);
-            if ph < 0.45 {
-                let k = ph / 0.45;
-                p.glow(x + 0.08 * t * k, y - (0.72 + 0.12 * k) * t, (0.08 + 0.12 * k) * t, (0.05 + 0.07 * k) * t, 0xF0F8FF, 0.5 * (1.0 - k));
+            let (ph, _) = cycle(now, 3, 2600);
+            if ph < 0.5 {
+                let k = ph / 0.5;
+                for i in 0..3 {
+                    let d = i as f32 * 0.05;
+                    blob(&mut p, x + (0.06 + 0.14 * k + d) * t, y - (0.44 + 0.14 * k + 0.5 * d) * t, (0.07 + 0.1 * k) * t, (0.05 + 0.07 * k) * t, 0xF0F8FF, 0.32 * bell(k));
+                }
             }
             // his eyes burning cold
-            p.glow(x, y - 0.66 * t, 0.16 * t, 0.07 * t, 0x8FF6FF, 0.25 + 0.12 * (ms * 0.005).sin());
+            blob(&mut p, x, y - 0.53 * t, 0.22 * t, 0.08 * t, 0x60ECFF, 0.3 + 0.12 * (ms * 0.003).sin());
         }
         SkinLook::Aurora => {
-            // the lights over her head: curtains rippling green to violet
-            let n = 22;
-            for j in 0..n {
-                let k = j as f32 / (n - 1) as f32;
-                let arc = (k - 0.5) * 2.0;
-                let bx = x + arc * 0.7 * t;
-                let by = y - (1.0 + 0.12 * (1.0 - arc * arc)) * t + 0.05 * t * (k * 9.0 + ms * 0.003).sin();
-                let tall = (0.28 + 0.16 * (k * 7.0 - ms * 0.0026).sin().abs()) * t;
-                let c = ramp(&AURORA, (k + ms * 0.0001).fract());
-                let edge = 1.0 - arc.abs().powi(3);
-                p.curtain(bx, by, 0.075 * t, tall, c, 0.42 * edge);
+            // the lights over her head: two curtains, one hung behind the other, rippling
+            for (layer, (wide, lift, speed, al)) in [(0.92, 0.12, 0.0011, 0.34), (0.74, 0.0, 0.0017, 0.55)].into_iter().enumerate() {
+                const N: usize = 18;
+                let hung: Vec<([f32; 2], f32, u32, f32)> = (0..=N).map(|j| {
+                    let arc = j as f32 / N as f32 * 2.0 - 1.0;
+                    let fold = (arc * 5.0 + ms * speed + layer as f32 * 2.0).sin();
+                    let at = [x + (arc * wide + 0.05 * fold) * t, y - (0.88 + lift + 0.12 * (1.0 - arc * arc) + 0.05 * (arc * 3.0 - ms * speed).sin()) * t];
+                    let tall = (0.38 + 0.12 * (arc * 8.0 - ms * speed * 1.7).sin()) * t;
+                    let c = ramp(&AURORA, (0.5 + 0.42 * arc + 0.06 * (ms * 0.0005).sin()).clamp(0.0, 1.0));
+                    (at, tall, c, al * (1.0 - arc.abs().powi(3)) * (0.72 + 0.28 * fold))
+                }).collect();
+                veil(&mut p, &hung);
             }
-            for i in 0..8u32 {
-                let (ph, c) = cycle(now, i, 2000);
-                let mx = x + (h(i, c) - 0.5) * 1.3 * t;
-                let my = y - (0.9 + 0.5 * h(i + 3, c)) * t + ph * 0.6 * t;
-                p.dot(mx, my, 0.04 * t, ramp(&AURORA, h(i + 7, c)), (ph * PI).sin());
+            for i in 0..7u32 {
+                let (ph, c) = cycle(now, i, 3000);
+                let sway = 0.07 * t * (ph * 5.0 + i as f32).sin();
+                let (mx, my) = (x + (h(i, c) - 0.5) * 1.3 * t + sway, y - (1.15 - 0.9 * ph) * t);
+                orb(&mut p, mx, my, 0.02 * t, ramp(&AURORA, h(i + 7, c)), 0.9 * bell(ph));
             }
         }
         SkinLook::Ronin => {
@@ -1194,11 +1394,11 @@ pub fn air(r: &mut Renderer, w: &Wearer, now: i32) {
                 let (ph, c) = cycle(now, i, 1100);
                 let ex = x + (0.36 + 0.06 * (ph * 7.0 + i as f32).sin()) * t;
                 let ey = y - (0.35 + 0.35 * h(i, c) + 0.6 * ph) * t;
-                p.dot(ex, ey, (0.055 - 0.03 * ph) * t, ramp(&FIRE, ph), 0.9 * (1.0 - ph));
+                mote(&mut p, ex, ey, (0.055 - 0.03 * ph) * t, ramp(&FIRE, ph), 0.9 * (1.0 - ph));
             }
             p.glow(x + 0.36 * t, y - 0.6 * t, 0.1 * t, 0.4 * t, 0xFF8A2A, 0.2 + 0.05 * (ms * 0.008).sin());
             // his eyes in the mask's shade
-            p.glow(x, y - 0.63 * t, 0.2 * t, 0.06 * t, 0xFFC850, 0.28 + 0.1 * (ms * 0.004).sin());
+            p.glow(x, y - 0.53 * t, 0.2 * t, 0.06 * t, 0xFFC850, 0.28 + 0.1 * (ms * 0.004).sin());
         }
         SkinLook::Slagborn => {
             // smoke rolling off his shoulders
@@ -1214,7 +1414,7 @@ pub fn air(r: &mut Renderer, w: &Wearer, now: i32) {
                 let dir = if h(i, c) < 0.5 { -1.0 } else { 1.0 };
                 let sx = x + dir * (0.15 + (0.25 + 0.2 * h(i + 3, c)) * ph) * t;
                 let sy = y - (0.55 + 0.9 * ph - 1.45 * ph * ph) * t;
-                p.dot(sx, sy, 0.045 * t, ramp(&FIRE, ph), 1.0 - ph * ph);
+                mote(&mut p, sx, sy, 0.045 * t, ramp(&FIRE, ph), 1.0 - ph * ph);
             }
             p.glow(x, y - 0.4 * t, 0.16 * t, 0.14 * t, 0xFFA030, 0.22 + 0.12 * (ms * 0.0022).sin());
         }
@@ -1233,32 +1433,12 @@ pub fn air(r: &mut Renderer, w: &Wearer, now: i32) {
             for i in 0..10u32 {
                 let (ph, c) = cycle(now, i, 1200);
                 let ex = x + ((h(i, c) - 0.5) * 0.5 + 0.06 * (ph * 8.0 + i as f32).sin()) * t;
-                p.dot(ex, y - (0.9 + 0.6 * ph) * t, (0.065 - 0.04 * ph) * t, ramp(&FIRE, ph), 0.9 * (1.0 - ph));
+                mote(&mut p, ex, y - (0.72 + 0.6 * ph) * t, (0.065 - 0.04 * ph) * t, ramp(&FIRE, ph), 0.9 * (1.0 - ph));
             }
-            p.glow(x, y - 0.95 * t, 0.3 * t, 0.2 * t, 0xFF8A2A, 0.2);
+            p.glow(x, y - 0.74 * t, 0.3 * t, 0.2 * t, 0xFF8A2A, 0.2);
         }
         SkinLook::Phoenix => {
-            // wings of fire behind them, opening and folding: five long feathers a side
-            let open = 0.5 + 0.5 * (ms * 0.0018).sin();
-            for side in [-1.0f32, 1.0] {
-                for i in 0..5 {
-                    let k = i as f32 / 4.0;
-                    let lean = (0.25 + 1.15 * k) * (0.75 + 0.35 * open);
-                    let len = (0.95 - 0.28 * k) * (0.85 + 0.15 * open) * t;
-                    let root = [x + side * 0.2 * t, y - (0.56 - 0.06 * k) * t];
-                    let (s, c) = lean.sin_cos();
-                    let sway = 0.03 * t * (ms * 0.005 + i as f32).sin();
-                    let tip = [root[0] + side * len * s, root[1] - len * c + sway];
-                    let mid = [root[0] + side * 0.55 * len * s, root[1] - 0.55 * len * c];
-                    let (nx, ny) = (c * 0.1 * t, side * s * 0.1 * t);
-                    for (wide, rgb, al) in [(1.0, 0xE04018, 0.34), (0.62, 0xFF9A30, 0.42), (0.28, 0xFFF2A0, 0.5)] {
-                        let (a, b) = ([mid[0] + nx * wide, mid[1] + ny * wide], [mid[0] - nx * wide, mid[1] - ny * wide]);
-                        p.tri([root, a, tip], rgb, al);
-                        p.tri([root, b, tip], rgb, al);
-                    }
-                    p.glow(tip[0], tip[1], 0.07 * t, 0.07 * t, 0xFF7A28, 0.35);
-                }
-            }
+            fire_ring(&mut p, x, y, 0.8 * t, ms, true);
             // feathers falling, burning away
             for i in 0..4u32 {
                 let (ph, c) = cycle(now, i, 2800);
@@ -1268,7 +1448,7 @@ pub fn air(r: &mut Renderer, w: &Wearer, now: i32) {
                 let k = (ph * 5.0).min(1.0) * (1.0 - ph);
                 p.diamond(fx, fy, 0.05 * t, 0.13 * t, sway * 0.9, ramp(&FIRE, ph), 0xFFF2A0, 0.95 * k);
             }
-            p.glow(x, y - 1.02 * t, 0.16 * t, 0.12 * t, 0xFFD24A, 0.4 + 0.1 * (ms * 0.004).sin());
+            p.glow(x, y - 0.76 * t, 0.2 * t, 0.13 * t, 0xFFD24A, 0.4 + 0.1 * (ms * 0.004).sin());
         }
         SkinLook::Stargazer => {
             // three planets on their rounds, the far side of each behind them
@@ -1279,13 +1459,13 @@ pub fn air(r: &mut Renderer, w: &Wearer, now: i32) {
                 let al = if depth > -0.3 { 1.0 } else { 0.35 };
                 p.glow(px, py, 2.2 * size * t, 2.2 * size * t, rgb, 0.35 * al);
                 p.band(px, py, size * t, size * t, 0.0, 1.0, 0.0, TAU, rgb, 0.95 * al);
-                p.dot(px - 0.3 * size * t, py - 0.3 * size * t, 0.5 * size * t, 0xFFFFFF, 0.7 * al);
+                mote(&mut p, px - 0.3 * size * t, py - 0.3 * size * t, 0.5 * size * t, 0xFFFFFF, 0.7 * al);
                 if i == 2 {
                     p.band(px, py, 1.9 * size * t, 0.6 * size * t, 0.8, 1.0, 0.0, TAU, 0xFFF4D0, 0.8 * al);
                 }
             }
             let tw = (ms * 0.003).sin().max(0.0);
-            p.twinkle(x, y - 1.0 * t, 0.09 * t * tw, 0xFFF4B4, tw);
+            glint(&mut p, x + 0.33 * t, y - 0.74 * t, 0.09 * t * tw, 0xFFF4B4, tw);
         }
         SkinLook::Voidstep => {
             // stardust falling away from them where their feet should be, and drawn back
@@ -1294,14 +1474,14 @@ pub fn air(r: &mut Renderer, w: &Wearer, now: i32) {
                 let a = h(i, c) * TAU;
                 let d = (0.12 + 0.3 * (ph * PI).sin()) * t;
                 let c1 = if i % 3 == 0 { 0xFFFFFF } else if i % 3 == 1 { 0xB98CFF } else { 0xFF8AE0 };
-                p.dot(x + d * a.cos(), y - (0.02 + 0.22 * h(i + 5, c)) * t + 0.3 * d * a.sin(), 0.04 * t, c1, (ph * PI).sin());
+                mote(&mut p, x + d * a.cos(), y - (0.02 + 0.22 * h(i + 5, c)) * t + 0.3 * d * a.sin(), 0.04 * t, c1, (ph * PI).sin());
             }
             // the two stars in the hood
-            p.glow(x, y - 0.63 * t, 0.2 * t, 0.07 * t, 0x8CE8FF, 0.3 + 0.12 * (ms * 0.004).sin());
+            p.glow(x, y - 0.53 * t, 0.2 * t, 0.07 * t, 0x8CE8FF, 0.3 + 0.12 * (ms * 0.004).sin());
             let (ph, c) = cycle(now, 2, 2600);
             if ph < 0.3 {
                 let k = (ph / 0.3 * PI).sin();
-                p.twinkle(x + (h(c, 1) - 0.5) * 0.7 * t, y - (0.4 + 0.6 * h(c, 2)) * t, 0.1 * t * k, 0xFFC8F4, k);
+                glint(&mut p, x + (h(c, 1) - 0.5) * 0.7 * t, y - (0.4 + 0.6 * h(c, 2)) * t, 0.1 * t * k, 0xFFC8F4, k);
             }
         }
         SkinLook::Moonlit => {
@@ -1329,7 +1509,7 @@ pub fn air(r: &mut Renderer, w: &Wearer, now: i32) {
             for i in 0..8u32 {
                 let (ph, c) = cycle(now, i, 3000);
                 let dx = (h(i, c) - 0.5) * 1.1 * t + 0.06 * t * (ph * 6.0).sin();
-                p.twinkle(x + dx, y - (1.1 - 1.0 * ph) * t, 0.035 * t, 0xFFFFFF, 0.85 * (ph * PI).sin());
+                glint(&mut p, x + dx, y - (1.1 - 1.0 * ph) * t, 0.035 * t, 0xFFFFFF, 0.85 * (ph * PI).sin());
             }
         }
         SkinLook::Constellation => {
@@ -1351,13 +1531,13 @@ pub fn air(r: &mut Renderer, w: &Wearer, now: i32) {
                 let s = at(i);
                 let tw = 0.6 + 0.4 * (ms * 0.003 + i as f32 * 1.7).sin();
                 p.glow(s[0], s[1], 0.15 * t, 0.15 * t, 0x3A24A8, 0.75);
-                p.twinkle(s[0], s[1], 0.12 * t * tw, if i % 3 == 0 { 0xFFF0B0 } else { 0xFFFFFF }, tw);
+                glint(&mut p, s[0], s[1], 0.12 * t * tw, if i % 3 == 0 { 0xFFF0B0 } else { 0xFFFFFF }, tw);
             }
             // its own stars, coming and going inside it
             for i in 0..6u32 {
                 let (ph, c) = cycle(now, i, 1900);
                 let k = (ph * PI).sin();
-                p.twinkle(x + (h(i, c) - 0.5) * 0.45 * t, y - (0.15 + 0.75 * h(i + 4, c)) * t, 0.045 * t * k, 0xFFFFFF, 0.9 * k);
+                glint(&mut p, x + (h(i, c) - 0.5) * 0.45 * t, y - (0.15 + 0.75 * h(i + 4, c)) * t, 0.045 * t * k, 0xFFFFFF, 0.9 * k);
             }
             // a star falling past
             let (ph, c) = cycle(now, 5, 3600);
@@ -1366,7 +1546,7 @@ pub fn air(r: &mut Renderer, w: &Wearer, now: i32) {
                 let dir = if h(c, 7) < 0.5 { 1.0 } else { -1.0 };
                 let (sx, sy) = (x - dir * (0.9 - 1.7 * k) * t, y - (1.6 - 0.9 * k) * t);
                 p.line([sx, sy], [sx - dir * 0.45 * t * (1.0 - k), sy - 0.24 * t * (1.0 - k)], 0.035 * t, 0xE6D8FF, 0.8 * (1.0 - k));
-                p.twinkle(sx, sy, 0.08 * t, 0xFFFFFF, 1.0 - k);
+                glint(&mut p, sx, sy, 0.08 * t, 0xFFFFFF, 1.0 - k);
             }
         }
         SkinLook::Oracle => {
