@@ -15,7 +15,7 @@ details). Add to a group's line when a change adds to it, rather than adding ano
 ## Unreleased
 
 ### Events
-- **White Winter**, until the end of 10 January (UTC): everything that drops in a white bag drops twice as often, everywhere, and so do Necromantic Relics from the Elder bosses.
+- **White Winter**, until the end of 10 January (UTC): everything that drops in a white bag drops 1.5 times as often, everywhere, and so do Necromantic Relics from the Elder bosses.
 
 ### Dungeons
 - **The Forest Maze, remade:** 17 to 21 clearings, joined in a new way each visit by dark passages that hide whoever is in them, under a canopy of leaves. Its goblins and squirrels are tougher and have tricks of their own: leaf magic that silences you, acorns that stun you. They drop loot now, and Mama Megamoth has two items of her own, the **Bramble Bow** and the **Cocoon Quiver**. The realms' hobbits, elves, goblins, nymphs, Sandsmen and Dwarf Kings can open the way in.

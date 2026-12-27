@@ -72,8 +72,8 @@
                 "name": "White Winter",
                 "start": "2026-12-27T00:00:00Z",
                 "end": "2027-01-11T00:00:00Z",
-                "whiteChance": 2,
-                "relicChance": 2
+                "whiteChance": 1.5,
+                "relicChance": 1.5
             }
         ]
     }

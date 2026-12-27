@@ -166,9 +166,9 @@ namespace Tests
             Assert.Equal("Second Ascent: you may climb the Crucible twice as often each day, until the end of 9 January (UTC)!", e.Message());
         }
 
-        // Every white bag and the Necromantic Relic twice as often, two weeks over the New Year
+        // Every white bag and the Necromantic Relic 1.5 times as often, two weeks over the New Year
         [Fact]
-        public void WhiteWinterDoublesWhiteBagsAndRelicsUntilTheTenthOfJanuary()
+        public void WhiteWinterRaisesWhiteBagsAndRelicsUntilTheTenthOfJanuary()
         {
             var config = ServerConfig.ReadJson(File.ReadAllText(Path.Combine(SourceDir(), "WorldServer", "wServer.json")));
             var events = config.serverSettings.events;
@@ -178,12 +178,12 @@ namespace Tests
             foreach (var chance in new Func<ServerEvent[], DateTime, double>[] { ServerEvents.WhiteChance, ServerEvents.RelicChance })
             {
                 Assert.Equal(1, chance(events, Utc(12, 26, 23, 59, 59)));
-                Assert.Equal(2, chance(events, Utc(12, 27)));
-                Assert.Equal(2, chance(events, last));
+                Assert.Equal(1.5, chance(events, Utc(12, 27)));
+                Assert.Equal(1.5, chance(events, last));
                 Assert.Equal(1, chance(events, last.AddSeconds(1)));
                 Assert.Equal(1, chance(null, Utc(12, 30)));
             }
-            Assert.Equal("White Winter: white bags drop twice as often, and Necromantic Relics drop twice as often from the Elder bosses, until the end of 10 January (UTC)!", e.Message());
+            Assert.Equal("White Winter: white bags drop 1.5 times as often, and Necromantic Relics drop 1.5 times as often from the Elder bosses, until the end of 10 January (UTC)!", e.Message());
         }
 
         // Which drops the events multiply: what's in a white bag by whiteChance, a Crucible champion's

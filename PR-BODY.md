@@ -1,9 +1,9 @@
-Release 2.7.10: the Elder Ice Tomb, White Winter's double white bags and Necromantic Relics, the Forest Maze remade, the Crucible's leaderboard put right for ten floors, pet generators fit their slots, the Key & Pet Storage takes the Ivory Wyvern Key, the Elder bosses' and monsters' attacks look right, and the big 16 by 16 skins are redrawn with small attacks. Deploys the world server, the account server and the client; nobody is disconnected.
+Release 2.7.10: the Elder Ice Tomb, White Winter's extra white bags and Necromantic Relics, the Forest Maze remade, the Crucible's leaderboard put right for ten floors, pet generators fit their slots, the Key & Pet Storage takes the Ivory Wyvern Key, the Elder bosses' and monsters' attacks look right, and the big 16 by 16 skins are redrawn with small attacks. Deploys the world server, the account server and the client; nobody is disconnected.
 
 ## For players
 
 ### Events
-- **White Winter**, until the end of 10 January (UTC): everything that drops in a white bag drops twice as often, everywhere, and so do Necromantic Relics from the Elder bosses. That's their own chance, before loot boosts, and Hard Mode's doubling comes on top. The Nexus, `/boosts` and the wiki tell players while it runs.
+- **White Winter**, until the end of 10 January (UTC): everything that drops in a white bag drops 1.5 times as often, everywhere, and so do Necromantic Relics from the Elder bosses. That's their own chance, before loot boosts, and Hard Mode's doubling comes on top. The Nexus, `/boosts` and the wiki tell players while it runs.
 
 ### Dungeons
 - **The Forest Maze, remade:** the old one shuffled the same map and dropped almost nothing. Now it's 17 to 21 clearings, joined in a new way each visit by dark passages that hide whoever is in them, with leaves hanging over the edges. Forest Goblins rush you, their mages' leaf magic stops you using your ability for two seconds, an Ultimate Squirrel's acorns stop you shooting for a moment, and the Mini Megamoths' shots throw your aim off. Everything takes more to kill. They drop potions, Speed Sprouts and low-tier weapons, armor and rings; Mama Megamoth drops more of it, and two untiered items for new characters: the **Bramble Bow**, three thorns at a time, and the **Cocoon Quiver**, two silk arrows that paralyze. In the realms, the Hobbit Mages, Elf Wizards, Goblin Mages, Forest Nymphs, Sandsman Kings and Dwarf Kings can now leave its portal; before, only Realm 2 did.
@@ -97,7 +97,7 @@ Release 2.7.10: the Elder Ice Tomb, White Winter's double white bags and Necroma
 - World server and website. No Redis data changes.
 
 ### White Winter
-- What and why: asked for by the owner, two weeks of double white bags and Necromantic Relics. An event in `wServer.json` (`whiteChance` 2, `relicChance` 2, 2026-12-27 to 2027-01-11 00:00 UTC). It's on from the deploy and ends by itself: if this ships later than 28 December and should still run two weeks, move its `end` (and the date in the changelog, here, in SETUP-LOCAL.md and in `ServerEventsTests`).
+- What and why: asked for by the owner, two weeks of white bags and Necromantic Relics 1.5 times as often. An event in `wServer.json` (`whiteChance` 1.5, `relicChance` 1.5, 2026-12-27 to 2027-01-11 00:00 UTC). It's on from the deploy and ends by itself: if this ships later than 28 December and should still run two weeks, move its `end` (and the date in the changelog, here, in SETUP-LOCAL.md and in `ServerEventsTests`).
 - `whiteChance` is new (`ServerEvents.cs`): every item with a white bag's `BagType`, pets too. `Loot.EventRate` (`Loots.cs`) now says what events multiply for an item, potions and the Crucible's whites included; `DuatLoot.Give` rolls its own whites, so it asks as well. Relics use Necromantic Harvest's `relicChance`.
 - The wiki has a note under the loot bags (`{{gen:white-event}}`), on the Crucible page and on the Necromantic Relic's.
 - World server and website; nobody is disconnected. No Redis data changes.
