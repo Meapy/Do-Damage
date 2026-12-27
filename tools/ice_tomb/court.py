@@ -26,6 +26,25 @@ HORN = ramp("#1e1c28", "#565468", "#948fa0", "#cfc8c8", "#f6f0e4", "#ffffff")
 DARK = ramp("#02040a", "#050a18", "#0a1226", "#121e38", "#1c2c4c", "#2c4066")
 
 
+# what the Elder tomb's run asks for (elder.py): `lively`, a second step for those that had none and a pose of
+# its own before the strike; `ready`, that pose, while it's drawn. The regular tomb leaves both be.
+POSE = {"lively": False, "ready": False}
+
+
+def readied(fn, *a):
+    """What `fn` draws as it makes ready to strike."""
+    POSE["ready"] = True
+    try:
+        return fn(*a)
+    finally:
+        POSE["ready"] = False
+
+
+def foot(f, d, strike=False):
+    """How far a foot is off the floor: one, then the other."""
+    return 2.6 if POSE["lively"] and not strike and not POSE["ready"] and d == (0, -1, 1)[f] else 0
+
+
 def spire(g, x, y, deg, ln, w, mat=ICE, bias=0.0, split=True):
     """A crystal of ice rooted at (x, y): a lit face and a dark one, meeting at a ridge."""
     P = along(x, y, deg)
@@ -76,7 +95,8 @@ def kaldrun(frame=0, strike=False, permafrost=False):
     f = frame % 3
     g = Figure(CELL * 2 if strike else CELL, CELL)
     cx = 40 + (2 if strike else 0)
-    t = (0, 1, 0)[f] if not strike else 2
+    t = (0, 1, int(POSE["lively"]))[f] if not strike else 2
+    ready = POSE["ready"]
     ice = permafrost
     trim = FROST if ice else GOLD
     line = "#c4faff" if ice else "#f0bc44"
@@ -102,13 +122,13 @@ def kaldrun(frame=0, strike=False, permafrost=False):
 
     # ---- legs
     for d in (-1, 1):
-        kx, fx = cx + d * 8.6, cx + d * 10.4
-        g.part(g.limb([(cx + d * 6.6, 53), (kx, 62)], [11, 9.4]), NAVY, "round", bias=.4)
-        g.part(g.poly([(kx - 5.4, 62), (kx + 5.4, 62), (fx + 5.8, 73), (fx - 5.8, 73)]), plate, "round", gain=1.2, bias=.1)
-        g.part(g.poly([(fx - d * 6, 77.2), (fx - d * 6, 71.6), (fx + d * 3, 71.6), (fx + d * 9, 75), (fx + d * 9.6, 77.2)]), plate, "bevel", bevel=2.2, bias=.2)
-        g.stroke([(fx - 5.4, 71.6), (fx + 4.6, 71.6)], line, smooth=False)
-        g.part(g.poly([(kx, 54.6), (kx + 5, 58.6), (kx + 3.6, 64.6), (kx, 68), (kx - 3.6, 64.6), (kx - 5, 58.6)]), trim, "bevel", bevel=1.5)
-        g.part(g.poly([(kx, 57.6), (kx + 2.4, 60), (kx, 64.6), (kx - 2.4, 60)]), FROST, "bevel", bevel=1.1, bias=.2, shadow=False)
+        kx, fx, u = cx + d * 8.6, cx + d * 10.4, foot(f, d, strike)
+        g.part(g.limb([(cx + d * 6.6, 53), (kx, 62 - u)], [11, 9.4]), NAVY, "round", bias=.4)
+        g.part(g.poly([(kx - 5.4, 62 - u), (kx + 5.4, 62 - u), (fx + 5.8, 73 - u), (fx - 5.8, 73 - u)]), plate, "round", gain=1.2, bias=.1)
+        g.part(g.poly([(fx - d * 6, 77.2 - u), (fx - d * 6, 71.6 - u), (fx + d * 3, 71.6 - u), (fx + d * 9, 75 - u), (fx + d * 9.6, 77.2 - u)]), plate, "bevel", bevel=2.2, bias=.2)
+        g.stroke([(fx - 5.4, 71.6 - u), (fx + 4.6, 71.6 - u)], line, smooth=False)
+        g.part(g.poly([(kx, 54.6 - u), (kx + 5, 58.6 - u), (kx + 3.6, 64.6 - u), (kx, 68 - u), (kx - 3.6, 64.6 - u), (kx - 5, 58.6 - u)]), trim, "bevel", bevel=1.5)
+        g.part(g.poly([(kx, 57.6 - u), (kx + 2.4, 60 - u), (kx, 64.6 - u), (kx - 2.4, 60 - u)]), FROST, "bevel", bevel=1.1, bias=.2, shadow=False)
 
     # ---- the tabard between the hip plates
     for d in (-1, 1):
@@ -195,8 +215,13 @@ def kaldrun(frame=0, strike=False, permafrost=False):
         for x, y in ((118, 30), (140, 36), (106, 40)):
             glint(g, x, y, 3)
     else:
-        hx, hy2 = cx + 28, 53 + t
-        frostblade(g, hx, hy2, 7, 46, 1.0, ice)
+        hx, hy2 = (cx + 28, 53 + t) if not ready else (cx + 29, 42)
+        if ready:   # the blade up, the cold gathering to it
+            g.halo(hx, 16, 15, "#7ce4fa", 130)
+        frostblade(g, hx, hy2, 7 if not ready else -4, 46 if not ready else 41, 1.0, ice)
+        if ready:
+            for x, y in ((-9, 12), (7, 20), (-7, 27)):
+                glint(g, hx + x, y, 2)
         g.part(g.limb([(cx + 25, 46.6 + t), (hx, hy2)], [8.4, 7]), plate, "round", bias=.1)
         g.part(g.poly([(cx + 20.6, 44 + t), (cx + 29.6, 43 + t), (cx + 30, 47.6 + t), (cx + 21.6, 49 + t)]), trim, "bevel", bevel=1.3)
         g.part(g.ell(hx, hy2, 4.4), plate, "round", bias=.3)
@@ -204,7 +229,7 @@ def kaldrun(frame=0, strike=False, permafrost=False):
             g.crease([(hx - 3, hy2 + yy), (hx + 1.6, hy2 + yy)], -1, smooth=False)
 
     # ---- the shield: a slab of the glacier, bound in gold, a star frozen in it
-    sx, sy = cx - 25.6, 55 + t
+    sx, sy = (cx - 25.6, 55 + t) if not ready else (cx - 22, 52)
     out = [(sx - 10, sy - 21), (sx - 2, sy - 25), (sx + 9.6, sy - 21), (sx + 12.4, sy - 4), (sx + 8.4, sy + 14), (sx, sy + 22), (sx - 8.4, sy + 13), (sx - 12.4, sy - 4)]
     if ice:
         for a, ln in ((-30, 30), (-8, 33), (16, 30), (-128, 20), (150, 22), (180, 27)):
@@ -385,12 +410,15 @@ def ysolde(frame=0, strike=False, polar=False):
         staff(hx2, hy2, 84, 27, 24, 1.15)
         sleeve([(cx + 8, 30 + t), (cx + 15, 35), (cx + 21, 36.4)], (hx2, hy2), 1)
     else:
-        sleeve([(cx - 8, 30 + t), (cx - 14, 37 + t), (cx - 19, 43 + t)], (cx - 21, 40 + t), -1)
+        up = 9 * POSE["ready"]      # both hands lifted, the light in one of them grown
+        sleeve([(cx - 8, 30 + t), (cx - 14, 37 + t - up * .4), (cx - 19, 43 + t - up)], (cx - 21, 40 + t - up), -1)
         # what she reads: a small light over the open hand
-        g.halo(cx - 22, 33 + t, 6, lights[3], 120)
-        star(g, cx - 21.4, 33 + t + (f == 1), 5, ramp(*lights, "#ffffff"), f * 22, .7, inner=.45)
-        staff(cx + 22.4, 45 + t, 4, 31, 29)
-        sleeve([(cx + 8, 30 + t), (cx + 14, 38 + t), (cx + 18.6, 44 + t)], (cx + 22, 44 + t), 1)
+        g.halo(cx - 22, 33 + t - up, 6 + up, lights[3], 120)
+        star(g, cx - 21.4, 33 + t + (f == 1) - up * 1.2, 5 + up * .4, ramp(*lights, "#ffffff"), f * 22 + up * 5, .7, inner=.45)
+        staff(cx + 22.4, 45 + t - up * .4, 4 - up * .9, 31, 29, 1 + up * .015)
+        if up:
+            g.halo(cx + 22, 10, 14, lights[3], 110)
+        sleeve([(cx + 8, 30 + t), (cx + 14, 38 + t - up * .2), (cx + 18.6, 44 + t - up * .4)], (cx + 22, 44 + t - up * .4), 1)
     for d in (-1, 1):   # the mantle over the shoulders
         g.part(g.poly([(cx + d * 2.6, 29 + t), (cx + d * 9, 26.4 + t), (cx + d * 13.4, 30 + t), (cx + d * 12, 35 + t), (cx + d * 6, 33.4 + t)]), robe, "bevel", bevel=1.8, bias=.4)
         g.stroke([(cx + d * 12.6 - .5, 31 + t), (cx + d * 11.4 - .5, 34 + t), (cx + d * 6 - .5, 32.6 + t)], tline, smooth=False)
@@ -454,15 +482,15 @@ def hrimgar(frame=0, strike=False, shattered=False):
 
     # ---- legs, wrapped in hide, planted wide
     for d in (-1, 1):
-        kx, fx = cx + d * 9.6, cx + d * 12.4
-        g.part(g.limb([(cx + d * 6, 53), (kx, 62)], [12, 10]), LEATHER, "round", bias=.1)
-        g.part(g.poly([(kx - 5.4, 61), (kx + 5.4, 61), (fx + 5.6, 73), (fx - 5.6, 73)]), PELT_IN, "round", bias=.2)
-        for y in (64, 67.6, 71):
-            g.stroke([(kx + (y - 61) * .23 * d - 5, y), (kx + (y - 61) * .23 * d + 4.6, y + 1.4)], "#343c58", smooth=False)
-        g.part(g.poly([(fx - d * 6, 77.2), (fx - d * 6, 72), (fx + d * 3, 71.6), (fx + d * 8.4, 74.6), (fx + d * 9.4, 77.2)]), LEATHER, "bevel", bevel=2.2, bias=.4)
-        tufts(g, [(kx + x, 60) for x in (-4.4, 0, 4.4)], 5, 5.6, PELT)
+        kx, fx, u = cx + d * 9.6, cx + d * 12.4, foot(f, d, strike)
+        g.part(g.limb([(cx + d * 6, 53), (kx, 62 - u)], [12, 10]), LEATHER, "round", bias=.1)
+        g.part(g.poly([(kx - 5.4, 61 - u), (kx + 5.4, 61 - u), (fx + 5.6, 73 - u), (fx - 5.6, 73 - u)]), PELT_IN, "round", bias=.2)
+        for y in (64 - u, 67.6 - u, 71 - u):
+            g.stroke([(kx + (y + u - 61) * .23 * d - 5, y), (kx + (y + u - 61) * .23 * d + 4.6, y + 1.4)], "#343c58", smooth=False)
+        g.part(g.poly([(fx - d * 6, 77.2 - u), (fx - d * 6, 72 - u), (fx + d * 3, 71.6 - u), (fx + d * 8.4, 74.6 - u), (fx + d * 9.4, 77.2 - u)]), LEATHER, "bevel", bevel=2.2, bias=.4)
+        tufts(g, [(kx + x, 60 - u) for x in (-4.4, 0, 4.4)], 5, 5.6, PELT)
         for q in range(3):
-            g.part(g.poly([(fx + d * (3 + q * 2.4), 74.4), (fx + d * (5 + q * 2.4), 74.8), (fx + d * (5.4 + q * 2.4), 77.6)]), FROST, "flat", line=False, shadow=False)
+            g.part(g.poly([(fx + d * (3 + q * 2.4), 74.4 - u), (fx + d * (5 + q * 2.4), 74.8 - u), (fx + d * (5.4 + q * 2.4), 77.6 - u)]), FROST, "flat", line=False, shadow=False)
 
     # ---- the belt and what hangs from it
     g.part(g.poly([(cx - 12, 47), (cx + 12, 47), (cx + 14, 57), (cx + 7, 61), (cx, 65.6), (cx - 7, 61), (cx - 14, 57)]), LEATHER, "bevel", bevel=2.4, bias=.2)
@@ -510,6 +538,11 @@ def hrimgar(frame=0, strike=False, shattered=False):
     else:
         for d in (-1, 1):
             hx, hy2 = cx + d * 25, 53 + t
+            if POSE["ready"]:       # both axes hauled up beside his head
+                hx, hy2 = cx + d * 24, 41
+                axe(g, hx, hy2, -d * 2, 29, d, .84, hot)
+                arm((cx + d * 20, 34), (cx + d * 28.6, 46), (hx, hy2), d)
+                continue
             axe(g, hx, hy2, d * 3, 35, d, .8, hot)
             arm((cx + d * 20, 34 + t), (cx + d * 26.4, 44 + t), (hx, hy2), d)
 
@@ -619,7 +652,7 @@ def court(sprites):
 
     out = {}
     for name in ("Kaldrun, the Rime Warden", "Ysolde, the Aurora Oracle", "Hrimgar, the Frost Reaver"):
-        out[name.split(",")[0] + " Encased"] = [encased(sprites[name][0])] * 4
+        out[name.split(",")[0] + " Encased"] = [encased(sprites[name][0])] * len(sprites[name])
     for name, (src, rgb) in SHADES.items():
         out[name] = [spectral(solid(f), rgb) for f in sprites[src]]
     return out
@@ -641,8 +674,8 @@ SPRITES = {
 
 
 def all_sprites(only=""):
-    """name -> its three idle frames and its strike (twice as wide)."""
-    out = {name: [fn(*a) for a in frames] for name, (fn, frames) in SPRITES.items() if only in name}
+    """name -> its three idle frames, its strike (twice as wide) and, `lively`, how it makes ready for that."""
+    out = {name: [fn(*a) for a in frames] + ([readied(fn, *frames[0])] if POSE["lively"] else []) for name, (fn, frames) in SPRITES.items() if only in name}
     if not only:
         out.update(court(out))
     return out

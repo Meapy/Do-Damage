@@ -447,11 +447,46 @@ namespace Tests
                 Assert.Contains(elder, s => s.Name == stand);
                 Assert.Contains(elder.SelectMany(s => s.Transitions).SelectMany(t => t.TargetState), t => t.Name == stand);
             }
+            // a shade with nobody left to mourn goes without a shot
+            foreach (var boss in new[] { "Kaldrun", "Ysolde", "Hrimgar" })
+            {
+                var wake = a.States[data.IdToObjectType[$"Elder {boss}'s Shade"]].States[0];
+                Assert.Equal("Wake", wake.Name);
+                Assert.Equal(new[] { "Gone", "Rise" }, wake.Transitions.SelectMany(t => t.TargetState).Select(t => t.Name));
+                Assert.DoesNotContain(wake.Behaviors, b => b is Shoot);
+            }
             var map = data.GetWorldData(data.GetWorld("Elder Ice Tomb").MapJM[0]);
             Assert.NotNull(map);
             foreach (var floor in new[] { "Elder Ice Tomb Floor", "Elder Glacier Floor", "Elder Tomb Mosaic", "Elder Bone Floor" })
                 for (var n = 1; n <= 3; n++)
                     Assert.False(data.Tiles[data.IdToTileType[$"{floor} Lit {n}"]].NoWalk);
+        }
+
+        // The raised Court fires shots drawn for it, not the living one's; and what an Elder dungeon's
+        // floors are drawn as (tools/elder/drawn/floors.py, tools/ice_tomb/elder_tiles.py) is a picture
+        // laid over many squares, which a floor dropped from those lists quietly loses.
+        [Fact]
+        public void TheRaisedCourtsShotsAndTheElderFloorsPictures()
+        {
+            var data = Data.Value.Data;
+            foreach (var boss in new[] { "Kaldrun, the Rime Warden", "Ysolde, the Aurora Oracle", "Hrimgar, the Frost Reaver" })
+            {
+                var living = data.ObjectDescs[data.IdToObjectType["Elder " + boss]].Projectiles.Values.Select(p => p.ObjectId).ToHashSet();
+                var raised = data.ObjectDescs[data.IdToObjectType["Empowered Elder " + boss]].Projectiles.Values.Select(p => p.ObjectId).ToList();
+                Assert.DoesNotContain(raised, living.Contains);
+                Assert.Contains(raised, id => id.StartsWith("Raised "));
+                Assert.All(raised, id => Assert.True(data.IdToObjectType.ContainsKey(id), id));
+            }
+            foreach (var (file, floors) in new[]
+                     {
+                         ("ElderGrounds.xml", new[] { "Lab Floor", "Lab Broken Floor", "Lab Grate Floor", "Lab Floor Power", "Lab Floor Lit 1" }),
+                         ("ElderIceTombGrounds.xml", new[] { "Ice Tomb Floor", "Glacier Floor", "Tomb Mosaic", "Bone Floor", "Lake Ice", "Court Marble", "Ice Tomb Floor Lit 1" }),
+                     })
+            {
+                var grounds = System.Xml.Linq.XElement.Load(Path.Combine(AppContext.BaseDirectory, "resources", "xml", "custom", file)).Elements("Ground")
+                    .ToDictionary(g => (string)g.Attribute("id"));
+                Assert.All(floors, f => Assert.NotNull(grounds["Elder " + f].Element("Mosaic")));
+            }
         }
 
         // The Snow Bat's sonar spinners fly out and vanish (they stood still for 5 s, a carpet of

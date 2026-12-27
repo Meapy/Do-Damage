@@ -60,6 +60,7 @@ RS_ONLY_SETS = [
     # the Elder Mad Lab's models, lamps, portal and key (tools/elder/lab.py)
     ("elderLab8x8", "kabam/rotmg/assets/custom/images/ElderLab8x8.png", 8, 8),
     ("elderLab16x16", "kabam/rotmg/assets/custom/images/ElderLab16x16.png", 16, 16),
+    ("elderIceTomb16x16", "kabam/rotmg/assets/custom/images/ElderIceTomb16x16.png", 16, 16),
     ("elderIceTombShots32x32", "kabam/rotmg/assets/custom/images/ElderIceTombShots32x32.png", 32, 32),
     ("elderIceTomb48x48", "kabam/rotmg/assets/custom/images/ElderIceTomb48x48.png", 48, 48),
     # the Duat's floors and temple, its shots, the trials' things and the sealed Rift (tools/build_duat.py)

@@ -123,10 +123,11 @@ class Chars:
     def __init__(self, size):
         self.size, self.rows = size, []
 
-    def add(self, frames, attack):
-        """frames: the idle frames (one to three, cycled through the stand and walk cells)."""
+    def add(self, frames, attack, ready=None):
+        """frames: the idle frames (one to three, cycled through the stand and walk cells); ready: what
+        it does before the strike, the first step where nothing's drawn for it."""
         f = list(frames) + [frames[0]] * (3 - len(frames))
-        self.rows.append([f[0], f[1], f[2], f[0], f[1], attack])
+        self.rows.append([f[0], f[1], f[2], f[0], ready or f[1], attack])
         return len(self.rows) - 1
 
     def write(self, path):

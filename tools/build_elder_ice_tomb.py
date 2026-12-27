@@ -17,8 +17,9 @@ the regular one's.
 Outputs (generated, don't edit): the map, source/Shared/resources/worlds/Doomed/Elder Ice Tomb.jm;
 ElderIceTombGrounds.xml and ElderIceTombObjects.xml in source/Shared/resources/xml/custom and the
 client's custom/xmls; the sheets ElderIceTomb8x8.png, 48x48, ElderIceTombShots32x32.png and
-ElderIceTombChars48x48.png and 80x80, and ElderIceTombRaised80x80.png (the Court raised) in the client's custom/images (registered for the Rust client
-by tools/gen_rs_manifest.py). Type codes stay in tools/ice_tomb/elder_types.json. Needs Pillow.
+ElderIceTombChars48x48.png and 80x80, ElderIceTomb16x16.png (its floors and walls, tools/ice_tomb/elder_tiles.py)
+and ElderIceTombRaised80x80.png (the Court raised) in the client's custom/images (registered for the Rust client by
+tools/gen_rs_manifest.py). Type codes stay in tools/ice_tomb/elder_types.json. Needs Pillow.
 """
 import math
 import os
@@ -29,6 +30,7 @@ from ice_tomb import elder  # noqa: E402  (before anything draws)
 import build_ice_tomb as tomb  # noqa: E402
 from PIL import Image  # noqa: E402
 from build_black_between import Grid, Chars, write_xml, texture  # noqa: E402
+from ice_tomb import elder_tiles  # noqa: E402
 import make_elder  # noqa: E402
 import xml.etree.ElementTree as ET  # noqa: E402
 
@@ -41,6 +43,17 @@ TYPES = os.path.join(tomb.ROOT, "tools", "ice_tomb", "elder_types.json")
 # the Court raised by a Necromantic Relic (their Empowered forms in Resurrection.xml, by
 # tools/build_resurrection.py): rows 0 to 8, three looks each
 RAISED = "ElderIceTombRaised80x80.png"
+SHEET16 = ("elderIceTomb16x16", "ElderIceTomb16x16.png")
+# what they fire then ("Raised <shot>", which tools/build_resurrection.py gives them), beside what the living do
+RAISED_SHOTS = ("Rime Shard", "Tomb Snowflake", "Glacial Lance", "Frost Axe", "Aurora Ribbon", "Violet Ribbon", "Aurora Spark",
+                "Hailstone", "Frost Fang", "Ice Boulder", "Frozen Soul", "Steel Shard")
+# the soft light round a shot (the client's <Glow>), in its own colour: a faint one, as the other Elder dungeons'
+GLOWS = {"Aurora Ribbon": "0x39FFB0", "Aurora Spark": "0x39FFB0", "Violet Ribbon": "0xAD71FF", "Wraith Wisp": "0xAD71FF",
+         "Frozen Soul": "0x8C7CFF", "Steel Shard": "0x7C9CE0"}
+GLOW, STRONG = "0x5CB6FF", .2
+# what never stands quite still: it floats, beats its wings or sways (<Restless/>)
+RESTLESS = ("Frost Wraith", "Aurora Wisp", "Icicle Gargoyle", "Rime Serpent", "Aurora Matron", "Rime Relic", "Aurora Relic", "Reaver Relic",
+            "Ysolde, the Aurora Oracle", "Ysolde's Shade")
 GROUND_TYPES = (0xCC00, 0xCC40)
 OBJECT_TYPES = (0xCC40, 0xCE00)
 SHEETS = {"iceTomb8x8": ("elderIceTomb8x8", "ElderIceTomb8x8.png"),
@@ -109,10 +122,82 @@ def elders(elements, types, span, keep):
     return out
 
 
-def lit_floors(grounds, s8, types):
-    """A brighter copy of each of the LIT floors for each step of the light."""
+def glow(e, colour, strong=STRONG):
+    tomb.sub(e, "Glow", colour, size="0.9", strength=str(strong))
+
+
+def shot_looks(objects, shots32, types):
+    """Every shot's glow, and the raised Court's shots."""
     out = []
-    cells = {}
+    for e in objects:
+        name = e.get("id")[len(ELDER):]
+        if e.findtext("Class") != "Projectile":
+            continue
+        if name in RAISED_SHOTS:
+            r = ET.fromstring(ET.tostring(e))
+            r.set("id", "Raised " + name)
+            r.set("type", types.get(r.get("id"), OBJECT_TYPES))
+            cells = {}
+            for t in r.iter("Index"):
+                index = int(t.text, 0)
+                if index not in cells:
+                    cells[index] = shots32.add(elder.raised_shot(shots32.cells[index]))
+                t.text = "0x%02x" % cells[index]
+            glow(r, "0xAD71FF" if name == "Violet Ribbon" else "0x4CFFC4", .18)
+            out.append(r)
+        glow(e, GLOWS.get(name, GLOW))
+    return out
+
+
+def pictures(parent, cells, at=None):
+    """A texture of `cells`, one of them for each place if there are more."""
+    rt = parent
+    if len(cells) > 1:
+        rt = ET.Element("RandomTexture")
+        parent.insert(at or 0, rt) if at is not None else parent.append(rt)
+    for cell in cells:
+        t = ET.Element("Texture")
+        ET.SubElement(t, "File").text = SHEET16[0]
+        ET.SubElement(t, "Index").text = "0x%02x" % cell
+        rt.append(t) if rt is not parent or at is None else rt.insert(at, t)
+
+
+def redraw(grounds, objects, s8, t16):
+    """The tomb's floors and walls as elder_tiles.py draws them: a floor's picture cut into squares that follow
+    one another on the sheet, and shown on the minimap in its own colour."""
+    for e in grounds:
+        name = e.get("id")[len(ELDER):]
+        if name not in elder_tiles.FLOORS:
+            continue
+        p = elder_tiles.floor(name)
+        h, w = p.shape[0] // 16, p.shape[1] // 16
+        cells = [t16.add(Image.fromarray(p[y * 16:y * 16 + 16, x * 16:x * 16 + 16])) for y in range(h) for x in range(w)]
+        e.remove(e.find("RandomTexture"))
+        pictures(e, cells[:1], 0)
+        e.insert(1, ET.Element("Mosaic", {"w": str(w), "h": str(h), "run": "true"}))
+        for part in ("Edge", "Corner", "InnerCorner"):
+            for t in e.findall(part + "/Texture"):
+                t.find("Index").text = "0x%02x" % t16.add(elder_tiles.edge(s8.cells[int(t.findtext("Index"), 0)]))
+                t.find("File").text = SHEET16[0]
+        e.find("Color").text = "0x%02X%02X%02X" % tuple(int(round(v)) for v in p[..., :3].reshape(-1, 3).mean(0))
+    looks = elder_tiles.walls()
+    for e in objects:
+        look = looks.get(e.get("id")[len(ELDER):])
+        if look:
+            sides, tops, base = look
+            for tag in ("RandomTexture", "Texture"):
+                if e.find(tag) is not None:
+                    e.remove(e.find(tag))
+            pictures(e, [t16.add(q) for q in sides], 1)
+            for tag, looks_ in (("Top", tops), ("WallBase", [base])):
+                part = e.find(tag)
+                part[:] = []
+                pictures(part, [t16.add(q) for q in looks_])
+
+
+def lit_floors(grounds, types):
+    """Each of the LIT floors under a lamp (`<Light>`), for each step of the light."""
+    out = []
     for e in grounds:
         if e.get("id")[len(ELDER):] not in LIT:
             continue
@@ -120,16 +205,9 @@ def lit_floors(grounds, s8, types):
             g = ET.fromstring(ET.tostring(e))
             g.set("id", "%s Lit %d" % (e.get("id"), n))
             g.set("type", types.get(g.get("id"), GROUND_TYPES))
-            for t in g.iter("Texture"):
-                index = int(t.findtext("Index"), 0)
-                if (index, n) not in cells:
-                    cell = s8.cells[index].copy()
-                    for y in range(cell.height):
-                        for x in range(cell.width):
-                            p = cell.getpixel((x, y))
-                            cell.putpixel((x, y), tuple(min(255, int(v * k)) for v, k in zip(p, gain)) + p[3:])
-                    cells[(index, n)] = s8.add(cell)
-                t.find("Index").text = "0x%02x" % cells[(index, n)]
+            light_ = ET.Element("Light")
+            light_.text = ",".join("%g" % k for k in gain)
+            g.insert(2, light_)
             c = g.find("Color").text
             g.find("Color").text = "0x%02X%02X%02X" % tuple(min(255, int(int(c[i:i + 2], 16) * k)) for i, k in zip((2, 4, 6), gain))
             out.append(g)
@@ -180,9 +258,16 @@ def main():
         for tag in ("MinDamage", "MaxDamage"):
             if e.find(tag) is not None:
                 e.find(tag).text = str(int(round(int(e.find(tag).text) * make_elder.ELDER_DAMAGE)))
-    grounds += lit_floors(grounds, s8, types)
     objects = elders(objects, types, OBJECT_TYPES, lambda e: e.get("id") not in SHARED and e.get("id") not in pets)
     make_elder.rebalance_elders({e.get("id"): e for e in objects}, regular)
+    for e in objects:
+        if e.get("id")[len(ELDER):] in RESTLESS:
+            tomb.sub(e, "Restless")
+    objects += shot_looks(objects, shots32, types)
+    t16 = Grid(16, 32)
+    redraw(grounds, objects, s8, t16)
+    grounds += lit_floors(grounds, types)
+    t16.write(os.path.join(tomb.IMAGES, SHEET16[1]))
 
     for grid, name in ((s8, "iceTomb8x8"), (shots32, "iceTombShots32x32"), (s48, "iceTomb48x48"),
                        (c48, "iceTombChars48x48"), (c80, "iceTombChars80x80")):
@@ -196,7 +281,7 @@ def main():
 
     # the same rooms, laid in the Elder tomb's floors and filled with its dead
     m = tomb.build_map()
-    ids = {e.get("id")[len(ELDER):] for e in grounds + objects}
+    ids = {e.get("id")[len(ELDER):] for e in grounds + objects if e.get("id").startswith(ELDER)}
     for rows in (m.ground, m.obj):
         for row in rows:
             row[:] = [ELDER + t if t in ids else t for t in row]
@@ -209,7 +294,8 @@ def main():
     print("wrote %s, %d grounds, %d objects" % (OUT_MAP, len(grounds), len(objects)))
     if "--preview" in sys.argv:
         out = sys.argv[sys.argv.index("--preview") + 1]
-        elder.preview(out, [os.path.join(tomb.IMAGES, f) for f in [f for _, f in SHEETS.values()] + [RAISED]])
+        elder.preview(out, [os.path.join(tomb.IMAGES, f) for f in [f for _, f in SHEETS.values()] + [SHEET16[1], RAISED]])
+        elder_tiles.preview(os.path.join(out, "floors.png"))
 
 
 if __name__ == "__main__":

@@ -1209,6 +1209,13 @@ namespace WorldServer.logic
         );
 
         private static State Shade(bool elder, int every, double turn) => new State(
+            // the Elder Court's rise only with somebody left to mourn: a raised one leaves its shade with
+            // the others long dead, and it fired a ring at whoever had won
+            elder ? new State("Wake",
+                new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable),
+                new EntitiesNotExistsTransition(45, "Gone", CourtAlive(true, Kaldrun, Ysolde, Hrimgar)),
+                new TimedTransition(300, "Rise")
+            ) : null,
             new State("Rise",
                 new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable),
                 new EncounterCue(CrucibleCues.CourtMourns),

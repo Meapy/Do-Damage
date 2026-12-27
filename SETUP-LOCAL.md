@@ -780,6 +780,8 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
     between its turrets) and **Hands of the Horrific Creation** (Monk; punches leap for 5 s after a
     strike with five Chi). `build_resurrection.py --new` adds a new boss's objects, sprites and config
     and leaves the hand-tuned rest; then run `tools/elder/looks.py` and `shots.py`.
+  - A floor or wall missing from `FLOORS` or `WALLS` (`tools/elder/drawn/`) raises no error: it keeps the
+    regular one's look, darkened. `TheRaisedCourtsShotsAndTheElderFloorsPictures` holds the lab's in.
   - The scripts in `tools/elder/` write the same XML files: run them one after another, never at once
     (`make_elder.py`, `looks.py`, `monsters.py`, `shots.py`). `make_elder.py` moves the cells of
     `ElderAssets8x8.png`: `ManorVault.xml` (both copies) names three of them by hand, its shelves, so
@@ -806,6 +808,10 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
     copies), the `ElderIceTomb*` sheets and `worlds/Doomed/Elder Ice Tomb.jm` from the regular tomb's;
     type codes are kept in `tools/ice_tomb/elder_types.json`. Run it again after
     `build_ice_tomb.py`, then `gen_rs_manifest.py`. It isn't one of `make_elder.py`'s dungeons.
+  - Its looks: `court.POSE["lively"]`, set by `elder.py`, draws a pose before each strike (cell 4 of a row)
+    and a second step; the regular tomb leaves it off, so its sheets don't change. Floors and walls are
+    `tools/ice_tomb/elder_tiles.py`'s, with the other Elder dungeons' tools; `lit_floors` lights them
+    with `<Light>`. The raised three's bodies are `grave()`'s and their shots "Raised ..." objects.
   - The way in: the last of the regular Court to fall leaves the portal half the time
     (`DropPortalOnDeath`'s `lastOf`), an Empowered Rime Herald leaves it instead of the regular one
     (`ElderPortals`), and the key costs 50 gold.

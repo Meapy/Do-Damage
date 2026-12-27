@@ -177,6 +177,9 @@ BOSSES = [
 ]
 # bosses drawn for being raised too: their sheet -> the raised one, and how many rows earlier
 RAISED_SHEETS = {"elderIceTombChars80x80": ("elderIceTombRaised80x80", 3)}
+# shots drawn for them too: "Elder <shot>" -> "Raised <shot>" (tools/build_elder_ice_tomb.py RAISED_SHOTS)
+RAISED_SHOTS = ("Glacial Lance", "Steel Shard", "Rime Shard", "Ice Boulder", "Tomb Snowflake", "Aurora Ribbon", "Violet Ribbon",
+                "Aurora Spark", "Frozen Soul", "Frost Axe", "Frost Fang", "Hailstone")
 # --- art ---------------------------------------------------------------------------------------
 # The relic after the design's own: a lump of dark stone, mossy on top, a soul glowing through it.
 # The souls are its teal glow.
@@ -906,6 +909,9 @@ def build(objects, types):
             add_shot(emp, SOUL_BOLT_ID + 2 + i, obj, speed, round(dmg * factor), psize, life, effects, multi)
         for i, (obj, speed, factor, psize, life, effects) in enumerate(SIGNATURE_SHOTS.get(boss_id, ())):
             add_shot(emp, SIGNATURE_SHOT_ID + i, obj, speed, round(dmg * factor), psize, life, effects, False)
+        for o in emp.iter("ObjectId"):
+            if o.text.startswith("Elder ") and o.text[6:] in RAISED_SHOTS:
+                o.text = "Raised " + o.text[6:]
         root.append(emp)
 
         # the boss's own item drops, rolled again by the Empowered form: twice as likely (ten points

@@ -727,6 +727,7 @@ FLOORS = {
     # the Snake Pit
     "Brown Closed": _pit0, "Brown Quad": _pit0, "Brown Closed Broken 1": lambda: _pit(True), "Brown Closed Broken 2": lambda: _pit(False, .52, True, True), "Metal Plates": _plates, "Metal Plate Stripes": lambda: _plates(True),
     # the Mad Lab: the vats kept as plainly green and blue as they were, since that's how they're told apart
+    "Lab Floor": lambda: _lab(), "Lab Broken Floor": lambda: _lab(True), "Lab Grate Floor": _grate, "Lab Floor Power": _power, "Lab Floor Power Nowalk": _power,
     "Lab Bad Vat Rug": _bad_vat, "Lab Bad Vat No Slow": _bad_vat, "Lab Good Vat Rug": _good_vat, "Lab Good Vat No Slow": _good_vat,
     # the Undead Lair
     "Grey Closed": _crypt0, "Grey Quad": lambda: _crypt(.46, True), "Grey Circle": _skulls,

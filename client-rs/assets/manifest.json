@@ -1376,6 +1376,12 @@
    "h": 16
   },
   {
+   "name": "elderIceTomb16x16",
+   "file": "kabam/rotmg/assets/custom/images/ElderIceTomb16x16.png",
+   "w": 16,
+   "h": 16
+  },
+  {
    "name": "elderIceTombShots32x32",
    "file": "kabam/rotmg/assets/custom/images/ElderIceTombShots32x32.png",
    "w": 32,

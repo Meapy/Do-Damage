@@ -27,6 +27,7 @@
 			</Frame>
 		</Animation>
 		<Afterimage>1</Afterimage>
+		<Glow size="0.9" strength="0.2">0x5CB6FF</Glow>
 	</Object>
 	<Object type="0xCC41" id="Elder Frost Bolt">
 		<Class>Projectile</Class>
@@ -55,6 +56,7 @@
 			</Frame>
 		</Animation>
 		<Afterimage>2</Afterimage>
+		<Glow size="0.9" strength="0.2">0x5CB6FF</Glow>
 	</Object>
 	<Object type="0xCC42" id="Elder Tomb Snowflake">
 		<Class>Projectile</Class>
@@ -83,6 +85,7 @@
 			</Frame>
 		</Animation>
 		<Rotation>200</Rotation>
+		<Glow size="0.9" strength="0.2">0x5CB6FF</Glow>
 	</Object>
 	<Object type="0xCC43" id="Elder Glacial Lance">
 		<Class>Projectile</Class>
@@ -111,6 +114,7 @@
 			</Frame>
 		</Animation>
 		<Afterimage>3</Afterimage>
+		<Glow size="0.9" strength="0.2">0x5CB6FF</Glow>
 	</Object>
 	<Object type="0xCC44" id="Elder Frost Axe">
 		<Class>Projectile</Class>
@@ -140,6 +144,7 @@
 		</Animation>
 		<Rotation>55</Rotation>
 		<Afterimage>2</Afterimage>
+		<Glow size="0.9" strength="0.2">0x5CB6FF</Glow>
 	</Object>
 	<Object type="0xCC45" id="Elder Aurora Ribbon">
 		<Class>Projectile</Class>
@@ -168,6 +173,7 @@
 			</Frame>
 		</Animation>
 		<Afterimage>2</Afterimage>
+		<Glow size="0.9" strength="0.2">0x39FFB0</Glow>
 	</Object>
 	<Object type="0xCC46" id="Elder Violet Ribbon">
 		<Class>Projectile</Class>
@@ -196,6 +202,7 @@
 			</Frame>
 		</Animation>
 		<Afterimage>2</Afterimage>
+		<Glow size="0.9" strength="0.2">0xAD71FF</Glow>
 	</Object>
 	<Object type="0xCC47" id="Elder Aurora Spark">
 		<Class>Projectile</Class>
@@ -224,6 +231,7 @@
 			</Frame>
 		</Animation>
 		<Rotation>180</Rotation>
+		<Glow size="0.9" strength="0.2">0x39FFB0</Glow>
 	</Object>
 	<Object type="0xCC48" id="Elder Hailstone">
 		<Class>Projectile</Class>
@@ -252,6 +260,7 @@
 			</Frame>
 		</Animation>
 		<Rotation>130</Rotation>
+		<Glow size="0.9" strength="0.2">0x5CB6FF</Glow>
 	</Object>
 	<Object type="0xCC49" id="Elder Frost Fang">
 		<Class>Projectile</Class>
@@ -280,6 +289,7 @@
 			</Frame>
 		</Animation>
 		<Afterimage>2</Afterimage>
+		<Glow size="0.9" strength="0.2">0x5CB6FF</Glow>
 	</Object>
 	<Object type="0xCC4A" id="Elder Wraith Wisp">
 		<Class>Projectile</Class>
@@ -308,6 +318,7 @@
 			</Frame>
 		</Animation>
 		<Afterimage>1</Afterimage>
+		<Glow size="0.9" strength="0.2">0xAD71FF</Glow>
 	</Object>
 	<Object type="0xCC4B" id="Elder Ice Boulder">
 		<Class>Projectile</Class>
@@ -336,6 +347,7 @@
 			</Frame>
 		</Animation>
 		<Rotation>170</Rotation>
+		<Glow size="0.9" strength="0.2">0x5CB6FF</Glow>
 	</Object>
 	<Object type="0xCC4C" id="Elder Frozen Soul">
 		<Class>Projectile</Class>
@@ -364,6 +376,7 @@
 			</Frame>
 		</Animation>
 		<Afterimage>1</Afterimage>
+		<Glow size="0.9" strength="0.2">0x8C7CFF</Glow>
 	</Object>
 	<Object type="0xCC4D" id="Elder Steel Shard">
 		<Class>Projectile</Class>
@@ -392,34 +405,53 @@
 			</Frame>
 		</Animation>
 		<Afterimage>1</Afterimage>
+		<Glow size="0.9" strength="0.2">0x7C9CE0</Glow>
 	</Object>
 	<Object type="0xCC4E" id="Elder Ice Tomb Wall">
 		<Class>Wall</Class>
 		<RandomTexture>
 			<Texture>
-				<File>elderIceTomb8x8</File>
-				<Index>0x6a</Index>
+				<File>elderIceTomb16x16</File>
+				<Index>0x2da</Index>
 			</Texture>
 			<Texture>
-				<File>elderIceTomb8x8</File>
-				<Index>0x6b</Index>
+				<File>elderIceTomb16x16</File>
+				<Index>0x2db</Index>
 			</Texture>
 			<Texture>
-				<File>elderIceTomb8x8</File>
-				<Index>0x6c</Index>
+				<File>elderIceTomb16x16</File>
+				<Index>0x2dc</Index>
+			</Texture>
+			<Texture>
+				<File>elderIceTomb16x16</File>
+				<Index>0x2dd</Index>
 			</Texture>
 		</RandomTexture>
 		<Top>
-			<Texture>
-				<File>elderIceTomb8x8</File>
-				<Index>0x6d</Index>
-			</Texture>
+			<RandomTexture>
+				<Texture>
+					<File>elderIceTomb16x16</File>
+					<Index>0x2de</Index>
+				</Texture>
+				<Texture>
+					<File>elderIceTomb16x16</File>
+					<Index>0x2df</Index>
+				</Texture>
+				<Texture>
+					<File>elderIceTomb16x16</File>
+					<Index>0x2e0</Index>
+				</Texture>
+				<Texture>
+					<File>elderIceTomb16x16</File>
+					<Index>0x2e1</Index>
+				</Texture>
+			</RandomTexture>
 		</Top>
 		<WallHeight>2</WallHeight>
 		<WallBase>
 			<Texture>
-				<File>elderIceTomb8x8</File>
-				<Index>0x74</Index>
+				<File>elderIceTomb16x16</File>
+				<Index>0x2e2</Index>
 			</Texture>
 		</WallBase>
 		<HitSound>monster/stone_walls_hit</HitSound>
@@ -433,20 +465,34 @@
 	<Object type="0xCC4F" id="Elder Ice Tomb Sconce Wall">
 		<Class>Wall</Class>
 		<Texture>
-			<File>elderIceTomb8x8</File>
-			<Index>0x6e</Index>
+			<File>elderIceTomb16x16</File>
+			<Index>0x2e3</Index>
 		</Texture>
 		<Top>
-			<Texture>
-				<File>elderIceTomb8x8</File>
-				<Index>0x6f</Index>
-			</Texture>
+			<RandomTexture>
+				<Texture>
+					<File>elderIceTomb16x16</File>
+					<Index>0x2e4</Index>
+				</Texture>
+				<Texture>
+					<File>elderIceTomb16x16</File>
+					<Index>0x2e5</Index>
+				</Texture>
+				<Texture>
+					<File>elderIceTomb16x16</File>
+					<Index>0x2e6</Index>
+				</Texture>
+				<Texture>
+					<File>elderIceTomb16x16</File>
+					<Index>0x2e7</Index>
+				</Texture>
+			</RandomTexture>
 		</Top>
 		<WallHeight>2</WallHeight>
 		<WallBase>
 			<Texture>
-				<File>elderIceTomb8x8</File>
-				<Index>0x74</Index>
+				<File>elderIceTomb16x16</File>
+				<Index>0x2e8</Index>
 			</Texture>
 		</WallBase>
 		<HitSound>monster/stone_walls_hit</HitSound>
@@ -461,29 +507,47 @@
 		<Class>Wall</Class>
 		<RandomTexture>
 			<Texture>
-				<File>elderIceTomb8x8</File>
-				<Index>0x70</Index>
+				<File>elderIceTomb16x16</File>
+				<Index>0x2e9</Index>
 			</Texture>
 			<Texture>
-				<File>elderIceTomb8x8</File>
-				<Index>0x71</Index>
+				<File>elderIceTomb16x16</File>
+				<Index>0x2ea</Index>
 			</Texture>
 			<Texture>
-				<File>elderIceTomb8x8</File>
-				<Index>0x72</Index>
+				<File>elderIceTomb16x16</File>
+				<Index>0x2eb</Index>
+			</Texture>
+			<Texture>
+				<File>elderIceTomb16x16</File>
+				<Index>0x2ec</Index>
 			</Texture>
 		</RandomTexture>
 		<Top>
-			<Texture>
-				<File>elderIceTomb8x8</File>
-				<Index>0x73</Index>
-			</Texture>
+			<RandomTexture>
+				<Texture>
+					<File>elderIceTomb16x16</File>
+					<Index>0x2ed</Index>
+				</Texture>
+				<Texture>
+					<File>elderIceTomb16x16</File>
+					<Index>0x2ee</Index>
+				</Texture>
+				<Texture>
+					<File>elderIceTomb16x16</File>
+					<Index>0x2ef</Index>
+				</Texture>
+				<Texture>
+					<File>elderIceTomb16x16</File>
+					<Index>0x2f0</Index>
+				</Texture>
+			</RandomTexture>
 		</Top>
 		<WallHeight>2</WallHeight>
 		<WallBase>
 			<Texture>
-				<File>elderIceTomb8x8</File>
-				<Index>0x75</Index>
+				<File>elderIceTomb16x16</File>
+				<Index>0x2f1</Index>
 			</Texture>
 		</WallBase>
 		<HitSound>monster/stone_walls_hit</HitSound>
@@ -916,6 +980,7 @@
 		</Projectile>
 		<Group>Ice Tomb Dead</Group>
 		<XpBonus>2</XpBonus>
+		<Restless />
 	</Object>
 	<Object type="0xCC69" id="Elder Glacial Scarab">
 		<Class>Character</Class>
@@ -1024,6 +1089,7 @@
 		</Projectile>
 		<Group>Ice Tomb Dead</Group>
 		<XpBonus>2</XpBonus>
+		<Restless />
 	</Object>
 	<Object type="0xCC6D" id="Elder Aurora Wisp">
 		<Class>Character</Class>
@@ -1047,6 +1113,7 @@
 		</Projectile>
 		<Group>Ice Tomb Dead</Group>
 		<XpBonus>2</XpBonus>
+		<Restless />
 	</Object>
 	<Object type="0xCC6E" id="Elder Frozen Revenant">
 		<Class>Character</Class>
@@ -1114,6 +1181,7 @@
 		</Projectile>
 		<Group>Ice Tomb Dead</Group>
 		<XpBonus>2</XpBonus>
+		<Restless />
 	</Object>
 	<Object type="0xCC70" id="Elder Rime Colossus">
 		<Class>Character</Class>
@@ -1216,6 +1284,7 @@
 			<MultiHit />
 		</Projectile>
 		<XpBonus>2</XpBonus>
+		<Restless />
 	</Object>
 	<Object type="0xCC72" id="Elder Frostfang Alpha">
 		<Class>Character</Class>
@@ -1291,6 +1360,7 @@
 			<ConditionEffect duration="1.5">Slowed</ConditionEffect>
 		</Projectile>
 		<XpBonus>2</XpBonus>
+		<Restless />
 	</Object>
 	<Object type="0xCC74" id="Elder Aurora Relic">
 		<Class>Character</Class>
@@ -1316,6 +1386,7 @@
 			<ConditionEffect duration="1">Darkness</ConditionEffect>
 		</Projectile>
 		<XpBonus>2</XpBonus>
+		<Restless />
 	</Object>
 	<Object type="0xCC75" id="Elder Reaver Relic">
 		<Class>Character</Class>
@@ -1341,6 +1412,7 @@
 			<ConditionEffect duration="1.5">Bleeding</ConditionEffect>
 		</Projectile>
 		<XpBonus>2</XpBonus>
+		<Restless />
 	</Object>
 	<Object type="0xCC76" id="Elder Seal of the Warden">
 		<Class>Character</Class>
@@ -1767,6 +1839,7 @@
 			<MultiHit />
 		</Projectile>
 		<XpBonus>2</XpBonus>
+		<Restless />
 	</Object>
 	<Object type="0xCC7D" id="Elder Hrimgar, the Frost Reaver">
 		<Class>Character</Class>
@@ -1907,6 +1980,7 @@
 			<MultiHit />
 		</Projectile>
 		<XpBonus>2</XpBonus>
+		<Restless />
 	</Object>
 	<Object type="0xCC80" id="Elder Hrimgar's Shade">
 		<DisplayId>Elder Hrimgar, the Frost Reaver</DisplayId>
@@ -1977,5 +2051,354 @@
 		<StasisImmune />
 		<NoMiniMap />
 		<XpBonus>2</XpBonus>
+	</Object>
+	<Object type="0xCC82" id="Raised Rime Shard">
+		<Class>Projectile</Class>
+		<Texture>
+			<File>elderIceTombShots32x32</File>
+			<Index>0x2a</Index>
+		</Texture>
+		<Animation prob="1.0">
+			<Frame time="0.07">
+				<Texture>
+					<File>elderIceTombShots32x32</File>
+					<Index>0x2a</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.07">
+				<Texture>
+					<File>elderIceTombShots32x32</File>
+					<Index>0x2b</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.07">
+				<Texture>
+					<File>elderIceTombShots32x32</File>
+					<Index>0x2c</Index>
+				</Texture>
+			</Frame>
+		</Animation>
+		<Afterimage>1</Afterimage>
+		<Glow size="0.9" strength="0.18">0x4CFFC4</Glow>
+	</Object>
+	<Object type="0xCC83" id="Raised Tomb Snowflake">
+		<Class>Projectile</Class>
+		<Texture>
+			<File>elderIceTombShots32x32</File>
+			<Index>0x2d</Index>
+		</Texture>
+		<Animation prob="1.0">
+			<Frame time="0.12">
+				<Texture>
+					<File>elderIceTombShots32x32</File>
+					<Index>0x2d</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.12">
+				<Texture>
+					<File>elderIceTombShots32x32</File>
+					<Index>0x2e</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.12">
+				<Texture>
+					<File>elderIceTombShots32x32</File>
+					<Index>0x2f</Index>
+				</Texture>
+			</Frame>
+		</Animation>
+		<Rotation>200</Rotation>
+		<Glow size="0.9" strength="0.18">0x4CFFC4</Glow>
+	</Object>
+	<Object type="0xCC84" id="Raised Glacial Lance">
+		<Class>Projectile</Class>
+		<Texture>
+			<File>elderIceTombShots32x32</File>
+			<Index>0x30</Index>
+		</Texture>
+		<Animation prob="1.0">
+			<Frame time="0.06">
+				<Texture>
+					<File>elderIceTombShots32x32</File>
+					<Index>0x30</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.06">
+				<Texture>
+					<File>elderIceTombShots32x32</File>
+					<Index>0x31</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.06">
+				<Texture>
+					<File>elderIceTombShots32x32</File>
+					<Index>0x32</Index>
+				</Texture>
+			</Frame>
+		</Animation>
+		<Afterimage>3</Afterimage>
+		<Glow size="0.9" strength="0.18">0x4CFFC4</Glow>
+	</Object>
+	<Object type="0xCC85" id="Raised Frost Axe">
+		<Class>Projectile</Class>
+		<Texture>
+			<File>elderIceTombShots32x32</File>
+			<Index>0x33</Index>
+		</Texture>
+		<Animation prob="1.0">
+			<Frame time="0.08">
+				<Texture>
+					<File>elderIceTombShots32x32</File>
+					<Index>0x33</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.08">
+				<Texture>
+					<File>elderIceTombShots32x32</File>
+					<Index>0x34</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.08">
+				<Texture>
+					<File>elderIceTombShots32x32</File>
+					<Index>0x35</Index>
+				</Texture>
+			</Frame>
+		</Animation>
+		<Rotation>55</Rotation>
+		<Afterimage>2</Afterimage>
+		<Glow size="0.9" strength="0.18">0x4CFFC4</Glow>
+	</Object>
+	<Object type="0xCC86" id="Raised Aurora Ribbon">
+		<Class>Projectile</Class>
+		<Texture>
+			<File>elderIceTombShots32x32</File>
+			<Index>0x36</Index>
+		</Texture>
+		<Animation prob="1.0">
+			<Frame time="0.08">
+				<Texture>
+					<File>elderIceTombShots32x32</File>
+					<Index>0x36</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.08">
+				<Texture>
+					<File>elderIceTombShots32x32</File>
+					<Index>0x37</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.08">
+				<Texture>
+					<File>elderIceTombShots32x32</File>
+					<Index>0x38</Index>
+				</Texture>
+			</Frame>
+		</Animation>
+		<Afterimage>2</Afterimage>
+		<Glow size="0.9" strength="0.18">0x4CFFC4</Glow>
+	</Object>
+	<Object type="0xCC87" id="Raised Violet Ribbon">
+		<Class>Projectile</Class>
+		<Texture>
+			<File>elderIceTombShots32x32</File>
+			<Index>0x39</Index>
+		</Texture>
+		<Animation prob="1.0">
+			<Frame time="0.08">
+				<Texture>
+					<File>elderIceTombShots32x32</File>
+					<Index>0x39</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.08">
+				<Texture>
+					<File>elderIceTombShots32x32</File>
+					<Index>0x3a</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.08">
+				<Texture>
+					<File>elderIceTombShots32x32</File>
+					<Index>0x3b</Index>
+				</Texture>
+			</Frame>
+		</Animation>
+		<Afterimage>2</Afterimage>
+		<Glow size="0.9" strength="0.18">0xAD71FF</Glow>
+	</Object>
+	<Object type="0xCC88" id="Raised Aurora Spark">
+		<Class>Projectile</Class>
+		<Texture>
+			<File>elderIceTombShots32x32</File>
+			<Index>0x3c</Index>
+		</Texture>
+		<Animation prob="1.0">
+			<Frame time="0.1">
+				<Texture>
+					<File>elderIceTombShots32x32</File>
+					<Index>0x3c</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.1">
+				<Texture>
+					<File>elderIceTombShots32x32</File>
+					<Index>0x3d</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.1">
+				<Texture>
+					<File>elderIceTombShots32x32</File>
+					<Index>0x3e</Index>
+				</Texture>
+			</Frame>
+		</Animation>
+		<Rotation>180</Rotation>
+		<Glow size="0.9" strength="0.18">0x4CFFC4</Glow>
+	</Object>
+	<Object type="0xCC89" id="Raised Hailstone">
+		<Class>Projectile</Class>
+		<Texture>
+			<File>elderIceTombShots32x32</File>
+			<Index>0x3f</Index>
+		</Texture>
+		<Animation prob="1.0">
+			<Frame time="0.12">
+				<Texture>
+					<File>elderIceTombShots32x32</File>
+					<Index>0x3f</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.12">
+				<Texture>
+					<File>elderIceTombShots32x32</File>
+					<Index>0x40</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.12">
+				<Texture>
+					<File>elderIceTombShots32x32</File>
+					<Index>0x41</Index>
+				</Texture>
+			</Frame>
+		</Animation>
+		<Rotation>130</Rotation>
+		<Glow size="0.9" strength="0.18">0x4CFFC4</Glow>
+	</Object>
+	<Object type="0xCC8A" id="Raised Frost Fang">
+		<Class>Projectile</Class>
+		<Texture>
+			<File>elderIceTombShots32x32</File>
+			<Index>0x42</Index>
+		</Texture>
+		<Animation prob="1.0">
+			<Frame time="0.06">
+				<Texture>
+					<File>elderIceTombShots32x32</File>
+					<Index>0x42</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.06">
+				<Texture>
+					<File>elderIceTombShots32x32</File>
+					<Index>0x43</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.06">
+				<Texture>
+					<File>elderIceTombShots32x32</File>
+					<Index>0x44</Index>
+				</Texture>
+			</Frame>
+		</Animation>
+		<Afterimage>2</Afterimage>
+		<Glow size="0.9" strength="0.18">0x4CFFC4</Glow>
+	</Object>
+	<Object type="0xCC8B" id="Raised Ice Boulder">
+		<Class>Projectile</Class>
+		<Texture>
+			<File>elderIceTombShots32x32</File>
+			<Index>0x45</Index>
+		</Texture>
+		<Animation prob="1.0">
+			<Frame time="0.12">
+				<Texture>
+					<File>elderIceTombShots32x32</File>
+					<Index>0x45</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.12">
+				<Texture>
+					<File>elderIceTombShots32x32</File>
+					<Index>0x46</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.12">
+				<Texture>
+					<File>elderIceTombShots32x32</File>
+					<Index>0x47</Index>
+				</Texture>
+			</Frame>
+		</Animation>
+		<Rotation>170</Rotation>
+		<Glow size="0.9" strength="0.18">0x4CFFC4</Glow>
+	</Object>
+	<Object type="0xCC8C" id="Raised Frozen Soul">
+		<Class>Projectile</Class>
+		<Texture>
+			<File>elderIceTombShots32x32</File>
+			<Index>0x48</Index>
+		</Texture>
+		<Animation prob="1.0">
+			<Frame time="0.11">
+				<Texture>
+					<File>elderIceTombShots32x32</File>
+					<Index>0x48</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.11">
+				<Texture>
+					<File>elderIceTombShots32x32</File>
+					<Index>0x49</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.11">
+				<Texture>
+					<File>elderIceTombShots32x32</File>
+					<Index>0x4a</Index>
+				</Texture>
+			</Frame>
+		</Animation>
+		<Afterimage>1</Afterimage>
+		<Glow size="0.9" strength="0.18">0x4CFFC4</Glow>
+	</Object>
+	<Object type="0xCC8D" id="Raised Steel Shard">
+		<Class>Projectile</Class>
+		<Texture>
+			<File>elderIceTombShots32x32</File>
+			<Index>0x4b</Index>
+		</Texture>
+		<Animation prob="1.0">
+			<Frame time="0.08">
+				<Texture>
+					<File>elderIceTombShots32x32</File>
+					<Index>0x4b</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.08">
+				<Texture>
+					<File>elderIceTombShots32x32</File>
+					<Index>0x4c</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.08">
+				<Texture>
+					<File>elderIceTombShots32x32</File>
+					<Index>0x4d</Index>
+				</Texture>
+			</Frame>
+		</Animation>
+		<Afterimage>1</Afterimage>
+		<Glow size="0.9" strength="0.18">0x4CFFC4</Glow>
 	</Object>
 </Objects>

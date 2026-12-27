@@ -499,7 +499,7 @@ def objects(types, s8, s16, shots32, s48, c48, c80):
         return e
 
     # the tomb's dead
-    rows48 = {name: c48.add(frames, attack) for name, (frames, attack) in dead.minions().items()}
+    rows48 = {name: c48.add(*frames) for name, frames in dead.minions().items()}
     for name, (hp, defense, size, flags, shots) in MINIONS.items():
         alts = [rows48["Rime Serpent Below"]] if name == "Rime Serpent" else []
         e = character(name, CHARS48[0], rows48[name], size, hp, defense, shots, flags, alts, sound=SOUNDS.get(name))
@@ -574,7 +574,7 @@ def objects(types, s8, s16, shots32, s48, c48, c80):
     def row(a):
         if a not in rows:
             fr = sprites[a]
-            rows[a] = c80.add(fr[:3], fr[3])
+            rows[a] = c80.add(fr[:3], *fr[3:])
         return rows[a]
 
     for name, (a, alts, hp, defense, display, shots) in COURT.items():

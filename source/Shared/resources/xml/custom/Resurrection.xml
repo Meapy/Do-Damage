@@ -6556,7 +6556,7 @@
 		<SlowedImmune />
 		<DazedImmune />
 		<Projectile id="0">
-			<ObjectId>Elder Glacial Lance</ObjectId>
+			<ObjectId>Raised Glacial Lance</ObjectId>
 			<Damage>286</Damage>
 			<Speed>110</Speed>
 			<LifetimeMS>1300</LifetimeMS>
@@ -6565,7 +6565,7 @@
 			<ConditionEffect duration="2">Armor Broken</ConditionEffect>
 		</Projectile>
 		<Projectile id="1">
-			<ObjectId>Elder Steel Shard</ObjectId>
+			<ObjectId>Raised Steel Shard</ObjectId>
 			<Damage>208</Damage>
 			<Speed>60</Speed>
 			<LifetimeMS>2600</LifetimeMS>
@@ -6573,7 +6573,7 @@
 			<MultiHit />
 		</Projectile>
 		<Projectile id="2">
-			<ObjectId>Elder Rime Shard</ObjectId>
+			<ObjectId>Raised Rime Shard</ObjectId>
 			<Damage>234</Damage>
 			<Speed>80</Speed>
 			<LifetimeMS>2100</LifetimeMS>
@@ -6582,7 +6582,7 @@
 			<ConditionEffect duration="1.5">Slowed</ConditionEffect>
 		</Projectile>
 		<Projectile id="3">
-			<ObjectId>Elder Ice Boulder</ObjectId>
+			<ObjectId>Raised Ice Boulder</ObjectId>
 			<Damage>260</Damage>
 			<Speed>40</Speed>
 			<LifetimeMS>3600</LifetimeMS>
@@ -6590,7 +6590,7 @@
 			<MultiHit />
 		</Projectile>
 		<Projectile id="4">
-			<ObjectId>Elder Tomb Snowflake</ObjectId>
+			<ObjectId>Raised Tomb Snowflake</ObjectId>
 			<Damage>182</Damage>
 			<Speed>48</Speed>
 			<LifetimeMS>3400</LifetimeMS>
@@ -6635,14 +6635,14 @@
 			<ConditionEffect duration="1">Quiet</ConditionEffect>
 		</Projectile>
 		<Projectile id="100">
-			<ObjectId>Elder Glacial Lance</ObjectId>
+			<ObjectId>Raised Glacial Lance</ObjectId>
 			<Speed>60</Speed>
 			<Damage>189</Damage>
 			<Size>150</Size>
 			<LifetimeMS>3200</LifetimeMS>
 		</Projectile>
 		<Projectile id="101">
-			<ObjectId>Elder Rime Shard</ObjectId>
+			<ObjectId>Raised Rime Shard</ObjectId>
 			<Speed>45</Speed>
 			<Damage>168</Damage>
 			<Size>130</Size>
@@ -6685,6 +6685,7 @@
 				<Index>5</Index>
 			</AnimatedTexture>
 		</AltTexture>
+		<Restless />
 		<HitSound>monster/ghost_god_hit</HitSound>
 		<DeathSound>monster/ghost_god_death</DeathSound>
 		<Size>64</Size>
@@ -6703,7 +6704,7 @@
 		<SlowedImmune />
 		<DazedImmune />
 		<Projectile id="0">
-			<ObjectId>Elder Aurora Ribbon</ObjectId>
+			<ObjectId>Raised Aurora Ribbon</ObjectId>
 			<Damage>221</Damage>
 			<Speed>80</Speed>
 			<LifetimeMS>2300</LifetimeMS>
@@ -6713,7 +6714,7 @@
 			<MultiHit />
 		</Projectile>
 		<Projectile id="1">
-			<ObjectId>Elder Violet Ribbon</ObjectId>
+			<ObjectId>Raised Violet Ribbon</ObjectId>
 			<Damage>208</Damage>
 			<Speed>70</Speed>
 			<LifetimeMS>2500</LifetimeMS>
@@ -6724,7 +6725,7 @@
 			<ConditionEffect duration="2">Quiet</ConditionEffect>
 		</Projectile>
 		<Projectile id="2">
-			<ObjectId>Elder Aurora Spark</ObjectId>
+			<ObjectId>Raised Aurora Spark</ObjectId>
 			<Damage>195</Damage>
 			<Speed>55</Speed>
 			<LifetimeMS>3300</LifetimeMS>
@@ -6732,7 +6733,7 @@
 			<MultiHit />
 		</Projectile>
 		<Projectile id="3">
-			<ObjectId>Elder Frozen Soul</ObjectId>
+			<ObjectId>Raised Frozen Soul</ObjectId>
 			<Damage>247</Damage>
 			<Speed>42</Speed>
 			<LifetimeMS>3800</LifetimeMS>
@@ -6741,7 +6742,7 @@
 			<ConditionEffect duration="1.5">Darkness</ConditionEffect>
 		</Projectile>
 		<Projectile id="4">
-			<ObjectId>Elder Tomb Snowflake</ObjectId>
+			<ObjectId>Raised Tomb Snowflake</ObjectId>
 			<Damage>156</Damage>
 			<Speed>40</Speed>
 			<LifetimeMS>3600</LifetimeMS>
@@ -6786,14 +6787,14 @@
 			<ConditionEffect duration="1">Quiet</ConditionEffect>
 		</Projectile>
 		<Projectile id="100">
-			<ObjectId>Elder Aurora Spark</ObjectId>
+			<ObjectId>Raised Aurora Spark</ObjectId>
 			<Speed>50</Speed>
 			<Damage>150</Damage>
 			<Size>130</Size>
 			<LifetimeMS>2600</LifetimeMS>
 		</Projectile>
 		<Projectile id="101">
-			<ObjectId>Elder Frozen Soul</ObjectId>
+			<ObjectId>Raised Frozen Soul</ObjectId>
 			<Speed>34</Speed>
 			<Damage>187</Damage>
 			<Size>150</Size>
@@ -6854,7 +6855,7 @@
 		<SlowedImmune />
 		<DazedImmune />
 		<Projectile id="0">
-			<ObjectId>Elder Frost Axe</ObjectId>
+			<ObjectId>Raised Frost Axe</ObjectId>
 			<Damage>312</Damage>
 			<Speed>100</Speed>
 			<LifetimeMS>950</LifetimeMS>
@@ -6863,7 +6864,7 @@
 			<ConditionEffect duration="2">Bleeding</ConditionEffect>
 		</Projectile>
 		<Projectile id="1">
-			<ObjectId>Elder Frost Fang</ObjectId>
+			<ObjectId>Raised Frost Fang</ObjectId>
 			<Damage>221</Damage>
 			<Speed>120</Speed>
 			<LifetimeMS>750</LifetimeMS>
@@ -6871,7 +6872,7 @@
 			<MultiHit />
 		</Projectile>
 		<Projectile id="2">
-			<ObjectId>Elder Hailstone</ObjectId>
+			<ObjectId>Raised Hailstone</ObjectId>
 			<Damage>247</Damage>
 			<Speed>50</Speed>
 			<LifetimeMS>2900</LifetimeMS>
@@ -6879,7 +6880,7 @@
 			<MultiHit />
 		</Projectile>
 		<Projectile id="3">
-			<ObjectId>Elder Rime Shard</ObjectId>
+			<ObjectId>Raised Rime Shard</ObjectId>
 			<Damage>221</Damage>
 			<Speed>90</Speed>
 			<LifetimeMS>1800</LifetimeMS>
@@ -6888,7 +6889,7 @@
 			<ConditionEffect duration="1.5">Slowed</ConditionEffect>
 		</Projectile>
 		<Projectile id="4">
-			<ObjectId>Elder Tomb Snowflake</ObjectId>
+			<ObjectId>Raised Tomb Snowflake</ObjectId>
 			<Damage>169</Damage>
 			<Speed>45</Speed>
 			<LifetimeMS>3400</LifetimeMS>
@@ -6933,14 +6934,14 @@
 			<ConditionEffect duration="1">Quiet</ConditionEffect>
 		</Projectile>
 		<Projectile id="100">
-			<ObjectId>Elder Frost Fang</ObjectId>
+			<ObjectId>Raised Frost Fang</ObjectId>
 			<Speed>85</Speed>
 			<Damage>139</Damage>
 			<Size>130</Size>
 			<LifetimeMS>1300</LifetimeMS>
 		</Projectile>
 		<Projectile id="101">
-			<ObjectId>Elder Hailstone</ObjectId>
+			<ObjectId>Raised Hailstone</ObjectId>
 			<Speed>45</Speed>
 			<Damage>198</Damage>
 			<Size>150</Size>
