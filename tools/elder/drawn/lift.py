@@ -309,9 +309,9 @@ class Frame:
             else:
                 self.px(x, y, ramp[c], on)
 
-    def flames(self, ramp, h=7, seed=1, sides=1, top=0, foot=CELL, lean=0.0, x0=0, x1=CELL, gaps=.2):
+    def flames(self, ramp, h=7, seed=1, sides=1, top=0, foot=CELL, lean=0.0, x0=0, x1=CELL, gaps=.2, open_=False):
         """Fire standing off the back of it: tongues up from every edge that looks up, `sides` pixels of it
-        round the rest, between the rows `top` and `foot`."""
+        round the rest, between the rows `top` and `foot`; `open_`, only where nothing of the body is above."""
         ramp = self.ramp(ramp)
         rnd = random.Random(seed)
         phase = [rnd.uniform(0, 6.3) for _ in range(4)]
@@ -324,6 +324,8 @@ class Frame:
             reach = h * max(0, wave - gaps) / (1 - gaps)
             for y in range(top, min(foot, CELL)):
                 if self.solid(x, y):
+                    if open_:
+                        break
                     continue
                 for d in range(1, int(reach) + 1):
                     if y + d < foot and solid(x - lean * d, y + d):
@@ -394,10 +396,10 @@ class Frame:
                 if d <= edge:
                     self.px(x + i, y + j, ramp[min(4, int(d / edge * (2.4 + d / r * 2.2)))], on)
 
-    def flash(self, x, y, ramp, s=FLASH):
+    def flash(self, x, y, ramp, s=FLASH, light=.4):
         """What it strikes with going off: a small burst at its hand, mouth or blade, the same whichever way it
         aims. The shot itself is the game's to draw, so nothing here flies, reaches out or points."""
-        self.pool(x, y, s * 2, self.ramp(ramp)[1], .4)
+        self.pool(x, y, s * 2, self.ramp(ramp)[1], light)
         self.blast(x, y, s, ramp, n=8, seed=4)
 
     def breath(self, x, y, length, w0, w1, ramp, seed=1, tilt=0.0, on="front", taper=.8):

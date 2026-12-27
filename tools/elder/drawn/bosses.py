@@ -261,14 +261,15 @@ def statue(f):
 
 
 def wyvern(f):
-    f.eyes("#ff780f", ramp=FIRE, trail=4)
-    f.flames(GOLD, h=4, seed=3, sides=0, foot=32, gaps=.4)
-    five = (FIRE, VENOM, FROST, HEXES, GOLD)
-    for k, ramp in enumerate(five):
-        a = k * 1.257 + f.p * .5
-        f.ball(24 + 21 * math.cos(a), 25 + 15 * math.sin(a), 1.7, ramp, "back")
+    """The four dragons' powers and its own, held over its back: each keeps its place, bobbing a little,
+    as three poses going back and forth can't carry a circle round."""
+    f.eyes("#ff780f", ramp=FIRE, light=.2, r=2)
+    f.flames(GOLD, h=5, seed=3, sides=1, foot=24, gaps=.3, open_=True)
+    for k, ramp in enumerate((FIRE, VENOM, GOLD, FROST, HEXES)):
+        a = math.radians(200 + k * 29)
+        f.ball(24 + 21 * math.cos(a), 25 + 21 * math.sin(a) + round(math.sin(k * 2.2 + f.p * 1.5)), 2.3, ramp, "back")
     if f.strike:
-        f.flash(*f.tip(), GOLD)
+        f.flash(44, 31, GOLD, 4, light=.15)     # in its open jaws
 
 
 def mirror(f):

@@ -17,6 +17,7 @@ Release 2.7.10: the Crucible's leaderboard put right for ten floors, pet generat
 
 ### Elder dungeons
 - **Attacks that look right:** since 2.7.9 the Elder and Necromantic bosses and their dungeons' monsters had a big attack painted into their pictures: a cannonball, a breath, a row of skulls. It always went straight out to one side, whatever they were shooting at, and came just after the real shots. Now a small flash goes off at the hand, mouth, weapon or feet, and the only shots on the screen are the ones that can hit you. Their glowing eyes are smooth instead of chequered, and the Shatters' Inferno and Blizzard no longer trail strips of fire off their embers.
+- **The Elder Ivory Wyvern cleaned up:** its five orbs were stray square pixels hopping about it, some cut off by its body; now they're round and held in a fan over its back. Its strike flashes in its open jaws instead of on its brow, its eye is clear instead of smudged, and the gold on its horns burns as one flame. The altar's blue light goes as the Wyvern takes its place, rather than showing on its chest through half the fight; the regular Ivory Wyvern's too.
 
 ## Details
 
@@ -51,8 +52,10 @@ Release 2.7.10: the Crucible's leaderboard put right for ten floors, pet generat
 ### The Elder strikes
 - An attack picture is only drawn facing right and mirrored for left, and shows for 150 ms from 150 ms after the shot, so an attack painted into it can't point where the shot goes or keep time with it. `Frame.flash` (`tools/elder/drawn/lift.py`; its size is `FLASH`) takes the place of 65 looks' painted attacks in `bosses.py` and of every kind in `small.py`'s table but the ring round the body (`nova`), which has no direction. The table now says where the flash goes: `tip` (the furthest the body reaches), `mouth` or `feet`.
 - `Frame.lamp` shades a lit eye or gem over the whole lit area; each source pixel used to get the same 2x2 pattern, which made a chequerboard. `flames` leaves out pieces of the body smaller than `LOOSE`.
+- The Elder Ivory Wyvern (`wyvern` in `drawn/bosses.py`; `Frame.flames` can keep to the edges with open sky, `Frame.flash` can light the body less): its picture and its Necromantic one only. `DraconisWorld.StartWyvernStage` gives the Ivory Controller its invisible `AltTexture` when the Wyvern is born, so the world server redeploys for that; an older client shows it as well.
+- `tools/testclient/film.py` gives up when the client never joins a world.
 - Redrawn by `looks.py` and `monsters.py`: the six Elder body sheets (`ElderBosses`, `RaisedBosses`, `ElderStates`, `ElderMonsters`, `ElderMonsters2`, `ElderThings`). The XML and the shots (`ElderShots48x48.png`) are unchanged.
-- Client only. No server change, no Redis data touched, nothing for the owner to do.
+- The pictures are the client's; only the altar's light is the world server's, and either side works with an older other. No Redis data touched, nothing for the owner to do.
 
 ## Checks
 
@@ -61,3 +64,4 @@ Release 2.7.10: the Crucible's leaderboard put right for ten floors, pet generat
 - `dotnet test` (`KeyShopTests`, `KeyPetStoreTests`), with a new test that every consumable item whose effect opens a portal goes in the storage.
 - `cargo test -p bsk-client`, with a new test that 8, 16, 16x8, 48 and 80 pixel items all fill the same box. A new test covers which tooltip lines sit beside the icon. Seen in the game on an isolated stack: Jade Golem Generators in the bag, and their tooltip.
 - The Elder sheets: every one of the 392 animated looks compared with 2.7.9's side by side, and the clearest faults close up; `cargo test -p bsk-client` and the wiki's build. Then in the game on a test server, frames 0.1 s apart of Dreadstump, Malphas, Septavius, Malus, Pyyr, Geb, Stheno and six of the smaller monsters shooting.
+- The Elder Ivory Wyvern: only its two looks changed in the redrawn sheets; the server's Draconis, Elder and Empowered tests and all client tests. Its fight filmed on a test server from the start to the second barrier, with the Mirror Wyverns: striking both ways, and on the altar without the light. Its last phases, the regular Wyvern and the Necromantic one weren't watched in the game.

@@ -42,6 +42,7 @@ p=subprocess.Popen([os.path.abspath('client-rs/target/debug/betterskillys.exe')]
 try:
     t0=time.time()
     while time.time()-t0<60 and 'game] chat' not in open(out+'.log',errors='ignore').read(): time.sleep(.3)
+    if 'game] chat' not in open(out+'.log',errors='ignore').read(): sys.exit('never joined a world: is the world server up?')
     print('joined after %.1f'%(time.time()-t0)); t0=time.time()
     for t in times:
         while time.time()-t0<t: time.sleep(.02)

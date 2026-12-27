@@ -29,6 +29,7 @@ details). Add to a group's line when a change adds to it, rather than adding ano
 
 ### Elder dungeons
 - **Attacks that look right:** the Elder and Necromantic bosses and their dungeons' monsters no longer throw a big painted cannonball, breath or slash out to one side whichever way they shoot. Now a small flash goes off at the hand, mouth or weapon, and the shots coming at you are the only ones there are. Their glowing eyes are smooth instead of chequered.
+- **The Elder Ivory Wyvern cleaned up:** the four dragons' powers and its own are now five round orbs held over its back, its flash is in its jaws, its eye is clear and its horns burn properly. The altar's blue light no longer shows through it, in the regular fight too.
 
 ## 2.7.9 (2026-12-26)
 

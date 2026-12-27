@@ -331,7 +331,9 @@ Example, the Arena (portal in the shrine's floor north-west of the spawn; monste
   say what played. `/tppos x y` puts you where a phase wants you (whole numbers, on ground that's there:
   onto a realm's sea it does nothing and says nothing, so follow it with `/pos`). To see monsters side by side, `/spawn
   {"spawns":[{"name":"..","x":[..],"y":[..]}]}` round that spot (the server drops a line past 512 characters
-  without a word: about four monsters a line). An attack picture is up for 150 ms: take pictures 0.09 s apart; `/realm2 camp <name>` stops at the
+  without a word: about four monsters a line). An attack picture is up for 150 ms: take pictures 0.09 s apart.
+  A stack just started takes some 10 s more to list its world server: a client opened before that stays on "The account
+  server lists no world servers", so wait for the world port to listen first. `/realm2 camp <name>` stops at the
   camp's edge, its boss out of sight. A whole climb:
   `/crucible;;/god;;GO;;/crucible up` (walks you up every way) and a `/smite 60 9999999` every line after.
   With `bsk-bot` the way to floor II takes its full 150 s (`WayMaxMs`), then a floor about 20 s to a minute.
