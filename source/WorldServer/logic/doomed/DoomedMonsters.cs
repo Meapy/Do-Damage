@@ -6852,8 +6852,7 @@ namespace WorldServer.logic.doomed
                 new RunBehaviors(
                     Cooldown.Instance(1000, SimpleAttack.Instance(10)),
                     Once.Instance(GolemSatelliteSpawn.Instance)
-                    ),
-                Reproduce.Instance( T("Metal Golem"), 3)
+                    )
             },
             null,
             new LootBehavior(

@@ -182,6 +182,41 @@ namespace Tests
             Assert.Empty(changing);
         }
 
+        // DoomedRuntime.Spawn's monsters have no Terrain, so the realm neither counts nor thins them
+        // out (RealmManager.EnsurePopulation), and the limit in Reproduce is only for those standing
+        // close by: a monster that wanders off and makes more of itself fills the realm. The Metal
+        // Golems did, with four satellites each.
+        [Fact]
+        public void NoDoomedMonsterMakesMoreOfItself()
+        {
+            const BindingFlags fields = BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic;
+            var runtime = typeof(BehaviorDb).Assembly.GetType("WorldServer.logic.doomed.Behavior", true);
+
+            IEnumerable<object> Nodes(object node) => new[] { node }.Concat(node.GetType().GetFields(fields)
+                .Select(f => f.GetValue(node))
+                .SelectMany(v => v is Array many ? many.Cast<object>() : new[] { v })
+                .Where(runtime.IsInstanceOfType)
+                .SelectMany(Nodes));
+
+            var reproducing = 0;
+            var found = new List<string>();
+            var data = Db.Value.GameServer.Resources.GameData;
+            foreach (var (monster, state) in Monsters())
+                foreach (var b in state.Behaviors.Where(b => b.GetType().Name == "DoomedBehaves"))
+                {
+                    var def = b.GetType().GetField("_def", fields).GetValue(b);
+                    var roots = (Array)def.GetType().GetField("Behaviors", fields).GetValue(def);
+                    foreach (var node in roots.Cast<object>().SelectMany(Nodes).Where(n => n.GetType().Name == "Reproduce"))
+                    {
+                        reproducing++;
+                        if (Field<ushort?>(node, "objType") == data.IdToObjectType[monster])
+                            found.Add(monster);
+                    }
+                }
+            Assert.True(reproducing > 0, "no Reproduce found: the walk through the behaviours is broken");
+            Assert.True(found.Count == 0, string.Join(", ", found));
+        }
+
         // a shot of a kind the monster hasn't got is never fired, and nobody is told
         [Fact]
         public void RealmTwosMonstersFireWhatTheyHave()
