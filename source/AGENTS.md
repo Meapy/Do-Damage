@@ -34,6 +34,8 @@ dotnet test source\Tests                                                        
 - **Slow tests:** an `Assert.True(cond, $"...")` message is built every time, even when the check
   passes (a map drawing in one made a 40-seed test take minutes a seed). Build such messages only
   on failure: `if (!cond) Assert.Fail(...)`.
+- **`dotnet test --no-build` that prints nothing** and exits 0 ran no tests: `Tests` isn't in
+  `betterSkillys.sln`, so building that doesn't build it. Run `dotnet test source\Tests` once first.
 - **Running the tests in parts at once** (`dotnet test --no-build --filter`): keep every class that
   uses `MarketRedis` in one process. Each picks a free port and lets go of it before its Redis
   takes it, so two processes can end up on one Redis and fail at random. A test with many blocking

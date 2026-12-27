@@ -132,6 +132,9 @@ ELDER_NAMES = {"LOD Ivory Wyvern": "Elder Ivory Wyvern"}
 NO_COPY = {"Canopic Jar 1", "Canopic Jar 2", "Canopic Jar 3", "Canopic Jar 4", "Center Tomb Fire Turret",
            "Center Tomb Frost Turret", "Center Tomb Thunder Turret", "Tomb Bomb Trap", "Tomb Bomb Trap Switch",
            "Spider Dirt Wall", "Ice Cave Wall", "Iron Brick", "Jungle Temple Walls", "Blue Wall"}
+# the way over the Abyss's lava: its Elder copy is pale stone (tools/elder/drawn/floors.py, PATHS), as the
+# regular one's red squares can't be told from the Elder lava
+PATHS = {"Partial Red Floor"}
 # Dungeons whose world swaps the floor as it goes: no braziers (a lit tile would be one it doesn't
 # know), and the colours kept, only darker, as each tells a dragon's side
 PLAIN_FLOORS = {"ElderDraconisHall", "ElderBeachZone"}
@@ -497,12 +500,13 @@ def build():
                 made_objects.add(name)
             elif o.find("Enemy") is not None and name not in objects and name not in made_objects:
                 monsters.add(oid)
-            elif (oid in map_objects or all_defined) and oid in defined and name not in objects and name not in made_objects:
-                # a spawner the map places (Snake Grate): its Elder copy spawns the Elder monsters
+            elif (((oid in map_objects or all_defined) and oid in defined) or oid in PATHS) and name not in objects and name not in made_objects:
+                # a spawner the map places (Snake Grate): its Elder copy spawns the Elder monsters; or
+                # a way over the lava, which gets a look of its own
                 g = copy.deepcopy(o)
                 g.set("id", name)
                 g.set("type", types.get(name, OBJECT_TYPES))
-                if g.find("DrawOnGround") is not None:
+                if g.find("DrawOnGround") is not None and oid not in PATHS:
                     sheet.retexture(g, FLOOR)
                 new_objects.append(g)
                 made_objects.add(name)

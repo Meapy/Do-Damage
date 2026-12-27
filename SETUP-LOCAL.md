@@ -762,6 +762,10 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   `quests`, `bonus`, `tierRewards`; `community.json`): every fame reward halved and rounded (to 10s
   below 100, but 75 stays; 25s up to 500; 50s above). Login rewards and First Steps are as they
   were. Amounts are read at the claim, so unclaimed rewards pay the new ones.
+- **The Elder Abyss's way over the lava** (2026-12-27, 2.7.10; `PATHS` in `tools/make_elder.py` and in
+  `tools/elder/drawn/floors.py`): pale stone slabs, `Elder Partial Red Floor`, in place of the regular
+  Abyss's red squares, which couldn't be told from the Elder lava. What's laid over a hazard has to
+  differ from it in colour and brightness both.
 - **The King earns assist credit** (2026-12-27, 2.7.10; `Enemy.Condemn`, `Player.Decree.cs`
   `GainTribute`; `Tests/KingTests.cs`): his decree is no condition effect, so it missed the hooks
   that credit helpers ("Assist credit" below). Condemning an enemy is now a debuff on it (25% of

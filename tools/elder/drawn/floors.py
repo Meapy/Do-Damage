@@ -278,6 +278,40 @@ def _skin(cover):
     return lambda: crust(8, 8, 73, CRUST, cover)
 
 
+def _stepping(looks=5):
+    """The way over the lava: a slab of pale ash stone to a square, cool and unlit where all round it is red and
+    glowing, so it reads at a glance; the lava shows only in the thin gaps between slabs."""
+    out = []
+    for k in range(looks):
+        r = np.random.default_rng(640 + k)
+        p = np.zeros((16, 16, 4), np.uint8)
+        p[1:15, 1:15, 3] = 255
+        for y, x in ((1, 1), (1, 14), (14, 1), (14, 14)):
+            p[y, x, 3] = 0
+        L = 1.0 + (r.random((16, 16)) < .12) * .22 - (r.random((16, 16)) < .12) * .22
+        L[1, :] = L[:, 1] = 2.0
+        L[14, :] = L[:, 14] = 0.0
+        # some are worn: a crack from one side, or a chip out of a corner
+        if k == 1:
+            for y, x in ((4, 13), (5, 12), (5, 11), (6, 10), (7, 9), (8, 9)):
+                L[y, x], L[y + 1, x] = .2, 1.5
+        if k == 2:
+            p[12:15, 12:15, 3][np.add.outer(range(3), range(3)) > 1] = 0
+        if k == 3:
+            for y, x in ((10, 2), (10, 3), (9, 4), (9, 5), (8, 6)):
+                L[y, x], L[y + 1, x] = .2, 1.5
+        cols = np.array([c("#2e2a2e"), c("#746e70"), c("#a49c9a")], float)
+        i = np.clip(L, 0, 1.999)
+        lo = i.astype(int)
+        p[..., :3] = (cols[lo] * (1 - (i - lo))[..., None] + cols[lo + 1] * (i - lo)[..., None]).round()
+        out.append(p)
+    return out
+
+
+# what is laid over a floor, square by square: an object's name -> its looks
+PATHS = {"Partial Red Floor": _stepping}
+
+
 # -- the Ocean Trench
 
 def _seabed():

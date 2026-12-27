@@ -59,6 +59,7 @@ details). Add to a group's line when a change adds to it, rather than adding ano
 - **The Ghost of Skuld stays in sight:** after the last of each round of hops he fought on unseen for eight seconds, the regular, Elder and Necromantic one alike. Now he's back in view as soon as he starts to shoot.
 - **Elder Skuld cleaned up:** his eyes are dark sockets with an ember in them again, his green fire burns round the hem of his robe instead of over his hair, and a ball of ghost fire goes off over his hand as the crosses leave (violet on the Necromantic one).
 - **Speech above their heads:** what an Elder or Necromantic boss says shows over it, not across its face.
+- **A clear way over the lava:** in the Elder Abyss, the path that keeps you out of the lava was red squares on red lava. Now it's pale stone slabs, so you can see at a glance where it's safe to walk.
 
 ### Skins
 - **The Realm Pass's skins redrawn:** each has something nobody else has, from the Archmage's crown of ice and the Stargazer's telescope to the heart burning on Pyreheart's chest, and most have eyes that glow in the dark of a hood or helm.

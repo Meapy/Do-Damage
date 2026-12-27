@@ -173,12 +173,22 @@ def side(sheet, name, body):
     return re.sub("\0(\\w+)\0", lambda q: kept[q.group(1)], body)
 
 
+def way(sheet, name, body):
+    """A way laid over what burns, an object flat on its square: its looks, one picked for each square."""
+    from elder.drawn import floors
+    paint = floors.PATHS.get(name)
+    if not paint:
+        return body
+    return OWN.sub(lambda q: pictures([sheet.add(Image.fromarray(p)) for p in paint()]), body, count=1)
+
+
 def build():
     sheet = Sheet()
     seen, grounds = set(), 0
     for d in XML_DIRS:
         for name, what, pattern in (("ElderGrounds.xml", ground, r'(<Ground type="\w+" id="Elder ([^"]+)">)(.*?)(</Ground>)'),
-                                    ("ElderObjects.xml", side, r'(<Object type="\w+" id="Elder ([^"]+)">)((?:(?!</Object>).)*?<Class>(?:Wall|ConnectedWall|CaveWall)</Class>.*?)(</Object>)')):
+                                    ("ElderObjects.xml", side, r'(<Object type="\w+" id="Elder ([^"]+)">)((?:(?!</Object>).)*?<Class>(?:Wall|ConnectedWall|CaveWall)</Class>.*?)(</Object>)'),
+                                    ("ElderObjects.xml", way, r'(<Object type="\w+" id="Elder ([^"]+)">)((?:(?!</Object>).)*?<DrawOnGround ?/>.*?)(</Object>)')):
             path = os.path.join(d, name)
             with open(path, encoding="utf-8", newline="") as f:
                 text = f.read()
@@ -191,7 +201,7 @@ def build():
                 with open(path, "w", encoding="utf-8", newline="") as f:
                     f.write(new)
     from elder.drawn import edges, floors, walls
-    unknown = (set(floors.FLOORS) | set(floors.TOPS) | set(walls.WALLS) | set(edges.EDGES)) - seen
+    unknown = (set(floors.FLOORS) | set(floors.TOPS) | set(walls.WALLS) | set(edges.EDGES) | set(floors.PATHS)) - seen
     if unknown:
         raise SystemExit("no such floor or wall: %s" % sorted(unknown))
     sheet.write()
