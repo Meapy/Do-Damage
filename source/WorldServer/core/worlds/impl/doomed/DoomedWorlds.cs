@@ -1119,7 +1119,7 @@ namespace WorldServer.core.worlds.impl.doomed
                 var fame = FameRates.Fame(ArenaRounds.EmpoweredFame, FameRate);
                 foreach (var p in Players.Values)
                 {
-                    DoomedWorlds.GiveFame(p, fame);
+                    DoomedWorlds.GiveFame(p, fame, source: "arena");
                     DoomedWorlds.Notify(p, 0xFFFF4FD8, $"Empowered slain! +{fame} Fame");
                 }
                 GameServer.ChatManager.Arena($"{name} has fallen in the Arena to {string.Join(", ", PlayerNames)}!");

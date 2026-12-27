@@ -11,6 +11,9 @@ namespace Shared.database
     {
         public static readonly TimeSpan Retention = TimeSpan.FromDays(90);
 
+        /// <summary>The source of the fame a character's death pays out.</summary>
+        public const string DeathSource = "death";
+
         private static string Day(DateTime utc) => utc.ToUniversalTime().ToString("yyyyMMdd");
 
         public static string EconomyKey(DateTime utc) => $"admin.economy.{Day(utc)}";
@@ -176,21 +179,62 @@ namespace Shared.database
         public static Dictionary<string, long> ReadEconomy(IDatabase database, DateTime utc, int accountId = 0, IReadOnlyCollection<int> leaveOut = null)
         {
             var key = accountId > 0 ? AccountEconomyKey(accountId, utc) : EconomyKey(utc);
-            var fields = database.HashGetAll(key)
-                .Where(entry => long.TryParse(entry.Value, out _))
-                .ToDictionary(entry => entry.Name.ToString(), entry => (long)entry.Value);
+            var fields = Fields(database.HashGetAll(key));
             if (accountId > 0 || leaveOut == null)
                 return fields;
 
             foreach (var id in leaveOut)
-                foreach (var entry in database.HashGetAll(AccountEconomyKey(id, utc)))
-                {
-                    var name = entry.Name.ToString();
-                    if (long.TryParse(entry.Value, out var value) &&
-                        fields.TryGetValue(name, out var total))
+                foreach (var (name, value) in Fields(database.HashGetAll(AccountEconomyKey(id, utc))))
+                    if (fields.TryGetValue(name, out var total))
                         fields[name] = total - value;
-                }
             return fields.Where(entry => entry.Value > 0).ToDictionary(entry => entry.Key, entry => entry.Value);
+        }
+
+        // An economy hash's amounts. Deaths' fame was logged without a source before 2.7.10, the
+        // only fame earned that was: it's read as deaths'. Those days are gone 90 days after.
+        private static Dictionary<string, long> Fields(HashEntry[] entries)
+        {
+            var fields = new Dictionary<string, long>();
+            foreach (var entry in entries)
+            {
+                if (!long.TryParse(entry.Value, out var value))
+                    continue;
+                var name = entry.Name.ToString();
+                if (name == "fame.earned.other")
+                    name = "fame.earned." + DeathSource;
+                fields[name] = fields.TryGetValue(name, out var had) ? had + value : value;
+            }
+            return fields;
+        }
+
+        /// <summary>
+        /// Who earned and spent what, from each account's own records of the days from start to end.
+        /// leaveOut: accounts not read (admins).
+        /// </summary>
+        public static List<EconomyEntry> ReadEconomyByAccount(IDatabase database, DateTime start, DateTime end, IReadOnlyCollection<int> leaveOut = null)
+        {
+            var last = (int)database.StringGet("nextAccId");
+            var skip = leaveOut?.ToHashSet() ?? new HashSet<int>();
+            var ids = Enumerable.Range(1, Math.Max(0, last)).Where(id => !skip.Contains(id)).ToArray();
+            var entries = new List<EconomyEntry>();
+            end = end.ToUniversalTime().Date;
+            for (var day = start.ToUniversalTime().Date; day <= end; day = day.AddDays(1))
+            {
+                if (!database.KeyExists(EconomyKey(day)))
+                    continue;
+                // a day at a time, in one batch
+                var batch = database.CreateBatch();
+                var reads = ids.Select(id => (Id: id, Values: batch.HashGetAllAsync(AccountEconomyKey(id, day)))).ToArray();
+                batch.Execute();
+                foreach (var (id, values) in reads)
+                    foreach (var (name, amount) in Fields(values.Result))
+                    {
+                        var parts = name.Split('.');
+                        if (parts.Length == 3 && amount > 0)
+                            entries.Add(new EconomyEntry(day, id, $"{parts[0]}.{parts[1]}", parts[2], amount));
+                    }
+            }
+            return entries;
         }
 
         public static (long Earned, long Spent) ReadCurrencyTotals(IDatabase database, DateTime start, DateTime end, CurrencyType currency, string source = null)

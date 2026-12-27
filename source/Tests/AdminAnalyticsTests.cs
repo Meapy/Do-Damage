@@ -45,6 +45,41 @@ namespace Tests
         }
 
         [Fact]
+        public void TheBreakdownNamesWhoMovedMostAndOnWhat()
+        {
+            var today = DateTime.UtcNow.Date;
+            _db.StringSet("nextAccId", 20);
+            var transaction = _db.CreateTransaction();
+            AdminAnalytics.RecordCurrency(transaction, 17, CurrencyType.Fame, 500, AdminAnalytics.DeathSource);
+            AdminAnalytics.RecordCurrency(transaction, 17, CurrencyType.Fame, 40, "questReward");
+            AdminAnalytics.RecordCurrency(transaction, 18, CurrencyType.Fame, 900, "marketplace");
+            AdminAnalytics.RecordCurrency(transaction, 18, CurrencyType.Fame, -60, "petFood");
+            AdminAnalytics.RecordCurrency(transaction, 19, CurrencyType.Fame, 7, "questReward");
+            AdminAnalytics.RecordCurrency(transaction, 20, CurrencyType.Fame, 5000, "questReward");
+            Assert.True(transaction.Execute());
+
+            // yesterday, before deaths had a source of their own
+            foreach (var key in new[] { AdminAnalytics.EconomyKey(today.AddDays(-1)), AdminAnalytics.AccountEconomyKey(17, today.AddDays(-1)) })
+                _db.HashSet(key, "fame.earned.other", 1000);
+
+            var entries = AdminAnalytics.ReadEconomyByAccount(_db, today.AddDays(-6), today, new[] { 20 });
+            var day = EconomyBreakdown.ByFlow(entries.Where(entry => entry.Day == today), 2, 1);
+            var earned = day["fame.earned"];
+            Assert.Equal((1447L, 3), (earned.Total, earned.Players));
+            Assert.Equal(new[] { (18, 900L), (17, 540L) }, earned.Top.Select(player => (player.AccountId, player.Amount)));
+            Assert.Equal(new[] { ("death", 500L) }, earned.Top[1].Sources);
+            Assert.Equal(1, earned.Top[1].MoreSources);
+            Assert.Equal((60L, 1), (day["fame.spent"].Total, day["fame.spent"].Players));
+
+            var window = EconomyBreakdown.ByFlow(entries, 5, 5)["fame.earned"];
+            Assert.Equal((17, 1540L), (window.Top[0].AccountId, window.Top[0].Amount));
+            Assert.Equal(new[] { ("death", 1500L), ("questreward", 40L) }, window.Top[0].Sources);
+            Assert.Equal(1500L, EconomyBreakdown.BySource(entries, 5)["fame.earned.death"].Total);
+            // the totals say the same
+            Assert.Equal(1000L, AdminAnalytics.ReadEconomy(_db, today.AddDays(-1))["fame.earned.death"]);
+        }
+
+        [Fact]
         public void DungeonPopularityCanBeReadPerPlayerAndAcrossTheServer()
         {
             var day = new DateTime(2026, 12, 1, 0, 0, 0, DateTimeKind.Utc);

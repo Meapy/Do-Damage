@@ -24,6 +24,49 @@
     var d = new Date(value);
     return isNaN(d.getTime()) ? "—" : d.toLocaleString([], { dateStyle: "medium", timeStyle: "short" });
   }
+  // The economy records' sources (AdminAnalytics.RecordCurrency) in words.
+  var SOURCES = {
+    "death": "Character deaths",
+    "questreward": "Quest rewards",
+    "earned.marketplace": "Marketplace sales",
+    "spent.marketplace": "Marketplace purchases",
+    "keypetstorage": "Key & Pet Storage",
+    "petfood": "Pet food",
+    "petpen": "Growing the pet pen",
+    "earned.doomedeconomy": "Sold at the Divine Forge",
+    "spent.doomedeconomy": "Forging at the Divine Forge",
+    "realmforge": "Realmforging",
+    "doomedworld": "Empowered bosses in the Arena",
+    "doomedshop": "Admin command",
+    "arena": "Arena",
+    "zombies": "Zombies minigame",
+    "sheepherding": "Sheep Herding minigame",
+    "shop": "Shops",
+    "realmpass": "Realm Pass",
+    "itembreakdown": "Items broken down",
+    "itemeffect": "Fame and gold items used",
+    "namechange": "Name changes",
+    "guildcreation": "Guilds founded",
+    "potionstorage": "Potion storage upgrades",
+    "vaultupgrade": "Vault chests",
+    "characterslots": "Character slots",
+    "skinpurchase": "Skins",
+    "goldstore": "Gold Store",
+    "goldstorerefund": "Gold Store refunds",
+    "hardmodeweek": "Hard Mode week prizes",
+    "other": "Other"
+  };
+  function sourceName(direction, source) {
+    return SOURCES[direction + "." + source] || SOURCES[source] || source.charAt(0).toUpperCase() + source.slice(1);
+  }
+  function flowName(flow) {
+    var parts = flow.split(".");
+    return parts[0].charAt(0).toUpperCase() + parts[0].slice(1) + " " + parts[1];
+  }
+  function sourceLabel(key) {
+    var parts = key.split(".");
+    return flowName(key) + " · " + sourceName(parts[1], parts[2] || "other");
+  }
   function setText(id, value) { el(id).textContent = value == null ? "—" : value; }
   function node(tag, cls, text) {
     var item = document.createElement(tag);
@@ -122,6 +165,8 @@
       Array.prototype.forEach.call(document.querySelectorAll(".admin-view"), function (view) {
         view.hidden = view.id !== "view-" + tab.dataset.view;
       });
+      hideTip();
+      loadEconomyPlayers();
     });
   });
 
@@ -298,6 +343,9 @@
 
   function renderEconomy(economy) {
     var totals = economy.totals || {};
+    hideTip();
+    playersStale = true;
+    loadEconomyPlayers();
     setText("economy-fame-earned", fmt(totals.fameEarned));
     setText("economy-fame-spent", fmt(totals.fameSpent));
     setText("economy-gold-earned", fmt(totals.goldEarned));
@@ -305,11 +353,16 @@
     renderEconomyChart(economy.days || []);
     var target = el("economy-sources");
     clear(target);
+    [["economy-fame-earned", "fame.earned", totals.fameEarned], ["economy-fame-spent", "fame.spent", totals.fameSpent],
+      ["economy-gold-earned", "gold.earned", totals.goldEarned], ["economy-gold-spent", "gold.spent", totals.goldSpent]]
+      .forEach(function (card) {
+        explain(el(card[0]).parentNode, { flow: card[1], total: card[2] || 0 });
+      });
     (economy.sources || []).forEach(function (entry) {
-      var parts = entry.source.split(".");
       var item = node("div", "admin-source");
-      item.appendChild(node("span", "admin-source-label", parts[0] + " · " + parts[1] + " · " + parts[2]));
+      item.appendChild(node("span", "admin-source-label", sourceLabel(entry.source)));
       item.appendChild(node("strong", "", fmt(entry.amount)));
+      explain(item, { source: entry.source, total: entry.amount });
       target.appendChild(item);
     });
     el("economy-empty").hidden = !!(economy.sources || []).length;
@@ -337,15 +390,148 @@
       var bars = node("div", "admin-flow-bars");
       [["fame-earned", day.fameEarned], ["fame-spent", day.fameSpent], ["gold-earned", day.goldEarned], ["gold-spent", day.goldSpent]]
         .forEach(function (data) {
+          // as tall as the chart, so a short bar is as easy to point at as a tall one
+          var slot = node("span", "admin-flow-slot");
           var bar = node("i", "admin-flow-bar " + data[0]);
           bar.style.height = Math.max(data[1] ? 3 : 0, data[1] / max * 100) + "%";
-          bar.title = data[0].replace("-", " ") + ": " + fmt(data[1]);
-          bars.appendChild(bar);
+          slot.appendChild(bar);
+          if (data[1]) explain(slot, { flow: data[0].replace("-", "."), day: day.date, total: data[1] });
+          bars.appendChild(slot);
         });
       column.appendChild(bars);
       column.appendChild(node("span", "admin-flow-date", day.date.slice(5)));
       target.appendChild(column);
     });
+  }
+
+  // Who is behind the Economy tab's numbers (economy-players): asked for while the tab is open,
+  // and shown over whatever is pointed at, focused or tapped.
+  var tip = node("div", "admin-tip");
+  tip.id = "admin-tip";
+  tip.setAttribute("role", "tooltip");
+  tip.hidden = true;
+  document.body.appendChild(tip);
+  var tipOn = null;
+  var players = null;
+  var playersError = "";
+  var playersStale = true;
+  var playersAsked = 0;
+
+  function loadEconomyPlayers() {
+    if (!playersStale || el("view-economy").hidden || workspace.hidden) return;
+    var days = selectedDays;
+    var asked = ++playersAsked;
+    playersStale = false;
+    playersError = "";
+    if (players && players.historyDays !== days) players = null;
+    request("economy-players?days=" + days)
+      .then(function (data) { if (asked === playersAsked) players = data; })
+      .catch(function (error) {
+        if (asked !== playersAsked) return;
+        players = null;
+        playersError = "Couldn't load who: " + error.message;
+      })
+      .then(function () { if (tipOn && asked === playersAsked) showTip(tipOn); });
+  }
+
+  function explain(target, about) {
+    target.bskAbout = about;
+    target.tabIndex = 0;
+    target.classList.add("admin-explains");
+    target.setAttribute("aria-describedby", "admin-tip");
+    if (about.day) {
+      target.setAttribute("role", "img");
+      target.setAttribute("aria-label", about.day + ", " + flowName(about.flow) + ": " + fmt(about.total));
+    }
+    if (target.bskExplained) return;
+    target.bskExplained = true;
+    target.addEventListener("mouseenter", function () { showTip(target); });
+    target.addEventListener("focus", function () { showTip(target); });
+    target.addEventListener("click", function () { showTip(target); });
+    target.addEventListener("mouseleave", hideTip);
+    target.addEventListener("blur", hideTip);
+  }
+  function hideTip() {
+    tipOn = null;
+    tip.hidden = true;
+  }
+  document.addEventListener("keydown", function (event) { if (event.key === "Escape") hideTip(); });
+  // reaching something with Tab can scroll the page: what's focused keeps its tip while it's in sight
+  window.addEventListener("scroll", function () {
+    if (!tipOn) return;
+    if (document.activeElement !== tipOn) return hideTip();
+    var at = tipOn.getBoundingClientRect();
+    if (at.bottom > 0 && at.top < window.innerHeight) showTip(tipOn);
+    else tip.hidden = true;
+  }, { passive: true });
+
+  function tipLine(cls, label, amount) {
+    var line = node("div", cls);
+    line.appendChild(node("span", "", label));
+    if (amount != null) line.appendChild(node("strong", "", fmt(amount)));
+    return line;
+  }
+  function deathLine(death) {
+    return death.class + (death.level ? ", level " + death.level : "") +
+      (death.killer ? ", killed by " + death.killer : "") + (death.world ? " in " + death.world : "");
+  }
+  function showTip(target) {
+    var about = target.bskAbout;
+    tipOn = target;
+    clear(tip);
+    var when = about.day
+      ? new Date(about.day + "T00:00:00Z").toLocaleDateString([], { timeZone: "UTC", weekday: "short", month: "short", day: "numeric" }) + " (UTC)"
+      : "Last " + selectedDays + " days";
+    tip.appendChild(node("p", "admin-tip-when", when));
+    tip.appendChild(tipLine("admin-tip-head", about.source ? sourceLabel(about.source) : flowName(about.flow), about.total));
+
+    var flows = players && (about.day ? players.days[about.day] : players.window) || {};
+    var share = players && (about.source ? players.sources[about.source] : flows[about.flow]);
+    if (!players) {
+      tip.appendChild(node("p", "admin-tip-note", playersError || "Loading who…"));
+    } else if (!share) {
+      tip.appendChild(node("p", "admin-tip-note", about.total ? "No player records for this." : "Nothing recorded."));
+    } else {
+      var direction = (about.source || about.flow).split(".")[1];
+      share.top.forEach(function (player) {
+        var block = node("div", "admin-tip-player");
+        block.appendChild(tipLine("admin-tip-name", player.name, player.amount));
+        (player.sources || []).forEach(function (entry) {
+          var died = entry.source === "death" && player.deathCount;
+          block.appendChild(tipLine("admin-tip-source", sourceName(direction, entry.source) + (died > 1 ? " (" + died + ")" : ""), entry.amount));
+          if (died)
+            player.deaths.forEach(function (death) {
+              block.appendChild(tipLine("admin-tip-death", deathLine(death), player.deathCount > 1 ? death.fame : null));
+            });
+        });
+        if (player.moreSources) block.appendChild(node("div", "admin-tip-source", "and " + player.moreSources + " more"));
+        tip.appendChild(block);
+      });
+      if (share.players > share.top.length) {
+        var shown = share.top.reduce(function (sum, player) { return sum + player.amount; }, 0);
+        var more = share.players - share.top.length;
+        tip.appendChild(tipLine("admin-tip-rest", more + (more === 1 ? " other player" : " other players"), share.total - shown));
+      }
+    }
+
+    // beside the target when there's room, else over or under it; always on the screen
+    tip.hidden = false;
+    var at = target.getBoundingClientRect();
+    var width = tip.offsetWidth, height = tip.offsetHeight, gap = 10;
+    var screenWidth = document.documentElement.clientWidth, screenHeight = window.innerHeight;
+    var left, top;
+    if (at.right + gap + width <= screenWidth - 8) {
+      left = at.right + gap;
+      top = at.top;
+    } else if (at.left - gap - width >= 8) {
+      left = at.left - gap - width;
+      top = at.top;
+    } else {
+      left = at.left;
+      top = at.bottom + gap + height <= screenHeight - 8 ? at.bottom + gap : at.top - gap - height;
+    }
+    tip.style.left = Math.max(8, Math.min(left, screenWidth - width - 8)) + "px";
+    tip.style.top = Math.max(8, Math.min(top, screenHeight - height - 8)) + "px";
   }
 
   el("player-search").addEventListener("submit", function (event) {
@@ -465,7 +651,7 @@
     clear(target);
     sources.forEach(function (entry) {
       var item = node("div", "admin-source");
-      item.appendChild(node("span", "admin-source-label", entry.source.split(".").join(" · ")));
+      item.appendChild(node("span", "admin-source-label", sourceLabel(entry.source)));
       item.appendChild(node("strong", "", fmt(entry.amount)));
       target.appendChild(item);
     });

@@ -484,6 +484,7 @@ namespace Shared.database
                 Killer = killer,
                 FirstBorn = firstBorn,
                 HardMode = character.HardMode,
+                World = world,
                 DeathTime = DateTime.UtcNow
             };
             fill?.Invoke(death);
@@ -494,7 +495,7 @@ namespace Shared.database
             _db.SetRemoveAsync("alive." + acc.AccountId, idBuff, CommandFlags.FireAndForget);
             _db.ListLeftPushAsync("dead." + acc.AccountId, idBuff, When.Always, CommandFlags.FireAndForget);
 
-            UpdateFame(acc, finalFame);
+            UpdateFame(acc, finalFame, source: AdminAnalytics.DeathSource);
 
             var guild = new DbGuild(acc);
 

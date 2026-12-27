@@ -133,8 +133,15 @@ Release 2.7.10: White Winter's double white bags and Necromantic Relics, the For
 - Not changed: the First White Star and the Blademaster's Asura, which still have the large sideways swing, and the other stock 16 by 16 skins.
 - Client only; nobody is disconnected. No Redis data touched, nothing for the owner to do.
 
+### Who earned and spent, on the staff dashboard
+- What and why: asked for by the owner. Pointing at a bar, a total or a source on the Economy tab shows the top players behind it and what each earned or spent it on; for deaths, the character, its killer and the world. Sources are in plain words ("Forging at the Divine Forge", not "Doomedeconomy").
+- `GET admin-dashboard/economy-players` (`AdminDashboardController.cs`), `AdminAnalytics.ReadEconomyByAccount` and the new `EconomyBreakdown.cs`; `website/admin.js`, `admin.html`, `style.css`. It reads the per-account records already kept, so it covers the last 90 days from the start.
+- The big "Other" was the fame deaths pay out, logged without a source: it's `death` now, and what was logged before is read as that. Slain Empowered bosses in the Arena count as the Arena's.
+- Account server, world server and website; nobody is disconnected. Until the account server has it, the page says it couldn't load who. Redis: nothing to migrate; deaths' records gain a `world` field, so older deaths show no world. Nothing for the owner to do.
+
 ## Checks
 
+- Who earned and spent: all 1,060 server tests, with a new one for the breakdown and for deaths logged before. On an account server of its own with made-up activity: the hover on bars, totals and sources, a phone-sized page over 90 days, refused without an admin's session; 0.5 s for 90 days with 3,000 accounts.
 - Revived characters on the Legends: all 1,059 server tests, with new ones for a revival clearing every board and Recent Deaths, a refused one leaving them, others' entries staying, a second death listed again, and those revived before; the account server and the wiki built. Not clicked through in the staff dashboard.
 - Metal Golems: all server tests, with a new one that no monster on `DoomedRuntime` reproduces itself (it named the Metal Golem, and only it, before the fix). Not watched in the game.
 - White Winter: all 1,054 server tests, with new ones for the event's dates and line and for what each kind of drop is multiplied by (white bags, the Crucible's, potions, the relic); the wiki built and its three notes read. No kills counted in the game: the roll itself hasn't changed, only the rate it's given.

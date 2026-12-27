@@ -144,6 +144,89 @@ namespace App.Controllers
             });
         }
 
+        // Who is behind the Economy tab's numbers: the players who earned and spent most, a day at a
+        // time and over the window, with what on. Apart from the overview, as it reads every
+        // account's records: the page asks for it when the Economy tab is open.
+        [HttpGet("economy-players")]
+        public IActionResult EconomyPlayers([FromQuery] int days = 7)
+        {
+            NoStore();
+            if (CurrentAdmin() == null)
+                return Unauthorized(new { error = "Admin sign-in required." });
+
+            days = days == 30 || days == 90 ? days : 7;
+            var db = _core.Database.Conn;
+            var today = DateTime.UtcNow.Date;
+            var start = today.AddDays(-days + 1);
+            var entries = AdminAnalytics.ReadEconomyByAccount(db, start, today, AdminAnalytics.AdminAccounts(db));
+
+            var names = new Dictionary<int, string>();
+            string Name(int id) => names.TryGetValue(id, out var name) ? name
+                : names[id] = _core.Database.ResolveIgn(id) ?? $"Account {id}";
+            var deaths = new Dictionary<int, List<DeathNote>>();
+            List<DeathNote> Deaths(int id) => deaths.TryGetValue(id, out var list) ? list
+                : deaths[id] = DeathsSince(id, start);
+
+            // one day's deaths, or the whole window's
+            object Flows(IEnumerable<EconomyEntry> of, DateTime? day) => EconomyBreakdown.ByFlow(of, 5, 4).ToDictionary(flow => flow.Key, flow => new
+            {
+                total = flow.Value.Total,
+                players = flow.Value.Players,
+                top = flow.Value.Top.Select(player =>
+                {
+                    var died = flow.Key == "fame.earned" && player.Sources.Any(source => source.Source == AdminAnalytics.DeathSource)
+                        ? Deaths(player.AccountId).Where(death => day == null || death.At.Date == day).OrderByDescending(death => death.Fame).ToArray()
+                        : Array.Empty<DeathNote>();
+                    return new
+                    {
+                        name = Name(player.AccountId),
+                        amount = player.Amount,
+                        sources = player.Sources.Select(source => new { source = source.Source, amount = source.Amount }),
+                        moreSources = player.MoreSources,
+                        deathCount = died.Length,
+                        deaths = died.Take(2).Select(death => new { @class = death.Class, level = death.Level, fame = death.Fame, killer = death.Killer, world = death.World })
+                    };
+                }).ToArray()
+            });
+
+            return Ok(new
+            {
+                historyDays = days,
+                window = Flows(entries, null),
+                days = entries.GroupBy(entry => entry.Day).ToDictionary(
+                    group => group.Key.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture), group => Flows(group, group.Key)),
+                sources = EconomyBreakdown.BySource(entries, 8).ToDictionary(source => source.Key, source => new
+                {
+                    total = source.Value.Total,
+                    players = source.Value.Players,
+                    top = source.Value.Top.Select(player => new { name = Name(player.AccountId), amount = player.Amount })
+                })
+            });
+        }
+
+        private sealed record DeathNote(DateTime At, string Class, int Level, int Fame, string Killer, string World);
+
+        // An account's deaths since a day, from its graveyard (newest first).
+        private List<DeathNote> DeathsSince(int accountId, DateTime start)
+        {
+            var notes = new List<DeathNote>();
+            var account = _core.Database.GetAccount(accountId);
+            if (account == null)
+                return notes;
+            foreach (var charId in _core.Database.GetDeadCharacters(account))
+            {
+                var death = new DbDeath(account, charId);
+                if (death.IsNull)
+                    continue;
+                var at = death.DeathTime.ToUniversalTime();
+                if (at < start)
+                    break;
+                var className = _core.Resources.GameData.ObjectDescs.TryGetValue(death.ObjectType, out var desc) ? desc.IdName : "Character";
+                notes.Add(new DeathNote(at, className, death.Level, death.TotalFame, death.Killer, death.World));
+            }
+            return notes;
+        }
+
         [HttpGet("player")]
         public IActionResult Player([FromQuery] string name)
         {
