@@ -57,6 +57,57 @@ namespace Tests
         }
 
         [Fact]
+        public void StaffGiveTiersAndXpAsTheyAre()
+        {
+            // late in the season, far behind the pace: what's earned gets Momentum, a gift doesn't
+            var now = Launch.AddDays(25);
+            var book = Book(now);
+            var cost = book.XpPerTier;
+            Assert.True(book.Momentum(now));
+            Assert.Equal(300, book.Give(0, 300).Gained);
+
+            // a tier keeps how far into one the player is
+            var g = book.Give(2, 0);
+            Assert.Equal((2 * cost, 0, 2, false), (g.Gained, g.TierBefore, g.TierAfter, g.Momentum));
+            Assert.Equal(300, book.XpIntoTier);
+
+            // tiers stop at the last, XP goes on towards caches
+            Assert.Equal(book.Data.Tiers, book.Give(book.Data.Tiers, 0).TierAfter);
+            Assert.Equal(0, book.CachesReady);
+            Assert.Equal(0, book.Give(5, 0).Gained);
+            Assert.Equal(book.Data.BonusXp, book.Give(5, book.Data.BonusXp).Gained);
+            Assert.Equal(1, book.CachesReady);
+            Assert.Equal(0, book.Give(-1, 0).Gained);
+            // none without a season
+            Assert.Equal(0, new PassBook(Data, new PassState()).Give(1, 1).Gained);
+        }
+
+        [Fact]
+        public void StandingIsWorkedOutWithoutChangingThePass()
+        {
+            var book = Book(Launch);
+            book.Give(4, 100);
+            book.MarkGilded();
+            book.Claim(0);
+            var json = book.State.ToJson();
+
+            var standing = PassStanding.Of(Data, json, Launch);
+            Assert.Equal((4, 100, book.XpPerTier, true), (standing.Tier, standing.XpIntoTier, standing.XpForTier, standing.Gilded));
+            Assert.Equal((book.ReadyCount, 0), (standing.TiersReady, standing.CachesReady));
+            Assert.Equal(new[] { "Frostfall" }, standing.GildedSeasons);
+            // with a gift that waits
+            Assert.Equal((7, 150), (PassStanding.Of(Data, json, Launch, 3, 50).Tier, PassStanding.Of(Data, json, Launch, 3, 50).XpIntoTier));
+
+            // in the next season it starts afresh; that it was Gilded before is still known
+            var next = PassStanding.Of(Data, json, new DateTime(2027, 1, 10, 0, 0, 0, DateTimeKind.Utc));
+            Assert.Equal(("Emberwake", 0, false), (next.Season.Name, next.Tier, next.Gilded));
+            Assert.Equal(new[] { "Frostfall" }, next.GildedSeasons);
+            // nothing saved yet, and before the first season
+            Assert.Equal(0, PassStanding.Of(Data, null, Launch).Tier);
+            Assert.Null(PassStanding.Of(Data, json, Launch.AddYears(-1)));
+        }
+
+        [Fact]
         public void SeasonsRunByDateThenRotateMonthly()
         {
             var data = Data;

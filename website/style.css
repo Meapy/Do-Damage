@@ -1243,11 +1243,11 @@ body.gold-celebrating { overflow: hidden; }
 .admin-intro, .admin-subtitle { max-width: 46em; color: var(--text-dim); }
 .admin-login-form { display: grid; gap: 14px; margin-top: 28px; }
 .admin-login-form label, .admin-range { display: grid; gap: 6px; color: var(--text-dim); font-size: .82rem; font-weight: 600; }
-.admin-login-form input, .admin-find input, .admin-find select, .admin-range select {
+.admin-login-form input, .admin-find input, .admin-find select, .admin-pass-give input, .admin-pass-give select, .admin-range select {
   min-width: 0; padding: 12px 13px; background: var(--bg-deep); border: 1px solid var(--line-hi); border-radius: 2px;
   color: var(--text); font: 500 .95rem var(--body); outline: none;
 }
-.admin-login-form input:focus, .admin-find input:focus, .admin-find select:focus, .admin-range select:focus { border-color: var(--gold); box-shadow: 0 0 0 2px rgba(255, 198, 92, .12); }
+.admin-login-form input:focus, .admin-find input:focus, .admin-find select:focus, .admin-pass-give input:focus, .admin-pass-give select:focus, .admin-range select:focus { border-color: var(--gold); box-shadow: 0 0 0 2px rgba(255, 198, 92, .12); }
 .admin-login-form .btn { justify-self: start; margin-top: 5px; }
 .admin-fine, .admin-footnote { color: var(--text-muted); font-size: .78rem; line-height: 1.65; }
 .admin-error { min-height: 1.3em; margin: 0; color: #ff8fa0; font-size: .84rem; }
@@ -1393,6 +1393,18 @@ body.gold-celebrating { overflow: hidden; }
 .admin-named em.bad { border-color: rgba(255, 61, 90, .38); color: #ff8fa0; }
 .admin-on, .admin-put { color: var(--good); font-weight: 600; }
 .admin-took { color: var(--ember-hi); font-weight: 600; }
+.admin-pass { margin: 12px 0; }
+.admin-pass-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; color: var(--text-dim); font-size: .84rem; }
+.admin-pass-line strong { color: var(--text); font-size: 1.15rem; }
+.admin-pass-bar { height: 8px; margin: 10px 0 12px; border: 1px solid var(--line-hi); background: var(--bg-deep); }
+.admin-pass-bar i { display: block; height: 100%; background: var(--gold); }
+.admin-pass-waiting { margin: 10px 0 0; color: var(--gold); font-size: .84rem; }
+.admin-pass-give { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 16px 0 10px; font-size: .84rem; font-weight: 600; color: var(--text-dim); }
+.admin-pass-give input { width: 130px; padding: 9px 12px; font-size: .88rem; }
+.admin-pass-give select { padding: 9px 28px 9px 10px; font-size: .82rem; }
+.admin-pass-give .btn { padding: .7em 1.1em; font-size: .8rem; }
+.admin-status.gilded { border-color: var(--gold); color: var(--gold); }
+.admin-status.plain { border-color: var(--line-hi); color: var(--text-muted); }
 .admin-pages { display: flex; justify-content: flex-end; gap: 8px; margin-top: 12px; }
 .admin-pages .btn { padding: .6em 1em; font-size: .8rem; }
 .admin-pages .btn:disabled { opacity: .4; cursor: default; }

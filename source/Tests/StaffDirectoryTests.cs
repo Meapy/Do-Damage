@@ -110,6 +110,46 @@ namespace Tests
         }
 
         [Fact]
+        public void PlayersShowTheirPass()
+        {
+            var data = Shared.pass.PassData.Load(System.IO.Path.Combine(AppContext.BaseDirectory, "resources", "data", "pass.json"));
+            var season = data.At(DateTime.UtcNow);
+            var cost = data.TierCost(season.Def);
+            string Pass(string key, int xp, bool gilded) =>
+                new Shared.pass.PassState { Season = key, RescaledFor = key, FilledFor = key, Xp = xp, Gilded = gilded }.ToJson();
+            Account(1, "Ann", 1);
+            Account(2, "Bob");
+            Account(3, "Cat");
+            Account(4, "Guest4", flags: "guest");
+            _db.HashSet("account.1", "pass", Pass(season.Key, 3 * cost + 5, true));
+            // Gilded in a season that has ended: not now
+            _db.HashSet("account.2", "pass", Pass("longago", 9 * cost, true));
+            _db.HashSet("account.4", "pass", Pass(season.Key, cost, true));
+            Guild(1, "Knights", 1);
+
+            var accounts = StaffDirectory.Accounts(_db, data);
+            Assert.Equal(new[] { (3, true), (0, false), (0, false), (0, false) }, accounts.Select(account => (account.PassTier, account.Gilded)));
+            Assert.Equal("Ann", StaffDirectory.Search(accounts, null, "gilded", null, false, 1, null).Page.Single().Name);
+            Assert.Equal("Ann", StaffDirectory.Search(accounts, null, null, "pass", false, 1, null).Page[0].Name);
+            Assert.Equal(3, StaffDirectory.Guild(_db, 1, data).Members.Single().PassTier);
+        }
+
+        [Fact]
+        public void PassGiftsWaitAndAreTakenOnce()
+        {
+            Assert.Equal((0, 0), Shared.pass.PassGifts.Take(_db, 7));
+            Shared.pass.PassGifts.Add(_db, 7, 2, 0);
+            Shared.pass.PassGifts.Add(_db, 7, 0, 150);
+            Shared.pass.PassGifts.Add(_db, 7, 1, 50);
+            Assert.True(Shared.pass.PassGifts.AnyAsync(_db, 7).Result);
+            Assert.False(Shared.pass.PassGifts.AnyAsync(_db, 8).Result);
+            Assert.Equal((3, 200), Shared.pass.PassGifts.Waiting(_db, 7));
+            Assert.Equal((3, 200), Shared.pass.PassGifts.Take(_db, 7));
+            Assert.Equal((0, 0), Shared.pass.PassGifts.Take(_db, 7));
+            Assert.Throws<ArgumentOutOfRangeException>(() => Shared.pass.PassGifts.Add(_db, 7, 0, -5));
+        }
+
+        [Fact]
         public void PlayersComeAPageAtATime()
         {
             for (var id = 1; id <= StaffDirectory.PageSize + 3; id++)

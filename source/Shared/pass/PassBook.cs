@@ -220,6 +220,21 @@ namespace Shared.pass
             return new PassGain(gained, before, Tier, momentum);
         }
 
+        // What staff give (PassGifts), exactly that much: no Momentum. Tiers keep how far into one
+        // the player is, and stop at the last; XP goes on past it, towards caches.
+        public PassGain Give(int tiers, int xp)
+        {
+            var before = Tier;
+            var had = State.Xp;
+            if (!Active || tiers < 0 || xp < 0)
+                return new PassGain(0, before, before, false);
+            long to = had, top = (long)Data.Tiers * XpPerTier;
+            if (to < top)
+                to = Math.Min(top, to + (long)tiers * XpPerTier);
+            State.Xp = (int)Math.Min(to + xp, int.MaxValue / 2);
+            return new PassGain(State.Xp - had, before, Tier, false);
+        }
+
         // The XP each thing is worth, before Momentum.
         public int QuestXp(QuestPeriod p) => p switch { QuestPeriod.Daily => Data.Xp.QuestDaily, QuestPeriod.Weekly => Data.Xp.QuestWeekly, _ => Data.Xp.QuestMonthly };
         public int BonusXpOf(QuestPeriod p) => p switch { QuestPeriod.Daily => Data.Xp.BonusDaily, QuestPeriod.Weekly => Data.Xp.BonusWeekly, _ => Data.Xp.BonusMonthly };

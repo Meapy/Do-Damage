@@ -34,6 +34,7 @@ namespace WorldServer.core
         public MarketSweeper MarketSweeper { get; private set; }
         public core.market.Marketplace Marketplace { get; private set; }
         public GoldNews GoldNews { get; private set; }
+        public pass.PassGiftNews PassGiftNews { get; private set; }
         public ConnectionManager ConnectionManager { get; private set; }
         public ConnectionListener ConnectionListener { get; private set; }
         public ChatManager ChatManager { get; private set; }
@@ -82,6 +83,7 @@ namespace WorldServer.core
             Configuration.serverInfo.helloKey = true;
             Marketplace = new core.market.Marketplace(this);
             GoldNews = new GoldNews(this);
+            PassGiftNews = new pass.PassGiftNews(this);
             MarketSweeper = new MarketSweeper(Marketplace);
             ConnectionManager = new ConnectionManager(this);
             ConnectionListener = new ConnectionListener(this);
@@ -142,6 +144,7 @@ namespace WorldServer.core
             ChatManager.Initialize();
             Marketplace.Init();
             GoldNews.Init();
+            PassGiftNews.Init();
             core.worlds.impl.crucible.CrucibleAccess.Listen(this);
             WeeklyStats.Start(Database.Conn);
             // the Arena season this server plays has begun, if it hadn't (its leaderboard's dates);

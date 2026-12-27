@@ -604,10 +604,12 @@
   function named(href, entry) {
     var cell = node("span", "admin-named");
     cell.appendChild(link(href, entry.name));
+    if (entry.gilded) cell.appendChild(node("em", "", "Gilded"));
     if (entry.admin) cell.appendChild(node("em", "", "Admin"));
     if (entry.banned) cell.appendChild(node("em", "bad", "Banned"));
     return cell;
   }
+  function passTier(entry) { return entry.passTier ? "Tier " + entry.passTier : "—"; }
   function fameOrNone(value) { return value == null ? "—" : fmt(value); }
 
   // A table sorted by its headings. columns: [heading, sort key or "", what a cell shows, what it's
@@ -712,6 +714,7 @@
     ["Rank", "rankOrder", function (m) { return m.rank; }],
     ["Last seen", "lastSeen", seen, lastSeenOrder],
     ["Living fame", "living", function (m) { return fameOrNone(m.living); }],
+    ["Realm Pass", "passXp", passTier],
     ["Given to guild", "guildFame", function (m) { return fmt(m.guildFame); }],
     ["Earned", "earned", function (m) { return m.admin ? "—" : fmt(m.earned); }],
     ["Spent", "spent", function (m) { return m.admin ? "—" : fmt(m.spent); }],
@@ -822,6 +825,7 @@
     ["Guild", "", function (p) { return p.guildId ? link("#guild/" + p.guildId, p.guild || "Guild " + p.guildId) : "—"; }],
     ["Last seen", "seen", seen],
     ["Living fame", "living", function (p) { return fameOrNone(p.living); }],
+    ["Realm Pass", "pass", passTier],
     ["Fame", "fame", function (p) { return fmt(p.fame); }],
     ["Gold", "gold", function (p) { return fmt(p.gold); }],
     ["Joined", "joined", function (p) { return date(p.joined); }]
@@ -885,6 +889,84 @@
     });
   });
 
+  // The player's Realm Pass, and giving them tiers or XP
+  var passOf = null;
+  function amount(tiers, xp) {
+    var parts = [];
+    if (tiers) parts.push(fmt(tiers) + (tiers === 1 ? " tier" : " tiers"));
+    if (xp) parts.push(fmt(xp) + " XP");
+    return parts.join(" and ");
+  }
+  function renderPass(account, pass) {
+    if (!passOf || passOf.id !== account.id) el("pass-amount").value = "";
+    passOf = { id: account.id, name: account.name };
+    el("pass-error").hidden = true;
+    el("pass-success").hidden = true;
+    el("pass-body").hidden = !pass;
+    el("pass-none").hidden = !!pass;
+    el("pass-gilded").hidden = !pass;
+    setText("pass-season", pass ? pass.season + ", until " + date(pass.endsAt) : "This season");
+    if (!pass) {
+      setText("pass-none", account.guest ? "A guest has no Realm Pass." : "There's no season running.");
+      return;
+    }
+    var badge = el("pass-gilded");
+    badge.textContent = pass.gilded ? "Gilded" : "Not Gilded";
+    badge.className = "admin-status " + (pass.gilded ? "gilded" : "plain");
+    var last = pass.tier >= pass.tiers;
+    setText("pass-tier", "Tier " + pass.tier + " of " + pass.tiers);
+    setText("pass-xp", fmt(pass.xpIntoTier) + " of " + fmt(pass.xpForTier) + " XP to " + (last ? "the next Wayfarer's Cache" : "tier " + (pass.tier + 1)) +
+      " · " + fmt(pass.xp) + " in all · " + fmt(pass.xpPerTier) + " a tier");
+    el("pass-bar").style.width = Math.min(100, pass.tiers ? 100 * pass.xp / (pass.tiers * pass.xpPerTier) : 0) + "%";
+    var ready = [];
+    if (pass.tiersReady) ready.push(fmt(pass.tiersReady) + (pass.tiersReady === 1 ? " tier" : " tiers"));
+    if (pass.cachesReady) ready.push(fmt(pass.cachesReady) + (pass.cachesReady === 1 ? " cache" : " caches"));
+    setText("pass-ready", ready.length ? "Not claimed yet: " + ready.join(" and ") : "Nothing waits to be claimed");
+    setText("pass-past", pass.gildedSeasons.length ? "Seasons Gilded: " + pass.gildedSeasons.join(", ") : "Never had a Gilded pass");
+    el("pass-waiting").hidden = !pass.waiting;
+    if (pass.waiting) setText("pass-waiting", amount(pass.waiting.tiers, pass.waiting.xp) + " given and waiting until they next play: they'll be on tier " + pass.waiting.tier + ".");
+  }
+  el("pass-give").addEventListener("submit", function (event) {
+    event.preventDefault();
+    var button = el("pass-send");
+    if (!passOf || button.disabled) return;
+    var to = passOf, kind = el("pass-kind").value, n = Number(el("pass-amount").value);
+    var what = kind === "tiers" ? amount(n, 0) : amount(0, n);
+    el("pass-error").hidden = true;
+    el("pass-success").hidden = true;
+    if (!(n > 0 && n % 1 === 0)) {
+      el("pass-error").textContent = "Enter a whole number, 1 or more.";
+      el("pass-error").hidden = false;
+      return;
+    }
+    if (!window.confirm("Give " + to.name + " " + what + " on the Realm Pass? It can't be taken back.")) return;
+    button.disabled = true;
+    var given = false;
+    var body = new URLSearchParams({ accountId: String(to.id) });
+    body.set(kind, String(n));
+    request("pass", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: body })
+      .then(function () {
+        given = true;
+        // the world server puts it on the pass of somebody in the game: give it a moment
+        return new Promise(function (done) { setTimeout(done, 700); });
+      })
+      .then(function () { return request("player?id=" + to.id); })
+      .then(function (data) {
+        if (route.view !== "player" || route.id !== to.id) return;
+        renderPlayer(data);
+        el("pass-amount").value = "";
+        el("pass-success").textContent = what + (data.pass && data.pass.waiting ? " given: it waits until they next play." : " given.");
+        el("pass-success").hidden = false;
+      })
+      .catch(function (error) {
+        if (/session ended|sign-in required/i.test(error.message)) return failSession(error.message);
+        if (route.view !== "player" || route.id !== to.id) return;
+        el("pass-error").textContent = given ? what + " given, but the player's page couldn't be refreshed: " + error.message : error.message;
+        el("pass-error").hidden = false;
+      })
+      .then(function () { button.disabled = false; });
+  });
+
   function renderPlayer(data) {
     var account = data.account;
     el("player-result").hidden = false;
@@ -917,6 +999,7 @@
       cards.appendChild(card);
     });
 
+    renderPass(account, data.pass);
     renderSources("player-economy", data.economy.sources || [], "No tracked currency activity for this player in the last 30 days.");
     renderItemSpending("player-item-spending", data.economy.itemSpending);
     renderRanks("player-dungeons", data.popularDungeons, "clears", " clears");

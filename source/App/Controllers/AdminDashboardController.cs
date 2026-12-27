@@ -6,6 +6,9 @@ using Shared.database;
 using Shared.database.account;
 using Shared.database.character;
 using Shared.database.guild;
+using Shared.isc;
+using Shared.isc.data;
+using Shared.pass;
 using Shared.database.leaderboard;
 using Shared.quests;
 using Shared.utils;
@@ -272,7 +275,7 @@ namespace App.Controllers
             if (CurrentAdmin() == null)
                 return Unauthorized(new { error = "Admin sign-in required." });
             var db = _core.Database.Conn;
-            var guild = StaffDirectory.Guild(db, id);
+            var guild = StaffDirectory.Guild(db, id, _core.Pass);
             if (guild == null)
                 return NotFound(new { error = "There's no such guild, or everyone has left it." });
 
@@ -314,6 +317,9 @@ namespace App.Controllers
                     online = member.Online,
                     lastSeen = member.LastSeen,
                     living = Living(living, member.Id),
+                    passTier = member.PassTier,
+                    passXp = member.PassXp,
+                    gilded = member.Gilded,
                     guildFame = member.GuildFame,
                     earned = fame.GetValueOrDefault((member.Id, "fame.earned")),
                     spent = fame.GetValueOrDefault((member.Id, "fame.spent")),
@@ -353,7 +359,7 @@ namespace App.Controllers
 
             var db = _core.Database.Conn;
             var living = LivingFame();
-            var (found, total, number) = StaffDirectory.Search(StaffDirectory.Accounts(db), q, show, sort, dir == "asc", page, living);
+            var (found, total, number) = StaffDirectory.Search(StaffDirectory.Accounts(db, _core.Pass), q, show, sort, dir == "asc", page, living);
             var guilds = found.Select(account => account.GuildId).Where(id => id > 0).Distinct()
                 .ToDictionary(id => id, id => (string)db.HashGet($"guild.{id}", "name"));
             return Ok(new
@@ -371,6 +377,8 @@ namespace App.Controllers
                     online = account.Online,
                     lastSeen = account.LastSeen,
                     living = Living(living, account.Id),
+                    passTier = account.PassTier,
+                    gilded = account.Gilded,
                     fame = account.Fame,
                     gold = account.Gold,
                     joined = account.Joined,
@@ -482,12 +490,74 @@ namespace App.Controllers
                     livingCharacters = alive.Length,
                     deadCharacters = dead.Length
                 },
+                pass = account.Guest ? null : PassOf(account, now),
                 characters = alive,
                 deadCharacters = dead,
                 economy = EconomyPeriod(db, 30, id, now, account.IsAdmin ? new[] { id } : null),
                 popularDungeons = DungeonPeriod(db, 30, id, now, null),
                 goldPurchases = purchases
             });
+        }
+
+        // How the account's Realm Pass stands; null when no season is running. Somebody in the game
+        // may be up to half a minute ahead: the world server saves it that often (PassTracker).
+        private object PassOf(DbAccount account, DateTime now)
+        {
+            var standing = PassStanding.Of(_core.Pass, account.Pass, now);
+            if (standing == null)
+                return null;
+            var (tiers, xp) = PassGifts.Waiting(_core.Database.Conn, account.AccountId);
+            var then = tiers > 0 || xp > 0 ? PassStanding.Of(_core.Pass, account.Pass, now, tiers, xp) : null;
+            return new
+            {
+                season = standing.Season.Name,
+                endsAt = standing.Season.EndsAt,
+                tier = standing.Tier,
+                tiers = standing.Tiers,
+                xp = standing.Xp,
+                xpPerTier = _core.Pass.TierCost(standing.Season.Def),
+                xpIntoTier = standing.XpIntoTier,
+                xpForTier = standing.XpForTier,
+                gilded = standing.Gilded,
+                tiersReady = standing.TiersReady,
+                cachesReady = standing.CachesReady,
+                gildedSeasons = standing.GildedSeasons,
+                // given by staff, and not on the pass until its player is in the game
+                waiting = then == null ? null : new { tiers, xp, tier = then.Tier }
+            };
+        }
+
+        // Gives an account Realm Pass tiers or XP. The world server puts them on the pass, as it alone
+        // writes one: at once for somebody in the game, else as they next come in (PassGifts).
+        [HttpPost("pass")]
+        public IActionResult GivePass([FromForm] int accountId, [FromForm] int tiers = 0, [FromForm] int xp = 0)
+        {
+            NoStore();
+            var admin = CurrentAdmin();
+            if (admin == null)
+                return Unauthorized(new { error = "Admin sign-in required." });
+            var account = accountId > 0 ? _core.Database.GetAccount(accountId) : null;
+            if (account == null || account.IsNull)
+                return NotFound(new { error = "That account no longer exists." });
+            if (account.Guest)
+                return Conflict(new { error = "A guest has no Realm Pass." });
+            var data = _core.Pass;
+            var db = _core.Database.Conn;
+            var (tiersWaiting, xpWaiting) = PassGifts.Waiting(db, accountId);
+            var standing = PassStanding.Of(data, account.Pass, DateTime.UtcNow, tiersWaiting, xpWaiting);
+            if (standing == null)
+                return Conflict(new { error = "There's no season running." });
+            // up to a whole pass at a time: more is a slip of the hand
+            var most = data.Tiers * data.TierCost(standing.Season.Def);
+            if (tiers < 0 || xp < 0 || tiers + (long)xp == 0 || tiers > data.Tiers || xp > most)
+                return BadRequest(new { error = $"Give 1 to {data.Tiers} tiers, or 1 to {most:N0} XP." });
+            if (tiers > 0 && standing.Tier >= data.Tiers)
+                return Conflict(new { error = $"They have every tier already. XP goes on, to a Wayfarer's Cache each {data.BonusXp:N0}." });
+
+            PassGifts.Add(db, accountId, tiers, xp);
+            _core.ISManager.Publish(Channel.Pass, new PassGiftMsg { AccountId = accountId });
+            _core.Logger.Info($"Realm Pass: <{admin.Name} {admin.AccountId}> gave <{account.Name} {accountId}> {tiers} tiers and {xp} XP on the dashboard");
+            return Ok(new { ok = true });
         }
 
         [HttpPost("revive")]

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
+using Shared.pass;
 using Shared.utils;
 using StackExchange.Redis;
 
@@ -11,6 +12,12 @@ namespace Shared.database
     public sealed record StaffAccount(int Id, string Name, int GuildId, int GuildRank, long GuildFame, long Fame, long Gold,
         DateTime? LastSeen, DateTime? Joined, bool Guest, bool Banned, bool Admin, bool Online)
     {
+        /// <summary>The Realm Pass in the season running now: the tier reached, the XP, and whether it's
+        /// Gilded. Nothing for a guest, who has none, or read without the pass's data.</summary>
+        public int PassTier { get; init; }
+        public int PassXp { get; init; }
+        public bool Gilded { get; init; }
+
         public bool PlayedSince(DateTime utc) => Online || LastSeen >= utc;
     }
 
@@ -25,18 +32,19 @@ namespace Shared.database
         private static readonly RedisValue[] AccountFields =
         {
             "name", "guildId", "guildRank", "guildFame", "fame", "credits", "lastSeen", "regTime",
-            "guest", "banned", "banLiftTime", "admin", "rank"
+            "guest", "banned", "banLiftTime", "admin", "rank", "pass"
         };
 
         private static readonly RedisValue[] GuildFields = { "name", "level", "fame", "totalFame", "board", "members" };
 
-        /// <summary>Every account.</summary>
-        public static List<StaffAccount> Accounts(IDatabase database) =>
-            Accounts(database, Enumerable.Range(1, Math.Max(0, (int)database.StringGet("nextAccId"))));
+        /// <summary>Every account, with how its Realm Pass stands when given the pass's data.</summary>
+        public static List<StaffAccount> Accounts(IDatabase database, PassData pass = null) =>
+            Accounts(database, Enumerable.Range(1, Math.Max(0, (int)database.StringGet("nextAccId"))), pass);
 
         /// <summary>These accounts, those there are.</summary>
-        public static List<StaffAccount> Accounts(IDatabase database, IEnumerable<int> ids)
+        public static List<StaffAccount> Accounts(IDatabase database, IEnumerable<int> ids, PassData pass = null)
         {
+            var now = DateTime.UtcNow;
             var accounts = new List<StaffAccount>();
             foreach (var some in ids.Where(id => id > 0).Distinct().Chunk(Batch))
             {
@@ -51,11 +59,18 @@ namespace Shared.database
                     if (f.All(value => value.IsNull))
                         continue;
                     var name = f[0].ToString();
+                    // an account that never played the pass has none to work out
+                    var standing = pass == null || f[13].IsNullOrEmpty || Flag(f[8]) ? null : PassStanding.Of(pass, f[13], now);
                     accounts.Add(new StaffAccount(id, string.IsNullOrWhiteSpace(name) ? $"Account {id}" : name,
                         (int)Number(f[1]), (int)Number(f[2]), Number(f[3]), Number(f[4]), Number(f[5]),
                         Number(f[6]) > 0 ? DateTimeOffset.FromUnixTimeSeconds(Number(f[6])).UtcDateTime : null,
                         Joined(f[7]), Flag(f[8]), Flag(f[9]) && StillBanned(Number(f[10])),
-                        AdminAnalytics.IsAdmin(f[11], f[12]), online.Result));
+                        AdminAnalytics.IsAdmin(f[11], f[12]), online.Result)
+                    {
+                        PassTier = standing?.Tier ?? 0,
+                        PassXp = standing?.Xp ?? 0,
+                        Gilded = standing?.Gilded == true
+                    });
                 }
             }
             return accounts;
@@ -73,8 +88,8 @@ namespace Shared.database
         }
 
         /// <summary>One guild, or null when there's none with that id or everybody has left it.</summary>
-        public static StaffGuild Guild(IDatabase database, int guildId) =>
-            Guilds(database, new[] { guildId }, members => Accounts(database, members)).FirstOrDefault();
+        public static StaffGuild Guild(IDatabase database, int guildId, PassData pass = null) =>
+            Guilds(database, new[] { guildId }, members => Accounts(database, members, pass)).FirstOrDefault();
 
         private static List<StaffGuild> Guilds(IDatabase database, IEnumerable<int> ids, Func<int[], IEnumerable<StaffAccount>> accounts)
         {
@@ -105,9 +120,9 @@ namespace Shared.database
 
         /// <summary>
         /// The accounts whose name has `query` in it, sorted, a page of them (from 1) and how many there
-        /// are. show: "online", "noguild", "banned", "admins", "guests", or anything else for everyone;
+        /// are. show: "online", "gilded", "noguild", "banned", "admins", "guests", or anything else for everyone;
         /// guests are left out of all but theirs. sort: "name", "living" (their living characters' fame, from
-        /// `living`), "fame", "gold", "joined", or anything else for last seen, where those online come first.
+        /// `living`), "pass" (its XP), "fame", "gold", "joined", or anything else for last seen, where those online come first.
         /// </summary>
         public static (StaffAccount[] Page, int Total, int Number) Search(IEnumerable<StaffAccount> accounts, string query, string show,
             string sort, bool ascending, int page, IReadOnlyDictionary<int, long> living)
@@ -118,6 +133,7 @@ namespace Shared.database
                 .Where(account => show switch
                 {
                     "online" => account.Online,
+                    "gilded" => account.Gilded,
                     "noguild" => account.GuildId <= 0,
                     "banned" => account.Banned,
                     "admins" => account.Admin,
@@ -130,6 +146,7 @@ namespace Shared.database
             {
                 "name" => By(account => account.Name, StringComparer.OrdinalIgnoreCase),
                 "living" => By(account => living != null && living.TryGetValue(account.Id, out var fame) ? fame : 0),
+                "pass" => By(account => account.PassXp),
                 "fame" => By(account => account.Fame),
                 "gold" => By(account => account.Gold),
                 "joined" => By(account => account.Joined ?? DateTime.MinValue),
