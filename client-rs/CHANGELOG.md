@@ -40,6 +40,9 @@ details). Add to a group's line when a change adds to it, rather than adding ano
 ### Key & Pet Storage
 - **The Ivory Wyvern Key goes in:** the storage now takes it like any other dungeon key, and the Mad God Mayhem Key too.
 
+### Nexus
+- **A full pond for new characters:** whenever a level 1 character comes to the Nexus, the XP ducks on the pond are back up to 100, even if some of the last ones are still swimming.
+
 ### Joining other players
 - **No more "Invalid Access Permissions":** trying to join a new player in the Sprite World or Elder Sprite World of their First Steps threw you out of the game. Those are theirs alone, and now you're told so when you ask, as they are when they call for help or invite their party. Any other place that can't take you, such as a realm just closing, leaves you where you are or in the Nexus and says why.
 

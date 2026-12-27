@@ -28,6 +28,9 @@ Release 2.7.10: the Elder Ice Tomb, the Elder Mad Lab, White Winter's extra whit
 ### Key & Pet Storage
 - **The Ivory Wyvern Key goes in:** the storage turned it away as if it weren't a key. It now goes in like any other, and so does the Mad God Mayhem Key, which had the same trouble.
 
+### Nexus
+- **A full pond for new characters:** new XP ducks only came once every last one of the hundred had been shot, so a new character could find a few stragglers and a long wait. Now, whenever a level 1 character comes to the Nexus, the pond is filled back up to 100 ducks at once. For everyone else they come as before.
+
 ### Joining other players
 - **No more "Invalid Access Permissions":** a new player's First Steps take them to a Sprite World and an Elder Sprite World of their own. Friends could still visit, be summoned, answer a call for help or follow their party there, and were thrown out of the game with that message. Now whoever asks is told at once that the dungeon is for one, the new player too when they call for help or invite their party. Any other place that can't take you, such as a realm just closing, leaves you where you are or in the Nexus and says why.
 
@@ -194,6 +197,11 @@ Release 2.7.10: the Elder Ice Tomb, the Elder Mad Lab, White Winter's extra whit
 - World server and website redeploy; nobody is disconnected. The client shows what the server sends. No Redis data changes: amounts are read when a reward is claimed, so earned but unclaimed ones, this week's goals included, pay the new amount. Nothing for the owner to do.
 - Left as they were: the daily login rewards, First Steps, the Realm Pass.
 
+### XP ducks for level 1 characters
+- What and why: asked for by the owner. A level 1 character entering the Nexus has the Support Bot replace the ducks that were shot, up to 100, on free tiles of the pond; the ones left stay. Every arrival at level 1 counts, not only a character's first. The check every five minutes, a new flock once all are gone, is unchanged.
+- `NexusGuide.cs` (`NewcomerArrived`, `SpawnGifts`), `NexusWorld.cs` (`AddToWorld`); the wiki's Nexus page, which also said ten minutes for five.
+- World server and website; nobody is disconnected. No Redis data. Nothing for the owner to do.
+
 ## Checks
 
 - The Elder Mad Lab: all 1,082 server tests, with new ones for the Elder lab's layouts, its way in, loot, Meltdown quarters, raised bosses and items; all client tests; the wiki and the website built and the lab's page read; `build_collection.py --check`. On a test server: the Meltdown's warnings and floods to Dr Terrible's fall (which showed the floor staying flooded after it, now fixed), both raised bosses, the raised Creation shorted out in a blue vat, the current between two turrets, and the fists' Overcharged. Not seen in the game: a punch leaping to a second enemy, and a whole run from the door with a group.
@@ -220,3 +228,4 @@ Release 2.7.10: the Elder Ice Tomb, the Elder Mad Lab, White Winter's extra whit
 - Realm Portals: all server tests; the wiki built. On an isolated stack with the bot, a Realm Portal in a Pirate Cave opened in the Nexus, in Realm 2 and in an ordinary realm each led to the Nexus's Realm 2, one in a dungeon opened in a second Realm 2 led back to that one, and a Portal of Cowardice to the realm it was opened in. Not tried: Realm 2 full or being built, which leads to the Nexus.
 - The 16 by 16 skins: only these sheets differ, and in `playersSkins16` only the blocks named; every frame looked at, and the dyed versions; all client tests, the server's skin and pass tests, the wiki built. On a test server with guest bots: the Pass's eleven standing with their effects (two at the edge of the view), and shooting before their last redraw; the set skins shooting, the Lost Golem mostly under the fight. The Armoire's ten were seen there before their last small changes. The First White Star and the Asura were filmed fighting there with their new strikes, the White Star partly behind what he fought.
 - Half the fame: the server's quest, community goal, First Steps, Hard Mode week and Hall of Champions tests; the wiki built and its Quests page read. Not opened in the game.
+- XP ducks for level 1 characters: all 1,086 server tests; the wiki built and its Nexus page read. On an isolated stack with the bot: with 58 of the 100 shot, a level 20 coming in left the other 42 as they were, and a level 1 coming in made them 100 again; the same from an empty pond.

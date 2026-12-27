@@ -191,6 +191,14 @@ namespace WorldServer.core.worlds.impl
             StaticLogger.Instance.Info($"{IdName}: {chests.Count} vault chests, {chests.Sum(c => c.Inventory.Count(i => i != null))} stored items");
         }
 
+        public override void AddToWorld(objects.Entity entity)
+        {
+            base.AddToWorld(entity);
+            // a new character finds the pond full of XP ducks, however many were shot before
+            if (entity is objects.Player { Level: 1 })
+                _guide?.NewcomerArrived();
+        }
+
         protected override void UpdateLogic(ref TickTime time)
         {
             HealByFountains(ref time);

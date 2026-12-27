@@ -70,6 +70,7 @@ gold. `/shop` opens the same shops from anywhere. See [Your vault and the shops]
 - **Don't idle.** Stand still in the Nexus for {{v:nexus_afk}} minutes and you're sent back to the
   character screen. Walking resets the clock.
 - **The deck heals you,** and so do the stone water basins at its corners.
-- **XP ducks:** every ten minutes the Support Bot lets a flock of ducks onto the pond. Shoot them
-  for experience.
+- **XP ducks:** a hundred ducks swim on the pond. Shoot them for experience. Once they're all gone,
+  the Support Bot lets a new flock out within five minutes, and whenever a level 1 character comes to
+  the Nexus it fills the pond back up at once.
 - **Shared vault chests:** four chests north of the pond that anyone can put items in or take from.

@@ -188,6 +188,8 @@ logs the server's ping and the gaps between NewTicks. Its flags:
   rather than what you `/spawn`, and it has the most health of anything there. Every class gets
   `ServerPlayerShoot`s, so their count at the end doesn't show a power's own shots: to see one
   fire, put a temporary `Console.WriteLine` in it and read `build/iso<N>/ws/ws.out`.
+  The Nexus's XP ducks it doesn't hit: `/smite 13 999999` from the spawn kills the nearer ones,
+  and `/smite 60 1` counts those alive without killing any (about five others count too).
 - `--enter "Wine Cellar Portal;;Oryx's Sanctuary Portal"`: take the first portal with each id,
   once each (with `/tq` and `/smite` it walks the Oryx chain).
 - `--vault "put <inv> <chest>;take <chest> <inv>;hardput <inv> <chest>;hardtake <chest> <inv>;movechest <number from 0> <1 Hard Mode, 0 garden>;swap <inv> <inv>;use <inv>;upgrade;buychest [gold];goto x y;wait <s>"`: vault

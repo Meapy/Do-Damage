@@ -760,6 +760,10 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
 
 ## Changes from upstream
 
+- **XP ducks for level 1 characters** (2026-12-27, 2.7.10; `NexusGuide.NewcomerArrived`,
+  `NexusWorld.AddToWorld`): each time a level 1 character enters the Nexus, the pond is filled back up
+  to 100 ducks at once, the ones left staying. For anyone else a new flock still waits for the
+  five-minute check that finds every duck shot.
 - **The Elder Mad Lab, its two bosses' Necromantic revival and their items** (2026-12-27, 2.7.10;
   `tools/make_elder.py`, `tools/elder/lab.py`, `BehaviorDb.Lab.cs`, `logic/behaviors/LabFights.cs`,
   `MadLabWorld.cs`, `MadLabLayout.cs`): both labs are one builder, `LabBehaviours(db, elder)`, and one
