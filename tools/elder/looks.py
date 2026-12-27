@@ -42,6 +42,8 @@ LIGHTS = {**{k: "light" for k in (1, 2, 3, 4, 9)}, **{k: "gilded" for k in (5, 6
 VOID_ALTS = {**{k: "void_still" for k in (*range(1, 11), *range(18, 30))}, **{k: "dark" for k in range(11, 18)}}
 SHADES = {k: "dark" for k in (1, 6, 7, 8, 9, 10, 11)}
 FADING = {k: "skuld_fading" for k in range(5, 10)}
+# whose remains, lying on their side, need a picture without what stands about it (water turned upright)
+FALLEN = {"Elder Thessal the Mermaid Goddess": "thessal_fallen"}
 RAISABLE = {
     "Elder Dreadstump the Pirate King": ("dreadstump", {}),
     "Elder Arachna the Spider Queen": ("arachna", {}),
@@ -117,6 +119,14 @@ def bosses():
     return out
 
 
+def fallen(name):
+    """What a boss's remains look like: its first pose as FALLEN paints it, or the boss itself."""
+    look, alts = bosses()[name]
+    if name in FALLEN:
+        return ("fallen", look[1], look[2], FALLEN[name], 0)
+    return alts[1] if "Archmage" in name else look
+
+
 def grown(own):
     """How many of the screen's pixels one of a boss's own was across, and is now."""
     return own if own > 13 else max(min(own * 1.12, 14), 6.5)
@@ -141,7 +151,7 @@ def paint(job):
         cols = im.width // w
         own = im.crop((index % cols * w, index // cols * h, index % cols * w + w, index // cols * h + h))
     frames = []
-    for p, src in enumerate(lift.poses(own) if kind == "walk" else [own]):
+    for p, src in enumerate(lift.poses(own) if kind == "walk" else lift.poses(own)[:1] if kind == "fallen" else [own]):
         f = lift.Frame(src, p, dead, alt, who == "dark", salt=crc32(who.encode()) % 9973)
         getattr(painters, who)(f)
         if dead and who not in ("dark", "void_still", "light", "skuld_fading"):
@@ -157,7 +167,7 @@ def cells():
     def place(look, dead):
         if look is HIDDEN or (look, dead) in where:
             return
-        sheet = "states" if look[0] == "still" else "raised" if dead else "living"
+        sheet = "states" if look[0] in ("still", "fallen") else "raised" if dead else "living"
         where[look, dead] = (sheet, len(order[sheet]))
         order[sheet].append((look, dead))
     for dead in (False, True):
@@ -167,6 +177,8 @@ def cells():
             place(look, dead)
             for k in sorted(alts):
                 place(alts[k], dead)
+    for name in FALLEN:         # last, so no other changes its place
+        place(fallen(name), False)
     return where, order
 
 
@@ -235,7 +247,7 @@ def wanted():
         out[name] = (look, alts, False, name in RESTLESS)
         if name in RAISABLE:
             out["Empowered " + name] = (look, alts, True, name in RESTLESS)
-            out[name + " Remains"] = (alts[1] if "Archmage" in name else look, {}, False, False)
+            out[name + " Remains"] = (fallen(name), {}, False, False)
     return out
 
 

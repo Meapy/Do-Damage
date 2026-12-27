@@ -181,6 +181,20 @@ class Frame:
             return None
         return OX + 2 * sum(x for x, _ in q) / len(q) + 1, OY + 2 * sum(y for _, y in q) / len(q) + 1
 
+    def true(self, *hexes):
+        """Keeps these pale colours their own in the shading, which can turn them lurid (a pale green neon)."""
+        if self.dead:
+            return
+        for h in hexes:
+            c = rgb(h)
+            for x, y in self.pts(h, tol=0):
+                cx, cy = self.at(x, y)
+                for i, j in ((0, 0), (1, 0), (0, 1), (1, 1)):
+                    p = self.body.getpixel((cx + i, cy + j))
+                    if p[3] and p[1] >= p[0] and lum(p) > lum(c) * .6:
+                        k = lum(p) / lum(c)
+                        self.body.putpixel((cx + i, cy + j), tuple(min(255, int(v * k)) for v in c) + (p[3],))
+
     def solid(self, x, y):
         x, y = int(x), int(y)
         return 0 <= x < self.w and 0 <= y < CELL and self.body.getpixel((x, y))[3] > 0

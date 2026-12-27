@@ -157,25 +157,52 @@ def davy(f):
 
 
 def thessal(f):
-    f.eyes("#323825", ramp=WATER, tol=4)
-    f.motes(9, WATER, seed=3, box=(1, 6, 46, 46), big=.5)
+    """Sea about her feet and a coral crown; as she strikes her hair whirls round her, the sea with it."""
+    f.true("#e6feaa", "#cbe096", "#b0c483")
+    f.eyes("#323825", "#2d3813", ramp=WATER, tol=4, light=.15, r=2)
     if f.p < 3:
-        s = f.p % 3
-        f.limb([(4, 45), (13, 47), (28, 46), (42, 44), (45, 37 + s), (41, 34 + s)], [3, 4, 4, 4, 3, 2], WATER)
-        f.limb([(43, 20 + s), (46, 27), (44, 34)], [1.5, 2.4, 1.5], WATER)
-        crown(f, *(f.mid("#63b275", "#63b274") or (20, 17)))
+        swell(f, 18, 17, 3)
+        spots = ((3, 33, 1), (34, 36, 1), (39, 27, 0), (5, 15, 0), (33, 17, 1))
     else:
-        for k, y in enumerate((20, 28, 36, 43)):
-            q = math.sin(f.p * 2 + k * 1.4) * 4
-            f.limb([(24 - 15 + k * 2 + q, y), (24 + q, y + 4), (24 + 15 - k * 2 + q, y - 1)], [2, 3, 2], WATER, "front" if k % 2 else "back")
+        swell(f, 21, 12, 2)
+        spots = ((4, 36, 1), (40, 33, 1), (36, 41, 0), (6, 26, 0), (44, 20, 1))
+    for k, (x, y, big) in enumerate(spots):
+        bubble(f, x, y - (f.p + k) % 3, big)
+    crown(f, (f.mid("#63b275", "#63b274") or (20, 17))[0], 21)
     if f.strike:
-        f.flash(24, 34, WATER)
+        f.flash(23, 35, WATER, 4, light=0)
+
+
+def thessal_fallen(f):
+    """Her remains: lying on their side, so with no sea or bubbles."""
+    f.true("#e6feaa", "#cbe096", "#b0c483")
+    crown(f, (f.mid("#63b275", "#63b274") or (20, 17))[0], 21)
+
+
+def swell(f, cx, half, high):
+    """Low water round its feet: waves behind, a line of foam in front, lapping from step to step."""
+    q = f.ramp(WATER)
+    for x in range(cx - half, cx + half + 1):
+        t = 1 - ((x - cx) / (half + 1)) ** 2
+        lap = math.sin(x * .55 + f.p * 1.4)
+        top = 47 - int(round(high * t ** .5 + 1.5 * t * lap))
+        for y in range(top, 48):
+            f.px(x, y, q[min(3, y - top + (0 if lap > .3 else 1))], "back")
+        if t > .25 and math.sin(x * .6 - f.p * 1.4) > .2:
+            f.px(x, 47, q[1])
+
+
+def bubble(f, x, y, big):
+    """A round bubble, clear in its middle, its shine at the upper left."""
+    q = f.ramp(WATER)
+    rows = (".bb.", "a..c", "b..c", ".cc.") if big else ("ab", "bc")
+    f.stamp(rows, {"a": q[0], "b": q[1], "c": q[3]}, x, y, "back")
 
 
 def crown(f, x, y):
-    """A small crown of coral."""
-    c = {"p": "#ff8a70", "q": "#ffc8a8", "g": "#ffd040"} if not f.dead else {"p": "#3ce8a4", "q": "#a4ffd0", "g": "#c0d0ae"}
-    f.stamp(("q..q..q", "p..p..p", "pp.p.pp", ".ggggg."), c, int(x) - 4, int(y) - 5)
+    """A small crown of coral, standing on its head."""
+    c = {"p": "#ff8a70", "q": "#ffe0c8", "g": "#ffd040", "d": "#a86a14"} if not f.dead else {"p": "#3ce8a4", "q": "#a4ffd0", "g": "#c0d0ae", "d": "#40564e"}
+    f.stamp(("q..q..q", "p..p..p", "pp.p.pp", "ggggggg", ".ddddd."), c, int(x) - 3, int(y) - 6)
 
 
 def tomb_defender(f):

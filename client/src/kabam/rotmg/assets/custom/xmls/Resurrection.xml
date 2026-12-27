@@ -3580,7 +3580,7 @@
 	<Object type="0x8C20" id="Elder Thessal the Mermaid Goddess Remains">
 		<DisplayId>Remains of Thessal the Mermaid Goddess</DisplayId>
 		<Class>GameObject</Class>
-		<AnimatedTexture><File>elderBosses48x48</File><Index>0x0c</Index></AnimatedTexture>
+		<Texture><File>elderStates48x48</File><Index>0x88</Index></Texture>
 		<Detail>1.786</Detail>
 		<Size>240</Size>
 		<Corpse />
