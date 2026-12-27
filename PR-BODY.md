@@ -4,6 +4,7 @@ Release 2.7.10: the Forest Maze remade, the Crucible's leaderboard put right for
 
 ### Dungeons
 - **The Forest Maze, remade:** the old one shuffled the same map and dropped almost nothing. Now it's 17 to 21 clearings, joined in a new way each visit by dark passages that hide whoever is in them, with leaves hanging over the edges. Forest Goblins rush you, their mages' leaf magic stops you using your ability for two seconds, an Ultimate Squirrel's acorns stop you shooting for a moment, and the Mini Megamoths' shots throw your aim off. Everything takes more to kill. They drop potions, Speed Sprouts and low-tier weapons, armor and rings; Mama Megamoth drops more of it, and two untiered items for new characters: the **Bramble Bow**, three thorns at a time, and the **Cocoon Quiver**, two silk arrows that paralyze. In the realms, the Hobbit Mages, Elf Wizards, Goblin Mages, Forest Nymphs, Sandsman Kings and Dwarf Kings can now leave its portal; before, only Realm 2 did.
+- **Realm Portals lead to Realm 2:** beat a dungeon you opened in the Nexus, your vault or another dungeon, and the Realm Portal could drop you in one of the old realms, which nothing else leads to any more. Now every Realm Portal takes you to Realm 2: the one the dungeon was opened in, if it was, else the Nexus's. If that one is just being made or is full, you come out in the Nexus.
 
 ### The Crucible
 - **Second Ascent**, until the end of 9 January (UTC): climb the Crucible twice as often, two climbs a day, or four with a Gilded Realm Pass. The Nexus, `/boosts` and the wiki's Crucible page tell players while it runs.
@@ -37,6 +38,12 @@ Release 2.7.10: the Forest Maze remade, the Crucible's leaderboard put right for
 - Loot in `BehaviorDb.ForestMaze.cs`, portals at 5% in `BehaviorDb.Lowland.cs` and `.Midland.cs`. The two items are in `custom/ForestMazeItems.xml` (both copies), their art from `tools/draw_forest_maze.py`; `collection.json` and `manifest.json` regenerated.
 - World server, account server, client and website redeploy; nobody is disconnected. An older client doesn't know the two new items or draw the canopy. No Redis data changes.
 - Not done: the Sapling Buddy pet and the woodland pet eggs it drops in the original; there is no Elder Forest Maze.
+
+### Realm Portals to Realm 2
+- What and why: asked for by the owner. `UsePortalHandler.ToRealm2` takes the place of `ReturnRealm`, for the Realm Portal, the Glowing and the Random one. Portals of Cowardice still go back the way you came, and to Realm 2 where they went to a random realm (the realm you came from has closed or is full).
+- `/realm classic` (admins) goes into an ordinary realm, to test there: `/spawn Realm Portal` was the only way in.
+- World server only; nobody is disconnected. No Redis data changes, nothing for the owner to do.
+- Not done: the ordinary realms are still kept open, though no portal leads to them.
 
 ### The Crucible's leaderboard with ten floors
 - What and why: asked for by the owner. Alas held all ten solo places, the group top 10 was seven groups, climbs were only saved as their world emptied (a crash lost floors players had been told were on the board), and a climb that split up listed whoever left alone.
@@ -94,3 +101,4 @@ Release 2.7.10: the Forest Maze remade, the Crucible's leaderboard put right for
 - Elder Thessal: only her two looks and the new cell changed; all client tests, the server's Elder and Empowered tests. Filmed on a test server: her attacks both ways, her remains, and the Necromantic one. The wounded Thessal, who uses the same picture, wasn't watched.
 - Thrown out with "Invalid Access Permissions": all server tests, with a new one for visits, summons and help calls into somebody's own dungeon. On an isolated stack with two bots, one in the Sprite World of its First Steps: the other's `/visit`, its own `/help` and an admin's `/summon` were each refused with the reason, and both stayed connected. Not seen in the game: `/pinviteworld`, and the way to the Nexus when a world closes to somebody already on their way.
 - Elder Limon: only its two looks and the new cell changed; a new test for enemies that don't turn to their shots, all client tests, the server's Elder, Empowered and Sprite World tests. Filmed on a test server: both Limons through circling, the elements and the sprites; one raised with `/empower` through its soul attacks; the remains; and the bubble over its head.
+- Realm Portals: all server tests; the wiki built. On an isolated stack with the bot, a Realm Portal in a Pirate Cave opened in the Nexus, in Realm 2 and in an ordinary realm each led to the Nexus's Realm 2, one in a dungeon opened in a second Realm 2 led back to that one, and a Portal of Cowardice to the realm it was opened in. Not tried: Realm 2 full or being built, which leads to the Nexus.

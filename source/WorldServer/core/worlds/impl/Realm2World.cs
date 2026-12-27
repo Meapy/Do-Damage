@@ -12,7 +12,8 @@ namespace WorldServer.core.worlds.impl
     /// the Godlands, and a land for each realm event drawn into it when the event comes
     /// (Realm2Generator, Realm2EventPainter). It closes as a realm does, once its events are
     /// defeated (RealmManager with a layout). The Nexus keeps one open behind its one realm portal
-    /// (RealmPortalMonitor), but doesn't list it among the realms (no Realm Portals lead here).
+    /// (RealmPortalMonitor), where dungeons' Realm Portals lead (UsePortalHandler), but doesn't list
+    /// it among the realms (GetRealms).
     /// </summary>
     public sealed class Realm2World : RealmWorld
     {

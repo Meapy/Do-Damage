@@ -41,8 +41,8 @@ namespace WorldServer.core.worlds
 
         // Only Realm 2 has a portal in the Nexus: its vortex, sunk into the shrine's floor on the
         // `Realm2 Portal` tile (tools/build_nexus_garden.py), drawn flat several tiles across by the
-        // Rust client (`GroundSize`). The other realms are kept open here without one: the
-        // Realm Portals of dungeons not opened in a realm lead to them.
+        // Rust client (`GroundSize`). Dungeons' Realm Portals lead to it too (UsePortalHandler). The
+        // other realms are kept open here with no way in but an admin's /realm classic.
         private const string REALM2_PORTAL = "NG Realm2 Vortex";
 
         private readonly object _access = new object();

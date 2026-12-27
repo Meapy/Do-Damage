@@ -804,9 +804,8 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   `GodlandsCommand`): `RealmPortalMonitor` still keeps the ordinary realms open and renews them as
   they close (`RealmGone`, told by the realm rather than by its portal going), but puts no cavern
   in the shrine for them. `/godlands` outside a realm goes to the Nexus's Realm 2, as `/realm`
-  does, and lands in its Godlands. The ordinary realms are reached only by the Realm Portal of a
-  dungeon that wasn't opened in a realm; to test in one, `/spawn Realm Portal` in a vault and walk
-  in. The shrine keeps its four `Realm Portals` tiles (a spare spot for Realm 2's) and the caverns'
+  does, and lands in its Godlands. Nothing leads players to the ordinary realms (since 2.7.10 Realm
+  Portals don't either, "Dungeon exits"); admins get into one with `/realm classic`. The shrine keeps its four `Realm Portals` tiles (a spare spot for Realm 2's) and the caverns'
   objects stay in the XML, unused; `<RealmPortalNorth>` is gone.
 
 - **The Realm Pass's Emberwake and Starfall** (2026-12-15, 2.7.6; `pass.json`, `Shared/pass/`,
@@ -4614,9 +4613,11 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   shuriken without Confused (`COURT_CALM` in `tools/build_hash_cellar.py`), within 30 tiles of him.
   Oryx 5's Last Judgement floods the temple with `Elysian Lava` (`LavaRing`, from radius 15 to 9.5 in
   six steps over 30 s; `tools/build_elysium.py` paints it).
-- **Dungeon exits** (2026-10-30; `UsePortalHandler.ReturnRealm`): a Realm Portal or Portal of
-  Cowardice goes back to the realm the dungeon was opened from while it's open (a Realm 2 too), else a
-  random realm.
+- **Dungeon exits** (2026-10-30, Realm 2 since 2026-12-27; `UsePortalHandler.ToRealm2`): a Realm
+  Portal always leads to a Realm 2: the one the dungeon was opened in (a key's too) while it's open
+  and has room, else the Nexus's; to the Nexus only while that's being built or full. A Portal of
+  Cowardice still goes back the way you came: to the realm the dungeon was opened in (Realm 2 if
+  that has closed), else the Nexus.
 - **The Herald's week** (2026-10-30; `DbWeeklyStats`, `core/WeeklyStats.cs`, `StatsController`
   `/stats/weekly`, `The Herald` 0x498b placed by `QuestGivers`, drawn by `tools/draw_quest_npcs.py`; icons
   `tools/draw_ui_icons.py`, `uiIcons16x16`): world servers count dungeons cleared, chains completed

@@ -1163,13 +1163,26 @@ namespace WorldServer.core.commands.player
         }
     }
 
-    // /realm: into the Nexus's Realm 2, as /realm2 from outside one.
+    // /realm: into the Nexus's Realm 2, as /realm2 from outside one. No portal leads to the classic
+    // realms any more, so /realm classic takes admins into one, to test there.
     internal class RealmCommand : Command
     {
         public override string CommandName => "realm";
 
-        protected override bool Process(Player player, TickTime time, string args) =>
-            Command.Realm2.EnterNexusRealm2(player);
+        protected override bool Process(Player player, TickTime time, string args)
+        {
+            if (!player.Client.Account.Admin || !args.Trim().Equals("classic", StringComparison.OrdinalIgnoreCase))
+                return Command.Realm2.EnterNexusRealm2(player);
+
+            var realm = player.GameServer.WorldManager.GetRandomRealm();
+            if (realm == null)
+            {
+                player.SendError("No classic realm is open: try again in a moment.");
+                return false;
+            }
+            player.Reconnect(realm);
+            return true;
+        }
     }
 
     internal class RestartWhen : Command

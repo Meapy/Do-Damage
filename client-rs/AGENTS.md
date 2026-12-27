@@ -146,7 +146,7 @@ python tools\testclient\iso_stack.py --slot 1 stop
   excludedportrange protocol=tcp`; the ranges change with a restart of the PC, and one can cover
   every low slot). Take a slot past the range: `--slot 22` for 6402 when it ends at 6401.
 - `/realm` goes into the Nexus's Realm 2, as `/godlands` does, not a classic realm (no portal
-  in the Nexus: `/vault`, `/spawn Realm Portal` and `--enter "Realm Portal"`). Realm 2 has every realm event as a land: bring
+  leads to one: `/realm classic`, admins only). Realm 2 has every realm event as a land: bring
   one with `/realm2 next <land> [empowered]`, then `/realm2 last` to stand beside its arena
   (`/realmevent ... here` does nothing in there; hold `d` 2.5 s, then `w` 1.3 s, to walk in to its
   boss), and

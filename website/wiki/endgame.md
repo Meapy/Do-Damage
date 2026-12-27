@@ -68,7 +68,8 @@ later everyone still inside is sent to **Oryx's Castle**, the start of the chain
 
 ## Realm 2
 
-The Nexus always has a **Realm 2** open beside the realms' portals (`/realm2` from anywhere). It's
+The Nexus always has a **Realm 2** open behind its realm portal (`/realm2` from anywhere), and the
+Realm Portal a dungeon's boss leaves takes you to Realm 2 too: the one you came from, or that. It's
 one long island, built new every time it opens: the shore at one end, the midlands, then the
 Godlands to the far coast. Its events come quicker than the realm's, and each brings a land of
 its own that stays once its event is beaten. Thirteen events close it. A **Realm 2 Key** opens one

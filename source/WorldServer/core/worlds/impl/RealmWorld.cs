@@ -13,7 +13,7 @@ namespace WorldServer.core.worlds.impl
         /// <summary>The Lantern Company here, in the Nexus's own Realm 2; null in any other.</summary>
         public adventurers.RealmCompany Company { get; private set; }
 
-        /// <summary>A realm the Nexus keeps open (RealmPortalMonitor) and sends Realm Portals to, with no portal of its own there: not Realm 2.</summary>
+        /// <summary>A classic realm, which the Nexus keeps open (RealmPortalMonitor) with no portal to it: not Realm 2.</summary>
         public virtual bool ListedInNexus => true;
 
         /// <summary>

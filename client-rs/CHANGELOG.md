@@ -16,6 +16,7 @@ details). Add to a group's line when a change adds to it, rather than adding ano
 
 ### Dungeons
 - **The Forest Maze, remade:** 17 to 21 clearings, joined in a new way each visit by dark passages that hide whoever is in them, under a canopy of leaves. Its goblins and squirrels are tougher and have tricks of their own: leaf magic that silences you, acorns that stun you. They drop loot now, and Mama Megamoth has two items of her own, the **Bramble Bow** and the **Cocoon Quiver**. The realms' hobbits, elves, goblins, nymphs, Sandsmen and Dwarf Kings can open the way in.
+- **Realm Portals lead to Realm 2:** the portal a dungeon's boss leaves now always takes you to Realm 2, never to one of the old realms: back to the one you came from, or to the Nexus's.
 
 ### The Crucible
 - **Second Ascent**, until the end of 9 January (UTC): climb the Crucible twice as often, two climbs a day, or four with a Gilded Realm Pass.
