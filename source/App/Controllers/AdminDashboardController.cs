@@ -357,6 +357,7 @@ namespace App.Controllers
 
             var db = _core.Database.Conn;
             var living = LivingFame();
+            var now = DateTime.UtcNow;
             var online = StaffOnline.Of(_core.ISManager.GetServerList());
             var accounts = StaffDirectory.Accounts(db, online.Select(player => player.AccountId), _core.Pass)
                 .ToDictionary(account => account.Id);
@@ -370,6 +371,9 @@ namespace App.Controllers
                     name = account.Name,
                     server = player.Server,
                     world = player.World,
+                    @class = player.Class > 0 ? ClassName(player.Class) : null,
+                    level = player.Level,
+                    seconds = player.Since is { } since ? (long?)Math.Max(0, (now - since).TotalSeconds) : null,
                     guildId = account.GuildId,
                     guild = account.GuildId > 0 ? guilds[account.GuildId] : null,
                     living = Living(living, account.Id),
@@ -631,18 +635,19 @@ namespace App.Controllers
             return Ok(new { ok = true });
         }
 
+        private string ClassName(ushort type) => _core.Resources.GameData.ObjectDescs.TryGetValue(type, out var desc)
+            ? desc.IdName
+            : type.ToString(CultureInfo.InvariantCulture);
+
         private object Character(DbAccount account, int charId)
         {
             var character = _core.Database.LoadCharacter(account.AccountId, charId);
             if (character == null || character.IsNull || character.Dead)
                 return null;
-            var className = _core.Resources.GameData.ObjectDescs.TryGetValue(character.ObjectType, out var desc)
-                ? desc.IdName
-                : character.ObjectType.ToString(CultureInfo.InvariantCulture);
             return new
             {
                 character.CharId,
-                @class = className,
+                @class = ClassName(character.ObjectType),
                 character.Level,
                 fame = character.Fame,
                 created = character.CreateTime,

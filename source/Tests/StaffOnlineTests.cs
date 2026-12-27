@@ -1,3 +1,4 @@
+using System;
 using System.Linq;
 using Newtonsoft.Json;
 using Shared;
@@ -54,6 +55,18 @@ namespace Tests
                 Assert.Equal("Nexus", online[1]);
                 Assert.Equal("Vault", online[2]);
             }
+        }
+
+        [Fact]
+        public void TheirCharacterAndSinceWhenTheyAreOnComeAlong()
+        {
+            var player = In(1, "Nexus");
+            (player.Class, player.Level, player.Since) = (0x0300, 17, 1798300000);
+            var online = StaffOnline.Of(new[] { Server("Europe 2", false, player, In(2, "Nexus")) }).ToDictionary(p => p.AccountId);
+            Assert.Equal((0x0300, 17), (online[1].Class, online[1].Level));
+            Assert.Equal(DateTimeOffset.FromUnixTimeSeconds(1798300000).UtcDateTime, online[1].Since);
+            // from a server older than that
+            Assert.Null(online[2].Since);
         }
 
         [Fact]

@@ -818,8 +818,15 @@
   // The Online tab's list, searched and sorted here
   var online = null;
   function guildLink(p) { return p.guildId ? link("#guild/" + p.guildId, p.guild || "Guild " + p.guildId) : "—"; }
+  function duration(seconds) {
+    if (seconds == null) return "—";
+    var minutes = Math.floor(seconds / 60), hours = Math.floor(minutes / 60);
+    return minutes < 1 ? "Just now" : hours ? hours + " h " + minutes % 60 + " min" : minutes + " min";
+  }
   var drawOnline = sortable("online-table", [
     ["Player", "name", function (p) { return named("#player/" + p.id, p); }, null, true],
+    ["Playing", "class", function (p) { return p.class ? p.class + ", level " + p.level : "—"; }, null, true],
+    ["On for", "seconds", function (p) { return duration(p.seconds); }],
     ["World", "world", function (p) { return p.world || "Coming in"; }, null, true],
     ["Server", "server", function (p) { return p.server; }, null, true],
     ["Guild", "guild", guildLink, null, true],
@@ -837,7 +844,7 @@
     if (!online) return;
     var query = el("online-query").value.trim().toLowerCase();
     drawOnline(online.players.filter(function (p) {
-      return [p.name, p.guild, p.server, p.world].some(function (text) { return (text || "").toLowerCase().indexOf(query) >= 0; });
+      return [p.name, p.class, p.guild, p.server, p.world].some(function (text) { return (text || "").toLowerCase().indexOf(query) >= 0; });
     }), query && online.players.length ? "Nobody online matches that." : "Nobody is online.");
     setText("online-count", (online.count === 1 ? "1 player" : fmt(online.count) + " players") +
       (online.admins ? " and " + (online.admins === 1 ? "1 admin" : fmt(online.admins) + " admins") : ""));
