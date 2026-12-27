@@ -10,6 +10,7 @@ namespace WorldServer.logic
         private _ Lowland = () => Behav()
         .Init("Hobbit Mage",
             new State(
+                new DropPortalOnDeath("Forest Maze Portal", 0.05),
                 new State("idle",
                     new PlayerWithinTransition(12, "ring1")
                     ),
@@ -83,6 +84,7 @@ namespace WorldServer.logic
             )
         .Init("Undead Hobbit Mage",
             new State(
+                new DropPortalOnDeath("Forest Maze Portal", 0.05),
                 new Shoot(10, projectileIndex: 3),
                 new State("idle",
                     new PlayerWithinTransition(12, "ring1")
@@ -216,6 +218,7 @@ namespace WorldServer.logic
             )
         .Init("Elf Wizard",
             new State(
+                new DropPortalOnDeath("Forest Maze Portal", 0.05),
                 new State("idle",
                     new Wander(0.4),
                     new PlayerWithinTransition(11, "move1")
@@ -335,6 +338,7 @@ namespace WorldServer.logic
             )
         .Init("Goblin Mage",
             new State(
+                new DropPortalOnDeath("Forest Maze Portal", 0.05),
                 new State("unharmed",
                     new Shoot(8, projectileIndex: 0, predictive: 0.35, coolDown: 1000),
                     new Shoot(8, projectileIndex: 1, predictive: 0.35, coolDown: 1300),
@@ -404,6 +408,7 @@ namespace WorldServer.logic
             )
         .Init("Forest Nymph",
             new State(
+                new DropPortalOnDeath("Forest Maze Portal", 0.05),
                 new State("circle",
                     new Shoot(4, projectileIndex: 0, count: 1, predictive: 0.1, coolDown: 900),
                     new Prioritize(
@@ -427,6 +432,7 @@ namespace WorldServer.logic
             )
         .Init("Sandsman King",
             new State(
+                new DropPortalOnDeath("Forest Maze Portal", 0.05),
                 new Shoot(10, coolDown: 10000),
                 new Prioritize(
                     new StayAbove(0.4, 15),

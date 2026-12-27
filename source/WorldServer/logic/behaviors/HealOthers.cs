@@ -9,17 +9,19 @@ using WorldServer.networking.packets.outgoing;
 namespace WorldServer.logic.behaviors
 {
     // After Exalted Sanctum's (AGPL-3.0, as this repository): every `coolDown`, heals each hurt
-    // monster within `range` by `amount`, but not itself or its own kind.
+    // monster within `range` by `amount`
+    // (or as often by `orAmount`, when given), but not itself or its own kind.
     internal class HealOthers : Behavior
     {
         private readonly double _range;
-        private readonly int _amount;
+        private readonly int _amount, _orAmount;
         private Cooldown _coolDown;
 
-        public HealOthers(double range, int amount, Cooldown coolDown)
+        public HealOthers(double range, int amount, Cooldown coolDown, int orAmount = 0)
         {
             _range = range;
             _amount = amount;
+            _orAmount = orAmount;
             _coolDown = coolDown.Normalize();
         }
 
@@ -36,7 +38,7 @@ namespace WorldServer.logic.behaviors
                     {
                         if (e == host || e.Dead || e.ObjectType == host.ObjectType || e.Health >= e.MaxHealth || e.MaxHealth <= 0 || e.DistTo(host) >= _range)
                             continue;
-                        var healed = Math.Min(_amount, e.MaxHealth - e.Health);
+                        var healed = Math.Min(_orAmount > 0 && Random.Next(2) == 0 ? _orAmount : _amount, e.MaxHealth - e.Health);
                         e.Health += healed;
                         host.World.BroadcastIfVisible(new ShowEffect
                         {

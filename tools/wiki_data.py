@@ -162,9 +162,9 @@ class Data:
 
     # worlds laid out anew by a world class of their own rather than <RandomLayout>
     # (source/WorldServer/core/worlds/impl/CandylandWorld.cs, CursedLibraryWorld.cs, TombWorld.cs, DocksWorld.cs, TheatreWorld.cs,
-    # NestWorld.cs)
+    # NestWorld.cs, ForestMazeWorld.cs)
     GENERATED_WORLDS = {"Candyland Hunting Grounds", "Cursed Library", "Tomb of the Ancients", "Deadwater Docks",
-                        "Puppet Master's Theatre", "The Nest"}
+                        "Puppet Master's Theatre", "The Nest", "Forest Maze"}
 
     def _load_worlds(self):
         for fn in ("Dungeons.xml", os.path.join("custom", "DoomedRealmsWorlds.xml")):

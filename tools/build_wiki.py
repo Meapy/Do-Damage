@@ -482,7 +482,10 @@ LOCKER_NOTE = ("The ship is laid out anew each visit: wide halls with cabins off
                "souls when it's low.")
 
 
-MEGAMOTH_NOTE = ("Mama Megamoth trails stunning dust and charges, keeping Mini Megamoths about her; the minis "
+MEGAMOTH_NOTE = ("Seventeen to twenty-one clearings, joined in a new way each visit by dark passages that hide whoever "
+                 "is in them; five clearings lie between the way in and hers. Goblins rush you, their mages' leaf magic "
+                 "stops you using your ability for two seconds, and an Ultimate Squirrel's acorns stop you shooting. "
+                 "Mama Megamoth trails stunning dust and charges, keeping Mini Megamoths about her; the minis "
                  "heal the others. At half health she turns untouchable and calls six more: kill them all and she "
                  "lets out a ring of stunning dust, then fights to the end with turning shotguns.")
 DREADSTUMP_NOTE = ("Dreadstump sleeps, untouchable, until you come near. Below 35% he takes to his spot and calls "

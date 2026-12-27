@@ -12,7 +12,7 @@
       <DeathSound>monster/bats_death</DeathSound>
       <MaxHitPoints>1000</MaxHitPoints>
       <Defense>5</Defense>
-      <Exp>200</Exp>
+      <Exp>300</Exp>
       <Size>140</Size>
       <Flying/>
       <Z>0.2</Z>
@@ -27,7 +27,7 @@
          <Speed>5</Speed>
          <LifetimeMS>2000</LifetimeMS>
          <Size>90</Size>
-         <ConditionEffect duration="3">Confused</ConditionEffect>
+         <ConditionEffect duration="3">Stunned</ConditionEffect>
       </Projectile>
       <Projectile id="1">
          <ObjectId>Moth Dust</ObjectId>
@@ -57,9 +57,9 @@
       </AnimatedTexture>
       <HitSound>monster/bats_hit</HitSound>
       <DeathSound>monster/bats_death</DeathSound>
-      <MaxHitPoints>100</MaxHitPoints>
+      <MaxHitPoints>120</MaxHitPoints>
       <Defense>0</Defense>
-      <Exp>0</Exp>
+      <Exp>12</Exp>
       <Size>100</Size>
       <Flying/>
       <Z>0.3</Z>
@@ -69,7 +69,7 @@
          <Speed>45</Speed>
          <LifetimeMS>1000</LifetimeMS>
          <Size>90</Size>
-         <ConditionEffect duration="0.8">Confused</ConditionEffect>
+         <ConditionEffect duration="1.4">Unstable</ConditionEffect>
       </Projectile>
    </Object>
    <Object type="0x5e60" id="Armored Squirrel">
@@ -81,9 +81,9 @@
       </AnimatedTexture>
       <HitSound>monster/bats_hit</HitSound>
       <DeathSound>monster/bats_death</DeathSound>
-      <MaxHitPoints>40</MaxHitPoints>
+      <MaxHitPoints>130</MaxHitPoints>
       <Defense>5</Defense>
-      <Exp>4</Exp>
+      <Exp>13</Exp>
       <Size>100</Size>
       <Projectile id="0">
          <ObjectId>Blade</ObjectId>
@@ -104,14 +104,15 @@
       <DeathSound>monster/bats_death</DeathSound>
       <MaxHitPoints>400</MaxHitPoints>
       <Defense>4</Defense>
-      <Exp>48</Exp>
+      <Exp>50</Exp>
       <Size>120</Size>
       <Projectile id="0">
          <ObjectId>Acorn</ObjectId>
-         <Damage>35</Damage>
+         <Damage>30</Damage>
          <Speed>60</Speed>
          <LifetimeMS>1300</LifetimeMS>
          <Size>100</Size>
+         <ConditionEffect duration="1.4">Stunned</ConditionEffect>
       </Projectile>
    </Object>
    <Object type="0x5e4d" id="Forest Goblin Mage">
@@ -123,9 +124,9 @@
       </AnimatedTexture>
       <HitSound>monster/cave_pirates_hit</HitSound>
       <DeathSound>monster/dark_elves_death</DeathSound>
-      <MaxHitPoints>35</MaxHitPoints>
+      <MaxHitPoints>60</MaxHitPoints>
       <Defense>1</Defense>
-      <Exp>4</Exp>
+      <Exp>6</Exp>
       <Size>120</Size>
       <Projectile id="0">
          <ObjectId>Leaf Magic</ObjectId>
@@ -135,6 +136,7 @@
          <Amplitude>0.1</Amplitude>
          <Frequency>6</Frequency>
          <Size>100</Size>
+         <ConditionEffect duration="2">Silenced</ConditionEffect>
       </Projectile>
    </Object>
    <Object type="0x5e4c" id="Forest Goblin">
@@ -146,8 +148,9 @@
       </AnimatedTexture>
       <HitSound>monster/cave_pirates_hit</HitSound>
       <DeathSound>monster/dark_elves_death</DeathSound>
-      <MaxHitPoints>60</MaxHitPoints>
+      <MaxHitPoints>90</MaxHitPoints>
       <Defense>0</Defense>
+      <Exp>9</Exp>
       <Size>120</Size>
       <Projectile id="0">
          <ObjectId>Blade</ObjectId>

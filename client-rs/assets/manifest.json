@@ -1460,6 +1460,12 @@
    "h": 32
   },
   {
+   "name": "forestMazeObjects8x8",
+   "file": "kabam/rotmg/assets/custom/images/ForestMazeObjects8x8.png",
+   "w": 8,
+   "h": 8
+  },
+  {
    "name": "elderHeroicTraps8x8",
    "file": "kabam/rotmg/assets/custom/images/ElderHeroicTraps8x8.png",
    "w": 8,
@@ -5062,6 +5068,7 @@
   "kabam/rotmg/assets/custom/xmls/DeadwaterDocks.xml",
   "kabam/rotmg/assets/custom/xmls/CrawlingDepths.xml",
   "kabam/rotmg/assets/custom/xmls/WoodlandLabyrinth.xml",
+  "kabam/rotmg/assets/custom/xmls/ForestMazeItems.xml",
   "kabam/rotmg/assets/custom/xmls/PuppetTheatre.xml",
   "kabam/rotmg/assets/custom/xmls/ElysiumObjects.xml",
   "kabam/rotmg/assets/custom/xmls/Realm2Objects.xml",

@@ -379,13 +379,12 @@
 		<VisibilityType>1</VisibilityType>
 		<Dungeon/>
 	</World>
+	<!-- laid out anew each visit by ForestMazeWorld (ForestMazeLayout); the map is one such layout,
+	     used only should that fail -->
 	<World id="Forest Maze">
 		<Width>256</Width>
 		<Height>256</Height>
 		<MapJM>Dungeons/Forest Maze.jm</MapJM>
-		<RandomLayout passage="4" corridor="3">
-			<Goal>Mama Megamoth</Goal>
-		</RandomLayout>
 		<VisibilityType>1</VisibilityType>
 		<Dungeon/>
 	</World>

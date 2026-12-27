@@ -471,6 +471,7 @@ namespace WorldServer.logic
             )
         .Init("Dwarf King",
             new State(
+                new DropPortalOnDeath("Forest Maze Portal", 0.05),
                 new SpawnGroup("Dwarves", maxChildren: 10, coolDown: 8000),
                 new Shoot(4, coolDown: 2000),
                 new State("Circling",

@@ -1,6 +1,9 @@
-Release 2.7.10: the Crucible's leaderboard put right for ten floors, pet generators fit their slots, the Key & Pet Storage takes the Ivory Wyvern Key, and the Elder bosses' and monsters' attacks look right. Deploys the world server, the account server and the client; nobody is disconnected.
+Release 2.7.10: the Forest Maze remade, the Crucible's leaderboard put right for ten floors, pet generators fit their slots, the Key & Pet Storage takes the Ivory Wyvern Key, and the Elder bosses' and monsters' attacks look right. Deploys the world server, the account server and the client; nobody is disconnected.
 
 ## For players
+
+### Dungeons
+- **The Forest Maze, remade:** the old one shuffled the same map and dropped almost nothing. Now it's 17 to 21 clearings, joined in a new way each visit by dark passages that hide whoever is in them, with leaves hanging over the edges. Forest Goblins rush you, their mages' leaf magic stops you using your ability for two seconds, an Ultimate Squirrel's acorns stop you shooting for a moment, and the Mini Megamoths' shots throw your aim off. Everything takes more to kill. They drop potions, Speed Sprouts and low-tier weapons, armor and rings; Mama Megamoth drops more of it, and two untiered items for new characters: the **Bramble Bow**, three thorns at a time, and the **Cocoon Quiver**, two silk arrows that paralyze. In the realms, the Hobbit Mages, Elf Wizards, Goblin Mages, Forest Nymphs, Sandsman Kings and Dwarf Kings can now leave its portal; before, only Realm 2 did.
 
 ### The Crucible
 - **Second Ascent**, until the end of 9 January (UTC): climb the Crucible twice as often, two climbs a day, or four with a Gilded Realm Pass. The Nexus, `/boosts` and the wiki's Crucible page tell players while it runs.
@@ -24,6 +27,14 @@ Release 2.7.10: the Crucible's leaderboard put right for ten floors, pet generat
 - **Elder Thessal cleaned up:** the water round her was one hard blue bar that hooked up in front like a tail, and turned into a tall grey pole when she lay dead. Now low waves lap at her feet, and her remains have none. As she strikes, her hair whirls as it always did, without blue bands across it or a flash bleaching it. Her eyes no longer go dark twice a second, her skin has no neon green edges, her coral crown stands on her head and stays there as she spins, and her bubbles are round. The Necromantic Thessal has the same.
 
 ## Details
+
+### The Forest Maze
+- What and why: asked for by the owner. From Exalted Sanctum (AGPL-3.0), which rebuilt it from recordings of the original. `ForestMazeWorld` lays it out with `Shared.terrain.ForestMazeLayout` from `rooms/ForestMazeRooms.cs` instead of `<RandomLayout>`; `Forest Maze.jm` is a sample layout, for the wiki and as a fallback (`tools/layout_jm.py`).
+- The forest floors' leaves and the passages' dark are `<Roof/>` in both copies of `Ground.xml`; only this dungeon uses those floors.
+- Monsters' health, experience and shots' effects as in the recordings (both copies of `ForestMaze.xml`); Mama keeps our 1000 health. The minis heal her more slowly, as recorded: six healed 60 a second, now about 18.
+- Loot in `BehaviorDb.ForestMaze.cs`, portals at 5% in `BehaviorDb.Lowland.cs` and `.Midland.cs`. The two items are in `custom/ForestMazeItems.xml` (both copies), their art from `tools/draw_forest_maze.py`; `collection.json` and `manifest.json` regenerated.
+- World server, account server, client and website redeploy; nobody is disconnected. An older client doesn't know the two new items or draw the canopy. No Redis data changes.
+- Not done: the Sapling Buddy pet and the woodland pet eggs it drops in the original; there is no Elder Forest Maze.
 
 ### The Crucible's leaderboard with ten floors
 - What and why: asked for by the owner. Alas held all ten solo places, the group top 10 was seven groups, climbs were only saved as their world emptied (a crash lost floors players had been told were on the board), and a climb that split up listed whoever left alone.
@@ -69,6 +80,7 @@ Release 2.7.10: the Crucible's leaderboard put right for ten floors, pet generat
 
 ## Checks
 
+- The Forest Maze: new tests (`ForestMazeTests`) build 40 layouts and walk each one: 17 to 21 rooms, five on the way to Mama Megamoth, her six attendants, every monster in reach; all 1,051 server tests and all client tests; the wiki built and its page read. In one run on a test server: the clearings, the leaves over a player at the edge, a covered passage from outside, Mama's room, her dust and minis, her loot and the portal home. Her two later phases (killed too fast to show), a fight at normal pace, the two new items in use and the realm monsters' portals weren't watched in the game.
 - The Crucible's leaderboard and Second Ascent: all server tests, with new ones for places, a climb replacing what it had saved, the Hall agreeing with the board and the event's dates; all client tests. On an isolated stack with the live board's climbs copied in: the window (English) and the sign (Dutch, the longest) looked at in the game, `/crucible status`, and a climb by the bot to floor 7 (on a build that let an admin's climb count): on the board as floor 7 while it was still climbing, as one entry, and still one after it left. The wiki was built and its Crucible page read. Not tried with a real group splitting up: the tests cover that.
 - The Crucible in the Collection: a new test that the Collection has every champion's white under The Crucible, in order; all server tests; `build_collection.py --check`; the wiki built and its pages for the upper three's whites read. Not opened in the game: the window draws whatever places the server lists.
 - `dotnet test` (`KeyShopTests`, `KeyPetStoreTests`), with a new test that every consumable item whose effect opens a portal goes in the storage.

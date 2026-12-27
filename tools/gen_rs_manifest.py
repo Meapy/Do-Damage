@@ -80,6 +80,8 @@ RS_ONLY_SETS = [
     # the Woodland Labyrinth's black, the Swarm Tree and its stars (tools/draw_woodland.py)
     ("woodlandObjects8x8", "kabam/rotmg/assets/custom/images/WoodlandObjects8x8.png", 8, 8),
     ("woodlandTree32x32", "kabam/rotmg/assets/custom/images/WoodlandTree32x32.png", 32, 32),
+    # the Forest Maze's two untiered items and their shots (tools/draw_forest_maze.py)
+    ("forestMazeObjects8x8", "kabam/rotmg/assets/custom/images/ForestMazeObjects8x8.png", 8, 8),
     # the Elder Undead Lair's new traps (tools/draw_elder_heroic.py)
     ("elderHeroicTraps8x8", "kabam/rotmg/assets/custom/images/ElderHeroicTraps8x8.png", 8, 8),
     # the Hall of Champions' monument and plinths (tools/draw_champions.py)
@@ -362,6 +364,7 @@ RS_ONLY_OBJECT_XML = ["kabam/rotmg/assets/custom/xmls/HashCellarObjects.xml",
                       "kabam/rotmg/assets/custom/xmls/DeadwaterDocks.xml",
                       "kabam/rotmg/assets/custom/xmls/CrawlingDepths.xml",
                       "kabam/rotmg/assets/custom/xmls/WoodlandLabyrinth.xml",
+                      "kabam/rotmg/assets/custom/xmls/ForestMazeItems.xml",
                       "kabam/rotmg/assets/custom/xmls/PuppetTheatre.xml",
                       "kabam/rotmg/assets/custom/xmls/ElysiumObjects.xml",
                       "kabam/rotmg/assets/custom/xmls/Realm2Objects.xml",
