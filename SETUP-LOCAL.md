@@ -757,12 +757,13 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
 ## Changes from upstream
 
 - **The 16 by 16 skins redrawn, their blows made small** (2026-12-27, 2.7.10; `tools/great_skins/`,
-  `tools/pass_skins/`, `tools/clear_set_skins.py`): the ten great skins the Armoire sells and the
-  Rosen Blade are new drawings, each with a silhouette of its own, posed by `great_skins/pose.py` and
-  put on their sheets by each class's `tools/draw_*.py`. A blow is `Skin.strike`
+  `tools/pass_skins/`, `tools/clear_set_skins.py`): the ten great skins the Armoire sells, the
+  Realm Pass's eleven and five old set skins (`great_skins/rose.py`, `sets.py`) are new drawings, each
+  with one or two big things nobody else has. The Armoire's are posed by `great_skins/pose.py` and put
+  on their sheets by each class's `tools/draw_*.py`. A blow is `Skin.strike`
   (`pass_skins/rig.py`): at most 7 by 7 pixels, held in the hand, turned the way the skin faces. A
   frame two cells wide is still used, so the body stays put in the game. `clear_set_skins.py`
-  retouches seven stock skins from the originals kept beside it (`--preview` shows before and
+  puts in the set skins and retouches three more from the originals kept beside it (`--preview` shows before and
   after). Client only.
 
 - **The Nexus's scenery in 3D** (2026-12-25, 2.7.9; `tools/nexus_garden/scenery3d.py`, `pieces3d.py`,

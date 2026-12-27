@@ -17,7 +17,7 @@ Every figure is its own drawing, not a recolour of another:
   Phantom Virtuoso  a wide black hat, a white half-mask, a black cloak lined in crimson, a violin's
                     bow of silver strung as a weapon
   Grand Maestro     (16 by 16) the conductor of the spheres: a shock of white hair wider than the
-                    shoulders, a tailcoat whose tails fly, a golden lyre-bow
+                    shoulders, a black tailcoat, a red bow tie, a golden lyre-bow
 
 The skins' effects (the Rust client's auras.rs, by their `<SkinLook>`) are kept quiet: the
 Minstrel's rose petals drifting down, the Harlequin's confetti, the Skald's sparks rising as off a

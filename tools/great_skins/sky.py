@@ -8,8 +8,8 @@ SHOES = [(110, 92, 96), (66, 54, 62), (42, 34, 42), (22, 18, 26)]
 
 
 # --- the Star Cartographer (Adept) ----------------------------------------------------------------
-# All hat and quill: a wide-brimmed midnight hat with one great gold star on it, a coat open on a
-# star chart, and a white plume taller than he is. A small compass star lights at its nib.
+# All hat and quill: a wide-brimmed midnight hat with one great gold star on it, a star chart held
+# open before them, and a white plume taller than he is. A small compass star lights at its nib.
 
 class Plume:
     """The great quill. It draws, and what it draws lights up."""
@@ -45,10 +45,10 @@ CARTOGRAPHER = Great({
         ".....3332332....",
         ".....2422422....",
         "......222222....",
-        "....nnnmmmm.....",
-        "...nnnnmmgm.....",
-        "...nnnnmgmm.....",
-        "...nnnnmmgmn....",
+        "....nnmmmmmmm...",
+        "...nnnmssmrmm...",
+        "...nn22srmmrm...",
+        "...nnnnnnnnn....",
         "...gggggggggg...",
     ],
     "down": [
@@ -63,10 +63,10 @@ CARTOGRAPHER = Great({
         "....33333333....",
         "....24222242....",
         ".....222222.....",
-        "..nnnmmmmmmnnn..",
-        ".nnnnmmggmmnnnn.",
-        ".22nnmgmmmmnn22.",
-        "...nnmmggmmnn...",
+        "..nmmmmmmmmmmn..",
+        ".nnmssmmrmrmmnn.",
+        ".22mssrmmmmrm22.",
+        "...nnnnnnnnnn...",
         "..gggggggggggg..",
     ],
     "up": [
@@ -92,7 +92,7 @@ CARTOGRAPHER = Great({
     "g": GOLD, "f": WHITE, "d": [(150, 108, 78), (104, 70, 52), (68, 44, 36), (36, 24, 22)],
     # the chart: parchment
     "m": [(255, 248, 222), (240, 222, 178), (200, 174, 126), (144, 116, 78)],
-}, {"x": (255, 255, 255), "c": (76, 196, 255), "q": (190, 240, 255)}, WHITE, {"n": "main", "g": "accent"},
+}, {"x": (255, 255, 255), "s": (84, 176, 226), "r": (222, 54, 48), "c": (76, 196, 255), "q": (190, 240, 255)}, WHITE, {"n": "main", "g": "accent"},
     head=11, arms=3, crowns={
     # the point of the hat nods as he walks
     "right": {"one": ["................", "..nnnnnn........", ".nnnnnnnnn......", ".n...nnngnn....."],
@@ -105,7 +105,7 @@ CARTOGRAPHER = Great({
 
 
 # --- the Grand Maestro (Bard) ----------------------------------------------------------------------
-# A shock of white hair wider than his shoulders over a tailcoat whose tails fly, and a golden
+# A shock of white hair wider than his shoulders over a black tailcoat and a red bow tie, and a golden
 # lyre-bow. He holds it out, and one gold note leaves it.
 
 class Lyre:
@@ -147,8 +147,8 @@ MAESTRO = Great({
         "hhhhhhh242242...",
         ".hhhhhh242242...",
         "..hh.h.2222.....",
-        "....pccffff.....",
-        "....cccfpff.....",
+        "....pccfrrr.....",
+        "....cccffff.....",
         "....ccccffp.....",
         "....ccccfff.....",
         "....pcccccc.....",
@@ -165,9 +165,9 @@ MAESTRO = Great({
         "hhhh24222242hhhh",
         ".hhh24222242hhh.",
         "..h..222222..h..",
-        ".pppccffffccppp.",
-        ".ccccccffcccccc.",
-        ".cc.ccfppfcc.cc.",
+        ".pppcrrffrrcppp.",
+        ".ccccffffffcccc.",
+        ".cc.ccffffcc.cc.",
         ".22.cccffccc.22.",
         "....pcccpccp....",
         "....dddddddd....",
@@ -193,11 +193,11 @@ MAESTRO = Great({
         "...ddd....ddd...",
     ],
 }, Lyre(), ("c", "p", "2"), {
-    "c": [(120, 116, 232), (62, 56, 164), (38, 34, 112), (20, 18, 64)],
+    "c": [(104, 100, 146), (50, 48, 84), (32, 30, 58), (16, 14, 32)],
     "p": GOLD, "f": WHITE,
     "h": [(255, 255, 255), (232, 236, 246), (184, 192, 214), (128, 136, 164)],
     "d": SHOES,
-}, {"x": (255, 255, 255), "o": (255, 236, 150), "y": (180, 226, 255)}, WHITE, {"c": "main", "p": "accent"},
+}, {"x": (255, 255, 255), "r": (226, 44, 60), "o": (255, 236, 150), "y": (180, 226, 255)}, WHITE, {"c": "main", "p": "accent"},
     loose=TAILS, fabric=("c", "p"), legs=("d", "d"), head=8, crowns={
     # his hair flies back as he strikes
     "right": {"cut": ["................", "..hhhhhhhh......", ".hhhhhhhhhhh....", "hhhhhhhhhhhh....", "h.hhhhhh2222....", ".hhhhhh242242..."],
@@ -250,8 +250,8 @@ GRANDMASTER = Floating({
         "....11222222....",
         "....12222222....",
         "....2222hhhhh...",
-        "....2222242h....",
-        "....2222242h....",
+        "....22222hhh....",
+        "....2222255h....",
         ".....222hhhh....",
         "....wwwhhhhh....",
         "...wwwwwhhhh....",
@@ -268,8 +268,8 @@ GRANDMASTER = Floating({
         "....11222222....",
         "....12222222....",
         "..hhhh2222hhhh..",
-        "..h.24222242.h..",
-        "..h.24222242.h..",
+        "..h.hh2222hh.h..",
+        "..h.25522552.h..",
         "..h.2hhhhhh2.h..",
         "...wwhhhhhhww...",
         "..wwwwhhhhwwww..",
@@ -304,7 +304,7 @@ GRANDMASTER = Floating({
     "h": [(255, 255, 255), (240, 242, 250), (196, 202, 220), (136, 142, 168)],
     "a": [(255, 255, 255), (220, 240, 255), (158, 204, 246), (104, 150, 212)],
     "d": SHOES,
-}, {"x": (255, 255, 255), "c": (255, 220, 120), "q": (255, 250, 220)}, WHITE, {"w": "main", "s": "accent"}, head=8, arms=0,
+}, {"x": (255, 255, 255), "5": (70, 200, 255), "c": (255, 220, 120), "q": (255, 250, 220)}, WHITE, {"w": "main", "s": "accent"}, head=8, arms=0,
     steps={way: [["aawwwwwwwwwwwwaa", "aaaaaaaaaaaaaaa.", "..aaaaa...aaaa.."], ["aawwwwwwwwwwwwaa", ".aaaaaaaaaaaaaaa", "..aaaa...aaaaa.."],
                  ["aawwwwwwwwwwwwaa", "aaaaaaaaaaaaaaaa", ".aaaaaa..aaaaaa."]] for way in ("right", "down", "up")})
 

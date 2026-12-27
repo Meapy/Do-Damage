@@ -125,6 +125,9 @@ class Great(rig.Skin):
             else:
                 legs = self.feet(Frame(self), way, pose, body)
             f.lay(legs.img)
+            if sink < 0:
+                # risen off its feet: no gap at the waist
+                f.lay(body, box=self.boxes(way)[1][:1] + (12, CELL, 13))
             self.figure(f, way, pose, dy=sink, left=swing, right=-swing, lean=swing)
             f.draw(moved(hold, 0, sink if way == "right" else sink + (-swing if way == "down" else swing)))
             if pose == "stand" and self.loose and way != "up":

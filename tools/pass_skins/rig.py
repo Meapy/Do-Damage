@@ -20,9 +20,6 @@ import math
 from PIL import Image
 
 CELL = 16
-HEAD = (0, 0, 16, 7)
-ARM_L, ARM_R = (0, 7, 4, 12), (12, 7, 16, 12)
-TRUNK_R = (3, 7, 13, 13)
 
 
 # --- cloth --------------------------------------------------------------------------------------
@@ -245,30 +242,29 @@ class Sunbird:
                            {"g": (204, 138, 40), "r": (212, 56, 34), "o": (255, 130, 40), "y": (255, 206, 80), "x": (255, 250, 214), "w": (255, 255, 255)})
 
 
-class Comet:
-    """The Stargazer's: a staff with the heavens turning in a ring of gold; the stars gather to
-    it, and one lights in the ring."""
-    ring = ["ggg", "gog", "GgG"]
+class Spyglass:
+    """The Stargazer's: a great brass telescope, its glass blue with the sky. Carried upright, put to
+    the eye, then pointed."""
 
     def hold(self, way):
-        x = {"right": 13, "down": 14, "up": 1}[way]
-        return [(x - 1, i, row) for i, row in enumerate(self.ring)] + [(x, y, "l") for y in range(3, 15)] + \
-            [(x - (-1 if way == "up" else 1), 10, "k")]
+        x = 0 if way == "up" else 13
+        near = x if way == "up" else x + 1
+        return [(x, 0, "ooo"), (x, 1, "ggg"), (x, 2, "ggG"), (x, 3, "lll"), (x, 4, "gG"), (x, 5, "gG"), (x, 6, "gG"), (x, 7, "ll"),
+                (x, 8, "gG"), (x, 9, "gG"), (x, 10, "kk"), (x, 11, "gG"), (near, 12, "l")]
 
     def wind(self, skin, way):
         f = Frame(skin)
-        skin.braced(f, way, "up", 1, dy=2)
-        x = 2 if way == "up" else 13
-        f.draw([(x, y, "l") for y in range(5, 13)] + [(x - 1, 8, "kk"), (x - 1, 9, "nN"), (x - 1, 10, "nN")])
-        # the ring opened wide, worlds in it
-        f.draw([(x - 1, 0, "ggg"), (x - 2, 1, "g.o.g"), (x - 2, 2, "gozog"), (x - 2, 3, "g.o.G"), (x - 1, 4, "gGG")])
-        side = 1 if way == "up" else -1
-        return f.draw([(x + side * 4, 1, "x"), (x + side * 6, 0, "z"), (x + side * 8, 2, "x"), (x + side * 10, 1, "z")])
+        skin.braced(f, way, "up", 1, dy=1)
+        if way == "right":
+            return f.draw([(11, 7, "l"), (12, 7, "gg"), (12, 8, "GG"), (14, 6, "go"), (14, 7, "gx"), (14, 8, "Go"), (12, 9, "kk"), (12, 10, "nN")])
+        x = 0 if way == "up" else 13
+        f.draw([(x, 0, "oxo"), (x, 1, "ggg"), (x, 2, "ggG"), (x, 3, "lll"), (x, 4, "gG"), (x, 5, "gG"), (x, 6, "gG"), (x, 7, "kk"), (x, 8, "nN"), (x, 9, "nN")])
+        return f
 
     def blow(self, skin, way):
-        # the ring of the heavens held out, a star lit in it
-        return skin.strike(way, ["...ggg.", "..gooog", "llgoxog", "..gooog", "...ggg."],
-                           {"l": (214, 220, 244), "g": (255, 206, 74), "o": (70, 190, 220), "x": (255, 255, 255)})
+        # pointed, the sky shining in its glass
+        return skin.strike(way, ["....ggo", "GggLggx", "GggLggx", "....GGo"],
+                           {"g": (250, 206, 84), "G": (184, 128, 44), "L": (120, 78, 34), "o": (96, 196, 255), "x": (240, 252, 255)})
 
 
 class Daggers:
@@ -330,7 +326,7 @@ class Moonbow:
     def blow(self, skin, way):
         # the bow level, a crescent-headed arrow leaving it
         return skin.strike(way, ["ll.....", ".ll..m.", ".mm...m", "zzcccxx", ".mm...m", ".ll..m.", "ll....."],
-                           {"l": (255, 255, 255), "m": (250, 242, 206), "z": (222, 232, 255), "c": (150, 196, 255), "x": (255, 255, 255)})
+                           {"l": (255, 228, 116), "m": (255, 240, 170), "z": (222, 232, 255), "c": (150, 196, 255), "x": (255, 255, 255)})
 
 
 class Scythe:
@@ -339,9 +335,8 @@ class Scythe:
 
     def hold(self, way):
         if way == "up":
-            return [(2, y, "j") for y in range(1, 15)] + [(0, 0, "xzx"), (0, 1, "z"), (0, 2, "x"), (0, 3, "z"), (2, 6, "x"), (2, 10, "x")]
-        x = 13 if way == "right" else 13
-        return [(x, y, "j") for y in range(1, 15)] + [(x, 0, "xzx"), (15, 1, "z"), (15, 2, "x"), (15, 3, "z"), (x, 6, "x"), (x, 10, "x")]
+            return [(2, y, "j") for y in range(1, 15)] + [(1, 0, "zzx"), (0, 1, "zzz"), (0, 2, "zz"), (0, 3, "z"), (0, 4, "x"), (2, 10, "x")]
+        return [(13, y, "j") for y in range(1, 15)] + [(12, 0, "xzz"), (13, 1, "zzz"), (14, 2, "zz"), (15, 3, "z"), (15, 4, "x"), (13, 10, "x")]
 
     def wind(self, skin, way):
         f = Frame(skin)
@@ -369,11 +364,14 @@ class Skin:
     frame = Frame
 
     def __init__(self, cls, figures, weapon, arm, materials, glows, light, legs=None, boot="b", cloths=None, colors=None,
-                 crowns=None, steps=None):
+                 crowns=None, steps=None, head=7):
         self.cls, self.figures, self.weapon, self.arm = cls, figures, weapon, arm
         self.materials, self.glows, self.light = materials, glows, light
         self.legs, self.boot, self.cloths, self.colors = legs, boot, cloths or {}, colors or {}
-        self.crowns, self.steps = crowns or {}, steps
+        self.crowns, self.steps, self.head = crowns or {}, steps, head
+        # its head, its arms and its trunk from the side: the head as tall as it needs (`head`, in rows)
+        self.HEAD, self.TRUNK_R = (0, 0, CELL, head), (3, head, 13, 13)
+        self.ARM_L, self.ARM_R = (0, head, 4, 12), (12, head, CELL, 12)
 
     def shade(self, g):
         # (here, not above: draw_pass_skins imports the skins)
@@ -438,8 +436,8 @@ class Skin:
 
     def back(self, f, name, img, sway=0, dx=0, dy=0):
         """From behind: the trunk, the cloth over it with its foot swung `sway` across, the head."""
-        f.lay(img, dx=dx, dy=dy, box=(4, 7, 12, 13)).lay(img, dx=dx, dy=dy, box=(2, 7, 14, 8))
-        return f.cloth(self.pieces("up", name), dx=dx, dy=dy, lean=sway).lay(img, dx=dx, dy=dy, box=HEAD)
+        f.lay(img, dx=dx, dy=dy, box=(4, self.head, 12, 13)).lay(img, dx=dx, dy=dy, box=(2, self.head, 14, self.head + 1))
+        return f.cloth(self.pieces("up", name), dx=dx, dy=dy, lean=sway).lay(img, dx=dx, dy=dy, box=self.HEAD)
 
     def braced(self, f, way, name, step, dx=0, dy=0):
         """Feet apart and sunk by `dy`, `dx` forward, without the arm that strikes: a blow's body.
@@ -448,13 +446,13 @@ class Skin:
         legs = Frame(self)
         self.feet(legs, way, "wide", body)
         if way == "up":
-            f.lay(legs.img, dx=dx).lay(img, dx=dx, dy=dy, box=ARM_R)
+            f.lay(legs.img, dx=dx).lay(img, dx=dx, dy=dy, box=self.ARM_R)
             return self.back(f, name, img, sway=-2 if name == "cut" else 0, dx=dx, dy=dy)
         f.cloth(self.pieces(way, name), dx=dx if way == "down" else 0, dy=dy if name == "up" else 0)
         f.lay(legs.img, dx=dx)
         if way == "right":
-            return f.lay(img, dx=dx, dy=dy, box=TRUNK_R).lay(img, dx=dx, dy=dy, box=HEAD)
-        return f.lay(img, dx=dx, dy=dy, box=(4, 7, 12, 13)).lay(img, dx=dx, dy=dy, box=ARM_L).lay(img, dx=dx, dy=dy, box=HEAD)
+            return f.lay(img, dx=dx, dy=dy, box=self.TRUNK_R).lay(img, dx=dx, dy=dy, box=self.HEAD)
+        return f.lay(img, dx=dx, dy=dy, box=(4, self.head, 12, 13)).lay(img, dx=dx, dy=dy, box=self.ARM_L).lay(img, dx=dx, dy=dy, box=self.HEAD)
 
     def strike(self, way, weapon, colors, mark=None, at=4):
         """The blow: `weapon`, a picture at most 7 by 7 pointing right from the hand, turned the way
@@ -484,18 +482,18 @@ class Skin:
         if way == "right":
             stand = Frame(self).cloth(self.pieces(way, "stand")).lay(body).draw(hold)
             one = self.feet(Frame(self).cloth(self.pieces(way, "one")), way, "one", body)
-            one.lay(one_, dy=1, box=TRUNK_R).lay(one_, dy=1, box=HEAD).draw(moved(hold, 0, 1))
+            one.lay(one_, dy=1, box=self.TRUNK_R).lay(one_, dy=1, box=self.HEAD).draw(moved(hold, 0, 1))
             two = self.feet(Frame(self).cloth(self.pieces(way, "two")), way, "two", body)
-            return [stand, one, two.lay(two_, box=TRUNK_R).lay(two_, box=HEAD).draw(moved(hold, 0, -1))]
+            return [stand, one, two.lay(two_, box=self.TRUNK_R).lay(two_, box=self.HEAD).draw(moved(hold, 0, -1))]
         out = []
         for pose, img, left in (("stand", body, 0), ("one", one_, -1 if way == "down" else 1), ("two", two_, 1 if way == "down" else -1)):
             f = Frame(self)
             if way == "down":
                 f.cloth(self.pieces(way, pose), lean=left)
             f = f.lay(body, box=(0, 13, 16, 16)) if pose == "stand" else self.feet(f, way, pose, body)
-            f.lay(img, dy=left, box=ARM_L).lay(img, dy=-left, box=ARM_R)
+            f.lay(img, dy=left, box=self.ARM_L).lay(img, dy=-left, box=self.ARM_R)
             if way == "down":
-                f.lay(img, box=(4, 7, 12, 13)).lay(img, box=HEAD).draw(moved(hold, 0, -left))
+                f.lay(img, box=(4, self.head, 12, 13)).lay(img, box=self.HEAD).draw(moved(hold, 0, -left))
             else:
                 self.back(f, pose, img, sway=2 * left).draw(moved(hold, 0, left))
             out.append(f)

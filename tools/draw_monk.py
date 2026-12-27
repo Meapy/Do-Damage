@@ -19,8 +19,8 @@ Every figure is its own drawing, not a recolour:
                          beads, a gourd at the hip
   Celestial Grandmaster  (16 by 16) a small bald old master who sits cross-legged on a cloud that
                          carries him, his white beard down to his lap, a violet robe
-  Thousand-Palm Avatar   (16 by 16) a Monk become more, bronze-skinned and bare-chested: six arms,
-                         each palm burning gold, a third eye open on the brow, a gold diadem and
+  Thousand-Palm Avatar   (16 by 16) a Monk become more, bronze-skinned and bare-chested: four arms
+                         of gold light besides the two, a third eye open on the brow, a gold diadem and
                          collar, a crimson shawl and trousers
 
 The Monk and its skins are drawn in the classes' own layout (players.png, as the King's are in

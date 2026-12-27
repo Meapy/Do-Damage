@@ -53,10 +53,10 @@ details). Add to a group's line when a change adds to it, rather than adding ano
 - **Speech above their heads:** what an Elder or Necromantic boss says shows over it, not across its face.
 
 ### Skins
-- **The big skins redrawn:** the ten the Armoire sells for 800 gold (the Star Cartographer, Grand Maestro, Eclipse King, Megalodon, Titan Artificer, Pactbinder, Apex Sovereign, Archdruid, Celestial Grandmaster, Thousand-Palm Avatar) each have a shape of their own and a clear face, as does the Rosen Blade.
-- **The Realm Pass's eleven tidied:** the Cinderblade Ronin, Slagborn Knight, Pyreheart and Phoenix Reborn have clear faces, and the Stargazer wears green and gold, so nobody takes them for the Frostcrown Archmage.
-- **Smaller attacks:** all of these now strike with a weapon that stays in the hand and points where they face, not a huge swing beside them.
-- **Steadier dark skins:** the Twilight Archmage, Lost Golem, Horrific Sorcerer, Parasitic Host, Ghost Archer, Acidified Assassin and Crystal Kunoichi have clearer shapes and eyes.
+- **The Realm Pass's skins redrawn:** each has something nobody else has, from the Archmage's crown of ice and the Stargazer's telescope to the heart burning on Pyreheart's chest, and most have eyes that glow in the dark of a hood or helm.
+- **The big Armoire skins redrawn:** the ten sold for 800 gold each have a shape of their own and a clear face.
+- **Old set skins redrawn:** the Rosen Blade, Lost Golem, Horrific Sorcerer, Parasitic Host and Crystal Kunoichi now look like what they're called. The Twilight Archmage, Ghost Archer and Acidified Assassin have clearer shapes and eyes.
+- **Smaller attacks:** all the redrawn skins strike with a weapon that stays in the hand and points where they face, not a huge swing beside them.
 
 ## 2.7.9 (2026-12-26)
 

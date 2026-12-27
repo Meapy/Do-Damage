@@ -56,17 +56,17 @@ PET_FX_TEXT = {
 
 # what each skin looks like and does (tools/draw_pass_skins.py, auras.rs's SkinLook), by its id
 SKIN_TEXT = {
-    "Frostcrown Archmage": "An archmage of the deep winter, snow and frost about them.",
-    "Winterguard": "A knight in ice-clad plate, his breath steaming from the helm.",
-    "Aurora Ranger": "An archer with the northern lights over her head.",
-    "Cinderblade Ronin": "Burnt lacquer and a red war mask. He draws from the hip, his blade alight, and leaves a line of fire where he runs.",
-    "Slagborn Knight": "Cooling slag with lava in its cracks. His maul's head is still molten, and the ground glows under his feet.",
-    "Pyreheart": "Hair of flame to the waist and a heart you can see beating. Fire licks from his wand as he strikes.",
-    "The Phoenix Reborn": "A beaked helm and wings of fire that open behind them. A small burning bird leaves the sceptre with each blow.",
-    "The Stargazer": "An old astrologer with the heavens in his staff, planets circling him, in a robe of dusk green and gold. A star lights in his staff as he strikes.",
+    "Frostcrown Archmage": "A king of winter under a great crown of ice, pale eyes in its shadow and a white beard to the belt.",
+    "Winterguard": "Great horns of ice on a dark helm, blue eyes burning in it, and a sword hewn out of a glacier.",
+    "Aurora Ranger": "A masked archer in a fox-eared hood. Her tail is the northern lights, and so is the sky over her head.",
+    "Cinderblade Ronin": "A samurai in red lacquer, gold horns on his helm. His blade is alight, and he leaves a line of fire where he runs.",
+    "Slagborn Knight": "Armour of cooling slag, the melt still glowing in his chest and in his maul. The ground cracks under his feet.",
+    "Pyreheart": "Hair of flame, eyes like coals, and a burning heart as big as his chest that you can see beating.",
+    "The Phoenix Reborn": "A bird of fire in white and gold, its wings spread. A small burning bird leaves its sceptre with each blow.",
+    "The Stargazer": "An old astronomer with a brass telescope, gold eyes under his hat and planets circling him.",
     "Voidstep": "Two eyes in a hood, and stardust for feet. Comes apart into it to strike with two crossed daggers.",
-    "Moonlit Huntress": "Silver hair under a crescent moon of her own. Her arrows are tipped with another.",
-    "The Living Constellation": "The night sky standing up, a galaxy turning beneath it. It reaps with a scythe strung from stars.",
+    "Moonlit Huntress": "Silver hair, and the moon itself behind her head. Her bow is another crescent.",
+    "The Living Constellation": "The night sky standing up as a reaper, crowned in stars, a galaxy turning beneath it. Its scythe has a blade of light.",
 }
 
 

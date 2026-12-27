@@ -15,7 +15,7 @@
   Moonlit Scribe         long silver hair with a crescent clip, a lavender robe with a white sash, a
                          quill of moonlight
   Star Cartographer      (16 by 16) all hat and quill: a wide-brimmed midnight hat with one great
-                         gold star, a coat open on a star chart, a white plume taller than they are
+                         gold star, a star chart held open, a white plume taller than they are
 
 They're drawn in the classes' own layout, as the Monk's are (tools/draw_monk.py, whose `figure`
 draws these too; the 16 by 16 is in tools/great_skins/sky.py): five-wide faces with black eyes, the classes' skin colour, two

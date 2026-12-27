@@ -7,11 +7,12 @@ speckled, with no eyes. The characters are as they were; what's done to them:
   pixel of another tone taking its neighbours' (`calm`);
 - eyes are lit in the dark of the face, in every frame (`eyes`: a run of the original's own letters,
   as it reads across, and what it becomes: * an eye, # the dark round it);
-- the Rosen Blade, whose frames hardly moved, is drawn anew (tools/great_skins/rose.py).
+- five that couldn't be saved are drawn anew: the Rosen Blade (tools/great_skins/rose.py), the Lost
+  Golem, the Horrific Sorcerer, the Parasitic Host and the Crystal Kunoichi (sets.py).
 
-The originals are kept in tools/great_skins/set_skins.png, their dye masks beside them, a block a
+The retouched ones' originals are kept in tools/great_skins/set_skins.png, their dye masks beside them, a block a
 skin in SKINS' order; this writes the skins' blocks in the client's playersSkins16.png and its mask.
-Needs Pillow. `--preview` saves before and after side by side.
+Needs Pillow. `--preview` saves their before and after side by side.
 """
 import os
 import sys
@@ -21,6 +22,7 @@ from PIL import Image, ImageFilter
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import draw_druid as druid  # noqa: E402
 from great_skins.rose import ROSEN  # noqa: E402
+from great_skins.sets import GOLEM, HOST, KUNOICHI, SORCERER  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SHEET = os.path.join(os.path.dirname(HERE), "client", "src", "kabam", "rotmg", "assets", "prod", "objects", "playersSkins16")
@@ -93,36 +95,21 @@ SKINS = [
                "1a1230 2c1f4e 46337a 6a4fb0 947ad8"),
               ("a29472 beb792 dfdfb7", "a8966c d8cc9c fffbe0"), ("a58cad bfbed5 a984ab", "a088d0 dcd8f8"), ("8aff29", "9cff3c")],
           "q=0e050c m=41313b v=3e2e38", [("mqqm", "*##*"), ("vqqv", ".##.")], "9cff3c"),
-    # the Lost Golem: brown on brown; now fired clay with embers for eyes
-    Clear(14, [("2f160e 3e1c10 993b20 1e0903 89281a a54824 4a190e 28140e 7b341e 3e1c11 a44322 572618 894020 b5652c 602a1a b23c11 37190e 781413 351105 "
-                "7f2b0f 762712 af411d 71301d 571b0f 512416 9b3018 98401f 963a1c 85341a 4f0f04 a64220 470707 560808 7a0901 af390e 962312",
-                "3a1410 6e2a1a ac4a26 e07c3c ffb468"),
-               ("e57e16 c65213 c36b30", "ff8a1e ffd23c")],
-          "b=000000", [("bbbbb", "*##*#"), ("bbbb", "*##*"), ("bbb", "*#*")], "ffe04a"),
-    # the Horrific Sorcerer: pinks of one lightness; its green eyes were its darkest pixels
-    Clear(17, [("7a163b 360c1b a62e62 c32f86 190511 361e28", "3c0a26 7c1444 b8286c e4509e"),
-               ("c4aeb5 a77b88 6d3d52 845664", "6e4460 b08aa2 f0dce6"), ("2e7311 54b81c 77f676", "5cff3a c8ffb0"), ("9ede09 d2ff61", "9cec14 e8ff8a")]),
-    # the Parasitic Host: eyes in the hood, the flesh paler than the robe, the claws greener
-    Clear(18, [("69280b b22b0d ef4d16 823417 3b0000 825248", "3a0808 82200e d23c12 ff7a34"), ("a96464 874a4a d18585 b54e42 ad8989", "9a4a5a d87c86 ffb4b0"),
-               ("8a9373 9faa86 6a7353", "5a7a44 9cc46c"), ("f0c4bf f2e2da e9c8c8 efb6aa", "ffdcd2 fffaf2")],
-          "h=8a9373 b=3b0000 l=9faa86", [("hblb", ".*#*")], "e4ff5a"),
     # the Ghost Archer: white speckle; its eyes lit all the time, not only as it shoots
     Clear(22, [("a0d7db 75a8bd ffffff", "6cb0dc b4e6f8 ffffff"), ("162e59 3a5378", "22407e 4a78b4"), ("0a1424", "0c1430"), ("2c58a8 213d6e", "f0ffff f0ffff")],
           "d=162e59 f=0a1424 g=2c58a8 h=213d6e", [("dfd", "*#*"), ("gfg", "*#*"), ("hfh", "*#*")], "5cf0ff"),
     # the Acidified Assassin: the hood's face hollow and dark, two acid eyes in it
     Clear(26, [("6ca127 adc718 f2f200", "4e9a28 a4dc20 f6ff4a"), ("216e0f", "14481a"), ("383a52 565f6b 15151f 5c8062", "1a1a2c 44486c 7c88a8")],
           "a=6ca127 d=216e0f", [("dadddad", "##*#*##"), ("daaddad", "#######"), ("dadddaa", "###*#*."), ("ddaddaa", "######.")], "f6ff4a", "10260e", calm=False),
-    # the Crystal Kunoichi: her two violets one shade apart; now they are light and dark, her eyes lit
-    Clear(28, [("584573", "5a4296"), ("636899", "8c9cea"), ("313040", "2a2444"), ("7cade6 bae9ff", "78c4ff d4f6ff"), ("ffbad5 e87dd1", "ff7ad2 ffc8ec")],
-          "a=584573 b=636899 c=313040", [("accca", ".*#*."), ("acccac", ".*#*.."), ("abcca", "..#*."), ("accbb", ".#*..")], "ff9ce8", "1c1632", calm=False),
 ]
-ROSEN_INDEX = 8
+# those drawn anew, by their block
+ANEW = {8: ROSEN, 14: GOLEM, 17: SORCERER, 18: HOST, 28: KUNOICHI}
 
 
 def main():
     sheet, mask = Image.open(SHEET + ".png").convert("RGBA"), Image.open(SHEET + "Mask.png").convert("RGBA")
     kept, kept_mask = Image.open(KEPT + ".png").convert("RGBA"), Image.open(KEPT + "_mask.png").convert("RGBA")
-    preview = Image.new("RGBA", (W * 2 + 8, H * (len(SKINS) + 1)), (0, 0, 0, 0))
+    preview = Image.new("RGBA", (W * 2 + 8, H * len(SKINS)), (0, 0, 0, 0))
     for i, skin in enumerate(SKINS):
         box = (0, i * H, W, (i + 1) * H)
         was = kept.crop(box)
@@ -131,13 +118,12 @@ def main():
         mask.paste(new_mask, (0, skin.index * H))
         preview.paste(was, (0, i * H))
         preview.paste(new, (W + 8, i * H))
-    sheet.paste(ROSEN.block(), (0, ROSEN_INDEX * H))
-    mask.paste(ROSEN.mask(druid.mask_color), (0, ROSEN_INDEX * H))
-    preview.paste(kept.crop((0, len(SKINS) * H, W, (len(SKINS) + 1) * H)), (0, len(SKINS) * H))
-    preview.paste(ROSEN.block(), (W + 8, len(SKINS) * H))
+    for index, skin in ANEW.items():
+        sheet.paste(skin.block(), (0, index * H))
+        mask.paste(skin.mask(druid.mask_color), (0, index * H))
     sheet.save(SHEET + ".png")
     mask.save(SHEET + "Mask.png")
-    print(f"{len(SKINS) + 1} set skins")
+    print(f"{len(SKINS) + len(ANEW)} set skins")
     if "--preview" in sys.argv:
         scale = 5
         big = preview.resize((preview.width * scale, preview.height * scale), Image.NEAREST)
