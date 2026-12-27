@@ -36,6 +36,8 @@ namespace Shared
             public int Allowed;
             public bool Full;
             public bool SinglePlayer;
+            // a dungeon of somebody else's own (First Steps, World.OwnedBy): nobody they ask gets in
+            public bool Private;
             // a realm closing (Oryx is coming): no one new gets in
             public bool Closed;
             // an instance only joined at its start (a Crucible climb), now under way
@@ -72,6 +74,8 @@ namespace Shared
             }
             if (p.Same)
                 return $"You're already with {target}.";
+            if (p.Private)
+                return $"{target} is in a {p.Name} of their own, for their First Steps: nobody else can go in.";
             if (p.Begun)
                 return $"{target}'s climb of {p.Name} has begun: it can only be joined at the start.";
             if (p.BeenIn || (p.Allowed > 0 && p.Trips >= p.Allowed))
@@ -106,6 +110,9 @@ namespace Shared
             return null;
         }
 
+        // told to the player whose own dungeon it is, when they ask others in
+        public static string OwnDungeon(string name) => $"This {name} is yours alone, for your First Steps: nobody else can come in.";
+
         private static string SummonRefusal(Place p, string target)
         {
             switch (p.Kind)
@@ -116,6 +123,8 @@ namespace Shared
             }
             if (p.Same)
                 return $"{target} is already with you.";
+            if (p.Private)
+                return OwnDungeon(p.Name);
             if (p.Begun)
                 return $"Your climb of {p.Name} has begun: nobody can join it now.";
             if (p.BeenIn || (p.Allowed > 0 && p.Trips >= p.Allowed))

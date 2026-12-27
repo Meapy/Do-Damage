@@ -64,6 +64,7 @@ namespace WorldServer.core.worlds.impl
         }
 
         public override bool AllowedAccess(Client client) => !Closed || client.Account.Admin;
+        protected override string NoEntry => $"{GetDisplayName()} is closing: nobody new can go in.";
 
         protected override void UpdateLogic(ref TickTime time)
         {

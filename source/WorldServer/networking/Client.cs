@@ -155,12 +155,12 @@ namespace WorldServer.networking
                 return;
             }
 
-            // an Arena game or minigame that has already started turns latecomers away here, with a
-            // message, rather than disconnecting them at the Hello
+            // a world that won't have them (an Arena game under way, a realm closing, a new player's
+            // own dungeon) turns them away here, with a message, and they stay where they are
             var target = GameServer.WorldManager.GetWorld(pkt.GameId);
-            if (target is DoomedMinigame && !target.CanEnter(this))
+            if (target != null && !target.CanEnter(this))
             {
-                Player?.SendError("That game has already started. Wait for the next one.");
+                Player?.SendError(target.WhyNoEntry());
                 return;
             }
 

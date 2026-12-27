@@ -345,7 +345,9 @@ dotnet test source\Tests                                                        
   `quests.json`, `QuestTracker.TickNewcomer`) start again with `reset`; `step` finishes the
   current one. A test stack puts every character at level 20, which ends them (nor does `/gear` give
   anything): test them with `iso_stack.py start --no-max` and a guest, made admin in the stack's
-  Redis (`admin` is one byte, `rank` 6) for `/questadmin`. The client has its own words for them
+  Redis (`admin` is one byte, `rank` 6) for `/questadmin`. For the Sprite World of their own, with
+  `bsk-bot --char new`: `/level 20` (which does the first steps by itself), `/questadmin step` three
+  times, `/guide go`. The client has its own words for them
   (`newcomer.rs`): a test compares the two.
 - **The Lantern Company** (`core/adventurers/`): numbers and rules in `CompanyRules` and
   `GuideRules` (`CompanyTests`), nothing tunable elsewhere. Shared moves (following,

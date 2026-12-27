@@ -494,6 +494,13 @@ namespace WorldServer.core.commands.player
                     return false;
                 }
 
+                // a new player's own dungeon (First Steps)
+                if (world.OwnedBy != 0)
+                {
+                    player.SendError(Shared.VisitRules.OwnDungeon(world.GetDisplayName()));
+                    return false;
+                }
+
                 if (party.WorldId == player.World.Id)
                 {
                     player.SendError("Your party members are in the world already!");

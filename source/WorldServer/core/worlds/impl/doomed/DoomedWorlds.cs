@@ -194,6 +194,7 @@ namespace WorldServer.core.worlds.impl.doomed
 
         // whether new players can still join (the countdown before the game hasn't ended)
         public virtual bool Joinable => true;
+        protected override string NoEntry => "That game has already started. Wait for the next one.";
 
         protected bool CountingDown => _countdown >= 0;
 

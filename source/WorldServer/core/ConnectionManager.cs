@@ -191,8 +191,15 @@ namespace WorldServer.core
 
             if (!world.CanEnter(client))
             {
-                client.SendFailure("Invalid Access Permissions [If you think this is a bug report it :)].", FailureMessage.MessageWithDisconnect);
-                return;
+                // Client.Reconnect turns most away before they leave; it closed to them on the way (a
+                // realm closing, a game starting), or they came from another world server
+                client.SendPacket(new Text() {
+                    BubbleTime = 0,
+                    NumStars = -1,
+                    Name = "*Error*",
+                    Txt = world.WhyNoEntry()
+                });
+                world = client.GameServer.WorldManager.GetWorld(World.NEXUS_ID);
             }
 
             if (world.InstanceType == WorldResourceInstanceType.Vault)

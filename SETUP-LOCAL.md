@@ -4150,12 +4150,19 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   player sees, paid as they're done; a Company Lantern (pet) for the last. They start for an account
   none of whose characters ever reached level 20, and are over for any other. A step counts one of
   the quests' events, or looks at how things stand every second (`here`, `geared`, `charLevel`).
-  Experience is doubled until level 20. The Sprite World and Elder Sprite World are the player's own;
+  Experience is doubled until level 20. The Sprite World and Elder Sprite World are the player's own
+  (`World.OwnedBy`): `/visit`, `/summon`, the help calls, `/pinviteworld` and the Scrying Glass say so
+  when asked (`VisitRules.Place.Private`), and only admins get in;
   Elder Limon's remains wait there, and Morrow gives another relic if the first was wasted. State is
   `new` in the account's `progress` JSON: the steps done by id, those owed (a guest's, paid as they
   next come in once registered), the current one's progress, the guide sent off, rescues had.
   `/guide talk | go | off | on` is what the client's buttons send. Messages 187 and 188 carry the
   guides' lines by id, which the client words itself, naming the player's own Nexus key.
+- **Turned away from a world** (`World.CanEnter`, `WhyNoEntry`): a world that won't have a player (a new
+  player's own dungeon, a realm closing, an Arena game under way) turns them away in `Client.Reconnect`:
+  they stay where they are and are told why. If it closed to them on the way there, or they came from
+  another world server, `ConnectionManager.HandleConnect` puts them in the Nexus with the same words. It
+  used to disconnect them with "Invalid Access Permissions".
 - **Gifts in the quest log** (2026-10-27; `quests.json` `gifts`, `QuestBook.ClaimGift`, `QuestTracker.CLAIM_GIFT` = 6, `client-rs/app/src/quests.rs`): a gift is a reward every account can claim once between two UTC days (`from`, `until`, both included), kept by id in the quest state's `gifts` list. The Rust client shows each open gift as a banner on the Daily Rewards tab, counts it in the tab's badge and pops up once a session while one waits. Gifts go at the end of `QUESTS_DATA`, which older clients stop reading before, so they keep working (they only see a higher waiting count from the NPCs). The first is a Lil' Oryx Generator, until 2026-11-27.
 - **Customize** (2026-11-05; `Shared/champions/LookChoice.cs`, `QuestTracker.ChooseColor` / `ChooseGlow` and `GLOW` = 7, `DbAccount.NameFrom` / `GlowFrom`, `Player.UpdateGlow` / `UpdateNameColor`, `client-rs/app/src/quests.rs` `draw_customize`): the Escape menu's Customize window picks where the chat name colour and the glow come from, and the quest log's Achievements tab no longer has the name colours. The name: `nameFrom` 0 (the default) is the Achievements board's colour while the place is held, else the rank colour chosen (`ColorNameChat`); 1 always the chosen one. `COLOR` takes `champion` as well as a rank (a rank sets 1). The glow: `glowFrom` 0 automatic (own `/glow`, Stars board, Legends' red, as before), 1 Stars board, 2 Legends, 3 own, 4 none; a source the player no longer has falls back to automatic. `QuestsData` ends with the choices (`QuestLooks`: champion colour and glow, legend, own glow, the two sources), after the gifts, so older clients stop before them; an older client still sends `COLOR <rank>`, which picks the rank colour over a champion's. Client and world server ship together. `--quests customize` opens the window in tests.
 - **Every ended Arena season's glow** (2026-12; `ArenaFirsts.Ended`, `Glow`, `Held`;

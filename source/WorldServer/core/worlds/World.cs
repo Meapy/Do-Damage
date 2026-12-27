@@ -234,7 +234,7 @@ namespace WorldServer.core.worlds
                 return false;
             var id = client.Account.AccountId;
             if (OwnedBy != 0 && OwnedBy != id)
-                return client.Account.Admin;
+                return client.Account.IsAdmin;
             if ((!Begun || _comped.ContainsKey(id)) && _invited.TryGetValue(id, out var until))
             {
                 if (DateTime.UtcNow < until)
@@ -243,6 +243,13 @@ namespace WorldServer.core.worlds
             }
             return AllowedAccess(client);
         }
+
+        // what somebody CanEnter turns away is told
+        public string WhyNoEntry() =>
+            SealedDungeons.WhyAdminsOnly(IdName)
+            ?? (OwnedBy != 0 ? $"That {GetDisplayName()} is another player's own: nobody else can go in." : NoEntry);
+
+        protected virtual string NoEntry => $"You can't go into {GetDisplayName()} right now.";
 
         public void Broadcast(OutgoingMessage outgoingMessage)
         {
