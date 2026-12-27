@@ -263,10 +263,11 @@ namespace WorldServer.logic.behaviors
     }
 
     // The Duat's drops, each player's own: Infernal Potions (never of Life or Mana), each one a
-    // chance (PotionChance); the white-bag gear, each 1 in 100 (WhiteChance: a keeper's own for its
-    // trial passed, Kheperu's bow and dagger from him); from Kheperu, his Unstable Essence, three or
-    // four Greater Potions (never of Life or Mana) and, once for each account, the Essence
-    // Stabilizer. Each kind of bag on its own (white, cyan, potions), eight to a bag.
+    // chance (PotionChance); the white-bag gear, each 1 in 100 (WhiteChance, times an event's,
+    // ServerEvents.WhiteChance: a keeper's own for its trial passed, Kheperu's bow and dagger from
+    // him); from Kheperu, his Unstable Essence, three or four Greater Potions (never of Life or
+    // Mana) and, once for each account, the Essence Stabilizer. Each kind of bag on its own (white,
+    // cyan, potions), eight to a bag.
     internal static class DuatLoot
     {
         public const string Essence = "Unstable Essence", Stabilizer = Player.DuatStabilizer;
@@ -312,6 +313,7 @@ namespace WorldServer.logic.behaviors
         {
             var data = world.GameServer.Resources.GameData;
             Item Find(string id) => data.IdToObjectType.TryGetValue(id, out var t) && data.Items.TryGetValue(t, out var item) ? item : null;
+            var whiteChance = WhiteChance * Shared.resources.ServerEvents.WhiteChance(world.GameServer.Configuration.serverSettings.events, DateTime.UtcNow);
             foreach (var p in DuatUtil.Living(world))
             {
                 var items = new List<Item>();
@@ -325,7 +327,7 @@ namespace WorldServer.logic.behaviors
                     for (var i = Random.Shared.Next(3, 5); i > 0; i--)
                         items.Add(Find(Greater[Random.Shared.Next(Greater.Length)]));
                 foreach (var id in spoils.Whites)
-                    if (Random.Shared.NextDouble() < WhiteChance)
+                    if (Random.Shared.NextDouble() < whiteChance)
                         items.Add(Find(id));
                 var account = p.Client?.Account;
                 if (spoils.Stabilizer && account != null && !account.StabilizerDropped && !account.AnvilStable && Find(Stabilizer) is Item stabilizer)

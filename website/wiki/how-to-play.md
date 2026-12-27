@@ -82,6 +82,8 @@ Monsters drop loot in bags. The rarer the bag, the better what's inside:
 
 {{gen:bags}}
 
+{{gen:white-event}}
+
 Good loot is **soulbound**: the bag is yours alone, and only shows if you did enough of the damage.
 Doing more damage also raises your chances. Healing and buffing other players counts too.
 

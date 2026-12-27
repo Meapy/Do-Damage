@@ -262,6 +262,20 @@ namespace WorldServer.logic.loot
         public static double Chance(double probability, double boost, double worldRate) =>
             Math.Min(1, probability * boost) * worldRate;
 
+        // What the timed events running now (ServerEvents) multiply an item's own chance by, before the
+        // boosts. The Necromantic Relic's is already in its chance (BossResurrection.AddRelicDrop).
+        public static double EventRate(Item item, ServerEvent[] events, DateTime utcNow)
+        {
+            if (ServerEvents.IsStatPotion(item.ObjectId))
+                return ServerEvents.PotionChance(events, utcNow);
+            if (item.BagType != WhiteBag)
+                return 1;
+            var white = ServerEvents.WhiteChance(events, utcNow);
+            return Shared.crucible.CrucibleRules.IsWhiteBag(item.ObjectId)
+                ? white * ServerEvents.CrucibleWhiteChance(events, utcNow)
+                : white;
+        }
+
         // a boss's drops under a LootRate: that share of them, rounded up, picked at random
         public static List<Item> KeepShare(List<Item> drops, double share)
         {
@@ -329,9 +343,7 @@ namespace WorldServer.logic.loot
             }
 
             var events = enemy.GameServer.Configuration.serverSettings.events;
-            var potionChance = ServerEvents.PotionChance(events, DateTime.UtcNow);
             var potionAmount = ServerEvents.PotionAmount(events, DateTime.UtcNow);
-            var crucibleWhite = ServerEvents.CrucibleWhiteChance(events, DateTime.UtcNow);
 
             var privDrops = new Dictionary<Player, IList<Item>>();
             var shares = new Dictionary<Player, double>();
@@ -403,16 +415,14 @@ namespace WorldServer.logic.loot
                         }
 
                         // a stat potion during an event (ServerEvents): its own chance and its amount
-                        // multiplied, the boosts on top as for any drop; a Crucible white bag's chance too
+                        // multiplied, the boosts on top as for any drop; a white bag item's chance too
                         var potion = ServerEvents.IsStatPotion(item.ObjectId);
                         var seasonalDropKey = i.SeasonalKey == null ? null : SeasonalDropKey(enemy, player, i);
                         var itemChance = seasonalDropKey != null
                             && player.Client.GameServer.Database.Conn.KeyExists(seasonalDropKey)
                                 ? i.RepeatProbability
                                 : i.Probabilty;
-                        var own = potion ? itemChance * potionChance
-                            : Shared.crucible.CrucibleRules.IsWhiteBag(item.ObjectId) ? itemChance * crucibleWhite
-                            : itemChance;
+                        var own = itemChance * EventRate(item, events, DateTime.UtcNow);
                         // Hard Mode: a white bag's item twice as likely, the Necromantic Relic 1.5 times
                         if (player.IsHardMode)
                             own *= core.HardModeRules.DropRate(item);

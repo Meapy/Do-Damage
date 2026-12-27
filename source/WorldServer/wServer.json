@@ -67,6 +67,13 @@
                 "start": "2026-12-26T00:00:00Z",
                 "end": "2027-01-10T00:00:00Z",
                 "crucibleClimbs": 2
+            },
+            {
+                "name": "White Winter",
+                "start": "2026-12-27T00:00:00Z",
+                "end": "2027-01-11T00:00:00Z",
+                "whiteChance": 2,
+                "relicChance": 2
             }
         ]
     }

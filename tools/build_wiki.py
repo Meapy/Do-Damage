@@ -1592,16 +1592,37 @@ class Gen:
                             pct(self.d.resurrection().get("relicThreshold"))))
         return "".join(notes)
 
+    def gen_white_event(self, used):
+        """A note under the loot bags while a timed event in wServer.json makes every white bag drop
+        more often (whiteChance), or is still to come: nothing once it's over."""
+        import datetime
+        now = datetime.datetime.now(datetime.timezone.utc)
+        notes = []
+        for e in wd.server_events():
+            x = float(e.get("whiteChance", 1) or 1)
+            if x <= 1 or e["end"] <= now:
+                continue
+            last = e["end"] - datetime.timedelta(seconds=1)
+            until = ("until the end of %d %s (UTC)" % (last.day, last.strftime("%B")) if e["end"].time() == datetime.time(0)
+                     else "until %d %s, %s UTC" % (e["end"].day, e["end"].strftime("%B"), e["end"].strftime("%H:%M")))
+            since = "" if e["start"] <= now else " from %d %s" % (e["start"].day, e["start"].strftime("%B"))
+            times = {2: "twice", 3: "three times"}.get(x, "%g times" % x)
+            notes.append('<div class="note"><p><strong>Event: %s.</strong> Everything that drops in a white bag drops %s '
+                         'as often%s %s, before your loot boosts. The chances on the wiki are the usual ones. '
+                         '<code>/boosts</code> in the game shows it while it runs.</p></div>'
+                         % (esc(e.get("name", "")), times, since, until))
+        return "".join(notes)
+
     def gen_crucible_event(self, used):
         """A note on the Crucible page while a timed event in wServer.json multiplies its climbs a
-        day (crucibleClimbs) or its champions' white bags (crucibleWhiteChance), or is still to
-        come: nothing once it's over."""
+        day (crucibleClimbs) or its champions' white bags (crucibleWhiteChance, or whiteChance for
+        every white bag), or is still to come: nothing once it's over."""
         import datetime
         now = datetime.datetime.now(datetime.timezone.utc)
         notes = []
         for e in wd.server_events():
             x = int(e.get("crucibleClimbs", 1) or 1)
-            w = float(e.get("crucibleWhiteChance", 1) or 1)
+            w = float(e.get("crucibleWhiteChance", 1) or 1) * float(e.get("whiteChance", 1) or 1)
             if (x <= 1 and w <= 1) or e["end"] <= now:
                 continue
             last = e["end"] - datetime.timedelta(seconds=1)
