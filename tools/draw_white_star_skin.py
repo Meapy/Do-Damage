@@ -20,7 +20,6 @@ Outputs (generated, don't edit):
   the Rust client (auras.rs).
 Needs Pillow. `--preview` also saves the sheet as the game draws it (8 times bigger, outlined).
 """
-import math
 import os
 import sys
 import xml.etree.ElementTree as ET
@@ -149,11 +148,16 @@ KNIGHT = {
 # --- how he moves -------------------------------------------------------------------------------
 # The frames besides the standing one are posed from its own drawing, cut into parts (head, body,
 # arms, legs), over a cape drawn for each, so he looks the same in all of them: his arms swing against his legs and his
-# cape sways as he walks; to strike he sinks and heaves the sword level over his head, then cuts,
-# leaving a crescent of light. Every way he faces strikes two frames wide.
+# cape sways as he walks; to strike he sinks and heaves the sword level over his head, then thrusts it
+# the way he faces, held in his hand and no larger than half of him.
 
-# the crescent: white at its edge, then the blade's gilt, then gold
-CUT = [(255, 255, 255), (252, 230, 146), (255, 206, 74)]
+# the greatsword as he thrusts it: the guard, the gilded blade, and a star's glint at its point
+THRUST = [
+    "g....x.",
+    "gllllzx",
+    "gLLLLx.",
+    "g......",
+]
 
 
 # The cape, its light placed by hand rather than shaded: stone from sunlit to deep fold, and its
@@ -241,19 +245,13 @@ class Frame:
                     self.img.putpixel((px, py), CLOTH[ch] + (255,))
         return self
 
-    def cut(self, cx, cy, rx, ry, start, end=0, thick=0.36):
-        """The crescent of light round (cx, cy), its outer edge `rx` by `ry`, from angle `start`
-        (degrees, 0 right, 90 down), where it's thinnest, to the blade at `end`."""
-        for y in range(CELL):
-            for x in range(self.img.width):
-                dx, dy = (x - cx) / rx, (y - cy) / ry
-                k = (math.degrees(math.atan2(dy, dx)) - start) / (end - start)
-                d = 1 - math.hypot(dx, dy)
-                if 0 <= k <= 1:
-                    t = thick * k ** 0.8
-                    if 0 <= d < t:
-                        self.img.putpixel((x, y), CUT[0 if d < t * 0.45 else 1 if d < t * 0.78 else 2] + (255,))
-        return self
+    def strike(self, way, x, y, weapon):
+        """`weapon`, rows pointing right from the hand and at most 7 by 7, turned the way he faces,
+        from (x, y): as the other skins' blows (tools/pass_skins/rig.py `Skin.strike`)."""
+        assert len(weapon) <= 7 and all(len(r) <= 7 for r in weapon), weapon
+        mid = len(weapon) // 2
+        at = {"right": lambda i, j: (x + i, y + j), "down": lambda i, j: (x - j, y + i), "up": lambda i, j: (x + j, y - i)}[way]
+        return self.draw([(*at(i, j - mid), ch) for j, row in enumerate(weapon) for i, ch in enumerate(row) if ch != "."])
 
 
 def level_sword(x, y, length, way=1):
@@ -292,11 +290,10 @@ def frames_down():
     up.lay(body, dy=2, box=(4, 7, 12, 13)).lay(body, dy=2, box=arm_l).lay(body, dy=2, box=head)
     up.draw([(12, 9, "gG"), (12, 8, "mmM"), (13, 3, "mM"), (13, 4, "mM"), (13, 5, "mM"), (13, 6, "mM"), (12, 7, "mmM"),
              (13, 2, "bb")]).draw(level_sword(13, 1, 10, -1))
-    cut = Frame(wide=True).cut(8, 12, 20, 12.5, -105).cloth(CAPE_FRONT, 0, 10, lean=-1)
+    cut = Frame(wide=True).cloth(CAPE_FRONT, 0, 10, lean=-1)
     cut.draw([(2, 14, "mmmM"), (1, 15, "bbB"), (10, 14, "mmMM"), (11, 15, "bbB")])
     cut.lay(body, dy=1, box=(4, 7, 12, 13)).lay(body, dy=1, box=arm_l).lay(body, dy=1, box=head)
-    cut.draw([(12, 8, "gG"), (11, 9, "gmmG"), (11, 10, "mmmM"), (12, 11, "mmM"), (13, 12, "bb")])
-    cut.draw(level_sword(15, 12, 11))
+    cut.draw([(12, 7, "ggG"), (12, 8, "mmbb")]).strike("down", 14, 9, THRUST)
     return [stand, one, two, None, up, cut]
 
 
@@ -315,10 +312,10 @@ def frames_right():
     up.draw([(8, 10, "ggG"), (9, 9, "mmM"), (11, 8, "mM"), (12, 7, "mM"), (13, 3, "mM"), (13, 4, "mM"), (13, 5, "mM"),
              (13, 6, "mM"), (13, 2, "bb")]).draw(level_sword(13, 1, 10, -1))
     # the lunge
-    cut = Frame(wide=True).cut(10, 12, 20.5, 12.5, -105).cloth(CAPE_STREAMING, 0, 7)
+    cut = Frame(wide=True).cloth(CAPE_STREAMING, 0, 7)
     cut.draw([(4, 14, "mmM"), (2, 15, "bbB"), (11, 14, "mMM"), (12, 15, "bbB")])
     cut.lay(body, dx=1, dy=1, box=(5, 7, 12, 13)).lay(body, dx=1, dy=1, box=head)
-    cut.draw([(8, 9, "ggG"), (8, 10, "mmmM"), (10, 11, "mmMbb")]).draw(level_sword(15, 11, 12))
+    cut.draw([(8, 9, "ggG"), (8, 10, "mmmM"), (10, 11, "mmMbb")]).strike("right", 15, 11, THRUST)
     return [stand, one, two, None, up, cut]
 
 
@@ -345,9 +342,8 @@ def frames_up():
     up = Frame().lay(body, dy=2, box=arm_r)
     back(up, dy=1).draw([(1, 2, "bb"), (1, 3, "mM"), (1, 4, "mM"), (1, 5, "mM"), (1, 6, "mM"), (1, 7, "mmM"),
                          (1, 8, "mmM"), (2, 9, "gg")]).draw(level_sword(2, 1, 10))
-    cut = Frame(wide=True).cut(9, 11, 20, 11.5, -110, thick=0.38)
-    cut.lay(body, dy=1, box=arm_l)
-    back(cut, sway=-2, dy=1).draw([(12, 8, "gG"), (12, 9, "mmM"), (12, 10, "mmMbb")]).draw(level_sword(17, 10, 10))
+    cut = Frame(wide=True).lay(body, dy=2, box=arm_r)
+    back(cut, sway=-2, dy=1).draw([(1, 9, "ggG"), (1, 8, "mmM"), (1, 7, "bb")]).strike("up", 1, 6, THRUST)
     return [stand, one, two, None, up, cut]
 
 

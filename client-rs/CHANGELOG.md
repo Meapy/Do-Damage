@@ -56,7 +56,7 @@ details). Add to a group's line when a change adds to it, rather than adding ano
 - **The Realm Pass's skins redrawn:** each has something nobody else has, from the Archmage's crown of ice and the Stargazer's telescope to the heart burning on Pyreheart's chest, and most have eyes that glow in the dark of a hood or helm.
 - **The big Armoire skins redrawn:** the ten sold for 800 gold each have a shape of their own and a clear face.
 - **Old set skins redrawn:** the Rosen Blade, Lost Golem, Horrific Sorcerer, Parasitic Host and Crystal Kunoichi now look like what they're called. The Twilight Archmage, Ghost Archer and Acidified Assassin have clearer shapes and eyes.
-- **Smaller attacks:** all the redrawn skins strike with a weapon that stays in the hand and points where they face, not a huge swing beside them.
+- **Smaller attacks:** all the redrawn skins, the First White Star and the Asura of a Thousand Cuts strike with a weapon that stays in the hand and points where they face, not a huge swing beside them.
 
 ## 2.7.9 (2026-12-26)
 

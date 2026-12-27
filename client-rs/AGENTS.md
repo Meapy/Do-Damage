@@ -159,7 +159,8 @@ python tools\testclient\iso_stack.py --slot 1 stop
 
 To film many skins at once, give guest accounts a character in each (`--skin`) and run a bot apiece,
 shooting at a spawned Pirate with millions of HP (a Sheep isn't an enemy); `/removepet` first, as pets
-hide them. The first `--say` line can be lost, so start it with `/god;;`.
+hide them. The first `--say` line can be lost, so start it with `/god;;`; so can a `/tppos` just after
+joining a fresh stack: send it twice.
 
 `bsk-bot` logs in, joins the Nexus with the first living character (`--char <id>` picks one, or it
 makes a Wizard; `--char new` makes a character of `--class` even when the account has living
