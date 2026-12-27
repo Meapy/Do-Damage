@@ -987,7 +987,7 @@ pub struct OptionsUi {
     bubble_menu: bool,
     rect: Option<[f32; 4]>,
     hits: Vec<(Hit, [f32; 4])>,
-    /// "Return home" was pressed: back to the Nexus.
+    /// "Return home" was pressed: out of the game, to the main menu.
     pub go_home: bool,
     /// Opened in the game (not the main menu), where "Return home" means something.
     pub in_game: bool,
@@ -1408,7 +1408,11 @@ impl OptionsUi {
                     let edge = if on { color::ACCENT } else if inside(row, mouse) { color::BORDER_HI } else { color::BORDER };
                     let bg = if on { color::CHIP } else { color::FIELD };
                     theme::frame(ui.renderer, row, 7.0 * s, s.max(1.0), (edge, 1.0), ((bg, 1.0), (bg, 1.0)));
-                    let (ns, a) = (font(15.0), font(12.0));
+                    // Short of room, the name beside it gives way, not the language's own.
+                    let ns = font(15.0);
+                    let room = row[2] - 40.0 * s - ui.measure(name, ns, true);
+                    let full = if aside.is_empty() { 0.0 } else { ui.measure(&aside, font(12.0), false) };
+                    let a = font(12.0) * (room / full.max(1.0)).clamp(0.6, 1.0);
                     let aw = if aside.is_empty() { 0.0 } else { ui.measure(&aside, a, false) };
                     ui.label_fit(name, row[0] + 14.0 * s, row[1] + (row[3] - ns * 1.22) / 2.0, row[2] - 40.0 * s - aw, ns, true, if on { color::ACCENT_HI } else { color::TEXT });
                     if !aside.is_empty() {
@@ -1490,7 +1494,7 @@ impl OptionsUi {
         let reset = [done[0] - 10.0 * s - 150.0 * s, done[1], 150.0 * s, 38.0 * s];
         ui.button(reset, tr("Defaults"), Kind::Secondary, inside(reset, mouse), s);
         self.hits.push((Hit::Defaults, reset));
-        // Home: back to the Nexus.
+        // Home: out of the game, to the main menu.
         if self.in_game {
             let home = [r[0] + 22.0 * s, done[1], 150.0 * s, 38.0 * s];
             ui.button(home, tr("Return home"), Kind::Secondary, inside(home, mouse), s);

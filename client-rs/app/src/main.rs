@@ -108,10 +108,15 @@ struct Loaded {
     fonts: text::Fonts,
     text: text::Text,
     ground: ground::Ground,
+    /// Where the fonts for other scripts come from, when one is first needed.
+    source: AssetSource,
+    other_fonts: Vec<bsk_assets::OtherFont>,
 }
 
 enum UserEvent {
     Ready(Box<Loaded>),
+    /// Another script's font (`Fonts::wanted`), by name.
+    Font(String, FontFiles),
     Failed(String),
 }
 
@@ -164,6 +169,10 @@ enum NpcRequest {
 }
 
 struct App {
+    /// What the system's input method is putting together, not yet typed.
+    composing: String,
+    /// The input method is on, for the text box being typed in (`App::input_method`).
+    composes: bool,
     proxy: EventLoopProxy<UserEvent>,
     window: Option<Arc<Window>>,
     loaded: Option<Box<Loaded>>,
@@ -1165,6 +1174,14 @@ fn hold_args() -> Vec<(KeyCode, i32)> {
     Vec::new()
 }
 
+/// A font's regular and bold files, or why they didn't load.
+type FontFiles = Result<(Vec<u8>, Vec<u8>), String>;
+
+async fn load_font(source: &AssetSource, font: &bsk_assets::OtherFont) -> FontFiles {
+    let (regular, bold) = futures::join!(source.load(&font.regular), source.load(&font.bold));
+    Ok((regular.map_err(|e| e.to_string())?, bold.map_err(|e| e.to_string())?))
+}
+
 async fn load(window: Arc<Window>) -> Result<Box<Loaded>, String> {
     let size = window.inner_size();
     let mut renderer = Renderer::new(window, size.width, size.height).await?;
@@ -1173,10 +1190,13 @@ async fn load(window: Arc<Window>) -> Result<Box<Loaded>, String> {
     let manifest = source.manifest().await.map_err(|e| e.to_string())?;
     let t = Instant::now();
     // The sprites, the game data and the fonts download together (in a browser they're 500 files).
-    let (sprites, data, (regular, bold)) = futures::join!(
+    // With them, the letters of the languages' names and the font of the language in use.
+    let at_once: Vec<_> = manifest.fonts.others.iter().filter(|f| f.name == "names" || Some(f.name.as_str()) == i18n::current().font).collect();
+    let (sprites, data, (regular, bold), others) = futures::join!(
         Sprites::load(&source, &manifest, &mut renderer),
         GameData::load(&source, &manifest),
-        async { futures::join!(source.load(&manifest.fonts.regular), source.load(&manifest.fonts.bold)) }
+        async { futures::join!(source.load(&manifest.fonts.regular), source.load(&manifest.fonts.bold)) },
+        futures::future::join_all(at_once.iter().map(|f| load_font(&source, f)))
     );
     let (sprites, data) = (sprites?, data?);
     log::info!(
@@ -1187,7 +1207,11 @@ async fn load(window: Arc<Window>) -> Result<Box<Loaded>, String> {
         data.objects.len(),
         t.elapsed().as_millis()
     );
-    let fonts = text::Fonts::new(regular.map_err(|e| e.to_string())?, bold.map_err(|e| e.to_string())?)?;
+    let names = manifest.fonts.others.iter().map(|f| f.name.clone());
+    let mut fonts = text::Fonts::new(regular.map_err(|e| e.to_string())?, bold.map_err(|e| e.to_string())?, names)?;
+    for (font, files) in at_once.into_iter().zip(others) {
+        fonts.add(&font.name, files);
+    }
     Ok(Box::new(Loaded {
         renderer,
         sprites,
@@ -1196,6 +1220,8 @@ async fn load(window: Arc<Window>) -> Result<Box<Loaded>, String> {
         fonts,
         text: Default::default(),
         ground: Default::default(),
+        source,
+        other_fonts: manifest.fonts.others,
     }))
 }
 
@@ -4920,6 +4946,53 @@ impl App {
         }
     }
 
+    /// Load the fonts this frame's letters lacked.
+    fn load_fonts(&mut self) {
+        let Some(l) = &self.loaded else { return };
+        for name in l.fonts.wanted() {
+            let Some(font) = l.other_fonts.iter().find(|f| f.name == name).cloned() else { continue };
+            log::info!("font: {name}");
+            let (source, proxy) = (l.source.clone(), self.proxy.clone());
+            let task = async move {
+                let files = load_font(&source, &font).await;
+                let _ = proxy.send_event(UserEvent::Font(font.name, files));
+            };
+            #[cfg(not(target_arch = "wasm32"))]
+            pollster::block_on(task);
+            #[cfg(target_arch = "wasm32")]
+            wasm_bindgen_futures::spawn_local(task);
+        }
+    }
+
+    /// The system's input method, on only while a text box takes the keys (else a Korean
+    /// keyboard's letters wouldn't walk), its list of words under the box; and what it's putting
+    /// together, in a strip over the box.
+    fn input_method(&mut self, typing: Option<&textedit::boxes::TextBox>) {
+        let Some(window) = &self.window else { return };
+        if self.composes != typing.is_some() {
+            self.composes = typing.is_some();
+            window.set_ime_allowed(self.composes);
+            self.composing.clear();
+        }
+        let Some(b) = typing else { return };
+        let k = self.input_k;
+        let [x, y, w, h] = b.rect.map(|v| v as f64 / k);
+        window.set_ime_cursor_area(winit::dpi::PhysicalPosition::new(x, y), winit::dpi::PhysicalSize::new(w, h));
+        if self.composing.is_empty() {
+            return;
+        }
+        let Some(loaded) = self.loaded.as_mut() else { return };
+        let Loaded { renderer, sprites, data, redrawer, fonts, text, .. } = &mut **loaded;
+        let mut ui = hud::Ui { renderer: &mut *renderer, sprites, data, redrawer: &mut *redrawer, fonts, text: &mut *text };
+        let size = (b.rect[3] * 0.5).clamp(14.0, 28.0).round();
+        let pad = (size * 0.45).round();
+        let width = ui.measure(&self.composing, size, false) + 2.0 * pad;
+        let strip = [b.rect[0], (b.rect[1] - size * 1.7 - 2.0).max(0.0), width, size * 1.7];
+        theme::fill(ui.renderer, strip, 5.0, theme::color::FIELD, 1.0);
+        theme::fill(ui.renderer, [strip[0] + pad, strip[1] + strip[3] - 3.0, width - 2.0 * pad, 1.0], 0.5, theme::color::ACCENT, 1.0);
+        ui.label(&self.composing, strip[0] + pad, strip[1] + size * 0.24, size, false, theme::color::TEXT);
+    }
+
     /// Present the frame: the --shot capture, and the title's frame rate.
     fn finish_frame(&mut self, now: i32) {
         let status = match &self.phase {
@@ -4929,6 +5002,8 @@ impl App {
         // the phone's keyboard follows the text boxes drawn, and a window taller than the
         // screen scrolls to the one being typed in
         let boxes = textedit::boxes::end_frame();
+        self.load_fonts();
+        self.input_method(boxes.iter().find(|b| b.keys));
         if let (true, Some(b), Some(h)) = (self.touch.on, boxes.iter().find(|b| b.typing), self.loaded.as_ref().map(|l| l.renderer.size().1)) {
             hud::page::reveal(b.rect[1], b.rect[1] + b.rect[3], h as f32);
         }
@@ -5193,6 +5268,11 @@ impl ApplicationHandler<UserEvent> for App {
                 #[cfg(not(target_arch = "wasm32"))]
                 self.show_resumed_window();
             }
+            UserEvent::Font(name, files) => {
+                if let Some(l) = &mut self.loaded {
+                    l.fonts.add(&name, files);
+                }
+            }
             UserEvent::Failed(e) => {
                 log::error!("startup failed: {e}");
                 event_loop.exit();
@@ -5221,10 +5301,25 @@ impl ApplicationHandler<UserEvent> for App {
                     || (cfg!(any(target_arch = "wasm32", target_os = "macos")) && m.state().super_key());
             }
             WindowEvent::KeyboardInput { event, .. } => {
+                // a key the input method took (Enter picking a word) isn't the game's
+                if event.state == ElementState::Pressed && event.logical_key == winit::keyboard::Key::Named(winit::keyboard::NamedKey::Process) {
+                    return;
+                }
                 let PhysicalKey::Code(code) = event.physical_key else { return };
                 let text = event.text.as_ref().map(|t| t.to_string());
                 self.key_input(code, event.state == ElementState::Pressed, event.repeat, text);
             }
+            // Korean, Japanese and Chinese as the input method puts them together, then done (F24
+            // carrying the text, as the phone's keyboard does)
+            WindowEvent::Ime(ime) => match ime {
+                winit::event::Ime::Preedit(text, _) => self.composing = text,
+                winit::event::Ime::Commit(text) => {
+                    self.composing.clear();
+                    self.key_input(KeyCode::F24, true, false, Some(text));
+                    self.key_input(KeyCode::F24, false, false, None);
+                }
+                winit::event::Ime::Enabled | winit::event::Ime::Disabled => self.composing.clear(),
+            },
             WindowEvent::Focused(false) => {
                 self.keys.clear();
                 self.mouse_down = false;
@@ -5328,6 +5423,8 @@ fn main() {
 
     let event_loop = EventLoop::<UserEvent>::with_user_event().build().expect("event loop");
     let app = App {
+        composing: String::new(),
+        composes: false,
         proxy: event_loop.create_proxy(),
         window: None,
         loaded: None,

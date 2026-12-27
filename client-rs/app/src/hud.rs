@@ -3068,6 +3068,16 @@ pub(crate) fn imprint_border(s: f32) -> f32 {
     (2.0 * s).round().max(2.0) + s.round().max(1.0)
 }
 
+/// An imprint's kind, for players.
+pub(crate) fn imprint_kind(kind: bsk_data::imprint::Kind) -> &'static str {
+    match kind {
+        bsk_data::imprint::Kind::Offensive => tr("Offensive"),
+        bsk_data::imprint::Kind::Defensive => tr("Defensive"),
+        bsk_data::imprint::Kind::Misc => tr("imprint::Misc"),
+        bsk_data::imprint::Kind::Apotheosis => tr("Apotheosis"),
+    }
+}
+
 /// The Imprints section of an item's tooltip: a bar with its title, each imprint's name in its
 /// colour and what it does, then a bar with what they change beyond its shots' numbers (which the
 /// tooltip counts them in). Imprints only work on Enthroned gear.
@@ -3088,7 +3098,7 @@ pub fn imprint_lines(data: &GameData, item: i32, imprints: [u32; 4], me: Option<
         if works {
             fitting[kind as usize] = value;
         }
-        let kind_name = tr(kind.name());
+        let kind_name = imprint_kind(kind);
         let name = if works { format!("{} ({kind_name})", imp.name) } else { tf!("{imprint} ({kind}, does nothing here)", imprint = imp.name, kind = kind_name) };
         lines.push(Line::new(&name, 12.0, true, if works { kind.color() } else { color::TEXT_MUTED }));
         lines.push(Line::new(imp.description, 11.0, false, color::TEXT_DIM));
@@ -4005,7 +4015,7 @@ pub(crate) fn draw_tooltip(ui: &mut Ui, lay: &Layout, lines: &[Line], icon: Opti
                 let mut words: Vec<(String, u32, bool, f32)> = Vec::new();
                 for (k, (piece, c)) in line.pieces.iter().enumerate().skip(usize::from(column)) {
                     let bold = line.bold || line.lead_bold && k == 0;
-                    let parts: Vec<&str> = if piece.trim_start().starts_with([UP, DOWN]) { vec![piece.as_str()] } else { piece.split_inclusive(' ').collect() };
+                    let parts: Vec<&str> = if piece.trim_start().starts_with([UP, DOWN]) { vec![piece.as_str()] } else { crate::text::pieces(piece) };
                     for part in parts {
                         words.push((part.to_owned(), *c, bold, piece_width(ui, part, size, bold)));
                     }
@@ -5852,7 +5862,7 @@ pub(crate) fn wrap(
     let mut rows = vec![Vec::new()];
     let mut x = indent;
     for (piece, color, clickable) in pieces {
-        for word in piece.split_inclusive(' ') {
+        for word in crate::text::pieces(piece) {
             let w = ui.measure_rich(word, size);
             if x + w > max_w && x > 0.0 {
                 rows.push(Vec::new());

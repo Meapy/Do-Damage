@@ -1234,8 +1234,8 @@ pub fn wrap(ui: &mut Ui, text: &str, size: f32, width: f32) -> Vec<String> {
     let mut out = Vec::new();
     for para in text.split('\n') {
         let mut line = String::new();
-        for word in para.split(' ') {
-            let candidate = if line.is_empty() { word.to_owned() } else { format!("{line} {word}") };
+        for (gap, word) in crate::text::words(para) {
+            let candidate = if line.is_empty() { word.to_owned() } else { format!("{line}{gap}{word}") };
             if !line.is_empty() && ui.measure(&candidate, size, false) > width {
                 out.push(std::mem::take(&mut line));
                 line = word.to_owned();

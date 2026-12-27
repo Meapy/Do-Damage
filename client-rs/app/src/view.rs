@@ -1908,9 +1908,9 @@ pub fn draw(scene: &Scene, renderer: &mut Renderer, redrawer: &mut Redrawer, gro
         let style = Style { size, bold: false, color: b.colors[2] };
         let max_w = 150.0 * k;
         let mut lines: Vec<String> = vec![String::new()];
-        for word in b.text.split(' ') {
+        for (gap, word) in crate::text::words(&b.text) {
             let line = lines.last_mut().unwrap();
-            let candidate = if line.is_empty() { word.to_owned() } else { format!("{line} {word}") };
+            let candidate = if line.is_empty() { word.to_owned() } else { format!("{line}{gap}{word}") };
             if !line.is_empty() && crate::emotes::measure(scene.sprites, fonts, text, renderer, &candidate, style) > max_w {
                 lines.push(word.to_owned());
             } else {

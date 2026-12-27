@@ -5171,7 +5171,39 @@
  ],
  "fonts": {
   "regular": "com/company/ui/fonts/MyriadPro.otf",
-  "bold": "com/company/ui/fonts/MyriadProBold.otf"
+  "bold": "com/company/ui/fonts/MyriadProBold.otf",
+  "others": [
+   {
+    "name": "names",
+    "regular": "com/company/ui/fonts/noto/NotoSansNames-Regular.ttf",
+    "bold": "com/company/ui/fonts/noto/NotoSansNames-Bold.ttf"
+   },
+   {
+    "name": "kr",
+    "regular": "com/company/ui/fonts/noto/NotoSansKR-Regular.otf",
+    "bold": "com/company/ui/fonts/noto/NotoSansKR-Bold.otf"
+   },
+   {
+    "name": "jp",
+    "regular": "com/company/ui/fonts/noto/NotoSansJP-Regular.otf",
+    "bold": "com/company/ui/fonts/noto/NotoSansJP-Bold.otf"
+   },
+   {
+    "name": "sc",
+    "regular": "com/company/ui/fonts/noto/NotoSansSC-Regular.otf",
+    "bold": "com/company/ui/fonts/noto/NotoSansSC-Bold.otf"
+   },
+   {
+    "name": "tc",
+    "regular": "com/company/ui/fonts/noto/NotoSansTC-Regular.otf",
+    "bold": "com/company/ui/fonts/noto/NotoSansTC-Bold.otf"
+   },
+   {
+    "name": "latin",
+    "regular": "com/company/ui/fonts/noto/NotoSans-Regular.ttf",
+    "bold": "com/company/ui/fonts/noto/NotoSans-Bold.ttf"
+   }
+  ]
  },
  "screens": {
   "title": "kabam/rotmg/ui/view/ProjectOryx1.png"

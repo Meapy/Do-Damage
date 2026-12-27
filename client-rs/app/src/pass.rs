@@ -1558,7 +1558,7 @@ impl Pass {
         let y = body[1] + 28.0 * s;
         let empty = auras::Trails::default();
         for i in 0..n {
-            let (id, name, owned) = if i == 0 { (0u8, tr("None").to_owned(), true) } else { let e = &effects[i - 1]; (e.id, e.name.clone(), e.owned) };
+            let (id, name, owned) = if i == 0 { (0u8, tr("effect::None").to_owned(), true) } else { let e = &effects[i - 1]; (e.id, e.name.clone(), e.owned) };
             let cr = [body[0] + i as f32 * (cw + gap), y, cw, ch];
             let on = id == worn;
             let hover = inside(cr, mouse) && owned;

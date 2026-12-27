@@ -113,9 +113,9 @@ pub fn draw(ui: &mut Ui, sign: &Sign, px: f32, py: f32, size_pct: f32, k: f32) {
 
 fn wrap(ui: &mut Ui, text: &str, size: f32, bold: bool, width: f32) -> Vec<String> {
     let mut lines = vec![String::new()];
-    for word in text.split(' ') {
+    for (gap, word) in crate::text::words(text) {
         let line = lines.last_mut().unwrap();
-        let candidate = if line.is_empty() { word.to_owned() } else { format!("{line} {word}") };
+        let candidate = if line.is_empty() { word.to_owned() } else { format!("{line}{gap}{word}") };
         if !line.is_empty() && ui.measure(&candidate, size, bold) > width {
             lines.push(word.to_owned());
         } else {

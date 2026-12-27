@@ -1,9 +1,16 @@
 //! Text in the AIR client's fonts (Myriad Pro), rasterised glyph by glyph into the atlas. Each
 //! glyph has a white fill and a black glow, drawn in two passes so one glyph's glow never covers
 //! its neighbour; the fill takes the text colour as a tint.
+//!
+//! Letters Myriad Pro lacks come from the manifest's other fonts (`fonts.others`: Noto Sans for
+//! Korean, Japanese, Chinese and Vietnamese; tools/build_fonts.py). The language's own is loaded
+//! at the start; another when a letter needs it (a chat line in Korean): `Fonts::wanted`, which
+//! the app loads and hands to `Fonts::add`, the letters left blank meanwhile.
 
 use ab_glyph::{Font, FontArc, PxScale, ScaleFont};
 use bsk_render::{AtlasRect, Filter, Quad, Renderer, Tint};
+use rustc_hash::FxHashMap;
+use std::cell::RefCell;
 use std::collections::HashMap;
 
 /// Room around each glyph for its glow.
@@ -18,20 +25,231 @@ fn smooth_size(size: f32) -> u32 {
     SMOOTH_SIZES.iter().copied().find(|&s| s as f32 >= size).unwrap_or_else(|| size.ceil().max(1.0) as u32)
 }
 
+/// The letters another font is for, by the name the manifest gives it.
+fn covers(font: &str, ch: char) -> bool {
+    let c = ch as u32;
+    match font {
+        "kr" => is_hangul(c),
+        "jp" => matches!(c, 0x3040..=0x30FF | 0xFF66..=0xFF9F) || is_han(c) || is_cjk_mark(c),
+        "sc" | "tc" => is_han(c) || is_cjk_mark(c),
+        "latin" => matches!(c, 0x100..=0x24F | 0x300..=0x36F | 0x1E00..=0x1EFF | 0x20AB),
+        _ => false,
+    }
+}
+
+fn is_hangul(c: u32) -> bool {
+    matches!(c, 0x1100..=0x11FF | 0x3130..=0x318F | 0xAC00..=0xD7A3)
+}
+
+fn is_han(c: u32) -> bool {
+    matches!(c, 0x3400..=0x4DBF | 0x4E00..=0x9FFF | 0xF900..=0xFAFF | 0x20000..=0x3FFFF)
+}
+
+/// Chinese and Japanese punctuation and the full-width letters.
+fn is_cjk_mark(c: u32) -> bool {
+    matches!(c, 0x3000..=0x303F | 0x3100..=0x312F | 0xFF00..=0xFF65 | 0xFFE0..=0xFFEE)
+}
+
+/// Myriad Pro, and the fonts beside it for what it lacks.
 pub struct Fonts {
     regular: FontArc,
     bold: FontArc,
+    others: Vec<Other>,
+    /// Which font each letter comes from, as looked up so far (cleared when a font is added or
+    /// the language changes).
+    picked: RefCell<Picked>,
 }
 
+struct Other {
+    name: String,
+    state: std::cell::Cell<State>,
+    /// (regular, bold), once loaded.
+    fonts: Option<(FontArc, FontArc)>,
+}
+
+#[derive(Clone, Copy, PartialEq, Debug)]
+enum State {
+    Unasked,
+    Wanted,
+    Loading,
+    Ready,
+    Failed,
+}
+
+#[derive(Default)]
+struct Picked {
+    language: &'static str,
+    of: FxHashMap<(char, bool), u8>,
+}
+
+/// Myriad Pro among `Picked::of`; the others are from 1 on.
+const MYRIAD: u8 = 0;
+
 impl Fonts {
-    pub fn new(regular: Vec<u8>, bold: Vec<u8>) -> Result<Self, String> {
+    /// Myriad Pro, and the names of the other fonts there are.
+    pub fn new(regular: Vec<u8>, bold: Vec<u8>, others: impl IntoIterator<Item = String>) -> Result<Self, String> {
         let load = |b: Vec<u8>| FontArc::try_from_vec(b).map_err(|e| e.to_string());
-        Ok(Self { regular: load(regular)?, bold: load(bold)? })
+        let others = others.into_iter().map(|name| Other { name, state: State::Unasked.into(), fonts: None }).collect();
+        Ok(Self { regular: load(regular)?, bold: load(bold)?, others, picked: Default::default() })
+    }
+
+    /// Another font's files, or why they didn't load (its letters then show as empty boxes).
+    pub fn add(&mut self, name: &str, files: Result<(Vec<u8>, Vec<u8>), String>) {
+        let Some(o) = self.others.iter_mut().find(|o| o.name == name) else { return };
+        let load = |b: Vec<u8>| FontArc::try_from_vec(b).map_err(|e| e.to_string());
+        match files.and_then(|(r, b)| Ok((load(r)?, load(b)?))) {
+            Ok(fonts) => {
+                o.fonts = Some(fonts);
+                o.state.set(State::Ready);
+            }
+            Err(e) => {
+                log::warn!("font {name}: {e}");
+                o.state.set(State::Failed);
+            }
+        }
+        self.picked.borrow_mut().of.clear();
+    }
+
+    /// The fonts letters have needed since last asked, for the caller to load.
+    pub fn wanted(&self) -> Vec<String> {
+        let wanted = self.others.iter().filter(|o| o.state.get() == State::Wanted);
+        wanted.map(|o| {
+            o.state.set(State::Loading);
+            o.name.clone()
+        }).collect()
     }
 
     fn font(&self, bold: bool) -> &FontArc {
         if bold { &self.bold } else { &self.regular }
     }
+
+    fn font_at(&self, at: u8, bold: bool) -> &FontArc {
+        match at.checked_sub(1).and_then(|i| self.others[i as usize].fonts.as_ref()) {
+            Some((regular, b)) => if bold { b } else { regular },
+            None => self.font(bold),
+        }
+    }
+
+    /// The font `ch` is drawn in, or `None` while the one it needs loads.
+    fn pick(&self, ch: char, bold: bool) -> Option<u8> {
+        let language = crate::i18n::current();
+        if ch.is_ascii() && !language.whole_font {
+            return Some(MYRIAD);
+        }
+        let mut picked = self.picked.borrow_mut();
+        if picked.language != language.code {
+            picked.language = language.code;
+            picked.of.clear();
+        }
+        if let Some(&at) = picked.of.get(&(ch, bold)) {
+            return Some(at);
+        }
+        let at = self.look_up(ch, bold, language)?;
+        picked.of.insert((ch, bold), at);
+        Some(at)
+    }
+
+    fn look_up(&self, ch: char, bold: bool, language: &crate::i18n::Language) -> Option<u8> {
+        let has = |f: &FontArc| f.glyph_id(ch).0 != 0;
+        let has_other = |o: &Other| o.fonts.as_ref().is_some_and(|(r, b)| has(if bold { b } else { r }));
+        let own = self.others.iter().position(|o| Some(o.name.as_str()) == language.font);
+        // The language's own font: for all of its text, or for the quotes and dots Chinese and
+        // Japanese draw a letter wide.
+        let wide_mark = language.wide_marks && matches!(ch, '\u{2018}'..='\u{201D}' | '\u{2026}' | '\u{2014}');
+        if let Some(i) = own.filter(|_| language.whole_font || wide_mark) {
+            match self.others[i].state.get() {
+                State::Ready if has_other(&self.others[i]) => return Some(i as u8 + 1),
+                State::Unasked | State::Wanted | State::Loading => {
+                    self.ask(i);
+                    return None;
+                }
+                _ => {}
+            }
+        }
+        if has(self.font(bold)) {
+            return Some(MYRIAD);
+        }
+        // One that's here already, the language's own first; else the one for the letter's script.
+        let order = || own.into_iter().chain((0..self.others.len()).filter(|i| Some(*i) != own));
+        if let Some(i) = order().find(|&i| has_other(&self.others[i])) {
+            return Some(i as u8 + 1);
+        }
+        for i in order().filter(|&i| covers(&self.others[i].name, ch)) {
+            if matches!(self.others[i].state.get(), State::Unasked | State::Wanted | State::Loading) {
+                self.ask(i);
+                return None;
+            }
+        }
+        // Nobody has it: Myriad Pro's empty box.
+        Some(MYRIAD)
+    }
+
+    fn ask(&self, i: usize) {
+        if self.others[i].state.get() == State::Unasked {
+            self.others[i].state.set(State::Wanted);
+        }
+    }
+
+    /// `scale` for a letter from the font at `at`: Noto Sans' Latin letters are drawn a little
+    /// larger than Myriad Pro's at the same size.
+    fn scale_at(&self, at: u8, font: &FontArc, size: f32) -> PxScale {
+        let latin = at > MYRIAD && matches!(self.others[at as usize - 1].name.as_str(), "latin" | "names");
+        scale(font, if latin { size * 0.93 } else { size })
+    }
+}
+
+/// Whether a line may break beside this character without a space: Chinese and Japanese.
+/// (Korean breaks between words, as its readers prefer.)
+fn breaks_beside(c: char) -> bool {
+    let u = c as u32;
+    is_han(u) || is_cjk_mark(u) || matches!(u, 0x3040..=0x30FF | 0xFF66..=0xFF9F)
+}
+
+/// What no line starts with: closing marks, small kana, the long vowel mark.
+fn never_starts(c: char) -> bool {
+    "、。，．・：；？！」』】〕〉》）］｝〗〙…‥—～ーゝゞ々ぁぃぅぇぉっゃゅょゎァィゥェォッャュョヮヵヶ％,.:;?!)]}%\u{2019}\u{201D}".contains(c)
+}
+
+/// What no line ends with: opening marks.
+fn never_ends(c: char) -> bool {
+    "「『【〔〈《（［｛〖〘([{\u{2018}\u{201C}".contains(c)
+}
+
+/// `text` cut wherever a line may break: after each space (kept, at the piece's end), and between
+/// Chinese and Japanese characters.
+pub fn pieces(text: &str) -> Vec<&str> {
+    let mut out = Vec::new();
+    let mut from = 0;
+    let mut before: Option<char> = None;
+    for (at, c) in text.char_indices() {
+        let cut = before.is_some_and(|b| {
+            b == ' '
+                || (breaks_beside(b) || breaks_beside(c)) && c != ' ' && !never_starts(c) && !never_ends(b)
+                    // a number stays with its counter
+                    && !b.is_ascii_digit()
+        });
+        if cut {
+            out.push(&text[from..at]);
+            from = at;
+        }
+        before = Some(c);
+    }
+    if from < text.len() {
+        out.push(&text[from..]);
+    }
+    out
+}
+
+/// `pieces` for putting a line together: each with what goes before it when it isn't the line's
+/// first (a space, or nothing between Chinese and Japanese characters).
+pub fn words(text: &str) -> impl Iterator<Item = (&'static str, &str)> {
+    let mut gap = "";
+    pieces(text).into_iter().map(move |p| {
+        let word = p.strip_suffix(' ');
+        let out = (gap, word.unwrap_or(p));
+        gap = if word.is_some() { " " } else { "" };
+        out
+    })
 }
 
 /// `SimpleText` sizes are em sizes in pixels; ab_glyph scales by ascent-to-descent height.
@@ -55,6 +273,9 @@ struct Key {
     ch: char,
 }
 
+/// A letter as kept: the same one may come from another font after the language changes.
+type Kept = (Key, u8);
+
 /// The glow: `GlowFilter(black, alpha 1, blur 3, strength 2)` as a 3×3 box blur doubled.
 #[derive(Clone, Copy)]
 pub struct Style {
@@ -65,16 +286,20 @@ pub struct Style {
 
 #[derive(Default)]
 pub struct Text {
-    glyphs: HashMap<Key, Glyph>,
+    glyphs: HashMap<Kept, Glyph>,
 }
 
 impl Text {
     fn glyph(&mut self, fonts: &Fonts, renderer: &mut Renderer, key: Key) -> Glyph {
-        if let Some(g) = self.glyphs.get(&key) {
+        let Some(at) = fonts.pick(key.ch, key.bold) else {
+            // its font is on the way: a gap of about its width
+            return Glyph { images: None, advance: key.size as f32 };
+        };
+        if let Some(g) = self.glyphs.get(&(key, at)) {
             return *g;
         }
-        let font = fonts.font(key.bold);
-        let scaled = font.as_scaled(scale(font, key.size as f32));
+        let font = fonts.font_at(at, key.bold);
+        let scaled = font.as_scaled(fonts.scale_at(at, font, key.size as f32));
         let id = font.glyph_id(key.ch);
         let advance = scaled.h_advance(id);
         let glyph = id.with_scale(scaled.scale());
@@ -109,7 +334,7 @@ impl Text {
             Some((fill_rect, glow_rect, [bounds.min.x - PAD as f32, bounds.min.y - PAD as f32]))
         });
         let g = Glyph { images, advance };
-        self.glyphs.insert(key, g);
+        self.glyphs.insert((key, at), g);
         g
     }
 
@@ -254,7 +479,23 @@ impl Text {
 
 #[cfg(test)]
 mod glyph_tests {
+    use super::{pieces, words};
     use ab_glyph::{Font, FontArc};
+
+    #[test]
+    fn lines_break_where_they_may() {
+        assert_eq!(pieces("a bc  d"), ["a ", "bc ", " ", "d"]);
+        // between Chinese and Japanese characters, but not before a mark or after an opening one
+        assert_eq!(pieces("按「開始」。"), ["按", "「開", "始」。"]);
+        assert_eq!(pieces("3日 前"), ["3日 ", "前"]);
+        assert_eq!(pieces("レベル10に"), ["レ", "ベ", "ル", "10に"]);
+        // Korean between words
+        assert_eq!(pieces("친구 초대"), ["친구 ", "초대"]);
+        let put = |t: &str| words(t).fold(String::new(), |l, (gap, w)| l + gap + w);
+        for t in ["one  two three", "用 WASD 移動。", "친구 초대", "", "日本語の文、長い"] {
+            assert_eq!(put(t), t);
+        }
+    }
 
     /// Every special character the interface draws as text is in Myriad Pro (a missing one
     /// shows as an empty box). It has no heavy X (U+2715) or star (U+2605): those are drawn as

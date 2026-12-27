@@ -2819,8 +2819,9 @@ fn draw_logo(ui: &mut Ui, w: f32, h: f32, s: f32, card_x: f32) {
 pub(crate) fn wrap(ui: &mut Ui, text: &str, size: f32, max_w: f32) -> Vec<String> {
     let mut lines = Vec::new();
     let mut line = String::new();
-    for word in text.split_ascii_whitespace() {
-        let next = if line.is_empty() { word.to_owned() } else { format!("{line} {word}") };
+    let text = text.split_ascii_whitespace().collect::<Vec<_>>().join(" ");
+    for (gap, word) in crate::text::words(&text) {
+        let next = if line.is_empty() { word.to_owned() } else { format!("{line}{gap}{word}") };
         if ui.measure(&next, size, true) <= max_w || line.is_empty() && ui.measure(word, size, true) <= max_w {
             line = next;
             continue;
@@ -2857,7 +2858,7 @@ const SPIN_MS: f32 = 6500.0;
 const SPIN_TIERS: [(&str, i32, [i32; 6], u32); 6] = [
     (mark("Bronze"), 20, [550, 330, 98, 20, 0, 2], 0xD08A4E),
     (mark("Silver"), 150, [300, 400, 226, 60, 10, 4], 0xC9CED8),
-    (mark("Gold"), 500, [100, 320, 395, 150, 27, 8], color::GOLD),
+    (mark("metal::Gold"), 500, [100, 320, 395, 150, 27, 8], color::GOLD),
     (mark("Platinum"), 1500, [0, 150, 445, 330, 60, 15], 0x7FE3D8),
     (mark("Diamond"), 4000, [0, 0, 345, 500, 130, 25], 0x8FD3FF),
     (mark("Mythic"), 10000, [0, 0, 145, 550, 265, 40], 0xFF5AA0),

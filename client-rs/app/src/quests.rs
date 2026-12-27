@@ -124,7 +124,7 @@ const PERIOD_NAMES: [&str; 3] = ["daily", "weekly", "monthly"];
 
 /// The achievement tiers' colours: bronze, silver, gold, ember.
 pub(crate) const TIER_COLORS: [u32; 4] = [0xCD8A4E, 0xC9D2E3, color::GOLD, color::ACCENT];
-const TIER_NAMES: [&str; 4] = [mark("Bronze"), mark("Silver"), mark("Gold"), mark("Ember")];
+const TIER_NAMES: [&str; 4] = [mark("Bronze"), mark("Silver"), mark("metal::Gold"), mark("Ember")];
 
 /// How long a popup shows, and how long it takes to come and go (ms).
 const TOAST_MS: i32 = 6000;

@@ -43,6 +43,11 @@ details). Add to a group's line when a change adds to it, rather than adding ano
 ### Nexus
 - **A full pond for new characters:** whenever a level 1 character comes to the Nexus, the XP ducks on the pond are back up to 100, even if some of the last ones are still swimming.
 
+### Languages
+- **Six new languages:** Korean, Japanese, Chinese (Simplified and Traditional), Vietnamese and Indonesian, seventeen in all. The game starts in your computer's language; change it in Options, under Language. Item and monster names and quests are still in English.
+- **Every translation gone over:** the ten there were have had thousands of lines corrected: words that said the wrong thing, the same thing called by two names, and stiff or broken sentences.
+- **Chat in your own script:** everyone now sees Korean, Japanese and Chinese in chat, whatever language they play in, and you can type them in the desktop game with your keyboard's usual input. Quick lines in any alphabet but the Latin one are no longer dropped as spam.
+
 ### Joining other players
 - **No more "Invalid Access Permissions":** trying to join a new player in the Sprite World or Elder Sprite World of their First Steps threw you out of the game. Those are theirs alone, and now you're told so when you ask, as they are when they call for help or invite their party. Any other place that can't take you, such as a realm just closing, leaves you where you are or in the Nexus and says why.
 

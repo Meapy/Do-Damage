@@ -3632,17 +3632,21 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   cards). Ships with a client release (the new pets' objects are in the client's Permapets and the
   sizes' words in the client).
 
-- **The Rust client in 11 languages** (2026-11-04; `client-rs/app/src/i18n.rs`,
+- **The Rust client in 17 languages** (11 since 2026-11-04, six more on 2026-12-27; `client-rs/app/src/i18n.rs`,
   `client-rs/app/lang/<code>.json`, Options' Language tab; client-rs/AGENTS.md, "Languages"):
   English is written in the code, German, Spanish, French, Italian, Dutch, Polish, Brazilian
-  Portuguese, Russian, Turkish and Ukrainian are tables from each English line to the language's
-  own, built into the client. Text the client shows goes through `tr`, `tf!` (named `{values}`,
+  Portuguese, Russian, Turkish, Ukrainian, Japanese, Korean, Simplified and Traditional Chinese,
+  Vietnamese and Indonesian are tables from each English line to the language's own, built into
+  the client. The last six use Noto Sans where Myriad Pro lacks their characters (SIL Open Font
+  License, about 15 MB with the client; a browser loads only the ones it needs). The spam filter
+  compares letters of every script (`Player.Chat.cs`, `ForComparing`); before, lines in Cyrillic
+  or Korean all looked alike to it and quick ones were dropped. Text the client shows goes through `tr`, `tf!` (named `{values}`,
   so a language can reorder them) and `tn!` (CLDR plural forms: three for Russian, Ukrainian and
   Polish); numbers and countdowns follow the language too. The choice is kept in the settings
   (`language=<code>`), else the system's (Windows' display language, `LANG`, the browser's) is
   used; `--lang <code>` overrides it for one run. The client's tests fail while a table lacks a
   line, keeps one no longer used, has different `{names}` or the wrong number of forms, or uses a
-  character the font lacks. The server is unchanged: what it sends (chat, item names, quests'
+  character the font lacks. What the server sends (chat, item names, quests'
   and goals' titles and descriptions) stays in English, except the goals' tier and Overdrive
   names, which the client knows (`community::SERVER_NAMES`).
 

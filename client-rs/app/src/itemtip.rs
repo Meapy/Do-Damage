@@ -383,8 +383,8 @@ fn heading(text: &str) -> Line {
 
 /// A sentence with its numbers in the value colour.
 fn sentence(text: &str, size: f32) -> Line {
-    let pieces = text
-        .split_inclusive(' ')
+    let pieces = crate::text::pieces(text)
+        .into_iter()
         .map(|w| (w.to_owned(), if w.chars().any(|c| c.is_ascii_digit()) { VALUE } else { color::TEXT }))
         .collect();
     Line::of(pieces, size, false)

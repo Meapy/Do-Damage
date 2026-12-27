@@ -285,7 +285,7 @@ impl Forge {
                 theme::fill(ui.renderer, tr, 8.0 * s, 0xFFFFFF, 0.06);
             }
             theme::fill(ui.renderer, [tr[0], tr[1], 6.0 * s, tr[3]], 3.0 * s, kind.color(), 1.0);
-            ui.label(crate::i18n::tr(kind.name()), tr[0] + 14.0 * s, tr[1] + 7.0 * s, font(12.5), true, kind.color());
+            ui.label(crate::hud::imprint_kind(kind), tr[0] + 14.0 * s, tr[1] + 7.0 * s, font(12.5), true, kind.color());
             // what the picked piece holds there, or how many imprints the colour has
             let holds = match slot_type {
                 Some(_) => imprint::get(held as i64).map_or(crate::i18n::tr("Empty").to_owned(), |i| i.name.to_owned()),

@@ -22,6 +22,9 @@ pub mod boxes {
         /// It takes the keys now (the chat being typed, an NPC asking a name): the keyboard
         /// opens for it by itself; the others open it when tapped.
         pub typing: bool,
+        /// The keys go to it now, on a desktop: Korean, Japanese and Chinese are typed through the
+        /// system's input method while one of these shows (`App::input_method`).
+        pub keys: bool,
     }
 
     thread_local! {
@@ -40,7 +43,17 @@ pub mod boxes {
     pub fn shown(rect: [f32; 4], text: &str, masked: bool, typing: bool) {
         let dy = OFFSET.with(|o| o.get());
         let rect = [rect[0], rect[1] + dy, rect[2], rect[3]];
-        SHOWN.with(|s| s.borrow_mut().push(TextBox { rect, text: text.to_owned(), masked, typing }));
+        SHOWN.with(|s| s.borrow_mut().push(TextBox { rect, text: text.to_owned(), masked, typing, keys: typing }));
+    }
+
+    /// The box just drawn takes the keys whenever it shows, though a phone's keyboard waits for a
+    /// tap (the Scrying Glass's chat).
+    pub fn takes_keys() {
+        SHOWN.with(|s| {
+            if let Some(b) = s.borrow_mut().last_mut() {
+                b.keys = true;
+            }
+        });
     }
 
     /// The frame's text boxes, kept as the last frame's.

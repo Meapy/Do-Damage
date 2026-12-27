@@ -1065,8 +1065,9 @@ impl Viewer {
 fn wrap_words(ui: &mut Ui, text: &str, size: f32, width: f32) -> Vec<String> {
     let mut lines = Vec::new();
     let mut line = String::new();
-    for word in text.split_whitespace() {
-        let tried = if line.is_empty() { word.to_owned() } else { format!("{line} {word}") };
+    let text = text.split_whitespace().collect::<Vec<_>>().join(" ");
+    for (gap, word) in crate::text::words(&text) {
+        let tried = if line.is_empty() { word.to_owned() } else { format!("{line}{gap}{word}") };
         if ui.measure(&tried, size, false) <= width {
             line = tried;
             continue;

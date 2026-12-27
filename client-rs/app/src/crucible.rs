@@ -713,8 +713,8 @@ pub fn draw_ask(ui: &mut Ui, lay: &Layout, mouse: (f64, f64)) {
 pub(crate) fn lines(ui: &mut Ui, text: &str, size: f32, max_w: f32) -> Vec<String> {
     let mut rows: Vec<String> = Vec::new();
     let mut row = String::new();
-    for word in text.split(' ') {
-        let next = if row.is_empty() { word.to_owned() } else { format!("{row} {word}") };
+    for (gap, word) in crate::text::words(text) {
+        let next = if row.is_empty() { word.to_owned() } else { format!("{row}{gap}{word}") };
         if !row.is_empty() && ui.measure(&next, size, false) > max_w {
             rows.push(std::mem::replace(&mut row, word.to_owned()));
         } else {

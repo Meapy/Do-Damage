@@ -78,7 +78,8 @@ fresh worktree's first release build takes about 5 minutes.
 ## Languages
 
 English is written in the code (`app/src/i18n.rs`); German, Spanish, French, Italian, Dutch,
-Polish, Brazilian Portuguese, Russian, Turkish and Ukrainian are tables in `app/lang/<code>.json`,
+Polish, Brazilian Portuguese, Russian, Turkish, Ukrainian, Japanese, Korean, Chinese (`zh`
+Simplified, `zh-tw` Traditional), Vietnamese and Indonesian are tables in `app/lang/<code>.json`,
 built in. The player picks one in Options, Language (`language=<code>`), else the system's is
 used. For text players see:
 
@@ -91,10 +92,22 @@ used. For text players see:
   it: the game's own words, the language's quotes and spacing (French « … » with a no-break space
   before `!?:;`, German „…“), short enough for its button. Keep `{name}`s, `/commands`, key names
   and numbers. `cargo test -p bsk-client i18n` fails on a missing or unused line, a differing
-  `{name}`, the wrong number of forms, or a character Myriad Pro lacks (no CJK, Arabic or
-  Vietnamese in bold).
+  `{name}`, the wrong number of forms, or a character the language's font lacks.
+- One English word with two meanings needs two keys: `tr("metal::Gold")` shows as "Gold" in English
+  and leaves plain "Gold" for the currency.
+- **Fonts:** Myriad Pro lacks Japanese, Korean, Chinese and part of Vietnamese, so those use Noto
+  Sans (`client/src/com/company/ui/fonts/noto/`, cut down by `tools/build_fonts.py`, which keeps
+  the common characters and every one the tables use). When the font test names a missing character,
+  run that tool on a folder of the full fonts from github.com/notofonts. A language's font is loaded
+  when it's picked; another script in chat loads its font then, blank until it's there
+  (`text.rs`, `Fonts`).
+- **Wrapping:** split text with `text::pieces` / `text::words`, never at spaces alone: Japanese and
+  Chinese have none.
+- **Typing:** input methods work on the desktop (`App::input_method`, `WindowEvent::Ime`), only
+  while a text box has the keys, so they don't swallow the movement keys; a new kind of text box
+  must count in `boxes::takes_keys`. In a desktop browser winit has no input methods yet.
 - German and Russian run a third longer: `Ui::label_fit` and `button` shrink a line to fit; check
-  new windows with `--lang de` and `--lang ru` in a `--shot`.
+  new windows with `--lang de` and `--lang ru` in a `--shot`, and wrapped text with `--lang ja`.
 - Not translated: what the server sends (chat, item and monster names, NPC speech, quest titles,
   board names), player names and the logs. A server name the client shows as its own label is
   looked up in a `server::` list (as `community::SERVER_NAMES`), else shown as sent.

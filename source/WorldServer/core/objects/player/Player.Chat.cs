@@ -6,7 +6,9 @@ namespace WorldServer.core.objects
 {
     partial class Player
     {
-        private static readonly Regex _nonAlphaNum = new Regex("[^a-zA-Z0-9 ]", RegexOptions.CultureInvariant);
+        // letters and digits of any script: with only a-z kept, every line in Korean or Russian came
+        // out empty, so each looked like the last and quick chat was dropped as spam
+        private static readonly Regex _nonAlphaNum = new Regex(@"[^\p{L}\p{M}\p{Nd} ]", RegexOptions.CultureInvariant);
         private static readonly Regex _repetition = new Regex("(.)(?<=\\1\\1)", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant | RegexOptions.Compiled);
 
         private string _lastMessage = "";
@@ -38,6 +40,11 @@ namespace WorldServer.core.objects
             return d[n, m];
         }
 
+        /// <summary>A line as it's compared with the last one: its letters and digits, a
+        /// repeated letter once.</summary>
+        internal static string ForComparing(string message) =>
+            _repetition.Replace(_nonAlphaNum.Replace(message, "").ToLowerInvariant(), "");
+
         public bool CompareAndCheckSpam(string message, long time)
         {
             if (time - _lastMessageTime < 500)
@@ -53,8 +60,7 @@ namespace WorldServer.core.objects
                 }
             }
 
-            var strippedMessage = _nonAlphaNum.Replace(message, "").ToLower();
-            strippedMessage = _repetition.Replace(strippedMessage, "");
+            var strippedMessage = ForComparing(message);
 
             if (time - _lastMessageTime > 10000)
             {

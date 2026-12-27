@@ -86,6 +86,17 @@ pub struct ModelDef {
 pub struct Fonts {
     pub regular: String,
     pub bold: String,
+    /// The fonts for letters those two lack, each loaded when it's needed.
+    #[serde(default)]
+    pub others: Vec<OtherFont>,
+}
+
+#[derive(Debug, Clone, Deserialize)]
+pub struct OtherFont {
+    /// What the client calls it: `kr`, `jp`, `sc`, `tc`, `latin`, `names`.
+    pub name: String,
+    pub regular: String,
+    pub bold: String,
 }
 
 impl Manifest {
