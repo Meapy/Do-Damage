@@ -2185,7 +2185,7 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   and client together (the cues, walls and items' icons are the client's).
 - **The Elder dungeons and the Necromantic bosses redrawn** (2026-12-25; `tools/elder/`): the bosses, living and
   raised, and their fights' states from their own 16x16 pictures (`looks.py`: `RAISABLE` and `OTHERS` name
-  each one's painter, `FALLEN` one for remains that need their own, `originals.json` its pictures; `drawn/lift.py` makes a pose twice as fine and lights
+  each one's painter, `FALLEN` one for remains that need their own, `STEADY` those that don't turn to their shots, `originals.json` its pictures; `drawn/lift.py` makes a pose twice as fine and lights
   it, `drawn/bosses.py` adds its eyes, fire and a small flash as it strikes: never paint the attack
   itself, since the picture only faces right or left and shows after the shot; all-new 80x80 drawings were turned down as too far
   from the bosses players know), a shot for each stock shot of each dungeon (`shots.py`,

@@ -247,6 +247,20 @@ fn quick_shots_still_show_both_attack_frames() {
 }
 
 #[test]
+fn an_enemy_turns_to_its_shots_unless_it_says_not_to() {
+    let mut d = data();
+    d.add_objects(r#"<Objects><Object type="0x30" id="Turner"><Class>Character</Class></Object><Object type="0x31" id="Steady"><Class>Character</Class><DontFaceAttacks/></Object></Objects>"#).unwrap();
+    let mut w = world(&d);
+    w.apply_update(&Update { tiles: Default::default(), new_objs: vec![obj(8, 0x30, 3.5, 3.5, 0), obj(9, 0x31, 4.5, 3.5, 0)].into(), drops: Default::default() }, &d, 0);
+    for id in [8, 9] {
+        w.objects.get_mut(&id).unwrap().facing = 1.0;
+        w.enemy_attacked(id, 1000, 3.0, &d);
+        assert_eq!(w.objects[&id].attack_phase(1000), Some(0.0));
+    }
+    assert_eq!((w.objects[&8].facing, w.objects[&9].facing), (3.0, 1.0));
+}
+
+#[test]
 fn others_glide_to_their_tick_position() {
     let d = data();
     let mut w = world(&d);

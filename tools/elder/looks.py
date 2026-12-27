@@ -42,8 +42,10 @@ LIGHTS = {**{k: "light" for k in (1, 2, 3, 4, 9)}, **{k: "gilded" for k in (5, 6
 VOID_ALTS = {**{k: "void_still" for k in (*range(1, 11), *range(18, 30))}, **{k: "dark" for k in range(11, 18)}}
 SHADES = {k: "dark" for k in (1, 6, 7, 8, 9, 10, 11)}
 FADING = {k: "skuld_fading" for k in range(5, 10)}
-# whose remains, lying on their side, need a picture without what stands about it (water turned upright)
-FALLEN = {"Elder Thessal the Mermaid Goddess": "thessal_fallen"}
+# whose remains, lying on their side, need a picture without what stands about it (water turned upright, fire)
+FALLEN = {"Elder Thessal the Mermaid Goddess": "thessal_fallen", "Elder Limon the Sprite God": "limon_fallen"}
+# two faces side by side: turning to each shot and back would swap them at every one
+STEADY = {"Elder Limon the Sprite God"}
 RAISABLE = {
     "Elder Dreadstump the Pirate King": ("dreadstump", {}),
     "Elder Arachna the Spider Queen": ("arachna", {}),
@@ -154,7 +156,7 @@ def paint(job):
     for p, src in enumerate(lift.poses(own) if kind == "walk" else lift.poses(own)[:1] if kind == "fallen" else [own]):
         f = lift.Frame(src, p, dead, alt, who == "dark", salt=crc32(who.encode()) % 9973)
         getattr(painters, who)(f)
-        if dead and who not in ("dark", "void_still", "light", "skuld_fading"):
+        if dead and who not in ("dark", "void_still", "light", "skuld_fading", "limon"):
             f.cracks(5, seed=len(who))
         frames.append(f.done())
     return lift.row(frames) if kind == "walk" else frames[0]
@@ -213,7 +215,7 @@ def detail(size, dead=False):
 ART = r"<(?P<art>AnimatedTexture|Texture|RandomTexture)>.*?</(?P=art)>"
 
 
-def patch(block, look, alts, dead, where, restless):
+def patch(block, look, alts, dead, where, restless, steady=False):
     """An object's XML with its pictures changed: everything else stays as it's written."""
     kept = {}
 
@@ -228,12 +230,14 @@ def patch(block, look, alts, dead, where, restless):
         return "\0p\0"
     block = re.sub(r'<AltTexture id="(\w+)">.*?</AltTexture>', keep, block, flags=re.S)
     block = re.sub(r"<Portrait>.*?</Portrait>", portrait, block, count=1, flags=re.S)
-    block = re.sub(r"[ \t]*<(Detail|Restless)\b[^>]*(/>|>[^<]*</\1>)\r?\n?", "", block)
+    ours = "Detail|Restless" + ("|DontFaceAttacks" if steady else "")
+    block = re.sub(r"[ \t]*<(%s)\b[^>]*(/>|>[^<]*</\1>)\r?\n?" % ours, "", block)
     # its own, not one of its shots'
     size = int(re.search(r"<Size>(\d+)</Size>", re.sub(r"<Projectile\b.*?</Projectile>", "", block, flags=re.S)).group(1))
     m = re.search(r"([ \t]*)" + ART, block, flags=re.S)
     nl = "\r\n" if "\r\n" in block else "\n"
-    extra = nl + m.group(1) + "<Detail>%s</Detail>" % detail(size, dead) + ((nl + m.group(1) + "<Restless/>") if restless else "")
+    extra = nl + m.group(1) + "<Detail>%s</Detail>" % detail(size, dead) + ((nl + m.group(1) + "<Restless/>") if restless else "") + (
+        (nl + m.group(1) + "<DontFaceAttacks/>") if steady else "")
     block = block[:m.start()] + m.group(1) + texture_xml(look, dead, where) + extra + block[m.end():]
     for k, v in kept.items():
         block = block.replace(k, v)
@@ -241,13 +245,13 @@ def patch(block, look, alts, dead, where, restless):
 
 
 def wanted():
-    """{object id: (look, alts, dead, restless)}."""
+    """{object id: (look, alts, dead, restless, steady)}."""
     out = {}
     for name, (look, alts) in bosses().items():
-        out[name] = (look, alts, False, name in RESTLESS)
+        out[name] = (look, alts, False, name in RESTLESS, name in STEADY)
         if name in RAISABLE:
-            out["Empowered " + name] = (look, alts, True, name in RESTLESS)
-            out[name + " Remains"] = (fallen(name), {}, False, False)
+            out["Empowered " + name] = (look, alts, True, name in RESTLESS, name in STEADY)
+            out[name + " Remains"] = (fallen(name), {}, False, False, False)
     return out
 
 
@@ -267,8 +271,8 @@ def apply(files=FILES):
                 if not spec:
                     return m.group(0)
                 seen.add(m.group(2))
-                look, alts, dead, restless = spec
-                return patch(m.group(0), look, alts, dead, where, restless)
+                look, alts, dead, restless, steady = spec
+                return patch(m.group(0), look, alts, dead, where, restless, steady)
             new = re.sub(r'<Object type="(\w+)" id="([^"]+)"[^>]*>.*?</Object>', one, text, flags=re.S)
             if new != text:
                 with open(path, "w", encoding="utf-8", newline="") as f:

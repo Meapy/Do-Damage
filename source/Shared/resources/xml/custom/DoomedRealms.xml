@@ -15303,6 +15303,7 @@
 		<AnimatedTexture><File>elderBosses48x48</File><Index>0x05</Index></AnimatedTexture>
 		<Detail>1.786</Detail>
 		<Restless/>
+		<DontFaceAttacks/>
 		<HitSound>monster/sprite_god_hit</HitSound>
 		<DeathSound>monster/sprite_god_death</DeathSound>
 		<MaxHitPoints>18000</MaxHitPoints>

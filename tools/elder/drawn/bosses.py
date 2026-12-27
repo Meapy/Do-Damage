@@ -2,7 +2,7 @@
 A painter takes a `Frame`; `f.alt` is the AltTexture it's drawn for (0: the boss as it stands)."""
 import math
 
-from .lift import BLOOD, FIRE, FROST, GHOST, GOLD, LEAF, SAND, SMOKE, STAR, STEEL, VENOM, VOID, WATER
+from .lift import BLOOD, FIRE, FROST, GHOST, GOLD, LEAF, SAND, SMOKE, STAR, SOUL, STEEL, VENOM, VIOLET, VOID, WATER
 
 LEG = ("#8cff70", "#3fe033", "#00b831", "#057023", "#033c18")
 FEATHER = ("#ffd0c0", "#ff7a5c", "#e03030", "#960c24", "#4a0818")
@@ -82,14 +82,65 @@ def septavius(f):
 
 
 def limon(f):
-    f.flames(FIRE, h=8, seed=2, sides=1, x1=24, gaps=.25)
-    f.flames(FROST, h=8, seed=5, sides=1, x0=24, gaps=.25)
-    f.eyes("#ffffff", ramp=("#ffffff", "#ffffff", "#ffffd0", "#ffe0a0", "#ffc060"), tol=1)
-    f.motes(6, FIRE, seed=3, box=(1, 8, 20, 44))
-    f.motes(6, FROST, seed=4, box=(28, 8, 47, 44))
-    if f.strike:
-        f.flash(14, 31, FIRE)
-        f.flash(35, 31, FROST)
+    """A little fire on the red one's shoulder and frost on the blue one's, clear of the crown and the faces.
+    The two gems under them swell and go off as the shots leave, then cool."""
+    for x, h, w, ramp, beat in ((13, 14, 3.4, FIRE, 0), (17, 9, 2.2, FIRE, 2), (11, 6, 1.6, FIRE, 4),
+                                (35, 14, 3.4, FROST, 1), (31, 9, 2.2, FROST, 3), (37, 6, 1.6, FROST, 5)):
+        lick(f, x, 25, h, w, ramp, beat)
+    limon_faces(f)
+    f.motes(3, FIRE, seed=3, box=(5, 6, 16, 26), big=.2)
+    f.motes(3, FROST, seed=4, box=(33, 6, 43, 26), big=.2)
+    if f.p > 2:
+        for x, ramp in ((15, FIRE), (33, FROST)):
+            gem(f, x, 41, VIOLET if f.dead else ramp, f.p == 3)
+
+
+def limon_fallen(f):
+    """Its remains: the fire's out."""
+    limon_faces(f)
+
+
+def limon_faces(f):
+    """Four white eyes on plain red and plain blue; raised, a split or two in each, well off the eyes."""
+    if f.dead:
+        for line in (((13, 26), (14, 27), (14, 28), (15, 28)), ((18, 34), (17, 35), (17, 36)),
+                     ((36, 26), (35, 27), (35, 28)), ((30, 25), (30, 26), (29, 27), (30, 28))):
+            for k, (x, y) in enumerate(line):
+                f.tint(x, y, SOUL[1] if k == 1 else SOUL[4], .75)
+    for x, y in ((2, 7), (4, 7), (11, 7), (13, 7)):
+        cx, cy = f.at(x, y)
+        for i, j in ((0, 0), (1, 0), (0, 1), (1, 1)):
+            f.px(cx + i, cy + j, "#ffffff" if not f.dead else SOUL[1 if i and j else 0])
+
+
+def lick(f, x, y, h, w, ramp, beat=0):
+    """A tongue of fire behind it, `h` high and `w` to a side from its foot at (x, y), its tip swaying."""
+    q = f.ramp(ramp)
+    beat += (0, 2, 4, 1, 3)[f.p] * 1.3
+    h += 2 * math.sin(beat)
+    for k in range(int(h) + 1):
+        t = k / h
+        mid = x + 2.2 * t * math.sin(beat + t * 3)
+        half = w * (1 - t) ** .7
+        for i in range(int(mid - half), int(mid + half) + 1):
+            edge = abs(i - mid) / max(.8, half)
+            f.px(i, y - k, q[min(4, int(1 + edge * 1.3 + t * 1.9))], "back")
+
+
+def gem(f, x, y, ramp, off):
+    """A gem at (x, y), going `off` with four short points of light, or still hot from it."""
+    r = 5 if off else 3
+    if off:
+        f.pool(x, y, 8, ramp[2], .35)
+        for k in range(6, 8):
+            for i, j in ((k, 0), (-k, 0), (0, -k)):
+                f.px(x + i, y + j, ramp[k - 5])
+    y += 0 if off else 2
+    for j in range(-r, r + 1):
+        for i in range(-r, r + 1):
+            d = abs(i) + abs(j)
+            if d <= r:
+                f.px(x + i, y + j, ramp[min(4, d * 5 // (r + 1) + (0 if off else 1))])
 
 
 def malphas(f):

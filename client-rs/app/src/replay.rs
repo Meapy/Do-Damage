@@ -1159,9 +1159,7 @@ fn apply(world: &mut World, particles: &mut crate::particles::Particles, floater
                 let (x, y) = (e.starting_pos.x as f64, e.starting_pos.y as f64);
                 world.add_projectile(Projectile::new(e.owner_id, e.bullet_id + i, container, e.bullet_type as i32, angle, now, x, y, 1.0, e.damage, true));
             }
-            if let Some(owner) = world.objects.get_mut(&e.owner_id) {
-                owner.note_attack(now, e.angle as f64 + inc * (num - 1) as f64 / 2.0);
-            }
+            world.enemy_attacked(e.owner_id, now, e.angle as f64 + inc * (num - 1) as f64 / 2.0, data);
         }
         ServerMessage::ServerPlayerShoot(s) => {
             if world.objects.get(&s.owner_id).is_some_and(|o| !o.dead) {

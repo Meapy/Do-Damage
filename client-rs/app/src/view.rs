@@ -1922,8 +1922,13 @@ pub fn draw(scene: &Scene, renderer: &mut Renderer, redrawer: &mut Redrawer, gro
         let h = line_h * lines.len() as f32;
         let [px, py] = scene.stand(obj);
         let size_pct = obj.stat_int(2).unwrap_or(100) as f32 / 100.0;
-        let bottom = py - 40.0 * size_pct * k - 2.0 * k - 18.0 * k;
-        let (bx, by) = (px - w / 2.0 - 6.0 * k, bottom - h - 12.0 * k);
+        let above = |head: f32| py - head * size_pct * k - 20.0 * k - h - 12.0 * k;
+        // over a finer-drawn boss's head, not its face, but on the screen while the boss is
+        let by = match scene.data.objects.get(&obj.object_type).and_then(|d| head_of(scene.sprites, d)) {
+            Some(head) => above(head.max(40.0)).max(4.0 * k).min(above(40.0)),
+            None => above(40.0),
+        };
+        let bx = px - w / 2.0 - 6.0 * k;
         let rect = [bx, by, w + 12.0 * k, h + 12.0 * k];
         crate::hud::cut_rect(renderer, [rect[0] - 2.0 * k, rect[1] - 2.0 * k, rect[2] + 4.0 * k, rect[3] + 4.0 * k], 5.0 * k, [true; 4], 0x000000, 0.35);
         crate::hud::cut_rect(renderer, rect, 4.0 * k, [true; 4], b.colors[1], 1.0);
@@ -2131,6 +2136,18 @@ fn expiry_flash(time: i32, remaining_ms: i32, warning_ms: i32) -> f32 {
     } else {
         1.0
     }
+}
+
+/// How high a finer-drawn creature (`<Detail>`) stands at size 100, in pixels at 1x: up to the first row
+/// of its picture that more than a wisp of it reaches (its fire and sparks go higher).
+fn head_of(sprites: &Sprites, desc: &ObjectDesc) -> Option<f32> {
+    let TextureRef::Animated { set, index } = &desc.texture.main else { return None };
+    if desc.detail <= 1.0 {
+        return None;
+    }
+    let im = sprites.pixels(sprites.char_src(set, *index, 0, 0)?);
+    let top = im.rows().position(|row| row.filter(|p| p[3] > 0).count() as u32 * 4 > im.width())?;
+    Some((im.height() - top as u32) as f32 * 5.0 / desc.detail)
 }
 
 fn draw_sprite(scene: &Scene, renderer: &mut Renderer, redrawer: &mut Redrawer, ground: &mut Ground, obj: &GameObj, desc: &ObjectDesc) -> Option<[f32; 2]> {

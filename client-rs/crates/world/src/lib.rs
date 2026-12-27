@@ -821,6 +821,17 @@ impl World {
 }
 
 impl World {
+    /// An enemy shot toward `angle`: it turns to it, unless it's one that goes on facing the way it
+    /// moves (`<DontFaceAttacks/>`).
+    pub fn enemy_attacked(&mut self, id: i32, time: i32, angle: f64, data: &GameData) {
+        let Some(o) = self.objects.get_mut(&id) else { return };
+        let was = o.facing;
+        o.note_attack(time, angle);
+        if data.objects.get(&o.object_type).is_some_and(|d| d.dont_face_attacks) {
+            o.facing = was;
+        }
+    }
+
     /// Steps `<Animation>`s (`Animations.getTexture`); characters with walk frames have none.
     fn animate(&mut self, time: i32, data: &GameData) {
         let seed = &mut self.anim_seed;

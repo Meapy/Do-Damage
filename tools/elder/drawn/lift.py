@@ -26,6 +26,7 @@ STEEL = ("#ffffff", "#f0f4ff", "#c4ccdc", "#8890a4", "#4c5268")
 STAR = ("#ffffff", "#d4f4ff", "#86c4ff", "#6a78f0", "#5a3cb0")
 GHOST = ("#ffffff", "#d8f4ff", "#9cdcf4", "#5a9cd8", "#3c4ca8")
 SMOKE = ("#8a8794", "#6e6a72", "#58555b", "#3e3d42", "#28282b")
+VIOLET = ("#ffffff", "#e6d8ff", "#a87cf4", "#6234b4", "#34186c")     # what the raised strike with
 SOUL = ("#f0fff4", "#a4ffd0", "#3ce8a4", "#109c78", "#0a4c48")
 GRAVE = ("#0a1014", "#1e2c30", "#40564e", "#7c927c", "#c0d0ae", "#f8ffe8")
 
@@ -161,7 +162,7 @@ class Frame:
         return random.Random(seed * 101 + (self.p if moving else 0))
 
     def ramp(self, ramp):
-        return SOUL if self.dead else ramp
+        return SOUL if self.dead and ramp is not VIOLET else ramp
 
     # where things are
     def pts(self, *hexes, tol=10):

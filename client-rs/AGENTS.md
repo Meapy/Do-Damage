@@ -315,7 +315,8 @@ Example, the Arena (portal in the shrine's floor north-west of the spawn; monste
   and pet kill what you `/spawn` in a vault within seconds (a Court boss inside 20 s), and the
   monsters crowd onto you. For a sprite's look, render the sheet with an outline instead
   (`outlined` in `tools/crucible/forge.py`); for a shot in game, take it a few seconds after the
-  last `/spawn`. For a target that lasts, give it the health:
+  last `/spawn`. An Empowered boss made with `/spawn` has none
+  of its soul attacks: raise it with `/empower <name> [health %]`. For a target that lasts, give it the health:
   `/spawn {"spawns":[{"name":"Skull Shrine","hp":5000000}]}`. A quest
   monster larger than its `Size` is a rare, epic or legendary roll (`RollSize`), one in five. The Ice Tomb's Court needs no seals broken: in the
   tomb, `/spawn` the Heart of Winter and the three, then `/smite 10 24000` breaks the Heart.
