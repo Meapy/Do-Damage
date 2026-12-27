@@ -47,6 +47,7 @@
       <div class="admin-toolbar">
         <div class="admin-tabs" role="tablist" aria-label="Dashboard sections">
           <button class="admin-tab active" role="tab" aria-selected="true" data-view="overview">Overview</button>
+          <button class="admin-tab" role="tab" aria-selected="false" data-view="online">Online</button>
           <button class="admin-tab" role="tab" aria-selected="false" data-view="economy">Economy</button>
           <button class="admin-tab" role="tab" aria-selected="false" data-view="guilds">Guilds</button>
           <button class="admin-tab" role="tab" aria-selected="false" data-view="players">Players</button>
@@ -63,7 +64,7 @@
 
       <div class="admin-view" id="view-overview" role="tabpanel">
         <section class="admin-kpis" aria-label="Server at a glance">
-          <article class="admin-kpi admin-kpi-primary"><span>Players online</span><strong id="kpi-online">—</strong><small id="kpi-peak">24h peak —</small></article>
+          <a class="admin-kpi admin-kpi-primary" href="#online"><span>Players online</span><strong id="kpi-online">—</strong><small id="kpi-peak">24h peak —</small></a>
           <article class="admin-kpi"><span>Public worlds</span><strong id="kpi-worlds">—</strong><small id="kpi-capacity">capacity —</small></article>
           <article class="admin-kpi"><span>Registered accounts</span><strong id="kpi-accounts">—</strong><small>all account records</small></article>
           <article class="admin-kpi"><span>Weekly dungeon clears</span><strong id="kpi-dungeons">—</strong><small id="kpi-week">current week</small></article>
@@ -191,6 +192,18 @@
             <p class="admin-footnote">Fame, gold and dungeons are those of the members it has now, including from before they joined: when somebody joined or left isn't recorded. Admins are listed, but as everywhere on this dashboard their numbers aren't counted. The vault history keeps the names players had at the time.</p>
           </section>
         </div>
+      </div>
+
+      <div class="admin-view" id="view-online" role="tabpanel" hidden>
+        <section class="admin-panel">
+          <div class="admin-panel-head"><div><p class="eyebrow">In the game now</p><h2>Online</h2></div><span class="admin-panel-meta" id="online-count"></span></div>
+          <div class="admin-find">
+            <label class="sr-only" for="online-query">Part of a player's, guild's, server's or world's name</label>
+            <input id="online-query" type="search" autocomplete="off" maxlength="32" placeholder="Search by player, guild, server or world">
+          </div>
+          <div class="admin-table-wrap"><table class="admin-table admin-browse" id="online-table"><thead></thead><tbody></tbody></table></div>
+          <p class="admin-footnote">Refreshes every 15 seconds. Admins are listed, but as everywhere on this dashboard they aren't counted. Hidden means they used /hide, so players don't see them.</p>
+        </section>
       </div>
 
       <div class="admin-view" id="view-players" role="tabpanel" hidden>

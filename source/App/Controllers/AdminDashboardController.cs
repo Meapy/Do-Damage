@@ -346,6 +346,50 @@ namespace App.Controllers
             });
         }
 
+        // The Online tab: who's in the game now and in which world, admins and hidden ones too. The count is the
+        // Overview's: admins aren't in it.
+        [HttpGet("online")]
+        public IActionResult Online()
+        {
+            NoStore();
+            if (CurrentAdmin() == null)
+                return Unauthorized(new { error = "Admin sign-in required." });
+
+            var db = _core.Database.Conn;
+            var living = LivingFame();
+            var online = StaffOnline.Of(_core.ISManager.GetServerList());
+            var accounts = StaffDirectory.Accounts(db, online.Select(player => player.AccountId), _core.Pass)
+                .ToDictionary(account => account.Id);
+            var guilds = GuildNames(db, accounts.Values);
+            var players = online.Where(player => accounts.ContainsKey(player.AccountId)).Select(player =>
+            {
+                var account = accounts[player.AccountId];
+                return new
+                {
+                    id = account.Id,
+                    name = account.Name,
+                    server = player.Server,
+                    world = player.World,
+                    guildId = account.GuildId,
+                    guild = account.GuildId > 0 ? guilds[account.GuildId] : null,
+                    living = Living(living, account.Id),
+                    passTier = account.PassTier,
+                    passXp = account.PassXp,
+                    gilded = account.Gilded,
+                    fame = account.Fame,
+                    gold = account.Gold,
+                    guest = account.Guest,
+                    hidden = player.Hidden,
+                    admin = account.Admin
+                };
+            }).ToArray();
+            return Ok(new { players, count = players.Count(player => !player.admin), admins = players.Count(player => player.admin) });
+        }
+
+        private static Dictionary<int, string> GuildNames(StackExchange.Redis.IDatabase db, IEnumerable<StaffAccount> accounts) =>
+            accounts.Select(account => account.GuildId).Where(id => id > 0).Distinct()
+                .ToDictionary(id => id, id => (string)db.HashGet($"guild.{id}", "name"));
+
         // The Players tab: everyone, searched, filtered and sorted, a page at a time.
         [HttpGet("players")]
         public IActionResult Players([FromQuery] string q = null, [FromQuery] string show = null, [FromQuery] string sort = null,
@@ -360,8 +404,7 @@ namespace App.Controllers
             var db = _core.Database.Conn;
             var living = LivingFame();
             var (found, total, number) = StaffDirectory.Search(StaffDirectory.Accounts(db, _core.Pass), q, show, sort, dir == "asc", page, living);
-            var guilds = found.Select(account => account.GuildId).Where(id => id > 0).Distinct()
-                .ToDictionary(id => id, id => (string)db.HashGet($"guild.{id}", "name"));
+            var guilds = GuildNames(db, found);
             return Ok(new
             {
                 total,

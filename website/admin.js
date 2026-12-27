@@ -109,7 +109,10 @@
     showRoute();
     if (timer) clearInterval(timer);
     // a player's page stays as it is: somebody may be reviving a character on it
-    timer = setInterval(function () { if (!document.hidden && route.view !== "player") loadRoute(); }, 60000);
+    timer = setInterval(function () {
+      if (document.hidden || route.view === "player") return;
+      if (route.view === "online" || Date.now() - loadedAt > 55000) loadRoute();
+    }, 15000);
   }
   function failSession(error) {
     workspace.hidden = true;
@@ -160,9 +163,10 @@
   el("admin-refresh").addEventListener("click", function () { loadRoute(); });
 
   // Each view has an address (#economy, #guild/12, #player/345), so Back works and one can be sent on.
-  var TABS = { overview: "overview", economy: "economy", guilds: "guilds", guild: "guilds", players: "players", player: "players" };
+  var TABS = { overview: "overview", online: "online", economy: "economy", guilds: "guilds", guild: "guilds", players: "players", player: "players" };
   var route = { view: "overview", id: 0 };
-  var backTo = "#players";       // the list or guild the last player was opened from
+  var backTo = "#players";       // the list (everyone, or those online) or guild the last player was opened from
+  var loadedAt = 0;              // when anything was last asked for
   var ticket = 0;                // answers to anything asked for before the latest are dropped
   var overviewAt = 0, overviewDays = 0;
 
@@ -178,6 +182,7 @@
     var before = route;
     route = readRoute();
     if (route.view === "player" && before.view === "guild") backTo = "#guild/" + before.id;
+    else if (route.view === "online") backTo = "#online";
     else if (route.view === "players" || route.view === "guilds") backTo = "#players";
     var tab = TABS[route.view];
     Array.prototype.forEach.call(document.querySelectorAll(".admin-tab"), function (button) {
@@ -196,7 +201,7 @@
     if (route.view === "player") {
       el("player-result").hidden = true;
       el("player-back").href = backTo;
-      el("player-back").textContent = backTo === "#players" ? "← All players" : "← Back to the guild";
+      el("player-back").textContent = backTo === "#players" ? "← All players" : backTo === "#online" ? "← Online" : "← Back to the guild";
     }
     hideTip();
     dataError.hidden = true;
@@ -217,6 +222,7 @@
     if (workspace.hidden) return;
     var days = selectedDays;
     if (route.view === "guilds") load("guilds", renderGuilds);
+    else if (route.view === "online") load("online", renderOnline);
     else if (route.view === "guild") load("guild?id=" + route.id + "&days=" + days, renderGuild);
     else if (route.view === "players") load(playersPath(), renderPlayers);
     else if (route.view === "player") load("player?id=" + route.id, renderPlayer);
@@ -228,6 +234,7 @@
   }
   function load(path, render) {
     var mine = ++ticket;
+    loadedAt = Date.now();
     dataError.hidden = true;
     el("admin-refresh").disabled = true;
     request(path)
@@ -606,6 +613,8 @@
     cell.appendChild(link(href, entry.name));
     if (entry.gilded) cell.appendChild(node("em", "", "Gilded"));
     if (entry.admin) cell.appendChild(node("em", "", "Admin"));
+    if (entry.guest) cell.appendChild(node("em", "", "Guest"));
+    if (entry.hidden) cell.appendChild(node("em", "", "Hidden"));
     if (entry.banned) cell.appendChild(node("em", "bad", "Banned"));
     return cell;
   }
@@ -806,6 +815,35 @@
   }
   el("vault-query").addEventListener("input", renderVaultLog);
 
+  // The Online tab's list, searched and sorted here
+  var online = null;
+  function guildLink(p) { return p.guildId ? link("#guild/" + p.guildId, p.guild || "Guild " + p.guildId) : "—"; }
+  var drawOnline = sortable("online-table", [
+    ["Player", "name", function (p) { return named("#player/" + p.id, p); }, null, true],
+    ["World", "world", function (p) { return p.world || "Coming in"; }, null, true],
+    ["Server", "server", function (p) { return p.server; }, null, true],
+    ["Guild", "guild", guildLink, null, true],
+    ["Living fame", "living", function (p) { return fameOrNone(p.living); }],
+    ["Realm Pass", "passXp", passTier],
+    ["Fame", "fame", function (p) { return fmt(p.fame); }],
+    ["Gold", "gold", function (p) { return fmt(p.gold); }]
+  ], { key: "name", ascending: true }, function (p) { return "#player/" + p.id; });
+
+  function renderOnline(data) {
+    online = data;
+    showOnline();
+  }
+  function showOnline() {
+    if (!online) return;
+    var query = el("online-query").value.trim().toLowerCase();
+    drawOnline(online.players.filter(function (p) {
+      return [p.name, p.guild, p.server, p.world].some(function (text) { return (text || "").toLowerCase().indexOf(query) >= 0; });
+    }), query && online.players.length ? "Nobody online matches that." : "Nobody is online.");
+    setText("online-count", (online.count === 1 ? "1 player" : fmt(online.count) + " players") +
+      (online.admins ? " and " + (online.admins === 1 ? "1 admin" : fmt(online.admins) + " admins") : ""));
+  }
+  el("online-query").addEventListener("input", showOnline);
+
   // The Players tab's list, searched and sorted by the server, a page at a time
   var playerSort = { key: "seen", ascending: false };
   var playerPage = 1;
@@ -822,7 +860,7 @@
   }
   var drawPlayers = sortable("players-table", [
     ["Player", "name", function (p) { return named("#player/" + p.id, p); }, null, true],
-    ["Guild", "", function (p) { return p.guildId ? link("#guild/" + p.guildId, p.guild || "Guild " + p.guildId) : "—"; }],
+    ["Guild", "", guildLink],
     ["Last seen", "seen", seen],
     ["Living fame", "living", function (p) { return fameOrNone(p.living); }],
     ["Realm Pass", "pass", passTier],
