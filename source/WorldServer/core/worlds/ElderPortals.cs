@@ -31,6 +31,7 @@ namespace WorldServer.core.worlds
             ["Beachzone Portal"] = "Elder Beach Portal",
             ["Haunted Cemetery Portal"] = "Elder Haunted Cemetery Portal",
             ["Ice Cave Portal"] = "Elder Ice Cave Portal",
+            ["Ice Tomb Portal"] = "Elder Ice Tomb Portal",
             ["Ivory Wyvern Portal"] = "Elder Ivory Wyvern Portal",
             ["The Shatters"] = "Elder Shatters Portal",
             ["Lost Halls Portal"] = "Elder Lost Halls Portal",

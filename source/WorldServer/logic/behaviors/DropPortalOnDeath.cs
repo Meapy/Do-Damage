@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Linq;
 using WorldServer.core.objects;
 using WorldServer.core.worlds;
 
@@ -13,12 +14,15 @@ namespace WorldServer.logic.behaviors
         private readonly float yAdjustment;
         private readonly string _name;
         private readonly string _lockedHint;
+        private readonly ushort[] _lastOf;
 
         // name: shown instead of the portal's own (a locked portal says where it leads);
-        // lockedHint: what a player trying to enter it while locked is told
+        // lockedHint: what a player trying to enter it while locked is told; lastOf: only as the last
+        // of these falls (a fight's several bosses, any of which may be the last)
         public DropPortalOnDeath(string target, double probability = 1, int? timeout = null, float xAdjustment = 0, float yAdjustment = 0,
-            string name = null, string lockedHint = null)
+            string name = null, string lockedHint = null, string[] lastOf = null)
         {
+            _lastOf = lastOf?.Select(GetObjType).ToArray();
             _target = GetObjType(target);
             _name = name;
             _lockedHint = lockedHint;
@@ -46,6 +50,9 @@ namespace WorldServer.logic.behaviors
             var owner = host.World;
 
             if (owner.IdName.Contains("Arena") || host.Spawned)
+                return;
+
+            if (_lastOf != null && owner.Enemies.Values.Any(e => e != host && !e.Dead && _lastOf.Contains(e.ObjectType)))
                 return;
 
             if (Random.NextDouble() < _probability)

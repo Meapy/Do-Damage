@@ -121,6 +121,13 @@ SIGNATURE_SHOTS = {
     # Esben's icicles and his frost
     "Elder ic Esben the Unwilling": [("Grey Boomerang", 70, 0.8, 100, 2400, [("Slowed", 1)]),
                                      ("Ice Burst", 32, 1.2, 130, 4200, [("Slowed", 2)])],
+    # the Elder Ice Tomb's Court, in the tomb's own shots
+    "Elder Kaldrun, the Rime Warden": [("Elder Glacial Lance", 60, 0.9, 150, 3200, []),
+                                       ("Elder Rime Shard", 45, 0.8, 130, 3000, [("Slowed", 1)])],
+    "Elder Ysolde, the Aurora Oracle": [("Elder Aurora Spark", 50, 0.8, 130, 2600, []),
+                                        ("Elder Frozen Soul", 34, 1.0, 150, 4200, [("Darkness", 1.5)])],
+    "Elder Hrimgar, the Frost Reaver": [("Elder Frost Fang", 85, 0.7, 130, 1300, []),
+                                        ("Elder Hailstone", 45, 1.0, 150, 3200, [("Bleeding", 2)])],
 }
 RELIC_CHANCE = 0.05         # each player past RELIC_THRESHOLD of the damage, per boss
 RELIC_THRESHOLD = 0.02
@@ -157,7 +164,12 @@ BOSSES = [
     ("Elder Arena Grave Caretaker", "Elder Cemetery"),
     ("Elder Ghost of Skuld", "Elder Cemetery"),
     ("Elder ic Esben the Unwilling", "The Elder Inner Sanctum"),
+    ("Elder Kaldrun, the Rime Warden", "Elder Ice Tomb"),
+    ("Elder Ysolde, the Aurora Oracle", "Elder Ice Tomb"),
+    ("Elder Hrimgar, the Frost Reaver", "Elder Ice Tomb"),
 ]
+# bosses drawn for being raised too: their sheet -> the raised one, and how many rows earlier
+RAISED_SHEETS = {"elderIceTombChars80x80": ("elderIceTombRaised80x80", 3)}
 # --- art ---------------------------------------------------------------------------------------
 # The relic after the design's own: a lump of dark stone, mossy on top, a soul glowing through it.
 # The souls are its teal glow.
@@ -362,6 +374,16 @@ LATE_UTS = [
     ("Elder ic Esben the Unwilling", "Scroll of the Unwilling", "Scroll of the Mad God", 1.2, {"wis": 4, "mp": 20}, None,
      ((10, 20, 50), (70, 150, 220), (220, 250, 255)),
      "Esben's last prayer, written in frost on the inside of his own skin while the cornus slept. Read aloud, it calls his shade back from the ice to fight for you, as he could never fight for himself."),
+    # the Elder Ice Tomb's three: a Ninja's star, an Adept's quill and a Bard's lute
+    ("Elder Kaldrun, the Rime Warden", "Star of the Rime Warden", "Circle of Unity", 1.15, {"def": 4}, None,
+     ((8, 20, 60), (70, 130, 205), (225, 245, 255)),
+     "The boss of Kaldrun's shield, knocked loose the second time he fell. Throw it, and the mountain he held back comes down after it."),
+    ("Elder Ysolde, the Aurora Oracle", "Quill of the Stolen Dawn", "Quill of the First Word", 1.15, {"wis": 4}, None,
+     ((40, 15, 85), (60, 190, 140), (225, 255, 235)),
+     "Ysolde wrote the dawn out of the sky with this, one line at a time. Some of what she took is still in it."),
+    ("Elder Hrimgar, the Frost Reaver", "Lute of the Great Hunt", "Nether Lute", 1.15, {"spd": 4}, None,
+     ((28, 46, 96), (168, 200, 232), (255, 96, 116)),
+     "Hrimgar's hounds were raised on this tune. They still come when it ends, and they still know who to go for."),
 ]
 ALSO_ELDER = {"Scroll of the Unwilling"}   # also dropped by the Elder boss
 UTS_EMPOWERED = UTS + LATE_UTS
@@ -380,6 +402,7 @@ TRAILS = {
     "Bulwark of Bes": "0xFFD050",
     "Twilight Cataclysm": "0xC070FF",
     "Bow of the Event Horizon": "0x8040FF",
+    "Star of the Rime Warden": "0x9FE8FF",
 }
 
 # items drawn from another item's sprite than their base's: the Bride's halo is a wreath of
@@ -425,6 +448,8 @@ ACTIVATE_ATTRS = {
     "Pestilence of Skuld": {"color": "8fa547"},
     # the Unwilling Shade (CustomObjects.xml, BehaviorDb.DoomedAllies.cs) in place of Oryx
     "Scroll of the Unwilling": {"objectId": "Unwilling Shade", "allyDamage": "100", "allyShots": "5", "allyMs": "900"},
+    # its own look (Player.QuillColors, glyph.rs), and less of the glyphs' own damage for its rays'
+    "Quill of the Stolen Dawn": {"look": "13", "impactDamage": "500"},
 }
 
 # each item's power (Player.RelicPowers.cs): its id, and its rows for the tooltip, each led by its
@@ -466,6 +491,10 @@ POWERS = {
     "The Gravekeeper's Censer": ("GraveFlames", [("On Use", "Grave Flames", "Lights three blue flames round you for 9s: each rushes the nearest enemy within 5 tiles and bursts for 300, ignoring Defense.")]),
     "Pestilence of Skuld": ("Contagion", [("On Kill", "Contagion \u00b7 3 times a throw", "An enemy that dies poisoned by it bursts into a new cloud where it fell, half as strong, which spreads in turn.")]),
     "Scroll of the Unwilling": ("Unwilling", [("Passive", "The Unwilling \u00b7 3 at most", "Enemies that die within 4 tiles of your summons rise as Unwilling Thralls for 8s: frozen husks that fight for you and shatter into slowing ice when they fall apart.")]),
+    "Star of the Rime Warden": ("Avalanche", [("On Use", "Avalanche", "Half a second later an avalanche rolls the way it was thrown, 8 tiles long: 350 damage, ignoring Defense, to every enemy in its path, and Slows them for 2s.")]),
+    "Quill of the Stolen Dawn": ("StolenLight", [("On Hit", "Stolen Light \u00b7 10 at most", "Each enemy a glyph strikes gives up some of its light."),
+                                                 ("On Use", "Stolen Light \u00b7 with the Grand Glyph", "Looses all of it at the enemies within 8 tiles: a ray of dawn for each, 160 damage, ignoring Defense.")]),
+    "Lute of the Great Hunt": ("GreatHunt", [("On Use", "The Great Hunt \u00b7 with the Finale", "Marks the enemy within 9 tiles with the most health as the quarry for 5s: Exposed, and twice a second a hound of frost bites it for 110, ignoring Defense.")]),
 }
 # drops of one season only (a SeasonalThreshold), which the second roll leaves out
 SEASONAL = {"Ice Crown"}
@@ -816,6 +845,11 @@ def build(objects, types):
             disp = ET.Element("DisplayId")
             emp.insert(0, disp)
         disp.text = "Empowered " + bare(name)
+        for tex in list(emp.iter("AnimatedTexture")):
+            if tex.findtext("File") in RAISED_SHEETS:
+                sheet_name, earlier = RAISED_SHEETS[tex.findtext("File")]
+                tex.find("Index").text = str(int(tex.findtext("Index"), 0) - earlier)
+                tex.find("File").text = sheet_name
         se = emp.find("Size")
         if se is None:
             se = el(emp, "Size", size)

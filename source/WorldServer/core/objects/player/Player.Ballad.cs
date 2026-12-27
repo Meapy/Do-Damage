@@ -386,6 +386,9 @@ namespace WorldServer.core.objects
             // Vaelith's Final Aria: the aria itself (Player.CruciblePowers.cs)
             if (song.Item.RelicPower == "FinalAria")
                 FinalAria(ref time);
+            // the Lute of the Great Hunt: its hounds (Player.RelicPowers.cs)
+            if (song.Item.RelicPower == "GreatHunt")
+                GreatHunt();
             var berserkMs = (int)(eff.EffectDuration * 1000);
             var range = PartyRange(eff);
             foreach (var p in World.Players.Values)

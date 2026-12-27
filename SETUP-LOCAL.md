@@ -756,6 +756,32 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
 
 ## Changes from upstream
 
+- **The Elder Ice Tomb, its Court's Necromantic revival and their three items** (2026-12-27, 2.7.10;
+  `tools/build_elder_ice_tomb.py`, `tools/ice_tomb/elder.py`, `BehaviorDb.IceTomb.cs`,
+  `logic/behaviors/IceTombElder.cs`, `IceTomb.cs`, `IceCourt.cs`): the Ice Tomb and its Elder are one
+  builder, `FrozenTombBehaviours(db, elder)`; the Elder's rules are the other Elder dungeons' (health
+  x2, defense +10, damage x1.3, attacks at 3/4 of their cooldown).
+  - `build_elder_ice_tomb.py` writes `ElderIceTombGrounds.xml` and `ElderIceTombObjects.xml` (both
+    copies), the `ElderIceTomb*` sheets and `worlds/Doomed/Elder Ice Tomb.jm` from the regular tomb's;
+    type codes are kept in `tools/ice_tomb/elder_types.json`. Run it again after
+    `build_ice_tomb.py`, then `gen_rs_manifest.py`. It isn't one of `make_elder.py`'s dungeons.
+  - The way in: the last of the regular Court to fall leaves the portal half the time
+    (`DropPortalOnDeath`'s `lastOf`), an Empowered Rime Herald leaves it instead of the regular one
+    (`ElderPortals`), and the key costs 50 gold.
+  - Elder-only phases, each at 30%: Kaldrun's Avalanche Siege, Ysolde's Stolen Dawn (`StolenDawn`)
+    and Hrimgar's Great Hunt (`HuntTrail`), then the last one's Long Night (`LongNight`: its own last
+    stand and the fallen two's by turns). Encounter cues 95-98, floor number 12.
+  - After the other Elder dungeons: the 45 frost braziers light the floors round them (`lit_floors`:
+    "<floor> Lit 1" to 3), the Court's tiered loot is T13 weapons and T14 armor, and each keeper has a
+    last stand below 12% (`Landslide`, `Last Light`, `Last Howl`), as the Elder Cemetery's bosses do.
+  - Raised, each fights in the same hall at Skuld's softer tuning (`Empowered.Tunings`), drawn on
+    `ElderIceTombRaised80x80.png`. Signature phases: Falling Vault and Wall of Lances, Falling Stars
+    and Eclipse, Ghosts of the Pack and Breaking Ice. 32 bosses leave remains now.
+  - Items, 1.5% from the raised boss: **Star of the Rime Warden** (Ninja; an avalanche follows the
+    throw), **Quill of the Stolen Dawn** (Adept; glyphs take light, the Grand Glyph looses it as rays)
+    and **Lute of the Great Hunt** (Bard; the Finale marks a quarry for the hounds). Powers in
+    `Player.RelicPowers.cs`. Their entries are in `tools/build_resurrection.py`; only the new objects
+    and sprites were taken from its run, as a full run still rewrites older hand-tuned items.
 - **The 16 by 16 skins redrawn, their blows made small** (2026-12-27, 2.7.10; `tools/great_skins/`,
   `tools/pass_skins/`, `tools/clear_set_skins.py`): the ten great skins the Armoire sells, the
   Realm Pass's eleven and five old set skins (`great_skins/rose.py`, `sets.py`) are new drawings, each
@@ -2827,7 +2853,7 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   currency, `/sell <slot> <price> gold`. The vault garden (`tools/build_vault.py`) has 120 chest
   tiles, 12 rows longer.
 - **Elder keys for gold** (2026-11-19; `MerchantLists.ElderKeyPrices`, `DoomedShop`,
-  `ShopCommand`): every Elder dungeon's key (17) is sold only for gold: the Nexus's Store 12
+  `ShopCommand`): every Elder dungeon's key (19) is sold only for gold: the Nexus's Store 12
   (now a gold shop; 4 stalls, so they rotate) and `/shop elderkeys` (`/shop donorkeys` still
   opens it). 10 gold (Pirate Cave, Spider Den), 15 (Snake Pit, Sprite World, Manor), 20 (Beach,
   Jungle), 25 (Undead Lair, Davy, Ocean Trench), 30 (Abyss), 35 (Cemetery), 40 (Draconis, Ivory

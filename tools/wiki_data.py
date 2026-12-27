@@ -248,8 +248,9 @@ class Data:
             # which its monsters call
             helpers = dict(re.findall(r'static MobDrops\[\]\s+(\w+)\(\)\s*=>\s*new MobDrops\[\]\s*\{(.*?)\};', text, re.S))
             # and a shared builder's local ones (MobDrops[] Common() => [ ... ];, BehaviorDb.Draconis.cs)
-            helpers.update(re.findall(r'\bMobDrops\[\]\s+(\w+)\(\)\s*=>\s*\[(.*?)\];', text, re.S))
-            # and one drop a file's monsters share (static MobDrops IceTombTreasure() => new Threshold(...);)
+            # (IceTombTreasure(bool elder): its chances written for both versions)
+            helpers.update(re.findall(r'\bMobDrops\[\]\s+(\w+)\((?:bool elder)?\)\s*=>\s*\[(.*?)\];', text, re.S))
+            # and one drop a file's monsters share (static MobDrops KeeperLoot() => new Threshold(...);)
             helpers.update(re.findall(r'static MobDrops\s+(\w+)\(\)\s*=>(.*?)\n\s*\);', text, re.S))
             marks = list(start.finditer(text))
             for i, m in enumerate(marks):
@@ -258,7 +259,7 @@ class Data:
                 # (a list may call another: each dragon's own list calls the lair's Common())
                 seen, todo = set(), [block]
                 while todo:
-                    for h in re.findall(r'\b(\w+)\(\)', todo.pop()):
+                    for h in re.findall(r'\b(\w+)\((?:elder|false)?\)', todo.pop()):
                         if h in helpers and h not in seen:
                             seen.add(h)
                             block += helpers[h]
@@ -386,6 +387,12 @@ class Data:
     ITEM_LOOT_ID = re.compile(r'(?:ItemLoot|OnePlayerLoot)\(\s*(?:item:\s*)?"([^"]+)"')  # with or without a chance
     TIER_LOOT = re.compile(r'TierLoot\(\s*(?:tier:\s*)?(\d+)\s*,\s*(?:type:\s*)?ItemType\.(\w+)')
 
+    @classmethod
+    def tier_loot(cls, block, elder):
+        """[(tier, kind)] of a block's tiered loot; `elder ? <Elder's> : <regular's>` tiers read for one."""
+        block = re.sub(r'(TierLoot\(\s*)elder\s*\?\s*(\d+)\s*:\s*(\d+)', r'\1\2' if elder else r'\1\3', block)
+        return cls.TIER_LOOT.findall(block)
+
     def _loot_templates(self):
         """{name: source of its list} for the shared drop lists in MobDrops.cs (LootTemplates:
         MountainDrop, the godlands gods'; BasicDrop and StrongerDrop, many dungeon bosses')."""
@@ -444,8 +451,8 @@ class Data:
             # a chance written for both versions of an E("x") block: elder ? <Elder's> : <regular's>
             for m in self.ITEM_LOOT_ELDER.finditer(block):
                 out.append(("item", m.group(1), float(m.group(2) if monster.startswith("Elder ") else m.group(3))))
-            for m in self.TIER_LOOT.finditer(block):
-                out.append(("tier", (m.group(2), int(m.group(1))), None))
+            for tier, kind in self.tier_loot(block, elder):
+                out.append(("tier", (kind, int(tier)), None))
         block = self.doomed.get(monster) or self.elder_loot.get(monster)
         if block:
             if monster in self.doomed:
@@ -648,7 +655,7 @@ class Data:
                     j += 1
                 seasonal.update(self.ITEM_LOOT_ID.findall(b[sm.end():j]))
             dropped.update(self.ITEM_LOOT_ID.findall(b))
-            for tier, kind in self.TIER_LOOT.findall(b):
+            for tier, kind in self.tier_loot(b, True) + self.tier_loot(b, False):
                 dropped.update(pools.get((kind, int(tier)), []))
         dropped -= seasonal
         winter = re.search(r'WinterBossDrops\s*=\s*\{(.*?)\};', _read(os.path.join(LOGIC, "loot", "Loots.cs")), re.S)

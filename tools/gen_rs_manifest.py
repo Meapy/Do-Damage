@@ -55,6 +55,10 @@ RS_ONLY_SETS = [
     ("iceTomb16x16", "kabam/rotmg/assets/custom/images/IceTomb16x16.png", 16, 16),
     ("iceTombShots32x32", "kabam/rotmg/assets/custom/images/IceTombShots32x32.png", 32, 32),
     ("iceTomb48x48", "kabam/rotmg/assets/custom/images/IceTomb48x48.png", 48, 48),
+    # the Elder Ice Tomb's (tools/build_elder_ice_tomb.py)
+    ("elderIceTomb8x8", "kabam/rotmg/assets/custom/images/ElderIceTomb8x8.png", 8, 8),
+    ("elderIceTombShots32x32", "kabam/rotmg/assets/custom/images/ElderIceTombShots32x32.png", 32, 32),
+    ("elderIceTomb48x48", "kabam/rotmg/assets/custom/images/ElderIceTomb48x48.png", 48, 48),
     # the Duat's floors and temple, its shots, the trials' things and the sealed Rift (tools/build_duat.py)
     ("duat8x8", "kabam/rotmg/assets/custom/images/Duat8x8.png", 8, 8),
     ("duat16x16", "kabam/rotmg/assets/custom/images/Duat16x16.png", 16, 16),
@@ -307,6 +311,10 @@ RS_ONLY_CHARS = [
     # the Ice Tomb's monsters, keepers and the Frozen Court (tools/build_ice_tomb.py)
     ("iceTombChars48x48", "kabam/rotmg/assets/custom/images/IceTombChars48x48.png", 48, 48, 336, 48, "right"),
     ("iceTombChars80x80", "kabam/rotmg/assets/custom/images/IceTombChars80x80.png", 80, 80, 560, 80, "right"),
+    # and the Elder Ice Tomb's (tools/build_elder_ice_tomb.py)
+    ("elderIceTombChars48x48", "kabam/rotmg/assets/custom/images/ElderIceTombChars48x48.png", 48, 48, 336, 48, "right"),
+    ("elderIceTombChars80x80", "kabam/rotmg/assets/custom/images/ElderIceTombChars80x80.png", 80, 80, 560, 80, "right"),
+    ("elderIceTombRaised80x80", "kabam/rotmg/assets/custom/images/ElderIceTombRaised80x80.png", 80, 80, 560, 80, "right"),
     # Kheperu, his copies, the keepers and the minions of the Duat (tools/build_duat.py)
     ("duatChars16x16", "kabam/rotmg/assets/custom/images/DuatChars16x16.png", 16, 16, 112, 16, "right"),
     ("duatChars32x32", "kabam/rotmg/assets/custom/images/DuatChars32x32.png", 32, 32, 224, 32, "right"),
@@ -348,6 +356,7 @@ RS_ONLY_GROUND_XML = ["kabam/rotmg/assets/custom/xmls/HashCellarGrounds.xml",
                       "kabam/rotmg/assets/custom/xmls/BlackBetweenGrounds.xml",
                       "kabam/rotmg/assets/custom/xmls/CrucibleGrounds.xml",
                       "kabam/rotmg/assets/custom/xmls/IceTombGrounds.xml",
+                      "kabam/rotmg/assets/custom/xmls/ElderIceTombGrounds.xml",
                       "kabam/rotmg/assets/custom/xmls/DuatGrounds.xml",
                       "kabam/rotmg/assets/custom/xmls/BeachzoneGrounds.xml",
                       "kabam/rotmg/assets/custom/xmls/BelladonnaGrounds.xml",
@@ -376,6 +385,7 @@ RS_ONLY_OBJECT_XML = ["kabam/rotmg/assets/custom/xmls/HashCellarObjects.xml",
                       "kabam/rotmg/assets/custom/xmls/BlackBetweenObjects.xml",
                       "kabam/rotmg/assets/custom/xmls/CrucibleObjects.xml",
                       "kabam/rotmg/assets/custom/xmls/IceTombObjects.xml",
+                      "kabam/rotmg/assets/custom/xmls/ElderIceTombObjects.xml",
                       "kabam/rotmg/assets/custom/xmls/PassSkins.xml",
                       "kabam/rotmg/assets/custom/xmls/SeasonPets.xml",
                       "kabam/rotmg/assets/custom/xmls/MechanicSkins.xml",

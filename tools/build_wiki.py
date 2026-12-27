@@ -395,7 +395,7 @@ def joined(parts):
 HIDDEN_MONSTER = re.compile(r"Admin|Test(?!Chicken)|XP\b|Spawner|spawner|Controller|Event Hive Corpse|Loot Balloon|Loot Chest|Treasure Cache|Ivory Loot")
 # bosses a script brings in, which the dungeon's map doesn't place
 BOSS_OVERRIDE = {"Tomb of the Ancients": "Tomb Defender", "Elder Tomb of the Ancients": "Elder Tomb Defender",
-                 "Ice Tomb": "Kaldrun, the Rime Warden",
+                 "Ice Tomb": "Kaldrun, the Rime Warden", "Elder Ice Tomb": "Elder Kaldrun, the Rime Warden",
                  "Ice Cave": "ic Esben the Unwilling", "Elder Ice Cave": "Elder ic Esben the Unwilling",
                  "The Shatters": "shtrs The Forgotten King",
                  "The Elder Shatters": "Elder shtrs The Forgotten King",
@@ -727,6 +727,16 @@ DUNGEON_FIGHT_NOTES = {
                       "fades into mist, comes back at the heart of the sanctum, armoured, and turns two arms of "
                       "ice against each other with rings of piercing bolts, icicles raining and two shielded "
                       "kings at his side, for 16 seconds or until he falls.",
+    "Elder Ice Tomb": "The Frozen Court fights as in the Ice Tomb, all three at once round the Heart of Winter, with "
+                      "twice the health, harder hits and a third more attacks, and each has a phase the regular "
+                      "Court doesn't, at 30% of its health. In Kaldrun's Avalanche Siege he can't be hurt while ice "
+                      "closes in on the middle ring after ring: break the four pillars round it, or hold out for 25 "
+                      "seconds. In Ysolde's Stolen Dawn the whole floor goes dark but for turning "
+                      "slices of light: walk with them, and keep off the edge that glows, as the dark takes it "
+                      "next. In Hrimgar's Great Hunt he marks a player as HUNTED and the ice breaks open wherever "
+                      "they've trodden, so keep running and don't cross your own path. The last of the three left "
+                      "calls the Long Night: its own last stand and the two fallen ones' by turns, until it falls "
+                      "too.",
     "The Black Between": "Every shot here goes on through whoever it hits, so nobody can take the hits for the "
                          "rest of the group: each player has to dodge them. Once the fight starts the bridge falls "
                          "away into the void, all but the landing where players arrive (anyone on it is moved onto "
@@ -762,6 +772,9 @@ RAISE_DUNGEON_NOTES = {
                       "hold the cornus: he circles the heart of the sanctum fighting as one with it, round and "
                       "round three turns (his own fans and rings of ice, then armoured with icicle crosses and "
                       "Frostfall, then rings of piercing bolts), and the Cornus Unbound still comes at a tenth.",
+    "Elder Ice Tomb": "Kaldrun, Ysolde and Hrimgar each leave their own remains in the Court's hall, and each needs a "
+                      "relic of its own. Raise one alone or all three together: they fight in the same hall, with no "
+                      "Heart of Winter to share, and each has two attacks of its own on top of its whole fight.",
     "Lair of Elder Draconis": "Each of the four Elder dragons leaves its own remains in its room, near its Death Statue, "
                               "and the Elder Ivory Wyvern leaves its own in the hall, so it takes a relic for each. A "
                               "raised dragon fights in its Empowered form, with attacks of its own.",

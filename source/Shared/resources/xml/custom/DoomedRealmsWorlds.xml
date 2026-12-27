@@ -138,6 +138,23 @@
 		<MapJM>Doomed/Elder The Inner Sanctum.jm</MapJM>
 		<Dungeon/>
 	</World>
+	<!-- the Elder Ice Tomb: the Ice Tomb's rooms in older ice (tools/build_elder_ice_tomb.py), laid
+	     out the same way (Dungeons.xml has the why of it) -->
+	<World id="Elder Ice Tomb">
+		<Width>176</Width>
+		<Height>220</Height>
+		<MapJM>Doomed/Elder Ice Tomb.jm</MapJM>
+		<RandomLayout passage="4" corridor="5" margin="56" keep="Chasm Mist" winding="1" mirror="1">
+			<Goal>Elder Seal of the Warden</Goal>
+			<Goal>Elder Seal of the Oracle</Goal>
+			<Goal>Elder Seal of the Reaver</Goal>
+			<Goal>Elder Sealed Door</Goal>
+		</RandomLayout>
+		<VisibilityType>0</VisibilityType>
+		<MinSightRadius>22</MinSightRadius>
+		<Background>10</Background>
+		<Dungeon/>
+	</World>
 	<World id="Elder Jungle">
 		<Width>28</Width>
 		<Height>28</Height>

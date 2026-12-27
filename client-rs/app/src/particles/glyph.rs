@@ -21,6 +21,7 @@
 //! The untiered quills' looks: the Plumed Serpent's throws feathers (`SERPENT`), the ground the
 //! Devil's Signature runs over burns (`DEVIL`, `Cinder`, from our own line of it), Nevermore's glyphs
 //! stay as pools of ink (`RAVEN`) and the Last Archivist's send up motes that heal (`ARCHIVIST`).
+//! The Stolen Dawn's are aurora, green round a violet heart (`DAWN`).
 
 use super::relic::{look, mix, DecalKind, Pen};
 use super::{Motion, Particle, Particles};
@@ -32,13 +33,15 @@ use bsk_world::World;
 use std::f64::consts::TAU;
 
 /// The quills' colours: T0 to T8, then the untiered ones' looks (the server's `Player.QuillColors`).
-pub const COLORS: [u32; 13] = [
+pub const COLORS: [u32; 14] = [
     0xC8D8FF, 0x8FE0C8, 0xFFB870, 0x70C8FF, 0xC890FF, 0xFF80B0, 0x70FFD0, 0xFFD860, 0xB8A0FF, 0x38E070, 0xFF4A28, 0x8068E0, 0xFFF0C8,
+    0xA0FFC8,
 ];
 const SERPENT: usize = 9;
 const DEVIL: usize = 10;
 const RAVEN: usize = 11;
 const ARCHIVIST: usize = 12;
+const DAWN: usize = 13;
 /// The glyphs a cast can close, what each one after the first adds and what a line tied off does,
 /// percent (the server's `GlyphMax`, `GlyphStepPercent`, `GlyphKnotPercent`).
 pub const MOST: i32 = 3;
@@ -324,6 +327,8 @@ impl Particles {
             RAVEN => self.debris(centre.0, centre.1, 12, &[0x1E1A30, 0x4A4470, 0x8068E0], 110.0, size * 1.2, 4.0, 700, STRIKE_MS),
             // the healing going up where they stand
             ARCHIVIST => self.flames(centre.0, centre.1, size, 18, &[0xFFF6DC, 0xFF9CB0, 0x9CFFB0], 100.0, 1.5, 1000, 450),
+            // the light it takes, going up as aurora
+            DAWN => self.flames(centre.0, centre.1, size * 0.9, 16, &[0x8EFFC4, 0x40D898, 0xB07CFF], 120.0, 2.4, 800, 300),
             _ => {}
         }
         if grand {
@@ -368,7 +373,7 @@ impl Particles {
         let Some(me) = world.player() else { return };
         let grand = which == look::GLYPH;
         let closed = if grand { 3 } else { 1 };
-        let quill = 8 + (now / 3500).rem_euclid(5) as usize;
+        let quill = 8 + (now / 3500).rem_euclid(6) as usize;
         // one at a time: it comes every half second
         if self.glyphs.iter().any(|g| now - g.start < 3400) {
             return;
@@ -475,6 +480,7 @@ fn draw_line(pen: &mut Pen, l: &Line, now: i32) {
         _ if l.s.grand_next => GOLD,
         RAVEN => 0x1A1028,
         DEVIL => 0xFFD060,
+        DAWN => 0x7030D0,
         _ => 0xFFFFFF,
     };
     let k = 1.0 + 0.2 * l.s.closed.min(3) as f64;

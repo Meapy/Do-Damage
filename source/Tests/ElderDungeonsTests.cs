@@ -62,6 +62,9 @@ namespace Tests
             { "Elder Arena Grave Caretaker", "Potion of Max Wisdom" },
             { "Elder Ghost of Skuld", "Potion of Max Vitality" },
             { "Elder ic Esben the Unwilling", "Potion of Max Mana" },
+            { "Elder Kaldrun, the Rime Warden", "Potion of Max Life" },
+            { "Elder Ysolde, the Aurora Oracle", "Potion of Max Life" },
+            { "Elder Hrimgar, the Frost Reaver", "Potion of Max Life" },
         };
 
         public static readonly TheoryData<string, string, double> DungeonKeys = new TheoryData<string, string, double>
@@ -90,6 +93,7 @@ namespace Tests
             { "Elder Arena Grave Caretaker", "Elder Cemetery Key", 0.01 },
             { "Elder Ghost of Skuld", "Elder Cemetery Key", 0.02 },
             { "Elder ic Esben the Unwilling", "Elder Ice Cave Key", 0.01 },
+            { "Elder Kaldrun, the Rime Warden", "Elder Ice Tomb Key", 0.01 },
         };
 
         // A rare drop: there, but not most kills (Doomed Realms gave some bosses one nearly every kill)
@@ -379,6 +383,71 @@ namespace Tests
             Assert.Contains(a.Loot["Elder ic Esben the Unwilling"], d => d.Item == "Scroll of the Unwilling");
             Assert.DoesNotContain(a.Loot["ic Esben the Unwilling"], d => d.Item == "Scroll of the Unwilling");
             Assert.Contains(a.Loot["Empowered Elder ic Esben the Unwilling"], d => d.Item == "Scroll of the Unwilling" && d.Probabilty >= 0.015);
+        }
+
+        // The Elder Ice Tomb: the way in (from the last of the regular Court to fall, so once a run),
+        // each of the three's own phase and the Long Night, which the regular Court never enters, and
+        // what each leaves when raised: an item for a class of its own.
+        [Fact]
+        public void TheElderIceTombHasItsOwnCourt()
+        {
+            var a = Data.Value;
+            var data = a.Data;
+            var portal = data.IdToObjectType["Elder Ice Tomb Portal"];
+            Assert.Equal("Elder Ice Tomb", data.Portals[portal].DungeonName);
+            Assert.Contains(data.AllWorlds, w => w.IdName == "Elder Ice Tomb");
+            Assert.Contains(data.Items.Values.Single(i => i.ObjectId == "Elder Ice Tomb Key").ActivateEffects, e => e.Id == "Elder Ice Tomb Portal");
+
+            static IEnumerable<string> Targets(State s) => s.Transitions.SelectMany(t => t.TargetState).Select(t => t.Name);
+            var court = new[]
+            {
+                ("Kaldrun, the Rime Warden", "Siege", "Star of the Rime Warden", 25, "Avalanche"),
+                ("Ysolde, the Aurora Oracle", "Dawn", "Quill of the Stolen Dawn", 138, "StolenLight"),
+                ("Hrimgar, the Frost Reaver", "Great Hunt", "Lute of the Great Hunt", 28, "GreatHunt"),
+            };
+            var three = court.Select(c => data.IdToObjectType[c.Item1]).OrderBy(t => t).ToArray();
+            foreach (var (boss, phase, item, slot, power) in court)
+            {
+                var regular = All(a.States[data.IdToObjectType[boss]]).ToList();
+                var elder = All(a.States[data.IdToObjectType["Elder " + boss]]).ToList();
+                var way = regular.SelectMany(s => s.Behaviors).Single(b => b.GetType().Name == "DropPortalOnDeath" && Field<ushort>(b, "_target") == portal);
+                Assert.Equal(0.5f, Field<float>(way, "_probability"));
+                Assert.Equal(three, Field<ushort[]>(way, "_lastOf").OrderBy(t => t));
+                Assert.DoesNotContain(elder.SelectMany(s => s.Behaviors), b => b.GetType().Name == "DropPortalOnDeath"
+                    && Field<ushort>(b, "_target") == portal && Field<float>(b, "_probability") > 0);
+
+                Assert.DoesNotContain(phase, regular.SelectMany(Targets));
+                Assert.Contains(phase, elder.SelectMany(Targets));
+                // every state it can be sent to is one of its own
+                var names = elder.Select(s => s.Name).ToHashSet();
+                Assert.All(elder.SelectMany(Targets), t => Assert.Contains(t, names));
+
+                var it = data.Items.Values.Single(i => i.ObjectId == item);
+                Assert.Equal((slot, power, 6), (it.SlotType, it.RelicPower, it.BagType));
+                Assert.Contains(a.Loot["Empowered Elder " + boss], d => d.Item == item && d.Probabilty >= 0.015);
+                Assert.DoesNotContain(a.Loot["Elder " + boss], d => d.Item == item);
+                Assert.Contains("Elder " + boss, WorldServer.core.resurrection.EmpoweredSignatures.Bosses);
+            }
+        }
+
+        // Its keepers make a last stand the regular ones don't, and its braziers light the floor.
+        [Fact]
+        public void TheElderIceTombsKeepersAndBraziers()
+        {
+            var a = Data.Value;
+            var data = a.Data;
+            foreach (var (keeper, stand) in new[] { ("Rime Colossus", "Landslide"), ("Aurora Matron", "Last Light"), ("Frostfang Alpha", "Last Howl") })
+            {
+                Assert.DoesNotContain(All(a.States[data.IdToObjectType[keeper]]), s => s.Name == stand);
+                var elder = All(a.States[data.IdToObjectType["Elder " + keeper]]).ToList();
+                Assert.Contains(elder, s => s.Name == stand);
+                Assert.Contains(elder.SelectMany(s => s.Transitions).SelectMany(t => t.TargetState), t => t.Name == stand);
+            }
+            var map = data.GetWorldData(data.GetWorld("Elder Ice Tomb").MapJM[0]);
+            Assert.NotNull(map);
+            foreach (var floor in new[] { "Elder Ice Tomb Floor", "Elder Glacier Floor", "Elder Tomb Mosaic", "Elder Bone Floor" })
+                for (var n = 1; n <= 3; n++)
+                    Assert.False(data.Tiles[data.IdToTileType[$"{floor} Lit {n}"]].NoWalk);
         }
 
         // The Snow Bat's sonar spinners fly out and vanish (they stood still for 5 s, a carpet of

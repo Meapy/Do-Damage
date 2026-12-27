@@ -1137,4 +1137,33 @@
 		</Projectile>
 		<NoMiniMap/>
 	</Object>
+	<!-- the Elder Ice Tomb: the Frozen Court's heart opens it half the time as the regular Court falls
+	     (BehaviorDb.IceTomb.cs), and an Empowered Rime Herald in place of the regular tomb. Art:
+	     tools/build_elder_ice_tomb.py -->
+	<Object type="0x7c17" id="Elder Ice Tomb Portal">
+		<DisplayId>Elder Ice Tomb</DisplayId>
+		<Class>Portal</Class>
+		<IntergamePortal/>
+		<DungeonName>Elder Ice Tomb</DungeonName>
+		<Texture>
+			<File>elderIceTomb8x8</File>
+			<Index>0x00</Index>
+		</Texture>
+		<Effect color="0x4C9CFF">Vortex</Effect>
+	</Object>
+	<Object type="0x7c18" id="Elder Ice Tomb Key">
+		<Class>Equipment</Class>
+		<Item/>
+		<Texture>
+			<File>elderIceTomb8x8</File>
+			<Index>0x01</Index>
+		</Texture>
+		<SlotType>10</SlotType>
+		<Description>A key of midnight ice, cold enough to burn, which opens a portal to the Elder Ice Tomb. The Frozen Court has slept longer there, and dreamed of nothing but the ones who woke it.</Description>
+		<Sound>use_key</Sound>
+		<Consumable/>
+		<Activate id="Elder Ice Tomb Portal">CreatePortal</Activate>
+		<feedPower>200</feedPower>
+		<BagType>7</BagType>
+	</Object>
 </Objects>

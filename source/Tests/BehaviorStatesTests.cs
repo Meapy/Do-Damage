@@ -124,7 +124,8 @@ namespace Tests
         [Fact]
         public void FrozenCourtStatesAreTheirOwn()
         {
-            foreach (var boss in new[] { "Kaldrun, the Rime Warden", "Ysolde, the Aurora Oracle", "Hrimgar, the Frost Reaver" })
+            foreach (var boss in new[] { "Kaldrun, the Rime Warden", "Ysolde, the Aurora Oracle", "Hrimgar, the Frost Reaver",
+                "Elder Kaldrun, the Rime Warden", "Elder Ysolde, the Aurora Oracle", "Elder Hrimgar, the Frost Reaver" })
             {
                 var names = Monsters().Where(m => m.Monster == boss && m.State.Name != "").Select(m => m.State.Name).ToList();
                 var twice = names.GroupBy(n => n).Where(g => g.Count() > 1).Select(g => g.Key).ToList();

@@ -3828,10 +3828,11 @@ impl Particles {
             }
             // the Ice Tomb's Frozen Court: frost cracking out over the floor round them, a ring of
             // cold, ice and snow thrown up (the aurora's green for Ysolde's, violet for her night)
-            29..=43 => {
+            29..=43 | 95..=98 => {
                 let c = match cue {
                     32 | 33 | 36 => 0x4AE8A4,
-                    39 => 0x9060D8,
+                    39 | 96 => 0x9060D8,
+                    97 => 0xFF5070,
                     _ => 0x9FE8FF,
                 };
                 self.decal(DecalKind::Ring, x, y, 6.0, c, now, 600, None);

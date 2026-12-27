@@ -216,6 +216,8 @@ namespace Shared.crucible
             // X. Caedryn (94: the first of his crafts to hit nobody)
             [89] = "The Duel", [90] = "Five Relics", [91] = "The Tower Remembers", [92] = "The Last Ascent", [93] = "The Crown",
             [94] = "Off Balance",
+            // the Elder Ice Tomb's Court (2.7.10), an encounter of its own (FloorNumber ElderIceTombFloor)
+            [95] = "Avalanche Siege", [96] = "Stolen Dawn", [97] = "The Great Hunt", [98] = "The Long Night",
         };
 
         /// The "floor" an Ice Tomb banner carries: clients from 2.6.9 show floors from 10 on as
@@ -226,6 +228,10 @@ namespace Shared.crucible
         /// The "floor" the Duat's banners carry (clients from 2.7.2 on).
         public const byte DuatFloor = 11;
         public const byte VeilFalls = 55;
+
+        /// The "floor" the Elder Ice Tomb's banners carry (clients from 2.7.10 on).
+        public const byte ElderIceTombFloor = 12;
+        public const byte AvalancheSiege = 95, StolenDawn = 96, GreatHunt = 97, LongNight = 98;
 
         public static string Name(byte cue) => Names.TryGetValue(cue, out var n) ? n : "";
     }

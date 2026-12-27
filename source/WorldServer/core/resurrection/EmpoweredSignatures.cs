@@ -38,6 +38,9 @@ namespace WorldServer.core.resurrection
             "Elder Arena Grave Caretaker" => GraveCaretaker(),
             "Elder Ghost of Skuld" => Skuld(),
             "Elder ic Esben the Unwilling" => Esben(),
+            "Elder Kaldrun, the Rime Warden" => Kaldrun(),
+            "Elder Ysolde, the Aurora Oracle" => Ysolde(),
+            "Elder Hrimgar, the Frost Reaver" => Hrimgar(),
             _ => Array.Empty<SoulPhase>(),
         };
 
@@ -51,6 +54,7 @@ namespace WorldServer.core.resurrection
             "Elder lod Ivory Wyvern", "Elder Thessal the Mermaid Goddess",
             "Elder Arena Ghost Bride", "Elder Arena Grave Caretaker", "Elder Ghost of Skuld",
             "Elder ic Esben the Unwilling",
+            "Elder Kaldrun, the Rime Warden", "Elder Ysolde, the Aurora Oracle", "Elder Hrimgar, the Frost Reaver",
         };
 
         private const double High = 0.7, Low = 0.4;
@@ -1076,6 +1080,187 @@ namespace WorldServer.core.resurrection
                                 a.Blast(at, 1.8, 1400, 1.3, CornusBlue, ConditionEffectIndex.Slowed, 2000);
                             }
                         });
+                },
+            },
+        };
+
+        // --- The Elder Ice Tomb ---------------------------------------------------------------
+
+        private const uint WardenSteel = 0xFF9FC8FF, DawnLight = 0xFF8EFFC4, DuskViolet = 0xFFB07CFF, ReaverIce = 0xFF9FE8FF, ReaverRed = 0xFFFF5070;
+
+        private static SoulPhase[] Kaldrun() => new[]
+        {
+            // the vault comes down round him in rings, from his feet to the thrones, each with a gap
+            // that turns a little further on than the last one's
+            new SoulPhase
+            {
+                Name = "Falling Vault", Below = High, Color = WardenSteel,
+                Line = "I held this roof up for a thousand winters. No longer!",
+                Every = 11500, Busy = 4200,
+                Run = a =>
+                {
+                    var gap = a.RandomAngle();
+                    var turn = Arena.Deg(a.Rng.Next(2) == 0 ? 38 : -38);
+                    a.Effect(EffectType.Earthquake, WardenSteel);
+                    for (var ring = 0; ring < 4; ring++)
+                    {
+                        var dist = 3 + ring * 2.7;
+                        var open = gap + ring * turn;
+                        var count = (int)(Math.PI * 2 * dist / 2.3);
+                        a.Later(ring * 650, () =>
+                        {
+                            for (var i = 0; i < count; i++)
+                            {
+                                var off = Math.PI * 2 * i / count;
+                                if (off * dist < 2.2 || (Math.PI * 2 - off) * dist < 2.2)
+                                    continue;
+                                var at = a.At(open + off, dist);
+                                if (a.Walkable(at))
+                                    a.Blast(at, 1.2, 1300, 1.2, WardenSteel, ConditionEffectIndex.Slowed, 1000);
+                            }
+                        });
+                    }
+                },
+            },
+            // rows of lances from one side of him, then the other, then the first again, a gap in each
+            new SoulPhase
+            {
+                Name = "Wall of Lances", Below = Low, Color = WardenSteel,
+                Line = "Shields! SHIELDS! The wall advances!",
+                Every = 12500, Busy = 4600,
+                Run = a =>
+                {
+                    a.Shield(2000);
+                    a.Gather(WardenSteel, 4);
+                    var target = a.Nearest();
+                    var toward = target != null ? a.AngleTo(Arena.P(target)) : a.RandomAngle();
+                    for (var k = 0; k < 3; k++)
+                    {
+                        var angle = toward + (k == 1 ? Math.PI : 0);
+                        a.Later(900 + k * 1300, () => a.Wall(a.At(angle + Math.PI, 9), angle, 15, 1.25, Arena.Sig0, a.Gap(15, 3)));
+                    }
+                    a.Repeat(4, 900, i => a.Ring(Arena.Sig1, 10, Arena.Deg(18 * i)), 700);
+                },
+            },
+        };
+
+        private static SoulPhase[] Ysolde() => new[]
+        {
+            // a star falls on every player and two more beside them; each bursts into sparks
+            new SoulPhase
+            {
+                Name = "Falling Stars", Below = High, Color = DawnLight,
+                Line = "I have the stars still. All of them. Catch!",
+                Every = 10500, Busy = 3800,
+                Run = a =>
+                {
+                    for (var k = 0; k < 3; k++)
+                        a.Later(k * 900, () =>
+                        {
+                            foreach (var p in a.Targets())
+                            {
+                                var side = a.RandomAngle();
+                                var at = k == 0 ? Arena.P(p) : Arena.At(Arena.P(p), side, 2.4);
+                                if (!a.Walkable(at))
+                                    continue;
+                                var c = k == 1 ? DuskViolet : DawnLight;
+                                a.Throw(at, c);
+                                a.Blast(at, 1.7, 1300, 1.2, c, landed: () => a.RingFrom(at, Arena.Sig0, 5, side));
+                            }
+                        });
+                },
+            },
+            // the dark closes on everything far from her, then on everything near; frozen souls drift
+            // out between the two
+            new SoulPhase
+            {
+                Name = "Eclipse", Below = Low, Color = DuskViolet,
+                Line = "Come close. Closer. No... AWAY from me!",
+                Every = 13500, Busy = 5000,
+                Run = a =>
+                {
+                    a.Gather(DuskViolet, 5);
+                    const double cell = 2.3;
+                    for (var beat = 0; beat < 2; beat++)
+                    {
+                        var far = beat == 0;
+                        a.Later(beat * 2300, () =>
+                        {
+                            for (var gx = -4; gx <= 4; gx++)
+                                for (var gy = -4; gy <= 4; gy++)
+                                {
+                                    var d = Math.Sqrt(gx * gx + gy * gy) * cell;
+                                    if (far ? d < 4.4 || d > 9.4 : d > 4.8)
+                                        continue;
+                                    var at = new Position(a.Boss.X + (float)(gx * cell), a.Boss.Y + (float)(gy * cell));
+                                    if (a.Walkable(at))
+                                        a.Blast(at, cell * 0.62, 1900, 1.3, DuskViolet, ConditionEffectIndex.Darkness, 1500);
+                                }
+                        });
+                    }
+                    a.Repeat(3, 500, i => a.Ring(Arena.Sig1, 8, Arena.Deg(15 * i)), 2300);
+                },
+            },
+        };
+
+        private static SoulPhase[] Hrimgar() => new[]
+        {
+            // the pack that died with him: a ring of marks round each player, and from each, a moment
+            // later, a hound's fangs at where they are
+            new SoulPhase
+            {
+                Name = "Ghosts of the Pack", Below = High, Color = ReaverIce,
+                Line = "They died with me. They hunt with me!",
+                Every = 10500, Busy = 3600,
+                Run = a =>
+                {
+                    for (var k = 0; k < 2; k++)
+                        a.Later(k * 1600, () =>
+                        {
+                            foreach (var p in a.Targets())
+                            {
+                                var start = a.RandomAngle();
+                                for (var i = 0; i < 3; i++)
+                                {
+                                    var from = Arena.At(Arena.P(p), start + i * Math.PI * 2 / 3, 6);
+                                    if (!a.Walkable(from))
+                                        continue;
+                                    a.Mark(from, 0.9, 1100, ReaverIce);
+                                    a.Later(1100 + i * 150, () => a.ShootFrom(from, Arena.Sig0, Arena.AngleBetween(from, Arena.P(p)), 3, Arena.Deg(12)));
+                                }
+                            }
+                        });
+                },
+            },
+            // the ice cracks away from him towards everyone and between them, and hail bursts out of
+            // each crack's end
+            new SoulPhase
+            {
+                Name = "Breaking Ice", Below = Low, Color = ReaverRed,
+                Line = "RUN! Run, and hear it break behind you!",
+                Every = 12500, Busy = 4600,
+                Run = a =>
+                {
+                    a.Effect(EffectType.Earthquake, ReaverIce);
+                    var target = a.Nearest();
+                    var start = target != null ? a.AngleTo(Arena.P(target)) : a.RandomAngle();
+                    for (var wave = 0; wave < 2; wave++)
+                        for (var arm = 0; arm < 5; arm++)
+                        {
+                            var angle = start + arm * Math.PI * 2 / 5 + wave * Math.PI / 5;
+                            for (var step = 1; step <= 6; step++)
+                            {
+                                var s = step;
+                                var crooked = angle + (s % 2 == 0 ? 0.13 : -0.13);
+                                a.Later(wave * 1700 + s * 170, () =>
+                                {
+                                    var at = a.At(crooked, 1 + s * 1.7);
+                                    if (a.Walkable(at))
+                                        a.Blast(at, 1.15, 1100, 1.2, ReaverIce, ConditionEffectIndex.Slowed, 1200,
+                                            landed: s == 6 ? () => a.RingFrom(at, Arena.Sig1, 5, crooked) : null);
+                                });
+                            }
+                        }
                 },
             },
         };

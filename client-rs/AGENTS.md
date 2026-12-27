@@ -231,7 +231,7 @@ logs the server's ping and the gaps between NewTicks. Its flags:
 | `--brightness <percent>` | The world's brightness for this run (50 to 150), whatever the options say |
 | `--lang <code>` | Use that language for this run |
 | `--walk-to x,y[;x,y...]` | Walk to world positions in turn |
-| `--hold <key>:<ms>` | Hold keys in turn, from the first world joined: `w a s d q e r o z 0 1`-`8 space hp mp`, `f` fires toward `--aim`, `i` toggles autofire, `-` waits |
+| `--hold <key>:<ms>` | Hold keys in turn, one key a flag (repeat the flag; a list in one is ignored), from the first world joined: `w a s d q e r o z 0 1`-`8 space hp mp`, `f` fires toward `--aim`, `i` toggles autofire, `-` waits |
 | `--cast <ms>` | Use the ability that often while the `--hold` script runs, so it can be cast walking (a Blademaster's cuts follow the walk) |
 | `--aim <degrees>` / `--aim auto` | Where `f` fires, or at the nearest enemy (turns on `/autoaim`, which needs an admin) |
 | `--mouse x,y` | Put the mouse there and ignore the real one: tooltips, aiming |
@@ -324,7 +324,13 @@ Example, the Arena (portal in the shrine's floor north-west of the spawn; monste
   of its soul attacks: raise it with `/empower <name> [health %]`. For a target that lasts, give it the health:
   `/spawn {"spawns":[{"name":"Skull Shrine","hp":5000000}]}`. A quest
   monster larger than its `Size` is a rare, epic or legendary roll (`RollSize`), one in five. The Ice Tomb's Court needs no seals broken: in the
-  tomb, `/spawn` the Heart of Winter and the three, then `/smite 10 24000` breaks the Heart.
+  tomb, `/spawn` the (Elder) Court Heart, which turns the floor, and any of the three, who wake at once with no
+  Heart of Winter near. `/smite` passes over `Static` things, that Heart among them: shots or a pet break it. For the real
+  way in, `/tq` each seal, `/smite 40 300000` twice 6 s apart (its keeper, then the seal), then `/tq Court Gate`:
+  the hall rises only with somebody at the Sealed Door, and `/tq Court Heart` works some 15 s later (keep the
+  pet out, to break the Heart of Winter).
+- **"The connection dropped" every second**, with `!AcquireLock(acc)` in `ws.out`: another session's client signed
+  in to your stack as Tester (it took your slot for its own). Move to a slot far from the low ones (`--slot 14`).
 - **A whole fight in one run:** `python tools/testclient/film.py <prefix> <seconds,...> <client flags>`
   runs the debug client and saves its own window at each of those seconds after it joins (a `--shot`
   saves one frame and quits). For the Crucible, `--say "/crucible;;/god;;/crucible floor 6;;/nothing;;/nothing;;/smite 40 140000;;..."`:

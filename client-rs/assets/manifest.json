@@ -1358,6 +1358,24 @@
    "h": 48
   },
   {
+   "name": "elderIceTomb8x8",
+   "file": "kabam/rotmg/assets/custom/images/ElderIceTomb8x8.png",
+   "w": 8,
+   "h": 8
+  },
+  {
+   "name": "elderIceTombShots32x32",
+   "file": "kabam/rotmg/assets/custom/images/ElderIceTombShots32x32.png",
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "elderIceTomb48x48",
+   "file": "kabam/rotmg/assets/custom/images/ElderIceTomb48x48.png",
+   "w": 48,
+   "h": 48
+  },
+  {
    "name": "duat8x8",
    "file": "kabam/rotmg/assets/custom/images/Duat8x8.png",
    "w": 8,
@@ -3998,6 +4016,36 @@
    "dir": "right"
   },
   {
+   "name": "elderIceTombChars48x48",
+   "file": "kabam/rotmg/assets/custom/images/ElderIceTombChars48x48.png",
+   "mask": null,
+   "w": 48,
+   "h": 48,
+   "sheet_w": 336,
+   "sheet_h": 48,
+   "dir": "right"
+  },
+  {
+   "name": "elderIceTombChars80x80",
+   "file": "kabam/rotmg/assets/custom/images/ElderIceTombChars80x80.png",
+   "mask": null,
+   "w": 80,
+   "h": 80,
+   "sheet_w": 560,
+   "sheet_h": 80,
+   "dir": "right"
+  },
+  {
+   "name": "elderIceTombRaised80x80",
+   "file": "kabam/rotmg/assets/custom/images/ElderIceTombRaised80x80.png",
+   "mask": null,
+   "w": 80,
+   "h": 80,
+   "sheet_w": 560,
+   "sheet_h": 80,
+   "dir": "right"
+  },
+  {
    "name": "duatChars16x16",
    "file": "kabam/rotmg/assets/custom/images/DuatChars16x16.png",
    "mask": null,
@@ -4941,6 +4989,7 @@
   "kabam/rotmg/assets/custom/xmls/BlackBetweenGrounds.xml",
   "kabam/rotmg/assets/custom/xmls/CrucibleGrounds.xml",
   "kabam/rotmg/assets/custom/xmls/IceTombGrounds.xml",
+  "kabam/rotmg/assets/custom/xmls/ElderIceTombGrounds.xml",
   "kabam/rotmg/assets/custom/xmls/DuatGrounds.xml",
   "kabam/rotmg/assets/custom/xmls/BeachzoneGrounds.xml",
   "kabam/rotmg/assets/custom/xmls/BelladonnaGrounds.xml",
@@ -5080,6 +5129,7 @@
   "kabam/rotmg/assets/custom/xmls/BlackBetweenObjects.xml",
   "kabam/rotmg/assets/custom/xmls/CrucibleObjects.xml",
   "kabam/rotmg/assets/custom/xmls/IceTombObjects.xml",
+  "kabam/rotmg/assets/custom/xmls/ElderIceTombObjects.xml",
   "kabam/rotmg/assets/custom/xmls/PassSkins.xml",
   "kabam/rotmg/assets/custom/xmls/SeasonPets.xml",
   "kabam/rotmg/assets/custom/xmls/MechanicSkins.xml",
