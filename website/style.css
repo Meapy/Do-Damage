@@ -1243,11 +1243,11 @@ body.gold-celebrating { overflow: hidden; }
 .admin-intro, .admin-subtitle { max-width: 46em; color: var(--text-dim); }
 .admin-login-form { display: grid; gap: 14px; margin-top: 28px; }
 .admin-login-form label, .admin-range { display: grid; gap: 6px; color: var(--text-dim); font-size: .82rem; font-weight: 600; }
-.admin-login-form input, .admin-search-form input, .admin-range select {
+.admin-login-form input, .admin-find input, .admin-find select, .admin-range select {
   min-width: 0; padding: 12px 13px; background: var(--bg-deep); border: 1px solid var(--line-hi); border-radius: 2px;
   color: var(--text); font: 500 .95rem var(--body); outline: none;
 }
-.admin-login-form input:focus, .admin-search-form input:focus, .admin-range select:focus { border-color: var(--gold); box-shadow: 0 0 0 2px rgba(255, 198, 92, .12); }
+.admin-login-form input:focus, .admin-find input:focus, .admin-find select:focus, .admin-range select:focus { border-color: var(--gold); box-shadow: 0 0 0 2px rgba(255, 198, 92, .12); }
 .admin-login-form .btn { justify-self: start; margin-top: 5px; }
 .admin-fine, .admin-footnote { color: var(--text-muted); font-size: .78rem; line-height: 1.65; }
 .admin-error { min-height: 1.3em; margin: 0; color: #ff8fa0; font-size: .84rem; }
@@ -1374,10 +1374,32 @@ body.gold-celebrating { overflow: hidden; }
 .admin-tip-death strong { font-weight: 400; }
 .admin-tip-rest { padding-top: 6px; border-top: 1px solid var(--line); color: var(--text-muted); }
 .admin-tip-note { color: var(--text-muted); }
-.admin-player-search { margin-bottom: 12px; }
-.admin-player-search .admin-panel-head { margin-bottom: 10px; }
-.admin-search-form { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: center; }
-.admin-search-form .admin-error { grid-column: 1 / -1; }
+.admin-find { display: flex; gap: 10px; margin-bottom: 12px; }
+.admin-find input { flex: 1 1 auto; min-width: 0; padding: 10px 12px; font-size: .88rem; }
+.admin-find select { flex: none; padding: 9px 28px 9px 10px; font-size: .82rem; }
+.admin-browse tbody tr { cursor: pointer; }
+.admin-browse tbody tr:hover { background: rgba(139, 92, 246, .1); }
+.admin-browse td { font-variant-numeric: tabular-nums; }
+.admin-browse td:nth-child(2) { color: var(--text-dim); font-weight: 400; }
+.admin-sort { padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+.admin-sort:hover { color: var(--text); }
+.admin-browse th[aria-sort="ascending"], .admin-browse th[aria-sort="descending"] { color: var(--gold); }
+.admin-browse th[aria-sort="ascending"] .admin-sort::after { content: " ↑"; }
+.admin-browse th[aria-sort="descending"] .admin-sort::after { content: " ↓"; }
+.admin-table td.admin-none { padding: 18px 10px; color: var(--text-muted); font-weight: 400; cursor: default; }
+.admin-link { color: var(--text); font-weight: 600; text-decoration: none; }
+.admin-link:hover, .admin-link:focus-visible { color: var(--gold); text-decoration: underline; }
+.admin-named em, .admin-shiny { margin-left: 7px; padding: 1px 6px; border: 1px solid var(--line-hi); color: var(--gold); font-size: .64rem; font-style: normal; font-weight: 600; }
+.admin-named em.bad { border-color: rgba(255, 61, 90, .38); color: #ff8fa0; }
+.admin-on, .admin-put { color: var(--good); font-weight: 600; }
+.admin-took { color: var(--ember-hi); font-weight: 600; }
+.admin-pages { display: flex; justify-content: flex-end; gap: 8px; margin-top: 12px; }
+.admin-pages .btn { padding: .6em 1em; font-size: .8rem; }
+.admin-pages .btn:disabled { opacity: .4; cursor: default; }
+.admin-back { margin: 0 0 12px; font-size: .84rem; }
+.admin-back + .admin-player-result .admin-player-head { margin-top: 0; }
+.admin-tall { max-height: 420px; overflow: auto; }
+.admin-board { max-height: 420px; overflow: auto; margin: 0; color: var(--text-dim); font-size: .84rem; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; }
 .admin-player-result { animation: admin-enter .28s ease both; }
 .admin-player-head { display: flex; justify-content: space-between; align-items: center; gap: 18px; margin: 24px 0 14px; padding: 18px 22px; background: linear-gradient(100deg, rgba(139, 92, 246, .15), transparent 80%), var(--surface); border: 1px solid var(--line-hi); }
 .admin-player-head .eyebrow { margin-bottom: 8px; }
@@ -1397,6 +1419,8 @@ body.gold-celebrating { overflow: hidden; }
 @media (max-width: 760px) {
   .admin-grid-health, .admin-grid-activity { grid-template-columns: 1fr; }
   .admin-toolbar { align-items: flex-start; flex-direction: column; }
+  .admin-tabs { gap: 2px; }
+  .admin-tab { padding: 10px 11px; }
   .admin-tools { width: 100%; justify-content: space-between; }
   .admin-stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

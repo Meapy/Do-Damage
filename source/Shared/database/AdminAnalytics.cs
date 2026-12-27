@@ -209,13 +209,13 @@ namespace Shared.database
 
         /// <summary>
         /// Who earned and spent what, from each account's own records of the days from start to end.
-        /// leaveOut: accounts not read (admins).
+        /// leaveOut: accounts not read (admins). only: the accounts to read, for every one there is.
         /// </summary>
-        public static List<EconomyEntry> ReadEconomyByAccount(IDatabase database, DateTime start, DateTime end, IReadOnlyCollection<int> leaveOut = null)
+        public static List<EconomyEntry> ReadEconomyByAccount(IDatabase database, DateTime start, DateTime end,
+            IReadOnlyCollection<int> leaveOut = null, IReadOnlyCollection<int> only = null)
         {
-            var last = (int)database.StringGet("nextAccId");
             var skip = leaveOut?.ToHashSet() ?? new HashSet<int>();
-            var ids = Enumerable.Range(1, Math.Max(0, last)).Where(id => !skip.Contains(id)).ToArray();
+            var ids = (only ?? Enumerable.Range(1, Math.Max(0, (int)database.StringGet("nextAccId")))).Where(id => !skip.Contains(id)).ToArray();
             var entries = new List<EconomyEntry>();
             end = end.ToUniversalTime().Date;
             for (var day = start.ToUniversalTime().Date; day <= end; day = day.AddDays(1))
@@ -271,6 +271,28 @@ namespace Shared.database
             return database.SortedSetRangeByRankWithScores(key, 0, Math.Max(0, count - 1), Order.Descending)
                 .Select(entry => (entry.Element.ToString(), (long)entry.Score))
                 .ToArray();
+        }
+
+        /// <summary>How often each of these accounts cleared each dungeon, over the days from start to end.</summary>
+        public static Dictionary<(int AccountId, string Dungeon), long> ReadDungeonsByAccount(IDatabase database, DateTime start, DateTime end, IReadOnlyCollection<int> accounts)
+        {
+            var clears = new Dictionary<(int AccountId, string Dungeon), long>();
+            end = end.ToUniversalTime().Date;
+            for (var day = start.ToUniversalTime().Date; day <= end; day = day.AddDays(1))
+            {
+                if (!database.KeyExists(DungeonsKey(day)))
+                    continue;
+                var batch = database.CreateBatch();
+                var reads = accounts.Select(id => (Id: id, Values: batch.SortedSetRangeByRankWithScoresAsync(AccountDungeonsKey(id, day)))).ToArray();
+                batch.Execute();
+                foreach (var (id, values) in reads)
+                    foreach (var entry in values.Result)
+                    {
+                        var key = (id, entry.Element.ToString());
+                        clears[key] = clears.TryGetValue(key, out var had) ? had + (long)entry.Score : (long)entry.Score;
+                    }
+            }
+            return clears;
         }
 
         public static (string Name, long Clears)[] ReadDungeons(IDatabase database, DateTime start, DateTime end, int count)

@@ -48,6 +48,7 @@
         <div class="admin-tabs" role="tablist" aria-label="Dashboard sections">
           <button class="admin-tab active" role="tab" aria-selected="true" data-view="overview">Overview</button>
           <button class="admin-tab" role="tab" aria-selected="false" data-view="economy">Economy</button>
+          <button class="admin-tab" role="tab" aria-selected="false" data-view="guilds">Guilds</button>
           <button class="admin-tab" role="tab" aria-selected="false" data-view="players">Players</button>
         </div>
         <div class="admin-tools">
@@ -135,19 +136,87 @@
         <p class="admin-footnote">Economy totals include successful fame/gold adjustments made through the tracked game purchase and reward paths. Transactions are categorized by source and retained for 90 days. Gold item spending counts only completed item and skin purchases; other gold expenses remain grouped by source. PayPal gold sales are shown separately in Overview. Current balances and lifetime account totals are available per player; lifetime totals are not the same as net earnings.</p>
       </div>
 
-      <div class="admin-view" id="view-players" role="tabpanel" hidden>
-        <section class="admin-panel admin-player-search">
-          <div class="admin-panel-head"><div><p class="eyebrow">Account lookup</p><h2>Find a player</h2></div><span class="admin-panel-meta">exact in-game name</span></div>
-          <form id="player-search" class="admin-search-form">
-            <label class="sr-only" for="player-name">Player name</label>
-            <input id="player-name" name="name" autocomplete="off" maxlength="32" placeholder="Enter an in-game name" required>
-            <button class="btn btn-ember" type="submit">Look up</button>
-            <p class="admin-error" id="player-error" role="alert"></p>
-          </form>
+      <div class="admin-view" id="view-guilds" role="tabpanel" hidden>
+        <section class="admin-panel" id="guilds-list">
+          <div class="admin-panel-head"><div><p class="eyebrow">Every guild</p><h2>Guilds</h2></div><span class="admin-panel-meta" id="guilds-count"></span></div>
+          <div class="admin-find">
+            <label class="sr-only" for="guild-query">Part of a guild's name</label>
+            <input id="guild-query" type="search" autocomplete="off" maxlength="32" placeholder="Search by name">
+          </div>
+          <div class="admin-table-wrap"><table class="admin-table admin-browse" id="guilds-table"><thead></thead><tbody></tbody></table></div>
+          <p class="admin-footnote">Guild fame is what the guild has to spend, and all-time is all it was ever given by members' deaths. Guild Living and Guild Dead are its places in the Hall of Champions, with the fame each counts. Guilds everyone has left aren't listed. <span id="guilds-unranked" hidden>The Hall of Champions hasn't been ranked since the server started: its places come with a refresh in a moment.</span></p>
         </section>
+        <div id="guild-page" hidden>
+          <p class="admin-back"><a class="admin-link" href="#guilds">← All guilds</a></p>
+          <section class="admin-player-result" id="guild-result" hidden>
+            <header class="admin-player-head">
+              <div><p class="eyebrow">Guild <span id="guild-id"></span></p><h2 id="guild-title"></h2><p class="admin-player-meta" id="guild-meta"></p><p class="admin-player-meta" id="guild-places"></p></div>
+              <span class="admin-status" id="guild-online"></span>
+            </header>
+            <div class="admin-kpis" id="guild-kpis"></div>
+            <article class="admin-panel admin-character-panel">
+              <div class="admin-panel-head"><div><p class="eyebrow">Fame and dungeons: last <span class="js-range">7</span> days</p><h2>Members</h2></div><span class="admin-panel-meta">pick one to open them</span></div>
+              <div class="admin-table-wrap"><table class="admin-table admin-browse" id="guild-members"><thead></thead><tbody></tbody></table></div>
+            </article>
+            <section class="admin-grid admin-grid-economy">
+              <article class="admin-panel">
+                <div class="admin-panel-head"><div><p class="eyebrow">Its members, a day at a time</p><h2>Currency flow</h2></div><span class="admin-panel-meta">point at a bar for who</span></div>
+                <div class="admin-flow-chart" id="guild-chart"></div>
+              </article>
+              <article class="admin-panel">
+                <div class="admin-panel-head"><div><p class="eyebrow">Last <span class="js-range">7</span> days</p><h2>Where it moves</h2></div><span class="admin-panel-meta">point at one for who</span></div>
+                <div class="admin-source-list" id="guild-sources"></div>
+              </article>
+              <article class="admin-panel">
+                <div class="admin-panel-head"><div><p class="eyebrow">Last <span class="js-range">7</span> days</p><h2>Dungeons cleared</h2></div><span class="admin-panel-meta">by its members</span></div>
+                <div class="admin-rank-list" id="guild-dungeons"></div>
+              </article>
+              <article class="admin-panel">
+                <div class="admin-panel-head"><div><p class="eyebrow">Written by its officers</p><h2>Guild board</h2></div></div>
+                <p class="admin-board" id="guild-board"></p>
+              </article>
+              <article class="admin-panel">
+                <div class="admin-panel-head"><div><p class="eyebrow">The last 100 moves</p><h2>Vault history</h2></div></div>
+                <div class="admin-find">
+                  <label class="sr-only" for="vault-query">A player or an item</label>
+                  <input id="vault-query" type="search" autocomplete="off" maxlength="64" placeholder="Filter by player or item">
+                </div>
+                <div class="admin-table-wrap admin-tall"><table class="admin-table"><thead><tr><th>When</th><th>Player</th><th>Move</th><th>Item</th></tr></thead><tbody id="vault-log"></tbody></table></div>
+              </article>
+              <article class="admin-panel">
+                <div class="admin-panel-head"><div><p class="eyebrow">In the chests now</p><h2>Vault contents</h2></div></div>
+                <div class="admin-source-list admin-tall" id="vault-items"></div>
+              </article>
+            </section>
+            <p class="admin-footnote">Fame, gold and dungeons are those of the members it has now, including from before they joined: when somebody joined or left isn't recorded. Admins are listed, but as everywhere on this dashboard their numbers aren't counted. The vault history keeps the names players had at the time.</p>
+          </section>
+        </div>
+      </div>
+
+      <div class="admin-view" id="view-players" role="tabpanel" hidden>
+        <section class="admin-panel" id="players-list">
+          <div class="admin-panel-head"><div><p class="eyebrow">Everyone</p><h2>Players</h2></div><span class="admin-panel-meta" id="players-count"></span></div>
+          <form id="player-search" class="admin-find">
+            <label class="sr-only" for="player-query">Part of a player's name</label>
+            <input id="player-query" type="search" autocomplete="off" maxlength="32" placeholder="Search by name">
+            <label class="sr-only" for="player-show">Which players</label>
+            <select id="player-show">
+              <option value="all">All players</option><option value="online">Online now</option><option value="noguild">In no guild</option>
+              <option value="banned">Banned</option><option value="admins">Admins</option><option value="guests">Guests</option>
+            </select>
+          </form>
+          <div class="admin-table-wrap"><table class="admin-table admin-browse" id="players-table"><thead></thead><tbody></tbody></table></div>
+          <div class="admin-pages">
+            <button class="btn btn-ghost" id="players-before" type="button" disabled>Previous</button>
+            <button class="btn btn-ghost" id="players-after" type="button" disabled>Next</button>
+          </div>
+          <p class="admin-footnote">Living fame is that of all their living characters together, as the Hall of Champions last ranked it (every few minutes). It has none for admins, guests, and banned or hidden accounts.</p>
+        </section>
+        <div id="player-page" hidden>
+        <p class="admin-back"><a class="admin-link" id="player-back" href="#players">← All players</a></p>
         <section class="admin-player-result" id="player-result" hidden>
           <header class="admin-player-head">
-            <div><p class="eyebrow">Account <span id="player-id"></span></p><h2 id="player-title"></h2><p class="admin-player-meta" id="player-meta"></p><p class="admin-player-meta" id="player-countries"></p></div>
+            <div><p class="eyebrow">Account <span id="player-id"></span></p><h2 id="player-title"></h2><p class="admin-player-meta" id="player-guild"></p><p class="admin-player-meta" id="player-meta"></p><p class="admin-player-meta" id="player-countries"></p></div>
             <span class="admin-status" id="player-online"></span>
           </header>
           <div class="admin-kpis admin-player-kpis" id="player-kpis"></div>
@@ -174,6 +243,7 @@
             <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>When</th><th>Gold</th><th>Paid</th><th>Status</th><th>Returned</th></tr></thead><tbody id="player-purchases"></tbody></table></div>
           </article>
         </section>
+        </div>
       </div>
     </section>
   </main>

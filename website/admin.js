@@ -106,11 +106,15 @@
     login.hidden = true;
     workspace.hidden = false;
     setText("admin-who", name);
-    loadOverview();
-    timer = setInterval(function () { if (!document.hidden) loadOverview(); }, 60000);
+    showRoute();
+    if (timer) clearInterval(timer);
+    // a player's page stays as it is: somebody may be reviving a character on it
+    timer = setInterval(function () { if (!document.hidden && route.view !== "player") loadRoute(); }, 60000);
   }
   function failSession(error) {
     workspace.hidden = true;
+    ticket++;
+    hideTip();
     login.hidden = false;
     if (error) {
       loginError.textContent = error;
@@ -151,37 +155,94 @@
   el("admin-days").addEventListener("change", function () {
     selectedDays = Number(el("admin-days").value) || 7;
     setRangeLabels();
-    loadOverview();
+    loadRoute();
   });
-  el("admin-refresh").addEventListener("click", loadOverview);
+  el("admin-refresh").addEventListener("click", function () { loadRoute(); });
 
-  Array.prototype.forEach.call(document.querySelectorAll(".admin-tab"), function (tab) {
-    tab.addEventListener("click", function () {
-      Array.prototype.forEach.call(document.querySelectorAll(".admin-tab"), function (button) {
-        var active = button === tab;
-        button.classList.toggle("active", active);
-        button.setAttribute("aria-selected", String(active));
-      });
-      Array.prototype.forEach.call(document.querySelectorAll(".admin-view"), function (view) {
-        view.hidden = view.id !== "view-" + tab.dataset.view;
-      });
-      hideTip();
-      loadEconomyPlayers();
-    });
-  });
+  // Each view has an address (#economy, #guild/12, #player/345), so Back works and one can be sent on.
+  var TABS = { overview: "overview", economy: "economy", guilds: "guilds", guild: "guilds", players: "players", player: "players" };
+  var route = { view: "overview", id: 0 };
+  var backTo = "#players";       // the list or guild the last player was opened from
+  var ticket = 0;                // answers to anything asked for before the latest are dropped
+  var overviewAt = 0, overviewDays = 0;
 
-  function loadOverview() {
+  function readRoute() {
+    var parts = /^#([a-z]+)(?:\/(\d+))?$/.exec(location.hash) || [];
+    var view = Object.prototype.hasOwnProperty.call(TABS, parts[1] || "") ? parts[1] : "overview";
+    var id = Number(parts[2]) || 0;
+    if ((view === "guild" || view === "player") && !id) view = TABS[view];
+    return { view: view, id: id };
+  }
+  function showRoute() {
     if (workspace.hidden) return;
+    var before = route;
+    route = readRoute();
+    if (route.view === "player" && before.view === "guild") backTo = "#guild/" + before.id;
+    else if (route.view === "players" || route.view === "guilds") backTo = "#players";
+    var tab = TABS[route.view];
+    Array.prototype.forEach.call(document.querySelectorAll(".admin-tab"), function (button) {
+      var active = button.dataset.view === tab;
+      button.classList.toggle("active", active);
+      button.setAttribute("aria-selected", String(active));
+    });
+    Array.prototype.forEach.call(document.querySelectorAll(".admin-view"), function (view) {
+      view.hidden = view.id !== "view-" + tab;
+    });
+    el("guilds-list").hidden = route.view !== "guilds";
+    el("guild-page").hidden = route.view !== "guild";
+    el("players-list").hidden = route.view !== "players";
+    el("player-page").hidden = route.view !== "player";
+    if (route.view === "guild" && shownGuild !== route.id) el("guild-result").hidden = true;
+    if (route.view === "player") {
+      el("player-result").hidden = true;
+      el("player-back").href = backTo;
+      el("player-back").textContent = backTo === "#players" ? "← All players" : "← Back to the guild";
+    }
+    hideTip();
+    dataError.hidden = true;
+    if (route.view !== before.view || route.id !== before.id) window.scrollTo({ top: 0, behavior: "instant" });
+    var overview = tab === "overview" || tab === "economy";
+    if (overview && overviewDays === selectedDays && Date.now() - overviewAt < 60000) {
+      ticket++;
+      el("admin-refresh").disabled = false;
+      loadEconomyPlayers();
+    } else loadRoute();
+  }
+  window.addEventListener("hashchange", showRoute);
+  Array.prototype.forEach.call(document.querySelectorAll(".admin-tab"), function (tab) {
+    tab.addEventListener("click", function () { location.hash = tab.dataset.view; });
+  });
+
+  function loadRoute() {
+    if (workspace.hidden) return;
+    var days = selectedDays;
+    if (route.view === "guilds") load("guilds", renderGuilds);
+    else if (route.view === "guild") load("guild?id=" + route.id + "&days=" + days, renderGuild);
+    else if (route.view === "players") load(playersPath(), renderPlayers);
+    else if (route.view === "player") load("player?id=" + route.id, renderPlayer);
+    else load("overview?days=" + days, function (data) {
+      overviewAt = Date.now();
+      overviewDays = days;
+      renderOverview(data);
+    });
+  }
+  function load(path, render) {
+    var mine = ++ticket;
     dataError.hidden = true;
     el("admin-refresh").disabled = true;
-    request("overview?days=" + selectedDays)
-      .then(renderOverview)
+    request(path)
+      .then(function (data) {
+        if (mine !== ticket) return;
+        setText("admin-updated", "Updated " + new Date().toLocaleTimeString());
+        render(data);
+      })
       .catch(function (error) {
+        if (mine !== ticket) return;
         if (/session ended|sign-in required/i.test(error.message)) return failSession(error.message);
         dataError.textContent = error.message;
         dataError.hidden = false;
       })
-      .then(function () { el("admin-refresh").disabled = false; });
+      .then(function () { if (mine === ticket) el("admin-refresh").disabled = false; });
   }
 
   function renderOverview(data) {
@@ -202,7 +263,6 @@
     setText("kpi-realms", fmt(counts.realmsClosed) + " realm closures");
     setText("kpi-week", "resets " + date(weekly.reset));
     setText("week-reset", "resets " + date(weekly.reset));
-    setText("admin-updated", "Updated " + new Date(data.generatedAt).toLocaleTimeString());
     setRangeLabels();
 
     var worldStatus = el("world-status");
@@ -350,21 +410,13 @@
     setText("economy-fame-spent", fmt(totals.fameSpent));
     setText("economy-gold-earned", fmt(totals.goldEarned));
     setText("economy-gold-spent", fmt(totals.goldSpent));
-    renderEconomyChart(economy.days || []);
-    var target = el("economy-sources");
-    clear(target);
+    renderEconomyChart("economy-chart", economy.days || [], economyMovers);
     [["economy-fame-earned", "fame.earned", totals.fameEarned], ["economy-fame-spent", "fame.spent", totals.fameSpent],
       ["economy-gold-earned", "gold.earned", totals.goldEarned], ["economy-gold-spent", "gold.spent", totals.goldSpent]]
       .forEach(function (card) {
-        explain(el(card[0]).parentNode, { flow: card[1], total: card[2] || 0 });
+        explain(el(card[0]).parentNode, { flow: card[1], total: card[2] || 0, movers: economyMovers });
       });
-    (economy.sources || []).forEach(function (entry) {
-      var item = node("div", "admin-source");
-      item.appendChild(node("span", "admin-source-label", sourceLabel(entry.source)));
-      item.appendChild(node("strong", "", fmt(entry.amount)));
-      explain(item, { source: entry.source, total: entry.amount });
-      target.appendChild(item);
-    });
+    renderSources("economy-sources", economy.sources || [], "", economyMovers);
     el("economy-empty").hidden = !!(economy.sources || []).length;
     renderItemSpending("gold-item-spending", economy.itemSpending);
   }
@@ -379,8 +431,9 @@
       row(target, ["—", "No tracked item purchases", "—", "—", "—"]);
   }
 
-  function renderEconomyChart(days) {
-    var target = el("economy-chart");
+  // movers: gives who is behind the numbers, for the hover ({ data, error })
+  function renderEconomyChart(id, days, movers) {
+    var target = el(id);
     clear(target);
     var max = days.reduce(function (m, d) {
       return Math.max(m, d.fameEarned, d.fameSpent, d.goldEarned, d.goldSpent);
@@ -395,7 +448,7 @@
           var bar = node("i", "admin-flow-bar " + data[0]);
           bar.style.height = Math.max(data[1] ? 3 : 0, data[1] / max * 100) + "%";
           slot.appendChild(bar);
-          if (data[1]) explain(slot, { flow: data[0].replace("-", "."), day: day.date, total: data[1] });
+          if (data[1]) explain(slot, { flow: data[0].replace("-", "."), day: day.date, total: data[1], movers: movers });
           bars.appendChild(slot);
         });
       column.appendChild(bars);
@@ -434,6 +487,10 @@
       .then(function () { if (tipOn && asked === playersAsked) showTip(tipOn); });
   }
 
+  function economyMovers() { return { data: players, error: playersError }; }
+
+  // about: a flow ("fame.earned") or a source of one ("fame.earned.arena"), its total, a day for one
+  // day's, and movers, which gives who is behind it
   function explain(target, about) {
     target.bskAbout = about;
     target.tabIndex = 0;
@@ -485,10 +542,12 @@
     tip.appendChild(node("p", "admin-tip-when", when));
     tip.appendChild(tipLine("admin-tip-head", about.source ? sourceLabel(about.source) : flowName(about.flow), about.total));
 
-    var flows = players && (about.day ? players.days[about.day] : players.window) || {};
-    var share = players && (about.source ? players.sources[about.source] : flows[about.flow]);
-    if (!players) {
-      tip.appendChild(node("p", "admin-tip-note", playersError || "Loading who…"));
+    var movers = about.movers();
+    var who = movers.data;
+    var flows = who && (about.day ? who.days[about.day] : who.window) || {};
+    var share = who && (about.source ? who.sources[about.source] : flows[about.flow]);
+    if (!who) {
+      tip.appendChild(node("p", "admin-tip-note", movers.error || "Loading who…"));
     } else if (!share) {
       tip.appendChild(node("p", "admin-tip-note", about.total ? "No player records for this." : "Nothing recorded."));
     } else {
@@ -534,18 +593,262 @@
     tip.style.top = Math.max(8, Math.min(top, screenHeight - height - 8)) + "px";
   }
 
+  function link(href, text) {
+    var a = node("a", "admin-link", text);
+    a.href = href;
+    return a;
+  }
+  function seen(entry) {
+    return entry.online ? node("span", "admin-on", "Online") : date(entry.lastSeen);
+  }
+  function named(href, entry) {
+    var cell = node("span", "admin-named");
+    cell.appendChild(link(href, entry.name));
+    if (entry.admin) cell.appendChild(node("em", "", "Admin"));
+    if (entry.banned) cell.appendChild(node("em", "bad", "Banned"));
+    return cell;
+  }
+  function fameOrNone(value) { return value == null ? "—" : fmt(value); }
+
+  // A table sorted by its headings. columns: [heading, sort key or "", what a cell shows, what it's
+  // sorted by when that isn't the row's own field of that name, whether it starts from A or the
+  // smallest]. onSort: sorts elsewhere (the server); without it the rows are sorted here.
+  function sortable(id, columns, sort, href, onSort) {
+    var table = el(id), body = table.tBodies[0], rows = [], empty = "";
+    var head = document.createElement("tr");
+    columns.forEach(function (column) {
+      var th = document.createElement("th");
+      th.scope = "col";
+      if (column[1]) {
+        var button = node("button", "admin-sort", column[0]);
+        button.type = "button";
+        button.addEventListener("click", function () {
+          if (sort.key === column[1]) sort.ascending = !sort.ascending;
+          else { sort.key = column[1]; sort.ascending = !!column[4]; }
+          draw();
+          if (onSort) onSort();
+        });
+        th.appendChild(button);
+        th.dataset.key = column[1];
+      } else th.textContent = column[0];
+      head.appendChild(th);
+    });
+    table.tHead.appendChild(head);
+
+    function compare(a, b) {
+      var column = columns.filter(function (c) { return c[1] === sort.key; })[0];
+      var x = column[3] ? column[3](a) : a[column[1]], y = column[3] ? column[3](b) : b[column[1]];
+      // what there's nothing for goes last either way
+      if (x == null || y == null) return x == null ? (y == null ? 0 : 1) : -1;
+      var by = typeof x === "string" ? x.localeCompare(y, undefined, { sensitivity: "base" }) : x - y;
+      return sort.ascending ? by : -by;
+    }
+    function draw() {
+      Array.prototype.forEach.call(head.children, function (th) {
+        if (th.dataset.key) th.setAttribute("aria-sort", th.dataset.key !== sort.key ? "none" : sort.ascending ? "ascending" : "descending");
+      });
+      clear(body);
+      (onSort ? rows : rows.slice().sort(compare)).forEach(function (entry) {
+        var tr = document.createElement("tr");
+        columns.forEach(function (column) {
+          var td = document.createElement("td");
+          var shown = column[2](entry);
+          if (shown instanceof Node) td.appendChild(shown);
+          else td.textContent = shown == null || shown === "" ? "—" : shown;
+          tr.appendChild(td);
+        });
+        tr.addEventListener("click", function (event) {
+          if (!event.target.closest("a") && !String(window.getSelection())) location.hash = href(entry);
+        });
+        body.appendChild(tr);
+      });
+      if (!rows.length) {
+        var td = node("td", "admin-none", empty);
+        td.colSpan = columns.length;
+        body.appendChild(document.createElement("tr")).appendChild(td);
+      }
+    }
+    return function (entries, emptyText) { rows = entries; empty = emptyText; draw(); };
+  }
+
+  function place(entry) { return entry ? "#" + entry.rank + " · " + fmt(entry.fame) : "—"; }
+  function lastSeenOrder(entry) { return entry.online ? Infinity : entry.lastSeen ? new Date(entry.lastSeen).getTime() : null; }
+
+  // The Guilds tab's list, searched and sorted here
+  var guilds = null;
+  var drawGuilds = sortable("guilds-table", [
+    ["Guild", "name", function (g) { return link("#guild/" + g.id, g.name || "Guild " + g.id); }, null, true],
+    ["Founder", "founder", function (g) { return g.founder; }, null, true],
+    ["Hall", "hall", function (g) { return g.hall; }],
+    ["Members", "members", function (g) { return fmt(g.members); }],
+    ["Online", "online", function (g) { return fmt(g.online); }],
+    ["Played in 14 days", "active", function (g) { return fmt(g.active); }],
+    ["Guild fame", "fame", function (g) { return fmt(g.fame); }],
+    ["All-time", "totalFame", function (g) { return fmt(g.totalFame); }],
+    ["Guild Living", "living", function (g) { return place(g.living); }, function (g) { return g.living ? g.living.fame : null; }],
+    ["Guild Dead", "dead", function (g) { return place(g.dead); }, function (g) { return g.dead ? g.dead.fame : null; }]
+  ], { key: "active", ascending: false }, function (g) { return "#guild/" + g.id; });
+
+  function renderGuilds(data) {
+    guilds = data;
+    showGuilds();
+  }
+  function showGuilds() {
+    if (!guilds) return;
+    var query = el("guild-query").value.trim().toLowerCase();
+    var found = guilds.guilds.filter(function (g) { return (g.name || "").toLowerCase().indexOf(query) >= 0; });
+    drawGuilds(found, query ? "No guild has that in its name." : "There are no guilds yet.");
+    setText("guilds-count", found.length === 1 ? "1 guild" : fmt(found.length) + " guilds");
+    el("guilds-unranked").hidden = guilds.ranked;
+  }
+  el("guild-query").addEventListener("input", showGuilds);
+
+  // One guild
+  var shownGuild = 0;
+  var guildMoves = null, guildMembers = {}, vaultLog = [];
+  function guildMovers() { return { data: guildMoves, error: "" }; }
+  var drawMembers = sortable("guild-members", [
+    ["Player", "name", function (m) { return named("#player/" + m.id, m); }, null, true],
+    ["Rank", "rankOrder", function (m) { return m.rank; }],
+    ["Last seen", "lastSeen", seen, lastSeenOrder],
+    ["Living fame", "living", function (m) { return fameOrNone(m.living); }],
+    ["Given to guild", "guildFame", function (m) { return fmt(m.guildFame); }],
+    ["Earned", "earned", function (m) { return m.admin ? "—" : fmt(m.earned); }],
+    ["Spent", "spent", function (m) { return m.admin ? "—" : fmt(m.spent); }],
+    ["Dungeons", "dungeons", function (m) { return m.admin ? "—" : fmt(m.dungeons); }]
+  ], { key: "rankOrder", ascending: false }, function (m) { return "#player/" + m.id; });
+
+  function renderGuild(data) {
+    if (shownGuild !== data.id) el("vault-query").value = "";
+    shownGuild = data.id;
+    guildMoves = data.movers;
+    hideTip();
+    setRangeLabels();
+    el("guild-result").hidden = false;
+    setText("guild-id", "#" + data.id);
+    setText("guild-title", data.name || "Guild " + data.id);
+    setText("guild-meta", "Guild Hall " + data.hall + " of " + data.halls + " · every member gets " + data.buffs + " · founder: " + (data.founder || "none now"));
+    setText("guild-places", !data.ranked ? "Hall of Champions: not ranked yet, the server has just started"
+      : "Hall of Champions: Guild Living " + place(data.living) + " · Guild Dead " + place(data.dead));
+    var online = data.members.filter(function (m) { return m.online; }).length;
+    var badge = el("guild-online");
+    badge.textContent = online ? fmt(online) + " online" : "Nobody online";
+    badge.classList.toggle("down", !online);
+    el("guild-board").textContent = data.board || "Nothing on the board.";
+
+    var cards = el("guild-kpis");
+    clear(cards);
+    var totals = data.economy.totals;
+    var days = "last " + selectedDays + " days";
+    [
+      ["Members", fmt(data.members.length), fmt(online) + " online"],
+      ["Guild fame", fmt(data.fame), fmt(data.totalFame) + " all-time"],
+      ["Vault", fmt(data.vault.used) + " / " + fmt(data.vault.slots), "slots used"],
+      ["Fame earned by members", fmt(totals.fameEarned), days, "fame.earned", totals.fameEarned],
+      ["Fame spent by members", fmt(totals.fameSpent), days, "fame.spent", totals.fameSpent]
+    ].forEach(function (item) {
+      var card = node("article", "admin-kpi");
+      card.appendChild(node("span", "", item[0]));
+      card.appendChild(node("strong", "", item[1]));
+      card.appendChild(node("small", "", item[2]));
+      if (item[3]) explain(card, { flow: item[3], total: item[4], movers: guildMovers });
+      cards.appendChild(card);
+    });
+
+    drawMembers(data.members, "");
+    renderEconomyChart("guild-chart", data.economy.days, guildMovers);
+    renderSources("guild-sources", data.economy.sources, "Its members earned and spent nothing in this window.", guildMovers);
+    renderRanks("guild-dungeons", data.popularDungeons, "clears", " clears");
+
+    guildMembers = {};
+    data.members.forEach(function (m) { guildMembers[m.name.toLowerCase()] = m.id; });
+    vaultLog = data.vault.log;
+    renderVaultLog();
+    var items = el("vault-items");
+    clear(items);
+    data.vault.items.forEach(function (entry) {
+      var item = node("div", "admin-source");
+      var label = node("span", "admin-source-label", entry.name);
+      if (entry.shiny) label.appendChild(node("em", "admin-shiny", "Shiny"));
+      item.appendChild(label);
+      item.appendChild(node("strong", "", "× " + fmt(entry.count)));
+      items.appendChild(item);
+    });
+    if (!items.children.length) items.appendChild(node("p", "admin-empty", "The vault is empty."));
+  }
+
+  function renderVaultLog() {
+    var query = el("vault-query").value.trim().toLowerCase();
+    var body = el("vault-log");
+    clear(body);
+    vaultLog.forEach(function (move) {
+      if (query && (move.name + "\n" + move.item).toLowerCase().indexOf(query) < 0) return;
+      var tr = document.createElement("tr");
+      // the log keeps names: a member's is a link, a name from before a change or of somebody gone isn't
+      var id = guildMembers[move.name.toLowerCase()];
+      [date(move.at), id ? link("#player/" + id, move.name) : move.name, node("span", move.put ? "admin-put" : "admin-took", move.put ? "Put in" : "Took out"), move.item]
+        .forEach(function (value) {
+          var td = document.createElement("td");
+          if (value instanceof Node) td.appendChild(value);
+          else td.textContent = value;
+          tr.appendChild(td);
+        });
+      body.appendChild(tr);
+    });
+    if (!body.children.length) {
+      var none = node("td", "admin-none", vaultLog.length ? "No move matches that." : "Nothing has gone in or out yet.");
+      none.colSpan = 4;
+      body.appendChild(document.createElement("tr")).appendChild(none);
+    }
+  }
+  el("vault-query").addEventListener("input", renderVaultLog);
+
+  // The Players tab's list, searched and sorted by the server, a page at a time
+  var playerSort = { key: "seen", ascending: false };
+  var playerPage = 1;
+  var typing = null;
+  function playersPath() {
+    return "players?q=" + encodeURIComponent(el("player-query").value.trim()) + "&show=" + el("player-show").value +
+      "&sort=" + playerSort.key + "&dir=" + (playerSort.ascending ? "asc" : "desc") + "&page=" + playerPage;
+  }
+  function findPlayers() {
+    if (typing) clearTimeout(typing);
+    typing = null;
+    playerPage = 1;
+    if (route.view === "players") loadRoute();
+  }
+  var drawPlayers = sortable("players-table", [
+    ["Player", "name", function (p) { return named("#player/" + p.id, p); }, null, true],
+    ["Guild", "", function (p) { return p.guildId ? link("#guild/" + p.guildId, p.guild || "Guild " + p.guildId) : "—"; }],
+    ["Last seen", "seen", seen],
+    ["Living fame", "living", function (p) { return fameOrNone(p.living); }],
+    ["Fame", "fame", function (p) { return fmt(p.fame); }],
+    ["Gold", "gold", function (p) { return fmt(p.gold); }],
+    ["Joined", "joined", function (p) { return date(p.joined); }]
+  ], playerSort, function (p) { return "#player/" + p.id; }, findPlayers);
+
+  function renderPlayers(data) {
+    playerPage = data.page;
+    drawPlayers(data.players, "Nobody matches that.");
+    var first = (data.page - 1) * data.pageSize;
+    setText("players-count", data.total ? fmt(first + 1) + "–" + fmt(first + data.players.length) + " of " + fmt(data.total) : "0 players");
+    el("players-before").disabled = data.page <= 1;
+    el("players-after").disabled = first + data.players.length >= data.total;
+  }
+  el("player-query").addEventListener("input", function () {
+    if (typing) clearTimeout(typing);
+    typing = setTimeout(findPlayers, 250);
+  });
   el("player-search").addEventListener("submit", function (event) {
     event.preventDefault();
-    var searchError = el("player-error");
-    searchError.hidden = true;
-    el("player-result").hidden = true;
-    request("player?name=" + encodeURIComponent(el("player-name").value.trim()))
-      .then(renderPlayer)
-      .catch(function (error) {
-        if (/session ended|sign-in required/i.test(error.message)) return failSession(error.message);
-        searchError.textContent = error.message;
-        searchError.hidden = false;
-      });
+    findPlayers();
+  });
+  el("player-show").addEventListener("change", findPlayers);
+  [["players-before", -1], ["players-after", 1]].forEach(function (turn) {
+    el(turn[0]).addEventListener("click", function () {
+      playerPage += turn[1];
+      loadRoute();
+    });
   });
 
   el("player-dead-characters").addEventListener("click", function (event) {
@@ -558,7 +861,6 @@
     el("player-revive-error").hidden = true;
     el("player-revive-success").hidden = true;
     button.disabled = true;
-    var accountName = el("player-title").textContent;
     var revived = false;
     request("revive", {
       method: "POST",
@@ -566,8 +868,9 @@
       body: new URLSearchParams({ accountId: accountId, charId: charId })
     }).then(function () {
       revived = true;
-      return request("player?name=" + encodeURIComponent(accountName));
+      return request("player?id=" + encodeURIComponent(accountId));
     }).then(function (data) {
+      if (route.view !== "player" || String(route.id) !== accountId) return;
       renderPlayer(data);
       el("player-revive-success").textContent = "Character revived.";
       el("player-revive-success").hidden = false;
@@ -589,7 +892,13 @@
     el("player-revive-success").hidden = true;
     setText("player-id", "#" + account.id);
     setText("player-title", account.name);
-    setText("player-meta", (account.guest ? "Guest" : "Registered") + " · Rank " + account.rank + (account.guildId ? " · Guild " + account.guildId : "") + " · Joined " + date(account.created) + " · Last seen " + date(account.lastSeen));
+    setText("player-meta", (account.guest ? "Guest" : "Registered") + " · Rank " + account.rank + " · Joined " + date(account.created) + " · Last seen " + date(account.lastSeen));
+    var inGuild = el("player-guild");
+    clear(inGuild);
+    if (account.guildId) {
+      inGuild.appendChild(document.createTextNode(account.guildRank + " of "));
+      inGuild.appendChild(link("#guild/" + account.guildId, account.guild || "Guild " + account.guildId));
+    } else inGuild.textContent = "In no guild";
     setText("player-countries", "Registered in " + countryName(account.registrationCountry) + " · Last game sign-in from " + countryName(account.lastSignInCountry));
     var online = el("player-online");
     online.textContent = account.online ? "Online / account locked" : "Offline";
@@ -646,17 +955,16 @@
     if (!purchases.children.length) row(purchases, ["No gold purchases", "—", "—", "—", "—"]);
   }
 
-  function renderSources(id, sources, emptyText) {
+  function renderSources(id, sources, emptyText, movers) {
     var target = el(id);
     clear(target);
     sources.forEach(function (entry) {
       var item = node("div", "admin-source");
       item.appendChild(node("span", "admin-source-label", sourceLabel(entry.source)));
       item.appendChild(node("strong", "", fmt(entry.amount)));
+      if (movers) explain(item, { source: entry.source, total: entry.amount, movers: movers });
       target.appendChild(item);
     });
-    if (!target.children.length) target.appendChild(node("p", "admin-empty", emptyText));
+    if (!target.children.length && emptyText) target.appendChild(node("p", "admin-empty", emptyText));
   }
-
-  window.bskAdmin = { renderEconomyChart: renderEconomyChart };
 })();

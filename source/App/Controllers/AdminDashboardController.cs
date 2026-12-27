@@ -5,6 +5,7 @@ using Shared.champions;
 using Shared.database;
 using Shared.database.account;
 using Shared.database.character;
+using Shared.database.guild;
 using Shared.database.leaderboard;
 using Shared.quests;
 using Shared.utils;
@@ -158,8 +159,12 @@ namespace App.Controllers
             var db = _core.Database.Conn;
             var today = DateTime.UtcNow.Date;
             var start = today.AddDays(-days + 1);
-            var entries = AdminAnalytics.ReadEconomyByAccount(db, start, today, AdminAnalytics.AdminAccounts(db));
+            return Ok(Movers(AdminAnalytics.ReadEconomyByAccount(db, start, today, AdminAnalytics.AdminAccounts(db)), start, days));
+        }
 
+        // Who earned and spent these, a day at a time and over the window: what the page's hover shows.
+        private object Movers(IReadOnlyCollection<EconomyEntry> entries, DateTime start, int days)
+        {
             var names = new Dictionary<int, string>();
             string Name(int id) => names.TryGetValue(id, out var name) ? name
                 : names[id] = _core.Database.ResolveIgn(id) ?? $"Account {id}";
@@ -189,7 +194,7 @@ namespace App.Controllers
                 }).ToArray()
             });
 
-            return Ok(new
+            return new
             {
                 historyDays = days,
                 window = Flows(entries, null),
@@ -201,7 +206,7 @@ namespace App.Controllers
                     players = source.Value.Players,
                     top = source.Value.Top.Select(player => new { name = Name(player.AccountId), amount = player.Amount })
                 })
-            });
+            };
         }
 
         private sealed record DeathNote(DateTime At, string Class, int Level, int Fame, string Killer, string World);
@@ -227,20 +232,214 @@ namespace App.Controllers
             return notes;
         }
 
-        [HttpGet("player")]
-        public IActionResult Player([FromQuery] string name)
+        // Every guild somebody is in, for the Guilds tab (it searches and sorts them itself).
+        [HttpGet("guilds")]
+        public IActionResult Guilds()
         {
             NoStore();
             if (CurrentAdmin() == null)
                 return Unauthorized(new { error = "Admin sign-in required." });
-            if (string.IsNullOrWhiteSpace(name) || name.Trim().Length > 32)
-                return BadRequest(new { error = "Enter a player name." });
 
-            var accountId = _core.Database.Conn.HashGet("names", name.Trim().ToUpperInvariant());
-            if (!int.TryParse(accountId, out var id))
-                return NotFound(new { error = "No account has that in-game name." });
+            var db = _core.Database.Conn;
+            var active = DateTime.UtcNow - ActiveFor;
+            return Ok(new
+            {
+                ranked = _core.Champions.Current != null,
+                guilds = StaffDirectory.Guilds(db, StaffDirectory.Accounts(db)).Select(guild => new
+                {
+                    id = guild.Id,
+                    name = guild.Name,
+                    founder = Founder(guild),
+                    hall = GuildHalls.HallOf(guild.Level),
+                    members = guild.Members.Length,
+                    online = guild.Members.Count(member => member.Online),
+                    active = guild.Members.Count(member => member.PlayedSince(active)),
+                    fame = guild.Fame,
+                    totalFame = guild.TotalFame,
+                    living = GuildPlace(ChampionTab.GuildLiving, guild.Id),
+                    dead = GuildPlace(ChampionTab.GuildDead, guild.Id)
+                })
+            });
+        }
+
+        // One guild: its members, what they earned, spent and cleared in the window, and its vault. The
+        // window's numbers are those of the members it has now, whenever they joined: joining and leaving
+        // aren't recorded. Admins are listed, but as everywhere here their numbers aren't counted.
+        [HttpGet("guild")]
+        public IActionResult Guild([FromQuery] int id, [FromQuery] int days = 7)
+        {
+            NoStore();
+            if (CurrentAdmin() == null)
+                return Unauthorized(new { error = "Admin sign-in required." });
+            var db = _core.Database.Conn;
+            var guild = StaffDirectory.Guild(db, id);
+            if (guild == null)
+                return NotFound(new { error = "There's no such guild, or everyone has left it." });
+
+            days = days == 30 || days == 90 ? days : 7;
+            var now = DateTime.UtcNow;
+            var start = now.Date.AddDays(-days + 1);
+            var counted = guild.Members.Where(member => !member.Admin).Select(member => member.Id).ToArray();
+            var entries = AdminAnalytics.ReadEconomyByAccount(db, start, now, null, counted);
+            var clears = AdminAnalytics.ReadDungeonsByAccount(db, start, now, counted);
+            var fame = entries.Where(entry => entry.Flow == "fame.earned" || entry.Flow == "fame.spent")
+                .GroupBy(entry => (entry.AccountId, entry.Flow)).ToDictionary(group => group.Key, group => group.Sum(entry => entry.Amount));
+            var cleared = clears.GroupBy(entry => entry.Key.AccountId).ToDictionary(group => group.Key, group => group.Sum(entry => entry.Value));
+            var living = LivingFame();
+            var hall = GuildHalls.HallOf(guild.Level);
+            var (dayRows, totals, sources) = EconomySums(entries, days, now);
+
+            return Ok(new
+            {
+                id = guild.Id,
+                name = guild.Name,
+                founder = Founder(guild),
+                board = guild.Board,
+                hall,
+                halls = GuildHalls.Levels,
+                buffs = GuildHalls.BuffsOf(hall).ToString(),
+                fame = guild.Fame,
+                totalFame = guild.TotalFame,
+                ranked = living != null,
+                living = GuildPlace(ChampionTab.GuildLiving, guild.Id),
+                dead = GuildPlace(ChampionTab.GuildDead, guild.Id),
+                members = guild.Members.Select(member => new
+                {
+                    id = member.Id,
+                    name = member.Name,
+                    rank = GuildHalls.RankName(member.GuildRank),
+                    rankOrder = member.GuildRank,
+                    admin = member.Admin,
+                    banned = member.Banned,
+                    online = member.Online,
+                    lastSeen = member.LastSeen,
+                    living = Living(living, member.Id),
+                    guildFame = member.GuildFame,
+                    earned = fame.GetValueOrDefault((member.Id, "fame.earned")),
+                    spent = fame.GetValueOrDefault((member.Id, "fame.spent")),
+                    dungeons = cleared.GetValueOrDefault(member.Id)
+                }),
+                economy = new { days = dayRows, totals, sources },
+                movers = Movers(entries, start, days),
+                popularDungeons = clears.GroupBy(entry => entry.Key.Dungeon)
+                    .Select(group => new { name = group.Key, clears = group.Sum(entry => entry.Value) })
+                    .OrderByDescending(entry => entry.clears).ThenBy(entry => entry.name, StringComparer.Ordinal).Take(12),
+                vault = new
+                {
+                    slots = GuildHalls.VaultSlots(hall),
+                    used = DbGuildVault.Stored(db, guild.Id),
+                    items = VaultItems(db, guild.Id),
+                    log = DbGuildVault.ReadLog(db, guild.Id, DbGuildVault.LogKept).Select(move => new
+                    {
+                        at = DateTimeOffset.FromUnixTimeSeconds(move.Time).UtcDateTime,
+                        name = move.Name,
+                        put = move.Put,
+                        item = move.Item
+                    })
+                }
+            });
+        }
+
+        // The Players tab: everyone, searched, filtered and sorted, a page at a time.
+        [HttpGet("players")]
+        public IActionResult Players([FromQuery] string q = null, [FromQuery] string show = null, [FromQuery] string sort = null,
+            [FromQuery] string dir = null, [FromQuery] int page = 1)
+        {
+            NoStore();
+            if (CurrentAdmin() == null)
+                return Unauthorized(new { error = "Admin sign-in required." });
+            if (q?.Length > 32)
+                return BadRequest(new { error = "That's longer than any name." });
+
+            var db = _core.Database.Conn;
+            var living = LivingFame();
+            var (found, total, number) = StaffDirectory.Search(StaffDirectory.Accounts(db), q, show, sort, dir == "asc", page, living);
+            var guilds = found.Select(account => account.GuildId).Where(id => id > 0).Distinct()
+                .ToDictionary(id => id, id => (string)db.HashGet($"guild.{id}", "name"));
+            return Ok(new
+            {
+                total,
+                page = number,
+                pageSize = StaffDirectory.PageSize,
+                ranked = living != null,
+                players = found.Select(account => new
+                {
+                    id = account.Id,
+                    name = account.Name,
+                    guildId = account.GuildId,
+                    guild = account.GuildId > 0 ? guilds[account.GuildId] : null,
+                    online = account.Online,
+                    lastSeen = account.LastSeen,
+                    living = Living(living, account.Id),
+                    fame = account.Fame,
+                    gold = account.Gold,
+                    joined = account.Joined,
+                    admin = account.Admin,
+                    banned = account.Banned
+                })
+            });
+        }
+
+        // a guild member who played this recently is active, as on the Guild Living board (ChampionSweep)
+        private static readonly TimeSpan ActiveFor = TimeSpan.FromDays(14);
+
+        private static string Founder(StaffGuild guild) =>
+            guild.Members.FirstOrDefault(member => member.GuildRank >= (int)GuildRank.Founder)?.Name;
+
+        // a guild's place on one of the Hall of Champions' guild boards; null when it has none
+        private object GuildPlace(ChampionTab tab, int guildId)
+        {
+            var place = _core.Champions.Current?.Boards[(int)tab].FirstOrDefault(entry => entry.GuildId == guildId);
+            return place == null ? null : new { rank = place.Rank, fame = place.Value };
+        }
+
+        // Everyone's living characters' fame together, as the Hall of Champions last ranked it: null
+        // until its first ranking, seconds after the server starts. It leaves out admins, guests, banned and
+        // hidden accounts, and those with none.
+        private Dictionary<int, long> LivingFame() =>
+            _core.Champions.Current?.Boards[(int)ChampionTab.AccountFame].ToDictionary(entry => entry.AccountId, entry => entry.Value);
+
+        private static long? Living(Dictionary<int, long> living, int accountId) =>
+            living != null && living.TryGetValue(accountId, out var fame) ? fame : null;
+
+        // What's in a guild's vault, the same items counted together, whichever chest they're in.
+        private object VaultItems(StackExchange.Redis.IDatabase db, int guildId)
+        {
+            var counts = new Dictionary<(ushort Type, bool Shiny), int>();
+            for (var chest = 0; chest < GuildHalls.VaultChests(GuildHalls.Levels); chest++)
+            {
+                var stored = new DbGuildChest(db, guildId, chest);
+                var items = stored.Items;
+                var datas = stored.ItemDatas;
+                for (var slot = 0; slot < items.Length; slot++)
+                {
+                    if (items[slot] == 0xffff)
+                        continue;
+                    var data = slot < datas.Length ? datas[slot] : null;
+                    var key = (items[slot], data?.IsShiny == true);
+                    counts[key] = counts.GetValueOrDefault(key) + Math.Max(1, data?.Stack ?? 1);
+                }
+            }
+            return counts.Select(entry => new { name = GoldItemName("item", entry.Key.Type), shiny = entry.Key.Shiny, count = entry.Value })
+                .OrderBy(entry => entry.name, StringComparer.OrdinalIgnoreCase).ThenBy(entry => entry.shiny).ToArray();
+        }
+
+        // by account id (the page's links) or by exact name
+        [HttpGet("player")]
+        public IActionResult Player([FromQuery] string name = null, [FromQuery] int id = 0)
+        {
+            NoStore();
+            if (CurrentAdmin() == null)
+                return Unauthorized(new { error = "Admin sign-in required." });
+            if (id <= 0)
+            {
+                if (string.IsNullOrWhiteSpace(name) || name.Trim().Length > 32)
+                    return BadRequest(new { error = "Enter a player name." });
+                if (!int.TryParse(_core.Database.Conn.HashGet("names", name.Trim().ToUpperInvariant()), out id))
+                    return NotFound(new { error = "No account has that in-game name." });
+            }
             var account = _core.Database.GetAccount(id);
-            if (account == null)
+            if (account == null || account.IsNull)
                 return NotFound(new { error = "That account no longer exists." });
 
             var alive = _core.Database.GetAliveCharacters(account).Select(charId => Character(account, charId)).Where(c => c != null).ToArray();
@@ -267,6 +466,8 @@ namespace App.Controllers
                     admin = account.IsAdmin,
                     guest = account.Guest,
                     guildId = account.GuildId,
+                    guild = account.GuildId > 0 ? _core.Database.GetGuild(account.GuildId)?.Name : null,
+                    guildRank = account.GuildId > 0 ? GuildHalls.RankName(account.GuildRank) : null,
                     registrationCountry = account.RegistrationCountry,
                     lastSignInCountry = account.LastSignInCountry,
                     created = account.RegTime,
@@ -393,31 +594,18 @@ namespace App.Controllers
         private object EconomyPeriod(StackExchange.Redis.IDatabase db, int days, int accountId, DateTime now, int[] leaveOut)
         {
             var hidden = accountId > 0 && leaveOut != null && leaveOut.Contains(accountId);
-            var dayRows = new List<object>();
-            var sources = new Dictionary<string, long>(StringComparer.OrdinalIgnoreCase);
-            long fameEarned = 0, fameSpent = 0, goldEarned = 0, goldSpent = 0;
-            for (var offset = days - 1; offset >= 0; offset--)
+            var entries = new List<EconomyEntry>();
+            for (var offset = days - 1; offset >= 0 && !hidden; offset--)
             {
                 var date = now.Date.AddDays(-offset);
-                var fields = AdminAnalytics.ReadEconomy(db, date, accountId, leaveOut);
-                long dayFameEarned = 0, dayFameSpent = 0, dayGoldEarned = 0, dayGoldSpent = 0;
-                foreach (var field in fields)
+                foreach (var (name, amount) in AdminAnalytics.ReadEconomy(db, date, accountId, leaveOut))
                 {
-                    var parts = field.Key.Split('.');
-                    if (parts.Length != 3 || hidden)
-                        continue;
-                    sources[field.Key] = sources.TryGetValue(field.Key, out var total) ? total + field.Value : field.Value;
-                    if (parts[0] == "fame" && parts[1] == "earned") dayFameEarned += field.Value;
-                    else if (parts[0] == "fame" && parts[1] == "spent") dayFameSpent += field.Value;
-                    else if (parts[0] == "gold" && parts[1] == "earned") dayGoldEarned += field.Value;
-                    else if (parts[0] == "gold" && parts[1] == "spent") dayGoldSpent += field.Value;
+                    var parts = name.Split('.');
+                    if (parts.Length == 3)
+                        entries.Add(new EconomyEntry(date, accountId, $"{parts[0]}.{parts[1]}", parts[2], amount));
                 }
-                fameEarned += dayFameEarned;
-                fameSpent += dayFameSpent;
-                goldEarned += dayGoldEarned;
-                goldSpent += dayGoldSpent;
-                dayRows.Add(new { date = date.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture), fameEarned = dayFameEarned, fameSpent = dayFameSpent, goldEarned = dayGoldEarned, goldSpent = dayGoldSpent });
             }
+            var (dayRows, totals, sources) = EconomySums(entries, days, now);
 
             var itemSpending = (hidden
                     ? Array.Empty<(string Kind, ushort Type, long Purchases, long GoldSpent)>()
@@ -435,10 +623,31 @@ namespace App.Controllers
             return new
             {
                 days = dayRows,
-                totals = new { fameEarned, fameSpent, goldEarned, goldSpent },
-                sources = sources.OrderByDescending(entry => entry.Value).Select(entry => new { source = entry.Key, amount = entry.Value }).ToArray(),
+                totals,
+                sources,
                 itemSpending
             };
+        }
+
+        // The window's fame and gold: each day's, all of it, and by source, most first.
+        private static (object Days, object Totals, object Sources) EconomySums(IReadOnlyCollection<EconomyEntry> entries, int days, DateTime now)
+        {
+            var flows = entries.GroupBy(entry => (entry.Day, entry.Flow)).ToDictionary(group => group.Key, group => group.Sum(entry => entry.Amount));
+            long Of(DateTime day, string flow) => flows.GetValueOrDefault((day, flow));
+            long All(string flow) => flows.Where(entry => entry.Key.Flow == flow).Sum(entry => entry.Value);
+            var rows = Enumerable.Range(0, days).Select(offset => now.Date.AddDays(offset - days + 1)).Select(day => new
+            {
+                date = day.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture),
+                fameEarned = Of(day, "fame.earned"),
+                fameSpent = Of(day, "fame.spent"),
+                goldEarned = Of(day, "gold.earned"),
+                goldSpent = Of(day, "gold.spent")
+            }).ToArray();
+            var totals = new { fameEarned = All("fame.earned"), fameSpent = All("fame.spent"), goldEarned = All("gold.earned"), goldSpent = All("gold.spent") };
+            var sources = entries.GroupBy(entry => $"{entry.Flow}.{entry.Source}")
+                .Select(group => new { source = group.Key, amount = group.Sum(entry => entry.Amount) })
+                .OrderByDescending(entry => entry.amount).ToArray();
+            return (rows, totals, sources);
         }
 
         private string GoldItemName(string kind, ushort type)
@@ -455,7 +664,7 @@ namespace App.Controllers
             }
 
             if (gameData.Items.TryGetValue(type, out var item))
-                return item.DisplayName;
+                return item.DisplayName ?? item.ObjectId;
             return "Item 0x" + type.ToString("X4", CultureInfo.InvariantCulture);
         }
 
