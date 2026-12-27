@@ -34,6 +34,9 @@ Release 2.7.10: the Elder Ice Tomb, White Winter's extra white bags and Necroman
 ### Legends
 - **Revived characters leave the Legends:** when staff brought a character back, it stayed on the Legends as if it were still dead. Now its death goes from the week's, month's, all-time and Hard Mode boards, Recent Deaths and the Scrying Glass's replays, as it already did from the player's graveyard. Characters revived before this are taken off too. If one dies again, it's listed again.
 
+### Quests and goals
+- **Half the fame:** daily, weekly and monthly quests, the bonuses for finishing a set, achievements and the Warcaller's goals (every tier, Overdrive and the top prize) now pay about half the fame they did, in round numbers: a daily quest 50 to 100, a weekly 200 to 300, a monthly 750 to 1,100, an achievement's tiers 10, 50, 125 and 375. Their items, potions and loot rolls are the same, and so are the daily login rewards and First Steps. A reward earned but not claimed yet pays the new amount.
+
 ### Elder dungeons
 - **The Elder Ice Tomb:** the Frozen Court returns in a darker tomb lit by cold braziers, redrawn, with twice the health, harder hits, white bags half again as often, T13 weapons and T14 armor. The keepers of the three seals each make a last stand. At 30% each of the Court has a phase of its own: Kaldrun's Avalanche Siege (ice closes in ring after ring until his four pillars are broken), Ysolde's Stolen Dawn (the floor goes dark but for turning slices of light) and Hrimgar's Great Hunt (the ice breaks open wherever the hunted player treads). The last one standing calls the Long Night, its own last stand and the fallen two's by turns. The last of the regular Court to fall leaves the portal half the time, an Empowered Rime Herald opens it, and its key costs 50 gold. It counts for Raid Night and Elder Conqueror.
 - **Raise the Frozen Court:** each of the three leaves remains for a Necromantic Relic and fights again in the same hall, one or all three together, with two new attacks each. Each drops an item found nowhere else: the Star of the Rime Warden (Ninja), the Quill of the Stolen Dawn (Adept) and the Lute of the Great Hunt (Bard).
@@ -164,6 +167,11 @@ Release 2.7.10: the Elder Ice Tomb, White Winter's extra white bags and Necroman
 - Account server and website; nobody is disconnected. Redis: nothing written or migrated. Nothing for the owner to do.
 - Not done: changing ranks or removing members, players' gear and vaults, recording who joins and leaves.
 
+### Half the fame from quests, achievements and the Warcaller
+- What and why: asked for by the owner. `resources/data/quests.json` (`quests`, `bonus`, `tierRewards`) and `community.json` (every tier, bonus and top prize, the specials' and defaults' too). Halves are rounded to 10s below 100 (75 stays), to 25s up to 500 and to 50s above. Hard Mode quests still pay more than their ordinary matches.
+- World server and website redeploy; nobody is disconnected. The client shows what the server sends. No Redis data changes: amounts are read when a reward is claimed, so earned but unclaimed ones, this week's goals included, pay the new amount. Nothing for the owner to do.
+- Left as they were: the daily login rewards, First Steps, the Realm Pass.
+
 ## Checks
 
 - Assist credit for the King: all 1,075 server tests, with new ones for the credit from hits on a Condemned enemy, from a player carrying his Tribute, and none for his own hits or a spent decree; the wiki built and the scepters' page read. Not watched in the game.
@@ -186,3 +194,4 @@ Release 2.7.10: the Elder Ice Tomb, White Winter's extra white bags and Necroman
 - The Ghost of Skuld: a new test that every state he shoots in after a hop shows him, for the regular and the Elder one (it failed on both before the fix); the server's Elder, Empowered, Arena and behaviour tests, all client tests, the wiki built. Filmed on a test server before and after: the Elder one from the opening through the last hop, his last phase, his remains, and the Necromantic one through its last hop and two soul attacks. Not watched: the regular one, and the fading looks, which nothing in the game shows now.
 - Realm Portals: all server tests; the wiki built. On an isolated stack with the bot, a Realm Portal in a Pirate Cave opened in the Nexus, in Realm 2 and in an ordinary realm each led to the Nexus's Realm 2, one in a dungeon opened in a second Realm 2 led back to that one, and a Portal of Cowardice to the realm it was opened in. Not tried: Realm 2 full or being built, which leads to the Nexus.
 - The 16 by 16 skins: only these sheets differ, and in `playersSkins16` only the blocks named; every frame looked at, and the dyed versions; all client tests, the server's skin and pass tests, the wiki built. On a test server with guest bots: the Pass's eleven standing with their effects (two at the edge of the view), and shooting before their last redraw; the set skins shooting, the Lost Golem mostly under the fight. The Armoire's ten were seen there before their last small changes. The First White Star and the Asura were filmed fighting there with their new strikes, the White Star partly behind what he fought.
+- Half the fame: the server's quest, community goal, First Steps, Hard Mode week and Hall of Champions tests; the wiki built and its Quests page read. Not opened in the game.

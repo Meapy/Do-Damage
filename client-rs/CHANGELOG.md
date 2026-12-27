@@ -46,6 +46,9 @@ details). Add to a group's line when a change adds to it, rather than adding ano
 ### Legends
 - **Revived characters leave the Legends:** when staff bring a character back, its death goes from every Legends board, Recent Deaths and the Scrying Glass's replays, as it does from your graveyard. Characters revived before now are taken off too.
 
+### Quests and goals
+- **Half the fame:** quests, their bonuses, achievements and the Warcaller's goals now pay about half the fame they did, in round numbers. Their items and loot rolls are the same, and so are the daily login rewards and First Steps. A reward you've earned but not claimed yet pays the new amount.
+
 ### Elder dungeons
 - **The Elder Ice Tomb:** the Frozen Court returns in a darker tomb, redrawn, lit by cold braziers, with twice the health, harder hits and better gear to drop. The three seals' keepers each make a last stand, each of the Court has a new phase, and the last one standing calls the Long Night, fighting with the fallen two's attacks as well as its own. The last of the regular Court to fall leaves the portal half the time, an Empowered Rime Herald opens it, and its key is 50 gold in the Bazaar.
 - **Raise the Frozen Court:** Kaldrun, Ysolde and Hrimgar can each be raised with a Necromantic Relic, with attacks of their own and one new white bag each: a Ninja's star that brings down an avalanche, an Adept's quill that steals light and looses it, and a Bard's lute that sets the hounds on the strongest enemy near.

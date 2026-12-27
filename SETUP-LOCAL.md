@@ -758,6 +758,10 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
 
 ## Changes from upstream
 
+- **Half the fame from quests, achievements and the Warcaller** (2026-12-27, 2.7.10; `quests.json`
+  `quests`, `bonus`, `tierRewards`; `community.json`): every fame reward halved and rounded (to 10s
+  below 100, but 75 stays; 25s up to 500; 50s above). Login rewards and First Steps are as they
+  were. Amounts are read at the claim, so unclaimed rewards pay the new ones.
 - **The King earns assist credit** (2026-12-27, 2.7.10; `Enemy.Condemn`, `Player.Decree.cs`
   `GainTribute`; `Tests/KingTests.cs`): his decree is no condition effect, so it missed the hooks
   that credit helpers ("Assist credit" below). Condemning an enemy is now a debuff on it (25% of
