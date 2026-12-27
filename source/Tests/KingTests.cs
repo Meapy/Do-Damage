@@ -1,8 +1,14 @@
 using System;
 using System.IO;
 using System.Linq;
+using System.Reflection;
+using System.Runtime.CompilerServices;
+using Shared;
 using Shared.resources;
+using WorldServer.core.net.stats;
 using WorldServer.core.objects;
+using WorldServer.core.worlds;
+using WorldServer.logic;
 using Xunit;
 
 namespace Tests
@@ -128,6 +134,85 @@ namespace Tests
             Assert.Equal(12, Player.TributeMana(Player.TributeMpKills - 1, 12));
             Assert.Equal(0, Player.TributeMana(Player.TributeMpKills, 12));
             Assert.Equal(0, Player.TributeMana(0, -5));
+        }
+
+        // the King earns assist credit (AssistCredit) for his decree: a debuffer's share of what
+        // others hit a Condemned enemy for, nothing for his own hits, and a buffer's share of what
+        // those carrying his Tribute hit anything for
+        [Fact]
+        public void TheKingEarnsAssistCredit()
+        {
+            var world = Bare<World>();
+            var king = Fighter(world);
+            var ally = Fighter(world);
+
+            var condemned = Foe(world);
+            condemned.Condemn(new Player.Decree { King = king, Until = Environment.TickCount64 + 5000 });
+            condemned.DamageCounter.HitBy(ally, 1000);
+            condemned.DamageCounter.HitBy(king, 1000);
+            Assert.Equal(1000 * AssistCredit.DebuffRate, condemned.DamageCounter.GetAssists().Single().Value);
+            Assert.True(condemned.DamageCounter.AssistedBy(king));
+
+            // his own Tribute earns him nothing on his own hits
+            king.GainTribute(king);
+            ally.GainTribute(king);
+            var other = Foe(world);
+            other.DamageCounter.HitBy(king, 1000);
+            Assert.False(other.DamageCounter.AssistedBy(king));
+            other.DamageCounter.HitBy(ally, 1000);
+            Assert.Equal(1000 * AssistCredit.HelpRate, other.DamageCounter.GetAssists().Single().Value);
+            Assert.True(other.DamageCounter.AssistedBy(king));
+        }
+
+        // a decree that has run out earns nothing
+        [Fact]
+        public void ASpentDecreeEarnsNoAssistCredit()
+        {
+            var world = Bare<World>();
+            var king = Fighter(world);
+            var foe = Foe(world);
+            foe.Condemn(new Player.Decree { King = king, Until = Environment.TickCount64 - 1 });
+            foe.DamageCounter.HitBy(Fighter(world), 1000);
+            Assert.False(foe.DamageCounter.AssistedBy(king));
+        }
+
+        // players and enemies with only what a hit needs, without a server or a client behind them
+        private static T Bare<T>() => (T)RuntimeHelpers.GetUninitializedObject(typeof(T));
+
+        private static void Put(object on, string member, object value)
+        {
+            for (var type = on.GetType(); type != null; type = type.BaseType)
+            {
+                var field = type.GetField(member, BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.DeclaredOnly)
+                    ?? type.GetField($"<{member}>k__BackingField", BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.DeclaredOnly);
+                if (field == null)
+                    continue;
+                field.SetValue(on, value);
+                return;
+            }
+            Assert.Fail($"{on.GetType().Name} has no {member}");
+        }
+
+        private static Player Fighter(World world)
+        {
+            var player = Bare<Player>();
+            Put(player, "World", world);
+            Put(player, "Helpers", new AssistCover());
+            Put(player, "_tribute", new StatTypeValue<int>(player, StatDataType.Tribute, 0));
+            var fame = Bare<FameCounter>();
+            Put(fame, "Stats", new FameStats());
+            Put(player, "FameCounter", fame);
+            return player;
+        }
+
+        private static Enemy Foe(World world)
+        {
+            var enemy = Bare<Enemy>();
+            Put(enemy, "World", world);
+            Put(enemy, "_condemned", new StatTypeValue<int>(enemy, StatDataType.Condemned, 0));
+            Put(enemy, "_maximumHP", new StatTypeValue<int>(enemy, StatDataType.MaximumHealth, 100_000));
+            Put(enemy, "DamageCounter", new DamageCounter(enemy));
+            return enemy;
         }
     }
 }

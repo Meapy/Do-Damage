@@ -744,7 +744,8 @@ class Gear:
                     "enemies under it are Condemned for %ss, taking 5%% more damage from everyone%s; each "
                     "Condemned enemy that falls gives everyone who hurt it, and you, a stack of Tribute: +10 "
                     "damage on every shot, past defense, up to 10 stacks, fading one a second 10s after the "
-                    "last; the first three of each decree also restore %s MP to you"
+                    "last; the first three of each decree also restore %s MP to you. Others' hits on the "
+                    "Condemned, and those of players carrying your Tribute, earn you assist damage"
                     % (n("maxDistance", "9"), n("impactDamage"), n("radius"), n("duration"), slowed, n("tributeMp")))
         if e == "DeepMaw":
             # a Sharklord's oceanic spell (Player.Maw.cs): FinPathWidth, BiteDamage, FeedMax,

@@ -30,6 +30,9 @@ details). Add to a group's line when a change adds to it, rather than adding ano
 - **In the Collection:** the vault's Collection has all ten champions' white bags, the upper five's new to it, together under The Crucible.
 - **Cleared floors are safe at once:** from the fifth floor up, your climb goes on the board as each champion falls, not when everyone has left. When a group splits up, each floor names everyone who cleared it, those who climbed on as well.
 
+### King
+- **Assist damage for the King:** he now earns assists as other helpers do, for what others deal to the enemies he Condemns and for what players carrying his Tribute deal to anything. They count towards his loot and show on the quest damage list.
+
 ### Items
 - **Pet generators fit their slots:** the Kitsune Spirit, Jade Golem, Oni Warlord, Abyssal Krakenling, Ember Matriarch, Ember Wyrmling, Lantern Wisp and Pyramid Artifact Generators no longer spill over the items around them in the vault, your bags and everywhere else.
 - **Tidier pet descriptions:** the line under a pet's name no longer runs through its picture.

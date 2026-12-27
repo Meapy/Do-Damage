@@ -758,6 +758,11 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
 
 ## Changes from upstream
 
+- **The King earns assist credit** (2026-12-27, 2.7.10; `Enemy.Condemn`, `Player.Decree.cs`
+  `GainTribute`; `Tests/KingTests.cs`): his decree is no condition effect, so it missed the hooks
+  that credit helpers ("Assist credit" below). Condemning an enemy is now a debuff on it (25% of
+  what others hit it for while the decree holds, spread ones too), and Tribute a buff on whoever
+  else carries it (50% of what they hit for 10 s after each stack), under the usual caps.
 - **The Elder Ice Tomb, its Court's Necromantic revival and their three items** (2026-12-27, 2.7.10;
   `tools/build_elder_ice_tomb.py`, `tools/ice_tomb/elder.py`, `BehaviorDb.IceTomb.cs`,
   `logic/behaviors/IceTombElder.cs`, `IceTomb.cs`, `IceCourt.cs`): the Ice Tomb and its Elder are one

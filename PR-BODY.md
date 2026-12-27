@@ -18,6 +18,9 @@ Release 2.7.10: the Elder Ice Tomb, White Winter's double white bags and Necroma
 - **In the Collection:** the vault's Collection was missing the white bags of the upper five floors' champions. All ten are in it now, under a place of their own, The Crucible, in the order of the floors; the first five's were among the realm's.
 - **Cleared floors are safe at once:** from the fifth floor up, your climb goes on the board as each champion falls. Before, it was only written down once everyone had left, whatever the message said. When a group splits up, each floor names everyone who cleared it, those who climbed on as well.
 
+### King
+- **Assist damage for the King:** debuffing a boss or buffing the players fighting it has long earned a share of its loot, but the King's scepters never counted. Now he earns a quarter of what others deal to the enemies he Condemns, and half of what players carrying his Tribute deal to anything for 10 seconds after each stack, up to the usual limit of a fifth of the boss's damage. It shows in green on the quest damage list.
+
 ### Items
 - **Pet generators fit their slots:** eight of them (Kitsune Spirit, Jade Golem, Oni Warlord, Abyssal Krakenling, Ember Matriarch, Ember Wyrmling, Lantern Wisp and Pyramid Artifact) were drawn up to ten times too big, or twice too wide, over the items around them. They're now the size of any other item wherever items show: the vault, bags, trades, the Marketplace, the forge.
 - **Tidier pet descriptions:** the line under a pet's name ran straight through its picture. It's under the picture now, with the name level with it, for every item that has only a name at the top.
@@ -103,6 +106,10 @@ Release 2.7.10: the Elder Ice Tomb, White Winter's double white bags and Necroma
 - `Ui::item_icon_tinted` (`client-rs/app/src/hud.rs`) only shrank sprites 16 pixels tall. Seven generators use their pet's own picture, which 2.7.9 redrew at 48 or 80 pixels, and the Pyramid Artifact Generator's is 16 wide by 8 tall. `redraw::fit_item` (`client-rs/app/src/redraw.rs`) now sizes an item by its sprite's longer side; 8- and 16-pixel items are the size they were.
 - Client only. No server change, no Redis data touched, nothing for the owner to do.
 
+### Assist credit for the King
+- What and why: asked for by the owner. The Royal Decree isn't a condition effect, so it never reached the hooks that give assist credit. `Enemy.Condemn` now calls `DamageCounter.DebuffedBy` for the decree's King for as long as it holds (every scepter, and the Edict's spread), and `Player.GainTribute` calls `BuffedBy` (`TributeHoldMs`, 10 s from the last stack). The rates and caps are `AssistCredit`'s, unchanged, and his own hits earn him none.
+- World server only; nobody is disconnected. No Redis data touched, nothing for the owner to do.
+
 ### Tooltips with only a name beside the icon
 - `draw_tooltip` (`client-rs/app/src/hud.rs`) took a tooltip's first two lines to be the title and its tag, so an item without a tag (pet stones) had its first rule drawn beside the icon. `lines_beside_icon` stops at the rule, and a title alone is centred on the icon. Client only.
 
@@ -159,6 +166,7 @@ Release 2.7.10: the Elder Ice Tomb, White Winter's double white bags and Necroma
 
 ## Checks
 
+- Assist credit for the King: all 1,075 server tests, with new ones for the credit from hits on a Condemned enemy, from a player carrying his Tribute, and none for his own hits or a spent decree; the wiki built and the scepters' page read. Not watched in the game.
 - Guilds and players on the staff dashboard: all 1,073 server tests, with new ones for guilds' members, empty guilds, search, filters, sorts, pages and reading chosen accounts only. On an isolated account server with a made-up guild of 15: every number on its page compared with what was put in, every new address refused without a session, and in the browser the lists, sorting, searching, filters, links, Back, refreshing, pointing, phone size, and HTML in a guild's name and board shown as text. With 3,000 accounts and a guild of 128, its page over 90 days took 0.35 s. Reviving was tried with the server's answer faked, only for the page's side of it.
 - The Elder Ice Tomb: all 1,069 server tests, with new ones for the layout of both tombs, the Elder Court's phases, the keepers' last stands, the lit floors, the Stolen Dawn's warning and the raised three; all client tests; the wiki built and its page read; `build_collection.py --check`. Filmed on a test server from the seals to the Court's fall: Avalanche Siege, Stolen Dawn and Great Hunt, the remains, Kaldrun raised, and the three items used on a monster. The Long Night was seen to begin with Kaldrun's own stand. Not watched in the game: the fallen two's turns in it, the keepers' last stands, and Ysolde and Hrimgar raised.
 - Who earned and spent: all 1,060 server tests, with a new one for the breakdown and for deaths logged before. On an account server of its own with made-up activity: the hover on bars, totals and sources, a phone-sized page over 90 days, refused without an admin's session; 0.5 s for 90 days with 3,000 accounts.

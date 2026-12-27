@@ -247,6 +247,8 @@ namespace WorldServer.core.objects
         {
             Condemned = decree;
             _condemned.SetValue(1);
+            // a debuff: its King earns assist credit on what others hit it for (AssistCredit)
+            DamageCounter?.DebuffedBy(decree.King, (int)(decree.Until - Environment.TickCount64));
         }
 
         private void CondemnTick()
