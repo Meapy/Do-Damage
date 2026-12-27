@@ -163,4 +163,5 @@ time, and the latest deaths. A player with a character in a top 20 is a legend: 
 glow red and get a 1% loot boost while they stay there. Every death has a **replay**: the last 20
 seconds as the player saw them, with every hit marked on its timeline and the killing blow
 outlined, and a **Comments** tab for what others made of it. Deaths that an amulet or Guardian
-Angel undid are kept too, under **Deaths Saved**.
+Angel undid are kept too, under **Deaths Saved**. A character that staff revive comes off the
+Legends and out of your graveyard.

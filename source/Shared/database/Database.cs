@@ -1154,6 +1154,8 @@ namespace Shared.database
         public bool ReviveCharacter(DbAccount acc, DbChar character) =>
             CharacterRevival.TryRevive(_db, acc, character, acc?.LockToken);
 
+        public int ForgetRevivedDeaths() => CharacterRevival.ForgetRevived(_db);
+
         public bool SetGuildBoard(DbGuild guild, string text)
         {
             if (guild.IsNull)

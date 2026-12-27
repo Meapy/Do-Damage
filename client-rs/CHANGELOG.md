@@ -40,6 +40,9 @@ details). Add to a group's line when a change adds to it, rather than adding ano
 ### Joining other players
 - **No more "Invalid Access Permissions":** trying to join a new player in the Sprite World or Elder Sprite World of their First Steps threw you out of the game. Those are theirs alone, and now you're told so when you ask, as they are when they call for help or invite their party. Any other place that can't take you, such as a realm just closing, leaves you where you are or in the Nexus and says why.
 
+### Legends
+- **Revived characters leave the Legends:** when staff bring a character back, its death goes from every Legends board, Recent Deaths and the Scrying Glass's replays, as it does from your graveyard. Characters revived before now are taken off too.
+
 ### Elder dungeons
 - **Attacks that look right:** the Elder and Necromantic bosses and their dungeons' monsters no longer throw a big painted cannonball, breath or slash out to one side whichever way they shoot. Now a small flash goes off at the hand, mouth or weapon, and the shots coming at you are the only ones there are. Their glowing eyes are smooth instead of chequered.
 - **The Elder Ivory Wyvern cleaned up:** the four dragons' powers and its own are now five round orbs held over its back, its flash is in its jaws, its eye is clear and its horns burn properly. The altar's blue light no longer shows through it, in the regular fight too.

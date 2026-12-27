@@ -39,6 +39,9 @@ dotnet test source\Tests                                                        
   takes it, so two processes can end up on one Redis and fail at random. A test with many blocking
   Redis calls at once needs `TaskCreationOptions.LongRunning`, or it holds the thread pool and
   other classes' calls time out.
+- **Fire-and-forget writes in a Redis test** (`DbLegend.Insert`, `DbRecentDeaths.Insert`): a `Ping`
+  after them overtakes them, so it doesn't show they're in. Wait for the data itself
+  (`SpinWait.SpinUntil`, as `CharacterRevivalTests.Die`).
 - **Floor shapes** (the Arena's stages, `ArenaStages`): `BSK_STAGE_DUMP=<folder> dotnet test Tests
   --filter ArenaSeason3` writes three draws of each stage as text (`.` floor, `~` lava, `P`
   pillar...) and `summary.txt`, each stage's share of standable floor where monsters spawn (the

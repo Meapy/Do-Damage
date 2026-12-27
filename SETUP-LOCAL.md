@@ -1140,8 +1140,12 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   `source/Shared/database/Database.cs`, `source/Shared/database/character/CharacterRevival.cs`,
   `source/Tests/CharacterRevivalTests.cs`): Players now lists dead characters with a Revive button.
   The account must be offline; revival takes the account lock, restores the character with its saved
-  progress and equipment, returns it to the living roster, and leaves historical death records
-  intact. Account server and website; nobody is disconnected and no Redis migration is needed.
+  progress and equipment, returns it to the living roster, and takes its death out of the graveyard.
+  Since 2.7.10 it also leaves the Legends (`DbLegend.Remove`: week, month, all time, Hard Mode) and
+  Recent Deaths with the Scrying Glass's replays (`DbRecentDeaths.Remove`), in the same transaction;
+  the account server takes off those revived before as it starts (`CharacterRevival.ForgetRevived`).
+  The death's own record and replay stay in Redis, and so does the fame it earned. Account
+  server and website; nobody is disconnected and no Redis migration is needed.
 
 - **Death bonuses for dungeons, events and maxed stats** (2026-12-07; `Shared/FameStats.cs`,
   `FameCounter.cs`, `DamageCounter.cs`, `Player.Leveling.cs` `SendDeathFame`,

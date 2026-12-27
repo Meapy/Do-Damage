@@ -45,13 +45,23 @@ namespace Shared.database.leaderboard
         public static DbRecentDeath[] Get(IDatabase db, int count)
         {
             return db.ListRange(Key, 0, Math.Clamp(count, 1, Max) - 1)
-                .Select(e =>
-                {
-                    try { return JsonConvert.DeserializeObject<DbRecentDeath>(e); }
-                    catch (JsonException) { return null; }
-                })
+                .Select(Parse)
                 .Where(e => e != null)
                 .ToArray();
+        }
+
+        /// Takes a character's deaths off the list, as part of `trans` (a revival: CharacterRevival).
+        public static void Remove(IDatabase db, ITransaction trans, int accountId, int charId)
+        {
+            foreach (var e in db.ListRange(Key))
+                if (Parse(e) is { } death && death.AccountId == accountId && death.CharId == charId)
+                    trans.ListRemoveAsync(Key, e);
+        }
+
+        private static DbRecentDeath Parse(RedisValue e)
+        {
+            try { return JsonConvert.DeserializeObject<DbRecentDeath>(e); }
+            catch (JsonException) { return null; }
         }
     }
 }

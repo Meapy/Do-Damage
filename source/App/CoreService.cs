@@ -62,6 +62,10 @@ namespace App
             Database.TakeBackGivenSkins();
             // the exclusive skins, to the accounts they're given to (`<GivenTo>`)
             Database.GiveExclusiveSkins();
+            // characters revived while that still left them on the Legends (before 2.7.10)
+            var revived = Database.ForgetRevivedDeaths();
+            if (revived > 0)
+                Logger.Info($"Legends: {revived} revived character(s) taken off");
             // the players' sprites this release has in it (SpritesController)
             SpriteSubmissions.UseCatalog(Resources.ResourcePath);
 

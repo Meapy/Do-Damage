@@ -28,6 +28,9 @@ Release 2.7.10: White Winter's double white bags and Necromantic Relics, the For
 ### Joining other players
 - **No more "Invalid Access Permissions":** a new player's First Steps take them to a Sprite World and an Elder Sprite World of their own. Friends could still visit, be summoned, answer a call for help or follow their party there, and were thrown out of the game with that message. Now whoever asks is told at once that the dungeon is for one, the new player too when they call for help or invite their party. Any other place that can't take you, such as a realm just closing, leaves you where you are or in the Nexus and says why.
 
+### Legends
+- **Revived characters leave the Legends:** when staff brought a character back, it stayed on the Legends as if it were still dead. Now its death goes from the week's, month's, all-time and Hard Mode boards, Recent Deaths and the Scrying Glass's replays, as it already did from the player's graveyard. Characters revived before this are taken off too. If one dies again, it's listed again.
+
 ### Elder dungeons
 - **Attacks that look right:** since 2.7.9 the Elder and Necromantic bosses and their dungeons' monsters had a big attack painted into their pictures: a cannonball, a breath, a row of skulls. It always went straight out to one side, whatever they were shooting at, and came just after the real shots. Now a small flash goes off at the hand, mouth, weapon or feet, and the only shots on the screen are the ones that can hit you. Their glowing eyes are smooth instead of chequered, and the Shatters' Inferno and Blizzard no longer trail strips of fire off their embers.
 - **The Elder Ivory Wyvern cleaned up:** its five orbs were stray square pixels hopping about it, some cut off by its body; now they're round and held in a fan over its back. Its strike flashes in its open jaws instead of on its brow, its eye is clear instead of smudged, and the gold on its horns burns as one flame. The altar's blue light goes as the Wyvern takes its place, rather than showing on its chest through half the fight; the regular Ivory Wyvern's too.
@@ -96,6 +99,13 @@ Release 2.7.10: White Winter's double white bags and Necromantic Relics, the For
 - `VisitRules.Place.Private` (`source/Shared/VisitRules.cs`) refuses as it's asked, on this server or another (`Player.VisitPlace`); `AskForHelp` and `/pinviteworld` say so to the owner of the dungeon. `Client.Reconnect` now asks every world, not only the minigames, whether it takes the player, and tells them why not (`World.WhyNoEntry`); `ConnectionManager.HandleConnect` sends whoever still gets that far to the Nexus instead of disconnecting them. An admin by rank alone may go into such a dungeon, as one by the account's flag could; an admin's `/summon` into one is refused to the admin.
 - World server only; nobody is disconnected. No Redis data touched, nothing for the owner to do.
 
+### Revived characters on the Legends
+- What and why: asked for by the owner. `CharacterRevival.TryRevive` took the character off `dead.<account>` (the graveyard) but not `legends:*` or `deaths:recent`. `DbLegend.Remove` and `DbRecentDeaths.Remove` now do, in the revival's own transaction, so a refused revival changes nothing.
+- Characters revived before: `CharacterRevival.ForgetRevived` runs as the account server starts (`CoreService`) and takes off everyone listed who is among their account's living.
+- The legend's glow and loot boost follow within a minute (`DbLegend.Clean`), unless the account has another character on a board.
+- Account server only; nobody is disconnected. Redis: entries taken out of `legends:*` and `deaths:recent`; nothing for the owner to do.
+- Not changed: the death's own record and replay stay in Redis, listed nowhere, and the fame the account and guild got for the death stays. The all-time and Hard Mode boards keep only 20, so a place left there stays empty until the next death that earns it.
+
 ### The Elder strikes
 - An attack picture is only drawn facing right and mirrored for left, and shows for 150 ms from 150 ms after the shot, so an attack painted into it can't point where the shot goes or keep time with it. `Frame.flash` (`tools/elder/drawn/lift.py`; its size is `FLASH`) takes the place of 65 looks' painted attacks in `bosses.py` and of every kind in `small.py`'s table but the ring round the body (`nova`), which has no direction. The table now says where the flash goes: `tip` (the furthest the body reaches), `mouth` or `feet`.
 - `Frame.lamp` shades a lit eye or gem over the whole lit area; each source pixel used to get the same 2x2 pattern, which made a chequerboard. `flames` leaves out pieces of the body smaller than `LOOSE`.
@@ -111,6 +121,7 @@ Release 2.7.10: White Winter's double white bags and Necromantic Relics, the For
 
 ## Checks
 
+- Revived characters on the Legends: all 1,059 server tests, with new ones for a revival clearing every board and Recent Deaths, a refused one leaving them, others' entries staying, a second death listed again, and those revived before; the account server and the wiki built. Not clicked through in the staff dashboard.
 - Metal Golems: all server tests, with a new one that no monster on `DoomedRuntime` reproduces itself (it named the Metal Golem, and only it, before the fix). Not watched in the game.
 - White Winter: all 1,054 server tests, with new ones for the event's dates and line and for what each kind of drop is multiplied by (white bags, the Crucible's, potions, the relic); the wiki built and its three notes read. No kills counted in the game: the roll itself hasn't changed, only the rate it's given.
 - The Forest Maze: new tests (`ForestMazeTests`) build 40 layouts and walk each one: 17 to 21 rooms, five on the way to Mama Megamoth, her six attendants, every monster in reach; all 1,051 server tests and all client tests; the wiki built and its page read. In one run on a test server: the clearings, the leaves over a player at the edge, a covered passage from outside, Mama's room, her dust and minis, her loot and the portal home. Her two later phases (killed too fast to show), a fight at normal pace, the two new items in use and the realm monsters' portals weren't watched in the game.
