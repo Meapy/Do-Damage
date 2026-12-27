@@ -737,6 +737,15 @@ DUNGEON_FIGHT_NOTES = {
                       "they've trodden, so keep running and don't cross your own path. The last of the three left "
                       "calls the Long Night: its own last stand and the two fallen ones' by turns, until it falls "
                       "too.",
+    "Elder Mad Lab": "Laid out anew each visit like the Mad Lab, and fought the same way, with twice the health, "
+                     "harder hits and a third more attacks: Dr Terrible's rounds in the open and in his bubble, then, "
+                     "once every Tesla Coil in the lab is broken, the Horrific Creation behind the secret wall. Each has "
+                     "a phase the regular one doesn't, at 30% of its health. In Dr Terrible's Meltdown he never goes back "
+                     "into his bubble, and gas floods three quarters of his room at a time: the floor glows red for about "
+                     "two and a half seconds before it runs with gas, which burns for up to 90 at a time. One quarter is always left "
+                     "clear, never the same one twice running, so be on your way to it while the floor glows. Below 30% the Creation is "
+                     "Overcharged: it leaps twice as often, and a green vat no longer makes a pet of it. Lure its leap into "
+                     "a blue vat instead: the water shorts it out, and for seven seconds it stands still, open to hurt.",
     "The Black Between": "Every shot here goes on through whoever it hits, so nobody can take the hits for the "
                          "rest of the group: each player has to dodge them. Once the fight starts the bridge falls "
                          "away into the void, all but the landing where players arrive (anyone on it is moved onto "
@@ -775,6 +784,9 @@ RAISE_DUNGEON_NOTES = {
     "Elder Ice Tomb": "Kaldrun, Ysolde and Hrimgar each leave their own remains in the Court's hall, and each needs a "
                       "relic of its own. Raise one alone or all three together: they fight in the same hall, with no "
                       "Heart of Winter to share, and each has two attacks of its own on top of its whole fight.",
+    "Elder Mad Lab": "Dr Terrible and the Horrific Creation each leave their own remains where they fall, and each needs a "
+                     "relic of its own. Raised, Dr Terrible fights his rounds and his Meltdown again in his room; the "
+                     "Creation needs no vats any more, and can be hurt except as it starts to charge up.",
     "Lair of Elder Draconis": "Each of the four Elder dragons leaves its own remains in its room, near its Death Statue, "
                               "and the Elder Ivory Wyvern leaves its own in the hall, so it takes a relic for each. A "
                               "raised dragon fights in its Empowered form, with attacks of its own.",

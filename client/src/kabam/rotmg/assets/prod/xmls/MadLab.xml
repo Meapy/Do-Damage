@@ -652,6 +652,10 @@
         <AltTexture id="7">
             <AnimatedTexture><File>chars8x8rPets1</File><Index>0x08</Index></AnimatedTexture>
         </AltTexture>
+        <!-- the Elder one's: a Tesla Coil's current in it -->
+        <AltTexture id="8">
+            <AnimatedTexture><File>chars16x16rEncounters</File><Index>44</Index></AnimatedTexture>
+        </AltTexture>
 
 
         <HitSound>monster/demons_hit</HitSound>

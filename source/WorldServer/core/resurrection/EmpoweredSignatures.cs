@@ -41,6 +41,8 @@ namespace WorldServer.core.resurrection
             "Elder Kaldrun, the Rime Warden" => Kaldrun(),
             "Elder Ysolde, the Aurora Oracle" => Ysolde(),
             "Elder Hrimgar, the Frost Reaver" => Hrimgar(),
+            "Elder Dr Terrible" => DrTerrible(),
+            "Elder Horrific Creation" => HorrificCreation(),
             _ => Array.Empty<SoulPhase>(),
         };
 
@@ -55,6 +57,7 @@ namespace WorldServer.core.resurrection
             "Elder Arena Ghost Bride", "Elder Arena Grave Caretaker", "Elder Ghost of Skuld",
             "Elder ic Esben the Unwilling",
             "Elder Kaldrun, the Rime Warden", "Elder Ysolde, the Aurora Oracle", "Elder Hrimgar, the Frost Reaver",
+            "Elder Dr Terrible", "Elder Horrific Creation",
         };
 
         private const double High = 0.7, Low = 0.4;
@@ -1264,5 +1267,155 @@ namespace WorldServer.core.resurrection
                 },
             },
         };
+
+        // --- The Elder Mad Lab ----------------------------------------------------------------
+
+        private const uint AcidGreen = 0xFF8CE04A, GasRed = 0xFFE2485A, CoilBlue = 0xFF7FD4FF, VatPink = 0xFFF58ACF;
+
+        private static SoulPhase[] DrTerrible() => new[]
+        {
+            // three lines of beakers wind out from him, each setting off the next, fumes out of every one
+            new SoulPhase
+            {
+                Name = "Chain Reaction", Below = High, Color = AcidGreen,
+                Line = "Death? A minor side effect. OBSERVE!",
+                Every = 11000, Busy = 3900,
+                Run = a =>
+                {
+                    var start = a.RandomAngle();
+                    var turn = Arena.Deg(a.Rng.Next(2) == 0 ? 26 : -26);
+                    for (var line = 0; line < 3; line++)
+                        for (var step = 0; step < 6; step++)
+                        {
+                            var angle = start + line * Math.PI * 2 / 3 + step * turn;
+                            var dist = 2 + step * 1.6;
+                            a.Later(step * 300, () =>
+                            {
+                                var at = a.At(angle, dist);
+                                if (!a.Walkable(at))
+                                    return;
+                                a.Throw(at, AcidGreen);
+                                a.Blast(at, 1.4, 1300, 1.2, AcidGreen, ConditionEffectIndex.Sick, 2000,
+                                    landed: () => a.RingFrom(at, Arena.Sig0, 3, angle));
+                            });
+                        }
+                },
+            },
+            // four coils of soul-fire round him: the current runs along the square between them, then
+            // corner to corner through him, then the square again
+            new SoulPhase
+            {
+                Name = "Critical Mass", Below = Low, Color = GasRed,
+                Line = "It's going critical! It's going BEAUTIFULLY critical!",
+                Every = 13000, Busy = 5000,
+                Run = a =>
+                {
+                    a.Shield(2000);
+                    a.Gather(CoilBlue, 4);
+                    var start = a.RandomAngle();
+                    var coils = Enumerable.Range(0, 4).Select(k => a.At(start + k * Math.PI / 2, 6.5)).ToArray();
+                    foreach (var c in coils)
+                        a.Mark(c, 0.9, 5000, CoilBlue);
+                    for (var beat = 0; beat < 3; beat++)
+                    {
+                        var across = beat == 1;
+                        a.Later(500 + beat * 1500, () =>
+                        {
+                            for (var k = 0; k < (across ? 2 : 4); k++)
+                                Current(a, coils[k], coils[(k + (across ? 2 : 1)) % 4], across ? GasRed : CoilBlue, 1.3);
+                            foreach (var c in coils)
+                                a.Lightning(c, CoilBlue);
+                        });
+                    }
+                    a.Repeat(3, 1500, i => a.Ring(Arena.Sig1, 9, Arena.Deg(20 * i)), 1200);
+                },
+            },
+        };
+
+        // a line of blasts from one spot to another
+        private static void Current(Arena a, Position from, Position to, uint color, double factor)
+        {
+            var length = Math.Sqrt((to.X - from.X) * (to.X - from.X) + (to.Y - from.Y) * (to.Y - from.Y));
+            var steps = (int)Math.Ceiling(length / 1.7);
+            for (var i = 0; i <= steps; i++)
+            {
+                var at = new Position(from.X + (to.X - from.X) * i / steps, from.Y + (to.Y - from.Y) * i / steps);
+                if (a.Walkable(at))
+                    a.Blast(at, 1.0, 1300, factor, color);
+            }
+        }
+
+        private static SoulPhase[] HorrificCreation() => new[]
+        {
+            // it grows: from three spots beside it, one of them towards the nearest player, each burst
+            // buds two more further out, and those two each, the last throwing out what's left
+            new SoulPhase
+            {
+                Name = "Wild Growth", Below = High, Color = VatPink,
+                Line = "Me not dead! Me GROW!",
+                Every = 11500, Busy = 4000,
+                Run = a =>
+                {
+                    var target = a.Nearest();
+                    var start = target != null ? a.AngleTo(Arena.P(target)) : a.RandomAngle();
+                    for (var limb = 0; limb < 3; limb++)
+                    {
+                        var angle = start + limb * Math.PI * 2 / 3;
+                        Bud(a, a.At(angle, 2.4), angle, 0);
+                    }
+                },
+            },
+            // the floor splits into lanes of current, five and the gaps between them, three times, a
+            // third of a turn on each time
+            new SoulPhase
+            {
+                Name = "Short Circuit", Below = Low, Color = CoilBlue,
+                Line = "TOO MUCH LIGHTNING! ME... SHARE!",
+                Every = 13000, Busy = 4800,
+                Run = a =>
+                {
+                    const double gap = 3.8, along = 1.9;
+                    a.Gather(CoilBlue, 4);
+                    var start = a.RandomAngle();
+                    for (var beat = 0; beat < 3; beat++)
+                    {
+                        var angle = start + beat * Math.PI / 3;
+                        a.Later(beat * 1500, () =>
+                        {
+                            for (var lane = -2; lane <= 2; lane++)
+                                for (var i = -4; i <= 4; i++)
+                                {
+                                    double across = lane * gap, on = i * along;
+                                    if (across * across + on * on > 82)
+                                        continue;
+                                    var at = Arena.At(a.At(angle, on), angle + Math.PI / 2, across);
+                                    if (a.Walkable(at))
+                                        a.Blast(at, 1.05, 1300, 1.3, CoilBlue, ConditionEffectIndex.Slowed, 800);
+                                }
+                        });
+                    }
+                    a.Later(4300, () => a.Ring(Arena.Sig1, 12, start));
+                },
+            },
+        };
+
+        private static void Bud(Arena a, Position at, double angle, int age)
+        {
+            if (!a.Walkable(at))
+                return;
+            a.Blast(at, 1.5 - age * 0.15, 1100, 1.2, VatPink, landed: () =>
+            {
+                if (age == 2)
+                {
+                    a.ShootFrom(at, Arena.Sig0, angle, 2, Arena.Deg(40));
+                    return;
+                }
+                foreach (var side in new[] { -1, 1 })
+                {
+                    var on = angle + side * Arena.Deg(38 - age * 8);
+                    Bud(a, Arena.At(at, on, 2.9), on, age + 1);
+                }
+            });
+        }
     }
 }

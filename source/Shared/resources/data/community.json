@@ -196,6 +196,7 @@
         {"item": "Elder Undead Lair Key", "weight": 9, "rarity": "uncommon"},
         {"item": "Elder Ocean Trench Key", "weight": 8, "rarity": "uncommon"},
         {"item": "Elder Ice Cave Key", "weight": 7, "rarity": "uncommon"},
+        {"item": "Elder Lab Key", "weight": 7, "rarity": "uncommon"},
         {"item": "Elder Tomb Key", "weight": 6, "rarity": "rare"},
         {"item": "Elder Abyss Key", "weight": 6, "rarity": "rare"},
         {"item": "Elder Draconis Key", "weight": 3, "rarity": "epic"},
@@ -597,7 +598,7 @@
         {"item": "Kitsune Spirit Generator", "weight": 0.25, "rarity": "divine"}
       ] },
     { "id": "strange", "group": "themed", "weight": 0.8, "title": "Strange Places", "text": "Clear {n} of the realm's stranger dungeons together, from the Mad Lab to the Crawling Depths.", "icon": "Mad Lab Portal",
-      "event": "dungeon", "filter": {"names": ["Mad Lab", "Cursed Library", "Puppet Master's Theatre", "Candyland Hunting Grounds", "Toxic Sewers", "Ancient Ruins", "Ice Cave", "Cultist Hideout", "Parasite Chambers", "The Crawling Depths"]}, "goal": 100, "minimum": 2,
+      "event": "dungeon", "filter": {"names": ["Mad Lab", "Elder Mad Lab", "Cursed Library", "Puppet Master's Theatre", "Candyland Hunting Grounds", "Toxic Sewers", "Ancient Ruins", "Ice Cave", "Cultist Hideout", "Parasite Chambers", "The Crawling Depths"]}, "goal": 100, "minimum": 2,
       "tiers": [
         [{"fame": 75}, {"item": "Candy Key"}],
         [{"fame": 125}, {"item": "Lab Key"}, {"roll": 1}],

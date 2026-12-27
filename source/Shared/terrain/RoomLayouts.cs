@@ -135,7 +135,9 @@ namespace Shared.terrain
         private const int BrazierSpacing = 9;
         private static readonly double[] LightReach = { 10, 8.5, 7, 5.5, 4, 2.5 };
 
-        public static void ToElder(XmlData data, Grid g)
+        // lamp: what lights the rooms, where a brazier would be out of place; dark: grounds no lamp stands
+        // in (the Mad Lab's vats; make_elder.py gives those no lit copies either)
+        public static void ToElder(XmlData data, Grid g, string lamp = Brazier, Func<string, bool> dark = null)
         {
             for (var x = 0; x < g.W; x++)
                 for (var y = 0; y < g.H; y++)
@@ -147,8 +149,8 @@ namespace Shared.terrain
                     if (obj != null && data.IdToObjectType.ContainsKey("Elder " + obj))
                         g.Object[x, y] = "Elder " + obj;
                 }
-            if (data.IdToObjectType.ContainsKey(Brazier))
-                PlaceBraziers(data, g);
+            if (data.IdToObjectType.ContainsKey(lamp))
+                PlaceBraziers(data, g, lamp, dark);
         }
 
         private static bool IsWall(XmlData data, string obj) =>
@@ -157,7 +159,7 @@ namespace Shared.terrain
 
         // a brazier by the walls of every room (in its corners first, then along its walls), lighting
         // the floor round it (tools/make_elder.py, place_braziers)
-        private static void PlaceBraziers(XmlData data, Grid g)
+        private static void PlaceBraziers(XmlData data, Grid g, string lamp, Func<string, bool> dark)
         {
             var spawn = new HashSet<(int, int)>(g.Spawn);
             bool Wall(int x, int y) => g.In(x, y) && IsWall(data, g.Object[x, y]);
@@ -169,7 +171,7 @@ namespace Shared.terrain
             for (var y = 0; y < g.H; y++)
                 for (var x = 0; x < g.W; x++)
                 {
-                    if (!Floor(x, y) || JungleLayout.IsForest(g.Ground[x, y]))
+                    if (!Floor(x, y) || JungleLayout.IsForest(g.Ground[x, y]) || (dark != null && dark(g.Ground[x, y])))
                         continue;
                     bool n = WallRun(x, y - 1), s = WallRun(x, y + 1), e = WallRun(x + 1, y), w = WallRun(x - 1, y);
                     var sides = (n ? 1 : 0) + (s ? 1 : 0) + (e ? 1 : 0) + (w ? 1 : 0);
@@ -189,7 +191,7 @@ namespace Shared.terrain
                 if (placed.All(p => Math.Max(Math.Abs(x - p.x), Math.Abs(y - p.y)) >= BrazierSpacing))
                     placed.Add((x, y));
             foreach (var (x, y) in placed)
-                g.Object[x, y] = Brazier;
+                g.Object[x, y] = lamp;
 
             bool Clear(int x, int y) => g.In(x, y) && g.Ground[x, y] != null && g.Ground[x, y] != "Space" && !IsWall(data, g.Object[x, y]);
             bool Sees(int ax, int ay, int bx, int by)

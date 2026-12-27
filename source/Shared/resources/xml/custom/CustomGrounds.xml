@@ -304,4 +304,38 @@
 		<StaySolid/>
 		<Color>0x46688A</Color>
 	</Ground>
+	<!-- the Elder Dr Terrible's Meltdown (GasFlood, LabFights.cs; tools/elder/lab.py draws them): the
+	     quarters the gas is about to flood, and the gas -->
+	<Ground type="0x7c00" id="Lab Gas Warning">
+		<RandomTexture>
+			<Texture>
+				<File>elderLab16x16</File>
+				<Index>0x05</Index>
+			</Texture>
+			<Texture>
+				<File>elderLab16x16</File>
+				<Index>0x06</Index>
+			</Texture>
+		</RandomTexture>
+		<Color>0x6A1C22</Color>
+	</Ground>
+	<Ground type="0x7c01" id="Lab Gas Flood">
+		<RandomTexture>
+			<Texture>
+				<File>elderLab16x16</File>
+				<Index>0x07</Index>
+			</Texture>
+			<Texture>
+				<File>elderLab16x16</File>
+				<Index>0x08</Index>
+			</Texture>
+			<Texture>
+				<File>elderLab16x16</File>
+				<Index>0x09</Index>
+			</Texture>
+		</RandomTexture>
+		<MinDamage>70</MinDamage>
+		<MaxDamage>90</MaxDamage>
+		<Color>0xC0243C</Color>
+	</Ground>
 </GroundTypes>

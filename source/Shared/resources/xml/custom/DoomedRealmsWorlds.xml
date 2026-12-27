@@ -155,6 +155,15 @@
 		<Background>10</Background>
 		<Dungeon/>
 	</World>
+	<!-- the Elder Mad Lab: laid out anew each visit, as the Mad Lab is (MadLabWorld); its map is a
+	     sample of a layout, used only should one fail -->
+	<World id="Elder Mad Lab">
+		<Width>256</Width>
+		<Height>256</Height>
+		<MapJM>Doomed/Elder Mad Lab.jm</MapJM>
+		<VisibilityType>2</VisibilityType>
+		<Dungeon/>
+	</World>
 	<World id="Elder Jungle">
 		<Width>28</Width>
 		<Height>28</Height>

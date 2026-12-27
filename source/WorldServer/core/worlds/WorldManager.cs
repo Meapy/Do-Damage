@@ -244,7 +244,7 @@ namespace WorldServer.core.worlds
                 case WorldResourceInstanceType.Dungeon when worldResource.IdName == MagicWoodsWorld.Name:
                     world = new MagicWoodsWorld(GameServer, nextId, worldResource, parent);
                     break;
-                case WorldResourceInstanceType.Dungeon when worldResource.IdName == MadLabWorld.Name:
+                case WorldResourceInstanceType.Dungeon when worldResource.IdName is MadLabWorld.Name or MadLabWorld.ElderName:
                     world = new MadLabWorld(GameServer, nextId, worldResource, parent);
                     break;
                 case WorldResourceInstanceType.Dungeon when worldResource.IdName == ForestMazeWorld.Name:

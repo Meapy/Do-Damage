@@ -1364,6 +1364,18 @@
    "h": 8
   },
   {
+   "name": "elderLab8x8",
+   "file": "kabam/rotmg/assets/custom/images/ElderLab8x8.png",
+   "w": 8,
+   "h": 8
+  },
+  {
+   "name": "elderLab16x16",
+   "file": "kabam/rotmg/assets/custom/images/ElderLab16x16.png",
+   "w": 16,
+   "h": 16
+  },
+  {
    "name": "elderIceTombShots32x32",
    "file": "kabam/rotmg/assets/custom/images/ElderIceTombShots32x32.png",
    "w": 32,

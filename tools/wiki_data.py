@@ -434,7 +434,9 @@ class Data:
                 if chance and re.match(r'\s*elder\s*\?', chance):
                     two = re.findall(r'[0-9.]+', chance)
                     c = float(two[0] if elder else two[1]) if len(two) >= 2 else c
-                out.append(("portal", portal, c))
+                # (0 for the Elder version: only the regular boss leads on)
+                if c != 0:
+                    out.append(("portal", portal, c))
             # TossObject(elder ? "<Elder's>" : "<regular's>", ...) in a shared builder
             for m in re.finditer(r'(?:new Spawn|new TossObject)\(\s*(?:elder\s*\?\s*"([^"]+)"\s*:\s*)?"([^"]+)"', block):
                 oid = m.group(1) if (m.group(1) and elder) else m.group(2)

@@ -115,6 +115,8 @@ DUNGEONS = {
     # the Ice Cave and the Inner Sanctum it opens, where Esben waits (one behaviour file for both)
     "ElderIceCave": ("Dungeons/Ice Cave.jm", "BehaviorDb.IceCave.cs"),
     "ElderInnerSanctum": ("Dungeons/The Inner Sanctum.jm", "BehaviorDb.IceCave.cs"),
+    # (its .jm is a sample of MadLabLayout's: MadLabWorld lays out both labs)
+    "ElderMadLab": ("Dungeons/Mad Lab.jm", "BehaviorDb.Lab.cs"),
 }
 # Dungeons run by hidden objects that watch each other by name (the Shatters' switches, gates,
 # bridges, timers and chest spawners): every object their behaviours define gets an Elder copy,
@@ -147,13 +149,22 @@ ROOM_SOURCES = {
     "ElderManor": ("rooms/ManorRooms.cs", "ManorLayout.cs"),
     "ElderDavy": ("rooms/LockerRooms.cs", "LockerLayout.cs"),
     "ElderJungle": ("rooms/JungleRooms.cs", "JungleLayout.cs"),
+    "ElderMadLab": ("rooms/MadLabRooms.cs", "MadLabLayout.cs"),
 }
+# Dungeons whose floor is as much what's painted on it (catwalks, cables, warning lines): every such
+# object gets an Elder copy, or it would lie on the darker floor in its old colours
+DRAWN_ON = {"ElderMadLab"}
+# Grounds told apart by their colour (a vat's hexes, the other's cures): never lit, and no lamp in them
+UNLIT = re.compile(r"\bVat\b")
+# what lights a dungeon where a brazier would be out of place (source/Shared/terrain/MadLabLayout.cs too)
+LAMPS = {"ElderMadLab": "Elder Work Lamp"}
 TERRAIN = os.path.join(ROOT, "source", "Shared", "terrain")
 
 ELDER_HP = 2.0
 # Elder bosses whose health isn't twice the regular one's: the Void Entity's long fight (four
 # phases, two splits and the Singularity) was a slog at 800k, nearly three times the Elder Colossus
-ELDER_HP_FIXED = {"Elder LH Void Entity": 500000}
+# (nor a Tesla Coil's: every one of some ninety has to break before the last door opens)
+ELDER_HP_FIXED = {"Elder LH Void Entity": 500000, "Elder Tesla Coil": 600}
 ELDER_DEFENSE = 10      # added
 ELDER_DAMAGE = 1.3
 ELDER_XP = 2            # <XpBonus>: the experience (and so fame) of a kill, and its per-kill cap
@@ -475,7 +486,7 @@ def build():
             if gid == "Empty" or gid.startswith(("Elder ", "LOD Miasma")):
                 continue
             elder_ground(gid, FLOOR, "Elder " + gid)
-            if cls not in PLAIN_FLOORS and gid in grounds and grounds[gid].find("NoWalk") is None:
+            if cls not in PLAIN_FLOORS and gid in grounds and grounds[gid].find("NoWalk") is None and not UNLIT.search(gid):
                 for n, shade in enumerate(LIGHT, 1):
                     elder_ground(gid, shade, "Elder %s Lit %d" % (gid, n))
         monsters = set()
@@ -500,9 +511,11 @@ def build():
                 made_objects.add(name)
             elif o.find("Enemy") is not None and name not in objects and name not in made_objects:
                 monsters.add(oid)
-            elif (((oid in map_objects or all_defined) and oid in defined) or oid in PATHS) and name not in objects and name not in made_objects:
+            elif ((oid in map_objects or all_defined) and oid in defined or oid in PATHS
+                  or cls in DRAWN_ON and o.find("DrawOnGround") is not None) \
+                    and name not in objects and name not in made_objects:
                 # a spawner the map places (Snake Grate): its Elder copy spawns the Elder monsters; or
-                # a way over the lava, which gets a look of its own
+                # what's painted on the floor; or a way over the lava, which gets a look of its own
                 g = copy.deepcopy(o)
                 g.set("id", name)
                 g.set("type", types.get(name, OBJECT_TYPES))
@@ -536,10 +549,12 @@ def build():
     sheet.write()
     types.save()
     # the bosses' own looks, the dungeons' shots, their floors and walls (tools/elder)
-    from elder import looks, monsters, shots, tiles
+    from elder import lab, looks, monsters, shots, tiles
     looks.apply(("ElderObjects.xml",))
     monsters.apply(("ElderObjects.xml",))
     shots.apply(("ElderObjects.xml",))
+    lab.draw()
+    lab.apply()
     tiles.build()
     return len(new_grounds), len(new_objects), len(sheet.sprites)
 
@@ -645,7 +660,7 @@ def place_braziers(j, brazier, walls, lit_grounds, avoid=frozenset()):
     j["data"] = base64.b64encode(zlib.compress(b"".join(struct.pack(">h", i) for i in grid), 9)).decode("ascii")
     return len(placed)
 
-def elder_map(path, dry_braziers=False, braziers=True):
+def elder_map(path, dry_braziers=False, braziers=True, lamp=ELDER_BRAZIER):
     """A .jm map with its grounds, walls and monsters swapped for their Elder versions, and braziers
     lighting its rooms. With dry_braziers none stands in lava or over a void (the Shatters has
     both along its walls)."""
@@ -664,8 +679,8 @@ def elder_map(path, dry_braziers=False, braziers=True):
         return j
     # (nor on the bridges, which open and shut)
     avoid = {gid for gid, g in grounds.items() if g.find("NoWalk") is not None or g.find("MinDamage") is not None
-             or gid.endswith(" Bridge")} if dry_braziers else frozenset()
-    place_braziers(j, ELDER_BRAZIER, walls, lit_grounds(), avoid)
+             or gid.endswith(" Bridge")} if dry_braziers else {gid for gid in grounds if UNLIT.search(gid)}
+    place_braziers(j, lamp, walls, lit_grounds(), avoid)
     return j
 
 
@@ -677,7 +692,7 @@ if __name__ == "__main__":
         if cls not in DUNGEONS:
             sys.exit("Not in DUNGEONS: %s (%s)" % (cls, ", ".join(sorted(DUNGEONS))))
         path = DUNGEONS[cls][0]
-        j = elder_map(path, cls in SCRIPTED_DUNGEONS, cls not in PLAIN_FLOORS)
+        j = elder_map(path, cls in SCRIPTED_DUNGEONS, cls not in PLAIN_FLOORS, LAMPS.get(cls, ELDER_BRAZIER))
         objects, _ = load(xml_files(include_elder=True))
         name = sys.argv[3] if len(sys.argv) == 4 else "Elder " + os.path.basename(LAYOUT_OF.get(path, path))
         out = os.path.join(MAPS, MAPS_DIR, name)

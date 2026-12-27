@@ -407,12 +407,85 @@ def _on_brick(*over, n=1, frames=1, time=None, soft=None):
     return made(brick, NIGHT, _night, *over, soft=soft), n, frames, time
 
 
+# -- the Mad Lab's
+
+LABW = tri("#3c5070", "#0f1628", "#7c98bc")
+_lab = cap(LABW)
+
+
+def _on_lab(*over, n=1, frames=1, time=None, soft=None, colours=LABW):
+    return made(brick, colours, _lab, *over, soft=soft), n, frames, time
+
+
+def vent(s, seed, f):
+    """In one of three, a grille with something breathing behind it."""
+    if seed // 7 % 3 != 1:
+        return
+    s.box(3, 5, 12, 11, c("#5a7894")); s.box(3, 5, 12, 5, c("#9cb8d0")); s.box(4, 11, 12, 11, c("#1a2638")); s.box(12, 6, 12, 11, c("#2c4058"))
+    for y in range(6, 11):
+        s.box(4, y, 11, y, c("#0c1420") if y % 2 else c("#3c5070"))
+    s.box(5, 9, 9, 9, c("#1f5a28"), .8)
+
+
+def rack(s, seed, f):
+    """Dials and a trace on a green screen, in a copper frame."""
+    a, k = c("#8c6a50"), seed // 7
+    s.box(0, 2, 15, 13, mix(a, BLACK, .45)); s.box(0, 2, 15, 2, mix(a, WHITE, .35)); s.box(0, 3, 15, 3, a); s.box(0, 13, 15, 13, mix(a, BLACK, .6))
+    s.box(1, 5, 8, 10, c("#0c1c18")); s.box(1, 5, 8, 5, BLACK)
+    for x in range(1, 9):
+        s.put(x, 8 - (0, 0, 2, -1, 1, 0, 0, 1)[(x + 3 * k) % 8], c("#7cd8a0"), .8)
+    for x, y, q in ((10, 5, "#c8483c"), (12, 5, "#d8a83c"), (14, 5, "#6cb8a8"), (10, 8, "#6cb8a8"), (13, 8, "#8cb0a8"), (10, 11, "#3c5868"), (12, 11, "#3c5868"), (14, 11, "#3c5868")):
+        s.box(x, y, x + (x == 13), y + 1, c(q), .85)
+
+
+def ward(s, seed, f):
+    """A pane into the next room, and what's kept there."""
+    s.box(2, 2, 13, 13, c("#5a7894")); s.box(3, 3, 13, 13, c("#1a2638")); s.box(3, 3, 12, 12, c("#0a1614"))
+    k = seed // 7 % 3
+    for x, y, w, h in ((6, 6, 4, 7), (5, 8, 6, 5)):
+        s.box(x, y, x + w - 1, y + h - 1, c("#1c4028"), .8)
+    if k == 1:
+        s.put(7, 7, c("#c8f060")); s.put(9, 7, c("#c8f060"))
+    for i in range(5):
+        s.put(4 + i, 7 - i if 7 - i > 2 else 3, WHITE, .16)
+
+
+def stripes(s, seed, f):
+    """Amber and black: something behind it that wants room."""
+    s.box(1, 3, 14, 12, c("#1c0e0a"))
+    for y in range(4, 12):
+        for x in range(2, 14):
+            if (x + y) % 8 < 4:
+                s.put(x, y, mix(c("#c8860c"), BLACK, .05 * (y - 4)))
+    s.box(1, 3, 14, 3, mix(c("#7c98bc"), WHITE, .1)); s.box(1, 12, 14, 12, BLACK, .5)
+
+
+def tube(col):
+    """The vats' light through a pipe of glass; it swells and sinks."""
+    col = c(col)
+
+    def put(s, seed, f):
+        p = (1, .55, .2, .55)[f % 4]
+        s.box(0, 7, 15, 10, mix(c("#101828"), col, .3 + .35 * p)); s.box(0, 8, 15, 8, mix(col, WHITE, .1 + .35 * p)); s.box(0, 6, 15, 6, col, .1 + .16 * p); s.box(0, 11, 15, 11, col, .1 + .2 * p)
+        for x in (1, 9):
+            s.box(x, 6, x + 1, 11, c("#5a7894")); s.box(x + 1, 7, x + 1, 11, c("#1a2638"))
+    return put
+
+
+def striplight(s, seed, f):
+    """A cold lamp in its panel."""
+    s.box(1, 2, 14, 13, c("#4c6c88")); s.box(1, 2, 14, 2, c("#84a8c4")); s.box(1, 13, 14, 13, c("#1a2838")); s.box(14, 3, 14, 13, c("#2c4458"))
+    s.box(4, 9, 11, 11, c("#1c2a36")); s.box(5, 9, 10, 10, c("#e4f4e8")); s.box(5, 10, 10, 10, c("#a4d0c4")); s.box(4, 12, 11, 12, c("#a4d0c4"), .3); s.box(4, 8, 11, 8, c("#a4d0c4"), .25)
+
+
 WALLS = {
     "Tomb Wall": (made(brick, SANDS, cap(SANDS, 5, None), runes(("#2c6c8c", "#a83c24", "#3c2814", "#2c7c5c"), *GLYPHS, glow=False)), 12, 1, None),
     "Brown Wall": (made(brick, JADE, _brownm, soft=[hang(GREEN)]), 5, 1, None), "Brown Wall Drawing": (made(brick, JADE, _brown, runes(("#78d8a0", "#e0c048", "#58b48c"), *SERPENTS)), 6, 1, None), "Brown Wall Holes": (made(brick, JADE, _brown, fit.holes, eyes("#d8e048", 3)), 6, 4, .9),
     "Brown Wall Candles Light": (made(brick, JADE, _brown, fit.candles()), 1, 3, None), "Destructible Brown Wall": (made(brick, JADE, _brown, soft=[fissure("#c8f080", "#5c9c3c")]), 1, 1, None),
     "Grey Wall": (made(brick, CRYPT, _greym, niche, soft=[hang(SICK, 4)]), 8, 1, None), "Grey Wall Candle": (made(brick, CRYPT, _grey, fit.candles(fit.GLIMMER)), 1, 3, None), "Grey Wall Crack": (made(brick, CRYPT, _grey, soft=[fissure("#a4ffd8", "#2c9c80", .3)]), 6, 1, None),
     "Red Wall": (made(rock, HELL, cap(HELL, 6, None, embers), soft=[seams("#f49838", "#c8380c", .4)]), 6, 4, .5), "Red Torch Wall": (made(rock, HELL, cap(HELL, 6), fit.torch()), 1, 3, None),
+    "Lab Wall": _on_lab(vent, n=6), "Lab Equipment Wall": _on_lab(rack, n=4), "Lab Window Wall": _on_lab(ward, n=3), "Lab Emergency Wall": _on_lab(stripes), "Lab Wall Blue Glow": _on_lab(tube("#2c84e8"), frames=4), "Lab Wall Green Glow": _on_lab(tube("#4cc43c"), frames=4),
+    "Lab Destructible Wall": (made(rock, tri("#3a5088", "#101a3c", "#80a0d0"), cap(tri("#3a5088", "#101a3c", "#80a0d0")), soft=[fissure("#a8dcff", "#3c74d8", 1)]), 1, 1, None), "Blue Torch Wall": _on_lab(striplight),
     "LH Cult Wall": (made(brick, ALTAR, cap(ALTAR), runes(("#d0203c",), *CULT)), 4, 1, None), "LH Main Wall": (made(brick, MARBLE, cap(MARBLE, 3, GILT), band("#d8a43c", "#2c2c40", "#5cb4f0")), 3, 1, None),
     "Ocean Wall": (made(rock, SEA, cap(SEA), anemones(("#f07868", "#d890e8", "#f0c464"))), 5, 1, None), "Ocean Wall2": (made(rock, SEA, cap(SEA, 4, None, coat(WEED, .4)), soft=[hang(WEED, 5)]), 4, 1, None), "Cave Wall": (made(rock, CAVE, cap(CAVE), soft=[hang(("#5a7048", "#222e1c", "#94a86c"), 4)]), 1, 1, None),
     "Ice Destructible Wall": (made(rock, FROST, cap(tri("#a4d0ec", "#5c94c0", "#f0faff")), rime), 1, 1, None),

@@ -367,5 +367,16 @@
   "Elder shtrs Stone Mage": {"look": ["walk", "chars8x8rEncounters", 98], "alts": {}, "size": 140},
   "Elder shtrs Stone Paladin": {"look": ["walk", "chars8x8rEncounters", 100], "alts": {}, "size": 140},
   "Elder shtrs Titanum": {"look": ["walk", "chars16x16dEncounters2", 73], "alts": {}, "restless": 1, "size": 150},
-  "Elder shtrs Yellow Crystal": {"look": ["walk", "chars8x8dEncounters", 56], "alts": {}, "restless": 1, "size": 150}
+  "Elder shtrs Yellow Crystal": {"look": ["walk", "chars8x8dEncounters", 56], "alts": {}, "restless": 1, "size": 150},
+  "Elder Mini Bot": {"look": ["walk", "chars8x8rEncounters", 38], "alts": {}, "size": 100},
+  "Elder Rampage Cyborg": {"look": ["walk", "chars8x8rEncounters", 39], "alts": {}, "size": 100},
+  "Elder Escaped Experiment": {"look": ["walk", "chars16x16rEncounters", 41], "alts": {}, "restless": 1, "size": 100},
+  "Elder Dr Terrible Mini Bot": {"look": ["walk", "chars8x8rEncounters", 38], "alts": {}, "size": 100},
+  "Elder Dr Terrible Rampage Cyborg": {"look": ["walk", "chars8x8rEncounters", 39], "alts": {}, "size": 100},
+  "Elder Dr Terrible Escaped Experiment": {"look": ["walk", "chars16x16rEncounters", 41], "alts": {}, "restless": 1, "size": 100},
+  "Elder Enforcer Bot 3000": {"look": ["walk", "chars16x16rEncounters", 42], "alts": {}, "size": 150},
+  "Elder Crusher Abomination": {"look": ["walk", "chars16x16rEncounters", 43], "alts": {}, "size": 150},
+  "Elder Green Potion": {"look": ["still", "lofiObj3", 424], "alts": {}, "size": 100},
+  "Elder Monster Cage": {"look": ["still", "lofiObjBig", 87], "alts": {"1": ["still", "lofiObjBig", 87], "2": ["still", "lofiObjBig", 88]}, "size": 100},
+  "Elder Dr Terrible Bubble": {"look": ["still", "lofiObjBig", 84], "alts": {"1": ["still", "lofiObjBig", 85], "2": ["still", "lofiObjBig", 86]}, "size": 125}
 }

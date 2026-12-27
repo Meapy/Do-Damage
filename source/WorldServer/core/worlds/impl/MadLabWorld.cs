@@ -14,12 +14,16 @@ namespace WorldServer.core.worlds.impl
     /// (Shared.terrain.MadLabLayout; its realm/worlds/MadLab.cs, AGPL-3.0, as this repository).
     /// Dr Terrible's death opens a Realm Portal and lets out the Horrific Creation in the room behind
     /// his, past a secret wall that opens once every Tesla Coil in the lab is broken
-    /// (BehaviorDb.Lab.cs, LabFights.cs).
+    /// (BehaviorDb.Lab.cs, LabFights.cs). The Elder Mad Lab is laid out the same way, of the Elder
+    /// lab's grounds, walls and monsters, lit by work lamps.
     /// </summary>
     public sealed class MadLabWorld : World
     {
-        public const string Name = "Mad Lab";
-        public const string Coil = MadLabLayout.Coil, Creation = "Horrific Creation";
+        public const string Name = "Mad Lab", ElderName = "Elder Mad Lab";
+
+        public bool Elder { get; }
+        public string Coil => Own(MadLabLayout.Coil);
+        public string Creation => Own("Horrific Creation");
 
         private MadLabLayout.Summary _layout;
         private int _dx, _dy;
@@ -27,7 +31,11 @@ namespace WorldServer.core.worlds.impl
         public MadLabWorld(GameServer gameServer, int id, WorldResource resource, World parent)
             : base(gameServer, id, resource, parent)
         {
+            Elder = resource.IdName == ElderName;
         }
+
+        // this lab's version of one of its monsters
+        private string Own(string name) => Elder ? "Elder " + name : name;
 
         public bool DrTerribleDead { get; private set; }
         public bool DoorOpen { get; private set; }
@@ -45,6 +53,8 @@ namespace WorldServer.core.worlds.impl
             {
                 var seed = Random.Shared.Next();
                 var grid = MadLabLayout.Generate(seed, out var s);
+                if (Elder)
+                    MadLabLayout.ToElder(GameServer.Resources.GameData, grid);
                 var tiles = RoomLayouts.ToTiles(GameServer.Resources.GameData, grid, out _dx, out _dy);
                 FromWorldMap(new MemoryStream(WorldMapExporter.Export(tiles)));
                 _layout = s;
@@ -55,7 +65,7 @@ namespace WorldServer.core.worlds.impl
             }
             catch (Exception e)
             {
-                WorldServer.utils.StaticLogger.Instance.Error($"Mad Lab layout failed, using the fixed map: {e}");
+                WorldServer.utils.StaticLogger.Instance.Error($"{IdName} layout failed, using the fixed map: {e}");
                 return base.LoadMapFromData(worldResource);
             }
         }

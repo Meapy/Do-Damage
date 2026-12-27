@@ -6,6 +6,7 @@
 // past a secret wall (Blue Torch Walls). MadLabWorld runs it.
 using System;
 using System.Collections.Generic;
+using Shared.resources;
 using Shared.terrain.rooms;
 
 namespace Shared.terrain
@@ -33,7 +34,15 @@ namespace Shared.terrain
 
         private static readonly HashSet<string> Corners = new HashSet<string>(MadLabRooms.Corners);
 
-        public static bool IsVat(string ground) { return ground != null && ground.StartsWith("Lab ") && ground.Contains(" Vat "); }
+        // (the Elder lab's too)
+        public static bool IsVat(string ground) { return ground != null && ground.Contains("Lab ") && ground.Contains(" Vat "); }
+
+        // the lamps that light the Elder lab (tools/make_elder.py's LAMPS names it too)
+        public const string Lamp = "Elder Work Lamp";
+
+        // a layout as the Elder lab's: its Elder grounds, walls and monsters, and work lamps by the
+        // walls, none in a vat
+        public static void ToElder(XmlData data, RoomLayouts.Grid grid) { RoomLayouts.ToElder(data, grid, Lamp, IsVat); }
 
         public static RoomLayouts.Grid Generate(int seed, out Summary summary)
         {

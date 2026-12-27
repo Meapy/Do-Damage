@@ -1166,4 +1166,101 @@
 		<feedPower>200</feedPower>
 		<BagType>7</BagType>
 	</Object>
+	<!-- the Elder Mad Lab: Dr Terrible leads to it half the time as he falls (BehaviorDb.Lab.cs). Its work
+	     lamps (MadLabLayout.Lamp) stand where the other Elder dungeons have braziers. -->
+	<Object type="0x7c19" id="Elder Mad Lab Portal">
+		<DisplayId>Elder Mad Lab</DisplayId>
+		<Class>Portal</Class>
+		<IntergamePortal/>
+		<DungeonName>Elder Mad Lab</DungeonName>
+		<Texture>
+			<File>elderLab8x8</File>
+			<Index>0x00</Index>
+		</Texture>
+		<Animation prob="1" period="1">
+			<Frame time="0.25">
+				<Texture>
+					<File>elderLab8x8</File>
+					<Index>0x01</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.25">
+				<Texture>
+					<File>elderLab8x8</File>
+					<Index>0x00</Index>
+				</Texture>
+			</Frame>
+		</Animation>
+		<Effect color="0x5CFF4A">Vortex</Effect>
+	</Object>
+	<Object type="0x7c1a" id="Elder Lab Key">
+		<Class>Equipment</Class>
+		<Item/>
+		<Texture>
+			<File>elderLab8x8</File>
+			<Index>0x02</Index>
+		</Texture>
+		<SlotType>10</SlotType>
+		<Description>A key of black steel, still warm, which opens a portal to the Elder Mad Lab. The experiments never stopped down there. They only stopped being written down.</Description>
+		<Sound>use_key</Sound>
+		<Consumable/>
+		<Activate id="Elder Mad Lab Portal">CreatePortal</Activate>
+		<feedPower>200</feedPower>
+		<BagType>7</BagType>
+	</Object>
+	<Object type="0x7c1b" id="Elder Work Lamp">
+		<Class>GameObject</Class>
+		<Texture>
+			<File>elderLab16x16</File>
+			<Index>0x02</Index>
+		</Texture>
+		<Animation prob="1.0" period="0.0">
+			<Frame time="0.3">
+				<Texture>
+					<File>elderLab16x16</File>
+					<Index>0x02</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.3">
+				<Texture>
+					<File>elderLab16x16</File>
+					<Index>0x03</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.3">
+				<Texture>
+					<File>elderLab16x16</File>
+					<Index>0x02</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.3">
+				<Texture>
+					<File>elderLab16x16</File>
+					<Index>0x04</Index>
+				</Texture>
+			</Frame>
+		</Animation>
+		<Size>100</Size>
+		<Static/>
+		<ShadowSize>70</ShadowSize>
+	</Object>
+	<!-- the Mechanic's Terrible Coil (Resurrection.xml, Player.Turrets.cs; tools/elder/lab.py draws it) -->
+	<Object type="0x7c1c" id="Terrible Coil Turret">
+		<Class>Character</Class>
+		<DisplayId>Terrible Coil</DisplayId>
+		<Texture>
+			<File>elderLab16x16</File>
+			<Index>0x0a</Index>
+		</Texture>
+		<Size>80</Size>
+		<TurretHead>0x0b</TurretHead>
+		<Projectile id="0">
+			<ObjectId>Mechanic Lightning</ObjectId>
+			<Speed>160</Speed>
+			<Damage>150</Damage>
+			<LifetimeMS>680</LifetimeMS>
+			<MultiHit/>
+		</Projectile>
+		<NoMiniMap/>
+	</Object>
 </Objects>

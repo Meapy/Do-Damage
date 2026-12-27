@@ -62,6 +62,8 @@ namespace Tests
             { "Elder Arena Grave Caretaker", "Potion of Max Wisdom" },
             { "Elder Ghost of Skuld", "Potion of Max Vitality" },
             { "Elder ic Esben the Unwilling", "Potion of Max Mana" },
+            { "Elder Dr Terrible", "Potion of Max Wisdom" },
+            { "Elder Horrific Creation", "Potion of Max Wisdom" },
             { "Elder Kaldrun, the Rime Warden", "Potion of Max Life" },
             { "Elder Ysolde, the Aurora Oracle", "Potion of Max Life" },
             { "Elder Hrimgar, the Frost Reaver", "Potion of Max Life" },
@@ -93,6 +95,8 @@ namespace Tests
             { "Elder Arena Grave Caretaker", "Elder Cemetery Key", 0.01 },
             { "Elder Ghost of Skuld", "Elder Cemetery Key", 0.02 },
             { "Elder ic Esben the Unwilling", "Elder Ice Cave Key", 0.01 },
+            { "Elder Dr Terrible", "Elder Lab Key", 0.01 },
+            { "Elder Horrific Creation", "Elder Lab Key", 0.01 },
             { "Elder Kaldrun, the Rime Warden", "Elder Ice Tomb Key", 0.01 },
         };
 
@@ -475,6 +479,54 @@ namespace Tests
                     return (T)Convert.ChangeType(f.GetValue(o), typeof(T));
             }
             throw new MissingFieldException(o.GetType().Name, name);
+        }
+
+        // The Elder Mad Lab: the way in, every one of the lab's monsters and hidden helpers in its Elder
+        // copy with a behaviour, and the Tesla Coils no tougher (some ninety of them hold a door shut).
+        [Fact]
+        public void TheElderMadLabIsWhole()
+        {
+            var a = Data.Value;
+            var data = a.Data;
+            Assert.Equal("Elder Mad Lab", data.Portals.Values.Single(p => p.IdName == "Elder Mad Lab Portal").DungeonName);
+            Assert.Contains(data.AllWorlds, w => w.IdName == "Elder Mad Lab");
+            Assert.Contains(data.Items.Values.Single(i => i.ObjectId == "Elder Lab Key").ActivateEffects, e => e.Id == "Elder Mad Lab Portal");
+            foreach (var (id, chance) in new[] { ("Dr Terrible", 0.5f), ("Elder Dr Terrible", 0f) })
+            {
+                var drop = All(a.States[data.IdToObjectType[id]]).SelectMany(s => s.Behaviors)
+                    .Single(b => b.GetType().Name == "DropPortalOnDeath" && Field<ushort>(b, "_target") == data.IdToObjectType["Elder Mad Lab Portal"]);
+                Assert.Equal(chance, Field<float>(drop, "_probability"));
+            }
+            foreach (var id in new[] { "Dr Terrible", "Horrific Creation", "Tesla Coil", "Hexxer", "DeHexxer", "Red Gas Spawner UL", "Red Gas Spawner UR",
+                "Red Gas Spawner LL", "Red Gas Spawner LR", "Monster Cage", "Dr Terrible Bubble", "Green Potion", "Turret Attack", "Mini Bot",
+                "Dr Terrible Mini Bot", "Rampage Cyborg", "Dr Terrible Rampage Cyborg", "Escaped Experiment", "Dr Terrible Escaped Experiment",
+                "Enforcer Bot 3000", "Crusher Abomination" })
+            {
+                Assert.True(data.IdToObjectType.TryGetValue("Elder " + id, out var elder), $"{id} has no Elder version");
+                Assert.True(a.Defined.Contains(elder), $"Elder {id} has no behaviour");
+            }
+            // the Meltdown is the Elder Dr Terrible's alone, and floods with grounds the game has
+            Assert.Contains(All(a.States[data.IdToObjectType["Elder Dr Terrible"]]), s => s.Name == "meltdown" && s.Behaviors.Any(b => b.GetType().Name == "GasFlood"));
+            Assert.DoesNotContain(All(a.States[data.IdToObjectType["Dr Terrible"]]), s => s.Name == "meltdown");
+            Assert.True(data.Tiles[data.IdToTileType["Lab Gas Flood"]].Damaging);
+            Assert.False(data.Tiles[data.IdToTileType["Lab Gas Warning"]].Damaging);
+            Assert.Contains("Elder Mad Lab", Shared.FameStats.ElderConquerorDungeons);
+            // both can be raised, for an item of their own the Elder bosses don't drop
+            foreach (var (boss, item, slot, power) in new[] { ("Elder Dr Terrible", "The Terrible Coil", 32, "LiveWire"),
+                ("Elder Horrific Creation", "Hands of the Horrific Creation", 200, "Overcharged") })
+            {
+                var it = data.Items.Values.Single(i => i.ObjectId == item);
+                Assert.Equal((slot, power, 6), (it.SlotType, it.RelicPower, it.BagType));
+                Assert.Contains(a.Loot["Empowered " + boss], d => d.Item == item && d.Probabilty >= 0.015);
+                Assert.DoesNotContain(a.Loot[boss], d => d.Item == item);
+                Assert.Contains(boss, WorldServer.core.resurrection.EmpoweredSignatures.Bosses);
+            }
+            var coil = data.Items.Values.Single(i => i.ObjectId == "The Terrible Coil").ActivateEffects.Single();
+            Assert.Equal("Terrible Coil Turret", coil.ObjectId);
+            Assert.True(data.IdToObjectType.ContainsKey(coil.ObjectId));
+            Assert.Equal("Elder Mad Lab", Shared.FameStats.TrackedDungeons[56]);
+            Assert.Equal(data.ObjectDescs[data.IdToObjectType["Tesla Coil"]].MaxHP, data.ObjectDescs[data.IdToObjectType["Elder Tesla Coil"]].MaxHP);
+            Assert.Equal(2 * data.ObjectDescs[data.IdToObjectType["Dr Terrible"]].MaxHP, data.ObjectDescs[data.IdToObjectType["Elder Dr Terrible"]].MaxHP);
         }
 
         // The Elder Lost Halls is laid out anew each visit, as the regular one: every layout builds

@@ -625,8 +625,16 @@ ICE = {
     "Crystal Shard": ("Ice Crystal", _(shard, FROST, SKY, 6)), "Ghost Boss Slash": ("Frostbitten Cut", _(slash, FROST, "#ffffff", BLUE)), "Ice Sonic Bat Spinner": ("Screech of Ice", _(spiral, FROST, WHITE), WHEEL), "Paralyze Bullet": ("Frozen Stiff", _(page, YELLOW, lambda g, x, y, f: g.part(g.ell(x, y, 6), FROST, "round", bias=.6))), "Stinger": ("Ice Stinger", _(lance, FROST, TEAL, 4.6)),
     "Yeti Boulder": ("Frozen Boulder", _(boulder, FROST, None, BLUE), SLOW), "Yeti Snowball": ("Snowball", _(orb, WHITE, SKY, 10.4, 18, None, 9, 3)), "pD Maw Shot 3": ("Cold Maw", _(claw, FROST)),
 }
+LAB = {
+    "Blade": ("Surgeon's Scalpel", _(dagger, STEEL, STEEL, IRON)), "Red Gas": ("Crimson Fumes", _(cloud, MAGENTA), WHEEL), "Green Gas": ("Acrid Fumes", _(cloud, TOXIC), WHEEL),
+    "Science Fire Ball": ("Unstable Reaction", _(fireball, FIRE, ORANGE, 9)), "Purple Energy Shot": ("Magenta Pulse", _(bolt, MAGENTA, MAGENTA, 5.6)), "Yellow Energy Shot": ("Overload Pulse", _(bolt, TOXIC, YELLOW, 5.6)),
+    "Directed Explosion": ("Shaped Charge", _(slash, SKY, "#ffffff", BLUE)), "Robot Attack": ("Acid Needle", _(shard, JADE, TOXIC, 4.8, 4, False)), "Lightning Spiral": ("Coil Storm", _(spiral, YELLOW, WHITE), WHEEL),
+    "Lightning Blast": ("Coil Arc", _(lightning, YELLOW)), "Shockwave Blast": ("Shock Front", _(wave, FOAM)), "Green Star": ("Turret Cog", _(spinner, JADE, STEEL, 6), WHEEL),
+    "H Creation Wave": ("Mutant Howl", _(wave, TOXIC, 3, (YELLOW, TOXIC, TOXIC))), "White Ball": ("White Cell", _(orb, WHITE, GHOST, 10)), "H Creation Energy": ("Vat Heart", _(orb, TOXIC, LEAF, 10.4, 19, None, 11, 3)),
+    "H Creation Shockwave": ("Rending Arc", _(slash, YELLOW, "#ffffff", TOXIC)), "H Creation Blast": ("Vat Comet", _(fireball, TOXIC, LEAF, 9.4)),
+}
 THEMES = {"pirate": PIRATE, "spider": SPIDER, "jungle": JUNGLE, "snake": SNAKE, "undead": UNDEAD, "sprite": SPRITE, "abyss": ABYSS, "manor": MANOR, "beach": BEACH, "locker": LOCKER,
-          "trench": TRENCH, "tomb": TOMB, "dragon": DRAGON, "shatters": SHATTERS, "halls": HALLS, "cult": CULT, "void": VOIDS, "cemetery": CEMETERY, "ice": ICE}
+          "trench": TRENCH, "tomb": TOMB, "dragon": DRAGON, "shatters": SHATTERS, "halls": HALLS, "cult": CULT, "void": VOIDS, "cemetery": CEMETERY, "ice": ICE, "lab": LAB}
 
 GRAVE = ramp("#0c0418", "#2c1450", "#5c30a0", "#9c68e4", "#d8b8ff", "#ffffff")
 

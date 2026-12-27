@@ -31,6 +31,10 @@ dotnet test source\Tests                                                        
   `git diff --ignore-cr-at-eol` shows nothing, then restore the files it touched (it writes LF,
   so git lists them changed). `build_resurrection.py` doesn't reproduce `Resurrection.xml` (hand
   edits since, and it moves type codes in `resurrection.json`): patch the XML in place.
+  `build_resurrection.py --new` is safe: it only adds bosses, shots and items that aren't there yet.
+- **Dying is no state change:** `OnStateExit` doesn't run when a monster dies, so a behaviour that
+  paints the floor (`CrucibleFloor`) leaves it painted, hurting ground and all, unless it overrides
+  `OnDeath` too (`GasFlood`). No test shows it: kill the boss mid-phase in a run and look at the floor.
 - **Slow tests:** an `Assert.True(cond, $"...")` message is built every time, even when the check
   passes (a map drawing in one made a 40-seed test take minutes a seed). Build such messages only
   on failure: `if (!cond) Assert.Fail(...)`.

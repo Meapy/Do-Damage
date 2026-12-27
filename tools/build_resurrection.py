@@ -128,6 +128,11 @@ SIGNATURE_SHOTS = {
                                         ("Elder Frozen Soul", 34, 1.0, 150, 4200, [("Darkness", 1.5)])],
     "Elder Hrimgar, the Frost Reaver": [("Elder Frost Fang", 85, 0.7, 130, 1300, []),
                                         ("Elder Hailstone", 45, 1.0, 150, 3200, [("Bleeding", 2)])],
+    # the Elder Mad Lab's two: the doctor's fumes, and what the vats left in his creation
+    "Elder Dr Terrible": [("Green Gas", 32, 0.9, 90, 2800, [("Sick", 1.5)]),
+                          ("Red Gas", 45, 1.0, 100, 3200, [])],
+    "Elder Horrific Creation": [("H Creation Energy", 50, 0.9, 170, 2400, []),
+                                ("H Creation Blast", 80, 0.8, 170, 1500, [("Slowed", 1)])],
 }
 RELIC_CHANCE = 0.05         # each player past RELIC_THRESHOLD of the damage, per boss
 RELIC_THRESHOLD = 0.02
@@ -167,6 +172,8 @@ BOSSES = [
     ("Elder Kaldrun, the Rime Warden", "Elder Ice Tomb"),
     ("Elder Ysolde, the Aurora Oracle", "Elder Ice Tomb"),
     ("Elder Hrimgar, the Frost Reaver", "Elder Ice Tomb"),
+    ("Elder Dr Terrible", "Elder Mad Lab"),
+    ("Elder Horrific Creation", "Elder Mad Lab"),
 ]
 # bosses drawn for being raised too: their sheet -> the raised one, and how many rows earlier
 RAISED_SHEETS = {"elderIceTombChars80x80": ("elderIceTombRaised80x80", 3)}
@@ -384,6 +391,13 @@ LATE_UTS = [
     ("Elder Hrimgar, the Frost Reaver", "Lute of the Great Hunt", "Nether Lute", 1.15, {"spd": 4}, None,
      ((28, 46, 96), (168, 200, 232), (255, 96, 116)),
      "Hrimgar's hounds were raised on this tune. They still come when it ends, and they still know who to go for."),
+    # the Elder Mad Lab's two: a Mechanic's turret and a Monk's fists
+    ("Elder Dr Terrible", "The Terrible Coil", "Skystorm Turret", 1.1, {"att": 4}, None,
+     ((12, 20, 40), (60, 120, 170), (200, 240, 255)),
+     "The one invention of his that ever worked twice. Build another, and the two will find each other."),
+    ("Elder Horrific Creation", "Hands of the Horrific Creation", "Fists of the Eternal Master", 1.1, {"hp": 60}, None,
+     ((60, 24, 44), (208, 112, 140), (190, 240, 255)),
+     "Sewn on by lamplight, and never quite the same size. They remember the coil that woke them."),
 ]
 ALSO_ELDER = {"Scroll of the Unwilling"}   # also dropped by the Elder boss
 UTS_EMPOWERED = UTS + LATE_UTS
@@ -403,6 +417,7 @@ TRAILS = {
     "Twilight Cataclysm": "0xC070FF",
     "Bow of the Event Horizon": "0x8040FF",
     "Star of the Rime Warden": "0x9FE8FF",
+    "Hands of the Horrific Creation": "0x7FD4FF",
 }
 
 # items drawn from another item's sprite than their base's: the Bride's halo is a wreath of
@@ -450,6 +465,8 @@ ACTIVATE_ATTRS = {
     "Scroll of the Unwilling": {"objectId": "Unwilling Shade", "allyDamage": "100", "allyShots": "5", "allyMs": "900"},
     # its own look (Player.QuillColors, glyph.rs), and less of the glyphs' own damage for its rays'
     "Quill of the Stolen Dawn": {"look": "13", "impactDamage": "500"},
+    # its own turret (CustomObjects.xml)
+    "The Terrible Coil": {"objectId": "Terrible Coil Turret"},
 }
 
 # each item's power (Player.RelicPowers.cs): its id, and its rows for the tooltip, each led by its
@@ -495,6 +512,8 @@ POWERS = {
     "Quill of the Stolen Dawn": ("StolenLight", [("On Hit", "Stolen Light \u00b7 10 at most", "Each enemy a glyph strikes gives up some of its light."),
                                                  ("On Use", "Stolen Light \u00b7 with the Grand Glyph", "Looses all of it at the enemies within 8 tiles: a ray of dawn for each, 160 damage, ignoring Defense.")]),
     "Lute of the Great Hunt": ("GreatHunt", [("On Use", "The Great Hunt \u00b7 with the Finale", "Marks the enemy within 9 tiles with the most health as the quarry for 5s: Exposed, and twice a second a hound of frost bites it for 110, ignoring Defense.")]),
+    "The Terrible Coil": ("LiveWire", [("Passive", "Live Wire \u00b7 turrets within 9 tiles of each other", "A current runs between every two of your coils: twice a second it burns the enemies on it for 160, ignoring Defense.")]),
+    "Hands of the Horrific Creation": ("Overcharged", [("On Ability Use", "Overcharged \u00b7 a strike with all five Chi", "For 5s each punch that lands leaps on to 2 more enemies within 4 tiles for 35% of its damage, ignoring Defense; with nobody else near, it strikes the same enemy again.")]),
 }
 # drops of one season only (a SeasonalThreshold), which the second roll leaves out
 SEASONAL = {"Ice Crown"}
@@ -857,7 +876,9 @@ def build(objects, types):
         for e in emp.findall("Effect"):
             emp.remove(e)
         souls(emp, 10, 0.4 * size / 100, 1.2 * size / 100 + 0.5, 0.05, 0.6, 1.8, size=5, z=0.3)
-        for t in ("StasisImmune", "ParalyzeImmune", "StunImmune", "DazedImmune"):
+        # a raised boss is a quest (the arrow, its health at the top of the screen), even the Horrific
+        # Creation, whose Elder isn't one: the lab is cleared when Dr Terrible falls
+        for t in ("Quest", "StasisImmune", "ParalyzeImmune", "StunImmune", "DazedImmune"):
             if emp.find(t) is None:
                 el(emp, t)
         dmg = soul_damage(boss)
@@ -1108,6 +1129,7 @@ SHOTS = {
     "Bulwark of Bes": ("Ankh of Bes", _ANKH, {"Rotation": "150"}),
     "Twilight Cataclysm": ("Twilight Bolt", _twilight, {}),
     "Bow of the Event Horizon": ("Event Horizon Arrow", _event_horizon, {}),
+    "Hands of the Horrific Creation": ("Overcharged Fist", _crescent(0xF0FCFF, 0x7FD4FF, 0xC05878), {}),
 }
 
 
@@ -1179,11 +1201,47 @@ def apply_shots(types):
     types.save()
 
 
+def add_new(xml, cfg, s8, s16):
+    """Puts the objects, sprites and bosses the files don't have yet into them, and leaves the rest as it is
+    (items there were tuned by hand since a full run)."""
+    fresh = {m.group(1): m.group(0) for m in re.finditer(r'\t<Object type="\w+" id="([^"]+)".*?\n\t</Object>\n', xml, re.S)}
+    added = []
+    for path in OUTPUTS:
+        with open(path, encoding="utf-8", newline="") as f:
+            text = f.read()
+        added = [i for i in fresh if ' id="%s"' % i not in text]
+        end = text.rindex("</Objects>")
+        text = text[:end] + "".join(fresh[i] for i in added).replace("\n", "\r\n") + text[end:]
+        with open(path, "w", encoding="utf-8", newline="") as f:
+            f.write(text)
+    # the cells the sheets have already stay as they are
+    for path, new in ((SHEET8, s8), (SHEET16, s16)):
+        old = Image.open(path).convert("RGBA")
+        size = new.height
+        out = Image.new("RGBA", (max(old.width, new.width), size), (0, 0, 0, 0))
+        out.paste(new, (0, 0))
+        for x in range(0, old.width, size):
+            cell = old.crop((x, 0, x + size, size))
+            if cell.getbbox():
+                out.paste(cell, (x, 0))
+        out.save(path)
+    with open(CONFIG, encoding="utf-8") as f:
+        now = json.load(f)
+    had = {b["boss"] for b in now["bosses"]}
+    now["bosses"] += [b for b in cfg["bosses"] if b["boss"] not in had]
+    with open(CONFIG, "w", encoding="utf-8", newline="\n") as f:
+        json.dump(now, f, indent=1)
+        f.write("\n")
+    return added
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--sounds", action="store_true", help="also write the ritual's sounds (needs ffmpeg)")
     ap.add_argument("--preview", help="write the sprites, eight times larger, here")
     ap.add_argument("--shots", action="store_true", help="only (re)write the weapons' shots (SHOTS) into the files as they are")
+    ap.add_argument("--new", action="store_true", help="only add what the files don't have yet (a new boss, its remains and its item); "
+                                                       "then run tools/elder/looks.py and shots.py")
     args = ap.parse_args()
 
     types = Types()
@@ -1193,6 +1251,11 @@ def main():
         return
     xml, cfg, ut_cells, ut_big = build(load_objects(), types)
     s8, s16 = sheet(SPRITES8, 8, ut_cells), sheet(SPRITES16, 16, ut_big)
+    if args.new:
+        print("added: " + (", ".join(add_new(xml, cfg, s8, s16)) or "nothing"))
+        types.save()
+        apply_shots(types)
+        return
     s8.save(SHEET8)
     s16.save(SHEET16)
     if args.preview:

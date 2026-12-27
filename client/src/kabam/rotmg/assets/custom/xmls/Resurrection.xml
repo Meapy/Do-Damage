@@ -6948,4 +6948,331 @@
 			<ConditionEffect duration="2">Bleeding</ConditionEffect>
 		</Projectile>
 	</Object>
+	<Object type="0x8C74" id="The Terrible Coil">
+		<Class>Equipment</Class>
+		<Item />
+		<Texture>
+			<File>resurrection16x16</File>
+			<Index>6</Index>
+		</Texture>
+		<SlotType>32</SlotType>
+		<Sound>spell/light_heal</Sound>
+		<Usable />
+		<Activate objectId="Terrible Coil Turret" duration="21" range="8" amount="3" totalDamage="1210" radius="3.5" allyDamage="150" allyShots="2" allyMs="600" hp="1000">BuildTower</Activate>
+		<MpCost>110</MpCost>
+		<Cooldown>1</Cooldown>
+		<Cooldown>1</Cooldown>
+		<Cooldown>1</Cooldown>
+		<OldSound>use_potion</OldSound>
+		<ActivateOnEquip stat="0" amount="66">IncrementStat</ActivateOnEquip>
+		<ActivateOnEquip stat="3" amount="66">IncrementStat</ActivateOnEquip>
+		<ActivateOnEquip stat="28" amount="6">IncrementStat</ActivateOnEquip>
+		<ActivateOnEquip stat="21" amount="2">IncrementStat</ActivateOnEquip>
+		<ActivateOnEquip stat="26" amount="4">IncrementStat</ActivateOnEquip>
+		<ActivateOnEquip stat="27" amount="4">IncrementStat</ActivateOnEquip>
+		<ActivateOnEquip stat="20" amount="4">IncrementStat</ActivateOnEquip>
+		<RelicPower>LiveWire</RelicPower>
+		<ExtraTooltipData>
+			<EffectInfo name="Drop location" description="the Empowered Dr Terrible" />
+			<EffectInfo name="Passive" when="Live Wire · turrets within 9 tiles of each other" description="A current runs between every two of your coils: twice a second it burns the enemies on it for 160, ignoring Defense." />
+		</ExtraTooltipData>
+		<Description>The one invention of his that ever worked twice. Build another, and the two will find each other.</Description>
+		<BagType>6</BagType>
+		<FameBonus>7</FameBonus>
+		<feedPower>1200</feedPower>
+		<Soulbound />
+	</Object>
+	<Object type="0x8C7A" id="Overcharged Fist">
+		<Class>Projectile</Class>
+		<Texture>
+			<File>resurrection8x8</File>
+			<Index>74</Index>
+		</Texture>
+		<AngleCorrection>1</AngleCorrection>
+	</Object>
+	<Object type="0x8C75" id="Hands of the Horrific Creation">
+		<Class>Equipment</Class>
+		<Item />
+		<Texture>
+			<File>resurrection8x8</File>
+			<Index>42</Index>
+		</Texture>
+		<SlotType>200</SlotType>
+		<RateOfFire>1</RateOfFire>
+		<Sound>weapon/fire_dagger</Sound>
+		<Projectile>
+			<ObjectId>Overcharged Fist</ObjectId>
+			<Speed>125</Speed>
+			<MinDamage>183</MinDamage>
+			<MaxDamage>262</MaxDamage>
+			<LifetimeMS>400</LifetimeMS>
+			<MultiHit />
+			<ParticleTrail>0x7FD4FF</ParticleTrail>
+		</Projectile>
+		<OldSound>daggerSwing</OldSound>
+		<ActivateOnEquip stat="20" amount="9">IncrementStat</ActivateOnEquip>
+		<ActivateOnEquip stat="22" amount="7">IncrementStat</ActivateOnEquip>
+		<ActivateOnEquip stat="0" amount="60">IncrementStat</ActivateOnEquip>
+		<RelicPower>Overcharged</RelicPower>
+		<ExtraTooltipData>
+			<EffectInfo name="Drop location" description="the Empowered Horrific Creation" />
+			<EffectInfo name="On Ability Use" when="Overcharged · a strike with all five Chi" description="For 5s each punch that lands leaps on to 2 more enemies within 4 tiles for 35% of its damage, ignoring Defense; with nobody else near, it strikes the same enemy again." />
+		</ExtraTooltipData>
+		<Description>Sewn on by lamplight, and never quite the same size. They remember the coil that woke them.</Description>
+		<BagType>6</BagType>
+		<FameBonus>7</FameBonus>
+		<feedPower>1200</feedPower>
+		<Soulbound />
+	</Object>
+	<Object type="0x8C76" id="Elder Dr Terrible Remains">
+		<DisplayId>Remains of Dr Terrible</DisplayId>
+		<Class>GameObject</Class>
+		<AnimatedTexture><File>elderBosses48x48</File><Index>0x3a</Index></AnimatedTexture>
+		<Detail>1.786</Detail>
+		<Size>150</Size>
+		<Corpse />
+		<NoMiniMap />
+		<ShadowSize>0</ShadowSize>
+		<Sound id="0">monster/necromantic_chant</Sound>
+		<Sound id="1">monster/necromantic_blast</Sound>
+		<Effect color="0x7DFFCF" color2="0x148C5E" rate="12" minRadius="0.75" maxRadius="3.0" speed="0.035" rise="0.35" life="2.6" lifeVariance="0.65" size="5" zOffset="0.15">Souls</Effect>
+	</Object>
+	<Object type="0x8C77" id="Empowered Elder Dr Terrible">
+		<Enemy />
+		<Class>Character</Class>
+		<Group>Mad Lab</Group>
+		<AnimatedTexture><File>raisedBosses48x48</File><Index>0x3a</Index></AnimatedTexture>
+		<Detail>1.786</Detail>
+		<God />
+		<Quest />
+		<NoArticle />
+		<AltTexture id="1">
+			<Texture><File>invisible</File><Index>0</Index></Texture>
+		</AltTexture>
+		<HitSound>monster/dark_elves_hit</HitSound>
+		<DeathSound>monster/dark_elves_death</DeathSound>
+		<Size>180</Size>
+		<ShadowSize>50</ShadowSize>
+		<MaxHitPoints>50000</MaxHitPoints>
+		<Defense>30</Defense>
+		<XpMult>0.7</XpMult>
+		<StasisImmune />
+		<Projectile id="0">
+			<ObjectId>Raised Shot: Surgeon's Scalpel</ObjectId>
+			<Damage>195</Damage>
+			<Speed>50</Speed>
+			<Size>100</Size>
+			<LifetimeMS>1000</LifetimeMS>
+		</Projectile>
+		<DisplayId>Empowered Dr Terrible</DisplayId>
+		<XpBonus>2</XpBonus>
+		<Effect color="0x7DFFCF" color2="0x148C5E" rate="10" minRadius="0.6" maxRadius="2.3" speed="0.05" rise="0.6" life="1.8" lifeVariance="0.45" size="5" zOffset="0.3">Souls</Effect>
+		<ParalyzeImmune />
+		<StunImmune />
+		<DazedImmune />
+		<Projectile id="90">
+			<ObjectId>Necromantic Soul Bolt</ObjectId>
+			<Speed>55</Speed>
+			<Damage>175</Damage>
+			<Size>80</Size>
+			<LifetimeMS>2600</LifetimeMS>
+			<ConditionEffect duration="1">Quiet</ConditionEffect>
+			<MultiHit />
+		</Projectile>
+		<Projectile id="91">
+			<ObjectId>Necromantic Soul Bolt</ObjectId>
+			<Speed>90</Speed>
+			<Damage>122</Damage>
+			<Size>65</Size>
+			<LifetimeMS>1600</LifetimeMS>
+			<ConditionEffect duration="2">Slowed</ConditionEffect>
+			<ConditionEffect duration="1">Quiet</ConditionEffect>
+		</Projectile>
+		<Projectile id="92">
+			<ObjectId>Necromantic Soul Bolt</ObjectId>
+			<Speed>28</Speed>
+			<Damage>228</Damage>
+			<Size>140</Size>
+			<LifetimeMS>4200</LifetimeMS>
+			<ConditionEffect duration="1">Quiet</ConditionEffect>
+			<MultiHit />
+		</Projectile>
+		<Projectile id="93">
+			<ObjectId>Necromantic Soul Bolt</ObjectId>
+			<Speed>110</Speed>
+			<Damage>105</Damage>
+			<Size>60</Size>
+			<LifetimeMS>1200</LifetimeMS>
+			<ConditionEffect duration="1">Quiet</ConditionEffect>
+		</Projectile>
+		<Projectile id="100">
+			<ObjectId>Raised Shot: Acrid Fumes</ObjectId>
+			<Speed>32</Speed>
+			<Damage>158</Damage>
+			<Size>90</Size>
+			<LifetimeMS>2800</LifetimeMS>
+			<ConditionEffect duration="1.5">Sick</ConditionEffect>
+		</Projectile>
+		<Projectile id="101">
+			<ObjectId>Raised Shot: Crimson Fumes</ObjectId>
+			<Speed>45</Speed>
+			<Damage>175</Damage>
+			<Size>100</Size>
+			<LifetimeMS>3200</LifetimeMS>
+		</Projectile>
+	</Object>
+	<Object type="0x8C78" id="Elder Horrific Creation Remains">
+		<DisplayId>Remains of Horrific Creation</DisplayId>
+		<Class>GameObject</Class>
+		<AnimatedTexture><File>elderBosses48x48</File><Index>0x3b</Index></AnimatedTexture>
+		<Detail>1.786</Detail>
+		<Size>200</Size>
+		<Corpse />
+		<NoMiniMap />
+		<ShadowSize>0</ShadowSize>
+		<Sound id="0">monster/necromantic_chant</Sound>
+		<Sound id="1">monster/necromantic_blast</Sound>
+		<Effect color="0x7DFFCF" color2="0x148C5E" rate="12" minRadius="1.0" maxRadius="3.8000000000000003" speed="0.035" rise="0.35" life="2.6" lifeVariance="0.65" size="5" zOffset="0.15">Souls</Effect>
+	</Object>
+	<Object type="0x8C79" id="Empowered Elder Horrific Creation">
+		<Enemy />
+		<Class>Character</Class>
+		<Group>Mad Lab</Group>
+		<God />
+		<AnimatedTexture><File>raisedBosses48x48</File><Index>0x3b</Index></AnimatedTexture>
+		<Detail>1.786</Detail>
+		<AltTexture id="1">
+			<AnimatedTexture><File>raisedBosses48x48</File><Index>0x3c</Index></AnimatedTexture>
+		</AltTexture>
+		<AltTexture id="2">
+			<AnimatedTexture><File>raisedBosses48x48</File><Index>0x3d</Index></AnimatedTexture>
+		</AltTexture>
+		<AltTexture id="3">
+			<AnimatedTexture><File>raisedBosses48x48</File><Index>0x3e</Index></AnimatedTexture>
+		</AltTexture>
+		<AltTexture id="4">
+			<AnimatedTexture><File>raisedBosses48x48</File><Index>0x3f</Index></AnimatedTexture>
+		</AltTexture>
+		<AltTexture id="5">
+			<AnimatedTexture><File>raisedBosses48x48</File><Index>0x40</Index></AnimatedTexture>
+		</AltTexture>
+		<AltTexture id="6">
+			<AnimatedTexture><File>raisedBosses48x48</File><Index>0x41</Index></AnimatedTexture>
+		</AltTexture>
+		<AltTexture id="7">
+			<AnimatedTexture><File>raisedBosses48x48</File><Index>0x42</Index></AnimatedTexture>
+		</AltTexture>
+		<AltTexture id="8">
+			<AnimatedTexture><File>raisedBosses48x48</File><Index>0x43</Index></AnimatedTexture>
+		</AltTexture>
+		<HitSound>monster/demons_hit</HitSound>
+		<DeathSound>monster/demons_death</DeathSound>
+		<Size>240</Size>
+		<ShadowSize>50</ShadowSize>
+		<MaxHitPoints>70000</MaxHitPoints>
+		<Defense>35</Defense>
+		<XpMult>0.8</XpMult>
+		<Quest />
+		<StasisImmune />
+		<Projectile id="1">
+			<ObjectId>Raised Shot: Mutant Howl</ObjectId>
+			<Speed>75</Speed>
+			<Damage>195</Damage>
+			<LifetimeMS>1500</LifetimeMS>
+			<Size>160</Size>
+		</Projectile>
+		<Projectile id="2">
+			<ObjectId>Raised Shot: White Cell</ObjectId>
+			<Speed>50</Speed>
+			<Damage>130</Damage>
+			<LifetimeMS>20000</LifetimeMS>
+			<Size>200</Size>
+		</Projectile>
+		<Projectile id="3">
+			<ObjectId>Invisible</ObjectId>
+			<Size>0</Size>
+			<Speed>100</Speed>
+			<Damage>0</Damage>
+			<LifetimeMS>1000</LifetimeMS>
+			<ConditionEffect duration="2">Slowed</ConditionEffect>
+		</Projectile>
+		<Projectile id="4">
+			<ObjectId>Raised Shot: Vat Heart</ObjectId>
+			<Size>280</Size>
+			<Speed>55</Speed>
+			<Damage>260</Damage>
+			<LifetimeMS>3000</LifetimeMS>
+		</Projectile>
+		<Projectile id="5">
+			<ObjectId>Raised Shot: Rending Arc</ObjectId>
+			<Size>180</Size>
+			<Speed>50</Speed>
+			<Damage>110</Damage>
+			<LifetimeMS>400</LifetimeMS>
+			<ConditionEffect duration="3.5">Slowed</ConditionEffect>
+		</Projectile>
+		<Projectile id="6">
+			<ObjectId>Raised Shot: Vat Comet</ObjectId>
+			<Size>280</Size>
+			<Speed>85</Speed>
+			<Damage>260</Damage>
+			<LifetimeMS>1000</LifetimeMS>
+		</Projectile>
+		<DisplayId>Empowered Horrific Creation</DisplayId>
+		<XpBonus>2</XpBonus>
+		<Effect color="0x7DFFCF" color2="0x148C5E" rate="10" minRadius="0.8" maxRadius="2.9" speed="0.05" rise="0.6" life="1.8" lifeVariance="0.45" size="5" zOffset="0.3">Souls</Effect>
+		<ParalyzeImmune />
+		<StunImmune />
+		<DazedImmune />
+		<Projectile id="90">
+			<ObjectId>Necromantic Soul Bolt</ObjectId>
+			<Speed>55</Speed>
+			<Damage>175</Damage>
+			<Size>80</Size>
+			<LifetimeMS>2600</LifetimeMS>
+			<ConditionEffect duration="1">Quiet</ConditionEffect>
+			<MultiHit />
+		</Projectile>
+		<Projectile id="91">
+			<ObjectId>Necromantic Soul Bolt</ObjectId>
+			<Speed>90</Speed>
+			<Damage>122</Damage>
+			<Size>65</Size>
+			<LifetimeMS>1600</LifetimeMS>
+			<ConditionEffect duration="2">Slowed</ConditionEffect>
+			<ConditionEffect duration="1">Quiet</ConditionEffect>
+		</Projectile>
+		<Projectile id="92">
+			<ObjectId>Necromantic Soul Bolt</ObjectId>
+			<Speed>28</Speed>
+			<Damage>228</Damage>
+			<Size>140</Size>
+			<LifetimeMS>4200</LifetimeMS>
+			<ConditionEffect duration="1">Quiet</ConditionEffect>
+			<MultiHit />
+		</Projectile>
+		<Projectile id="93">
+			<ObjectId>Necromantic Soul Bolt</ObjectId>
+			<Speed>110</Speed>
+			<Damage>105</Damage>
+			<Size>60</Size>
+			<LifetimeMS>1200</LifetimeMS>
+			<ConditionEffect duration="1">Quiet</ConditionEffect>
+		</Projectile>
+		<Projectile id="100">
+			<ObjectId>Raised Shot: Vat Heart</ObjectId>
+			<Speed>50</Speed>
+			<Damage>158</Damage>
+			<Size>170</Size>
+			<LifetimeMS>2400</LifetimeMS>
+		</Projectile>
+		<Projectile id="101">
+			<ObjectId>Raised Shot: Vat Comet</ObjectId>
+			<Speed>80</Speed>
+			<Damage>140</Damage>
+			<Size>170</Size>
+			<LifetimeMS>1500</LifetimeMS>
+			<ConditionEffect duration="1">Slowed</ConditionEffect>
+		</Projectile>
+	</Object>
 </Objects>

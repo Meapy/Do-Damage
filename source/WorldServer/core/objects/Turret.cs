@@ -49,6 +49,8 @@ namespace WorldServer.core.objects
     // Radius (its Mechanic's, as its shots are), their armor broken for BrokenMs, and the players
     // within it Armored until the next; its look is the Crucible's (ShowEffect Relic `Look`,
     // objectType 1).
+    //
+    // The Terrible Coil's turrets are Wired: a current runs between them (Player.LiveWire).
     public class Turret : StaticObject, IPlayer
     {
         public const int LOOK_THROW = 54;
@@ -189,6 +191,9 @@ namespace WorldServer.core.objects
         private Slam slam;
         private int slamCool;
 
+        public bool Wired { get; init; }
+        private int wireCool = Player.WireEveryMs;
+
         public void SetSlam(Slam s)
         {
             slam = s;
@@ -287,6 +292,11 @@ namespace WorldServer.core.objects
             {
                 slamCool = Math.Max(slamCool, -slam.EveryMs) + slam.EveryMs;
                 SlamGround(ref time);
+            }
+            if (Wired && (wireCool -= time.ElapsedMsDelta) <= 0)
+            {
+                wireCool = Math.Max(wireCool, -Player.WireEveryMs) + Player.WireEveryMs;
+                owner.LiveWire(this, ref time);
             }
             cool -= time.ElapsedMsDelta;
             if (cool <= 0)

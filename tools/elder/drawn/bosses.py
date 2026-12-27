@@ -10,6 +10,7 @@ HEXES = ("#fff0ff", "#e0a0ff", "#a050ff", "#5a1cc8", "#280a6c")
 STONE = ("#fff8ec", "#d8d0d4", "#b5adb2", "#93888f", "#5a5058")
 CONFETTI = ("#ff5c8c", "#ffe040", "#50e0ff", "#80f060", "#c070ff")
 MIST = ("#ffffff", "#e4f4ff", "#b8dcf4", "#86b0d8", "#5a7cb0")
+ARC = ("#ffffff", "#dff6ff", "#7fd4ff", "#2f7fd6", "#1c3f7a")
 
 
 # the Elder dungeons' own
@@ -610,6 +611,49 @@ def esben(f):
                 f.px(x + i + (j - h) * (-.3 if x > 24 else .3), y - h + j, f.ramp(FROST)[1 if i < 0 else 2 if i == 0 else 3], "back")
     if f.strike:
         f.flash(*f.tip(), FROST)
+
+
+def terrible(f):
+    """His glasses lit green by what he's holding, and his own fumes about his feet."""
+    lens = [(x, y) for x, y in f.pts("#210505", tol=4) if y < 7]       # his open mouth is the same black
+    for x, y in lens:
+        f.pool(OXY(x), OXY(y, 1), 3, f.ramp(VENOM)[2], .2)
+    for x, y in lens:
+        f.lamp(OXY(x), OXY(y, 1), x, y, lens, f.ramp(VENOM)[1:], 0)
+    f.motes(6, VENOM, seed=4, box=(6, 26, 42, 46))
+    flask = f.mid("#37c42d", "#00b82e", tol=6)
+    if flask:
+        x, y = flask
+        f.pool(x - 5, y, 8, f.ramp(VENOM)[2], .35)
+        f.flash(x, y, VENOM)
+
+
+def creation(f, charged=False):
+    """One green eye awake in all that flesh, and the stuff of the vats running off it. `charged`, with a
+    coil's current in it: it climbs from spike to spike."""
+    f.eyes("#00b82e", "#548920", ramp=ARC if charged else VENOM, tol=6, trail=0 if f.strike else 2, light=.3)
+    f.motes(7, ARC if charged else VENOM, seed=5, box=(5, 18, 43, 46), rise=1 if charged else -1)
+    if charged:
+        current(f, ARC)
+    if f.strike:
+        f.flash(*f.tip(), ARC if charged else VENOM)
+
+
+def creation_charged(f):
+    creation(f, True)
+
+
+def current(f, ramp):
+    """Short sparks jumping between the ends of it."""
+    ramp = f.ramp(ramp)
+    ends = [f.at(x, y) for x, y in f.pts("#916a76", tol=6)][::3]
+    rnd = f.rng(17)
+    for x, y in rnd.sample(ends, min(4, len(ends))):
+        for k in range(4):
+            f.px(x, y, ramp[k // 2], "front")
+            x, y = x + rnd.choice((-1, 1)), y - rnd.choice((0, 1, 1))
+    for x, y in ends[f.p % 2::4]:
+        f.spark(x, y, 1, ramp)
 
 
 def plain(f):

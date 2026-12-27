@@ -2051,6 +2051,88 @@
    "item": "Lute of the Great Hunt",
    "itemBase": "Nether Lute",
    "itemStrength": 1.15
+  },
+  {
+   "boss": "Elder Dr Terrible",
+   "dungeon": "Elder Mad Lab",
+   "name": "Dr Terrible",
+   "corpse": "Elder Dr Terrible Remains",
+   "empowered": "Empowered Elder Dr Terrible",
+   "soulDamage": 175,
+   "loot": [
+    [
+     "Support Bot Generator",
+     0.015
+    ],
+    [
+     "Potion of Wisdom",
+     1.0
+    ],
+    [
+     "Potion of Max Wisdom",
+     0.1
+    ],
+    [
+     "Elder Lab Key",
+     0.01
+    ],
+    [
+     "Conducting Wand",
+     0.075
+    ],
+    [
+     "Scepter of Fulmination",
+     0.03
+    ],
+    [
+     "Robe of the Mad Scientist",
+     0.03
+    ],
+    [
+     "Experimental Ring",
+     0.03
+    ],
+    [
+     "The Terrible Coil",
+     0.015
+    ]
+   ],
+   "item": "The Terrible Coil",
+   "itemBase": "Skystorm Turret",
+   "itemStrength": 1.1
+  },
+  {
+   "boss": "Elder Horrific Creation",
+   "dungeon": "Elder Mad Lab",
+   "name": "Horrific Creation",
+   "corpse": "Elder Horrific Creation Remains",
+   "empowered": "Empowered Elder Horrific Creation",
+   "soulDamage": 175,
+   "loot": [
+    [
+     "Horrific Creation Generator",
+     0.01
+    ],
+    [
+     "Potion of Wisdom",
+     1.0
+    ],
+    [
+     "Potion of Max Wisdom",
+     0.1
+    ],
+    [
+     "Elder Lab Key",
+     0.01
+    ],
+    [
+     "Hands of the Horrific Creation",
+     0.015
+    ]
+   ],
+   "item": "Hands of the Horrific Creation",
+   "itemBase": "Fists of the Eternal Master",
+   "itemStrength": 1.1
   }
  ]
 }

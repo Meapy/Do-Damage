@@ -449,6 +449,15 @@ WHAT = {
     "Ghost Pirate Sr": (None, (E("ff2020", r=BLOOD, trail=2), F(GHOST, 3, sides=1, gaps=.35), M(GHOST, 5), S("tip", GHOST))),
     "GhostShip Barrel": (None, (Z(GHOST, 1, dx=-2, dy=-2), M(GHOST, 3))),
     "Sunken Treasure": (None, (G("fffece", r=GOLD, light=.3), Z(GOLD, 3, dx=4, dy=-4), M(GOLD, 6))),
+    # the Mad Lab
+    "Mini Bot": (None, (Z(PINK, 2, dx=-2, dy=-5), M(PINK, 3), S("tip", PINK))),
+    "Rampage Cyborg": (None, (E("c900a0", "eb00a0", r=PINK, trail=1), M(BOLT, 3), S("tip", BOLT))),
+    "Escaped Experiment": (None, (E("ffd461", "ccb34f", r=GOLD, trail=1, light=.25), M(VENOM, 4, rise=-1), S("mouth", VENOM))),
+    "Enforcer Bot 3000": (None, (G("9bde0a", r=VENOM, light=.25), M(BOLT, 4), S("tip", VENOM))),
+    "Crusher Abomination": (None, (E("8dc428", "48771f", r=VENOM, trail=1), M(VENOM, 4, rise=-1), S("tip", VENOM))),
+    "Green Potion": ("pulses", (G("5ed63f", "87f273", r=VENOM, light=.2), M(VENOM, 4), S("nova", VENOM, .7))),
+    "Monster Cage": (None, (G("ddff00", "bef221", r=VENOM, light=.2),)),
+    "Dr Terrible Bubble": ("pulses", (Z(WHITE, 2, dx=-4, dy=-5), R(VENOM, 9, 8), M(VENOM, 3))),
     # the Manor of the Immortals
     "Vampire Bat": (None, (E("980002", r=BLOOD, trail=1), S("mouth", BLOOD))),
     "Coffin Creature": ("pulses", (F(BLOOD, 3, gaps=.35), M(BLOOD, 5), S("nova", BLOOD, .9))),

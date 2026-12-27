@@ -296,7 +296,7 @@ HOW = {
 }
 # what flies off in each dungeon, and what flies off what's made of fire, ice and the like wherever it is
 BITS = {"pirate": "smoke", "spider": "drip", "jungle": "leaf", "snake": "drip", "undead": "wisp", "sprite": "star", "abyss": "ember", "manor": "blood", "beach": "paper", "locker": "soul", "trench": "bubble",
-        "tomb": "sand", "dragon": "spark", "shatters": "star", "halls": "gold", "cult": "blood", "void": "void", "cemetery": "wisp", "ice": "flake"}
+        "tomb": "sand", "dragon": "spark", "shatters": "star", "halls": "gold", "cult": "blood", "void": "void", "cemetery": "wisp", "ice": "flake", "lab": "spark"}
 OWN = {"FIRE": "ember", "EMBER": "ember", "FROST": "flake", "TOXIC": "drip", "BLOOD": "blood", "RUBY": "ember", "SPECTRE": "soul", "GOLD": "gold", "VOID": "void", "HOT": "void", "MARBLE": "gold", "LEAF": "leaf",
        "_LIMOZ": "leaf", "STONE": "chip", "AZURE": "wisp", "WHITE": "wisp", "ORANGE": "ember", "MOSS": "drip", "GHOST": "wisp", "FOAM": "bubble", "CORAL": "bubble", "WOOD": "chip"}
 

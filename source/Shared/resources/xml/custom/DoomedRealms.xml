@@ -17422,14 +17422,14 @@
 		<Group>Dragon Gods</Group>
 		<Enemy />
 		<Class>Character</Class>
-		<AnimatedTexture><File>elderBosses48x48</File><Index>0x40</Index></AnimatedTexture>
+		<AnimatedTexture><File>elderBosses48x48</File><Index>0x4a</Index></AnimatedTexture>
 		<Detail>2</Detail>
 		<Restless/>
 		<AltTexture id="1">
-			<AnimatedTexture><File>elderBosses48x48</File><Index>0x40</Index></AnimatedTexture>
+			<AnimatedTexture><File>elderBosses48x48</File><Index>0x4a</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="3">
-			<AnimatedTexture><File>elderBosses48x48</File><Index>0x40</Index></AnimatedTexture>
+			<AnimatedTexture><File>elderBosses48x48</File><Index>0x4a</Index></AnimatedTexture>
 		</AltTexture>
 		<HitSound>monster/skeletons_hit</HitSound>
 		<DeathSound>monster/skeletons_death</DeathSound>
@@ -18288,7 +18288,7 @@
 		<DisplayId>Nut Statue</DisplayId>
 		<Size>240</Size>
 		<MaxHitPoints>200000</MaxHitPoints>
-		<AnimatedTexture><File>elderBosses48x48</File><Index>0x4b</Index></AnimatedTexture>
+		<AnimatedTexture><File>elderBosses48x48</File><Index>0x55</Index></AnimatedTexture>
 		<Detail>1.786</Detail>
 		<XpBonus>2</XpBonus>
 	</Object>
@@ -18299,7 +18299,7 @@
 		<DisplayId>Geb Statue</DisplayId>
 		<Size>240</Size>
 		<MaxHitPoints>200000</MaxHitPoints>
-		<AnimatedTexture><File>elderBosses48x48</File><Index>0x4c</Index></AnimatedTexture>
+		<AnimatedTexture><File>elderBosses48x48</File><Index>0x56</Index></AnimatedTexture>
 		<Detail>1.786</Detail>
 		<XpBonus>2</XpBonus>
 	</Object>
@@ -18310,7 +18310,7 @@
 		<DisplayId>Bes Statue</DisplayId>
 		<Size>240</Size>
 		<MaxHitPoints>200000</MaxHitPoints>
-		<AnimatedTexture><File>elderBosses48x48</File><Index>0x4a</Index></AnimatedTexture>
+		<AnimatedTexture><File>elderBosses48x48</File><Index>0x54</Index></AnimatedTexture>
 		<Detail>1.786</Detail>
 		<XpBonus>2</XpBonus>
 	</Object>

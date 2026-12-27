@@ -321,6 +321,7 @@ namespace WorldServer.core.objects
                     RealmHit(entity, dmg, entity.Health <= 0, ref tickTime);
                     ArenaHit(entity, dmg, entity.Health <= 0, ref tickTime);
                     ChiHit(bulletId);
+                    OverchargedHit(entity, dmg, bulletId, ref tickTime);
                     if (bloodied)
                         FrenzyBloodHit(bulletId);
                     FrontlineHit(dmg);

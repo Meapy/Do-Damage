@@ -100,7 +100,7 @@ namespace Shared
         {
             "Elder Beach Zone", "Elder Davy Jones' Locker", "Lair of Elder Draconis", "Elder Cemetery",
             "Elder Ice Cave", "The Elder Ivory Wyvern", "The Elder Shatters", "Elder Lost Halls",
-            "Elder Cultist Hideout", "The Elder Void", "Elder Ice Tomb",
+            "Elder Cultist Hideout", "The Elder Void", "Elder Ice Tomb", "Elder Mad Lab",
         };
 
         // Every dungeon whose first clear a character keeps (Cleared: its place here is its bit, 32 to
@@ -127,7 +127,7 @@ namespace Shared
             "Elder Ice Cave", "The Elder Ivory Wyvern", "The Elder Shatters", "Elder Lost Halls",
             "Elder Cultist Hideout", "The Elder Void",
             // 55
-            "Elder Ice Tomb",
+            "Elder Ice Tomb", "Elder Mad Lab",
         };
         private const byte ClearedId = 29;
         private const int ClearedWords = 3;

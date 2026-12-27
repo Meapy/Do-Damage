@@ -79,6 +79,9 @@ RAISABLE = {
     "Elder Arena Grave Caretaker": ("caretaker", {}),
     "Elder Ghost of Skuld": ("skuld", {**FADING, 12: "skuld", 13: "skuld"}),
     "Elder ic Esben the Unwilling": ("esben", {3: "light"}),
+    "Elder Dr Terrible": ("terrible", {}),
+    # (2 to 7 are the pets a green vat makes of it, 8 a coil's current in it)
+    "Elder Horrific Creation": ("creation", {**{k: "plain" for k in range(2, 8)}, 8: "creation_charged"}),
 }
 # the Draconis hall's own dragons, their statues and doubles, Malus as he first shows himself, and what else
 # wears a boss's pictures
@@ -102,7 +105,7 @@ OTHERS = {
 }
 # those that never stand quite still: they float, burn or beat their wings
 RESTLESS = {n for n in (*RAISABLE, *OTHERS) if not re.search(
-    "Dreadstump|Mixcoatl|Ruthven|Defender|Attacker|Colossus|Caretaker|Skuld|Davy|Statue|Controller", n)}
+    "Dreadstump|Mixcoatl|Ruthven|Defender|Attacker|Colossus|Caretaker|Skuld|Davy|Terrible|Creation|Statue|Controller", n)}
 
 
 def bosses():
@@ -119,7 +122,8 @@ def bosses():
                 return HIDDEN
             kind, sheet, index = spec
             who = others.get(alt, by if kind == "walk" else "plain" if alt else by)
-            return first.setdefault((sheet, index), (kind, sheet, index, who, alt))
+            # (one picture for every state that has the same stock one, but for a state painted for itself)
+            return first.setdefault((sheet, index, who == "creation_charged"), (kind, sheet, index, who, alt))
         out[name] = (look(originals[name]["look"], 0), {int(k): look(v, int(k)) for k, v in originals[name]["alts"].items()})
     return out
 

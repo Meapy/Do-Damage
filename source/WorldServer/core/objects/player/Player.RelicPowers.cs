@@ -38,6 +38,8 @@ namespace WorldServer.core.objects
         private long _graveFlamesUntil;                 // until when,
         private long _graveFlameReadyAt;                // and when the next may rush out
         private int _stolenLight;                       // Quill of the Stolen Dawn: light its glyphs have taken
+        private long _overchargedUntil;                 // Hands of the Horrific Creation: until when its punches leap,
+        private int _leapShot = -1;                     // and the last shot that did
         private int _lifestealThisSecond;
         private long _lifestealSecond;
         private long _hitFxAt;                          // the next a hit's own look may show
@@ -571,6 +573,44 @@ namespace WorldServer.core.objects
                     RelicFx(Fx.ThrallShatter, quarry, PosOf(quarry), 0.7f, AvalancheBlue);
                     RelicDamage(quarry, bite, ref t, true);
                 });
+        }
+
+        // the Hands of the Horrific Creation, after a Flowing Strike that spent all five Chi
+        // (Player.Flow.cs): a while of punches that leap
+        public const int OverchargedMs = 5000, LeapPercent = 35, Leaps = 2;
+        public const float LeapRange = 4;
+        private void Overcharge()
+        {
+            if (Power(0) != "Overcharged")
+                return;
+            _overchargedUntil = Now + OverchargedMs;
+            RelicFx(Fx.SkyBolt, this, Here, 1, CoilBlue);
+            RelicNote("Overcharged", CoilBlue);
+        }
+
+        // a punch (`bulletId`) landed: once a shot, it leaps on to the enemies nearest the one struck, or
+        // back into that one when it's alone
+        private void OverchargedHit(Enemy enemy, int dmg, int bulletId, ref TickTime time)
+        {
+            if (Now >= _overchargedUntil || bulletId == _leapShot || World == null || Power(0) != "Overcharged")
+                return;
+            _leapShot = bulletId;
+            var leap = Math.Max(1, dmg * LeapPercent / 100);
+            var next = EnemiesNear(enemy.X, enemy.Y, LeapRange).Where(e => e != enemy).OrderBy(e => e.DistTo(enemy)).Take(Leaps).ToList();
+            if (next.Count == 0)
+            {
+                if (HitFxDue(200))
+                    RelicFx(Fx.Arc, enemy, Here, 1, CoilBlue);
+                RelicDamage(enemy, leap, ref time, true);
+                return;
+            }
+            var shown = HitFxDue(120);
+            foreach (var e in next)
+            {
+                if (shown)
+                    RelicFx(Fx.Arc, e, PosOf(enemy), 1, CoilBlue);
+                RelicDamage(e, leap, ref time, true);
+            }
         }
 
         private const uint AvalancheBlue = 0xFF9FE8FF, DawnGreen = 0xFF8EFFC4, HuntRed = 0xFFFF5070;

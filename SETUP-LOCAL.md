@@ -758,6 +758,26 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
 
 ## Changes from upstream
 
+- **The Elder Mad Lab, its two bosses' Necromantic revival and their items** (2026-12-27, 2.7.10;
+  `tools/make_elder.py`, `tools/elder/lab.py`, `BehaviorDb.Lab.cs`, `logic/behaviors/LabFights.cs`,
+  `MadLabWorld.cs`, `MadLabLayout.cs`): both labs are one builder, `LabBehaviours(db, elder)`, and one
+  world, laid out by the same rules and turned Elder (`MadLabLayout.ToElder`); the Elder's numbers are
+  the other Elder dungeons'. Its work lamps light the floors round them; the vats stay unlit.
+  - The way in: the regular Dr Terrible leaves the portal half the time, a realm's Empowered boss in
+    place of the regular one (`ElderPortals`), and the key costs 30 gold.
+  - Elder-only phases at 30%: Dr Terrible's Meltdown (`GasFlood`: "Lab Gas Warning", then "Lab Gas
+    Flood", over three of the room's quarters) and the Horrific Creation's Overcharged (its AltTexture
+    8; a leap into a blue vat shorts it out for 7 s).
+  - Raised: Chain Reaction and Critical Mass, Wild Growth and Short Circuit (`EmpoweredSignatures.cs`).
+    The raised Creation can be hurt outside the vats. 34 bosses leave remains now.
+  - Items, 1.5% from the raised boss: **The Terrible Coil** (Mechanic; `Player.LiveWire`, a current
+    between its turrets) and **Hands of the Horrific Creation** (Monk; punches leap for 5 s after a
+    strike with five Chi). `build_resurrection.py --new` adds a new boss's objects, sprites and config
+    and leaves the hand-tuned rest; then run `tools/elder/looks.py` and `shots.py`.
+  - The scripts in `tools/elder/` write the same XML files: run them one after another, never at once
+    (`make_elder.py`, `looks.py`, `monsters.py`, `shots.py`). `make_elder.py` moves the cells of
+    `ElderAssets8x8.png`: `ManorVault.xml` (both copies) names three of them by hand, its shelves, so
+    look at them after a run.
 - **Half the fame from quests, achievements and the Warcaller** (2026-12-27, 2.7.10; `quests.json`
   `quests`, `bonus`, `tierRewards`; `community.json`): every fame reward halved and rounded (to 10s
   below 100, but 75 stays; 25s up to 500; 50s above). Login rewards and First Steps are as they
@@ -2868,10 +2888,10 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   currency, `/sell <slot> <price> gold`. The vault garden (`tools/build_vault.py`) has 120 chest
   tiles, 12 rows longer.
 - **Elder keys for gold** (2026-11-19; `MerchantLists.ElderKeyPrices`, `DoomedShop`,
-  `ShopCommand`): every Elder dungeon's key (19) is sold only for gold: the Nexus's Store 12
+  `ShopCommand`): every Elder dungeon's key (20) is sold only for gold: the Nexus's Store 12
   (now a gold shop; 4 stalls, so they rotate) and `/shop elderkeys` (`/shop donorkeys` still
   opens it). 10 gold (Pirate Cave, Spider Den), 15 (Snake Pit, Sprite World, Manor), 20 (Beach,
-  Jungle), 25 (Undead Lair, Davy, Ocean Trench), 30 (Abyss), 35 (Cemetery), 40 (Draconis, Ivory
+  Jungle), 25 (Undead Lair, Davy, Ocean Trench), 30 (Abyss, Mad Lab), 35 (Cemetery), 40 (Draconis, Ivory
   Wyvern), 50 (Tomb), 75 (Shatters), 100 (Lost Halls). They're gone from Store 12's fame list
   and `/shop keys` (whose `KeyShopOnlyPrices` went), and the seven old `donorkeys` entries
   (50-500 gold) from `DoomedEconomyData`; the Doomed keys moved to Store 11. Drops are unchanged.

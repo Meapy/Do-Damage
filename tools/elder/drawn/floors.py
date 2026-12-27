@@ -180,6 +180,68 @@ def _plates(stripes=False):
     return f.image()
 
 
+# -- the Mad Lab: steel plates bolted down, a drain or a cable's cover among them
+
+LAB = (c("#2c3a4a"), c("#0b1119"), c("#566c84"))
+
+
+def _bolts(f, rects):
+    """A bolt in each corner of every plate big enough for them."""
+    for x, y, w, h in rects:
+        if w >= 16 and h >= 16:
+            for a in (3, w - 4):
+                for b in (3, h - 4):
+                    f.L[(y + b) % f.h, (x + a) % f.w] = 5.2
+                    f.L[(y + b + 1) % f.h, (x + a + 1) % f.w] = .7
+
+
+def _lab(broken=False):
+    f = Floor(8, 8, LAB, 201)
+    plates = f.ashlar(((4, 4), (4, 2), (2, 4), (2, 2), (4, 3)), [(2, 2, 4, 4), (10, 9, 4, 4)])
+    f.rough(.3, 32, .004)
+    for x, y in ((16, 16), (80, 72)):       # a drain in the middle of two of them
+        yy, xx = np.mgrid[0:128, 0:128]
+        d = np.hypot(xx - x - 16, yy - y - 16)
+        f.L[(d < 9) & (d >= 7.6)] += 1.1
+        f.L[(d < 7.6) & (yy % 3 == 0)] = .4
+    _bolts(f, plates)
+    if broken:
+        f.cracked()
+    f.bake()
+    f.pool((c("#1f3f2c"), c("#0f2418"), c("#4c8c4c")), .1, 1, 32)
+    return f.image()
+
+
+def _grate():
+    """Slats over the pipes, something down there giving light."""
+    f = Floor(4, 4, LAB, 203)
+    y, x = np.mgrid[0:64, 0:64]
+    slat, post = y % 8, x % 32
+    f.L[:] = np.where(slat < 5, 3.2 + np.array([1.5, .3, 0, -.4, -1.3])[np.minimum(slat, 4)], .3)
+    f.L[post < 3] = np.array([4.6, 3.2, 1.6])[np.minimum(post, 2)][post < 3]
+    f.bake()
+    v = cloud(64, 64, 204, 16)
+    f.lay((slat >= 5) & (post >= 3), c("#2f7a34"), np.clip(v - .35, 0, 1) * .9)
+    return f.image()
+
+
+def _power():
+    """What the coils draw from: boards under glass, their lamps small."""
+    f = Floor(4, 4, (c("#1c2632"), c("#06090e"), c("#3c4c5c")), 205)
+    f.flags(16, .5)
+    f.bake()
+    rng = np.random.default_rng(206)
+    for k in range(26):
+        x, y, n = int(rng.integers(0, 16)) * 4 + 2, int(rng.integers(0, 16)) * 4 + 2, int(rng.integers(6, 18))
+        q = c("#5a4c22") if k % 3 else c("#1c5458")
+        for i in range(n):
+            f.rgb[y % 64, (x + i) % 64] = q
+        for j in range(6 if k % 2 else 0):
+            f.rgb[(y + j) % 64, (x + n) % 64] = q
+        f.rgb[y % 64, x % 64] = c("#b4dc3c") if k % 3 else c("#50e0ec")
+    return f.image()
+
+
 # -- the Undead Lair: the dead under their own slabs
 
 def _crypt(moss=0.1, spots=False):
@@ -642,6 +704,7 @@ def _sea(deep, mid, light, seed, k=.5, cell=16):
     return (lambda: water(8, 8, seed, c(deep), c(mid), c(light), cell), lambda: glints(8, 8, seed + 5, c(light), cell, k), flow(-.2, .26, "Wave"))
 
 
+_bad_vat, _good_vat = _sea("#17501a", "#2f9a24", "#a8f050", 207, .4), _sea("#123f86", "#2474cc", "#a0e0ff", 209, .4)
 _black = (c("#141026"), c("#34305c"), c("#8c84c0"))
 _lava_floor = (_lava, _skin(.6), flow(.12, .05))
 _void_floor = (_abyssal, lambda: drifting(8, 8, 143, c("#ff7cd0"), c("#a070ff")), flow(-.16, .1))
@@ -663,6 +726,8 @@ FLOORS = {
     "Dark Cobblestone": lambda: _cobble((c("#3a443d"), c("#0f1512"), c("#6e8070")), 30, MOSS), "Undergrowth": _undergrowth,
     # the Snake Pit
     "Brown Closed": _pit0, "Brown Quad": _pit0, "Brown Closed Broken 1": lambda: _pit(True), "Brown Closed Broken 2": lambda: _pit(False, .52, True, True), "Metal Plates": _plates, "Metal Plate Stripes": lambda: _plates(True),
+    # the Mad Lab: the vats kept as plainly green and blue as they were, since that's how they're told apart
+    "Lab Bad Vat Rug": _bad_vat, "Lab Bad Vat No Slow": _bad_vat, "Lab Good Vat Rug": _good_vat, "Lab Good Vat No Slow": _good_vat,
     # the Undead Lair
     "Grey Closed": _crypt0, "Grey Quad": lambda: _crypt(.46, True), "Grey Circle": _skulls,
     # the Abyss of Demons
