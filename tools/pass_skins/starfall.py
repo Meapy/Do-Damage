@@ -10,9 +10,10 @@ BOOTS = [(116, 112, 164), (76, 72, 120), (50, 46, 88), (30, 26, 56)]
 
 # --- The Stargazer (Mystic) ----------------------------------------------------------------------
 # An astrologer under a tall bent hat with a star on it, its tip nodding as they walk; a robe and a
-# cape that are the night itself down to their silver hems, and a staff with the heavens turning in
+# cape the green of dusk with the first stars out, down to their gold hems, and a staff with the heavens turning in
 # a gold ring.
-NIGHT = [(124, 116, 232), (74, 66, 176), (50, 42, 128), (30, 24, 82)]
+NIGHT = [(92, 204, 190), (34, 134, 138), (22, 88, 102), (12, 48, 66)]
+BRASS = [(255, 246, 170), (250, 206, 84), (196, 142, 46), (124, 86, 30)]
 STARGAZER = Skin(0x0323, {
     "right": [
         "..nnN...........",
@@ -25,10 +26,10 @@ STARGAZER = Skin(0x0323, {
         "....lh777777....",
         "....nl777778....",
         "....nnnl7778....",
-        "....nznnn78.....",
-        "....NnnnznN.....",
+        "....nnnnn78.....",
+        "....NnznnnN.....",
         "....llllglL.....",
-        "....nnnznnN.....",
+        "....nnnnnnN.....",
         "...nznnnnnNN....",
         "...llllllllL....",
     ],
@@ -42,11 +43,11 @@ STARGAZER = Skin(0x0323, {
         "...h72411427H...",
         "..lL77788777lL..",
         ".lnnl777788lnNl.",
-        ".nnznn7778NnnNN.",
+        ".nnnnn7778NnnNN.",
         ".kK.nnn78nNN.kK.",
-        "....nznnnzNN....",
+        "....nnznnnNN....",
         "....lllgglLL....",
-        "....nnnnznNN....",
+        "....nnnnnnNN....",
         "...nnznnnnnNN...",
         "...llllllllLL...",
     ],
@@ -69,12 +70,12 @@ STARGAZER = Skin(0x0323, {
         "...llllllllLL...",
     ],
 }, Comet(), ("n", "l", "k"), {
-    "n": NIGHT, "l": SILVER, "g": GOLD, "k": SKIN, "b": BOOTS,
-    "h": [(220, 194, 255), (168, 134, 234), (118, 88, 182), (76, 54, 126)],
+    "n": NIGHT, "l": BRASS, "g": GOLD, "k": SKIN, "b": BOOTS,
+    "h": [(255, 255, 255), (222, 226, 240), (176, 184, 210), (120, 128, 160)],
 }, {"x": (255, 244, 180), "z": (238, 232, 255), "o": (140, 226, 255), "e": (50, 36, 110), "1": (255, 226, 200),
     "2": (240, 192, 160), "3": (176, 122, 116), "4": (44, 30, 96), "7": (246, 244, 255), "8": (190, 184, 226)},
     [(255, 255, 255), (255, 232, 150), (150, 130, 255)],
-    cloths=STARRY, colors=cloth([(108, 98, 214), (66, 56, 160), (44, 36, 116), (28, 22, 76)], SILVER, x=(255, 248, 200)),
+    cloths=STARRY, colors=cloth([(76, 184, 174), (30, 118, 126), (20, 78, 92), (12, 44, 60)], BRASS, x=(255, 248, 200)),
     crowns={
         "right": [[".nnN............", "..nnnnnN........"], ["....nnN.........", "...nnnnnN......."]],
         "down": [["................", "......nnnnnN...."], [".......nnN......", "......nnnnN....."]],
@@ -261,10 +262,10 @@ HUNTRESS = Skin(0x0322, {
 # each joint and lines of light between them, arms that are nothing else, a crown of stars that
 # turns as it walks, a nebula for a mantle that comes apart into stars, and a scythe strung of them.
 NEBULA = {
-    "hang": (0, 7, ["....pq", "...pYr", "..pqGs", "..xqrs", ".pqYrs", ".qxGs", "x.q.r", "..x..x"]),
-    "swing": (0, 7, ["....pq", "..pqYr", ".pxqGs", "pqqrrs", ".qYGxs", "x.qrs", "..x.r", "x"]),
-    "stream": (0, 6, ["...ppqr", "xpqYYqrs", ".qxGGrrs", "x.qqrxs", ".pqYrrs", "x.qGs", "..x..r", "x...x"]),
-    "back": (2, 7, ["..ppqqqqrr..", ".ppqYYqqrrs.", ".pxqGGGYqrs.", "ppqqrxGGYqrs", "pqqrrsqGGxrs", "pqxqrsqqrrrs", "q.qrx.qrs.rs",
+    "hang": (0, 7, ["....pq", "...pYr", "..pqGs", "..xqrs", ".pqYrs", ".qqGs", "x.q.r", "..x..x"]),
+    "swing": (0, 7, ["....pq", "..pqYr", ".pqqGs", "pqqrrs", ".qYGqs", "x.qrs", "..x.r", "x"]),
+    "stream": (0, 6, ["...ppqr", "xpqYYqrs", ".qqGGrrs", "x.qqrqs", ".pqYrrs", "x.qGs", "..x..r", "x...x"]),
+    "back": (2, 7, ["..ppqqqqrr..", ".ppqYYqqrrs.", ".pqqGGGYqrs.", "ppqqrqGGYqrs", "pqqrrsqGGqrs", "pqqqrsqqrrrs", "q.qrx.qrs.rs",
                     "x..q..x.r..x", "..x..q...x.."]),
 }
 CONSTELLATION = Skin(0x0321, {
@@ -277,13 +278,13 @@ CONSTELLATION = Skin(0x0321, {
         "...ddd9995x5....",
         "....dd999959....",
         ".....DDDDD......",
-        "....xjddjxD.....",
         "....djddjdD.....",
-        "....ddxjddD.....",
-        "....djddjdD.....",
-        "....xddddxD.....",
-        "....pppxppP.....",
-        "...ppxpppPPP....",
+        "....ddjjddD.....",
+        "....ddxxddD.....",
+        "....ddjjddD.....",
+        "....ddddddD.....",
+        "....ppppppP.....",
+        "...ppppppPPP....",
         "...mmmmmmmmM....",
     ],
     "down": [
@@ -295,13 +296,13 @@ CONSTELLATION = Skin(0x0321, {
         "...d5x5995x5D...",
         "...d95999959D...",
         "..xj.DDDDDD.jx..",
-        ".j..xjddddjx..j.",
+        ".j..djddddjD..j.",
         ".j..djjddjjD..j.",
         ".x..ddjxxjDD..x.",
-        "....djddddjD....",
-        "....xddddddx....",
-        "....pppxpPPP....",
-        "...ppxppppxPP...",
+        "....ddjddjDD....",
+        "....ddddddDD....",
+        "....pppppPPP....",
+        "...pppppppPPP...",
         "...mmmmmmmmMM...",
     ],
     "up": [

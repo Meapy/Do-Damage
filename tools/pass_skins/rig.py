@@ -5,8 +5,10 @@ A figure is drawn once for each way it faces, standing, without its weapon or it
 other frame is posed from that drawing, cut into parts (head, trunk, arms, and the legs or the
 hem), over a piece of cloth drawn for the pose, so it looks the same in all of them: the arms
 swing against the legs, the body sinks and rises, the cloth hangs, swings back and streams. It
-winds up and strikes in a way of its own, two frames wide whichever way it faces: each weapon here
-is one skin's, with its blow (`wind` and `blow`), so no two skins fight alike.
+winds up and strikes in a way of its own: each weapon here is one skin's, with its blow (`wind` and
+`blow`), so no two skins fight alike. A blow is small, at most half the figure, held in the hand and
+pointing the way it faces (`strike`): larger ones, and ones out to the side from the front or from
+behind, looked out of place in the game.
 
 The parts' places, the same in every drawing:
 - rows 0 to 6 the head, rows 7 to 12 the trunk (its belt on row 12), 13 to 15 the legs or the hem;
@@ -97,6 +99,14 @@ class Frame:
                     self.dot(x + dx + i + swing, y + dy + j, self.skin.colors[ch])
         return self
 
+    def text(self, x, y, rows, colors):
+        """A picture as text in colours of its own, unshaded: a letter with none is left out."""
+        for j, row in enumerate(rows):
+            for i, ch in enumerate(row):
+                if ch in colors:
+                    self.dot(x + i, y + j, colors[ch])
+        return self
+
     def cut(self, cx, cy, rx, ry, start, end=0, thick=0.36):
         """The crescent of light round (cx, cy), its outer edge `rx` by `ry`, from angle `start`
         (degrees, 0 right, 90 down), where it's thinnest, to the blade at `end`."""
@@ -134,7 +144,7 @@ def mirrored(parts, axis):
 
 
 class Katana:
-    """The Ronin's: worn long and thin; drawn from the hip and through in one flat cut."""
+    """The Ronin's: worn long and thin; drawn from the hip and out level."""
 
     def hold(self, way):
         x = {"right": 13, "down": 14, "up": 1}[way]
@@ -149,17 +159,14 @@ class Katana:
         return f.draw([(9, 11, "rrR"), (11, 12, "ss"), (9, 10, "x"), (7, 10, "x"), (8, 9, "x"), (8, 10, "x")])
 
     def blow(self, skin, way):
-        f = Frame(skin, wide=True).cut(7, 9, 24.5, 6.5, -178, 4, thick=0.5)
-        skin.braced(f, way, "cut", 2, dx=1, dy=1)
-        f.draw([(11, 8, "gG"), (11, 9, "rrR"), (14, 9, "ss"), (16, 9, "r"), (17, 8, "g"), (17, 9, "g"), (17, 10, "g")])
-        f.draw([(18, 9, "h" * 12), (30, 9, "x")])
-        # sparks off its edge
-        return f.draw([(x, y, "o") for x, y in ((14, 2), (19, 12), (23, 13), (27, 12), (30, 5))])
+        # the blade out straight, fire along it
+        return skin.strike(way, ["...o...", "g..ooyy", "gyyyyxx", "g..ooy.", "..o...."],
+                           {"g": (206, 146, 52), "y": (255, 224, 120), "x": (255, 255, 236), "o": (250, 132, 40)})
 
 
 class Maul:
-    """The Slagborn Knight's: a block of slag on a pole, molten within. It comes down, and the
-    ground ahead splits open."""
+    """The Slagborn Knight's: a block of slag on a pole, molten within. It comes down with
+    its molten end foremost."""
     head = ["ippI", "pqqP", "pqqP", "IPPI"]
 
     def hold(self, way):
@@ -180,25 +187,14 @@ class Maul:
         return f.draw(skin.raised(13, 1)).draw([(6, 2, "iiiiiiii"), (12, 3, "ii")] + self.big(0, 0))
 
     def blow(self, skin, way):
-        f = Frame(skin, wide=True)
-        # what bursts out of the ground: tongues of lava, highest past the hammer, and thrown slag
-        for cx, high, half in ((20, 8, 2), (24, 12, 2.4), (28, 8, 1.8), (31, 5, 1.2)):
-            for y in range(high):
-                wide = half * (1 - y / high) ** 0.7
-                for x in range(int(cx - 3), int(cx + 4)):
-                    d = abs(x - cx + 0.6 * math.sin(y * 0.9 + cx))
-                    if d <= wide:
-                        k = d / max(0.6, wide) * 0.6 + y / high * 0.6
-                        f.dot(x, 15 - y, skin.light[0 if k < 0.3 else 1 if k < 0.68 else 2])
-        f.draw([(17, 4, "P"), (21, 2, "p"), (27, 1, "P"), (30, 5, "p"), (19, 6, "q")])
-        skin.braced(f, way, "cut", 2, dx=1, dy=2)
-        f.draw([(16, 15, "PPpPPPpPPPpPPPpP"), (9, 10, "iI"), (10, 11, "pppP"), (14, 11, "ii"), (12, 12, "ii")])
-        return f.draw([(14, 12, "i"), (15, 12, "ii"), (16, 13, "ii")]).draw(self.big(17, 9))
+        # the block brought down, its molten end foremost
+        return skin.strike(way, ["..iiii.", "..pqqpo", "iipqyqo", "..pqqpo", "..iiii."],
+                           {"i": (168, 144, 136), "p": (222, 84, 28), "q": (255, 176, 58), "y": (255, 252, 210), "o": (255, 130, 40)})
 
 
 class Flame:
-    """Pyreheart's: a wand with a lick of fire at its end; he gathers it over his head and throws
-    a jet of it."""
+    """Pyreheart's: a wand with a lick of fire at its end; he gathers it over his head and
+    lets it lick out."""
 
     def hold(self, way):
         x = {"right": 13, "down": 14, "up": 1}[way]
@@ -222,27 +218,13 @@ class Flame:
         return f.draw([(x + dx, y, "f") for dx, y in ((-4 if x > 8 else 4, 1), (-3 if x > 8 else 3, 6), (2 if x < 14 else 0, 0))])
 
     def blow(self, skin, way):
-        f = Frame(skin, wide=True)
-        skin.braced(f, way, "cut", 2, dy=1)
-        f.draw([(10, 8, "cC"), (10, 9, "cccC"), (14, 9, "kk")])
-        # the jet: a root of white, widening into tongues
-        for x in range(16, 32):
-            k = (x - 16) / 15
-            half = 0.8 + 6.2 * k ** 0.8
-            for y in range(CELL):
-                d = abs(y - 9 - 0.8 * math.sin(x * 0.8)) / half
-                ragged = 1 - 0.75 * k * noise(x // 2, y)
-                if d <= ragged:
-                    hot = d + 0.75 * k
-                    f.dot(x, y, skin.light[0 if hot < 0.42 else 1 if hot < 0.95 else 2])
-        return f
+        # a lick of fire off the wand
+        return skin.strike(way, ["...oo.o", "..oyyo.", "eoyxxyo", "..oyyo.", "...oo.o"],
+                           {"e": (150, 84, 48), "o": (255, 116, 36), "y": (255, 196, 70), "x": (255, 252, 214)})
 
 
 class Sunbird:
-    """The Phoenix's: a sceptre with a sun on it; the wings go up, and a bird of fire flies out."""
-    bird = ["....OG..........", "....GsG.........", ".....rss........", ".....qrrs.......", "O....pqqr.......",
-            ".OG..wpqqrr.ff..", "..GsrqwwpqqpwxgG", ".OGsrqqwwppppf..", "O...Gs.wpqqr....", ".....pqqr.......",
-            "....qrrs........", "...rsG..........", "...GO..........."]
+    """The Phoenix's: a sceptre with a sun on it; the wings go up, and a small bird of fire leaves it."""
 
     def hold(self, way):
         x = {"right": 13, "down": 14, "up": 1}[way]
@@ -258,18 +240,14 @@ class Sunbird:
         return f.draw([(x, y, "g") for y in range(5, 12)] + [(x - 1, 7, "kk"), (x - 1, 8, "wW"), (x - 1, 9, "wW")])
 
     def blow(self, skin, way):
-        f = Frame(skin, wide=True)
-        for j, row in enumerate(self.bird):
-            for i, ch in enumerate(row):
-                if ch != ".":
-                    f.dot(16 + i, 2 + j, skin.glows.get(ch) or skin.colors[ch])
-        skin.braced(f, way, "cut", 2, dy=1)
-        return f.draw([(10, 8, "gG"), (10, 9, "wwwW"), (14, 9, "kk")])
+        # a small bird of fire off the sceptre
+        return skin.strike(way, ["..r....", "..ro...", "g..oy..", "ggoyxxw", "g..oy..", "..ro...", "..r...."],
+                           {"g": (204, 138, 40), "r": (212, 56, 34), "o": (255, 130, 40), "y": (255, 206, 80), "x": (255, 250, 214), "w": (255, 255, 255)})
 
 
 class Comet:
-    """The Stargazer's: a staff with the heavens turning in a ring of gold; the stars answer it,
-    and one falls."""
+    """The Stargazer's: a staff with the heavens turning in a ring of gold; the stars gather to
+    it, and one lights in the ring."""
     ring = ["ggg", "gog", "GgG"]
 
     def hold(self, way):
@@ -288,22 +266,9 @@ class Comet:
         return f.draw([(x + side * 4, 1, "x"), (x + side * 6, 0, "z"), (x + side * 8, 2, "x"), (x + side * 10, 1, "z")])
 
     def blow(self, skin, way):
-        f = Frame(skin, wide=True)
-        # down out of the sky: a tail widening behind a star
-        for x in range(12, 28):
-            for y in range(CELL):
-                # along the fall (0 high up, 1 at the star) and off it
-                ax, ay, bx, by = 13.0, -1.0, 26.0, 11.0
-                k = ((x - ax) * (bx - ax) + (y - ay) * (by - ay)) / ((bx - ax) ** 2 + (by - ay) ** 2)
-                off = abs((x - ax) * (by - ay) - (y - ay) * (bx - ax)) / math.hypot(bx - ax, by - ay)
-                if 0 <= k <= 1.02 and off <= 0.4 + 2.6 * k:
-                    hot = off / (0.4 + 2.6 * k) * 0.6 + (1 - k) * 0.7
-                    f.dot(x, y, skin.light[0 if hot < 0.34 else 1 if hot < 0.72 else 2])
-        f.draw([(26, 8, "x"), (26, 9, "x"), (24, 10, "xxxxx"), (23, 11, "xxxxxxx"), (25, 12, "xxx"), (24, 13, "xx.xx"),
-                (24, 14, "x...x")])
-        f.draw([(29, 4, "o"), (30, 6, "z"), (20, 12, "z"), (22, 14, "x"), (29, 14, "x"), (18, 9, "o"), (28, 1, "x")])
-        skin.braced(f, way, "cut", 2, dy=1)
-        return f.draw([(10, 9, "nnnN"), (13, 9, "kk")] + moved(self.hold("down"), 0, 0))
+        # the ring of the heavens held out, a star lit in it
+        return skin.strike(way, ["...ggg.", "..gooog", "llgoxog", "..gooog", "...ggg."],
+                           {"l": (214, 220, 244), "g": (255, 206, 74), "o": (70, 190, 220), "x": (255, 255, 255)})
 
 
 class Daggers:
@@ -321,11 +286,11 @@ class Daggers:
     def wind(self, skin, way):
         f = Frame(skin)
         skin.braced(f, way, "up", 1, dy=1)
-        # half gone already, from behind forward
+        # coming apart already, at the back
         ghost = [skin.colors[c] for c in "pqa"]
         for y in range(CELL):
             for x in range(CELL):
-                gone = noise(x, y) > (x + 3) / 13
+                gone = x < 6 and noise(x, y) > (x + 3) / 9
                 if gone and f.img.getpixel((x, y))[3]:
                     f.img.putpixel((x, y), (0, 0, 0, 0))
                     if noise(y, x) > 0.45 and x > 0:
@@ -334,27 +299,9 @@ class Daggers:
                        (10, 10, "vv"), (14, 11, "z")])
 
     def blow(self, skin, way):
-        f = Frame(skin, wide=True)
-        # where they were: a shade of themself
-        was = Frame(skin)
-        skin.braced(was, way, "up", 0)
-        for y in range(CELL):
-            for x in range(CELL):
-                if was.img.getpixel((x, y))[3] and noise(x, y) > 0.58 + 0.02 * x:
-                    f.dot(x, y, skin.colors["abpq"[int(noise(y, x) * 3.99)]])
-        # the two cuts, crossing
-        for x in range(17, 32):
-            k = (x - 17) / 14
-            for flip in (1, -1):
-                mid = 7.5 + flip * (k - 0.45) * 13
-                half = 1.5 * math.sin(math.pi * min(1, k * 0.9 + 0.1)) + 0.25
-                for y in range(CELL):
-                    d = abs(y - mid)
-                    if d <= half:
-                        f.dot(x, y, skin.light[0 if d < half * 0.5 else 1 if flip > 0 else 2])
-        skin.braced(f, way, "cut", 2, dx=6, dy=1)
-        return f.draw([(16, 7, "nnN"), (19, 6, "v"), (20, 5, "q"), (21, 4, "q"), (22, 3, "z"), (16, 10, "nnN"), (19, 11, "v"), (20, 12, "q"),
-                       (21, 13, "q"), (22, 14, "z")])
+        # one dagger through, the other cut trailing it
+        return skin.strike(way, ["...pp..", "....ppp", "lqqqqqz", "lQQQQQ.", "....ppp", "...pp.."],
+                           {"l": (214, 220, 244), "q": (156, 224, 255), "Q": (96, 164, 240), "z": (250, 244, 255), "p": (240, 102, 202)})
 
 
 class Moonbow:
@@ -381,16 +328,14 @@ class Moonbow:
                                                        (15, 7, "x"), (15, 9, "x")])
 
     def blow(self, skin, way):
-        f = Frame(skin, wide=True)
-        f.cut(13, 8, 15.5, 7.6, -66, thick=0.34).cut(13, 8, 15.5, 7.6, 66, thick=0.34)
-        f.draw([(19, 8, "c" * 11), (30, 8, "x"), (28, 7, "x"), (28, 9, "x"), (18, 3, "x"), (18, 13, "x"), (21, 5, "z"), (21, 11, "z")])
-        skin.braced(f, way, "cut", 2, dy=1)
-        return f.draw(self.stave(14, 4)).draw([(10, 9, "l"), (10, 8, "nnnN"), (14, 8, "kk")])
+        # the bow level, a crescent-headed arrow leaving it
+        return skin.strike(way, ["ll.....", ".ll..m.", ".mm...m", "zzcccxx", ".mm...m", ".ll..m.", "ll....."],
+                           {"l": (255, 255, 255), "m": (250, 242, 206), "z": (222, 232, 255), "c": (150, 196, 255), "x": (255, 255, 255)})
 
 
 class Scythe:
-    """The Living Constellation's: stars strung into a reaper's blade; its sweep leaves a piece of
-    the night sky hanging."""
+    """The Living Constellation's: stars strung into a reaper's blade; he reaches out with it and
+    hooks."""
 
     def hold(self, way):
         if way == "up":
@@ -408,15 +353,9 @@ class Scythe:
         return f.draw([(13, y, "j") for y in range(3, 9)] + rod + blade)
 
     def blow(self, skin, way):
-        f = Frame(skin, wide=True).cut(9, 12, 20.5, 12.5, -112, 12, thick=0.46)
-        skin.braced(f, way, "cut", 2, dx=1, dy=1)
-        f.draw([(11, 10, "j"), (12, 11, "jj"), (14, 12, "jjxjjjxjjj"), (24, 11, "xzz"), (26, 12, "xzx"), (27, 13, "zx"), (27, 14, "z"), (26, 15, "x")])
-        # a constellation in the light it leaves, joined
-        stars = [(13, 1), (18, 3), (22, 2), (25, 6), (28, 8)]
-        for (x0, y0), (x1, y1) in zip(stars, stars[1:]):
-            n = max(abs(x1 - x0), abs(y1 - y0))
-            f.draw([(round(x0 + (x1 - x0) * i / n), round(y0 + (y1 - y0) * i / n), "j") for i in range(1, n)])
-        return f.draw([(x, y, "z") for x, y in stars] + [(21, 8, "x"), (18, 9, "j"), (30, 3, "x"), (16, 6, "x")])
+        # the scythe reached out, its blade of stars hooked over
+        return skin.strike(way, ["..xzz..", "....xzz", "jjxjjjz", "......z", "......x"],
+                           {"x": (255, 255, 255), "z": (255, 240, 176), "j": (160, 174, 255)})
 
 
 # --- a skin -------------------------------------------------------------------------------------
@@ -427,6 +366,7 @@ class Skin:
     `cloths` and `colors`: its cape's pieces and their colours. `light`: the crescent's three
     colours. `crowns`: for each way, what rows 0 on become in the two steps (flames licking, a hat
     nodding). `steps`: its own rows 13 to 15 for the two steps and the strike, where it has no legs at all."""
+    frame = Frame
 
     def __init__(self, cls, figures, weapon, arm, materials, glows, light, legs=None, boot="b", cloths=None, colors=None,
                  crowns=None, steps=None):
@@ -508,13 +448,34 @@ class Skin:
         legs = Frame(self)
         self.feet(legs, way, "wide", body)
         if way == "up":
-            f.lay(legs.img, dx=dx).lay(img, dx=dx, dy=dy, box=ARM_R if name == "up" else ARM_L)
+            f.lay(legs.img, dx=dx).lay(img, dx=dx, dy=dy, box=ARM_R)
             return self.back(f, name, img, sway=-2 if name == "cut" else 0, dx=dx, dy=dy)
         f.cloth(self.pieces(way, name), dx=dx if way == "down" else 0, dy=dy if name == "up" else 0)
         f.lay(legs.img, dx=dx)
         if way == "right":
             return f.lay(img, dx=dx, dy=dy, box=TRUNK_R).lay(img, dx=dx, dy=dy, box=HEAD)
         return f.lay(img, dx=dx, dy=dy, box=(4, 7, 12, 13)).lay(img, dx=dx, dy=dy, box=ARM_L).lay(img, dx=dx, dy=dy, box=HEAD)
+
+    def strike(self, way, weapon, colors, mark=None, at=4):
+        """The blow: `weapon`, a picture at most 7 by 7 pointing right from the hand, turned the way
+        he faces (down from the front, up from behind, on the side he holds it), and `mark`, what it
+        makes, kept upright, its middle `at` cells out. No larger than half of him, so it stays his."""
+        assert len(weapon) <= 7 and all(len(r) <= 7 for r in weapon + (mark or [])), weapon
+        f = self.frame(self, wide=True)
+        self.braced(f, way, "cut", 2, dx=1 if way == "right" else 0, dy=1)
+        s, g, h = self.arm
+        x, y = {"right": (16, 9), "down": (14, 9), "up": (2, 6)}[way]
+        f.draw({"right": [(11, 9, s * 2 + s.upper()), (14, 9, h * 2), (14, 8, h)], "down": [(12, 9, s * 2 + s.upper()), (13, 8, h * 2)],
+                "up": [(1, 9, s * 3), (2, 8, s * 2), (2, 7, h * 2)]}[way])
+        mid = len(weapon) // 2
+        for j, row in enumerate(weapon):
+            for i, ch in enumerate(row):
+                if ch in colors:
+                    f.dot(*{"right": (x + i, y + j - mid), "down": (x - j + mid, y + i), "up": (x + j - mid, y - i)}[way], colors[ch])
+        if mark:
+            cx, cy = {"right": (x + at, y), "down": (x, y + at), "up": (x, y - at)}[way]
+            f.text(cx - len(mark[0]) // 2, max(0, min(CELL - len(mark), cy - len(mark) // 2)), mark, colors)
+        return f
 
     def walk(self, way):
         """Standing, and the two steps."""

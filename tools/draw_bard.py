@@ -16,9 +16,8 @@ Every figure is its own drawing, not a recolour of another:
                     at the belt, a bow of dark yew
   Phantom Virtuoso  a wide black hat, a white half-mask, a black cloak lined in crimson, a violin's
                     bow of silver strung as a weapon
-  Grand Maestro     (16 by 16) the conductor of the spheres: silver hair swept back, a tailcoat of
-                    starry midnight with gold epaulettes and buttons, a white cravat, a golden
-                    lyre-bow, notes of light hanging round him
+  Grand Maestro     (16 by 16) the conductor of the spheres: a shock of white hair wider than the
+                    shoulders, a tailcoat whose tails fly, a golden lyre-bow
 
 The skins' effects (the Rust client's auras.rs, by their `<SkinLook>`) are kept quiet: the
 Minstrel's rose petals drifting down, the Harlequin's confetti, the Skald's sparks rising as off a
@@ -26,7 +25,7 @@ hearth, the Phantom's two candle flames at its shoulders, the Maestro's staff of
 with a note riding it, and his lyre-bow's tip glinting on the beat.
 
 The 8 by 8 figures are painted as the King's are (tools/draw_king.py, through tools/draw_druid.py
-`paint`), the 16 by 16 as the Realm Pass's skins are, through tools/draw_monk.py `big_block`.
+`paint`), the 16 by 16 is in tools/great_skins/sky.py.
 Dyes: a figure's `mask` says which letters (8 by 8) or materials (16 by 16) are cloth: red the main
 dye, green the accent.
 
@@ -60,6 +59,8 @@ import draw_druid as druid  # noqa: E402
 import draw_king as king  # noqa: E402
 import draw_monk as monk  # noqa: E402
 import draw_pass_skins as passkins  # noqa: E402
+from great_skins import pose  # noqa: E402
+from great_skins.sky import MAESTRO  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ASSETS = os.path.join(ROOT, "client", "src", "kabam", "rotmg", "assets")
@@ -275,138 +276,6 @@ PHANTOM = figure(
 SMALL = [MINSTREL, HARLEQUIN, SKALD, PHANTOM]
 
 
-# --- the Grand Maestro, 16 by 16 -------------------------------------------------------------------
-# The conductor of the spheres, at the classes' proportions (a head half the figure's width): silver
-# hair swept back off a high brow, a white cravat, a tailcoat of starry midnight whose tails flare
-# behind him (the main dye), gold epaulettes and buttons (the accent), and a golden lyre-bow, its
-# strings of light. Its aura (auras.rs) is a ring of staff under him and notes of light circling.
-
-MAESTRO_MATERIALS = {
-    # the tailcoat, midnight flecked with stars ("x")
-    "c": [(96, 96, 200), (48, 46, 130), (30, 28, 88), (16, 14, 52)],
-    # gold: epaulettes, buttons, the lyre-bow (the accent)
-    "p": [(255, 240, 160), (240, 196, 72), (176, 132, 40), (110, 76, 22)],
-    # the white cravat and cuffs
-    "f": [(255, 255, 255), (236, 238, 248), (196, 200, 220), (132, 136, 160)],
-    # face and hands
-    "s": [(255, 230, 180), (255, 201, 122), (206, 150, 86), (140, 96, 52)],
-    # silver hair
-    "h": [(255, 255, 255), (220, 226, 240), (170, 178, 200), (110, 116, 140)],
-    # trousers and shoes, and the eyes
-    "d": [(70, 66, 84), (40, 38, 52), (24, 22, 34), (12, 10, 18)],
-}
-MAESTRO_GLOWS = {
-    "x": (255, 255, 255),
-    "o": (255, 236, 150),
-    "y": (180, 220, 255),
-}
-MAESTRO_MASK = {"c": "main", "p": "accent"}
-
-
-def lyre(x, top):
-    """The lyre-bow standing at column x from row `top`: two golden horns, strings of light between."""
-    return [(x - 1, top, "p.p"), (x - 1, top + 1, "pyp"), (x - 1, top + 2, "pyp"), (x - 1, top + 3, "pyp"),
-            (x - 1, top + 4, ".p."), (x, top + 5, "p"), (x, top + 6, "p"), (x, top + 7, "p")]
-
-
-MAESTRO = {
-    "right": {
-        "stand": [
-            "................",
-            ".....hhhhhh.....",
-            "....hhhhhhhh....",
-            "...hhhhssssss...",
-            "...hhhsssdsds...",
-            "....hhssssss....",
-            ".....hssssss....",
-            "......fffff.....",
-            "....ppcffcc.....",
-            "...pcccfccss....",
-            "...ccxcpcccs....",
-            "...cccccpcc.....",
-            "..cccc.ccccc....",
-            ".ccxc..ddddd....",
-            "cccc...dd..dd...",
-            "......ddd..ddd..",
-        ],
-        "hold": lyre(13, 3),
-        "raise": lyre(13, 2),
-        "strike": [(11, 9, "sss"), (14, 8, "p"), (14, 9, "p"), (14, 10, "p"), (15, 9, "o"), (16, 9, "y"), (17, 9, "x"), (18, 9, "y")],
-        "steps": [
-            ["cccc...dd..dd...", "......dd....dd.."],
-            ["cccc...dd..dd...", ".......ddddd...."],
-        ],
-    },
-    "down": {
-        "stand": [
-            "................",
-            ".....hhhhhh.....",
-            "....hhhhhhhh....",
-            "...hhssssssh....",
-            "...hhsdssdsh....",
-            "....hssssssh....",
-            ".....ssssss.....",
-            "......ffff......",
-            "...ppcfffcpp....",
-            "..sccccffccccs..",
-            "...ccxcppcccc...",
-            "...cccccpccxc...",
-            "...cccc.cccc....",
-            "..cccc.ddd.ccc..",
-            ".....dd..dd.....",
-            "....ddd..ddd....",
-        ],
-        "hold": lyre(14, 3),
-        "raise": lyre(14, 2),
-        "strike": [(14, 10, "p"), (14, 11, "p"), (14, 12, "o"), (14, 13, "y"), (14, 14, "x")],
-        "steps": [
-            [".....dd..dd.....", "....dd....dd...."],
-            [".....dd..dd.....", ".....dd..dd....."],
-        ],
-    },
-    "up": {
-        "stand": [
-            "................",
-            ".....hhhhhh.....",
-            "....hhhhhhhh....",
-            "...hhhhhhhhhh...",
-            "...hhhhhhhhhh...",
-            "....hhhhhhhh....",
-            ".....hhhhhh.....",
-            "......cccc......",
-            "...ppccccccpp...",
-            "..scccccccccccs.",
-            "...cccccxccccc..",
-            "...ccccccccccc..",
-            "...ccxcc.ccccc..",
-            "..cccccddd.cxcc.",
-            ".ccc.dd..dd.ccc.",
-            "....ddd..ddd....",
-        ],
-        "hold": lyre(1, 3),
-        "raise": lyre(1, 2),
-        "strike": [(1, 7, "p"), (1, 6, "p"), (1, 5, "o"), (1, 4, "y"), (1, 3, "x")],
-        "steps": [
-            [".ccc.dd..dd.ccc.", "....dd....dd...."],
-            [".ccc.dd..dd.ccc.", ".....dd..dd....."],
-        ],
-    },
-}
-
-for _way, _d in MAESTRO.items():
-    assert len(_d["stand"]) == 16 and all(len(r) == 16 for r in _d["stand"]), (_way, [len(r) for r in _d["stand"]])
-    assert all(len(r) == 16 for s in _d["steps"] for r in s), _way
-
-BIG = [(MAESTRO, MAESTRO_MATERIALS, MAESTRO_GLOWS, MAESTRO_MASK)]
-
-
-def big_sheet(mask=False):
-    out = Image.new("RGBA", (passkins.CELL * 7, passkins.CELL * 3 * len(BIG)), (0, 0, 0, 0))
-    for i, (look, materials, glows, dyes) in enumerate(BIG):
-        out.paste(monk.big_block(look, materials, glows, dyes, mask), (0, i * passkins.CELL * 3))
-    return out
-
-
 # --- the lutes' icons ------------------------------------------------------------------------------
 
 ICON = 16
@@ -533,7 +402,7 @@ def main():
         small_mask.paste(druid.paint(skin, mask=True), (0, i * 24))
     small.save(OUT_8)
     small_mask.save(OUT_8_MASK)
-    big, big_mask = big_sheet(), big_sheet(mask=True)
+    big, big_mask = pose.sheet([MAESTRO]), pose.sheet([MAESTRO], druid.mask_color)
     big.save(OUT_16)
     big_mask.save(OUT_16_MASK)
     icons = Image.new("RGBA", (ICON * 9, ICON), (0, 0, 0, 0))

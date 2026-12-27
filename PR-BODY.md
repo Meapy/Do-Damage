@@ -1,4 +1,4 @@
-Release 2.7.10: White Winter's double white bags and Necromantic Relics, the Forest Maze remade, the Crucible's leaderboard put right for ten floors, pet generators fit their slots, the Key & Pet Storage takes the Ivory Wyvern Key, and the Elder bosses' and monsters' attacks look right. Deploys the world server, the account server and the client; nobody is disconnected.
+Release 2.7.10: White Winter's double white bags and Necromantic Relics, the Forest Maze remade, the Crucible's leaderboard put right for ten floors, pet generators fit their slots, the Key & Pet Storage takes the Ivory Wyvern Key, the Elder bosses' and monsters' attacks look right, and the big 16 by 16 skins are redrawn with small attacks. Deploys the world server, the account server and the client; nobody is disconnected.
 
 ## For players
 
@@ -39,6 +39,12 @@ Release 2.7.10: White Winter's double white bags and Necromantic Relics, the For
 - **The Ghost of Skuld stays in sight:** he hops about the cemetery unseen, a second at a time, with a green ring where he'll land. After the last hop of each round he was never shown again, and fired a whole eight-second volley as nothing but a health bar and crosses out of thin air. That was so for the regular, the Elder and the Necromantic Skuld; now he's in view for all of it. The hops themselves are as they were.
 - **Elder Skuld cleaned up:** his hollow eyes had become smudges, green fire hid his hair and collar, and his robe had neon pink edges with scraps of red fire. Now the eyes are dark with an ember in them, the fire burns round his hem, and his hand is out with a ball of ghost fire over it just as the crosses leave. In his other looks, the ones the Elder Cemetery's waves are announced in too, he attacks from inside his cloak, and his fire dies down as he fades. The Necromantic Skuld has the same, with eyes you can see, a violet flash, and no bright zigzag down the robe. His remains show his skull, collar and robe instead of a grey smear.
 - **Speech above their heads:** an Elder or Necromantic boss's speech bubble was drawn across its face; now it's over its head.
+
+### Skins
+- **The big skins redrawn:** the ten 16 by 16 skins the Armoire sells for 800 gold looked alike and their faces were hard to make out. Each now has a shape nobody else has: the Cartographer is all hat and quill, the Grandmaster rides a cloud, the Megalodon is mostly shark, the Avatar has six arms. The Rosen Blade is redrawn too.
+- **The Realm Pass's eleven tidied:** the same characters with clearer wind-ups. The Stargazer wears green and gold, the Living Constellation and Voidstep read as figures instead of specks.
+- **Smaller attacks:** they swung something as big as themselves out to one side, whichever way they faced. Now the weapon is at most half their size, stays in the hand and points where they face.
+- **Steadier dark skins:** seven older ones (Twilight Archmage, Lost Golem, Horrific Sorcerer, Parasitic Host, Ghost Archer, Acidified Assassin, Crystal Kunoichi) have clearer shapes and eyes.
 
 ## Details
 
@@ -119,6 +125,14 @@ Release 2.7.10: White Winter's double white bags and Necromantic Relics, the For
 - Redrawn by `looks.py` and `monsters.py`: the six Elder body sheets (`ElderBosses`, `RaisedBosses`, `ElderStates`, `ElderMonsters`, `ElderMonsters2`, `ElderThings`). The shots (`ElderShots48x48.png`) are unchanged, and the XML but for Thessal's, Limon's and Skuld's lines above.
 - The pictures are the client's; only the altar's light and Skuld's vanishing are the world server's, and either side works with an older other. No Redis data touched, nothing for the owner to do.
 
+### The 16 by 16 skins
+- The ten great skins are drawn in `tools/great_skins/` (`sky.py`, `wild.py`, `dark.py`, posed by `pose.py`); each class's `tools/draw_*.py` still writes its sheet and mask. Their old drawings are gone.
+- `Skin.strike` (`tools/pass_skins/rig.py`) draws every blow, for these and the Realm Pass's: at most 7 by 7 pixels, held, turned the way the skin faces. `frostfall.py` and `starfall.py` have the Pass's other changes.
+- `tools/clear_set_skins.py` retouches seven stock skins and puts in the Rosen Blade (`great_skins/rose.py`), from the originals kept in `great_skins/set_skins*.png`: blocks 5, 8, 14, 17, 18, 22, 26 and 28 of `playersSkins16.png`; blocks 5, 8, 22, 26 and 28 of its mask.
+- Regenerated: the nine classes' `*Skins16x16.png` and masks (the Mechanic's has none) and `PassSkins16x16.png`. No XML, type, price or effect changed.
+- Not changed: the First White Star and the Blademaster's Asura, which still have the large sideways swing, and the other stock 16 by 16 skins.
+- Client only; nobody is disconnected. No Redis data touched, nothing for the owner to do.
+
 ## Checks
 
 - Revived characters on the Legends: all 1,059 server tests, with new ones for a revival clearing every board and Recent Deaths, a refused one leaving them, others' entries staying, a second death listed again, and those revived before; the account server and the wiki built. Not clicked through in the staff dashboard.
@@ -136,3 +150,4 @@ Release 2.7.10: White Winter's double white bags and Necromantic Relics, the For
 - Elder Limon: only its two looks and the new cell changed; a new test for enemies that don't turn to their shots, all client tests, the server's Elder, Empowered and Sprite World tests. Filmed on a test server: both Limons through circling, the elements and the sprites; one raised with `/empower` through its soul attacks; the remains; and the bubble over its head.
 - The Ghost of Skuld: a new test that every state he shoots in after a hop shows him, for the regular and the Elder one (it failed on both before the fix); the server's Elder, Empowered, Arena and behaviour tests, all client tests, the wiki built. Filmed on a test server before and after: the Elder one from the opening through the last hop, his last phase, his remains, and the Necromantic one through its last hop and two soul attacks. Not watched: the regular one, and the fading looks, which nothing in the game shows now.
 - Realm Portals: all server tests; the wiki built. On an isolated stack with the bot, a Realm Portal in a Pirate Cave opened in the Nexus, in Realm 2 and in an ordinary realm each led to the Nexus's Realm 2, one in a dungeon opened in a second Realm 2 led back to that one, and a Portal of Cowardice to the realm it was opened in. Not tried: Realm 2 full or being built, which leads to the Nexus.
+- The 16 by 16 skins: only these sheets differ, and in `playersSkins16` only the blocks named; the dyed versions looked at; all client tests, the server's skin and pass tests, the wiki built. On a test server with guest bots shooting: most of the great skins and the Pass's were seen striking. Not seen striking there, only in the drawn frames: the Grandmaster, Archdruid, Avatar, and those of the Pass's and the set's that the fight hid.

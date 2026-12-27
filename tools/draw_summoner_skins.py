@@ -9,18 +9,17 @@ the hood:
 
   Ashen Acolyte   (free) a hood and robe of ash grey, ember eyes in the hood's dark, a soot-black
                   sash fastened with a live coal, a charred staff tipped with a smouldering ember
-  The Pactbinder  (16 by 16, 800 gold) a hood crowned with two curling horns of bone, the face
-                  lost in shadow but for two violet eyes, a robe of deep violet hemmed with gold
-                  runes, chains crossing the chest locked by a glowing sigil, and a staff whose
-                  iron cage holds a bound spirit's violet flame
+  The Pactbinder  (16 by 16, 800 gold) two great horns sweeping out past the shoulders from a hood
+                  with nothing in it but two violet lights, a violet robe hemmed with gold, an iron
+                  chain across it to a sigil, and a spirit's violet flame caged on a staff
 
 The skins' effects (the Rust client's auras.rs, by their `<SkinLook>`) are kept quiet: the
 Acolyte's faint ember glow underfoot and flakes of ash drifting up off it; the Pactbinder's
 summoning circle of runes turning slowly under him and two bound wisps circling him.
 
 The 8 by 8 figure is painted as the Druid's are (tools/draw_druid.py `paint`, laid out as
-tools/draw_king.py `figure`), the 16 by 16 as the Realm Pass's skins are
-(tools/draw_pass_skins.py `block`), through tools/draw_monk.py `big_block`. Dyes: a figure's
+tools/draw_king.py `figure`), the 16 by 16 is in
+tools/great_skins/dark.py. Dyes: a figure's
 `mask` says which letters (8 by 8) or materials (16 by 16) are cloth: red the main dye, green the
 accent.
 
@@ -41,8 +40,9 @@ from PIL import Image
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import draw_druid as druid  # noqa: E402
 import draw_king as king  # noqa: E402
-import draw_monk as monk  # noqa: E402
 import draw_pass_skins as passkins  # noqa: E402
+from great_skins import pose  # noqa: E402
+from great_skins.dark import PACTBINDER  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ASSETS = os.path.join(ROOT, "client", "src", "kabam", "rotmg", "assets")
@@ -97,152 +97,6 @@ ASHEN = king.figure(
 SMALL = [ASHEN]
 
 
-# --- the Pactbinder, 16 by 16 --------------------------------------------------------------------
-# Drawn at the classes' proportions, the hood half the figure's width: two horns of bone curling
-# up out of a charcoal hood, its opening dark but for violet eyes, a robe of deep violet (the main
-# dye) hemmed and belted with gold runes (the accent), iron chains crossing the chest to a sigil
-# that glows where they lock, and a dark staff crowned with an iron cage round a violet flame.
-
-PACT_MATERIALS = {
-    # the robe: deep violet
-    "r": [(160, 120, 230), (104, 66, 176), (66, 40, 124), (38, 22, 80)],
-    # gold: the runes at the hem, the belt, the cuffs
-    "g": [(255, 240, 160), (238, 190, 70), (172, 124, 36), (104, 70, 20)],
-    # the hood: charcoal with a violet cast
-    "h": [(104, 96, 132), (64, 56, 92), (42, 36, 64), (22, 18, 38)],
-    # the horns: old bone
-    "n": [(250, 242, 224), (212, 198, 170), (154, 140, 116), (98, 88, 72)],
-    # the dark inside the hood
-    "v": [(54, 42, 76), (28, 22, 42), (18, 14, 28), (8, 6, 14)],
-    # the chains and the staff's cage: iron
-    "c": [(214, 218, 232), (152, 156, 174), (100, 104, 124), (60, 62, 80)],
-    # the staff: dark wood
-    "t": [(140, 104, 82), (96, 68, 52), (64, 44, 34), (38, 26, 20)],
-    # hands
-    "k": [(255, 226, 196), (240, 190, 152), (198, 140, 110), (142, 94, 78)],
-    # boots
-    "b": [(92, 84, 112), (58, 52, 76), (38, 34, 52), (22, 20, 32)],
-}
-PACT_GLOWS = {
-    # the eyes, the sigil, the bound flame and its heart, a spark
-    "o": (226, 190, 255),
-    "s": (196, 120, 255),
-    "p": (176, 100, 255),
-    "f": (250, 226, 255),
-    "x": (255, 255, 255),
-}
-PACT_MASK = {"r": "main", "g": "accent"}
-
-
-def pact_staff(x, top, length=12, hand=None):
-    """The staff standing at column x: its cage and flame from row `top`, the shaft below."""
-    parts = [(x, top, "p"), (x - 1, top + 1, "cpc"), (x - 1, top + 2, "cfc"), (x, top + 3, "c")]
-    for y in range(top + 4, min(passkins.CELL, top + 4 + length)):
-        parts.append((x, y, "t"))
-    if hand is not None:
-        parts.append((x, hand, "k"))
-    return parts
-
-
-PACTBINDER = {
-    "right": {
-        "stand": [
-            "...nn...........",
-            "....n..hhh......",
-            "....nhhhhhh.....",
-            "....hhhhhhhh....",
-            "...hhhhvvvvh....",
-            "...hhhhvvovh....",
-            "...hhhhvvvvh....",
-            "...hhhhhvvh.....",
-            "..rhhhhhhhr.....",
-            "..rrrrcrrrrr....",
-            "..rRrrrcrsrr....",
-            ".rrRrrrrcrr.....",
-            ".rrRrgggggr.....",
-            "rrrRrrrgrrr.....",
-            "rrrRrrrgrrrr....",
-            "rgrrgrrrgrrg....",
-        ],
-        "hold": pact_staff(12, 0, hand=9) + [(10, 9, "gk")],
-        "raise": pact_staff(11, 0, length=7, hand=6) + [(9, 7, "gr"), (10, 6, "k")],
-        "strike": [(9, 9, "gkk")] + [(12 + i, 9, "t") for i in range(8)]
-        + [(20, 8, "c.c"), (20, 9, "pfp"), (20, 10, "c.c"), (21, 8, "p"), (21, 10, "p"), (23, 9, "p"), (24, 9, "x")],
-        "steps": [
-            [".rrRrrrgrrrr....", ".rgrbbgrbbrg...."],
-            ["rrrRrrrgrrr.....", "rgrrrbbbgrr....."],
-        ],
-    },
-    "down": {
-        "stand": [
-            "...n........n...",
-            "...nn.hhhh.nn...",
-            "....nhhhhhhn....",
-            ".....hhhhhh.....",
-            "....hhvvvvhh....",
-            "....hvovvovh....",
-            "....hvvvvvvh....",
-            "...rhhvvvvhhr...",
-            "..rrrhhhhhhrrr..",
-            "..rgcrrrrrrcgr..",
-            ".rrgrcrrrrcrgrr.",
-            ".krgrrcsscrrgr..",
-            "..rgrgggggggrg..",
-            "..rgrrrRrrrrgr..",
-            ".rrgrrrRrrrrgrr.",
-            ".rgrrgrrrgrrgrr.",
-        ],
-        "hold": pact_staff(14, 1, hand=11),
-        "raise": pact_staff(14, 0, length=6, hand=7) + [(13, 8, "r"), (13, 7, "g")],
-        "strike": [(13, 10, "gk"), (14, 11, "t"), (14, 12, "t"), (13, 13, "cpc"), (13, 14, "cfc"), (14, 15, "p")],
-        "steps": [
-            [".rrgrrrRrrrrgr..", ".bbrrgrrrgrrgrr."],
-            ["..rgrrrRrrrrgrr.", ".rgrrgrrrgrrbb.."],
-        ],
-    },
-    "up": {
-        "stand": [
-            "...n........n...",
-            "...nn.hhhh.nn...",
-            "....nhhhhhhn....",
-            ".....hhhhhh.....",
-            "....hhhhhhhh....",
-            "....hhhhhhhh....",
-            "....hhHhhHhh....",
-            "...rhhhHHhhhr...",
-            "..rrrhhhhhhrrr..",
-            "..rrrrhhhhrrrr..",
-            ".rrrrrrhhrrrrrr.",
-            "..rrrrgsgrrrrrk.",
-            "..rrrrgggrrrrr..",
-            "..rrrrrgrrrrrr..",
-            ".rrRrrrrrrrrRrr.",
-            ".rgrrgrrrrgrrgr.",
-        ],
-        "hold": pact_staff(1, 1, hand=11),
-        "raise": pact_staff(1, 0, length=6, hand=7) + [(2, 8, "r"), (2, 7, "g")],
-        "strike": pact_staff(1, 0, length=5, hand=6) + [(2, 7, "r"), (2, 6, "g"), (0, 0, "x"), (2, 0, "x")],
-        "steps": [
-            [".rrRrrrrrrrrRr..", ".bbrgrrrrgrrgrr."],
-            ["..rRrrrrrrrrRrr.", ".rgrrgrrrrgrrbb."],
-        ],
-    },
-}
-
-for _way, _d in PACTBINDER.items():
-    assert len(_d["stand"]) == 16 and all(len(r) == 16 for r in _d["stand"]), (_way, [len(r) for r in _d["stand"]])
-    assert all(len(r) == 16 for s in _d["steps"] for r in s), _way
-
-BIG = [(PACTBINDER, PACT_MATERIALS, PACT_GLOWS, PACT_MASK)]
-
-
-def big_sheet(mask=False):
-    out = Image.new("RGBA", (passkins.CELL * 7, passkins.CELL * 3 * len(BIG)), (0, 0, 0, 0))
-    for i, (look, materials, glows, dyes) in enumerate(BIG):
-        out.paste(monk.big_block(look, materials, glows, dyes, mask), (0, i * passkins.CELL * 3))
-    return out
-
-
 # --- the sheets ----------------------------------------------------------------------------------
 
 # name, gold, sheet, index, size, look: the Acolyte free (0 gold: the Armoire gives it at a click),
@@ -259,7 +113,7 @@ def main():
         small_mask.paste(druid.paint(skin, mask=True), (0, i * 24))
     small.save(OUT_8)
     small_mask.save(OUT_8_MASK)
-    big, big_mask = big_sheet(), big_sheet(mask=True)
+    big, big_mask = pose.sheet([PACTBINDER]), pose.sheet([PACTBINDER], druid.mask_color)
     big.save(OUT_16)
     big_mask.save(OUT_16_MASK)
     root = ET.Element("Objects")

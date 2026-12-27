@@ -17,9 +17,9 @@ Every figure is its own drawing, not a recolour:
                     shine, a robe of abyss blue, a staff hung with a lantern
   Whale Shark       a broad flat head of deep blue dotted white, a gentle wide mouth, a robe of
                     sea foam, a staff of white coral
-  The Megalodon     (16 by 16) the ancient king of the sea: a great slate head under a crown of
-                    teeth, red eyes, jaws open on row after row of teeth, a scarred white chest,
-                    a mantle of kelp over a coral sash, a bone trident
+  The Megalodon     (16 by 16) the ancient king of the sea, more shark than sailor: a finned head as
+                    wide as the frame, small red eyes, jaws hanging open on white teeth, a mantle of
+                    kelp over a coral sash, a tail behind, a bone trident
 
 The skins' effects (the Rust client's auras.rs, by their `<SkinLook>`): the Hammerhead's rings of
 sense pulsing out over the ground, the Tiger Shark's bubbles, the Lanternshark's spots glowing and
@@ -29,9 +29,8 @@ Megalodon's dark water churning under it, a great fin's shadow circling it and i
 The 8 by 8 figures are painted as the King's are (tools/draw_king.py, through tools/draw_druid.py
 `paint`), and move as his do (`king.animate`): walking, a hand swings in, a shoulder turns away
 and the staff is held in a column or dropped a row; attacking, the free hand swings with the blow
-and, facing right, the feet step in and the head leans back and into it. The 16 by 16 are painted
-as the Realm Pass's skins are (tools/draw_pass_skins.py `block`, through tools/draw_monk.py
-`big_block`); the Megalodon walks with its arms swinging a row and its trident bobbing (`walk`).
+and, facing right, the feet step in and the head leans back and into it. The 16 by 16 is in
+tools/great_skins/wild.py.
 Dyes: a figure's `mask` says which letters (8 by 8) or materials (16 by 16) are cloth: red the
 main dye, green the accent.
 
@@ -64,6 +63,8 @@ import draw_druid as druid  # noqa: E402
 import draw_king as king  # noqa: E402
 import draw_monk as monk  # noqa: E402
 import draw_pass_skins as passkins  # noqa: E402
+from great_skins import pose  # noqa: E402
+from great_skins.wild import MEGALODON  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ASSETS = os.path.join(ROOT, "client", "src", "kabam", "rotmg", "assets")
@@ -289,187 +290,6 @@ WHALE = figure(
 SMALL = [HAMMERHEAD, TIGER, LANTERN, WHALE]
 
 
-# --- the Megalodon, 16 by 16 -----------------------------------------------------------------------
-# The ancient king of the sea, drawn at the classes' proportions (a great head, the body under it):
-# a crown of teeth on a slate head, a burning red eye, the jaws hanging open on rows of teeth, the
-# white of its chest scarred, a mantle of kelp (the main dye) over a sash of coral (the accent),
-# its tail sweeping behind, a trident of bone. Its aura (auras.rs) is dark water churning under it,
-# a great fin's shadow circling it and the eye's glow.
-
-MEGALODON_MATERIALS = {
-    # the slate hide
-    "h": [(150, 172, 200), (94, 114, 144), (60, 74, 100), (32, 40, 58)],
-    # the white of the belly and the teeth
-    "w": [(255, 255, 252), (236, 236, 226), (190, 188, 174), (124, 122, 110)],
-    # the kelp mantle (the main dye)
-    "k": [(122, 204, 150), (56, 142, 104), (32, 92, 70), (16, 52, 40)],
-    # the coral sash (the accent)
-    "c": [(255, 156, 132), (232, 92, 80), (164, 52, 50), (98, 26, 32)],
-    # bone: the crown and the trident
-    "b": [(252, 246, 222), (222, 208, 172), (162, 146, 112), (102, 90, 66)],
-    # the inside of the jaws
-    "m": [(160, 44, 56), (108, 22, 36), (68, 12, 24), (38, 6, 14)],
-    # the feet
-    "d": [(60, 66, 82), (36, 40, 54), (22, 26, 36), (10, 12, 18)],
-}
-MEGALODON_GLOWS = {
-    "e": (255, 70, 80),
-    "x": (255, 255, 255),
-    "q": (150, 236, 255),
-}
-MEGALODON_MASK = {"k": "main", "c": "accent"}
-
-
-def trident(x, top, length):
-    """A bone trident standing at column x, its three prongs from row `top`."""
-    parts = [(x - 1, top, "b.b"), (x - 1, top + 1, "bbb")]
-    for y in range(top + 2, top + length):
-        parts.append((x, y, "b"))
-    return parts
-
-
-MEGALODON = {
-    "right": {
-        "stand": [
-            "...h..b.b.b.....",
-            "...hhhbbbbb.....",
-            "....hhhhhhhhh...",
-            "....hhhhhhhhhh..",
-            "....hhhhhhhehhh.",
-            "....hhhhhwmwmwm.",
-            "....hhhhhmmmmmm.",
-            ".....hhhwmwmwm..",
-            "....kkhhwwwww...",
-            "...kkkhhwwwwh...",
-            "..hkkkhhwWwwh...",
-            ".hhkkcccccccc...",
-            "hh.kkkkhhhhh....",
-            "...kkkkkkkkk....",
-            "...kkkkkkkkkk...",
-            "....ddd...ddd...",
-        ],
-        "hold": trident(15, 0, 12) + [(13, 9, "hh")],
-        "raise": trident(15, 0, 9)[:2] + [(15, y, "b") for y in range(2, 9)] + [(13, 8, "hh")],
-        "strike": [(12, 9, "hhbbbb")] + [(18, 8, "b.."), (18, 9, "bbb"), (18, 10, "b.."), (21, 9, "x")],
-        "steps": [
-            ["...kkkkkkkkkk...", "...dd......dd..."],
-            ["...kkkkkkkkkk...", "....ddddddd....."],
-        ],
-    },
-    "down": {
-        "stand": [
-            "......b.bb.b....",
-            "......bbbbbb....",
-            ".......hhhh.....",
-            "....hhhhhhhhhh..",
-            "...hehhhhhhhheh.",
-            "...hhhhhhhhhhhh.",
-            "...hwmwmwmwmwmh.",
-            "....mmmmmmmmmm..",
-            "....wmwmwmwmwm..",
-            "..kk.hwwwwwwh.kk",
-            ".kkkkhwwWwwwhkkk",
-            ".hh.kcccccccckhh",
-            "....kkhhhhhhkk..",
-            "....kkkkkkkkkk..",
-            "...kkkkk..kkkkk.",
-            "...ddd......ddd.",
-        ],
-        "hold": trident(15, 0, 9),
-        "raise": trident(15, 0, 8),
-        "strike": [(15, 9, "b"), (15, 10, "b"), (15, 11, "b"), (14, 12, "bbb"), (14, 13, "b.b")],
-        "steps": [
-            ["...kkkkk..kkkkk.", "...dd.......dd.."],
-            ["...kkkkk..kkkkk.", "....dd.....dd..."],
-        ],
-    },
-    "up": {
-        "stand": [
-            "......b.bb.b....",
-            "......bbbbbb....",
-            "......hhhhhh....",
-            ".......hhhh.....",
-            "....hhhhhhhhhh..",
-            "....hhhhhhhhhh..",
-            "....hhhhhhhhhh..",
-            ".....hhhhhhhh...",
-            "..kk.kkkkkkkk.kk",
-            ".kkkkkkkkkkkkkkk",
-            ".hh.kkkkkkkkk.hh",
-            "....kkkkkkkkk...",
-            "....kkkhhhkkk...",
-            "....kkkkhkkkk...",
-            "...kkkkhhhkkkk..",
-            "...ddd......ddd.",
-        ],
-        "hold": trident(1, 0, 10),
-        "raise": trident(1, 0, 9),
-        "strike": [(1, 9, "b"), (1, 8, "b"), (0, 0, "b.b"), (0, 1, "bbb")] + [(1, y, "b") for y in range(2, 8)],
-        "steps": [
-            ["...kkkkhhhkkkk..", "...dd.......dd.."],
-            ["...kkkkhhhkkkk..", "....dd.....dd..."],
-        ],
-    },
-}
-
-for _way, _d in MEGALODON.items():
-    assert len(_d["stand"]) == 16 and all(len(r) == 16 for r in _d["stand"]), (_way, [len(r) for r in _d["stand"]])
-    assert all(len(r) == 16 for s in _d["steps"] for r in s), _way
-
-
-def _moved(rows, cols, top, bottom, dy):
-    """`rows` with what's in columns `cols`, rows `top` to `bottom`, moved `dy` rows (down when
-    positive), leaving its old place empty."""
-    g = [list(r) for r in rows]
-    part = [[rows[y][x] for x in cols] for y in range(top, bottom + 1)]
-    for y in range(top, bottom + 1):
-        for x in cols:
-            g[y][x] = "."
-    for i, y in enumerate(range(top, bottom + 1)):
-        for j, x in enumerate(cols):
-            if part[i][j] != ".":
-                g[y + dy][x] = part[i][j]
-    return ["".join(r) for r in g]
-
-
-# How the Megalodon walks, beyond its feet: on each step an arm swings down a row (the one away
-# from the trident first, then the trident's, the trident bobbing with it), and facing right its
-# tail sweeps up. Each move: (columns, top row, bottom row, rows moved), and whether the trident
-# drops a row. The steps become the figure's rows from WALK_FROM down, the feet the steps' own.
-WALK_FROM = 8
-WALK = {
-    # (facing right only the first step is drawn: the classes walk on it and the standing frame)
-    "right": [([0, 1, 2], 10, 12, -1, True), ([0, 1, 2], 10, 12, -1, True)],
-    "down": [([1, 2, 3], 9, 11, 1, False), ([14, 15], 9, 11, 1, True)],
-    "up": [([14, 15], 8, 10, 1, False), ([1, 2, 3], 8, 10, 1, True)],
-}
-
-
-def walk(look):
-    """The Megalodon with its arms, tail and trident moving on each step (`WALK`)."""
-    for way, moves in WALK.items():
-        d = look[way]
-        steps, holds = [], []
-        for (cols, top, bottom, dy, bob), legs in zip(moves, d["steps"]):
-            rows = _moved(passkins.stepped(d["stand"], legs), cols, top, bottom, dy)
-            steps.append(rows[WALK_FROM:])
-            holds.append([(x, y + 1, ch) for x, y, ch in d["hold"]] if bob else d["hold"])
-        d["steps"], d["step_holds"] = steps, holds
-    return look
-
-
-walk(MEGALODON)
-
-BIG = [(MEGALODON, MEGALODON_MATERIALS, MEGALODON_GLOWS, MEGALODON_MASK)]
-
-
-def big_sheet(mask=False):
-    out = Image.new("RGBA", (passkins.CELL * 7, passkins.CELL * 3 * len(BIG)), (0, 0, 0, 0))
-    for i, (look, materials, glows, dyes) in enumerate(BIG):
-        out.paste(monk.big_block(look, materials, glows, dyes, mask), (0, i * passkins.CELL * 3))
-    return out
-
-
 # --- the oceanic spells' icons ---------------------------------------------------------------------
 
 ICON = 16
@@ -615,7 +435,7 @@ def main():
         small_mask.paste(druid.paint(skin, mask=True), (0, i * 24))
     small.save(OUT_8)
     small_mask.save(OUT_8_MASK)
-    big, big_mask = big_sheet(), big_sheet(mask=True)
+    big, big_mask = pose.sheet([MEGALODON]), pose.sheet([MEGALODON], druid.mask_color)
     big.save(OUT_16)
     big_mask.save(OUT_16_MASK)
     icons = Image.new("RGBA", (ICON * 9, ICON), (0, 0, 0, 0))

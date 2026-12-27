@@ -16,18 +16,17 @@ Every figure is its own drawing, not a recolour:
                     slashed with crimson, a broken iron scepter
   The Hollow King   an empty suit of armour that still holds the throne: a tarnished crown on a
                     closed helm, cold light behind the visor, a torn cloak over an old red tabard
-  The Eclipse King  (16 by 16) a warrior king, broad and heavy: a solid gold crown over a dark
-                    beard, an ermine mantle over plate of black steel rimmed in gold, the black sun on his
-                    breastplate, a crimson tunic, a mace-scepter whose head is the black sun
+  The Eclipse King  (16 by 16) a warrior king, broad and heavy: a great gold crown over a dark
+                    beard, white ermine to the elbows over black plate, a crimson cape, a mace whose
+                    head is the black sun
 
 The skins' effects (the Rust client's auras.rs, by their `<SkinLook>`) are kept quiet: the
 Pharaoh's drifting sand, the Sovereign's few flakes of snow, the Usurper's smoke and smouldering
 eyes, the Hollow King's cold mist and eyes, the Eclipse King's corona breathing round the black sun on
 his chest and the motes of light it draws in.
 
-The 8 by 8 figures are painted as the Druid's are (tools/draw_druid.py `paint`), the 16 by 16 as
-the Realm Pass's skins are (tools/draw_pass_skins.py `block`), through tools/draw_monk.py
-`big_block`. Dyes: a figure's `mask` says which letters (8 by 8) or materials (16 by 16) are
+The 8 by 8 figures are painted as the Druid's are (tools/draw_druid.py `paint`), the 16 by 16 is in
+tools/great_skins/dark.py. Dyes: a figure's `mask` says which letters (8 by 8) or materials (16 by 16) are
 cloth: red the main dye, green the accent.
 
 The scepters' icons: a scepter standing on its point, its crowned head holding a gem in the colour
@@ -56,6 +55,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import draw_druid as druid  # noqa: E402
 import draw_monk as monk  # noqa: E402
 import draw_pass_skins as passkins  # noqa: E402
+from great_skins import pose  # noqa: E402
+from great_skins.dark import ECLIPSE_KING  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ASSETS = os.path.join(ROOT, "client", "src", "kabam", "rotmg", "assets")
@@ -390,140 +391,6 @@ HOLLOW = figure(
 SMALL = [PHARAOH, FROST, USURPER, HOLLOW]
 
 
-# --- the Eclipse King, 16 by 16 ----------------------------------------------------------------
-# A warrior king, broad and heavy where the other great skins are tall and robed, drawn at the
-# classes' proportions (a head half the figure's width): a solid gold crown set with a ruby over a
-# dark beard, an ermine mantle over plate of black steel rimmed in gold, the black sun on his
-# breastplate (a ring of gold round a dark heart), a crimson tunic, and a mace-scepter whose head is
-# the black sun again. Its aura (auras.rs) is the sun's corona breathing round that emblem.
-
-ECLIPSE_MATERIALS = {
-    # black steel plate
-    "a": [(160, 160, 190), (96, 96, 126), (58, 58, 84), (28, 28, 46)],
-    # the ermine mantle over his shoulders (flecked with "d")
-    "f": [(255, 255, 255), (236, 234, 240), (190, 188, 202), (120, 118, 134)],
-    # the tunic (the main dye)
-    "c": [(236, 96, 96), (180, 40, 52), (118, 22, 38), (64, 10, 22)],
-    # gold: the crown, the rims, the black sun's ring (the accent)
-    "p": [(255, 238, 150), (240, 192, 64), (172, 128, 36), (104, 72, 20)],
-    # face and hands
-    "s": [(255, 230, 180), (255, 201, 122), (206, 150, 86), (140, 96, 52)],
-    # the dark beard and hair
-    "b": [(126, 94, 72), (84, 58, 42), (54, 36, 26), (28, 18, 14)],
-    # boots, and the eyes
-    "d": [(60, 54, 66), (34, 30, 40), (22, 20, 28), (10, 8, 14)],
-}
-ECLIPSE_GLOWS = {
-    "j": (240, 50, 74),
-    "y": (255, 236, 190),
-    "x": (255, 255, 255),
-}
-ECLIPSE_MASK = {"c": "main", "p": "accent"}
-
-
-def black_sun(x, y):
-    """The black sun, 3 by 3 with its top-left at (x, y): a ring of gold round a dark heart."""
-    return [(x, y, "ppp"), (x, y + 1, "pdp"), (x, y + 2, "ppp")]
-
-
-ECLIPSE = {
-    "right": {
-        "stand": [
-            ".....p..p..p....",
-            ".....pppppjp....",
-            ".....pppppppp...",
-            ".....bbssssss...",
-            ".....bbssssds...",
-            ".....bbssssss...",
-            ".....bbbbbbbb...",
-            "......fbbbbbb...",
-            ".....ffdbbbb....",
-            "....ffaaaapp....",
-            "....faaaaaap....",
-            "....aaaaaaap....",
-            "....aaaaaaa.....",
-            "....cccccccc....",
-            "....ccccccccc...",
-            ".....ddd..ddd...",
-        ],
-        "hold": black_sun(13, 1) + [(14, y, "a") for y in range(4, 12)] + [(12, 10, "ss")],
-        "raise": black_sun(13, 0) + [(14, y, "a") for y in range(3, 9)] + [(12, 8, "ss")],
-        "strike": [(12, 10, "ssaaa")] + black_sun(17, 9) + [(21, 10, "y"), (22, 10, "x")],
-        "steps": [
-            ["....ccccccccc...", "....dd.....dd..."],
-            ["....ccccccccc...", ".....ddddd......"],
-        ],
-    },
-    "down": {
-        "stand": [
-            "....p..pp..p....",
-            "....pppjjppp....",
-            "....pppppppp....",
-            "....bssssssb....",
-            "....bsdssdsb....",
-            "....bssssssb....",
-            "....bbbbbbbb....",
-            "..ff.bbbbbb.ff..",
-            ".fffdfbbbbfdfff.",
-            ".ffaaaappaaaaff.",
-            ".ss.aapdapaa.ss.",
-            "....aapddpaa....",
-            "....aaappaaa....",
-            "....cccccccc....",
-            "...cccc..cccc...",
-            "...ddd....ddd...",
-        ],
-        "hold": black_sun(13, 1) + [(14, y, "a") for y in range(4, 10)],
-        "raise": black_sun(13, 0) + [(14, y, "a") for y in range(3, 9)] + [(14, 9, "s")],
-        "strike": [(14, 11, "a"), (14, 12, "a")] + black_sun(13, 13),
-        "steps": [
-            ["...cccc..cccc...", "...dd......dd..."],
-            ["...cccc..cccc...", "....dd....dd...."],
-        ],
-    },
-    "up": {
-        "stand": [
-            "....p..pp..p....",
-            "....pppppppp....",
-            "....pppppppp....",
-            "....bbbbbbbb....",
-            "....bbbbbbbb....",
-            "....bbbbbbbb....",
-            ".....bbbbbb.....",
-            "..ff.ffffff.ff..",
-            ".fffdffffffdfff.",
-            ".ffaaaaaaaaaaff.",
-            ".ss.aaaaaaaa.ss.",
-            "....aaaaaaaa....",
-            "....aaaaaaaa....",
-            "....cccccccc....",
-            "...cccc..cccc...",
-            "...ddd....ddd...",
-        ],
-        "hold": black_sun(0, 1) + [(1, y, "a") for y in range(4, 10)],
-        "raise": black_sun(0, 0) + [(1, y, "a") for y in range(3, 9)] + [(1, 9, "s")],
-        "strike": [(1, 9, "a"), (1, 8, "a")] + black_sun(0, 5) + [(1, 4, "y"), (1, 2, "x")],
-        "steps": [
-            ["...cccc..cccc...", "...dd......dd..."],
-            ["...cccc..cccc...", "....dd....dd...."],
-        ],
-    },
-}
-
-for _way, _d in ECLIPSE.items():
-    assert len(_d["stand"]) == 16 and all(len(r) == 16 for r in _d["stand"]), (_way, [len(r) for r in _d["stand"]])
-    assert all(len(r) == 16 for s in _d["steps"] for r in s), _way
-
-BIG = [(ECLIPSE, ECLIPSE_MATERIALS, ECLIPSE_GLOWS, ECLIPSE_MASK)]
-
-
-def big_sheet(mask=False):
-    out = Image.new("RGBA", (passkins.CELL * 7, passkins.CELL * 3 * len(BIG)), (0, 0, 0, 0))
-    for i, (look, materials, glows, dyes) in enumerate(BIG):
-        out.paste(monk.big_block(look, materials, glows, dyes, mask), (0, i * passkins.CELL * 3))
-    return out
-
-
 # --- the scepters' icons -------------------------------------------------------------------------
 
 ICON = 16
@@ -692,7 +559,7 @@ def main():
         small_mask.paste(druid.paint(skin, mask=True), (0, i * 24))
     small.save(OUT_8)
     small_mask.save(OUT_8_MASK)
-    big, big_mask = big_sheet(), big_sheet(mask=True)
+    big, big_mask = pose.sheet([ECLIPSE_KING]), pose.sheet([ECLIPSE_KING], druid.mask_color)
     big.save(OUT_16)
     big_mask.save(OUT_16_MASK)
     icons = Image.new("RGBA", (ICON * 10, ICON), (0, 0, 0, 0))

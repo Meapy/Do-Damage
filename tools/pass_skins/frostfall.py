@@ -5,7 +5,7 @@ Warrior's steel, open face and raised sword; the Archer's green hood and bow) wi
 other has (a crown of shards, horns of ice, a fox's ears and tail) and a blow of its own."""
 import math
 
-from pass_skins.rig import CELL, SOLID, Frame, Skin, cloth, moved
+from pass_skins.rig import CELL, SOLID, Frame, Skin, cloth
 
 GOLD = [(255, 246, 170), (255, 206, 74), (204, 138, 40), (132, 82, 24)]
 SILVER = [(255, 255, 255), (208, 218, 238), (142, 156, 192), (90, 100, 140)]
@@ -40,8 +40,7 @@ def snowflake(f, cx, cy, r, colors, thick=0.75):
 
 
 class Snowstaff:
-    """The Archmage's: one great snowflake on a staff of silver. It grows over his head, and goes
-    out as wide as he is tall."""
+    """The Archmage's: one great snowflake on a staff of silver. It grows over his head as he winds up."""
     flake = ["x.c.x", ".cxc.", "cxxxC", ".cxC.", "x.C.x"]
 
     def hold(self, way):
@@ -57,18 +56,13 @@ class Snowstaff:
         return snowflake(f, x, 3, 3.6, skin.light, 0.7)
 
     def blow(self, skin, way):
-        f = Frame(skin, wide=True)
-        snowflake(f, 24, 8, 8, skin.light, 1.15)
-        f.draw([(22, 7, "cxxxc"), (22, 8, "xxxxx"), (22, 9, "cxxxc")])
-        # the air it leaves, streaked with frost
-        f.draw([(15, 4, "zz"), (14, 6, "zzz"), (14, 11, "zz"), (16, 13, "z"), (17, 2, "z"), (31, 1, "x"), (30, 14, "x")])
-        skin.braced(f, way, "cut", 2, dx=1, dy=1)
-        return f.draw([(11, 8, "rR"), (11, 9, "rrlL"), (15, 9, "kk"), (8, 11, "ll"), (10, 11, "ll"), (12, 10, "lll"), (15, 8, "lll"), (18, 8, "g")])
+        # the staff put forth, its snowflake alight
+        return skin.strike(way, ["..x.c.x", "...cxc.", "llcxxxc", "...cxc.", "..x.c.x"],
+                           {"l": SILVER[1], "c": (90, 190, 250), "x": (255, 255, 255)})
 
 
 class Icebrand:
-    """The Winterguard's: a sword hewn out of a glacier, its edges left rough. Dragged behind him, then up through everything, and the cut it leaves freezes into
-    spikes."""
+    """The Winterguard's: a sword hewn out of a glacier, its edges left rough. Dragged behind him, then out level."""
 
     def hold(self, way):
         x = {"right": 13, "down": 14, "up": 0}[way]
@@ -99,23 +93,9 @@ class Icebrand:
         return f.draw([(9, 11, "ssS"), (7, 12, "kkK"), (6, 10, "g"), (6, 11, "g"), (6, 12, "g"), (6, 13, "g"), (6, 14, "G")])
 
     def blow(self, skin, way):
-        f = Frame(skin, wide=True)
-        # the spikes standing out from the cut's edge, longest at its middle
-        c = skin.materials["c"]
-        for deg, long in ((-62, 3), (-44, 5), (-27, 7), (-9, 6.5), (9, 5), (25, 3.5)):
-            a = math.radians(deg)
-            ux, uy = math.cos(a), math.sin(a)
-            x0, y0 = 11 + 13.5 * ux, 10 + 9.5 * uy
-            for y in range(CELL):
-                for x in range(CELL * 2):
-                    u, v = (x - x0) * ux + (y - y0) * uy, (y - y0) * ux - (x - x0) * uy
-                    if -1 <= u <= long and abs(v) <= 1.5 * (1 - u / long) + 0.2:
-                        f.dot(x, y, c[0 if v < 0 else 1 if v < 0.8 else 2])
-        f.cut(11, 10, 14.5, 10.5, 40, -74, thick=0.42)
-        skin.braced(f, way, "cut", 2, dx=1, dy=1)
-        f.draw([(11, 8, "sS"), (12, 7, "ssS")])
-        self.edge(f, 16, 5, 19, -2, 1.5)
-        return f.draw([(14, 6, "kK"), (13, 7, "u"), (12, 8, "g"), (14, 4, "gg"), (16, 5, "gg"), (18, 6, "G")])
+        # the glacier sword out level, ice standing off its edges
+        return skin.strike(way, ["..c....", "g...c..", "gcxxxxx", "gCCcccc", "..C..C."],
+                           {"g": GOLD[1], "x": (255, 255, 255), "c": ICE[1], "C": ICE[2]})
 
 
 class Aurorabow:
@@ -139,19 +119,10 @@ class Aurorabow:
         # the lights gathering along the arrow
         return f.draw([(9, 6, "j"), (11, 7, "j"), (10, 10, "v"), (12, 9, "v"), (13, 2, "j"), (10, 3, "v")])
 
-    # what she looses: the fox itself, running on the lights
-    fox = ["...........a..a.", ".www.......aabaa", "wwwww.....aaaa4a", "wwaaa....eaaaaax", "waaaeeeeeeaaaa..", ".aaeeeeeeeeea...",
-           "..eefffffffee...", "...ffii..iiff...", "..fji......iff..", ".jj..........ji.", "jk............kk"]
-
     def blow(self, skin, way):
-        f = Frame(skin, wide=True)
-        for j, row in enumerate(self.fox):
-            for i, ch in enumerate(row):
-                if ch != ".":
-                    f.dot(16 + i, 3 + j, skin.glows[ch] if ch in "x4" else skin.colors[ch])
-        f.draw([(x, y, t) for x, y, t in ((17, 1, "j"), (21, 2, "z"), (26, 1, "v"), (19, 14, "v"), (24, 14, "j"), (30, 12, "z"))])
-        skin.braced(f, way, "cut", 2, dy=1)
-        return f.draw(self.stave(13, 4)).draw([(9, 8, "qqqQ"), (9, 9, "qQ"), (13, 8, "k"), (15, 8, "k")])
+        # the bow level, an arrow of the northern lights leaving it
+        return skin.strike(way, ["ll.....", "..l....", "..l.v..", "zzzzjjx", "..l.v..", "..l....", "ll....."],
+                           {"l": SILVER[1], "z": (190, 255, 232), "j": (90, 236, 172), "v": (190, 140, 255), "x": (255, 255, 255)})
 
 
 # --- The Frostcrown Archmage (Wizard) ------------------------------------------------------------

@@ -754,6 +754,15 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
 
 ## Changes from upstream
 
+- **The 16 by 16 skins redrawn, their blows made small** (2026-12-27, 2.7.10; `tools/great_skins/`,
+  `tools/pass_skins/`, `tools/clear_set_skins.py`): the ten great skins the Armoire sells and the
+  Rosen Blade are new drawings, each with a silhouette of its own, posed by `great_skins/pose.py` and
+  put on their sheets by each class's `tools/draw_*.py`. A blow is `Skin.strike`
+  (`pass_skins/rig.py`): at most 7 by 7 pixels, held in the hand, turned the way the skin faces. A
+  frame two cells wide is still used, so the body stays put in the game. `clear_set_skins.py`
+  retouches seven stock skins from the originals kept beside it (`--preview` shows before and
+  after). Client only.
+
 - **The Nexus's scenery in 3D** (2026-12-25, 2.7.9; `tools/nexus_garden/scenery3d.py`, `pieces3d.py`,
   `solid.py`, `look.py`; the Rust client's `ModelLook` in `crates/data/src/object.rs` and `ModelView`
   in `view.rs`): the trees, bushes, rocks, lanterns, garden pieces and Christmas things of both
@@ -820,7 +829,7 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
     next season (the Coming next tab) and the Nexus reminds once a day.
   - Skins: a standing drawing each way in `tools/pass_skins/` (`frostfall.py`, `emberwake.py`, `starfall.py`), posed by
     `rig.py` (the First White Star's way), each with a weapon class of its own there that draws its
-    wind-up and blow; run `tools/draw_pass_skins.py`. A new skin needs a `SkinLook` in `auras.rs`
+    wind-up and its blow, small and in the hand (`Skin.strike`); run `tools/draw_pass_skins.py`. A new skin needs a `SkinLook` in `auras.rs`
     and a line in `SKIN_TEXT` (`tools/wiki_pass.py`).
   - Pets: `tools/draw_season_pets.py` (`SeasonPets16x16.png`, both `SeasonPets.xml`); `<SeasonPet/>`
     (`Item.SeasonPet`) marks them as the pass's prizes and keeps them out of mystery boxes.
