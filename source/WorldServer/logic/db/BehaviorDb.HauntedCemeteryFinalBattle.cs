@@ -129,7 +129,9 @@ namespace WorldServer.logic
                         new TossObject(N("Flying Flame Skull"), range: 6, angle: 90, coolDown: 9999),
                         new TimedTransition(4000, "gotem")
                         ),
+                    // also where each round of hops ends: seen again, after the last one
                     new State("gotem",
+                        new SetAltTexture(1),
                         new Shoot(10, count: 7, shootAngle: 5, projectileIndex: 0, coolDown: 700),
                         new RingAttack(30, 1, 0, projectileIndex: 2, 0.4, 0, coolDown: 150),
                         new Shoot(10, count: 1, projectileIndex: 0, coolDown: 1200),

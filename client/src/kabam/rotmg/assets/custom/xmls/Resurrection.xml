@@ -6088,7 +6088,7 @@
 	<Object type="0x8C66" id="Elder Ghost of Skuld Remains">
 		<DisplayId>Remains of Ghost of Skuld</DisplayId>
 		<Class>GameObject</Class>
-		<AnimatedTexture><File>elderBosses48x48</File><Index>0x2f</Index></AnimatedTexture>
+		<Texture><File>elderStates48x48</File><Index>0x8a</Index></Texture>
 		<Detail>1.786</Detail>
 		<Size>120</Size>
 		<Corpse />

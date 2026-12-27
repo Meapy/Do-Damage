@@ -7,6 +7,7 @@ using System.Runtime.CompilerServices;
 using Shared.resources;
 using WorldServer.core;
 using WorldServer.logic;
+using WorldServer.logic.behaviors;
 using WorldServer.logic.loot;
 using Xunit;
 using Xunit.Abstractions;
@@ -699,6 +700,22 @@ namespace Tests
             var state = All(elder).Single(s => s.Name == phase);
             Assert.Equal(new[] { next }, Targets(state));
             Assert.Same(elder, a.States[a.Data.IdToObjectType["Empowered Elder " + boss]]);
+        }
+
+        // Skuld hops about unseen (AltTexture 11): whatever comes after a hop and shoots has to show him
+        // again. The volley that ends each round of hops didn't, and he fought eight seconds of it invisible.
+        [Theory]
+        [InlineData("Ghost of Skuld")]
+        [InlineData("Elder Ghost of Skuld")]
+        public void SkuldIsSeenWheneverHeShoots(string boss)
+        {
+            var a = Data.Value;
+            int? Look(State s) => s.Behaviors.OfType<SetAltTexture>().Select(b => (int?)Field<int>(b, "_indexMin")).FirstOrDefault();
+            var states = All(a.States[a.Data.IdToObjectType[boss]]).Where(s => s.Name != null).ToDictionary(s => s.Name);
+            var after = states.Values.Where(s => Look(s) == 11)
+                .SelectMany(s => s.Transitions.SelectMany(t => t.TargetState)).Select(t => t.Name).Distinct().ToList();
+            Assert.Contains("gotem", after);
+            Assert.All(after.Where(n => states[n].Behaviors.Any(b => b is Shoot or RingAttack)), n => Assert.Equal(1, Look(states[n])));
         }
 
         // Not a check: every Elder monster's drops, for reading over (dotnet test --filter

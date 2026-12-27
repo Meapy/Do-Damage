@@ -45,6 +45,8 @@ details). Add to a group's line when a change adds to it, rather than adding ano
 - **The Elder Ivory Wyvern cleaned up:** the four dragons' powers and its own are now five round orbs held over its back, its flash is in its jaws, its eye is clear and its horns burn properly. The altar's blue light no longer shows through it, in the regular fight too.
 - **Elder Thessal cleaned up:** low waves lap at her feet instead of a solid blue tail, her whirling hair is no longer hidden behind blue bands, and her eyes stay lit. Her crown and bubbles look like what they are, and the neon edges on her skin are gone.
 - **Elder Limon cleaned up:** the two faces are clear and stay on their own sides instead of swapping with every shot, and the two gems below swell and flash as the fireballs leave. The fire keeps to the shoulders, off the crown. The Necromantic Limon's gems flash violet, like its fireballs.
+- **The Ghost of Skuld stays in sight:** after the last of each round of hops he fought on unseen for eight seconds, the regular, Elder and Necromantic one alike. Now he's back in view as soon as he starts to shoot.
+- **Elder Skuld cleaned up:** his eyes are dark sockets with an ember in them again, his green fire burns round the hem of his robe instead of over his hair, and a ball of ghost fire goes off over his hand as the crosses leave (violet on the Necromantic one).
 - **Speech above their heads:** what an Elder or Necromantic boss says shows over it, not across its face.
 
 ## 2.7.9 (2026-12-26)

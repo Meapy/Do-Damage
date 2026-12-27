@@ -512,19 +512,87 @@ def caretaker(f):
         f.flash(*(lamp or f.tip()), FIRE)
 
 
+WISP = ("#4b894b", "#4f874e", "#6ab869", "#6fc16e", "#71c470", "#75d475", "#7ed87a", "#88ea85", "#8aea87",
+        "#a2c4a2", "#afd3af", "#bce3bc", "#cdf7cd")
+
+
 def skuld(f):
-    f.flames(LEAF, h=9, seed=5, sides=1, foot=24, gaps=.15)
-    f.eyes("#3b0000", "#ed002b", "#ff0004", ramp=("#ffb060", "#ff4030", "#d00820", "#7a0418", "#3b0000"), tol=4, light=.12)
-    f.glow("#deaa0e", "#dead0e", "#dea60e", "#dea30e", ramp=GOLD, light=.1, tol=3)
-    f.motes(8, LEAF, seed=4)
-    f.flames(BLOOD, h=3, seed=8, sides=0, top=30, gaps=.4)
-    if f.strike and f.alt in (0, 1):
-        f.flash(OXY(11), OXY(8, 1), LEAF)
+    """Ghost fire round his hem, clear of the head. What he shoots goes off over his open hand, or in the dark
+    of the cloak when that's spread, as it leaves (looks.py has the hand out by then), then cools."""
+    skuld_fire(f, 1)
+    skuld_body(f)
+    if f.p < 3:
+        return
+    if f.pts("#3b0000"):
+        orb(f, 36, 28, LEAF, f.p == 3)
+    else:
+        orb(f, *f.mid("#35001d"), LEAF, f.p == 3)
 
 
 def skuld_fading(f):
-    f.motes(6, LEAF, seed=4)
-    f.eyes("#ff0004", ramp=BLOOD, tol=4)
+    """Coming apart, his fire going down with him."""
+    skuld_fire(f, (9 - f.alt) / 5)
+    skuld_body(f)
+
+
+def skuld_fallen(f):
+    """His remains: the fire's out, and nothing looks back."""
+    skuld_body(f, False)
+
+
+def skuld_fire(f, k):
+    foot = [x for x in range(f.w) for y in range(38, 48) if f.solid(x, y)]
+    if not foot or k <= 0:
+        return
+    left, right = min(foot), max(foot)
+    for x, h, w, beat in ((left + 1, 12, 3, 0), (left - 2, 7, 2, 2), (left + 5, 15, 2.6, 4),
+                          (right - 1, 12, 3, 1), (right + 2, 7, 2, 3), (right - 5, 15, 2.6, 5)):
+        lick(f, x, 47, h * k, w, LEAF, beat)
+    f.motes(round(4 * k), LEAF, seed=4, box=(max(2, left - 4), 20, min(45, right + 4), 40), big=.2)
+
+
+def skuld_body(f, awake=True):
+    """His own pale greens and a robe that stays wine-red, not neon, where the light falls; dark sockets with
+    an ember in them, all red when he's angry. Raised, two thin splits in the robe."""
+    f.true(*WISP)
+    for x in range(0 if f.dead else f.w):
+        for y in range(48):
+            r, g, b, _ = f.body.getpixel((x, y))
+            if r > 160 and g < 90 and b > 70:
+                f.tint(x, y, "#b02a60", .85)
+    if f.dead:
+        for line in (((14, 39), (15, 40), (15, 41), (16, 42)), ((32, 37), (31, 38), (32, 39), (32, 40))):
+            for k, (x, y) in enumerate(line):
+                f.tint(x, y, SOUL[1] if k == 1 else SOUL[4], .75)
+    angry = f.pts("#ed002b", "#ff0004", tol=4)
+    if f.dead:
+        dark = "#0a1a1e"
+        eye = (dark, dark, SOUL[3], SOUL[2]) if angry else (dark, dark, dark, SOUL[2])
+    else:
+        dark = "#4a0010" if angry else "#26020a"
+        eye = ("#ff2a1c", "#ffd8a8", "#e00c14", "#ff2a1c") if angry else (dark, dark, dark, "#ff2a1c")
+    for x, y in angry or f.pts("#3b0000", tol=4):
+        cx, cy = f.at(x, y)
+        for k in range(4):
+            f.px(cx + k % 2, cy + k // 2, eye[k] if awake else dark)
+
+
+def orb(f, x, y, ramp, off):
+    """A round of ghost fire where he strikes from: going `off` with four short points of light, or cooling."""
+    if f.dead:
+        ramp = VIOLET
+    x, y = int(x), int(y) + (0 if off else 2)
+    r = 4 if off else 2
+    if off:
+        for k in range(5, 8):
+            for i, j in ((k, 0), (-k, 0), (0, -k), (0, k)):
+                if k < 7 or j < 0 or i:
+                    f.px(x + i, y + j, ramp[k - 4])
+    for j in range(-r, r + 1):
+        for i in range(-r, r + 1):
+            d = math.hypot(i, j)
+            if d <= r + .3:
+                f.px(x + i, y + j, ramp[min(4, int(d * (3.4 if off else 1.6) / r) + (0 if off else 1))])
 
 
 def esben(f):

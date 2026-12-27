@@ -43,7 +43,10 @@ VOID_ALTS = {**{k: "void_still" for k in (*range(1, 11), *range(18, 30))}, **{k:
 SHADES = {k: "dark" for k in (1, 6, 7, 8, 9, 10, 11)}
 FADING = {k: "skuld_fading" for k in range(5, 10)}
 # whose remains, lying on their side, need a picture without what stands about it (water turned upright, fire)
-FALLEN = {"Elder Thessal the Mermaid Goddess": "thessal_fallen", "Elder Limon the Sprite God": "limon_fallen"}
+FALLEN = {"Elder Thessal the Mermaid Goddess": "thessal_fallen", "Elder Limon the Sprite God": "limon_fallen",
+          "Elder Ghost of Skuld": "skuld_fallen"}
+# the arm it strikes with is out as the shot leaves, not half the attack later
+QUICK = {"skuld"}
 # two faces side by side: turning to each shot and back would swap them at every one
 STEADY = {"Elder Limon the Sprite God"}
 RAISABLE = {
@@ -153,10 +156,13 @@ def paint(job):
         cols = im.width // w
         own = im.crop((index % cols * w, index // cols * h, index % cols * w + w, index // cols * h + h))
     frames = []
-    for p, src in enumerate(lift.poses(own) if kind == "walk" else lift.poses(own)[:1] if kind == "fallen" else [own]):
+    poses = lift.poses(own) if kind == "walk" else lift.poses(own)[:1] if kind == "fallen" else [own]
+    if kind == "walk" and who in QUICK:
+        poses[3] = poses[4].crop((0, 0, 16, 16))
+    for p, src in enumerate(poses):
         f = lift.Frame(src, p, dead, alt, who == "dark", salt=crc32(who.encode()) % 9973)
         getattr(painters, who)(f)
-        if dead and who not in ("dark", "void_still", "light", "skuld_fading", "limon"):
+        if dead and who not in ("dark", "void_still", "light", "skuld", "skuld_fading", "limon"):
             f.cracks(5, seed=len(who))
         frames.append(f.done())
     return lift.row(frames) if kind == "walk" else frames[0]
