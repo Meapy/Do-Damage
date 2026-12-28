@@ -43,6 +43,7 @@ details). Add to a group's line when a change adds to it, rather than adding ano
 
 ### Key & Pet Storage
 - **The Ivory Wyvern Key goes in:** the storage now takes it like any other dungeon key, and the Mad God Mayhem Key too.
+- **Storage upgrades cost twice the fame:** 1,000 instead of 500, for the Potion Storage and for each half of the Key & Pet Storage. The Key & Pet Storage's price in gold is still 100.
 
 ### Hard Mode
 - **Hard Mode characters can sell on the Marketplace:** list items, auction them or fill buy orders, at a 50% tax. They still can't buy, and what doesn't sell stays theirs alone while they live.

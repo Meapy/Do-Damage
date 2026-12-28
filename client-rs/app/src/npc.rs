@@ -28,7 +28,7 @@ pub mod stat {
 /// (`DbAccount.PotionStorageUpgradeCost`, fame).
 pub const NAME_CHANGE_PRICE: i32 = 50_000;
 pub const GUILD_PRICE: i32 = 1000;
-pub const STORAGE_UPGRADE_PRICE: i32 = 500;
+pub const STORAGE_UPGRADE_PRICE: i32 = 1000;
 
 /// An NPC with a panel, by its object class.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -891,7 +891,7 @@ impl Npcs {
                                 self.buttons.push((Hit::Storage(k as u8, action), br));
                             }
                         }
-                        buttons.push((Hit::Storage(0, 4), tf!("Upgrade  ·  {price} fame", price = STORAGE_UPGRADE_PRICE), Kind::Secondary));
+                        buttons.push((Hit::Storage(0, 4), tf!("Upgrade  ·  {price} fame", price = crate::hud::group_digits(STORAGE_UPGRADE_PRICE)), Kind::Secondary));
                         if let Some(e) = error {
                             ui.label(e, body[0], body[1] + body[3] - 30.0 * s, font(12.0), true, color::DANGER);
                         }

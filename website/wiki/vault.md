@@ -20,7 +20,8 @@ vault chest is **safe when a character dies**, so keep your best things here.
 - **Gift chests** are where rewards arrive: quests, community goals, the Realm Pass. You can only
   take items out.
 - **Potion storage** keeps spare stat potions, {{v:storage_base}} of each to start. Its window lets
-  you drink just enough to max a stat, so nothing is wasted.
+  you drink just enough to max a stat, so nothing is wasted. Room for {{v:storage_step}} more of every
+  potion costs {{v:storage_cost}} fame.
 - **Key & Pet Storage**, the cabinet beside it, keeps dungeon keys and pets: {{v:keypet_base}} of each
   key and {{v:keypet_base}} of each pet to start. Holding 1 more of every key, or of every pet, costs
   {{v:keypet_fame}} fame or {{v:keypet_gold}} gold, and the two are upgraded separately. The fame price

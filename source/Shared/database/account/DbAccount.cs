@@ -102,7 +102,7 @@ namespace Shared.database.account
         public int PotionStorageCapacity => PotionStorageBase + PotionStorageLevel * PotionStoragePerLevel;
         public const int PotionStorageBase = 50;
         public const int PotionStoragePerLevel = 50;
-        public const int PotionStorageUpgradeCost = 500;
+        public const int PotionStorageUpgradeCost = 1000;
         // The Key & Pet Storage's upgrades (KeyPetStore), its keys' and its pets' apart: how many were
         // bought, and how many of those with fame. Only the purchase's script writes them.
         public static string StorageLevelField(KeyPetKind kind) => kind == KeyPetKind.Pet ? "petStorageLevel" : "keyStorageLevel";
