@@ -15,6 +15,7 @@
 - Every kind of equipment gets a page (wiki/equipment/<kind>.html): the items players can get,
   tiered first, then the untiered ones, each opening to its numbers and where it comes from
   (wiki_gear.Gear).
+- The DPS calculator (dps-calculator.md): its form, tables and dps-data.js are tools/wiki_dps.py's.
 - Sprites are cut from the client's sheets (client/src) by CSS: the sheets are copied to
   wiki/sheets/ and wiki/sprites.css names them; each sprite is drawn at a whole multiple of its
   pixels, so it stays sharp.
@@ -34,6 +35,7 @@ import xml.etree.ElementTree as ET
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build_wiki as bw  # noqa: E402
 import wiki_data as wd  # noqa: E402
+import wiki_dps  # noqa: E402
 import wiki_gear  # noqa: E402
 import wiki_behave as wb  # noqa: E402
 
@@ -117,6 +119,7 @@ HOME_TILES = [("getting-started", "New here?", "Make a character, get free gear 
               ("bosses", "Bosses", "Every boss in one place, from the easiest to Oryx."),
               ("enemies", "Enemies", "What lives in the realm, land by land, and its events."),
               ("equipment", "Equipment", "Every weapon, ability, armor and ring you can find."),
+              ("dps-calculator", "DPS calculator", "Your damage a second with any class, weapon and target."),
               ("endgame", "Endgame", "The Godlands, realm events, the Oryx chain and raising Elder bosses."),
               ("nexus", "The Nexus", "Crafting, the Marketplace, quests, the Arena, pets, guilds and the rest.")]
 
@@ -224,6 +227,7 @@ class Wiki:
                 if it["group"] in SHOWN:
                     self.item_href[it["id"]] = "equipment/%s#%s" % (self.kind_file(slot), it["anchor"])
         self.index = []
+        self.dps = wiki_dps.Calculator(self)
 
     # --- monsters -----------------------------------------------------------------------------
     def mon(self, m):
@@ -365,8 +369,12 @@ class Wiki:
         return sorted(lst, key=lambda it: (order.index(it["group"]), it["tier"] if it["group"] == "tiered" else 0,
                                            it["doomed"], it["name"].lower()))
 
+    def tiered(self, slot):
+        """A kind's tiered items, lowest first, without the few that nothing gives (the Rain Bow, T18)."""
+        return [it for it in self.shown(slot) if it["group"] == "tiered" and self.equip.sources(it)]
+
     def best(self, slot):
-        tiered = [it for it in self.shown(slot) if it["group"] == "tiered"]
+        tiered = self.tiered(slot)
         return max(tiered, key=lambda it: it["tier"]) if tiered else (self.shown(slot) or [None])[0]
 
     def item_row(self, it):
@@ -470,14 +478,14 @@ class Wiki:
             for tag, words in self.CLASS_STATS if tag in c["stats"]]))
         rows = []
         for t in kinds:
-            tiered = [it for it in self.shown(t) if it["group"] == "tiered"]
+            tiered = self.tiered(t)
             start = next((it for it in self.equip.by_slot[t] if it["id"] in c["start"]), None)
             rows.append('<tr><td>%s</td><td class="n">%d</td><td>%s</td><td>%s</td></tr>' % (
                 kind_link(t), len(self.shown(t)), item_link(start) if start else "&ndash;",
                 "%s (T%d)" % (item_link(tiered[-1]), tiered[-1]["tier"]) if tiered else "&ndash;"))
         parts.append('<h2 id="gear">What it wears</h2>' + self.gen.balance.table(
             [("Kind", 0), ("Items", 1), ("Starts with", 0), ("Highest tier", 0)], rows))
-        ability = [it for it in self.shown(c["slots"][1]) if it["group"] == "tiered"] if len(c["slots"]) > 1 else []
+        ability = self.tiered(c["slots"][1]) if len(c["slots"]) > 1 else []
         rows = []
         for it in ability:
             fx, powers = self.equip.effects(it), wiki_gear.tooltip_rows(it["el"])["powers"]
@@ -490,7 +498,8 @@ class Wiki:
         if by_tier:
             parts.append('<h2 id="damage">Damage a second (DPS)</h2><p>At its highest Attack and Dexterity, wearing armor of the '
                          'same tier, against a monster with 50 defense and with every shot hitting. Abilities, rings and pets '
-                         'aren\'t counted. <a href="%sclasses.html#damage-a-second">Every class side by side</a>.</p>' % up)
+                         'aren\'t counted. <a href="%sclasses.html#damage-a-second">Every class side by side</a>, or '
+                         '<a href="%sdps-calculator.html#class=%s">try your own gear in the DPS calculator</a>.</p>' % (up, up, slugify(name)))
             parts.append(self.gen.balance.table([("Tier", 0), ("Weapon", 0), ("Armor", 0), ("DPS", 1)], [
                 '<tr><td class="t">T%d</td><td>%s</td><td>%s</td><td class="n">%d</td></tr>' % (
                     t, item_link(it), item_link(arm) if arm else "&ndash;", round(v)) for t, (it, arm, v) in by_tier.items()]))
@@ -752,6 +761,7 @@ class Wiki:
         art = {"getting-started": ("player", "Wizard"), "how-to-play": ("item", "Potion of Attack"),
                "dungeons": ("mon", "Dreadstump the Pirate King"), "bosses": ("mon", "Oryx the Mad God 1"),
                "enemies": ("mon", "Medusa"), "equipment": ("item", self.best(1)["id"] if self.best(1) else ""),
+               "dps-calculator": ("item", "Dirk of Cronus"),
                "nexus": ("npc", "Divine Forge"), "endgame": ("mon", "Oryx the Ascended God")}
         tiles = []
         for slug, title, why in HOME_TILES:
@@ -1134,7 +1144,9 @@ class Wiki:
     GEN = {"home-tiles": gen_home_tiles, "nexus": gen_nexus, "pet-gallery": gen_pet_gallery, "classes": gen_classes, "class-picker": gen_class_picker,
            "potions": gen_potions, "bags": gen_bags, "tiers": gen_tiers, "dungeons": gen_dungeons,
            "bosses": gen_bosses, "realm": gen_realm, "events": gen_events, "camps": gen_camps, "guardians": gen_guardians, "lairs": gen_lairs, "equipment": gen_equipment,
-           "empowered-items": gen_empowered_items}
+           "empowered-items": gen_empowered_items,
+           "dps-calculator": lambda self, used: self.dps.form(used), "dps-weapons": lambda self, used: self.dps.weapons_table(used),
+           "dps-best": lambda self, used: self.dps.best(used), "dps-example": lambda self, used: self.dps.example(used)}
 
     def generate(self, name, used):
         if name in self.GEN:
@@ -1337,11 +1349,14 @@ def build(out_root, values=None):
                                          p["pager"], p["art"], p["crumb"], head=p["head"])))
         w.index.extend(p["entries"])
 
+    calc = w.dps.data()  # first: its weapons' sprites go in sprites.css too
     css = w.sp.write(out) + w.equip.write_assets(out)
     data = json.dumps(w.index, ensure_ascii=False, separators=(",", ":"))
-    stamp = hashlib.sha1((data + css).encode("utf-8")).hexdigest()[:10]
+    stamp = hashlib.sha1((data + css + calc).encode("utf-8")).hexdigest()[:10]
     with open(os.path.join(out, "search-index.js"), "w", encoding="utf-8", newline="\n") as f:
         f.write("// The wiki's search index, written by tools/wiki_site.py\nwindow.WIKI_INDEX = %s;\n" % data)
+    with open(os.path.join(out, "dps-data.js"), "w", encoding="utf-8", newline="\n") as f:
+        f.write(calc)
     for url, page in written:
         with open(os.path.join(out, url.replace("/", os.sep)), "w", encoding="utf-8", newline="\n") as f:
             f.write(page.replace("@INDEX@", stamp))

@@ -31,4 +31,5 @@ How it's worked out:
   defense, so they always do their full damage.
 - You fire (1.5 + 6.5 × Dexterity ÷ 75) times a second, times the weapon's rate of fire.
 
-Abilities, rings, pets and effects such as Damaging and Berserk aren't counted.
+Abilities, rings, pets and effects such as Damaging and Berserk aren't counted. To count your own gear,
+stats and target, use the [DPS calculator](dps-calculator.html).

@@ -423,3 +423,79 @@ a.loot:hover { border-color: var(--edge); color: var(--text); }
 
 /* the Empowered bosses' items on the Endgame page: the boss under the item's name */
 .ri .loot-name small { display: block; color: var(--text-muted); font-size: .72rem; }
+
+/* --- the DPS calculator (dps.js) ------------------------------------------------------------- */
+.dps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 12px; align-items: start; margin-bottom: 1.4em; }
+.dps[hidden], .dps [hidden] { display: none; }
+.dps-form { display: grid; gap: 18px; min-width: 0; padding: 18px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+.dps p { margin: 0; }
+.dps small { color: var(--text-muted); font-size: .8rem; font-weight: 400; }
+.dps small:empty { display: none; }
+.dps-step { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 14px; align-items: start; }
+.dps-art { display: grid; place-items: center; width: 56px; height: 56px; margin-top: 10px; background: var(--well); border-radius: var(--radius); }
+.dps-art:empty { visibility: hidden; }
+.dps-f { display: grid; gap: 5px; min-width: 0; font-size: .9rem; color: var(--text-dim); }
+.dps-step .dps-f > span { font-weight: 600; color: var(--text); }
+.dps select, .dps input[type="number"] {
+  width: 100%; min-width: 0; padding: 10px; background: var(--well); border: 1px solid var(--line-hi); border-radius: 4px;
+  color: var(--text); font: 500 1rem var(--body);
+}
+.dps input[type="range"] { width: 100%; height: 28px; margin: 0; accent-color: var(--ember); cursor: pointer; }
+.dps :is(select, input, summary):focus-visible, .dps-list button:focus-visible, .dps-do button:focus-visible { outline: 2px solid var(--ember); outline-offset: 1px; }
+.dps-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; }
+#dps-own, #dps-any { display: grid; gap: 12px; margin-left: 70px; font-size: .86rem; color: var(--text-dim); }
+.dps-c { display: flex; gap: 10px; align-items: start; font-size: .92rem; cursor: pointer; }
+.dps-c input { flex: none; width: 20px; height: 20px; margin: 1px 0 0; accent-color: var(--ember); }
+.dps-c small { display: block; }
+.dps-opt { border-top: 1px solid var(--line); padding-top: 14px; }
+.dps-opt summary { cursor: pointer; }
+.dps-opt summary b { font-size: .92rem; }
+.dps-opt summary small { display: block; margin: 2px 0 0 17px; }
+.dps-opt > div { display: grid; gap: 10px; padding-top: 6px; font-size: .86rem; color: var(--text-dim); }
+.dw-prose .dps-h { margin: 14px 0 0; padding: 0; border: 0; font: 600 .92rem var(--body); letter-spacing: 0; color: var(--text); }
+.dps-out { display: grid; gap: 16px; min-width: 0; padding: 18px; background: var(--surface); border: 1px solid var(--ember); border-radius: var(--radius); }
+@media (min-width: 761px) { .dps-out { position: sticky; top: 84px; } }
+.dps-n { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; color: var(--text-dim); }
+.dps-n b { font: clamp(2.2rem, 5vw, 3.4rem)/1.1 var(--display); color: var(--gold); }
+.dps-say { display: grid; gap: 8px; line-height: 1.5; color: var(--text-dim); }
+.dps-say b { color: var(--text); }
+.dps-out dl { margin: 10px 0 0; }
+.dps-out dl div { display: flex; justify-content: space-between; gap: 16px; padding: 7px 0; font-size: .9rem; }
+.dps-out dt { color: var(--text-dim); }
+.dps-out dd { margin: 0; text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
+.dps-do { display: flex; flex-wrap: wrap; gap: 8px; }
+.dps-do button {
+  padding: 9px 14px; background: var(--surface-hi); border: 1px solid var(--line-hi); border-radius: 4px; color: var(--text);
+  font: 600 .88rem var(--body); cursor: pointer;
+}
+.dps-do button:hover { border-color: var(--ember); }
+/* every weapon: a bar as long as its share of the best one's damage */
+.dw-prose .dps-list { display: grid; gap: 6px; max-width: 72ch; margin: 0 0 12px; padding: 0; list-style: none; }
+.dps-list li { margin: 0; }
+.dps-list button {
+  position: relative; display: grid; grid-template-columns: 36px minmax(0, 1fr) auto 58px; gap: 12px; align-items: center; width: 100%;
+  min-height: 54px; padding: 8px 14px 11px 10px; overflow: hidden; background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--radius); color: var(--text); font: 500 .95rem var(--body); text-align: left; cursor: pointer;
+}
+.dps-list button:hover { border-color: var(--line-hi); background: var(--surface-hi); }
+.dps-list button[aria-pressed="true"] { border-color: var(--ember); background: var(--surface-hi); }
+.dps-list .spr { justify-self: center; }
+.dps-name { min-width: 0; }
+.dps-name b { font-weight: 600; }
+.dps-name small { margin-left: 8px; color: var(--text-muted); }
+.dps-num, .dps-pct { text-align: right; font-variant-numeric: tabular-nums; }
+.dps-num { font-weight: 700; }
+.dps-pct { font-size: .84rem; color: var(--text-muted); }
+.dps-pct.up { color: var(--good); }
+.dps-pct.down { color: var(--ember-hi); }
+.dps-list [aria-pressed="true"] .dps-pct { color: var(--gold); }
+.dps-bar { position: absolute; left: 0; bottom: 0; height: 3px; background: var(--violet); }
+.dps-list [aria-pressed="true"] .dps-bar { background: var(--ember); }
+/* on a phone the number stays at the bottom of the screen while the form is filled in */
+@media (max-width: 760px) {
+  .dps { display: flex; flex-direction: column; align-items: stretch; }
+  .dps-out { display: contents; }
+  .dps-n { position: sticky; z-index: 5; bottom: 0; padding: 10px 16px; background: var(--surface-hi); border: 1px solid var(--ember); border-radius: var(--radius); }
+  .dps-say, .dps-out .dps-opt, .dps-out .dps-do { padding-inline: 4px; }
+  #dps-own, #dps-any { margin-left: 0; }
+}

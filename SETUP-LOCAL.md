@@ -1041,6 +1041,11 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   and Piratess leave its portal 3% of the time, in both realms. Before, only the Gelatinous
   Cubes, some lowland monsters (1%) and four Realm 2 quest monsters (30%) did. World server only.
 
+- **The wiki's DPS calculator** (2026-12-28; `tools/wiki_dps.py`, `website/wiki/dps.js`,
+  `dps-calculator.md`): damage a second for any class, weapon and target, from the server's rules
+  (`StatsManager`, `Player.ShotProjectile`, the client's half-tile hit box). The rules are in both
+  files, so a change to them goes in both. The wiki no longer names an item nothing gives (the Rain
+  Bow, T18) as a kind's highest tier (`Wiki.tiered`). Website only.
 - **The website and wiki for search engines** (2026-12-28; `website/moved.txt`, `website/404.html`,
   `deploy.py` `site_pages`, `build_site.py` `share_tags`, `wiki_site.py`): Google Search Console
   showed 28 of the 38 pages Google had ever listed answering 404 since the wiki was remade, and 17
