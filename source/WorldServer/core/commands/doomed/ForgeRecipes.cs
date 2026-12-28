@@ -309,12 +309,11 @@ namespace WorldServer.core.commands.doomed
                     foreach (var drop in def.Item2)
                         drop.Populate(defs);
             var dropped = new HashSet<string>();
-            var pools = new Loot();
             foreach (var d in defs)
             {
                 if (d.Item != null)
                     dropped.Add(d.Item);
-                else if (pools.GetItems(d.ItemType, d.Tier) is { } pool)
+                else if (Loot.GetItems(d.ItemType, d.Tier) is { } pool)
                     dropped.UnionWith(pool.Select(i => i.ObjectId));
             }
             return dropped;

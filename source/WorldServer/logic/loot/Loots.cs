@@ -21,16 +21,17 @@ using WorldServer.networking.packets.outgoing;
 
 namespace WorldServer.logic.loot
 {
+    // what a realm set piece's chest holds (core/setpieces)
     public class ChestLoot
     {
-        private readonly static List<MobDrops> ChestItems = new List<MobDrops>();
+        private readonly MobDrops[] _drops;
 
-        public ChestLoot(params MobDrops[] drops) => ChestItems.AddRange(ChestItems);
+        public ChestLoot(params MobDrops[] drops) => _drops = drops;
 
         public IEnumerable<Item> CalculateItems(GameServer core, Random random, int min, int max)
         {
             var consideration = new List<LootDef>();
-            foreach (var i in ChestItems)
+            foreach (var i in _drops)
                 i.Populate(consideration);
 
             var retCount = random.Next(min, max);
@@ -39,7 +40,9 @@ namespace WorldServer.logic.loot
             {
                 if (random.NextDouble() < i.Probabilty)
                 {
-                    yield return core.Resources.GameData.Items[core.Resources.GameData.IdToObjectType[i.Item]];
+                    yield return i.Item == null
+                        ? Loot.Pick(Loot.GetItems(i.ItemType, i.Tier))
+                        : core.Resources.GameData.Items[core.Resources.GameData.IdToObjectType[i.Item]];
                     retCount--;
                 }
 
@@ -72,7 +75,7 @@ namespace WorldServer.logic.loot
         private static readonly object ChristmasUntieredItemsLock = new object();
 
         // a pool's item, each as likely as the others but TierLoot.ExtraPoolItems at their weight
-        private static Item Pick(List<Item> items)
+        internal static Item Pick(List<Item> items)
         {
             double Weight(Item i) => TierLoot.ExtraPoolItems.TryGetValue(i.ObjectId, out var e) ? e.Weight : 1;
             var r = Random.Shared.NextDouble() * items.Sum(Weight);
@@ -82,7 +85,7 @@ namespace WorldServer.logic.loot
             return items[^1];
         }
 
-        public List<Item> GetItems(ItemType itemType, int tier)
+        public static List<Item> GetItems(ItemType itemType, int tier)
         {
             if (Items.TryGetValue(itemType, out var keyValuePairs))
                 if (keyValuePairs.TryGetValue(tier, out var items))

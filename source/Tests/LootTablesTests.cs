@@ -30,6 +30,30 @@ namespace Tests
     {
         private static readonly JsonSerializerOptions Plain = new JsonSerializerOptions { Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping };
 
+        // The realm set pieces' chests stood empty: their lists were never kept, and a tier roll has no
+        // item name to look up.
+        [Fact]
+        public void SetPieceChestsHoldWhatTheyList()
+        {
+            Assert.NotNull(Game.Value.Data);   // the tier pools
+            var server = (GameServer)RuntimeHelpers.GetUninitializedObject(typeof(GameServer));
+            var chests = typeof(GameServer).Assembly.GetTypes()
+                .SelectMany(t => t.GetFields(BindingFlags.Static | BindingFlags.NonPublic | BindingFlags.Public | BindingFlags.DeclaredOnly))
+                .Where(f => f.FieldType == typeof(ChestLoot)).ToList();
+            Assert.NotEmpty(chests);
+            foreach (var field in chests)
+            {
+                var chest = (ChestLoot)field.GetValue(null);
+                var held = Enumerable.Range(0, 200).Select(n => chest.CalculateItems(server, new Random(n), 3, 8).ToList()).ToList();
+                Assert.All(held, items => Assert.InRange(items.Count, 0, 7));
+                Assert.DoesNotContain(null, held.SelectMany(i => i));
+                Assert.InRange(held.Average(i => i.Count), 1.5, 5);
+            }
+
+            var one = new ChestLoot(new TierLoot(5, ItemType.Weapon)).CalculateItems(server, new Random(1), 3, 8);
+            Assert.Equal(5, Assert.Single(one).Tier);
+        }
+
         private sealed class Row
         {
             public LootDef Def;
