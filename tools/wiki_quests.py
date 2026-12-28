@@ -74,19 +74,6 @@ class Quests:
         return ('<div class="table-wrap"><table><thead><tr><th>Bonus</th><th>How</th><th>Reward</th></tr></thead>'
                 "<tbody>%s</tbody></table></div>" % "".join(rows))
 
-    def login(self):
-        days = self.q["login"]
-        milestones = set(self.q.get("loginMilestones", []))
-        rows = []
-        for week in range(0, len(days), 7):
-            cells = []
-            for d in range(week, min(week + 7, len(days))):
-                star = " &#9733;" if d + 1 in milestones else ""
-                cls = ' class="q-milestone"' if d + 1 in milestones else ""
-                cells.append("<td%s><span class=\"dim\">Day %d%s</span><br>%s</td>" % (cls, d + 1, star, self.rewards(days[d])))
-            rows.append("<tr>%s</tr>" % "".join(cells))
-        return '<div class="table-wrap"><table class="q-track"><tbody>%s</tbody></table></div>' % "".join(rows)
-
     def achievements(self):
         names = self.q.get("tierNames", ["Bronze", "Silver", "Gold", "Ember"])
         out = []
@@ -103,26 +90,6 @@ class Quests:
             out.append('<h3 id="ach-%s">%s</h3><div class="table-wrap"><table><thead><tr><th>Achievement</th><th>What counts</th>'
                        "<th>%s</th></tr></thead><tbody>%s</tbody></table></div>" % (esc(cat.lower().replace(" ", "-")), esc(cat), " / ".join(names), "".join(rows)))
         return "".join(out)
-
-    def tiers(self):
-        names = self.q.get("tierNames", [])
-        rows = []
-        for i, pts in enumerate(self.q["tierPoints"]):
-            rewards = self.q["tierRewards"][min(i, len(self.q["tierRewards"]) - 1)]
-            rows.append('<tr><td><b style="color:%s">%s</b></td><td>%d points</td><td>%s</td></tr>'
-                        % (TIER_COLORS[i % 4], esc(names[i] if i < len(names) else "Tier %d" % (i + 1)), pts, self.rewards(rewards)))
-        return ('<div class="table-wrap"><table><thead><tr><th>Tier</th><th>Points</th><th>Reward</th></tr></thead>'
-                "<tbody>%s</tbody></table></div>" % "".join(rows))
-
-    def ranks(self):
-        rows = []
-        for r in self.q["ranks"]:
-            color = r.get("color")
-            swatch = ('<span class="q-swatch" style="background:#%s"></span> <span style="color:#%s">%s</span>'
-                      % (color[2:], color[2:], esc(r["name"]))) if color else '<span class="dim">your usual colour</span>'
-            rows.append("<tr><td><b>%s</b></td><td>%s</td><td>%s</td></tr>" % (esc(r["name"]), "{:,}".format(r["points"]), swatch))
-        return ('<div class="table-wrap"><table><thead><tr><th>Rank</th><th>Points</th><th>Chat name colour</th></tr></thead>'
-                "<tbody>%s</tbody></table></div>" % "".join(rows))
 
     def values(self):
         q = self.q

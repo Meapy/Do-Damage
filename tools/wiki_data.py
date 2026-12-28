@@ -368,14 +368,6 @@ class Data:
                 return s0 + (s1 - s0) * math.log(elder_hp / h0) / math.log(h1 / h0)
         return curve[-1][1]
 
-    def empowered_health(self, elder_hp):
-        return elder_hp + round(elder_hp * (self.empowered_scale(elder_hp) - 1))
-
-    def empowered_defense_bonus(self, defense):
-        """The defense an Empowered boss adds (Empowered.DefenseBonusFor)."""
-        top = self.resurrection()["empowered"].get("DefenseBonusMax", 10)
-        return max(0, int(math.floor(top * (1 - defense / 100.0) + 0.5)))
-
     # TierLoot(5, ItemType.Weapon ...) or TierLoot(tier: 5, type: ItemType.Weapon ...)
     # ItemLoot("x", 0.01) or ItemLoot(item: "x", probability: 0.01); OnePlayerLoot("x", 0.5, 0.01)
     # by its one player's chance
@@ -1356,15 +1348,6 @@ def mystery_crate():
     return [(i, int(w)) for i, w in re.findall(r'\("([^"]+)",\s*(\d+)\)', m.group(1))] if m else []
 
 
-def mystery_keys():
-    """What each Mystery Key opens: [(key, [portal ids])] (Player.MysteryBoxes.cs MysteryKeys)."""
-    src = _read(os.path.join(SRC, "WorldServer", "core", "objects", "player", "Player.MysteryBoxes.cs"))
-    m = re.search(r'MysteryKeys\s*=\s*new Dictionary<string, string\[\]>\s*\{(.*?)\n        \};', src, re.S)
-    if not m:
-        return []
-    return [(k, re.findall(r'"([^"]+)"', body)) for k, body in re.findall(r'\["([^"]+)"\]\s*=\s*new\[\]\s*\{(.*?)\}', m.group(1), re.S)]
-
-
 def mystery_sets():
     """The boxes that give a piece of one set, evenly: {box: [item ids]} (Player.MysteryBoxes.cs MysterySets)."""
     src = _read(os.path.join(SRC, "WorldServer", "core", "objects", "player", "Player.MysteryBoxes.cs"))
@@ -1424,7 +1407,6 @@ def _chance(text):
 
 
 # --- commands --------------------------------------------------------------------------------
-RANKS = ["Regular", "Donator", "Supporter", "Sponsor", "Sandbox", "Moderator", "Admin"]
 
 
 def commands():

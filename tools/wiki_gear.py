@@ -1,26 +1,12 @@
-"""The wiki's gear pages, which tools/build_wiki.py builds with the rest: every weapon, ability, armor
-and ring in the game's XML, with its sprite, its numbers and where it comes from.
-
-- wiki/gear/<kind>.html: one page per kind of item (sword, spell, robe...; the rings are
-  gear/rings.html), its items grouped as the client colours their slots: tiered (by tier),
-  untiered (UT), future additions (untiered items with no source yet), unobtainable (taken out of
-  the game's drops), set pieces (ST), Legendary,
-  Ascended, Ethereal, rewards, admin and test items. Tabs on top lead to the four categories and the
-  kinds in the one shown.
-- wiki/gear/weapons.html, abilities.html and armor.html: a category's kinds.
-- wiki/classes/<class>.html: one page per class, a tab each for the weapons, abilities, armor and
-  rings it can use (#weapon, #ability, #armor, #ring).
-- wiki/icons.css and wiki/sheets/: the client's own sprite sheets (client/src, through the Rust
-  client's manifest) and a class per sheet, so each icon is a crop of its sheet.
-- The landing page is the guide website/wiki/gear.md, whose {{gen:gear}} is `overview()`.
-- The Pets guide (website/wiki/pets.md) takes its lists from here too, for the sprites:
-  `pet_generators()` and `pet_summons()`.
+"""The gear in the game's XML for the wiki: every weapon, ability, armor and ring, with its sprite,
+its numbers and where it comes from. tools/wiki_site.py builds the equipment and class pages with it,
+and wiki/icons.css and wiki/sheets/ are written here: the client's own sprite sheets (through the Rust
+client's manifest) and a class per sheet, so each icon is a crop of its sheet.
 
 A category is where the classes wear the slot type (a class's slots are weapon, ability, armor,
 ring), so a Wakizashi is an ability, as it is for the Samurai.
 """
 import hashlib
-import math
 import os
 import re
 import shutil
@@ -49,11 +35,6 @@ GROUPS = [
     ("test", "Test items", "Test", "Left in the game's data from testing."),
 ]
 GROUP_NAMES = {g: (title, tag) for g, title, tag, _ in GROUPS}
-# groups a kind's page shows even with no items in them: the kinds whose untiered items have been
-# reworked, whose special items are plain untiered ones for now
-REWORKED = {"legendary", "ascended", "ethereal"}
-ALWAYS_SHOWN = {"Ring": REWORKED, "Dagger": REWORKED, "Bow": REWORKED, "Staff": REWORKED, "Wand": REWORKED,
-                "Katana": REWORKED, "Sword": REWORKED, "abilities": REWORKED}  # a kind, or a whole category
 PLURAL = {"Staff": "Staves", "Dual Blades": "Dual Blades", "Shuriken": "Shuriken", "Wakizashi": "Wakizashi",
           "Leather armor": "Leather armor", "Heavy armor": "Heavy armor", "Wings": "Wings"}
 STAT = {0: "HP", 3: "MP", 20: "Att", 21: "Def", 22: "Spd", 26: "Vit", 27: "Wis", 28: "Dex"}
@@ -293,13 +274,6 @@ class Gear:
         if len(self.kinds[cat]) == 1:
             return cat + ".html"
         return self.h.slugify(self.kind_name(slot)) + ".html"
-
-    def category_file(self, cat):
-        kinds = self.kinds[cat]
-        return self.kind_file(kinds[0]) if len(kinds) == 1 else cat + ".html"
-
-    def class_file(self, c):
-        return self.h.slugify(c["name"]) + ".html"
 
     def _edge_colours(self):
         """The slot edge colours from the client (wiki_data.tier_colours)."""
@@ -805,56 +779,6 @@ class Gear:
                 x, y = (index % cols) * bw * scale, (index // cols) * bh * scale
         return [edge, cls, x, y]
 
-    def card(self, it):
-        h = self.h
-        rows = []
-        nums = self.numbers(it)
-        if nums:
-            rows.append('<p class="it-nums">%s</p>' % " <span class=\"sep\">&middot;</span> ".join(nums))
-        # its own rows, keywords, powers and details, in the tooltip's order (client-rs itemtip.rs)
-        tip = tooltip_rows(it["el"])
-        for label, values in tip["rows"]:
-            if not values:
-                rows.append('<p class="it-line it-head">%s</p>' % h.esc(label))
-            elif label:
-                rows.append('<p class="it-line"><span>%s</span> %s</p>' % (h.esc(label), "<br>".join(map(h.esc, values))))
-            else:
-                rows.append('<p class="it-line">%s</p>' % h.esc(values[0]))
-        if tip["keywords"]:
-            rows.append('<p class="it-kw">%s</p>' % "".join("<span>%s</span>" % h.esc(k) for k in tip["keywords"]))
-        fx = self.effects(it)
-        if fx:
-            rows.append('<p class="it-line"><span>On use</span> %s</p>' % h.esc(fx[0].upper() + fx[1:]))
-        for trigger, when, what in tip["powers"]:
-            rows.append('<p class="it-line it-power"><span>%s</span>%s%s</p>' % (
-                h.esc(trigger), ' <em>%s</em>' % h.esc(when) if when else "", " " + h.esc(what) if what else ""))
-        eq = self.on_equip(it)
-        if eq:
-            rows.append('<p class="it-line it-eq"><span>On equip</span> %s</p>' % h.esc(eq))
-        for what in tip["details"]:
-            rows.append('<p class="it-line it-detail">%s</p>' % h.esc(what))
-        desc = it["desc"].strip()
-        if desc:
-            rows.append('<p class="it-desc">%s</p>' % h.esc(desc))
-        src = self.sources(it)
-        flags = []
-        if it["soulbound"]:
-            flags.append("Soulbound")
-        # drawn by a player in the Sprite Editor (tools/community_sprites.py), as the tooltip credits them
-        by = (it["el"].findtext("SpriteBy") or "").strip()
-        if by:
-            flags.append(h.esc("Sprite by " + by))
-        if src or flags:
-            rows.append('<dl class="it-src">%s%s</dl>' % (
-                "".join("<div><dt>%s</dt><dd>%s</dd></div>" % r for r in src),
-                '<div class="it-flags"><dd>%s</dd></div>' % " &middot; ".join(flags) if flags else ""))
-        search = " ".join([it["name"], it["id"], self.tag(it), it["kind"], GROUP_NAMES[it["group"]][0]]
-                          + [re.sub(r"<[^>]+>", "", v) for _, v in src])
-        return ('<article class="it" id="%s" data-search="%s">%s<div class="it-body"><h3><span>%s</span>'
-                '<span class="tag" style="--c:%s">%s</span></h3>%s</div></article>' % (
-                    it["anchor"], h.esc(search.lower()), self.icon(it), h.esc(it["name"]), self.edge(it),
-                    h.esc(self.tag(it)), "".join(rows)))
-
     def item_text(self, it):
         """The item's words for the search."""
         bits = [self.tag(it), it["kind"]]
@@ -870,309 +794,12 @@ class Gear:
         return re.sub(r"\s+", " ", ". ".join(bits)).strip()[:220]
 
     # --- lists --------------------------------------------------------------------------------
-    def groups(self, slot, level, prefix=""):
-        """A kind's items under a heading per group."""
-        h = self.h
-        parts = []
-        lst = self.by_slot.get(slot, [])
-        shown = (ALWAYS_SHOWN.get(lst[0]["kind"]) or ALWAYS_SHOWN.get(lst[0]["category"], set())) if lst else set()
-        for g, title, _, blurb in GROUPS:
-            its = [it for it in lst if it["group"] == g]
-            if not its and g not in shown:
-                continue
-            ident = prefix + g
-            parts.append('<section class="its-group"><h%d id="%s"><a class="anchor" href="#%s" aria-hidden="true">#</a>'
-                         '%s <span class="count">%d</span></h%d><p class="dim">%s</p><div class="its">%s</div></section>'
-                         % (level, ident, ident, h.esc(title), len(its), level, h.esc(blurb),
-                            "".join(self.card(it) for it in its)))
-        return "\n".join(parts)
-
-    def counts(self, slot):
-        lst = self.by_slot.get(slot, [])
-        bits = []
-        for g, _, tag, _ in GROUPS:
-            n = sum(1 for it in lst if it["group"] == g)
-            if n:
-                bits.append("%d %s" % (n, {"tiered": "tiered", "future": "future additions"}.get(g, tag)))
-        return " &middot; ".join(bits)
-
-    def best(self, slot):
-        """The item that stands for a kind: its top tier, else its first item."""
-        lst = self.by_slot.get(slot, [])
-        tiered = [it for it in lst if it["group"] == "tiered" and not it["doomed"]] or \
-                 [it for it in lst if it["group"] == "tiered"]
-        return max(tiered, key=lambda it: it["tier"]) if tiered else (lst[0] if lst else None)
-
-    def worn_by(self, slot, up=""):
-        return ", ".join('<a href="%sclasses/%s">%s</a>' % (up, self.class_file(c), self.h.esc(c["name"]))
-                         for c in self.wearers.get(slot, []))
-
-    def tabs(self, cat=None, slot=None, by_class=False):
-        """The tab rows on a gear page (all of them are in wiki/gear or wiki/classes)."""
-        h = self.h
-        top = ['<a href="../gear.html">Overview</a>']
-        for c, title, _, _ in CATEGORIES:
-            cur = ' aria-current="page"' if c == cat else ""
-            top.append('<a href="../gear/%s"%s>%s</a>' % (self.category_file(c), cur, title))
-        top.append('<a href="../gear.html#by-class"%s>By class</a>' % (' aria-current="page"' if by_class else ""))
-        out = '<nav class="tabs" aria-label="Gear">%s</nav>' % "".join(top)
-        if cat and len(self.kinds[cat]) > 1:
-            sub = []
-            for t in self.kinds[cat]:
-                cur = ' aria-current="page"' if t == slot else ""
-                sub.append('<a href="%s"%s>%s <span>%d</span></a>' % (
-                    self.kind_file(t), cur, h.esc(plural(self.kind_name(t))), len(self.by_slot.get(t, []))))
-            out += '<nav class="tabs tabs-sub" aria-label="%s">%s</nav>' % (
-                h.esc(dict((c[0], c[1]) for c in CATEGORIES)[cat]), "".join(sub))
-        return out
-
-    def filter(self, ident, what):
-        return ('<div class="filter"><label for="%s">Filter</label><input id="%s" type="search" placeholder="%s" '
-                'data-filter=".it" autocomplete="off"></div>' % (ident, ident, what))
-
-    def kind_cards(self, cat, up=""):
-        h = self.h
-        cards = []
-        for t in self.kinds[cat]:
-            b = self.best(t)
-            cards.append('<a class="kind" href="%sgear/%s">%s<span class="kind-name">%s</span>'
-                         '<span class="kind-n">%s</span><span class="kind-who">%s</span></a>' % (
-                             up, self.kind_file(t), self.icon(b) if b else "", h.esc(plural(self.kind_name(t))),
-                             self.counts(t), h.esc(", ".join(c["name"] for c in self.wearers.get(t, []))
-                                                   or "No class wears these")))
-        return '<div class="kinds">%s</div>' % "".join(cards)
 
     # --- the landing page, {{gen:gear}} in gear.md ----------------------------------------------
-    def overview(self, used):
-        h = self.h
-        parts = []
-        for cat, title, _, _ in CATEGORIES:
-            used.add(cat)
-            n = sum(len(self.by_slot.get(t, [])) for t in self.kinds[cat])
-            parts.append('<h2 id="%s"><a class="anchor" href="#%s" aria-hidden="true">#</a>%s <span class="count">%d</span></h2>'
-                         % (cat, cat, title, n))
-            parts.append(self.kind_cards(cat))
-        used.add("by-class")
-        parts.append('<h2 id="by-class"><a class="anchor" href="#by-class" aria-hidden="true">#</a>By class</h2>'
-                     '<p>Everything one class can use, on one page: a tab each for its weapons, abilities, armor and rings.</p>')
-        rows = []
-        for c in self.classes:
-            kinds = [plural(self.kind_name(t)) for t in c["slots"][:3] if t in self.by_slot]
-            b = self.best(c["slots"][0]) if c["slots"] and c["slots"][0] in self.by_slot else None
-            rows.append('<a class="kind" href="classes/%s">%s<span class="kind-name">%s</span><span class="kind-n">%s</span></a>' % (
-                self.class_file(c), self.icon(b) if b else "", h.esc(c["name"]), h.esc(", ".join(kinds))))
-        parts.append('<div class="kinds">%s</div>' % "".join(rows))
-        return "\n".join(parts)
 
     # --- pets, on the Pets guide (pets.md) ----------------------------------------------------
-    def _item_sources(self, oid):
-        """Drops and shops of a non-gear item: [(label, html)]."""
-        h, d = self.h, self.d
-        rows = []
-        drops = h.unique([(m, c) for m, c in self.gen.idx.get(oid, []) if not h.HIDDEN_MONSTER.search(m) and c], d)
-        if drops:
-            names = ["%s (%s)" % (h.esc(h.who(d, m)), h.pct(c)) for m, c in drops[:4]]
-            if len(drops) > 4:
-                names.append("%d more" % (len(drops) - 4))
-            rows.append(("Drops from", ", ".join(names)))
-        for shop, price, currency in self.shop.get(oid, []):
-            rows.append(("Shop", "<code>/shop %s</code>, %d %s" % (h.esc(shop), price, h.esc(currency))))
-        if oid in self.gen.bazaar:
-            price, shop = self.gen.bazaar[oid]
-            rows.append(("Shop", "Nexus Bazaar (%s), %d fame" % (h.esc(shop), price)))
-        if oid in self.gen.elder_keys:
-            rows.append(("Shop", "Nexus Bazaar (Elder Keys) or <code>/shop elderkeys</code>, %d gold" % self.gen.elder_keys[oid]))
-        return rows
-
-    def _pet_card(self, ident, texture, edge, name, tag, lines, desc, src, flags, search):
-        h = self.h
-        rows = list(lines)
-        if desc:
-            rows.append('<p class="it-desc">%s</p>' % h.esc(desc))
-        if src or flags:
-            rows.append('<dl class="it-src">%s%s</dl>' % (
-                "".join("<div><dt>%s</dt><dd>%s</dd></div>" % r for r in src),
-                '<div class="it-flags"><dd>%s</dd></div>' % " &middot; ".join(flags) if flags else ""))
-        return ('<article class="it" id="%s" data-search="%s">%s<div class="it-body"><h3><span>%s</span>'
-                '<span class="tag" style="--c:%s">%s</span></h3>%s</div></article>' % (
-                    ident, h.esc(search.lower()), self.sprite(texture, edge), h.esc(name), edge, h.esc(tag),
-                    "".join(rows)))
-
-    def _filter_box(self, ident, what, target):
-        return ('<div class="filter"><label for="%s">Filter</label><input id="%s" type="search" placeholder="%s" '
-                'data-filter="%s" autocomplete="off"></div>' % (ident, ident, what, target))
-
-    def pet_generators(self, used):
-        """Every PermaPet item: the pet it gives, its numbers and where to get it."""
-        h, d = self.h, self.d
-        sold = d.bazaar_pets()
-        price = d.pet_generator_price
-        edge = self._edges.get("untiered", SPECIAL_EDGE)
-        ids = set()
-        cards = []
-        # by size, the biggest first, then the strongest
-        order = {"Huge": 0, "Large": 1, "Medium": 2, "Small": 3, "Tiny": 4}
-        for p in sorted(d.pets(), key=lambda p: (order.get(p["size"], 4), -_pet_kit(p["size"], p["dps"]), p["name"].lower())):
-            oid = p["item"]
-            last = PET_MAX_LEVEL.get(p["size"])
-            kit = _pet_kit(p["size"], p["dps"])
-            if last and kit:
-                # level 1 to its last (PetLevels.DamageScale), times PetLevels.Effectiveness
-                lines = ['<p class="it-nums">Damage a second <b>%s</b> &rarr; <b>%s</b></p>' % (
-                    "{:,}".format(_pet_round(kit * 0.6 * PET_EFFECTIVENESS)),
-                    "{:,}".format(_pet_round(kit * _pet_top(p["size"])[0] * PET_EFFECTIVENESS)))]
-            else:
-                lines = (['<p class="it-nums">Damage a second <b>%d</b></p>' % _pet_round(kit * PET_EFFECTIVENESS)]
-                         if kit else [])
-            if last:
-                lines.append('<p class="it-line"><span>Levels</span> 1 to %d, fed by the Pen Keeper</p>' % last)
-            grown_huge = _pet_grown_huge(p["size"], p["dps"])
-            if grown_huge:
-                lines.append('<p class="it-line"><span>Grown to Huge</span> %s damage a second at level 30</p>' % "{:,}".format(grown_huge))
-            pet = d.name(p["pet"]) if p["pet"] else ""
-            if pet and pet != p["name"]:
-                lines.append('<p class="it-line"><span>Pet</span> %s</p>' % h.esc(pet))
-            # healing, its own block: what one heal restores, how often, and about how much a second
-            # (as every pet really does it: PetLevels.Effective)
-            def grown(amount):
-                nums = [int(x) for x in re.findall(r"\d+", amount or "")]
-                return _pet_effective(_pet_round(nums[0] * _pet_top(p["size"])[1])) if last and len(nums) == 1 else None
-            def effective(amount):
-                return re.sub(r"\d+", lambda m: str(_pet_effective(int(m.group(0)))), amount or "")
-            heals = [r for r in (_heal_row(effective(p["hp"]), "HP", p["hpms"], grown(p["hp"])),
-                                 _heal_row(effective(p["mp"]), "MP", p["mpms"], grown(p["mp"]))) if r]
-            if heals:
-                lines.append('<dl class="it-heal"><span>Heals</span>%s</dl>' % "".join(
-                    '<div class="%s"><dt>%s</dt><dd>%s</dd></div>' % (what.lower(), what, value) for what, value in heals))
-            # a bleed ("Bleeds 83 over 3s") as the pet really does it
-            effects = [re.sub(r"^Bleeds (\d+)", lambda m: "Bleeds %d" % _pet_effective(int(m.group(1))), e) for e in p["effects"]]
-            for effect in effects:
-                lines.append('<p class="it-line"><span>Also</span> %s</p>' % h.esc(effect))
-            src = self._item_sources(oid)
-            if oid in sold and price:
-                # the Bazaar's pet stalls and /shop pets sell the same pets at the same price: one line
-                src = [(k, v) for k, v in src if not (k == "Shop" and ("Nexus Bazaar" in v or "/shop pets" in v))]
-                src.append(("Shop", "Nexus Bazaar or <code>/shop pets</code>, %d fame" % price))
-            if not src:
-                # nothing gives it (test pets, an old donation reward): not something players can get
-                continue
-            flags = ["Soulbound"] if d.objects[oid]["soulbound"] else []
-            search = " ".join([p["name"], pet, "pet generator", p["size"]] + effects + [re.sub(r"<[^>]+>", "", v) for _, v in src])
-            dps_tag = (("%s DPS at level %d" % ("{:,}".format(_pet_round(kit * _pet_top(p["size"])[0] * PET_EFFECTIVENESS)), last) if last
-                        else "%d DPS" % _pet_round(kit * PET_EFFECTIVENESS)) if kit else "")
-            tag = " · ".join(x for x in (p["size"], dps_tag) if x) or "Pet"
-            cards.append(self._pet_card(self._anchor("pet-" + oid, ids), d.texture(p["pet"]) or d.texture(oid), edge,
-                                        p["name"], tag, lines,
-                                        d.objects[oid]["desc"].strip(), src, flags, search))
-        return (self._filter_box("pet-filter", "Pet, monster or shop", "#pet-list .it")
-                + '<div class="its" id="pet-list">%s</div>' % "".join(cards))
-
-    def pet_summons(self, used):
-        """Every item that summons a helper beside you (the Pet effect)."""
-        h, d = self.h, self.d
-        sold = d.bazaar_pets()
-        ids = set()
-        cards = []
-        gear_ids = {it["id"]: it for it in self.items}
-        for s in sorted(d.summons(), key=lambda s: d.name(s["item"]).lower()):
-            oid = s["item"]
-            o = d.objects[oid]
-            if "Test" in o["file"]:
-                continue
-            it = gear_ids.get(oid)
-            what = d.name(s["summons"])
-            lines = ['<p class="it-line"><span>Summons</span> %s</p>' % h.esc(what)]
-            src = self._item_sources(oid)
-            if oid in sold and d.pet_generator_price and not any("Nexus Bazaar" in v for _, v in src):
-                src.append(("Shop", "Nexus Bazaar (pets), %d fame" % d.pet_generator_price))
-            if it:
-                src.insert(0, ("Gear", '<a href="%s">%s, on the %s page</a>' % (
-                    self.href[oid], h.esc(it["kind"]), h.esc(plural(it["kind"])))))
-            flags = [x for x, on in (("Soulbound", o["soulbound"]), ("Used up when used", o["consumable"])) if on]
-            search = " ".join([o["name"], what, "summon"] + [re.sub(r"<[^>]+>", "", v) for _, v in src])
-            cards.append(self._pet_card(self._anchor("summon-" + oid, ids), d.texture(oid),
-                                        self.edge(it) if it else self._edges.get("untiered", SPECIAL_EDGE),
-                                        o["name"], self.tag(it) if it else "Item", lines, o["desc"].strip(), src,
-                                        flags, search))
-        return (self._filter_box("summon-filter", "Item or what it summons", "#summon-list .it")
-                + '<div class="its" id="summon-list">%s</div>' % "".join(cards))
 
     # --- the pages ----------------------------------------------------------------------------
-    def pages(self):
-        """[(path under wiki/, nav page it belongs to, title, eyebrow, summary, body, pager,
-        [search entries])]."""
-        h = self.h
-        out = []
-        order = [t for c in CATEGORIES for t in self.kinds[c[0]]]
-        for cat, title, single, _ in CATEGORIES:
-            if len(self.kinds[cat]) > 1:
-                body = self.tabs(cat) + self.kind_cards(cat, "../")
-                n = sum(len(self.by_slot.get(t, [])) for t in self.kinds[cat])
-                summary = "Every kind of %s in the game, %d items in all." % (single.lower(), n)
-                out.append(("gear/" + cat + ".html", "gear", title, "Gear", summary, body, "",
-                            [{"p": "Gear", "h": title, "u": "gear/" + cat + ".html", "t": summary}]))
-        for i, t in enumerate(order):
-            kind = self.kind_name(t)
-            lst = self.by_slot[t]
-            cat = lst[0]["category"]
-            who = self.worn_by(t, "../")
-            body = [self.tabs(cat, t),
-                    '<p class="kind-head">%s%s</p>' % (self.counts(t), " &middot; Worn by " + who if who else ""),
-                    self.filter("gear-filter", "Name, tier, boss or shop"),
-                    self.groups(t, 2)]
-            path = "gear/" + self.kind_file(t)
-            title = plural(kind)
-            summary = "Every %s in the game, %d in all: tiered, untiered, set pieces and the rest, with their numbers and where they drop." % (
-                kind.lower(), len(lst))
-            pager = self.pager(order, i, lambda s: self.kind_file(s), lambda s: plural(self.kind_name(s)))
-            entries = [{"p": "Gear", "h": title, "u": path, "t": summary}]
-            for it in lst:
-                entries.append({"p": title, "h": it["name"], "u": path + "#" + it["anchor"], "t": self.item_text(it)})
-            eyebrow = "Gear &middot; " + dict((c[0], c[1]) for c in CATEGORIES)[cat]
-            out.append((path, "gear", title, eyebrow, summary, "\n".join(body), pager, entries))
-        for i, c in enumerate(self.classes):
-            out.append(self.class_page(c, i))
-        return out
-
-    def pager(self, seq, i, file_of, name_of):
-        h = self.h
-        p = ""
-        if i > 0:
-            p += '<a class="prev" href="%s"><span>Previous</span>%s</a>' % (file_of(seq[i - 1]), h.esc(name_of(seq[i - 1])))
-        if i + 1 < len(seq):
-            p += '<a class="next" href="%s"><span>Next</span>%s</a>' % (file_of(seq[i + 1]), h.esc(name_of(seq[i + 1])))
-        return p
-
-    def class_page(self, c, i):
-        h = self.h
-        name = c["name"]
-        tabs, panels = [], []
-        for n, (cat, _, single, key) in enumerate(CATEGORIES):
-            t = c["slots"][n] if n < len(c["slots"]) else None
-            if t not in self.by_slot:
-                continue
-            kind = self.kind_name(t)
-            label = single if cat == "rings" else "%s: %s" % (single, kind)
-            tabs.append('<a href="#%s" role="tab" aria-controls="%s">%s <span>%d</span></a>' % (
-                key, key, h.esc(label), len(self.by_slot[t])))
-            panels.append('<section class="tab-panel" id="%s" role="tabpanel"><h2>%s <a class="more" href="../gear/%s">'
-                          'Open the %s page</a></h2>%s</section>' % (
-                              key, h.esc(plural(kind)), self.kind_file(t), h.esc(plural(kind)),
-                              self.groups(t, 3, key + "-")))
-        start = h.nice([s for s in c["start"] if s], self.d)
-        desc = c["desc"].split("\n")[0] if len(c["desc"].strip(" .")) > 2 else ""
-        intro = '<p class="kind-head">%s%s <a href="../classes.html#c-%s">Stats and more on the Classes page</a>.</p>' % (
-            h.esc(desc) + " " if desc else "", "Starts with %s." % h.esc(start) if start else "", h.slugify(name))
-        body = "\n".join([self.tabs(by_class=True), intro,
-                          '<div class="tabs tabs-in" role="tablist" aria-label="%s gear">%s</div>' % (h.esc(name), "".join(tabs)),
-                          self.filter("class-filter", "Name, tier, boss or shop"),
-                          '<div class="tab-panels">%s</div>' % "".join(panels)])
-        kinds = [plural(self.kind_name(t)).lower() for t in c["slots"][:3] if t in self.by_slot]
-        summary = "Every weapon, ability, armor and ring a %s can use: %s and rings." % (name, ", ".join(kinds))
-        path = "classes/" + self.class_file(c)
-        pager = self.pager(self.classes, i, self.class_file, lambda x: x["name"])
-        return (path, "classes", "%s gear" % name, "Gear &middot; By class", summary, body, pager,
-                [{"p": "Gear by class", "h": "%s gear" % name, "u": path, "t": summary}])
 
     # --- files --------------------------------------------------------------------------------
     @property

@@ -1,6 +1,5 @@
-"""The wiki's data and Markdown, which tools/wiki_site.py builds the wiki with (this file's own build() made
-the old wiki, and running it builds the new one). The old wiki: one page per guide, in the site's look,
-with a sidebar, links between the pages and a search over all of them.
+"""The wiki's data and Markdown, which tools/wiki_site.py builds the wiki with (running this file
+runs that one).
 
     python tools/build_wiki.py [--out build/site]      # tools/build_site.py runs it too
 
@@ -15,31 +14,11 @@ with a sidebar, links between the pages and a search over all of them.
   screenshot. Every guide starts with one: what a player most needs from the page, in a few lines.
 - `![Title: what it shows](name)` on a line of its own is a screenshot from website/screenshots/
   (name.webp and name-small.webp), opening full size in the site's lightbox.
-- The wiki home (index.md) is built from {{gen:wiki-hero}} (the big search box and HOME_TRIES),
-  {{gen:wiki-start}} (the "Where do you want to start?" tiles, HOME_START) and {{gen:wiki-map}}.
 - `{{gen:<name>}}` on a line of its own is replaced by a section built from the game's data
-  (GENERATORS below: the dungeon list, the classes, the commands, the Oryx chain, the shops, the
-  pets and more), and `{{v:<name>}}` in the text by a number read from the code (VALUES), so the
-  pages stay true as the game changes. Run `python tools/wiki_data.py` to see what the data says.
-- Every page names its `section:` in the front matter, and `nav:` orders the pages (a section
-  comes where its first page does). The sidebar lists every page under its section, the
-  breadcrumbs and the wiki home's page map ({{gen:wiki-map}}) follow the sections, and Previous
-  and Next walk the pages in that order. A page with two or more ## headings lists them under its
-  own entry in the sidebar ("On this page", the one being read marked).
-- In the browser (wiki.js) each ## section folds into a panel showing what it holds and its first
-  line; a long page starts with them all closed. Three or more ### (or ####) headings over tables
-  or card lists become a list that opens one at a time, and a long table gets a filter, its first
-  rows and sortable columns. Write pages as plain sections: the folding needs nothing in the
-  Markdown, and without the script everything shows open.
-- The search index is loaded only when someone searches (palette.js loads it, wiki.js uses it).
-- The Gear statistics page (gear-statistics.md) takes its tables from tools/wiki_balance.py.
-- The gear pages (wiki/gear/, one per kind of item, and wiki/classes/, one per class) are built
-  whole from the game's data by tools/wiki_gear.py, with the item sprites (wiki/icons.css and
-  wiki/sheets/).
-- Other files in website/wiki/ (wiki.js) are copied as they are. The search index is written to
-  wiki/search-index.js, from every page's sections and every item.
+  (Gen.gen_<name>, or wiki_site.Wiki.GEN's own), and `{{v:<name>}}` in the text by a number read
+  from the code (Gen.values), so the pages stay true as the game changes. Run
+  `python tools/wiki_data.py` to see what the data says.
 """
-import argparse
 import hashlib
 import html
 import json
@@ -337,17 +316,6 @@ def pct(c):
         return "always"
     v = c * 100
     return ("%.1f%%" % v).replace(".0%", "%") if v >= 1 else ("%.2g%%" % v)
-
-
-def nice(ids, d, limit=None):
-    names = []
-    for i in ids:
-        n = d.name(i)
-        if n not in names:
-            names.append(n)
-    if limit and len(names) > limit:
-        return ", ".join(names[:limit]) + " and %d more" % (len(names) - limit)
-    return ", ".join(names)
 
 
 # objects that drop a portal for an event, named for players by the event
@@ -763,41 +731,6 @@ DUNGEON_FIGHT_NOTES = {
 }
 
 
-# what's particular about raising some Elder bosses (the Raising part of the Dungeons page)
-RAISE_DUNGEON_NOTES = {
-    "Elder Lost Halls": "The Elder Marble Colossus leaves his remains at the heart of his hall, beside the tear "
-                        "into the Void. Raised, he fights his whole fight again.",
-    "Elder Cultist Hideout": "It is Malus with his cultists' powers who leaves remains, and who rises: the "
-                             "cultists, Molek and Balaam stay dead.",
-    "The Elder Shatters": "The Bridge Sentinel, the Twilight Archmage and the Forgotten King each leave their own "
-                          "remains where they fall, and each needs a relic of its own. Raised, a boss drops what "
-                          "its loot balloon held as well: there is no second balloon.",
-    "Elder Cemetery": "The Ghost Bride, the Grave Caretaker and the Ghost of Skuld each leave their own remains, "
-                      "in their own arena, and each needs a relic of its own.",
-    "The Elder Inner Sanctum": "Esben leaves his remains in the Elder Inner Sanctum. Raised, there are no crosses left to "
-                      "hold the cornus: he circles the heart of the sanctum fighting as one with it, round and "
-                      "round three turns (his own fans and rings of ice, then armoured with icicle crosses and "
-                      "Frostfall, then rings of piercing bolts), and the Cornus Unbound still comes at a tenth.",
-    "Elder Ice Tomb": "Kaldrun, Ysolde and Hrimgar each leave their own remains in the Court's hall, and each needs a "
-                      "relic of its own. Raise one alone or all three together: they fight in the same hall, with no "
-                      "Heart of Winter to share, and each has two attacks of its own on top of its whole fight.",
-    "Elder Mad Lab": "Dr Terrible and the Horrific Creation each leave their own remains where they fall, and each needs a "
-                     "relic of its own. Raised, Dr Terrible fights his rounds and his Meltdown again in his room; the "
-                     "Creation needs no vats any more, and can be hurt except as it starts to charge up.",
-    "Lair of Elder Draconis": "Each of the four Elder dragons leaves its own remains in its room, near its Death Statue, "
-                              "and the Elder Ivory Wyvern leaves its own in the hall, so it takes a relic for each. A "
-                              "raised dragon fights in its Empowered form, with attacks of its own.",
-    "Elder Tomb of the Ancients": "Bes, Nut and Geb each leave their own remains where they fall, and each needs a relic of "
-                                  "its own. Raised, a god won't fight in the tomb: the first tears the boss room's wall open "
-                                  "and a walled causeway lined with braziers builds itself across the dark to the Hall of "
-                                  "Judgement, a great round hall with six pillars and a sun blazing on its floor that rises at "
-                                  "its end. The god walks there, untouchable until it stands in the hall, and every god raised "
-                                  "after follows it, so the ones still in the tomb are fought as before. In the hall the gods "
-                                  "circle the sun together, all three at once if you raise them all, their artifacts with them.",
-}
-RAISE_NOTES = {
-}
-
 class Gen:
     """The generated sections, built once from the game's data."""
 
@@ -826,9 +759,6 @@ class Gen:
             self._equip = wiki_gear.Gear(self, sys.modules[__name__])
         return self._equip
 
-    def gen_gear(self, used):
-        return self.equip.overview(used)
-
     # --- the Divine Forge (wiki_data.forge_recipes, as ForgeRecipes.cs builds them) -----------
     @property
     def forge(self):
@@ -847,12 +777,6 @@ class Gen:
             name = '<a href="%s">%s</a>' % (href, name)
         n = '<span class="fr-n">%d &times;</span>' % count if count > 1 else ""
         return '<span class="fr-item">%s%s<span class="fr-name">%s</span></span>' % (n, ico, name)
-
-    def gen_forge_example(self, used):
-        r = next((r for r in self.forge if r["result"] == "Skysplitter Sword" and r["chain"]), None) or \
-            next(r for r in self.forge if r["chain"])
-        return '<p class="fr-recipe">%s<span class="fr-arrow">&rarr;</span>%s<span class="fr-fame">%s fame</span></p>' % (
-            self.forge_item(r["items"][0], 2), self.forge_item(r["result"]), "{:,}".format(r["fame"]))
 
     def gen_forge_tiers(self, used):
         """The two-for-one upgrades' fame by tier, a row for each set of kinds that share a price list."""
@@ -886,39 +810,6 @@ class Gen:
         return ('<div class="table-wrap wide fr-tiers"><table><thead><tr>%s</tr></thead><tbody>%s</tbody></table></div>'
                 % (head, "".join(body)))
 
-    def gen_forge_special(self, used):
-        """The other recipes, by what they make: the special recipes."""
-        eq = self.equip
-        cat_of = {i["id"]: i["category"] for i in eq.items}
-        groups = [("weapons", "Weapons"), ("abilities", "Abilities"), ("armor", "Armor"), ("rings", "Rings"),
-                  (None, "Potions and the rest")]
-        slot_order = [s for cat, _ in groups if cat for s in eq.kinds.get(cat, [])]
-        out = []
-        for cat, title in groups:
-            rs = [r for r in self.forge if not r["chain"] and not r.get("ascended") and cat_of.get(r["result"]) == cat]
-            if not rs:
-                continue
-            o = self.d.objects
-            rs.sort(key=lambda r: (slot_order.index(o[r["result"]]["slot"]) if o[r["result"]]["slot"] in slot_order
-                                   else 99, r["fame"], r["result"]))
-            rows = []
-            for r in rs:
-                counts = {}
-                for i in r["items"]:
-                    counts[i] = counts.get(i, 0) + 1
-                ing = "".join(self.forge_item(i, n) for i, n in counts.items())
-                if r.get("storage"):
-                    potion, n = r["storage"]
-                    ing += self.forge_item(potion, n) + '<span class="fr-name"> from your potion storage</span>'
-                note = ' <span class="tag" style="--c:%s">Forge Amulet</span>' % wiki_gear.SPECIAL_EDGE if r["advanced"] else ""
-                rows.append('<tr><td>%s%s</td><td class="fr-ing">%s</td><td class="fr-fame">%s</td></tr>' % (
-                    self.forge_item(r["result"]), note, ing, "{:,}".format(r["fame"])))
-            out.append('<h3 id="%s">%s</h3><div class="table-wrap fr-list"><table><thead><tr><th>Makes</th>'
-                       '<th>From</th><th>Fame</th></tr></thead><tbody>%s</tbody></table></div>' % (
-                           "forge-" + slugify(title), esc(title), "".join(rows)))
-            used.add("forge-" + slugify(title))
-        return "\n".join(out)
-
     def gen_imprints(self, used):
         """The imprints the Enchanter puts on gear (Shared/resources/Imprints.cs), a table for each
         colour: name, what it does, what it fits, its price in shards."""
@@ -934,29 +825,6 @@ class Gen:
             used.add("imprints-" + kind.lower())
         return "\n".join(out)
 
-    def gen_forge_ascended(self, used):
-        """The Ascended items, a row each: an item of his top tier (its slot's, or any of its kind) and
-        an Ascended shard, or the items it's made from (the Ring of Grace: both his gems and three
-        shards)."""
-        rows, seen = [], set()
-        for r in self.forge:
-            a = r.get("ascended")
-            if not a or r["result"] in seen:
-                continue
-            seen.add(r["result"])
-            if a["any"]:
-                kind, tier = a["any"]
-                frm = '<span class="fr-item"><span class="fr-name">any %s%s</span></span>' % (
-                    "" if tier is None else "tier %d " % tier,
-                    esc({"Ability": "ability", "Ring": "ring", "Armor": "armor"}.get(kind, kind.lower())))
-            else:
-                frm = self.forge_item(r["items"][0])
-            rows.append('<tr><td>%s</td><td class="fr-ing">%s%s</td><td class="fr-fame">%s</td></tr>' % (
-                self.forge_item(r["result"]), frm, "".join(self.forge_item(i) for i in r["items"][1:]),
-                "{:,}".format(r["fame"])))
-        return ('<div class="table-wrap fr-list"><table><thead><tr><th>Makes</th><th>From</th><th>Fame</th></tr>'
-                '</thead><tbody>%s</tbody></table></div>' % "".join(rows))
-
     # --- the Realmforge (Shared/resources/RealmLines.cs; the items by tools/build_realm_lines.py) --
     def realm_prices(self):
         """The Realmforge's prices as RealmLines.cs fixes them: (cores, Realmstone, fame) for a UT, a
@@ -970,24 +838,6 @@ class Gen:
         ranks = [tuple(int(x) for x in t) for t in re.findall(r"\((\d+), (\d+), (\d+)\)", temper)][1:]
         return {"ut": consts("UtCores", "UtStone", "UtFame"), "forged": consts("ForgedCores", "ForgedStone", "ForgedFame"),
                 "reform": consts("ReformCores", "ReformStone") + (0,), "temper": ranks}
-
-    def gen_realm_lines(self, used):
-        """The realm's signature lines, an event a row: its core, its UT and its Realmforged item with
-        the two forms (what each does, and what awakening at rank III adds)."""
-        lines = []
-        for oid, el in self.d.elements.items():
-            line = el.find("RealmLine")
-            if line is None or el.find("Realmforged") is None:
-                continue
-            forms = [(f.get("name", ""), (f.text or "").strip(), f.get("awakened", "")) for f in el.findall("RealmForm")]
-            lines.append((self.d.objects[oid]["type"], line.get("event"), line.get("core"), line.get("ut"), oid, forms))
-        rows = []
-        for _, event, core, ut, forged, forms in sorted(lines):
-            fs = "".join('<p><b>%s</b>: %s <i>At rank III: %s</i></p>' % (esc(n), esc(t), esc(a)) for n, t, a in forms)
-            rows.append('<tr><td>%s<br>%s</td><td>%s</td><td>%s%s</td></tr>' % (
-                esc(event), self.forge_item(core), self.forge_item(ut), self.forge_item(forged), fs))
-        return ('<div class="table-wrap wide fr-list"><table><thead><tr><th>Event and its core</th><th>UT</th>'
-                '<th>Realmforged item and its two forms</th></tr></thead><tbody>%s</tbody></table></div>' % "".join(rows))
 
     def gen_realm_prices(self, used):
         """What the Realmforge takes for each thing it does."""
@@ -1005,7 +855,7 @@ class Gen:
         return ('<div class="table-wrap fr-list"><table><thead><tr><th>What</th><th>Cores</th><th>Realmstone</th>'
                 '<th>Fame</th><th>Also</th></tr></thead><tbody>%s</tbody></table></div>' % body)
 
-    # --- the Gear statistics page (tools/wiki_balance.py) ------------------------------------
+    # --- damage by tier (tools/wiki_balance.py) ------------------------------------
     @property
     def balance(self):
         if getattr(self, "_balance", None) is None:
@@ -1034,17 +884,8 @@ class Gen:
     def gen_quests_bonuses(self, used):
         return self.quests.bonuses()
 
-    def gen_quests_login(self, used):
-        return self.quests.login()
-
     def gen_quests_achievements(self, used):
         return self.quests.achievements()
-
-    def gen_quests_tiers(self, used):
-        return self.quests.tiers()
-
-    def gen_quests_ranks(self, used):
-        return self.quests.ranks()
 
     # --- community goals (tools/wiki_community.py) ------------------------------------------------
     @property
@@ -1053,14 +894,8 @@ class Gen:
             self._community = wiki_community.Community(self)
         return self._community
 
-    def gen_community_goals(self, used):
-        return self.community.goals()
-
     def gen_community_tiers(self, used):
         return self.community.tiers()
-
-    def gen_community_loot(self, used):
-        return self.community.loot()
 
     # --- the Realm Pass (tools/wiki_pass.py) ---------------------------------------------------------
     @property
@@ -1075,43 +910,11 @@ class Gen:
     def gen_pass_prizes(self, used):
         return self.realm_pass.prizes()
 
-    def gen_pass_tracks(self, used):
-        return self.realm_pass.tracks()
-
     def gen_pass_xp(self, used):
         return self.realm_pass.xp()
 
-    def gen_pass_cache(self, used):
-        return self.realm_pass.cache()
-
-    def gen_pass_looks(self, used):
-        return self.realm_pass.looks()
-
-    def gen_tier_tables(self, used):
-        return self.balance.tier_tables(used)
-
     def gen_class_dps(self, used):
         return self.balance.class_dps(used)
-
-    def gen_class_ehp(self, used):
-        return self.balance.class_ehp(used)
-
-    def gen_class_totals(self, used):
-        return self.balance.class_totals(used)
-
-    def item_links(self, ids, up="", limit=None):
-        """Item names, each a link to its entry on the gear pages."""
-        out, seen = [], set()
-        for i in ids:
-            n = self.d.name(i)
-            if n in seen:
-                continue
-            seen.add(n)
-            href = self.equip.href.get(i)
-            out.append('<a href="%s%s">%s</a>' % (up, href, esc(n)) if href else esc(n))
-        if limit and len(out) > limit:
-            return ", ".join(out[:limit]) + " and %d more" % (len(out) - limit)
-        return ", ".join(out)
 
     # values for {{v:name}} in the guides
     def values(self):
@@ -1246,30 +1049,9 @@ class Gen:
         return ('<div class="table-wrap wide"><table><thead><tr><th>Bonus</th><th>What it asks</th><th>Adds</th></tr></thead>'
                 '<tbody>%s</tbody></table></div>' % "".join(rows))
 
-    def gen_bot_tips(self, used):
-        return "<ol class=\"tips\">%s</ol>" % "".join("<li>%s</li>" % esc(t) for t in self.bot["tips"])
-
     # --- the realm ---------------------------------------------------------------------------
     def gen_godlands(self, used):
         return '<ul class="chips">%s</ul>' % "".join("<li>%s</li>" % esc(self.d.name(g)) for g in self.realm["gods"])
-
-    def gen_realm_events(self, used):
-        names = {"shtrs Defense System": "Avatar of the Forgotten King", "EH Event Hive": "Killer Bee Nest",
-                 "Garnet Statue": "The Statues"}
-        items = []
-        for e in self.realm["events"]:
-            n = names.get(e) or self.d.name(e)
-            ps = [p for p, lst in self.idx.items() if any(m == e for m, _ in lst)
-                  and self.d.objects.get(p, {}).get("class") == "Portal" and p not in ("Realm Portal",)]
-            # what the event leads to: the dungeon portals it (or its boss) drops
-            dungeons = sorted({self.d.objects[p]["dungeon"] for p in ps if self.d.objects[p].get("dungeon")})
-            tail = " (can open: %s)" % ", ".join(esc(x) for x in dungeons) if dungeons else ""
-            # what it unleashes when it comes Empowered
-            phase = self.realm.get("empowered", {}).get(e)
-            if phase:
-                tail += ' <span class="dim">Empowered: %s</span>' % esc(phase)
-            items.append("<li><strong>%s</strong>%s</li>" % (esc(n), tail))
-        return '<ul class="cols">%s</ul>' % "".join(items)
 
     # --- dungeons ----------------------------------------------------------------------------
     def dungeons(self):
@@ -1431,158 +1213,6 @@ class Gen:
                     out.append((oid, chance))
         return out
 
-    def gen_dungeons(self, used):
-        groups = [("realm", "Realm dungeons", "Opened by monsters in the realm, by keys, or by the Support Bot in the Nexus."),
-                  ("elder", "Elder dungeons", "Darker, harder versions of the regular dungeons, with Elder monsters worth twice the experience. Their bosses drop the regular loot and Elder drops."),
-                  ("doomed", "Minigames and more dungeons", "Most open with a key from the Nexus Bazaar."),
-                  ("oryx", "The Oryx chain", "Oryx's own dungeons, one after the other. See <a href=\"endgame.html\">the endgame</a>.")]
-        parts = ['<div class="filter"><label for="dg-filter">Filter</label><input id="dg-filter" type="search" '
-                 'placeholder="Name, boss, key or item" data-filter=".dg" autocomplete="off"></div>',
-                 '<p class="legend"><span class="danger" style="--d:1"></span> difficulty, from the boss\'s health: '
-                 + ", ".join("%d %s" % (i + 1, w) for i, w in enumerate(DIFFICULTY_WORDS)) + ".</p>"]
-        for key, title, blurb in groups:
-            ds = [x for x in self.dungeons() if x["group"] == key]
-            if not ds:
-                continue
-            gid = slugify(title)
-            used.add(gid)
-            parts.append('<h2 id="%s"><a class="anchor" href="#%s" aria-hidden="true">#</a>%s</h2><p>%s</p>'
-                         % (gid, gid, esc(title), blurb))
-            if key == "oryx":
-                ds.sort(key=lambda x: ORYX_CHAIN.index(x["id"]))
-            parts.append('<div class="dgs">')
-            for x in ds:
-                parts.append(self.dungeon_card(x, used))
-            parts.append("</div>")
-        return "\n".join(parts)
-
-    def dungeon_card(self, x, used):
-        d = self.d
-        ident = "d-" + slugify(x["id"])
-        used.add(ident)
-        rows = []
-        src = []
-        sources = unique(x["sources"], d)
-        for m, c in sources[:5]:
-            src.append("%s%s" % (esc(who(d, m)), " (%s)" % pct(c) if c and c < 1 else ""))
-        more = len(sources) - 5
-        if more > 0:
-            src.append("%d more" % more)
-        if x["special"]:
-            rows.append(("Opens", " ".join(esc(s) for s in x["special"])))
-        for item, areas, bosses in x["unlock"]:
-            beaten = " or ".join(esc(who(d, b)) for b in bosses) or "The boss"
-            name = d.name(item)
-            rows.append(("Opens", "%s leaves a locked portal behind (%s). Use %s<strong>%s</strong> beside it." % (
-                beaten, joined([esc(a) for a in areas]), with_article(name)[:-len(name)], esc(name))))
-        if src:
-            rows.append(("Portal from", ", ".join(src)))
-        if x["bot"]:
-            rows.append(("Nexus", "The Support Bot opens it sometimes"))
-        for k, kd, price, shop, gold in x["keys"]:
-            bits = []
-            if gold:
-                bits.append("Nexus Bazaar or <code>/shop elderkeys</code>, %d gold" % gold)
-            if price and shop == price[0]:
-                bits.append("Nexus Bazaar or <code>/shop keys</code>, %d fame" % shop)
-            else:
-                if price:
-                    bits.append("Nexus Bazaar, %d fame" % price[0])
-                if shop:
-                    bits.append("<code>/shop keys</code>, %d fame" % shop)
-            if kd:
-                kd = unique(kd, d)
-                names = ["%s (%s)" % (esc(who(d, m)), pct(c)) for m, c in kd[:3]]
-                if len(kd) > 3:
-                    names.append("%d more" % (len(kd) - 3))
-                bits.append("drops from " + ", ".join(names))
-            rows.append(("Key", "<strong>%s</strong>: %s" % (esc(d.name(k)), "; ".join(bits))))
-        if x["boss"]:
-            rows.append(("Boss", "%s, %s health" % (esc(who(d, x["boss"])), "{:,}".format(x["hp"]))))
-        if x["id"] in DUNGEON_FIGHT_NOTES:
-            rows.append(("Fight", esc(DUNGEON_FIGHT_NOTES[x["id"]])))
-        if x["loot"]:
-            rows.append(("Notable loot", self.item_links([i for i, _ in x["loot"]], limit=8)))
-        if x["max"]:
-            rows.append(("Potion of Max", ", ".join("%s%s" % (self.item_links([i]), " (%s)" % pct(c) if c else "")
-                                                    for i, c in x["max"])))
-        if x["random"]:
-            rows.append(("Layout", "New every run"))
-        lvl = x["level"]
-        pips = ('<span class="danger" style="--d:%d" role="img" aria-label="Difficulty %d of 6: %s" title="%s"></span>'
-                % (lvl, lvl, DIFFICULTY_WORDS[lvl - 1], DIFFICULTY_WORDS[lvl - 1]) if lvl else "")
-        search = " ".join([x["name"], d.name(x["boss"] or "")] + [d.name(m) for m, _ in x["sources"]]
-                          + [d.name(k) for k, *_ in x["keys"]] + [d.name(i) for i, _ in x["loot"] + x["max"]])
-        return ('<article class="dg" id="%s" data-search="%s"><header><h3>%s</h3>%s</header>'
-                '<dl>%s</dl></article>' % (ident, esc(search.lower()), esc(x["name"]), pips,
-                                         "".join("<div><dt>%s</dt><dd>%s</dd></div>" % r for r in rows)))
-
-    # --- raising an Elder boss (tools/build_resurrection.py, resources/data/resurrection.json) ----
-    def gen_resurrection(self, used):
-        """One part per boss a Necromantic Relic raises: its Empowered form's health and soul
-        attacks, what's particular about raising it, its own item and what it drops."""
-        d = self.d
-        res = d.resurrection()
-        items = {it["id"]: it for it in self.equip.items}
-        cards = {x["id"]: x for x in self.dungeons()}
-        parts = []
-        for b in res["bosses"]:
-            dg = cards.get(b["dungeon"])
-            dname = dg["name"] if dg else b["dungeon"]
-            elder = who(d, b["boss"])
-            hp = d.boss_health(b["boss"])
-            emp = d.empowered_health(hp)
-            o = d.objects.get(b["boss"])
-            bonus = d.empowered_defense_bonus(o["defense"] if o else 0)
-            soul_hp = max(400, int(emp * 0.012))
-            rows = []
-            if dg:
-                rows.append(("Dungeon", '<a href="dungeons.html#d-%s">%s</a>' % (slugify(dg["id"]), esc(dname))))
-            rows.append(("Health", "<strong>%s</strong> (the Elder boss has %s), %+d defense; more in a group, as for the Elder boss"
-                         % ("{:,}".format(emp), "{:,}".format(d.boss_health(b.get("fallen", b["boss"]))), bonus)))
-            rows.append(("Soul attacks", "Soul Nova bolts hit for <strong>%d</strong>, the Soul Storm's for %d and slow you 2 s; "
-                         "Wailing Souls have %s health" % (b["soulDamage"], round(b["soulDamage"] * 0.7), "{:,}".format(soul_hp))))
-            # a raid boss's (and the Trench's) phases of its own (EmpoweredSignatures.cs)
-            own = res.get("signature_phases", {}).get(b["boss"])
-            if own:
-                rows.append(("Its own phases", "; ".join(
-                    "<strong>%s</strong> (below %d%%): %s" % (esc(n), round(below * 100), esc(what))
-                    for n, below, what in own)))
-            for note in (RAISE_DUNGEON_NOTES.get(b["dungeon"]), RAISE_NOTES.get(b["boss"])):
-                if note:
-                    rows.append(("Raising it", note))
-            ut = items.get(b.get("item"))
-            if ut:
-                bits = ['<a href="%s">%s</a>' % (self.equip.href[ut["id"]], esc(ut["name"]))]
-                kind = self.equip.tag(ut)
-                if b.get("itemBase"):
-                    bits.append("%s, built on the %s at %s times its strength"
-                                % (esc(kind), self.item_links([b["itemBase"]]), ("%.2f" % b["itemStrength"]).rstrip("0").rstrip(".")))
-                eq = self.equip.on_equip(ut)
-                rows.append(("Its item", ": ".join([bits[0], ", ".join(bits[1:])]) if len(bits) > 1 else bits[0]))
-                if eq:
-                    rows.append(("On equip", esc(eq)))
-                if ut["el"].find("RelicPower") is not None:
-                    for trigger, when, what in wiki_gear.tooltip_rows(ut["el"])["powers"]:
-                        rows.append(("Power", "<strong>%s</strong>: %s" % (esc(wiki_gear.power_head(trigger, when)), esc(what))))
-            own = [(i, c) for i, c in b["loot"] if i != b.get("item")]
-            ut_chance = next((c for i, c in b["loot"] if i == b.get("item")), None)
-            # (a cloth's name is a client string, {textiles.Large_Rainbow_Cloth}: its id reads better)
-            # and a pet's generator is named for its pet: "the Bes pet"
-            drops = ["%s%s (%s)" % (esc(i) if d.name(i).startswith("{") else self.item_links([i]),
-                                    " pet" if i.endswith(" Generator") else "", pct(c))
-                     for i, c in sorted(own, key=lambda x: -x[1])]
-            rows.append(("Drops", "Everything %s drops, then a second roll: %s%s" % (
-                esc(elder), ", ".join(drops) or "nothing more",
-                "; and its item, %s" % pct(ut_chance) if ut_chance else "")))
-            # a heading of its own for each boss, its facts in a card under it
-            ident = "raise-" + slugify(b["name"])
-            used.add(ident)
-            parts.append('<h3 id="%s"><a class="anchor" href="#%s" aria-hidden="true">#</a>Empowered %s</h3>'
-                         '<div class="dg raise"><dl>%s</dl></div>' % (
-                             ident, ident, esc(b["name"]), "".join("<div><dt>%s</dt><dd>%s</dd></div>" % r for r in rows)))
-        return "\n".join(parts)
-
     # --- the Necromantic items, {{gen:raise-items}} ---------------------------------------------
     def gen_relic_event(self, used):
         """A note on the Necromantic Relic page while a timed event in wServer.json makes the relic
@@ -1659,70 +1289,6 @@ class Gen:
                          % (esc(e.get("name", "")), text[0].upper() + text[1:], since, until))
         return "".join(notes)
 
-    def gen_raise_items(self, used):
-        """A showcase of every Empowered boss's own item: its sprite, kind, power and base, and the
-        boss, dungeon and chance it drops from, with chips to show one kind of gear."""
-        d = self.d
-        eq = self.equip
-        res = d.resurrection()
-        items = {it["id"]: it for it in eq.items}
-        cards_by_id = {x["id"]: x for x in self.dungeons()}
-        cats = dict((c[0], c[1]) for c in wiki_gear.CATEGORIES)
-        cards, kinds, dungeons = [], {}, []
-        for b in res["bosses"]:
-            it = items.get(b.get("item"))
-            if not it:
-                continue
-            chance = next((c for i, c in b["loot"] if i == b.get("item")), None)
-            dg = cards_by_id.get(b["dungeon"])
-            dname = dg["name"] if dg else b["dungeon"]
-            if dname not in dungeons:
-                dungeons.append(dname)
-            cat = it["category"]
-            kinds[cat] = kinds.get(cat, 0) + 1
-            kind = wd.SLOT_NAMES.get(it["slot"], it["kind"])
-            power = []
-            if it["el"].find("RelicPower") is not None:
-                for trigger, when, what in wiki_gear.tooltip_rows(it["el"])["powers"]:
-                    power.append('<p class="nx-power"><span>%s</span>%s</p>' % (esc(wiki_gear.power_head(trigger, when)), esc(what)))
-            base = ""
-            if b.get("itemBase"):
-                base = '<p class="nx-base">Built on %s at <b>%s&times;</b> its strength</p>' % (
-                    self.item_links([b["itemBase"]]), ("%.2f" % b["itemStrength"]).rstrip("0").rstrip("."))
-            boss_id = "raise-" + slugify(b["name"])
-            where = '<a href="dungeons.html#d-%s">%s</a>' % (slugify(dg["id"]), esc(dname)) if dg else esc(dname)
-            src = ('<p class="nx-src"><span>Drops from</span><a href="#%s">Empowered %s</a>, raised in %s</p>'
-                   % (boss_id, esc(b["name"]), where))
-            search = " ".join([it["name"], kind, b["name"], dname] +
-                              [re.sub(r"<[^>]+>", "", x) for x in power]).lower()
-            cards.append(
-                '<article class="nx-card" id="nx-%s" data-cat="%s" data-search="%s" style="--c:%s">'
-                '<div class="nx-art">%s%s</div>'
-                '<div class="nx-body"><h3><a href="%s">%s</a></h3>'
-                '<p class="nx-kind"><span class="tag" style="--c:%s">%s</span><span>%s</span>%s</p>'
-                '%s%s%s</div></article>' % (
-                    slugify(it["id"]), cat, esc(search), eq.edge(it), eq.icon(it),
-                    '<span class="nx-chance" title="The chance for each player, before loot boosts">%s</span>' % pct(chance) if chance else "",
-                    eq.href[it["id"]], esc(it["name"]), eq.edge(it), esc(eq.tag(it)), esc(kind),
-                    '<span class="nx-sb">Soulbound</span>' if it["soulbound"] else "",
-                    "".join(power), base, src))
-        used.add("nx-items")
-        # the chips set the section's data-cat, and style.css hides the other kinds
-        chips = ['<button type="button" class="nx-chip" data-cat="all" data-cat-for="nx-items" aria-pressed="true">All <b>%d</b></button>' % len(cards)]
-        for c, title, _, _ in wiki_gear.CATEGORIES:
-            if kinds.get(c):
-                chips.append('<button type="button" class="nx-chip" data-cat="%s" data-cat-for="nx-items" aria-pressed="false">%s <b>%d</b></button>'
-                             % (c, esc(title), kinds[c]))
-        stats = ('<div class="nx-stats"><div><b>%d</b><span>items</span></div><div><b>%d</b><span>Elder dungeons</span></div>'
-                 '<div><b>%s</b><span>each, per player</span></div><div><b>%s&ndash;%s&times;</b><span>their base</span></div></div>' % (
-                     len(cards), len(dungeons), self.resurrection_values()["raise_item_chance"],
-                     self.resurrection_values()["raise_item_min"], self.resurrection_values()["raise_item_max"]))
-        return ('<section class="nx" id="nx-items" data-cat="all">%s'
-                '<div class="nx-tools"><div class="nx-chips" role="group" aria-label="Kind of gear">%s</div>'
-                '<div class="filter"><label for="nx-filter">Filter</label><input id="nx-filter" type="search" '
-                'placeholder="Name, boss, dungeon or power" data-filter=".nx-card" autocomplete="off"></div></div>'
-                '<div class="nx-grid">%s</div></section>' % (stats, "".join(chips), "".join(cards)))
-
     # --- the Oryx chain ----------------------------------------------------------------------
     def gen_oryx_chain(self, used):
         d = self.d
@@ -1797,183 +1363,8 @@ class Gen:
         return ('<div class="table-wrap"><table><thead><tr><th>Incantation</th><th>Use it in</th><th>Opens</th>'
                 '<th>Where to get it</th></tr></thead><tbody>%s</tbody></table></div>' % "".join(rows))
 
-    # --- items -------------------------------------------------------------------------------
-    def gen_tiers(self, used):
-        return '<ul class="swatches">%s</ul>' % "".join(
-            '<li><span class="swatch" style="--c:%s"></span>%s</li>' % (c, esc(label)) for label, c in wd.tier_colours())
-
-    def gen_stat_potions(self, used):
-        rows = []
-        for oid, o in self.d.objects.items():
-            if not oid.startswith("Potion of ") or not o["item"] or re.search(r"Max |\(SB\)", oid):
-                continue
-            inc = [a for a in o["activate_attrs"] if a["effect"] == "IncrementStat"]
-            if len(inc) != 1:
-                continue
-            stat = wd.STATS.get(wd._int(inc[0].get("stat")), "?")
-            price = self.bazaar.get(oid)
-            rows.append((stat, "<tr><td>%s</td><td>%s %s</td><td>%s</td></tr>" % (
-                esc(o["name"]), "%+d" % wd._int(inc[0].get("amount")), esc(stat),
-                "%d fame" % price[0] if price else "")))
-        order = list(wd.STATS.values())
-        rows.sort(key=lambda r: order.index(r[0]) if r[0] in order else 99)
-        seen, body = set(), []
-        for stat, r in rows:
-            if r not in seen:
-                seen.add(r)
-                body.append(r)
-        return ('<div class="table-wrap"><table><thead><tr><th>Potion</th><th>Raises</th><th>Nexus Bazaar</th></tr></thead>'
-                '<tbody>%s</tbody></table></div>' % "".join(body))
-
-    def gen_shop(self, used):
-        groups = {}
-        for item, (price, shop) in self.bazaar.items():
-            groups.setdefault(shop, []).append((item, price))
-        out = []
-        for shop in ("Specials", "Consumables"):
-            out.append("<h4>%s</h4><ul class=\"price-list\">%s</ul>" % (esc(shop), "".join(
-                "<li><span>%s</span><span>%d fame</span></li>" % (esc(self.d.name(i)), p) for i, p in groups.get(shop, []))))
-        return '<div class="shops">%s</div>' % "".join(out)
-
-    def gen_crate(self, used):
-        crate = wd.mystery_crate()
-        total = sum(w for _, w in crate) or 1
-        merged = {}
-        sets = [i for i, _ in crate if re.search(r"ST\d$", i)]
-        for i, w in crate:
-            key = "A set piece (one of %d)" % len(sets) if i in sets else self.d.name(i)
-            merged[key] = merged.get(key, 0) + w
-        return '<ul class="price-list">%s</ul>' % "".join(
-            "<li><span>%s</span><span>%s</span></li>" % (esc(n), ("%.1f%%" % (100 * w / total)).replace(".0%", "%"))
-            for n, w in sorted(merged.items(), key=lambda x: -x[1]))
-
-    def gen_mystery_keys(self, used):
-        out = []
-        for key, portals in wd.mystery_keys():
-            names = sorted({self.d.objects[p]["dungeon"] or self.d.name(p) for p in portals if p in self.d.objects},
-                           key=str.lower)
-            out.append("<li><strong>%s</strong>: %s</li>" % (esc(self.d.name(key)), esc(", ".join(names))))
-        return "<ul>%s</ul>" % "".join(out)
-
-    # the pets: their cards have sprites, so they're built with the gear pages (tools/wiki_gear.py)
-    def gen_pets(self, used):
-        return self.equip.pet_generators(used)
-
-    def gen_pet_summons(self, used):
-        return self.equip.pet_summons(used)
-
-
-    # --- classes -----------------------------------------------------------------------------
-    def gen_classes(self, used):
-        d = self.d
-        cards = []
-        labels = [("MaxHitPoints", "HP"), ("MaxMagicPoints", "MP"), ("Attack", "Att"), ("Defense", "Def"),
-                  ("Speed", "Spd"), ("Dexterity", "Dex"), ("HpRegen", "Vit"), ("MpRegen", "Wis")]
-        for doomed in (False, True):
-            ident = "the-newer-classes" if doomed else "the-classic-classes"
-            used.add(ident)
-            cards.append('<h2 id="%s"><a class="anchor" href="#%s" aria-hidden="true">#</a>%s</h2>' % (
-                ident, ident, "The newer classes" if doomed else "The classic classes"))
-            cards.append('<div class="classes">')
-            for c in d.classes():
-                if c["doomed"] != doomed:
-                    continue
-                cid = "c-" + slugify(c["name"])
-                used.add(cid)
-                gear = []
-                for t in c["slots"]:
-                    g = d.gear_items(t)
-                    gear.append(esc(g["name"]) if g else "&mdash;")
-                start = nice([s for s in c["start"] if s], d)
-                maxes = "".join("<li><span>%s</span>%s</li>" % (l, c["stats"][k][1]) for k, l in labels if k in c["stats"])
-                desc = esc(c["desc"].split("\n")[0]) if len(c["desc"].strip(" .")) > 2 else ""
-                cards.append(
-                    '<article class="cls" id="%s"><h3>%s</h3><p class="cls-desc">%s</p>'
-                    '<dl><div><dt>Weapon</dt><dd>%s</dd></div><div><dt>Ability</dt><dd>%s</dd></div>'
-                    '<div><dt>Armor</dt><dd>%s</dd></div><div><dt>Starts with</dt><dd>%s</dd></div>'
-                    '<div><dt>/gear gives</dt><dd>%s</dd></div></dl>'
-                    '<p class="maxes-head">Highest stats</p><ul class="maxes">%s</ul>'
-                    '<p class="cls-more"><a href="classes/%s">Every weapon, ability, armor and ring it can use</a></p></article>' % (
-                        cid, esc(c["name"]), desc, esc(c["weapon"]), esc(c["ability"]), esc(c["armor"]),
-                        start or "&mdash;", ", ".join(gear), maxes, self.equip.class_file(c)))
-            cards.append("</div>")
-        return "\n".join(cards)
-
 
 # --- Pages ---------------------------------------------------------------------------------------
-TEMPLATE = """<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{head_title}</title>
-  <meta name="description" content="{summary}">
-  <meta name="theme-color" content="#0c0915">
-  <link rel="icon" href="{site}favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Inter:wght@400;500;600;700&display=swap">
-  <link rel="stylesheet" href="{site}style.css?v={{{{BUILD}}}}">
-  <link rel="stylesheet" href="{wiki}icons.css?v=@INDEX@">
-</head>
-<body class="sub-page wiki{page_cls}" data-wiki="{wiki}">
-  <header class="bar">
-    <a class="logo" href="{site}"><i class="sprite" data-sprite="crown" data-px="2"></i><span>{{{{NAME}}}}</span></a>
-    <nav class="links">
-      <a href="{site}#descent">The descent</a>
-      <a href="{site}#get">Get the game</a>
-      <a href="{home}" aria-current="page">Wiki</a>
-      <a href="{site}gold.html">Gold</a>
-      <a href="{site}changelog.html">Changelog</a>
-      <a href="https://discord.gg/YTYWTFDRCD">Discord</a>
-    </nav>
-    <a class="bar-link" href="{home}" aria-current="page">Wiki</a>
-    <a class="pill-play" href="{site}play/">Play now</a>
-  </header>
-
-  <div class="wiki-layout{layout}">
-    <aside class="wiki-side">
-      <div class="wiki-search" role="search">
-        <label class="sr-only" for="wiki-q">Search the wiki</label>
-        <input id="wiki-q" type="search" placeholder="Search the wiki" autocomplete="off" spellcheck="false">
-        <kbd class="wiki-key" aria-hidden="true">/</kbd>
-        <ol class="wiki-results" id="wiki-results" hidden></ol>
-      </div>
-      <details class="wiki-nav" open>
-        <summary>All wiki pages <span>{section_now}</span></summary>
-        <nav aria-label="Wiki pages">{nav}</nav>
-      </details>
-    </aside>
-
-    <main class="wiki-main">
-      <nav class="crumbs" aria-label="You are here"><ol>{crumbs}</ol></nav>
-      <header class="wiki-head{head_cls}">
-        <div class="wiki-head-text">
-          <p class="eyebrow">{eyebrow}</p>
-          <h1>{title}</h1>
-          <p class="sub">{blurb}</p>
-          {lead}
-        </div>{banner}
-      </header>
-      <article class="prose">
-{body}
-      </article>
-      <nav class="wiki-pager" aria-label="Previous and next page">{pager}</nav>
-    </main>
-  </div>
-
-  <footer class="foot">
-    <p><span class="mono">{{{{NAME}}}} {{{{VERSION}}}}</span> · <a href="{site}play/">Play</a> · <a href="{home}">Wiki</a> · <a href="{site}changelog.html">Changelog</a> · <a href="https://github.com/Meapy/Do-Damage">Source code</a></p>
-    <p class="dim">Built from the game's own data on every update. Found a mistake? <a href="https://github.com/Meapy/Do-Damage/issues">Tell us on GitHub</a>.</p>
-    <p class="dim">A fan-made private server, not affiliated with DECA Games or Kabam. Realm of the Mad God is a trademark of its owners.</p>
-  </footer>
-
-  <script src="{site}site.js?v={{{{BUILD}}}}"></script>
-  <script src="{site}palette.js?v={{{{BUILD}}}}" data-index="{wiki}search-index.js?v=@INDEX@"></script>
-  <script src="{wiki}wiki.js?v={{{{BUILD}}}}"></script>
-</body>
-</html>
-"""
 
 
 def plain(fragment):
@@ -2001,19 +1392,6 @@ def sections(page_title, url, body):
             part = re.sub(r'<article class="(?:dg|cls|it)".*?</article>', " ", part, flags=re.S)
         out.append({"p": page_title, "h": head, "u": url + "#" + anchor, "t": plain(part)[:900]})
     return [e for e in out if e["t"] or e["h"]]
-
-
-# The wiki home's "Where do you want to start?" tiles: (the question, the page, why go there).
-HOME_START = [
-    ("I'm new", "getting-started", "Make a character, learn the controls and get free gear."),
-    ("I want to get stronger", "progression", "Levels, stat potions and maxing, step by step."),
-    ("I want loot", "dungeons", "Find a dungeon for your level and see what it drops."),
-    ("I want a better item", "forge", "Forge two items into one of the next tier."),
-    ("I want to pick a class", "classes", "Compare every class's weapon, ability and stats."),
-    ("I have a few minutes", "quests", "Today's quests and the login reward."),
-]
-# searches the wiki home offers to try
-HOME_TRIES = ["stat potions", "Oryx", "pets", "Lost Halls", "/gear", "Realm Pass"]
 
 
 # The home page's "Six stages down": the boss of each stage, as the game draws it.
@@ -2084,198 +1462,6 @@ def stage_bosses(d, out_root):
             esc(name), url, x, y, tw, th, _size(d, name), ' data-anim="1"' if anim else ""))
     out["HERO_HOST"] = '<span class="host" hidden>%s</span>' % "".join(host)
     return out
-
-
-def build(out_root, values=None):
-    """Writes <out_root>/wiki. `values` fills {{NAME}} and the like as build_site.py does. Returns
-    the game's counts for the home page: DUNGEONS, CLASSES and GEAR (as text): the dungeons the
-    wiki lists, the classes, and the gear players can get; INDEX, the search index's ?v=; and
-    BOSS_1..BOSS_6, the six stages' bosses, and HERO_HOST, the hero's minions and players (stage_bosses)."""
-    values = values or {}
-    out = os.path.join(out_root, "wiki")
-    os.makedirs(out, exist_ok=True)
-    gen = Gen()
-    v = {k: str(x) for k, x in gen.values().items()}
-
-    pages = []
-    for name in sorted(os.listdir(SRC)):
-        path = os.path.join(SRC, name)
-        if name.endswith(".md"):
-            with open(path, encoding="utf-8") as f:
-                meta, text = front_matter(f.read())
-            slug = name[:-3]
-            pages.append((int(meta.get("nav", 99)), slug, meta, text))
-        elif os.path.isfile(path):
-            shutil.copy2(path, os.path.join(out, name))
-    pages.sort()
-    # the sections, in the order their first pages come
-    section_of, sec_order = {}, []
-    for _, slug, meta, _ in pages:
-        sec = meta.get("section")
-        if not sec:
-            raise SystemExit("wiki: %s.md names no section: in its front matter" % slug)
-        section_of[slug] = sec
-        if sec not in sec_order:
-            sec_order.append(sec)
-        elif sec_order[-1] != sec:
-            raise SystemExit("wiki: %s.md's nav: puts it apart from the rest of %s" % (slug, sec))
-    by_slug = {slug: meta for _, slug, meta, _ in pages}
-
-    def page_href(slug, up=""):
-        return up + ("./" if slug == "index" else slug + ".html")
-
-    def card_img(m):
-        """A page's picture for a card: its screenshot (image:) or, without one, its sprite."""
-        if m.get("image"):
-            big, small = shot_src(m["image"])
-            return ('<span class="wcard-img"><img src="%s" width="640" height="360" loading="lazy" decoding="async" '
-                    'alt=""></span>' % (small or big))
-        return '<span class="wcard-img no-img"><i class="sprite" data-sprite="%s" data-px="5"></i></span>' % esc(
-            m.get("sprite", "portal"))
-
-    def wiki_map(used):
-        """{{gen:wiki-map}}: every page as a card with its picture, under its section."""
-        out = ['<div class="wmap">']
-        for sec in sec_order:
-            ident = slugify(sec)
-            used.add(ident)
-            cards = "".join(
-                '<a class="wcard" href="%s">%s<span class="wcard-text"><b>%s</b><span>%s</span></span></a>' % (
-                    page_href(s), card_img(m), esc(fill(m.get("title", s))),
-                    esc(fill(m.get("blurb", m.get("summary", "")))))
-                for _, s, m, _ in pages if section_of[s] == sec and s != "index")
-            out.append('<section class="wmap-sec"><h3 id="%s">%s</h3><div class="wmap-cards">%s</div></section>' % (
-                ident, esc(sec), cards))
-        out.append("</div>")
-        return "".join(out)
-
-    def wiki_hero(used):
-        """{{gen:wiki-hero}}: the home page's big search box, with a few searches to try."""
-        tries = "".join('<button type="button" class="chip" data-try="%s">%s</button>' % (esc(q), esc(q))
-                        for q in HOME_TRIES)
-        return ('<div class="home-search wiki-search" role="search"><label class="sr-only" for="wiki-home-q">'
-                'Search the wiki</label><input id="wiki-home-q" type="search" placeholder="Search for a dungeon, '
-                'item, pet, class or command" autocomplete="off" spellcheck="false">'
-                '<ol class="wiki-results" id="wiki-home-results" hidden></ol></div>'
-                '<p class="home-tries"><span>Try:</span> %s</p>' % tries)
-
-    def wiki_start(used):
-        """{{gen:wiki-start}}: "I want to..." tiles, each a picture and a page (HOME_START)."""
-        tiles = []
-        for ask, slug, why in HOME_START:
-            m = by_slug[slug]
-            tiles.append('<a class="start-tile" href="%s">%s<span class="start-text"><small>%s</small><b>%s</b>'
-                         '<span>%s</span></span></a>' % (page_href(slug), card_img(m), esc(ask),
-                                                         esc(fill(m.get("title", slug))), esc(why)))
-        return '<div class="start-tiles">%s</div>' % "".join(tiles)
-
-    def generate(name, used):
-        own = {"wiki-map": wiki_map, "wiki-hero": wiki_hero, "wiki-start": wiki_start}
-        return own[name](used) if name in own else gen(name, used)
-
-    def fill(text):
-        def val(m):
-            if m.group(1) not in v:
-                raise SystemExit("wiki: no value for {{v:%s}}" % m.group(1))
-            return v[m.group(1)]
-        return re.sub(r"\{\{v:(\w+)\}\}", val, text)
-
-    def render(url, current, title, summary, body, pager, eyebrow, toc=()):
-        """A page at wiki/<url>; `current` is the guide it's marked under in the page list (the
-        page itself, or the guide a generated gear page belongs to)."""
-        up = "../" * url.count("/")
-        own = url == page_href(current).replace("./", "index.html")
-
-        def item(s2, m2):
-            cur = (' aria-current="page"' if own else ' aria-current="location"') if s2 == current else ""
-            parts = ""
-            if own and s2 == current and toc:
-                parts = '<ul class="nav-toc" aria-label="On this page">%s</ul>' % "".join(
-                    '<li><a href="#%s">%s</a></li>' % (h, t) for h, t in toc)
-            return '<li><a href="%s"%s><i class="sprite" data-sprite="%s" data-px="2"></i>%s</a>%s</li>' % (
-                page_href(s2, up), cur, esc(m2.get("sprite", "portal")), esc(fill(m2.get("title", s2))), parts)
-
-        # each section folds; the one this page is in starts open (wiki.js remembers others opened)
-        nav = []
-        for sec in sec_order:
-            here = section_of[current] == sec
-            nav.append('<details class="nav-sec%s" data-sec="%s"%s><summary>%s</summary><ul>%s</ul></details>' % (
-                " here" if here else "", slugify(sec), " open" if here else "", esc(sec),
-                "".join(item(s2, m2) for _, s2, m2, _ in pages if section_of[s2] == sec)))
-        meta_here = by_slug[current] if own else {}
-        banner = ""
-        if meta_here.get("image") and current != "index":
-            big, small = shot_src(meta_here["image"])
-            banner = ('\n        <figure class="wiki-banner shot"><a href="%s"><img src="%s"%s width="1600" height="900" '
-                      'decoding="async" fetchpriority="high" alt="%s"></a><figcaption class="cap"><strong></strong>%s</figcaption></figure>') % (
-                big, small or big, ' srcset="%s 640w, %s 1600w" sizes="(max-width: 900px) 100vw, 520px"' % (small, big) if small else "",
-                esc(meta_here.get("image_alt", html.unescape(title))), esc(meta_here.get("image_alt", "")))
-
-        # Wiki > section > (the guide, for a gear page) > this page
-        crumbs = ['<li><a href="%s">Wiki</a></li>' % (up or "./")]
-        if current != "index":
-            crumbs.append('<li><a href="%s#%s">%s</a></li>' % (up or "./", slugify(section_of[current]), esc(section_of[current])))
-            if not own:
-                crumbs.append('<li><a href="%s">%s</a></li>' % (page_href(current, up), esc(fill(by_slug[current].get("title", current)))))
-            crumbs.append('<li aria-current="page">%s</li>' % title)
-
-        head_title = "{{NAME}} wiki: a RotMG private server guide" if url == "index.html" else title + ": {{NAME}} wiki"
-        # a page's "In short" box stands in its head, beside its banner
-        lead = ""
-        m = re.match(r'\s*(<aside class="note short">.*?</aside>)', body, re.S)
-        if m:
-            lead, body = '<div class="prose wiki-lead">%s</div>\n      ' % m.group(1), body[m.end():]
-        page = TEMPLATE.format(lead=lead, head_title=head_title, title=title, summary=esc(summary), nav="".join(nav),
-                               body=body, pager=pager, eyebrow=eyebrow, site=up + "../", wiki=up, home=up or "./",
-                               layout="", crumbs="".join(crumbs),
-                               section_now=esc(section_of[current]), banner=banner,
-                               head_cls=" has-banner" if banner else "",
-                               blurb=esc(fill(meta_here.get("blurb", summary))),
-                               page_cls=" wiki-home" if url == "index.html" else "")
-        page = page.replace("@SITE@", up + "../")
-        return re.sub(r"\{\{(\w+)\}\}", lambda m: values.get(m.group(1), m.group(0)), page)
-
-    index = []
-    written = []
-    for n, (order, slug, meta, text) in enumerate(pages):
-        url = "index.html" if slug == "index" else slug + ".html"
-        body = markdown(fill(text), generate)
-        title = fill(meta.get("title", slug))
-        summary = fill(meta.get("summary", ""))
-        heads = re.findall(r'<h2 id="([^"]+)"><a[^>]*>#</a>(.*?)</h2>', body)
-        toc = heads if len(heads) > 1 and slug != "index" else ()
-        pager = ""
-        for cls, word, k in (("prev", "Previous", n - 1), ("next", "Next", n + 1)):
-            if 0 <= k < len(pages):
-                other = pages[k]
-                where = "" if section_of[other[1]] == section_of[slug] else " &middot; " + esc(section_of[other[1]])
-                pager += '<a class="%s" href="%s"><span>%s%s</span>%s</a>' % (
-                    cls, page_href(other[1]), word, where, esc(fill(other[2].get("title", ""))))
-        written.append((url, render(url, slug, esc(title), summary, body, pager, esc(meta.get("eyebrow", "Wiki")), toc)))
-        index.extend(sections(title, url, body))
-
-    # the gear pages: one per kind of item and one per class (tools/wiki_gear.py)
-    for url, current, title, eyebrow, summary, body, pager, entries in gen.equip.pages():
-        os.makedirs(os.path.dirname(os.path.join(out, url)), exist_ok=True)
-        written.append((url, render(url, current, esc(title), summary, body, pager, eyebrow)))
-        index.extend(entries)
-    icons = gen.equip.write_assets(out)
-
-    # the index changes with the game's data even when website/ doesn't, so it has its own ?v=
-    data = json.dumps(index, ensure_ascii=False, separators=(",", ":"))
-    stamp = hashlib.sha1((data + icons).encode("utf-8")).hexdigest()[:10]
-    with open(os.path.join(out, "search-index.js"), "w", encoding="utf-8", newline="\n") as f:
-        f.write("// The wiki's search index, written by tools/build_wiki.py\nwindow.WIKI_INDEX = %s;\n" % data)
-    for url, page in written:
-        with open(os.path.join(out, url.replace("/", os.sep)), "w", encoding="utf-8", newline="\n") as f:
-            f.write(page.replace("@INDEX@", stamp))
-    print("wiki: %d pages, %d dungeons, %d gear items on %d gear pages, %d search entries" % (
-        len(pages), len(gen.dungeons()), len(gen.equip.items), len(written) - len(pages), len(index)))
-    return {"DUNGEONS": str(len(gen.dungeons())), "CLASSES": str(len(gen.d.classes())), "INDEX": stamp,
-            # gear players can get: not the future, reward, admin or retired items
-            "GEAR": "{:,}".format(sum(1 for it in gen.equip.items if it["group"] in
-                                      ("tiered", "untiered", "set", "legendary", "ascended", "ethereal"))),
-            **stage_bosses(gen.d, out_root)}
 
 
 def main():

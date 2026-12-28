@@ -797,8 +797,6 @@ def is_loot(name):
 
 
 # --- in words ---------------------------------------------------------------------------------
-def esc(s):
-    return str(s).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;")
 
 
 def num(v, default=0):
@@ -840,17 +838,6 @@ EFFECT_WORDS = {"ArmorBroken": "Armor Broken", "Bleeding": "Bleeding", "Paralyze
                 "Blind": "Blind", "Hallucinating": "Hallucinating", "Drunk": "Drunk", "Sick": "Sick", "Dazed": "Dazed",
                 "Petrify": "Petrified", "Petrified": "Petrified", "Curse": "Cursed", "Cursed": "Cursed",
                 "Darkness": "Darkness", "Exposed": "Exposed", "Unstable": "Unstable", "Bleed": "Bleeding"}
-
-# behaviours that only change how a monster looks, sounds, or what the server keeps track of
-COSMETIC = re.compile(r"^(SetAltTexture|Flash|ChangeSize|Decay|StayAbove|ScaleHP\d*|BossStats|DropPortalOnDeath|"
-                      r"AnnounceOnDeath|MarkWorldOnDeath|RemoveObjectOnDeath|RemoveEntitiesOnExit|ArrivalMark|"
-                      r"Buzz|ApplySetpiece|PlaceMap|OpenGate|Order|OrderOnce|OrderOnDeath|RemoveEntity|"
-                      r"RemoveConditionalEffect|Taunt|EncounterCue|CrucibleCue|CrucibleCaches|CacheCharge|SectorChime|"
-                      r"Cooldown|Music|Sound|SetNoXp|Suicide|Despawn|RemoveObject|ConditionEffectBehavior|Pet.*|Ally.*|"
-                      r"KeepMinions|WormSegment|FungalFlash|TheatreHold|"
-                      r"RollingBarrel|ColonyLights|ObstacleFuse|RingOnce|NightmareColonyFight|"
-                      r"ArachnaBuffs|ArachnaSacs|ArachnaMode|ArachnaSpokes|ArachnaStarRun|ArachnaJoin|ArachnaDeath|CrawlingEggBreak|MwCover|MwClearTiles|MwGrow|MwFountainSpawns|MwStarLob|MwHeal|LabDeath|VatHex|DrTerribleFight|CreationFight|"
-                      r"WoodlandNextForm|WoodlandClear|EvolveOnDeath|SpawnCorners)$")
 
 # special attacks the behaviour files share, as a player sees them
 SPECIAL = {
