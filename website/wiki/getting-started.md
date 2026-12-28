@@ -3,7 +3,9 @@ title: Getting started
 nav: 1
 section: Start here
 icon: Wizard
-summary: Your first hour in Do Damage: an account, picking a class, free starter gear, and where to go first.
+summary: Your first hour in Do Damage, a free RotMG private server: play in your browser, pick a class, get free starter gear, and where to go first.
+head: How to start on a RotMG private server
+shot: main-menu
 blurb: Your first hour, from the main menu to your first dungeon.
 ---
 ## Play or register

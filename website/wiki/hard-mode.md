@@ -3,7 +3,8 @@ title: Hard Mode
 nav: 4
 section: Start here
 icon: Iron Sentinel
-summary: Hard Mode characters in Do Damage: self-found, only its own things out of the vault, death final. What they give up, what they earn, the marks they put on your star and the weekly top 10.
+summary: Hard Mode in Do Damage, a RotMG private server: self-found characters, no trading, and death is final. What they give up, what they earn and the weekly top 10.
+head: RotMG Hard Mode: self-found characters
 ---
 A **Hard Mode** character plays with what it finds. Nothing comes to it from other players or from
 your other characters, and when it dies it's gone for good. In return its fame is worth more, and

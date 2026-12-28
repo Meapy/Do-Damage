@@ -203,26 +203,36 @@ class Balance:
         return self.table(head, body)
 
     # --- classes ---------------------------------------------------------------------------------
+    def tier_dps(self, c):
+        """{tier: (weapon, armor or None, damage a second)} for a class at its highest Attack and Dexterity,
+        with each tier of its weapon and the armor of the same tier (whose Attack and Dexterity count too)."""
+        att, dex = c["stats"].get("Attack", (0, 0))[1], c["stats"].get("Dexterity", (0, 0))[1]
+        items = self.by_tier(c["slots"][0])
+        armors = self.by_tier(c["slots"][2]) if len(c["slots"]) > 2 else {}
+        out = {}
+        for t in TIERS:
+            it = items.get(t)
+            w = weapon(it) if it else None
+            if not w or not w[1]:
+                continue
+            s, arm = stats(it), armors.get(t)
+            a = stats(arm) if arm else {}
+            out[t] = (it, arm, dps(w[0], w[1], w[2], w[3], att + s.get(ATT, 0) + a.get(ATT, 0),
+                                   dex + s.get(DEX, 0) + a.get(DEX, 0), 0 if w[5] else TARGET_DEF))
+        return out
+
     def class_dps(self, used):
         head = [("Class", 0), ("Weapon", 0), ("Att", 1), ("Dex", 1)] + [("T%d" % t, 1) for t in TIERS]
         body = []
         for c in self.classes:
             slot = c["slots"][0]
             att, dex = c["stats"].get("Attack", (0, 0))[1], c["stats"].get("Dexterity", (0, 0))[1]
-            items = self.by_tier(slot)
-            # with the armor of the same tier: its Attack and Dexterity count too
-            armors = self.by_tier(c["slots"][2]) if len(c["slots"]) > 2 else {}
-            cells = []
+            by_tier, cells = self.tier_dps(c), []
             for t in TIERS:
-                it = items.get(t)
-                w = weapon(it) if it else None
-                if not w or not w[1]:
+                if t not in by_tier:
                     cells.append('<td class="n dim">&ndash;</td>')
                     continue
-                s, arm = stats(it), armors.get(t)
-                a = stats(arm) if arm else {}
-                v = dps(w[0], w[1], w[2], w[3], att + s.get(ATT, 0) + a.get(ATT, 0), dex + s.get(DEX, 0) + a.get(DEX, 0),
-                        0 if w[5] else TARGET_DEF)
+                it, arm, v = by_tier[t]
                 cells.append('<td class="n" title="%s%s">%d</td>' % (
                     self.esc(it["name"]), " + " + self.esc(arm["name"]) if arm else "", round(v)))
             body.append('<tr><td>%s</td><td>%s</td><td class="n">%d</td><td class="n">%d</td>%s</tr>' % (

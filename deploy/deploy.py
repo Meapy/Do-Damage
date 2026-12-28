@@ -521,7 +521,7 @@ def build(cfg, args):
             trusted = "\tservers {\n\t\ttrusted_proxies static %s\n\t}\n" % ssh_host(web)
             client_ip = "\t\t\theader_up X-Forwarded-For {client_ip}\n"
         else:
-            elsewhere = "\thandle {\n\t\troot * %s/site\n\t\tfile_server\n\t}\n" % REMOTE
+            elsewhere = site_pages()
             trusted = client_ip = ""
         write_lf(os.path.join(STAGE, "Caddyfile"),
                  "# Written by deploy/deploy.py: the website, and the browser client over https (wss for the game).\n"
@@ -586,6 +586,30 @@ def ssh_host(machine):
     return machine["ssh"].rpartition("@")[2]
 
 
+def site_pages():
+    """The Caddyfile lines that serve the website's files: the pages that moved (website/moved.txt)
+    as permanent redirects, so search engines and old links find the new ones; files asked for with
+    their build's ?v= kept by browsers for a year (a new build asks for new ones); and 404.html for
+    an address with nothing behind it."""
+    with open(os.path.join(ROOT, "website", "moved.txt"), encoding="utf-8") as f:
+        moved = [line.split() for line in f if line.strip() and not line.startswith("#")]
+    return ("".join("\tredir %s %s permanent\n" % (old, new) for old, new in moved)
+            + "\thandle {\n"
+              "\t\troot * %(root)s/site\n"
+              "\t\t@versioned {\n\t\t\tquery v=*\n\t\t\tfile\n\t\t}\n"
+              "\t\theader @versioned Cache-Control \"public, max-age=31536000, immutable\"\n"
+              "\t\tfile_server\n"
+              "\t}\n"
+              "\thandle_errors {\n"
+              "\t\t@missing expression {http.error.status_code} == 404\n"
+              "\t\thandle @missing {\n"
+              "\t\t\troot * %(root)s/site\n"
+              "\t\t\trewrite * /404.html\n"
+              "\t\t\tfile_server\n"
+              "\t\t}\n"
+              "\t}\n" % {"root": REMOTE})
+
+
 def build_site(cfg, stage):
     web = website(cfg)
     run([sys.executable, os.path.join(ROOT, "tools", "build_site.py"),
@@ -628,13 +652,13 @@ def build_website(cfg, args):
              "\t\t\tstream_close_delay 3h\n"
              "\t\t}\n"
              "\t}\n"
-             "\thandle {\n\t\troot * %(root)s/site\n\t\tfile_server\n\t}\n"
+             "%(pages)s"
              "}\n"
              # the oldest desktop clients sign in over plain http on the account port: forwarded
              # to the game's, whose server list then sends them straight to its world servers
              "http://:%(account)d {\n"
              "\treverse_proxy http://%(game)s:%(account)d\n"
-             "}\n" % {"site": web["site"], "game": game, "root": REMOTE, "account": cfg["ports"]["account"]}
+             "}\n" % {"site": web["site"], "game": game, "pages": site_pages(), "account": cfg["ports"]["account"]}
              + "".join("%s {\n\tredir https://%s{uri} permanent\n}\n" % (alias, web["site"])
                        for alias in web.get("site_redirects", [])))
 

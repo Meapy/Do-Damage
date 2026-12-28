@@ -3,7 +3,9 @@ title: Crafting
 nav: 32
 section: The Nexus
 icon: Divine Forge
-summary: Crafting in Do Damage: the Divine Forge's two-for-one upgrades and recipes, forge shards, the Ascended items, the Realmforge, imprints at the Enchanter, and selling for fame.
+summary: Crafting in Do Damage, a RotMG private server: Divine Forge upgrades and recipes, forge shards, Ascended items, the Realmforge and the Enchanter's imprints.
+head: RotMG crafting: Divine Forge and imprints
+shot: divine-forge
 blurb: Turn items you don't need into ones you do.
 ---
 All crafting happens at the **Divine Workbench**, in the smithy on the market island's south-west

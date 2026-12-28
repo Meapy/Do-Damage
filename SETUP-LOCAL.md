@@ -180,12 +180,13 @@ traffic are encrypted (see "Encrypted connections" below). Older desktop clients
 - **Wiki** (`/wiki/`, `tools/wiki_site.py`, run by `build_site.py`; `python tools/build_wiki.py
   --out <folder>` builds it alone): 21 guides for players in `website/wiki/*.md` (front matter:
   `title`, `nav` order, `section` of the sidebar, `icon` an object id drawn as its sprite,
-  `summary`), in its own look (`website/wiki/wiki.css`, `wiki.js`), and pages generated from the
+  `summary`, `head` its search title, `shot` its picture when shared), in its own look (`website/wiki/wiki.css`, `wiki.js`), and pages generated from the
   game's data. The data comes from `tools/build_wiki.py` (`Gen`, `{{v:...}}` numbers from the code,
   `DUNGEON_FIGHT_NOTES`, `BOSS_OVERRIDE`, `COMMAND_HELP`), `tools/wiki_data.py` (the XML,
   `Dungeons.xml`, behaviours' drops), `tools/wiki_gear.py` (items, pets) and `tools/wiki_quests.py`;
   `wiki_site.py` lays it out: `wiki/dungeons/<dungeon>.html` (getting in, the way through, the
-  boss's fight, other bosses, every enemy, loot), the Bosses and Enemies lists,
+  boss's fight, other bosses, every enemy, loot), `wiki/classes/<class>.html` (stats, its ability
+  and damage a second by tier, special gear), the Bosses and Enemies lists,
   `wiki/equipment/<kind>.html` per kind of item, the Nexus's places and the pets with their stats
   on hover. A guide takes `{{gen:<name>}}` (`GEN` in `wiki_site.py`) and `{{v:...}}`.
   **Fights and routes** (`tools/wiki_behave.py`) are read from the behaviours: it parses each
@@ -211,9 +212,15 @@ traffic are encrypted (see "Encrypted connections" below). Older desktop clients
   `--stay --screen home`, each `--size 1600x900 --shot-after 14`. A guide shows one with
   `image:` in its front matter or `![Title: caption](name)` in its text (tools/build_wiki.py).
 - **Search engines:** `build_site.py --url` (the deploy passes `https://<site>/`) gives every
-  page a canonical link and `og:url`, and writes `sitemap.xml` (every page) and `robots.txt`
-  (`/api/` and `/downloads/` kept out). The home page has Open Graph tags with a screenshot and
-  JSON-LD naming the site (`WebSite`, with "dodmg" as another name) and the game (`VideoGame`).
+  page a canonical link and Open Graph tags (from its title and description, with a screenshot),
+  and writes `sitemap.xml` (every page) and `robots.txt` (`/api/` and `/downloads/` kept out). The
+  home page has JSON-LD naming the site (`WebSite`, with "dodmg" as another name) and the game
+  (`VideoGame`); the wiki's pages have their breadcrumbs. Titles say "RotMG", which is what people
+  search for, in 47 letters before " | Do Damage wiki"; descriptions stop at about 160.
+  **A page that's renamed or dropped goes in `website/moved.txt`** with the page that took its
+  place: the deploy's Caddyfile (`site_pages` in `deploy.py`) sends the old address on with a
+  permanent redirect, so what Google and other sites link to keeps working. `build_site.py` stops
+  if one points nowhere. Any other missing address gets `404.html`.
   Google lists the site faster once it's added in Google Search Console (a Domain property,
   verified with a TXT record at Register365) and `https://dodmg.com/sitemap.xml` is submitted there.
 - **Deploying:** `deploy.py` builds it into the bundle on every deploy.
@@ -1034,6 +1041,14 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   and Piratess leave its portal 3% of the time, in both realms. Before, only the Gelatinous
   Cubes, some lowland monsters (1%) and four Realm 2 quest monsters (30%) did. World server only.
 
+- **The website and wiki for search engines** (2026-12-28; `website/moved.txt`, `website/404.html`,
+  `deploy.py` `site_pages`, `build_site.py` `share_tags`, `wiki_site.py`): Google Search Console
+  showed 28 of the 38 pages Google had ever listed answering 404 since the wiki was remade, and 17
+  pages indexed of 101. The old addresses are redirected; the classes have their own pages again
+  (`class_page`), at their old addresses, and the damage a second by class is back on Classes
+  (`wiki_balance.py`). Every page has a title and description of its own naming RotMG, and the tags
+  for shared links. The home page links into the wiki and no longer tells phones they can't play.
+  Files asked for with `?v=` are kept by browsers for a year. Website and the gateway's page title only.
 - **The wiki remade** (2026-12-11; `tools/wiki_site.py`, `tools/wiki_behave.py` (new),
   `website/wiki/`): a smaller, plainer wiki in its own look. 21 guides in four sections (Start
   here, Dungeons and enemies, Equipment, The Nexus) replace the old 26; the old pages' facts went
@@ -1048,7 +1063,7 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   the Crucible, pets with their stats on hover, guilds, the Hall of Champions, commands).
   `old_links` also sends the old dungeon list's `dungeons.html#d-<id>` anchors to the dungeon
   pages. `wiki_quests.py`: achievement headings' ids have no spaces ("Hard Mode"
-  made `ach-hard mode`). `wiki_balance.py`, `wiki_loot.py` and `wiki_community.py` built the old
+  made `ach-hard mode`). `wiki_loot.py` and `wiki_community.py` built the old
   pages and are no longer called. Website only.
 - **Hard Mode characters** (2026-12-10, 2.7.3; `HARD-MODE-PLAN.md`; `Shared/resources/HardMode.cs`,
   `WorldServer/core/HardModeRules.cs`, `DbHardModeWeek.cs`, `Command.HardMode.cs`, client-rs

@@ -92,7 +92,8 @@ copies under the live process names (`redis-server.exe`, `App.exe`, `WorldServer
   bosses' fights from their behaviours, `tools/wiki_behave.py`): build it
   (`python tools/build_wiki.py --out <scratch folder>`), read the pages the change touches, fix the
   generator when it misses the change, and edit the hand-written guides (`website/wiki/*.md`).
-  A boss whose fight is in its own C# class needs its words in `DUNGEON_FIGHT_NOTES`.
+  A boss whose fight is in its own C# class needs its words in `DUNGEON_FIGHT_NOTES`. A page that's
+  renamed or dropped goes in `website/moved.txt`, or its place in Google is lost.
 - **Languages:** the Rust client's text goes through `tr` / `tf!` / `tn!` with a translation in
   every `client-rs/app/lang/*.json`, in the same commit; new items, monsters, quests, speech and
   server lines get theirs in `client/src/lang/*.json` (`python tools/lang_content.py --missing`;

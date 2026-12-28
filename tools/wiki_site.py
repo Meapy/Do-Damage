@@ -4,11 +4,14 @@
 
 - The guides are Markdown, website/wiki/<page>.md, with a front matter block: title, nav (order),
   section, icon (an object id from the game's XML, drawn as its sprite in the page list), summary
-  (for search engines) and blurb (one line under the title). The Markdown is build_wiki.markdown's
+  (for search engines), head (its <title> there, 47 letters at most; the title without one), shot (a
+  picture in website/screenshots for links shared to it) and blurb (one line under the title). The Markdown is build_wiki.markdown's
   plain subset; `{{gen:<name>}}` on a line of its own is a section built from the game's data
   (Wiki.GEN below) and `{{v:<name>}}` a number read from the code (build_wiki.Gen.values).
 - Every dungeon gets a page of its own (wiki/dungeons/<slug>.html): its boss, the enemies in it,
   how to get in and what drops, from the same data the old dungeon list used (build_wiki.Gen).
+- Every class gets a page (wiki/classes/<slug>.html): its stats, its ability by tier, its damage a
+  second by tier and the special gear it can use.
 - Every kind of equipment gets a page (wiki/equipment/<kind>.html): the items players can get,
   tiered first, then the untiered ones, each opening to its numbers and where it comes from
   (wiki_gear.Gear).
@@ -105,6 +108,9 @@ OLD_PAGES = {"progression.html": "how-to-play.html", "forge.html": "crafting.htm
              "community-goals.html": "quests.html#community-goals", "gear.html": "equipment.html",
              "faq.html": "index.html", "necromantic-relic.html": "endgame.html#raising-an-elder-boss",
              "gear-statistics.html": "classes.html"}
+# for search engines: a page's <title> ends with SITE_TAIL, and is cut in results after about 60 letters;
+# its description after about 160. "RotMG" is what players search for.
+SITE_TAIL = " | {{NAME}} wiki"
 HOME_TILES = [("getting-started", "New here?", "Make a character, get free gear and find your feet."),
               ("how-to-play", "How to play", "Stats, levels, loot, potions and what happens when you die."),
               ("dungeons", "Dungeons", "Every dungeon: how to get in, the boss, and what drops."),
@@ -113,6 +119,26 @@ HOME_TILES = [("getting-started", "New here?", "Make a character, get free gear 
               ("equipment", "Equipment", "Every weapon, ability, armor and ring you can find."),
               ("endgame", "Endgame", "The Godlands, realm events, the Oryx chain and raising Elder bosses."),
               ("nexus", "The Nexus", "Crafting, the Marketplace, quests, the Arena, pets, guilds and the rest.")]
+
+
+def head_title(*options):
+    """The first of a page's titles, best first, that fits a search result (else the last)."""
+    return next((t for t in options if len(t) <= 47), options[-1])
+
+
+def clip(text, most=158):
+    """The sentences of a description that fit a search result; at least the first, cut at a word."""
+    out = ""
+    for s in re.split(r"(?<=[.!?]) ", text):
+        if out and len(out) + 1 + len(s) > most:
+            break
+        out = (out + " " + s).strip()
+    return out if len(out) <= most else out[:most - 1].rsplit(" ", 1)[0].rstrip(",;:") + "\u2026"
+
+
+def listed(names):
+    names = list(names)
+    return names[0] if len(names) == 1 else ", ".join(names[:-1]) + " and " + names[-1] if names else ""
 
 
 def meter(level):
@@ -190,6 +216,7 @@ class Wiki:
         for x in self.gen.dungeons():
             if x["boss"]:
                 self.dungeon_pages[x["id"]] = "dungeons/%s.html" % slugify(x["id"])
+        self.class_pages = {c["name"]: "classes/%s.html" % slugify(c["name"]) for c in self.d.classes()}
         # equipment players can get, and where each one is shown (from the wiki's root)
         self.item_href = {}
         for slot, lst in self.equip.by_slot.items():
@@ -374,8 +401,9 @@ class Wiki:
         kind = wd.SLOT_NAMES[slot]
         title = self.kind_title(slot)
         lst = self.shown(slot)
-        who = ", ".join('<a href="../classes.html#c-%s">%s</a>' % (slugify(c["name"]), esc(c["name"]))
-                        for c in self.equip.wearers.get(slot, []))
+        wearers = [c["name"] for c in self.equip.wearers.get(slot, [])]
+        who = "every class" if len(wearers) == len(self.class_pages) else listed(
+            '<a href="../%s">%s</a>' % (self.class_pages[n], esc(n)) for n in wearers)
         parts = ['<p class="lede">%d %s you can get.%s Open one for its numbers and where it comes from.</p>' % (
             len(lst), esc(title.lower()), " Used by %s." % who if who else ""),
             '<div class="find"><input type="search" placeholder="Find a %s" data-filter=".eq" aria-label="Find an item">'
@@ -401,9 +429,99 @@ class Wiki:
             pager.append(("next", self.kind_file(seq[i + 1]), self.kind_title(seq[i + 1])))
         best = self.best(slot)
         return {"url": path, "current": "equipment", "title": title, "blurb": "Every %s in the game you can find." % kind.lower(),
-                "summary": "Every %s in Do Damage, with its numbers and where it drops." % kind.lower(),
+                "head": head_title("RotMG %s: stats and where they drop" % title.lower(), "RotMG %s and where they drop" % title.lower()),
+                "summary": self.kind_summary(slot, title, lst, wearers),
                 "body": "\n".join(parts), "pager": pager, "entries": entries,
                 "art": self.item_sprite(best["id"], 64) if best else "", "crumb": ("Equipment", "../equipment.html")}
+
+    def kind_summary(self, slot, title, lst, wearers):
+        """A kind's description for search engines: how many, who uses them, some by name."""
+        tiered = [it for it in lst if it["group"] == "tiered"]
+        rare = [it["name"] for it in lst if it["group"] in ("legendary", "untiered")][:3]
+        bits = ["All %d %s in Do Damage, a RotMG private server, with stats and where each drops." % (
+            len(lst), title.split(" (")[0].lower())]
+        if 0 < len(wearers) <= 4:
+            bits.append("For the %s." % listed(wearers))
+        if tiered:
+            bits.append("Tiers %d to %d." % (tiered[0]["tier"], tiered[-1]["tier"]))
+        for n in (3, 2, 1):
+            if len(rare) >= n and len(" ".join(bits)) + len(", ".join(rare[:n])) < 140:
+                bits.append("Also %s." % listed(rare[:n]))
+                break
+        return clip(" ".join(bits))
+
+    # --- the class pages ----------------------------------------------------------------------
+    CLASS_STATS = (("MaxHitPoints", "HP"), ("MaxMagicPoints", "MP"), ("Attack", "Attack"), ("Defense", "Defense"),
+                   ("Speed", "Speed"), ("Dexterity", "Dexterity"), ("HpRegen", "Vitality"), ("MpRegen", "Wisdom"))
+
+    def class_page(self, c, classes, i):
+        """A class: its stats, what it wears, its ability by tier, its damage by tier, and the special gear for it."""
+        name, up = c["name"], "../"
+        kinds = [t for t in c["slots"][:4] if t in self.equip.by_slot and self.shown(t)]
+        kind_link = lambda t: '<a href="%sequipment/%s">%s</a>' % (up, self.kind_file(t), esc(self.kind_title(t).split(" (")[0]))
+        item_link = lambda it: '<a href="%s%s">%s</a>' % (up, self.item_href[it["id"]], esc(it["name"])) \
+            if it["id"] in self.item_href else esc(it["name"])
+        parts, desc = [], c["desc"].replace("\\n", "\n").split("\n")[0].strip()
+        if len(desc) > 2:
+            parts.append('<p class="lede">%s</p>' % esc(desc))
+        parts.append('<h2 id="stats">Stats</h2><p>What a new %s has at level 1, and the most stat potions can take it to.</p>' % esc(name))
+        parts.append(self.gen.balance.table([("Stat", 0), ("Start", 1), ("Highest", 1)], [
+            '<tr><td>%s</td><td class="n">%d</td><td class="n">%d</td></tr>' % (words, *c["stats"][tag])
+            for tag, words in self.CLASS_STATS if tag in c["stats"]]))
+        rows = []
+        for t in kinds:
+            tiered = [it for it in self.shown(t) if it["group"] == "tiered"]
+            start = next((it for it in self.equip.by_slot[t] if it["id"] in c["start"]), None)
+            rows.append('<tr><td>%s</td><td class="n">%d</td><td>%s</td><td>%s</td></tr>' % (
+                kind_link(t), len(self.shown(t)), item_link(start) if start else "&ndash;",
+                "%s (T%d)" % (item_link(tiered[-1]), tiered[-1]["tier"]) if tiered else "&ndash;"))
+        parts.append('<h2 id="gear">What it wears</h2>' + self.gen.balance.table(
+            [("Kind", 0), ("Items", 1), ("Starts with", 0), ("Highest tier", 0)], rows))
+        ability = [it for it in self.shown(c["slots"][1]) if it["group"] == "tiered"] if len(c["slots"]) > 1 else []
+        rows = []
+        for it in ability:
+            fx, powers = self.equip.effects(it), wiki_gear.tooltip_rows(it["el"])["powers"]
+            what = fx[:1].upper() + fx[1:] if fx else " ".join(p[2] for p in powers)
+            rows.append('<tr><td class="t">T%d</td><td>%s</td><td class="wide">%s</td></tr>' % (it["tier"], item_link(it), esc(what)))
+        if rows:
+            parts.append('<h2 id="ability">Its ability, tier by tier</h2>' + self.gen.balance.table(
+                [("Tier", 0), (esc(c["ability"]), 0), ("On use", 0)], rows))
+        by_tier = self.gen.balance.tier_dps(c)
+        if by_tier:
+            parts.append('<h2 id="damage">Damage a second (DPS)</h2><p>At its highest Attack and Dexterity, wearing armor of the '
+                         'same tier, against a monster with 50 defense and with every shot hitting. Abilities, rings and pets '
+                         'aren\'t counted. <a href="%sclasses.html#damage-a-second">Every class side by side</a>.</p>' % up)
+            parts.append(self.gen.balance.table([("Tier", 0), ("Weapon", 0), ("Armor", 0), ("DPS", 1)], [
+                '<tr><td class="t">T%d</td><td>%s</td><td>%s</td><td class="n">%d</td></tr>' % (
+                    t, item_link(it), item_link(arm) if arm else "&ndash;", round(v)) for t, (it, arm, v) in by_tier.items()]))
+        special = []
+        for t in kinds[:3]:
+            its = [it for it in self.shown(t) if it["group"] != "tiered"]
+            if its:
+                special.append('<h3>%s</h3><div class="loots">%s</div>' % (
+                    kind_link(t), "".join(self.item_chip(it["id"], up) for it in its)))
+        if special:
+            parts.append('<h2 id="special-gear">Special gear for the %s</h2><p>Untiered items, set pieces and the rest it can '
+                         'use, besides rings. Click one for its numbers and where it comes from.</p>%s' % (esc(name), "".join(special)))
+        parts.append('<h2 id="other-classes">Other classes</h2><div class="picks">%s</div>' % "".join(
+            '<a class="pick" href="%s">%s<span>%s</span></a>' % (
+                up + self.class_pages[o["name"]], self.sp.html(self.d.texture(o["id"]), 48, ""), esc(o["name"]))
+            for o in classes if o is not c))
+        path = self.class_pages[name]
+        gear = [wiki_gear.plural(k).lower() for k in (c["weapon"], c["ability"], c["armor"]) if k]
+        pager = []
+        if i > 0:
+            pager.append(("prev", up + self.class_pages[classes[i - 1]["name"]], classes[i - 1]["name"]))
+        if i + 1 < len(classes):
+            pager.append(("next", up + self.class_pages[classes[i + 1]["name"]], classes[i + 1]["name"]))
+        best = max(by_tier.items())[1][2] if by_tier else 0
+        return {"url": path, "current": "classes", "title": name, "blurb": "Uses %s." % listed(gear),
+                "head": head_title("RotMG %s class: stats, gear and DPS" % name, "RotMG %s: stats, gear and DPS" % name),
+                "summary": "The %s in Do Damage, a RotMG private server: highest stats, ability tiers, DPS%s and gear, with %s." % (
+                    name, " (up to {:,})".format(round(best)) if best else "", listed(gear)),
+                "body": "\n".join(parts), "pager": pager, "art": self.sp.html(self.d.texture(c["id"]), 64, name),
+                "crumb": ("Classes", "../classes.html"),
+                "entries": [{"p": "Classes", "h": name, "u": path, "t": "Uses %s. %s" % (listed(gear), desc)}]}
 
     # --- the dungeon pages --------------------------------------------------------------------
     def tier_line(self, drops):
@@ -613,8 +731,18 @@ class Wiki:
                             "t": "An enemy in %s: %s health." % (x["name"], "{:,}".format(self.mon(m)["hp"]))})
         return {"url": path, "current": "dungeons", "title": x["name"],
                 "blurb": "%s dungeon. Boss: %s." % (diff or "A", info["name"]),
-                "summary": "%s in Do Damage: how to get in, %s and the enemies, and what drops." % (x["name"], info["name"]),
+                "head": head_title("%s RotMG guide: %s and loot" % (x["name"], info["name"]),
+                                   "%s RotMG guide: boss and loot" % x["name"], "%s: RotMG guide" % x["name"]),
+                "summary": self.dungeon_summary(x, info, [d.name(oid) for oid, _ in reversed(items)]),
                 "body": "\n".join(parts), "pager": [], "entries": entries, "art": "", "crumb": ("Dungeons", "../dungeons.html")}
+
+    @staticmethod
+    def dungeon_summary(x, info, rare):
+        """A dungeon's description for search engines, with as many of its rarest drops as fit."""
+        text = "%s in Do Damage, a RotMG private server: how to get in and beat %s (%s HP)" % (
+            x["name"], info["name"], "{:,}".format(x["hp"]))
+        options = ["%s, and its loot: %s." % (text, listed(rare[:n])) for n in (3, 2, 1) if len(rare) >= n]
+        return next((t for t in options + [text + ", its enemies and its loot."] if len(t) <= 158), clip(text + "."))
 
     def dungeon_list(self):
         return [x for x in self.gen.dungeons() if x["id"] in self.dungeon_pages]
@@ -650,10 +778,10 @@ class Wiki:
                     maxes.append('<span><small>%s</small>%d</span>' % (short, c["stats"][tag][1]))
             desc = c["desc"].split("\n")[0].strip()
             cards.append('<article class="cls" id="%s" data-search="%s"><div class="cls-art">%s</div><div class="cls-text">'
-                         '<h3>%s</h3><p class="cls-kit">%s</p><p class="muted">%s</p></div><div class="cls-gear">%s</div>'
+                         '<h3><a href="%s">%s</a></h3><p class="cls-kit">%s</p><p class="muted">%s</p></div><div class="cls-gear">%s</div>'
                          '<div class="cls-max">%s</div></article>' % (
                              ident, esc(c["name"].lower()), self.sp.html(self.d.texture(c["id"]), 64, c["name"]),
-                             esc(c["name"]), esc(" / ".join(x for x in (c["weapon"], c["ability"], c["armor"]) if x)),
+                             self.class_pages[c["name"]], esc(c["name"]), esc(" / ".join(x for x in (c["weapon"], c["ability"], c["armor"]) if x)),
                              esc(desc if len(desc) > 2 else ""), "".join(gear), "".join(maxes)))
         return '<div class="clss">%s</div>' % "".join(cards)
 
@@ -663,8 +791,8 @@ class Wiki:
         out = []
         for n in picks:
             if n in by:
-                out.append('<a class="pick" href="classes.html#c-%s">%s<span>%s</span></a>' % (
-                    slugify(n), self.sp.html(self.d.texture(by[n]["id"]), 48, n), esc(n)))
+                out.append('<a class="pick" href="%s">%s<span>%s</span></a>' % (
+                    self.class_pages[n], self.sp.html(self.d.texture(by[n]["id"]), 48, n), esc(n)))
         return '<div class="picks">%s</div>' % "".join(out)
 
     def gen_potions(self, used):
@@ -1023,6 +1151,9 @@ TEMPLATE = """<!doctype html>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{head_title}</title>
   <meta name="description" content="{summary}">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="{image}">
+  <script type="application/ld+json">{trail}</script>
   <meta name="theme-color" content="#0c0915">
   <link rel="icon" href="{site}favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1145,7 +1276,21 @@ def build(out_root, values=None):
             out_.append('<p class="dw-sec">%s</p><ul>%s</ul>' % (esc(sec), "".join(items)))
         return "".join(out_)
 
-    def render(url, current, title, blurb, summary, body, pager, art="", crumb=None, cls=""):
+    home_head = "{{NAME}} wiki: RotMG classes, dungeons and gear"
+    root = html.unescape(values.get("URL", "https://dodmg.com/"))
+
+    def trail(url, title, crumb):
+        """Where a page is, as search engines read it: the wiki, the list it's in, the page."""
+        steps = [("{{NAME}} wiki", "")]
+        if crumb:
+            steps.append((crumb[0], os.path.basename(crumb[1])))
+        if url != "index.html":
+            steps.append((title, url))
+        return json.dumps({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": n, "name": t, "item": root + "wiki/" + u}
+            for n, (t, u) in enumerate(steps, 1)]}, ensure_ascii=False).replace("</", "<\\/")
+
+    def render(url, current, title, blurb, summary, body, pager, art="", crumb=None, cls="", head="", shot=""):
         up = "../" * url.count("/")
         heads = re.findall(r'<h2 id="([^"]+)">(?:<a[^>]*>#</a>)?(.*?)</h2>', body)
         toc = ""
@@ -1156,7 +1301,8 @@ def build(out_root, values=None):
         pg = "".join('<a class="%s" href="%s"><small>%s</small>%s</a>' % (c, h, "Previous" if c == "prev" else "Next", esc(t))
                      for c, h, t in pager)
         page = TEMPLATE.format(
-            head_title=("{{NAME}} wiki" if url == "index.html" else "%s: {{NAME}} wiki" % title),
+            head_title=home_head if url == "index.html" else esc(head or title) + SITE_TAIL, trail=trail(url, title, crumb),
+            image=esc("%sscreenshots/%s.webp" % (root, shot or "oryx")),
             summary=esc(summary), site=up + "../", wiki=up or "./", page_cls=cls, nav=nav(current, up),
             crumb='<a class="dw-crumb" href="%s">&larr; %s</a>' % (crumb[1], esc(crumb[0])) if crumb else "",
             art='<div class="dw-art">%s</div>' % art if art else "", title=esc(title), blurb=blurb, body=body, toc=toc, pager=pg)
@@ -1174,18 +1320,21 @@ def build(out_root, values=None):
                 pager.append((c, href(pages[k][1], ""), fill(pages[k][2].get("title", ""))))
         art = w.sp.html(w.d.texture(meta["icon"]), 64, "") if meta.get("icon") and slug != "index" else ""
         written.append((url, render(url, slug, title, esc(fill(meta.get("blurb", ""))), fill(meta.get("summary", "")), body,
-                                    pager, art, cls=" dw-home" if slug == "index" else "")))
-        # the enemy and event cards have entries of their own (gen_realm, gen_events)
-        w.index.extend(bw.sections(title, url, re.sub(r'<article class="(?:foe|ev)".*?</article>', " ", body, flags=re.S)))
+                                    pager, art, cls=" dw-home" if slug == "index" else "", head=meta.get("head", ""),
+                                    shot=meta.get("shot", ""))))
+        # the enemy, event and class cards have entries of their own (gen_realm, gen_events, class_page)
+        w.index.extend(bw.sections(title, url, re.sub(r'<article class="(?:foe|ev|cls)".*?</article>', " ", body, flags=re.S)))
 
-    # a page for every dungeon and every kind of equipment
+    # a page for every dungeon, every class and every kind of equipment
     sub = [w.dungeon_page(x, w.dungeon_pages) for x in w.dungeon_list()]
+    classes = w.d.classes()
+    sub += [w.class_page(c, classes, i) for i, c in enumerate(classes)]
     seq = [t for _, _, slots in w.kinds() for t in slots]
     sub += [w.kind_page(t, seq, i) for i, t in enumerate(seq)]
     for p in sub:
         os.makedirs(os.path.dirname(os.path.join(out, p["url"])), exist_ok=True)
         written.append((p["url"], render(p["url"], p["current"], p["title"], esc(p["blurb"]), p["summary"], p["body"],
-                                         p["pager"], p["art"], p["crumb"])))
+                                         p["pager"], p["art"], p["crumb"], head=p["head"])))
         w.index.extend(p["entries"])
 
     css = w.sp.write(out) + w.equip.write_assets(out)
@@ -1197,8 +1346,8 @@ def build(out_root, values=None):
         with open(os.path.join(out, url.replace("/", os.sep)), "w", encoding="utf-8", newline="\n") as f:
             f.write(page.replace("@INDEX@", stamp))
     items = sum(len(w.shown(t)) for t in seq)
-    print("wiki: %d guides, %d dungeon pages, %d equipment pages (%d items), %d sprite sheets, %d search entries" % (
-        len(pages), len(w.dungeon_pages), len(seq), items, len(w.sp.sheets), len(w.index)))
+    print("wiki: %d guides, %d dungeon pages, %d class pages, %d equipment pages (%d items), %d sprite sheets, %d search entries" % (
+        len(pages), len(w.dungeon_pages), len(classes), len(seq), items, len(w.sp.sheets), len(w.index)))
     return {"DUNGEONS": str(len(w.dungeon_pages)), "CLASSES": str(len(w.d.classes())), "INDEX": stamp,
             "GEAR": "{:,}".format(items), **bw.stage_bosses(w.d, out_root)}
 

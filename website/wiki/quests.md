@@ -3,7 +3,9 @@ title: Quests and rewards
 nav: 34
 section: The Nexus
 icon: The Tinkerer
-summary: Quests in Do Damage: daily, weekly and monthly quests, the daily login reward, achievements and ranks, and the server's community goals.
+summary: Quests in Do Damage, a RotMG private server: daily, weekly and monthly quests, the daily login reward, achievements and ranks, and community goals.
+head: RotMG quests, daily login and achievements
+shot: quest-log
 blurb: Daily, weekly and monthly quests, the login reward, achievements and community goals.
 ---
 Press <kbd>J</kbd> for the **quest log**. Everything in it is for your whole account: progress on

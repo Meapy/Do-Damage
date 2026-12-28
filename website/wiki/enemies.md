@@ -3,7 +3,9 @@ title: Enemies
 nav: 12
 section: Dungeons and enemies
 icon: Medusa
-summary: The realm's monsters in Do Damage, land by land from the shore to the Godlands, and the realm events.
+summary: The realm's monsters in Do Damage, a RotMG private server, land by land from the shore to the Godlands, with their health and hits, and every realm event.
+head: RotMG enemies and realm events
+shot: realm-events
 blurb: What lives in the realm, from the shore to the Godlands.
 ---
 The realm gets harder the further you go from the shore. **HP** is health, **DEF** is taken off each

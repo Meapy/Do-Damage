@@ -19,8 +19,11 @@ status, the downloads and the newest changes, the full changelog page and the wi
   <name>.webp at 1600x900 and <name>-small.webp at 640x360.
 - website/wiki/ is the wiki's guides, which tools/wiki_site.py builds into wiki/ with the
   sections it generates from the game's data (see its docstring).
-- For search engines: {{URL}} is the site's address (--url); every page gets a canonical link and
-  og:url to its address there, and sitemap.xml (every page) and robots.txt are written beside them.
+- For search engines: {{URL}} is the site's address (--url); every page gets a canonical link to its
+  address there and the tags that make a link to it show a title, words and a picture where it's
+  shared (from its <title> and description), and sitemap.xml (every page) and robots.txt are written
+  beside them. Pages that moved are in website/moved.txt: deploy.py redirects them, and the build
+  stops if one points nowhere.
 
 On the VPS, Caddy serves the result at the site's root, with the browser client at /play/ and the
 gateway's /api and /ws beside it (deploy/deploy.py writes the Caddyfile).
@@ -105,16 +108,64 @@ def downloads(out):
     return "\n".join(found)
 
 
-def for_search(out, url):
-    """Gives every page a canonical link and og:url to its public address, and writes sitemap.xml
-    and robots.txt. A folder's index.html is listed as the folder ("wiki/"), as it is linked."""
+def moved():
+    """[(old address, new address)] from website/moved.txt."""
+    with open(os.path.join(SRC, "moved.txt"), encoding="utf-8") as f:
+        return [tuple(line.split()) for line in f if line.strip() and not line.startswith("#")]
+
+
+def check_moved(out):
+    """Every page in moved.txt is gone from its old address, and the one it points to is there."""
+    def file(address):
+        return os.path.join(out, (address + "index.html" if address.endswith("/") else address).lstrip("/"))
+    wrong = []
+    for old, new in moved():
+        page, _, anchor = new.partition("#")
+        # (/index.html is the same page as /, under its long name)
+        if not old.endswith("/index.html") and os.path.exists(file(old)):
+            wrong.append("%s is still a page" % old)
+        if not os.path.isfile(file(page)):
+            wrong.append("%s goes to %s, which isn't there" % (old, page))
+        elif anchor:
+            with open(file(page), encoding="utf-8") as f:
+                if 'id="%s"' % anchor not in f.read():
+                    wrong.append("%s goes to #%s, which isn't on %s" % (old, anchor, page))
+    if wrong:
+        raise SystemExit("website/moved.txt: " + "; ".join(wrong))
+
+
+def share_tags(text, address, url, name):
+    """The head tags a page doesn't have yet: its public address, and how a link to it looks where
+    it's shared (Discord, social media) and in search results."""
+    def find(rx):
+        m = re.search(rx, text, re.S)
+        return m.group(1).strip() if m else ""
+    title = find(r"<title>(.*?)</title>")
+    tags = [('rel="canonical"', '<link rel="canonical" href="%s">' % address)]
+    for prop, value in (("og:url", address), ("og:type", "website"), ("og:site_name", name), ("og:title", title),
+                        ("og:description", find(r'<meta name="description" content="(.*?)">')),
+                        ("og:image", html.escape(url) + "screenshots/oryx.webp"),
+                        ("og:image:width", "1600"), ("og:image:height", "900")):
+        # (a page with a picture of its own says how big it is, or leaves it)
+        if prop.startswith("og:image:") and 'property="og:image"' in text:
+            continue
+        tags.append(('property="%s"' % prop, '<meta property="%s" content="%s">' % (prop, value.replace('"', "&quot;"))))
+    tags.append(('name="twitter:card"', '<meta name="twitter:card" content="summary_large_image">'))
+    tags.append(('name="robots"', '<meta name="robots" content="max-image-preview:large">'))
+    return "".join("  %s\n" % tag for has, tag in tags if has not in text)
+
+
+def for_search(out, url, name, released):
+    """Gives every page its share_tags, and writes sitemap.xml and robots.txt. A folder's index.html
+    is listed as the folder ("wiki/"), as it is linked. The home page and the changelog change with
+    each release, so they say when that was."""
     addresses = []
     for folder, dirs, files in os.walk(out):
         dirs.sort()
-        for name in sorted(files):
-            if not name.endswith(".html"):
+        for file in sorted(files):
+            if not file.endswith(".html"):
                 continue
-            path = os.path.join(folder, name)
+            path = os.path.join(folder, file)
             rel = os.path.relpath(path, out).replace(os.sep, "/")
             rel = rel[:-len("index.html")] if rel == "index.html" or rel.endswith("/index.html") else rel
             address = html.escape(url + rel)
@@ -122,19 +173,17 @@ def for_search(out, url):
                 text = f.read()
             if 'name="robots" content="noindex"' in text:
                 continue  # not for search engines (storage-handover.html)
-            if 'rel="canonical"' not in text:
-                tags = '  <link rel="canonical" href="%s">\n' % address
-                if 'property="og:url"' not in text:
-                    tags += '  <meta property="og:url" content="%s">\n' % address
-                text = text.replace("</head>", tags + "</head>", 1)
-                with open(path, "w", encoding="utf-8", newline="\n") as f:
-                    f.write(text)
+            text = text.replace("</head>", share_tags(text, address, url, name) + "</head>", 1)
+            with open(path, "w", encoding="utf-8", newline="\n") as f:
+                f.write(text)
             addresses.append((rel.count("/"), rel, address))
     addresses.sort()
     with open(os.path.join(out, "sitemap.xml"), "w", encoding="utf-8", newline="\n") as f:
         f.write('<?xml version="1.0" encoding="UTF-8"?>\n'
                 '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n%s</urlset>\n'
-                % "".join("  <url><loc>%s</loc></url>\n" % a for _, _, a in addresses))
+                % "".join("  <url><loc>%s</loc>%s</url>\n" % (
+                    a, "<lastmod>%s</lastmod>" % released if released and rel in ("", "changelog.html") else "")
+                    for _, rel, a in addresses))
     with open(os.path.join(out, "robots.txt"), "w", encoding="utf-8", newline="\n") as f:
         f.write("User-agent: *\nDisallow: /api/\nDisallow: /downloads/\n\nSitemap: %ssitemap.xml\n" % url)
     return len(addresses)
@@ -180,8 +229,8 @@ def main():
     values.update(wiki_site.build(out, values))
     for name in os.listdir(SRC):
         src = os.path.join(SRC, name)
-        if name == "wiki":
-            continue  # wiki_site above
+        if name in ("wiki", "moved.txt"):
+            continue  # wiki_site above; deploy.py's redirects
         if os.path.isdir(src):
             shutil.copytree(src, os.path.join(out, name))
         elif name.endswith(".html"):
@@ -192,7 +241,8 @@ def main():
                 f.write(text)
         else:
             shutil.copy2(src, os.path.join(out, name))
-    pages = for_search(out, url)
+    check_moved(out)
+    pages = for_search(out, url, html.escape(args.name), rel[0][1] if rel else "")
     print("seo: %d pages in sitemap.xml" % pages)
     print("site: %s (version %s, %d releases)" % (os.path.relpath(out, ROOT), version, len(rel)))
 

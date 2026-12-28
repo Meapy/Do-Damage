@@ -55,7 +55,7 @@ REWORKED = {"legendary", "ascended", "ethereal"}
 ALWAYS_SHOWN = {"Ring": REWORKED, "Dagger": REWORKED, "Bow": REWORKED, "Staff": REWORKED, "Wand": REWORKED,
                 "Katana": REWORKED, "Sword": REWORKED, "abilities": REWORKED}  # a kind, or a whole category
 PLURAL = {"Staff": "Staves", "Dual Blades": "Dual Blades", "Shuriken": "Shuriken", "Wakizashi": "Wakizashi",
-          "Leather armor": "Leather armor", "Heavy armor": "Heavy armor"}
+          "Leather armor": "Leather armor", "Heavy armor": "Heavy armor", "Wings": "Wings"}
 STAT = {0: "HP", 3: "MP", 20: "Att", 21: "Def", 22: "Spd", 26: "Vit", 27: "Wis", 28: "Dex"}
 # the words an item's power starts with (client-rs itemtip.rs TRIGGERS), and "Every 2nd Shot"
 TRIGGERS = ("On Use", "On Shoot", "On Hit", "When Hit", "On Kill", "On Ability Use", "While Held", "When Released",

@@ -3,7 +3,9 @@ title: Your vault and the shops
 nav: 31
 section: The Nexus
 icon: Vault Portal
-summary: Your vault in Do Damage: vault chests, gift chests, potion storage, key and pet storage, the Collection, plus the shops, keys, skins and gold.
+summary: Your vault in Do Damage, a RotMG private server: vault and gift chests, potion storage, key and pet storage, the Collection, the shops, skins and gold.
+head: RotMG vault, potion storage, keys and shops
+shot: potion-storage
 blurb: Where your items stay safe, and where to spend your fame.
 ---
 ## Your vault

@@ -3,7 +3,9 @@ title: Endgame
 nav: 13
 section: Dungeons and enemies
 icon: Oryx the Ascended God
-summary: The Do Damage endgame: the Godlands, realm events and Empowered events, Realm 2, closing a realm, the Oryx chain stage by stage with its incantations, Elder dungeons and raising their bosses with a Necromantic Relic, and the Black Between.
+summary: The endgame in Do Damage, a RotMG private server: the Godlands, realm events, Realm 2, the Oryx chain stage by stage, Elder dungeons and the Black Between.
+head: RotMG endgame: Godlands, Realm 2 and Oryx 5
+shot: godlands
 ---
 Once you're level 20 with a few stats maxed, this is where the game goes. Everything here is meant
 for a group.

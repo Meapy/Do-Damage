@@ -3,7 +3,8 @@ title: The Arena and the Crucible
 nav: 36
 section: The Nexus
 icon: Battle Arena Portal
-summary: The Do Damage Arena, waves of bosses from every dungeon that get harder until everyone falls, and the Crucible, a ten-floor boss tower.
+summary: The Arena in Do Damage, a RotMG private server: endless waves of bosses from every dungeon. And the Crucible, a ten-floor boss tower with a leaderboard.
+head: RotMG Arena and Crucible: waves and boss tower
 blurb: Endless waves of bosses, and a ten-floor boss tower.
 ---
 ## The Arena

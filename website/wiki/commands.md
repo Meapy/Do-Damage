@@ -3,7 +3,8 @@ title: Commands
 nav: 40
 section: The Nexus
 icon: Support Bot
-summary: Every chat command a Do Damage player can use, and what it does.
+summary: Every chat command a player can use in Do Damage, a RotMG private server, and what it does: free gear, the realm, shops, trading, parties and guilds.
+head: RotMG private server commands
 blurb: Every command you can type in chat.
 ---
 Type a command in chat, starting with `/`. `/commands` lists them in the game too.

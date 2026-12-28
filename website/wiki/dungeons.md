@@ -3,7 +3,9 @@ title: Dungeons
 nav: 10
 section: Dungeons and enemies
 icon: Dreadstump the Pirate King
-summary: Every dungeon in Do Damage, from the easiest to the Oryx chain: how to get in, the way through, the boss's fight phase by phase, its enemies and its loot.
+summary: Every dungeon in Do Damage, a RotMG private server, from the easiest to the Oryx chain: how to get in, the boss's fight phase by phase, enemies and loot.
+head: RotMG dungeons: every boss, key and drop
+shot: cnidarian-reef
 blurb: Pick one for its boss, its page has the rest.
 ---
 The bar on each dungeon is its difficulty, from its boss's health. Start with the short bars and

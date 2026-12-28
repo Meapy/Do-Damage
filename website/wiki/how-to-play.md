@@ -3,7 +3,9 @@ title: How to play
 nav: 2
 section: Start here
 icon: Potion of Attack
-summary: How Do Damage works: the controls, your stats, levels and fame, loot bags, stat potions, the realm and what happens when you die.
+summary: How to play Do Damage, a RotMG private server, on a computer or phone: controls, stats, levels and fame, loot bags, stat potions, the realm and dying.
+head: How to play RotMG: controls, stats and loot
+shot: controls
 blurb: The controls, your stats, loot, potions, and what's at stake.
 ---
 ## Controls

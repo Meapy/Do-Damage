@@ -3,7 +3,8 @@ title: Hall of Champions
 nav: 39
 section: The Nexus
 icon: Champions Monument
-summary: The Do Damage Hall of Champions: the server's leaderboards and the rewards for their top ten, plus the Herald and the Scrying Glass.
+summary: The Hall of Champions in Do Damage, a RotMG private server: the leaderboards, the top ten's rewards, the Herald and the Scrying Glass.
+head: RotMG leaderboards: the Hall of Champions
 blurb: The server's leaderboards, with rewards for the top ten.
 ---
 ## The leaderboards

@@ -3,7 +3,9 @@ title: The Nexus
 nav: 30
 section: The Nexus
 icon: Divine Forge
-summary: Everything in the Do Damage Nexus: the Divine Forge, the Marketplace, quests, the Arena and Crucible, pets, guilds, the Realm Pass and more.
+summary: Everything in the Nexus of Do Damage, a RotMG private server: the Divine Forge, the Marketplace, quests, the Arena and Crucible, pets, guilds and the Realm Pass.
+head: The RotMG Nexus: NPCs, shops and portals
+shot: nexus
 blurb: The safe hub between runs, and everything you can do there.
 ---
 The Nexus is where every character starts and where you come back to between runs. Nothing can

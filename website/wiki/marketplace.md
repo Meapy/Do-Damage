@@ -3,7 +3,9 @@ title: Trading and the Marketplace
 nav: 33
 section: The Nexus
 icon: Market Broker
-summary: Trading in Do Damage: trading face to face, and the Marketplace, where players buy, sell, make offers, bid on auctions and post buy orders, even offline.
+summary: Trading in Do Damage, a RotMG private server: face to face, or on the Marketplace, where you buy, sell, make offers and bid on auctions, even offline.
+head: RotMG trading and the Marketplace
+shot: marketplace
 blurb: Swap items with players, or sell them while you're offline.
 ---
 ## Trading
