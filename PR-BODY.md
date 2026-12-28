@@ -12,6 +12,10 @@ Release 2.7.10: the Elder Ice Tomb, the Elder Mad Lab, White Winter's extra whit
 ### Realm 2
 - **No more crowds of Metal Golems:** the grey golems made another of themselves every ten seconds, each with four satellites of its own, and wandered off to do it again, so the forests filled with them wherever players were. Now the realm brings them like any other golem, and a fallen one is replaced in time, not on the spot.
 
+### Arena
+- **No more giants filling the ring:** Rare, Epic and Legendary monsters in Elite, Horde and Throwback waves could come several times their proper size, a Mycelial Horror as big as the screen. Now a Rare one is at most a quarter bigger than the ordinary monster, an Epic one half and a Legendary one three quarters. Their health and defense are as before.
+- **No more freeze as a big wave begins:** the game stood still for up to 0.4 seconds as several combined waves spawned, while it drew all the new monsters' pictures. Those pictures are now smaller and drawn about four times as fast, everywhere in the game.
+
 ### The Crucible
 - **Second Ascent**, until the end of 9 January (UTC): climb the Crucible twice as often, two climbs a day, or four with a Gilded Realm Pass. The Nexus, `/boosts` and the wiki's Crucible page tell players while it runs.
 - **The leaderboard shows more of you:** one player held all ten solo places, as every climb took one. Now each place has to bring somebody who isn't on a better one, solo and group, so repeats no longer fill the board and everyone's best climb still counts. Climbs from when the tower had five floors stay, as floor 5. The Hall of Champions' Crucible boards go by the same places, so a few more players get their loot boost; nobody's place gets worse. The best climb says how high it got ("Floor 5 of 10"), on the board and its sign, and `/crucible status` tells the best solo and the best group climb.
@@ -97,6 +101,19 @@ Release 2.7.10: the Elder Ice Tomb, the Elder Mad Lab, White Winter's extra whit
 - **The home page says you can play on a phone:** it still told phones and tablets that the game needs a keyboard and mouse.
 
 ## Details
+
+### Giant monsters in the Arena
+- What and why: reported by the owner, with a picture. `Enemy.ClasifyEnemyJson` added a flat 0 to 100 (Rare), 100 to 200 (Epic) or 200 to 300 (Legendary) to `Size`, a percentage of the sprite. A Realm 2 boss is 80 pixels at Size 56, so an Epic one stood up to 25 tiles tall instead of 5.6. `Enemy.GradeGrowth` now adds the monster's `RollSize` per rank, at most a quarter of its own size each.
+- The roll one quest monster in five makes for itself (`ClasifyEnemy`) goes by the same rule, everywhere: only monsters below Size 100 without a `RollSize` of their own change, and hidden ones (Size 0) stay hidden. A monster graded twice, by its own roll and by the Arena, keeps the larger growth instead of both.
+- `/spawn` with a grade goes through the same code.
+- World server; nobody is disconnected. No Redis data touched, nothing for the owner to do.
+
+### The freeze as combined waves spawn
+- What and why: reported by the owner, for waves 11 to 16 at once. The live server's ticks were fine (28 ms at most with 186 monsters); it was the client. It draws each monster's picture on the processor the first time it sees that picture at that size and glow (`client-rs/app/src/redraw.rs`), and graded monsters came in random sizes of up to 1,400 pixels: about 120 ms for one picture.
+- `redraw_padded`, `outline` and `glow_filter` go a row at a time, with running sums for the glow's blur, about four times as fast for the same pictures. With the proper sizes a Legendary boss's picture takes 1.6 ms.
+- `--bench` also logs the slowest frame of each two seconds.
+- Client; the sizes are the world server's. Nobody is disconnected.
+- Not done: the world server's full garbage collections stopped every world for 0.3 to 1.2 seconds seven times from 26 to 28 December (its log's "GC pause"); that is another lag spike, not this one.
 
 ### The Elder Ice Tomb
 - What and why: asked for by the owner; the Ice Tomb was the hardest dungeon without an Elder version. `BehaviorDb.IceTomb.cs` builds both tombs from one `FrozenTombBehaviours(db, elder)`; the Elder phases' floors are in `IceTombElder.cs`. Taken from the other Elder dungeons: braziers that light the floors round them, tiered loot a step up, and an Elder-only phase for each mini-boss. The regular fight is unchanged but for the portal it can leave.
@@ -357,6 +374,8 @@ disconnected, and no Redis data changes.
 
 ## Checks
 
+- Giant monsters in the Arena: all 1,154 server tests, with a new one that no monster or boss of the Arena grows by more than three quarters at any rank. Seen in the game on a test server, beside the old code with the same rounds.
+- The freeze as combined waves spawn: all 247 client tests, with a new one that the quick filters draw what the old ones did; the browser build checked to compile. On test servers, the same waves 11 to 16 twice with the old code and twice with the new: the slowest frame as they spawned went from 335 and 116 ms to 6 and 8 ms. Not timed in the browser.
 - Storage upgrades at twice the fame: all 1,123 server tests, the Key & Pet Storage's upgrade tests at the new prices among them; all 239 client tests; the account server and the wiki built and its vault page read. Not bought in the game.
 - How players found the game: all 1,128 server tests, with new ones for asking once a day until answered, the first answer staying, closing the card, the counts without admins, and the client's answers being the server's; all 244 client tests, with new ones for the card's clicks and its minute; no line missing in any language; the website built. On an isolated stack: the card in the Nexus in English and, as a phone, in German, an answer clicked and one tapped, both stored; the dashboard with 55 made-up answers and an admin's, at a phone's size too, and refused without a session. Not tried: the card in a browser, and beside a new player's First Steps. No native speaker has read the translations.
 - Unsent chat lines: all 241 client tests, with new ones for a line coming back once with its cursor, and for what isn't kept; the browser build checked to compile. Not clicked through in the game.

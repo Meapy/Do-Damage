@@ -831,6 +831,16 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
     (`make_elder.py`, `looks.py`, `monsters.py`, `shots.py`). `make_elder.py` moves the cells of
     `ElderAssets8x8.png`: `ManorVault.xml` (both copies) names three of them by hand, its shelves, so
     look at them after a run.
+- **Graded monsters grow in proportion** (2026-12-28, 2.7.10; `Enemy.GradeGrowth`): a Rare, Epic or
+  Legendary monster gains its `RollSize` (25 unless its XML says) once, twice or three times, at most
+  a quarter of its own `Size` each, whether it rolled the grade itself or the Arena or `/spawn` gave
+  it. The Arena used to add a flat 100 to 300, which made an 80 pixel boss at Size 56 four times as
+  big. `ArenaRoundsTests.GradedMonstersGrowInProportion` holds every Arena monster to it.
+- **Monsters' pictures drawn faster** (2026-12-28, 2.7.10; `client-rs/app/src/redraw.rs`): the client
+  draws a sprite's scaled, outlined and glowing picture on the processor the first time it's needed,
+  one for each frame, size and glow, and keeps it. A crowd arriving at once needs dozens in one frame, so
+  a monster's `Size` should come from a few values, not at random. The filters work a row at a time,
+  the blur with running sums; the first, plain ones stay in the tests to compare with.
 - **Fewer stat potions and less gear from the realm** (2026-12-28, 2.7.10; `MobDrops.cs`, the realm's
   `BehaviorDb.*.cs`): the Godlands' gods, `R2Mob`, `R2Quest` and `R2Camp` drop them at half the
   chance (gods 2% to 7.5%). A realm event brings about 0.5 to 0.9 a player before boosts, however
@@ -2405,8 +2415,8 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   `tools/crucible/forge.py`; `art.py` keeps the 8x8 floors and walls and three item icons. A
   character's or a prop's `Size` goes down as its cells grow (80px at 53 stands as tall as 32px at
   130); a shot's doesn't depend on its cell. A quest
-  monster's rare roll adds a flat 25 to `Size` a step, so one on big cells needs a smaller
-  `<RollSize>` (`ObjectDesc`, `Enemy.ClasifyEnemy`; the Crucible's champions have one too). The icons other XML names by cell (Platinum Sword,
+  monster's rare roll adds 25 to `Size` a step, at most a quarter of its own, so one on big cells looks better with a
+  smaller `<RollSize>` (`ObjectDesc`, `Enemy.GradeGrowth`; the Crucible's champions have one too). The icons other XML names by cell (Platinum Sword,
   Edict, Rimejaw) come first on their sheets, so they never move. Realm 2 and the Ringborn use some
   of the shots and props by name. World server and client together.
 - **The Ice Tomb remade** (2026-11-27; `tools/build_ice_tomb.py`, `tools/ice_tomb/`,

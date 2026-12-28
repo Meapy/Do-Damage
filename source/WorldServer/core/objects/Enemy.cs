@@ -167,6 +167,24 @@ namespace WorldServer.core.objects
                 stats[StatDataType.Condemned] = 1;
         }
 
+        // What a Rare (rank 1), Epic (2) or Legendary (3) monster adds to its Size: its RollSize for
+        // each rank, at most a quarter of its own size. Size is a percentage of its sprite, and the
+        // sprites run from 8 to 80 pixels, so a fixed number would do nothing to one monster and make
+        // another several times as big. One hidden at Size 0 stays hidden.
+        public static int GradeGrowth(int size, int rollSize, int rank) =>
+            size <= 0 ? 0 : rank * Math.Min(rollSize, size / 4);
+
+        // what its grade has added so far: one graded twice (its own roll, then the Arena's) keeps
+        // the larger, not both
+        private int _gradeGrowth;
+
+        private void GrowForGrade(int rank)
+        {
+            var size = Size - _gradeGrowth;
+            _gradeGrowth = Math.Max(_gradeGrowth, GradeGrowth(size, ObjectDesc.RollSize, rank));
+            Size = size + _gradeGrowth;
+        }
+
         public void ClasifyEnemy()
         {
             var chance = Random.Shared.NextDouble();
@@ -195,7 +213,7 @@ namespace WorldServer.core.objects
                         break;
                 }
 
-                Size += (type + 1) * ObjectDesc.RollSize;
+                GrowForGrade(type + 1);
                 MaxHealth *= type + 1;
                 Health = MaxHealth;
             }
@@ -209,7 +227,7 @@ namespace WorldServer.core.objects
             {
                 IsLegendary = true;
 
-                Size = Size <= 0 ? Size : Random.Shared.Next(Size + 200, Size + 300);
+                GrowForGrade(3);
 
                 MaxHealth *= 2;
                 Health = MaxHealth;
@@ -220,7 +238,7 @@ namespace WorldServer.core.objects
             {
                 IsEpic = true;
 
-                Size = Size <= 0 ? Size : Random.Shared.Next(Size + 100, Size + 200);
+                GrowForGrade(2);
 
                 MaxHealth = (int)Math.Round(MaxHealth * 1.5, 0);
                 Health = MaxHealth;
@@ -231,7 +249,7 @@ namespace WorldServer.core.objects
             {
                 IsRare = true;
 
-                Size = Size <= 0 ? Size : Random.Shared.Next(Size, Size + 100);
+                GrowForGrade(1);
 
                 MaxHealth = (int)Math.Round(MaxHealth * 1.25, 0);
                 Defense += 3;

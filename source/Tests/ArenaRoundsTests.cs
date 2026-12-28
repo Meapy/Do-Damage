@@ -7,6 +7,7 @@ using System.Text.Json;
 using Shared.database.leaderboard;
 using Shared.resources;
 using WorldServer.core;
+using WorldServer.core.objects;
 using WorldServer.core.worlds.impl;
 using WorldServer.logic;
 using Xunit;
@@ -42,6 +43,27 @@ namespace Tests
                     missing.Add(name + " (not an enemy)");
             }
             Assert.True(missing.Count == 0, string.Join("; ", missing));
+        }
+
+        // An Elite, Horde or Throwback wave's Rare, Epic and Legendary monsters are bigger, but never
+        // so big that they hide the ring (an 80 pixel boss at Size 56 once came at 250).
+        [Fact]
+        public void GradedMonstersGrowInProportion()
+        {
+            var data = Game.Value.Data;
+            foreach (var name in ArenaRounds.AllBosses.Concat(ArenaRounds.AllMonsters).Distinct())
+            {
+                var d = data.ObjectDescs[data.IdToObjectType[name]];
+                var last = 0;
+                for (var rank = 1; rank <= 3; rank++)
+                {
+                    var growth = Enemy.GradeGrowth(d.MaxSize, d.RollSize, rank);
+                    Assert.True(growth <= d.MaxSize * 0.75, $"{name}: Size {d.MaxSize}, rank {rank} adds {growth}");
+                    // (the ones hidden at Size 0 or 1 stay so)
+                    Assert.True(d.MaxSize < 4 ? growth == 0 : growth > last, $"{name}: Size {d.MaxSize}, rank {rank} adds {growth}");
+                    last = growth;
+                }
+            }
         }
 
         [Fact]

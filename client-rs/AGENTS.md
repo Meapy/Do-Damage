@@ -265,7 +265,7 @@ logs the server's ping and the gaps between NewTicks. Its flags:
 | `--screen <name>` | With `--credentials --stay`: show `home`, `account`, `discord`, `discord-code`, `sprites`, `sprites-mine`, `sprites-review` (needs an admin), `sprites-item:<item id>`, `class:0x<type>` (a class's page, every skin and price), `replay:<account>:<char>` (that death's summary, then its replay), `replay:s:<n>` (death saved number n's replay) or `legends:<tab>` (`week`, `month`, `all`, `recent`, `saved`) |
 | `--replay <file>` | Play a saved death replay (`.bskreplay`) over the first screen, signed in or not |
 | `--no-update` | Don't look for or install updates |
-| `--bench` | No vsync or frame cap, and every 2 s the frame rate, CPU time by section and draw calls in the log (measure a release build) |
+| `--bench` | No vsync or frame cap, and every 2 s the frame rate, slowest frame, CPU time by section and draw calls in the log (measure a release build) |
 | `--shot <png> --shot-after <seconds>` | Save one frame, then quit |
 | `--size WxH` | Open the window at this size (physical pixels) |
 | `--safe l,t,r,b` | With `--touch`: keep those edges clear, as a phone's notch and home bar (`52,0,16,21`: an iPhone sideways, notch on the left) |
@@ -321,6 +321,10 @@ Example, the Arena (portal in the shrine's floor north-west of the spawn; monste
   Compare `v.objects` (or the section you changed) and `tri verts`, not only fps, which swings by a
   third with what else the PC is doing, and run old and new in turn. After a `pointer shown` in the
   log, drop the rest: someone's mouse came into the window, and a click walks the character off.
+- **A hitch in the Arena:** its rounds are drawn at random, so to compare two builds deal both the same
+  ones: in throwaway copies (`git archive`), seed `DoomedBattleArena._planner` and set `count` in
+  `SpawnWave`, run a stack for each, and read the "slowest frame" after "Wave 11 has begun" with
+  `--bench --say "/arena;;/arenatest wave 11;;/god;;GO"`. Time them one after the other with nothing compiling.
 - **Timing the browser client:** serve each build with its own gateway and drive a headless Edge
   (`--disable-frame-rate-limit --disable-gpu-vsync`; it uses the real graphics card), wrapping
   `requestAnimationFrame` before the page loads to time each frame. `window.bskLogin` signs in but

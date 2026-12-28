@@ -753,11 +753,13 @@ struct Bench {
     frames: u32,
     build: f64,
     total: f64,
+    /// the slowest frame, in seconds: a hitch the averages hide
+    worst: f64,
 }
 
 impl Default for Bench {
     fn default() -> Self {
-        Bench { since: Instant::now(), frames: 0, build: 0.0, total: 0.0 }
+        Bench { since: Instant::now(), frames: 0, build: 0.0, total: 0.0, worst: 0.0 }
     }
 }
 
@@ -5149,14 +5151,17 @@ impl App {
         if let Some(b) = &mut self.bench {
             b.frames += 1;
             b.build += built.as_secs_f64();
-            b.total += self.frame_start_bench.elapsed().as_secs_f64();
+            let whole = self.frame_start_bench.elapsed().as_secs_f64();
+            b.total += whole;
+            b.worst = b.worst.max(whole);
             if b.since.elapsed().as_secs_f64() >= 2.0 {
                 let n = b.frames as f64;
                 log::info!(
-                    "bench: {:.0} fps, build {:.3} ms, present {:.3} ms, {} quads, {} tri verts, {} draws",
+                    "bench: {:.0} fps, build {:.3} ms, present {:.3} ms, slowest frame {:.1} ms, {} quads, {} tri verts, {} draws",
                     n / b.since.elapsed().as_secs_f64(),
                     b.build / n * 1000.0,
                     (b.total - b.build) / n * 1000.0,
+                    b.worst * 1000.0,
                     queued.0,
                     queued.1,
                     renderer.last_draws
