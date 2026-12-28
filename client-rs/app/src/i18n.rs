@@ -73,13 +73,13 @@ fn polish(n: u64) -> usize {
     }
 }
 
-/// Turkish counts with the singular ("3 gün"), and Korean, Japanese, Chinese, Vietnamese and
-/// Indonesian have no plural: one form for every number.
+/// Turkish counts with the singular ("3 gün"), and Korean, Japanese, Chinese, Vietnamese,
+/// Thai and Indonesian have no plural: one form for every number.
 fn one_form(_: u64) -> usize {
     0
 }
 
-pub const LANGUAGES: [Language; 17] = [
+pub const LANGUAGES: [Language; 18] = [
     Language { code: "en", native: "English", english: mark("English"), table: "{}", plural: one_other, thousands: ",", ..PLAIN },
     Language { code: "de", native: "Deutsch", english: mark("German"), table: include_str!("../lang/de.json"), plural: one_other, thousands: ".", ..PLAIN },
     Language { code: "es", native: "Español", english: mark("Spanish"), table: include_str!("../lang/es.json"), plural: one_other, thousands: ".", ..PLAIN },
@@ -92,6 +92,7 @@ pub const LANGUAGES: [Language; 17] = [
     Language { code: "pl", native: "Polski", english: mark("Polish"), table: include_str!("../lang/pl.json"), plural: polish, thousands: "\u{a0}", ..PLAIN },
     Language { code: "pt", native: "Português (Brasil)", english: mark("Portuguese (Brazil)"), table: include_str!("../lang/pt.json"), plural: zero_one_other, thousands: ".", ..PLAIN },
     Language { code: "ru", native: "Русский", english: mark("Russian"), table: include_str!("../lang/ru.json"), plural: east_slavic, thousands: "\u{a0}", ..PLAIN },
+    Language { code: "th", native: "ไทย", english: mark("Thai"), table: include_str!("../lang/th.json"), plural: one_form, thousands: ",", font: Some("thai"), ..PLAIN },
     Language { code: "tr", native: "Türkçe", english: mark("Turkish"), table: include_str!("../lang/tr.json"), plural: one_form, thousands: ".", ..PLAIN },
     Language { code: "uk", native: "Українська", english: mark("Ukrainian"), table: include_str!("../lang/uk.json"), plural: east_slavic, thousands: "\u{a0}", ..PLAIN },
     Language { code: "vi", native: "Tiếng Việt", english: mark("Vietnamese"), table: include_str!("../lang/vi.json"), plural: one_form, thousands: ".", font: Some("latin"), whole_font: true, ..PLAIN },
@@ -195,6 +196,7 @@ fn windows_language() -> Option<usize> {
         0x15 => "pl",
         0x16 => "pt",
         0x19 => "ru",
+        0x1E => "th",
         0x1F => "tr",
         0x21 => "id",
         0x22 => "uk",
@@ -415,7 +417,7 @@ mod tests {
                 if !plural && n != 1 {
                     problems.push(format!("{}: {en:?} has a `|`", lang.code));
                 }
-                for c in line.chars().filter(|c| !c.is_control() && *c != '|') {
+                for c in crate::text::shaped(line).chars().filter(|c| !c.is_control() && *c != '|') {
                     let whole = own.as_ref().filter(|_| lang.whole_font);
                     if !whole.map_or_else(|| has(&myriad, c) || own.as_ref().is_some_and(|f| has(f, c)), |f| has(f, c)) {
                         problems.push(format!("{}: {en:?} has {c:?}, which the fonts lack", lang.code));
@@ -429,6 +431,17 @@ mod tests {
             }
         }
         assert!(problems.is_empty(), "{} problems:\n{}", problems.len(), problems.join("\n"));
+    }
+
+    /// Thai has no spaces between words: its long lines have their breaks marked.
+    #[test]
+    fn thai_breaks_are_marked() {
+        let game = concat!(env!("CARGO_MANIFEST_DIR"), "/../../client/src/lang/th.json");
+        let game: serde_json::Value = serde_json::from_slice(&std::fs::read(game).unwrap()).unwrap();
+        let game = game["lines"].as_object().unwrap().values().map(|v| v.as_str().unwrap());
+        let long = |l: &&str| l.split(|c: char| !('\u{E01}'..='\u{E5B}').contains(&c)).any(|run| run.chars().count() > 30);
+        let unmarked: Vec<&str> = table(find("th").unwrap()).values().copied().chain(game).filter(long).take(5).collect();
+        assert!(unmarked.is_empty(), "run tools/thai_breaks.py: {unmarked:?}");
     }
 
     #[test]

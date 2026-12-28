@@ -1,6 +1,6 @@
 NotoSansKR, NotoSansJP, NotoSansSC, NotoSansTC: Copyright 2014-2021 Adobe (http://www.adobe.com/).
 NotoSansNames: letters from all of these.
-NotoSans: Copyright 2022 The Noto Project Authors (https://github.com/notofonts/)
+NotoSans, NotoSansThai: Copyright 2022 The Noto Project Authors (https://github.com/notofonts/)
 
 This Font Software is licensed under the SIL Open Font License,
 Version 1.1.

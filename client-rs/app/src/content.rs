@@ -428,7 +428,7 @@ mod tests {
             }
             // what can't be drawn, in the language's font or the one for other Latin letters
             let own = fonts.others.iter().find(|f| f.name == l.font.unwrap_or("latin")).map(|f| font(&f.regular)).unwrap();
-            let said = ["names", "lines"].iter().flat_map(|k| file[k].as_object().unwrap().values()).flat_map(|v| v.as_str().unwrap().chars());
+            let said = ["names", "lines"].iter().flat_map(|k| file[k].as_object().unwrap().values()).flat_map(|v| crate::text::shaped(v.as_str().unwrap()).chars().collect::<Vec<_>>());
             let lost: std::collections::BTreeSet<char> = said.filter(|&c| c != '\n' && !has(&myriad, c) && !has(&own, c)).collect();
             assert!(lost.is_empty(), "{}: no font has {lost:?} (run tools/build_fonts.py)", l.code);
             assert!(file["names"].as_object().unwrap().values().all(|v| v.as_str().is_some_and(|v| !v.trim().is_empty())), "{}: an empty name", l.code);

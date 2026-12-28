@@ -1,4 +1,4 @@
-"""The fonts for the letters Myriad Pro lacks (Korean, Japanese, Chinese, Vietnamese), cut down
+"""The fonts for the letters Myriad Pro lacks (Korean, Japanese, Chinese, Vietnamese, Thai), cut down
 from Google's Noto Sans to the characters people type.
 
     python tools/build_fonts.py <folder with the originals>
@@ -9,7 +9,7 @@ Japanese and Chinese are Regular alone, as their size is in their thousands of l
 thickens those for bold (`THICKEN` in text.rs). The originals, Regular of each and NotoSans' and
 the names' letters' Bold, under the SIL Open Font License (kept beside the results as OFL.txt):
 github.com/notofonts/noto-cjk, Sans/SubsetOTF/{KR,JP,SC,TC}/NotoSans*.otf, and
-github.com/notofonts/notofonts.github.io, fonts/NotoSans/hinted/ttf/NotoSans-*.ttf, with its fonts/LICENSE as LICENSE-noto.
+github.com/notofonts/notofonts.github.io, fonts/{NotoSans,NotoSansThai}/hinted/ttf/*.ttf, with its fonts/LICENSE as LICENSE-noto.
 
 Needs fontTools (pip install fonttools). The client's tests check that every line of its
 translations can be drawn (`cargo test -p bsk-client i18n`).
@@ -60,7 +60,7 @@ CHARS = {
 
 # The languages' own names, for the list in Options (client-rs/app/src/i18n.rs, `native`): a font
 # of these letters alone, so that the list shows before the others are loaded.
-NAMES = {"KR": "한국어", "SC": "简体中文", "TC": "繁體", "JP": "日本語", "": "ếệ"}
+NAMES = {"KR": "한국어", "SC": "简体中文", "TC": "繁體", "JP": "日本語", "": "ếệ", "Thai": "ไทย"}
 
 
 def names(src, weight):
@@ -70,12 +70,12 @@ def names(src, weight):
     from fontTools.ttLib import TTFont
     glyphs, widths, cmap = {".notdef": TTGlyphPen(None).glyph()}, {".notdef": (500, 0)}, {}
     for script, letters in NAMES.items():
-        font = TTFont(os.path.join(src, f"NotoSans{script}-{weight}.{'otf' if script else 'ttf'}"))
+        font = TTFont(os.path.join(src, f"NotoSans{script}-{weight}.{'otf' if script in CHARS and script else 'ttf'}"))
         shapes = font.getGlyphSet()
         for ch in letters:
             shape = shapes[font.getBestCmap()[ord(ch)]]
             pen = TTGlyphPen(None)
-            if script:
+            if script in CHARS and script:
                 shape.draw(Cu2QuPen(pen, 1.0, reverse_direction=True))
             else:
                 from fontTools.pens.recordingPen import DecomposingRecordingPen
@@ -98,6 +98,61 @@ def names(src, weight):
     out = os.path.join(OUT, f"NotoSansNames-{weight}.ttf")
     fb.save(out)
     return os.path.basename(out), len(cmap), os.path.getsize(out)
+
+
+# Thai marks stack over and under letters. The font has them drawn raised (over a vowel sign) and
+# moved left (beside a tall letter's stem), as glyphs its layout tables pick; the client places
+# letters one by one, so they get characters of their own here, which it picks (`shaped` in
+# app/src/text.rs, the same numbers).
+THAI = 0xF700
+THAI_TONES = [0x0E48, 0x0E49, 0x0E4A, 0x0E4B, 0x0E4C]
+THAI_LEFT = [0x0E31, 0x0E34, 0x0E35, 0x0E36, 0x0E37, 0x0E47, 0x0E4D] + THAI_TONES
+THAI_CUT = {0x0E0D: "less", 0x0E10: "less", 0x0E0E: "short", 0x0E0F: "short"}
+
+
+def thai(src, weight):
+    """Noto Sans Thai, with the marks' other places as characters."""
+    from copy import deepcopy
+    from fontTools import subset
+    name = f"NotoSansThai-{weight}.ttf"
+    options = subset.Options()
+    options.layout_features = []
+    options.hinting = False
+    options.notdef_outline = True
+    options.glyph_names = True
+    options.name_IDs = [0, 1, 2, 3, 4, 5, 6, 13, 14]
+    options.drop_tables += ["GSUB", "GPOS", "GDEF", "DSIG", "STAT"]
+    font = subset.load_font(os.path.join(src, name), options)
+    glyph = "uni{:04X}".format
+    extra = {THAI + i: glyph(c) + ".small" for i, c in enumerate(THAI_TONES)}
+    extra |= {THAI + 0x10 + i: glyph(c) + ".narrow" for i, c in enumerate(THAI_LEFT)}
+    extra |= {THAI + 0x30 + i: f"{glyph(c)}.{kind}" for i, (c, kind) in enumerate(THAI_CUT.items())}
+    cutter = subset.Subsetter(options)
+    cutter.populate(unicodes=range(0x0E01, 0x0E5C), glyphs=extra.values())
+    cutter.subset(font)
+    # raised and moved left: beside the stem as far as the vowel sign under it is
+    glyf, hmtx = font["glyf"], font["hmtx"]
+    for at, under in ((0x20, 0x0E35), (0x28, 0x0E31)):
+        left = hmtx[glyph(under) + ".narrow"][1] - hmtx[glyph(under)][1]
+        for i, c in enumerate(THAI_TONES):
+            to = f"{glyph(c)}.left{at:X}"
+            g = deepcopy(glyf[glyph(c) + ".small"])
+            if g.isComposite():
+                for part in g.components:
+                    part.x += left
+            else:
+                g.coordinates.translate((left, 0))
+            glyf[to] = g
+            g.recalcBounds(glyf)
+            hmtx[to] = (0, g.xMin)
+            extra[THAI + at + i] = to
+    for table in font["cmap"].tables:
+        if table.isUnicode():
+            table.cmap.update(extra)
+    font["post"].formatType = 3
+    out = os.path.join(OUT, name)
+    font.save(out)
+    return name, len(font.getBestCmap()), os.path.getsize(out)
 
 
 # the translations' own characters, whatever set they're in
@@ -134,10 +189,12 @@ def main():
             for s in CHARS for w in (("Regular",) if s else ("Regular", "Bold"))]
     for name, chars, size in (names(src, w) for w in ("Regular", "Bold")):
         print(f"{name:26} {chars:6} characters {size / 1e6:6.2f} MB")
+    for name, chars, size in (thai(src, w) for w in ("Regular", "Bold")):
+        print(f"{name:26} {chars:6} characters {size / 1e6:6.2f} MB")
     with open(os.path.join(OUT, "OFL.txt"), "w", encoding="utf-8", newline="\n") as out:
         # who made which, then the licence they share
         out.write("NotoSansKR, NotoSansJP, NotoSansSC, NotoSansTC: Copyright 2014-2021 Adobe (http://www.adobe.com/).\n"
-                  "NotoSansNames: letters from all of these.\nNotoSans: ")
+                  "NotoSansNames: letters from all of these.\nNotoSans, NotoSansThai: ")
         with open(os.path.join(src, "LICENSE-noto"), encoding="utf-8") as f:
             out.write(f.read())
     with ProcessPoolExecutor(4) as pool:

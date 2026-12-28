@@ -3634,12 +3634,12 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   cards). Ships with a client release (the new pets' objects are in the client's Permapets and the
   sizes' words in the client).
 
-- **The Rust client in 17 languages** (11 since 2026-11-04, six more on 2026-12-27; `client-rs/app/src/i18n.rs`,
+- **The Rust client in 18 languages** (11 since 2026-11-04, six more on 2026-12-27, Thai on 2026-12-28; `client-rs/app/src/i18n.rs`,
   `client-rs/app/lang/<code>.json`, Options' Language tab; client-rs/AGENTS.md, "Languages"):
   English is written in the code, German, Spanish, French, Italian, Dutch, Polish, Brazilian
   Portuguese, Russian, Turkish, Ukrainian, Japanese, Korean, Simplified and Traditional Chinese,
-  Vietnamese and Indonesian are tables from each English line to the language's own, built into
-  the client. The last six use Noto Sans where Myriad Pro lacks their characters (SIL Open Font
+  Vietnamese, Indonesian and Thai are tables from each English line to the language's own, built into
+  the client. The last seven use Noto Sans where Myriad Pro lacks their characters (SIL Open Font
   License, about 6 MB with the client; a browser loads only the ones it needs). The spam filter
   compares letters of every script (`Player.Chat.cs`, `ForComparing`); before, lines in Cyrillic
   or Korean all looked alike to it and quick ones were dropped. Text the client shows goes through `tr`, `tf!` (named `{values}`,

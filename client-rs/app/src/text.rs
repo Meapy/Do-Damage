@@ -3,7 +3,7 @@
 //! its neighbour; the fill takes the text colour as a tint.
 //!
 //! Letters Myriad Pro lacks come from the manifest's other fonts (`fonts.others`: Noto Sans for
-//! Korean, Japanese, Chinese and Vietnamese; tools/build_fonts.py). The language's own is loaded
+//! Korean, Japanese, Chinese, Vietnamese and Thai; tools/build_fonts.py). The language's own is loaded
 //! at the start; another when a letter needs it (a chat line in Korean): `Fonts::wanted`, which
 //! the app loads and hands to `Fonts::add`, the letters left blank meanwhile. The big ones have no
 //! bold file: their bold is the regular one's letters thickened (`thickened`).
@@ -11,6 +11,7 @@
 use ab_glyph::{Font, FontArc, GlyphId, PxScale, ScaleFont};
 use bsk_render::{AtlasRect, Filter, Quad, Renderer, Tint};
 use rustc_hash::FxHashMap;
+use std::borrow::Cow;
 use std::cell::RefCell;
 use std::collections::HashMap;
 
@@ -37,6 +38,7 @@ fn covers(font: &str, ch: char) -> bool {
         "kr" => is_hangul(c),
         "jp" => matches!(c, 0x3040..=0x30FF | 0xFF66..=0xFF9F) || is_han(c) || is_cjk_mark(c),
         "sc" | "tc" => is_han(c) || is_cjk_mark(c),
+        "thai" => is_thai(c) || matches!(c, 0xF700..=0xF73F),
         "latin" => matches!(c, 0x100..=0x24F | 0x300..=0x36F | 0x1E00..=0x1EFF | 0x20AB),
         _ => false,
     }
@@ -44,6 +46,63 @@ fn covers(font: &str, ch: char) -> bool {
 
 fn is_hangul(c: u32) -> bool {
     matches!(c, 0x1100..=0x11FF | 0x3130..=0x318F | 0xAC00..=0xD7A3)
+}
+
+fn is_thai(c: u32) -> bool {
+    matches!(c, 0x0E01..=0x0E5B)
+}
+
+/// Bytes in a run of Thai without marked breaks before it may break at a syllable: 12 letters.
+const LONG_THAI: usize = 36;
+
+/// Where a line may break inside a Thai phrase, which has no spaces between words: put into the
+/// translations by tools/thai_breaks.py, never drawn.
+const BREAK: char = '\u{200B}';
+
+/// `text` as its letters are drawn. Thai stacks marks over and under a letter: a tone mark over a
+/// vowel sign is raised, those over a letter with a tall stem move left of it, and some letters
+/// lose their tail to a vowel sign below. tools/build_fonts.py gives those shapes characters of
+/// their own (from U+F700, the same numbers there).
+pub fn shaped(text: &str) -> Cow<'_, str> {
+    if text.is_ascii() || !text.chars().any(|c| c == BREAK || is_thai(c as u32)) {
+        return Cow::Borrowed(text);
+    }
+    const LEFT: &str = "\u{E31}\u{E34}\u{E35}\u{E36}\u{E37}\u{E47}\u{E4D}\u{E48}\u{E49}\u{E4A}\u{E4B}\u{E4C}";
+    let at = |base: u32, i: usize| char::from_u32(base + i as u32).unwrap_or(' ');
+    let left = |c: char| LEFT.chars().position(|l| l == c).map_or(c, |i| at(0xF710, i));
+    let mut out = String::with_capacity(text.len());
+    // whether the letter the marks go on has a tall stem, and the vowel sign over it
+    let (mut tall, mut over) = (false, None);
+    let mut rest = text.chars().filter(|&c| c != BREAK).peekable();
+    while let Some(c) = rest.next() {
+        match c {
+            '\u{E31}' | '\u{E34}'..='\u{E37}' | '\u{E47}' | '\u{E4D}' => {
+                over = Some(c);
+                out.push(if tall { left(c) } else { c });
+            }
+            '\u{E48}'..='\u{E4C}' => {
+                let i = (c as u32 - 0xE48) as usize;
+                let under = over.or((rest.peek() == Some(&'\u{E33}')).then_some('\u{E4D}'));
+                out.push(match under {
+                    Some('\u{E34}'..='\u{E37}') if tall => at(0xF720, i),
+                    Some(_) if tall => at(0xF728, i),
+                    Some(_) => at(0xF700, i),
+                    None if tall => left(c),
+                    None => c,
+                });
+            }
+            // am: its ring moves from the stem, its other half stays
+            '\u{E33}' if tall => out.extend([left('\u{E4D}'), '\u{E32}']),
+            '\u{E38}'..='\u{E3A}' => out.push(c),
+            _ => {
+                (tall, over) = (matches!(c, 'ป' | 'ฝ' | 'ฟ'), None);
+                let below = matches!(rest.peek(), Some('\u{E38}'..='\u{E3A}'));
+                let cut = "ญฐฎฏ".chars().position(|l| l == c).filter(|_| below);
+                out.push(cut.map_or(c, |i| at(0xF730, i)));
+            }
+        }
+    }
+    Cow::Owned(out)
 }
 
 fn is_han(c: u32) -> bool {
@@ -225,8 +284,9 @@ fn never_ends(c: char) -> bool {
     "「『【〔〈《（［｛〖〘([{\u{2018}\u{201C}".contains(c)
 }
 
-/// `text` cut wherever a line may break: after each space (kept, at the piece's end), and between
-/// Chinese and Japanese characters.
+/// `text` cut wherever a line may break: after each space (kept, at the piece's end), between
+/// Chinese and Japanese characters, and at Thai's marked breaks (`BREAK`). Thai without them (a
+/// player's chat) breaks before a vowel that starts a syllable, once a piece is long.
 pub fn pieces(text: &str) -> Vec<&str> {
     let mut out = Vec::new();
     let mut from = 0;
@@ -234,6 +294,8 @@ pub fn pieces(text: &str) -> Vec<&str> {
     for (at, c) in text.char_indices() {
         let cut = before.is_some_and(|b| {
             b == ' '
+                || b == BREAK
+                || matches!(c, 'เ'..='ไ') && is_thai(b as u32) && at - from > LONG_THAI
                 || (breaks_beside(b) || breaks_beside(c)) && c != ' ' && !never_starts(c) && !never_ends(b)
                     // a number stays with its counter
                     && !b.is_ascii_digit()
@@ -255,6 +317,7 @@ pub fn pieces(text: &str) -> Vec<&str> {
 pub fn words(text: &str) -> impl Iterator<Item = (&'static str, &str)> {
     let mut gap = "";
     pieces(text).into_iter().map(move |p| {
+        let p = p.strip_suffix(BREAK).unwrap_or(p);
         let word = p.strip_suffix(' ');
         let out = (gap, word.unwrap_or(p));
         gap = if word.is_some() { " " } else { "" };
@@ -417,7 +480,7 @@ impl Text {
     /// Width of a line in pixels.
     pub fn measure(&mut self, fonts: &Fonts, renderer: &mut Renderer, text: &str, style: Style) -> f32 {
         let size = style.size.round() as u32;
-        text.chars().map(|ch| self.glyph(fonts, renderer, Key { bold: style.bold, size, ch }).advance).sum()
+        shaped(text).chars().map(|ch| self.glyph(fonts, renderer, Key { bold: style.bold, size, ch }).advance).sum()
     }
 
     /// Draw a line with its top-left at (x, y).
@@ -451,7 +514,7 @@ impl Text {
     ) -> Vec<(AtlasRect, AtlasRect, f32, f32)> {
         let mut placed = Vec::with_capacity(text.len());
         let mut pen = x.round();
-        for ch in text.chars() {
+        for ch in shaped(text).chars() {
             let g = self.glyph(fonts, renderer, Key { bold, size, ch });
             if let Some((fill, glow, off)) = g.images {
                 placed.push((fill, glow, (pen + off[0]).round(), baseline + off[1]));
@@ -495,7 +558,7 @@ impl Text {
     pub fn measure_smooth(&mut self, fonts: &Fonts, renderer: &mut Renderer, text: &str, size: f32, bold: bool) -> f32 {
         let gs = smooth_size(size);
         let k = size / gs as f32;
-        text.chars().map(|ch| self.glyph(fonts, renderer, Key { bold, size: gs, ch }).advance).sum::<f32>() * k
+        shaped(text).chars().map(|ch| self.glyph(fonts, renderer, Key { bold, size: gs, ch }).advance).sum::<f32>() * k
     }
 
     /// A line at any size and anywhere, not held to whole pixels: its glyphs made a little bigger
@@ -511,7 +574,7 @@ impl Text {
         let baseline = y + font.as_scaled(scale(font, gs as f32)).ascent() * k;
         let mut placed = Vec::with_capacity(text.len());
         let mut pen = x;
-        for ch in text.chars() {
+        for ch in shaped(text).chars() {
             let g = self.glyph(fonts, renderer, Key { bold: style.bold, size: gs, ch });
             if let Some((fill, _, off)) = g.images {
                 placed.push((fill, pen + off[0] * k, baseline + off[1] * k));
@@ -555,6 +618,31 @@ mod glyph_tests {
         let put = |t: &str| words(t).fold(String::new(), |l, (gap, w)| l + gap + w);
         for t in ["one  two three", "用 WASD 移動。", "친구 초대", "", "日本語の文、長い"] {
             assert_eq!(put(t), t);
+        }
+    }
+
+    /// Thai's marks go to the shapes tools/build_fonts.py makes, and its lines break at the marked places.
+    #[test]
+    fn thai_marks_and_breaks() {
+        assert_eq!(shaped("Sword ดาบ"), "Sword ดาบ");
+        // a tone mark over the letter alone, over a vowel sign, and before am
+        assert_eq!(shaped("ก่ กี่ น้ำ"), "ก่ ก\u{E35}\u{F700} น\u{F701}\u{E33}");
+        // beside a tall stem: alone, over a vowel sign, over a vowel sign below
+        assert_eq!(shaped("ป่า ปี่ ปั้น ปุ่ม"), "ป\u{F717}า ป\u{F712}\u{F720} ป\u{F710}\u{F729}น ปุ\u{F717}ม");
+        assert_eq!(shaped("ญาติ ญู ฐู ฎุ"), "ญาติ \u{F730}ู \u{F731}ู \u{F732}ุ");
+        assert_eq!(shaped("ได้\u{200B}รับ"), "ได้รับ");
+        assert_eq!(pieces("ได้\u{200B}รับ ดาบ"), ["ได้\u{200B}", "รับ ", "ดาบ"]);
+        assert_eq!(words("ได้\u{200B}รับ ดาบ").collect::<Vec<_>>(), [("", "ได้"), ("", "รับ"), (" ", "ดาบ")]);
+        // a player's chat, unmarked: never inside a syllable
+        assert_eq!(pieces("ผมกำลังจะไปที่ดันเจี้ยนเดี๋ยวนี้").concat(), "ผมกำลังจะไปที่ดันเจี้ยนเดี๋ยวนี้");
+        assert_eq!(pieces("ผมกำลังจะไปที่ดันเจี้ยนเดี๋ยวนี้").len(), 2);
+        let root = concat!(env!("CARGO_MANIFEST_DIR"), "/../../client/src/com/company/ui/fonts/noto/");
+        for file in ["Regular", "Bold"] {
+            let font = FontArc::try_from_vec(std::fs::read(format!("{root}NotoSansThai-{file}.ttf")).unwrap()).unwrap();
+            let shapes = (0xF700..0xF705).chain(0xF710..0xF71C).chain(0xF720..0xF725).chain(0xF728..0xF72D).chain(0xF730..0xF734);
+            for c in (0xE01..0xE3B).chain(0xE40..0xE4E).chain(shapes) {
+                assert!(font.glyph_id(char::from_u32(c).unwrap()).0 != 0, "{file} lacks {c:x}");
+            }
         }
     }
 

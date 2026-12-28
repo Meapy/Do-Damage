@@ -5198,6 +5198,11 @@
     "name": "latin",
     "regular": "com/company/ui/fonts/noto/NotoSans-Regular.ttf",
     "bold": "com/company/ui/fonts/noto/NotoSans-Bold.ttf"
+   },
+   {
+    "name": "thai",
+    "regular": "com/company/ui/fonts/noto/NotoSansThai-Regular.ttf",
+    "bold": "com/company/ui/fonts/noto/NotoSansThai-Bold.ttf"
    }
   ]
  },
@@ -5213,6 +5218,7 @@
   "pl": "lang/pl.json",
   "pt": "lang/pt.json",
   "ru": "lang/ru.json",
+  "th": "lang/th.json",
   "tr": "lang/tr.json",
   "uk": "lang/uk.json",
   "vi": "lang/vi.json",

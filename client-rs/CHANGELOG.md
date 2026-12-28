@@ -44,7 +44,7 @@ details). Add to a group's line when a change adds to it, rather than adding ano
 - **A full pond for new characters:** whenever a level 1 character comes to the Nexus, the XP ducks on the pond are back up to 100, even if some of the last ones are still swimming.
 
 ### Languages
-- **Six new languages:** Korean, Japanese, Chinese (Simplified and Traditional), Vietnamese and Indonesian, seventeen in all. The game starts in your computer's language; change it in Options, under Language.
+- **Seven new languages:** Korean, Japanese, Chinese (Simplified and Traditional), Thai, Vietnamese and Indonesian, eighteen in all. The game starts in your computer's language; change it in Options, under Language.
 - **The whole game, not just the menus:** items, monsters, dungeons, pets and skins, item descriptions, quests and achievements, what the bosses and villagers say, and the server's messages are now in your language too. An item's tooltip has its English name under its own, and searching in the Marketplace, the vault and the forge finds either. Prefer the English names? Options, Language has a switch.
 - **Every translation gone over:** the ten there were have had thousands of lines corrected: words that said the wrong thing, the same thing called by two names, and stiff or broken sentences.
 - **Chat in your own script:** everyone now sees Korean, Japanese and Chinese in chat, whatever language they play in, and you can type them in the desktop game with your keyboard's usual input. Quick lines in any alphabet but the Latin one are no longer dropped as spam.

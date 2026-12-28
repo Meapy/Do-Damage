@@ -79,7 +79,7 @@ fresh worktree's first release build takes about 5 minutes.
 
 English is written in the code (`app/src/i18n.rs`); German, Spanish, French, Italian, Dutch,
 Polish, Brazilian Portuguese, Russian, Turkish, Ukrainian, Japanese, Korean, Chinese (`zh`
-Simplified, `zh-tw` Traditional), Vietnamese and Indonesian are tables in `app/lang/<code>.json`,
+Simplified, `zh-tw` Traditional), Vietnamese, Thai and Indonesian are tables in `app/lang/<code>.json`,
 built in. The player picks one in Options, Language (`language=<code>`), else the system's is
 used. For text players see:
 
@@ -95,7 +95,7 @@ used. For text players see:
   `{name}`, the wrong number of forms, or a character the language's font lacks.
 - One English word with two meanings needs two keys: `tr("metal::Gold")` shows as "Gold" in English
   and leaves plain "Gold" for the currency.
-- **Fonts:** Myriad Pro lacks Japanese, Korean, Chinese and part of Vietnamese, so those use Noto
+- **Fonts:** Myriad Pro lacks Japanese, Korean, Chinese, Thai and part of Vietnamese, so those use Noto
   Sans (`client/src/com/company/ui/fonts/noto/`, cut down by `tools/build_fonts.py`, which keeps
   the common characters and every one the tables use). Korean, Japanese and Chinese have no bold
   file, to keep the download small: `text.rs` (`thickened`) makes it from the regular. When the font test names a missing character,
@@ -104,6 +104,10 @@ used. For text players see:
   (`text.rs`, `Fonts`).
 - **Wrapping:** split text with `text::pieces` / `text::words`, never at spaces alone: Japanese and
   Chinese have none.
+- **Thai:** its marks stack, which `text::shaped` sees to as letters are drawn (draw text through
+  `Text`, never letter by letter), and it has no spaces between words: after changing a `th.json`
+  run `python tools/thai_breaks.py`, which marks where lines may break (a zero-width space, never
+  drawn; names get none). The client's tests say when lines aren't marked.
 - **Typing:** input methods work on the desktop (`App::input_method`, `WindowEvent::Ime`), only
   while a text box has the keys, so they don't swallow the movement keys; a new kind of text box
   must count in `boxes::takes_keys`. In a desktop browser winit has no input methods yet.
@@ -120,7 +124,7 @@ used. For text players see:
     `content::localise`; code that acts on a server's wording must read it before (as `Game` does
     with `Text`, which is left to `add_chat`). Players' own chat is never translated.
   - New content or server lines: `python tools/lang_content.py --missing` lists what the tables
-    lack (shown in English until then); add it to all 16 in the same commit, using the names as
+    lack (shown in English until then); add it to all 17 in the same commit, using the names as
     the table has them, and `--prune` what the game no longer has. A line filled in by the server is
     kept with numbered holes ("{0} has joined the guild!"), found again by its pattern, so write
     server lines as one whole interpolated string, not joined pieces (a choice in a hole, `(n == 1 ?

@@ -31,7 +31,8 @@ OUT = os.path.join(ROOT, "client-rs", "assets", "manifest.json")
 # thickens the regular one's letters where not).
 OTHER_FONTS = [("names", "NotoSansNames", "ttf", True), ("kr", "NotoSansKR", "otf", False),
                ("jp", "NotoSansJP", "otf", False), ("sc", "NotoSansSC", "otf", False),
-               ("tc", "NotoSansTC", "otf", False), ("latin", "NotoSans", "ttf", True)]
+               ("tc", "NotoSansTC", "otf", False), ("latin", "NotoSans", "ttf", True),
+               ("thai", "NotoSansThai", "ttf", True)]
 
 ASSET_LOADER = "com/company/assembleegameclient/util/AssetLoader.as"
 EMBEDDED_ASSETS = "kabam/rotmg/assets/EmbeddedAssets.as"
