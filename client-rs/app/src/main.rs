@@ -3105,7 +3105,7 @@ impl App {
         let over_world = matches!(self.phase, Phase::Playing(_))
             && self.settings.bind_of(key).is_some()
             && self.chat_input.is_none()
-            && !(self.game_menu || self.options_ui.open || self.market.open || self.vault.open || self.npcs.window.is_some())
+            && !window_open!(self)
             && self.loaded.as_ref().is_some_and(|l| {
                 let (w, h) = l.renderer.size();
                 let col = hud::Layout::new(w, h).column();
