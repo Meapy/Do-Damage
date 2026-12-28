@@ -231,11 +231,11 @@ namespace WorldServer.logic
                     ),
                     // in an arena: the Judgement's three patterns in turn, for good (no Host, no
                     // Transcendence, no Halo Orbs or Pillars of Heaven, no Concession)
-                    ArenaWake("Even here, you kneel before your god.", "A Cross"),
+                    ArenaWake("Even here, you kneel before your god.", "Arena Cross"),
                     new State("Arena Judgement",
-                        RadiantCross("A Cross", false, new TimedTransition(CrossTime, "A Firmament")),
-                        Firmament("A Firmament", false, new TimedTransition(StarLife, "A Hunt")),
-                        DivineHunt("A Hunt", false, false, ms => new TimedTransition(ms, "A Cross"))
+                        RadiantCross("Arena Cross", false, new TimedTransition(CrossTime, "Arena Firmament")),
+                        Firmament("Arena Firmament", false, new TimedTransition(StarLife, "Arena Hunt")),
+                        DivineHunt("Arena Hunt", false, false, ms => new TimedTransition(ms, "Arena Cross"))
                     ),
                     new State("Dormant",
                         new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable),

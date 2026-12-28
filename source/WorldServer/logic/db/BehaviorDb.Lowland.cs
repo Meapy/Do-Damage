@@ -503,16 +503,16 @@ namespace WorldServer.logic
                     new Shoot(9, projectileIndex: 4, predictive: 0.5, coolDownOffset: 1200, coolDown: 90000),
                     new Shoot(9, projectileIndex: 4, predictive: 0.5, coolDownOffset: 1800, coolDown: 90000),
                     new Shoot(9, projectileIndex: 4, predictive: 0.5, coolDownOffset: 2400, coolDown: 90000),
-                    new State("move",
+                    new State("tri-spit move",
                         new Prioritize(
                             new Follow(1, acquireRange: 10.6, range: 2),
                             new StayAbove(1, 25),
                             new Wander(0.6)
                             ),
-                        new TimedTransition(400, "pause")
+                        new TimedTransition(400, "tri-spit pause")
                         ),
-                    new State("pause",
-                        new TimedTransition(200, "move")
+                    new State("tri-spit pause",
+                        new TimedTransition(200, "tri-spit move")
                         ),
                     new TimedTransition(3200, "idle")
                     ),

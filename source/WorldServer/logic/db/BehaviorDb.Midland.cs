@@ -628,14 +628,14 @@ namespace WorldServer.logic
                     ),
                 new State("protect_me",
                     new Protect(0.8, "Drake Baby", acquireRange: 12, protectionRange: 2.5, reprotectRange: 1.5),
-                    new State("one_shot",
+                    new State("protect one_shot",
                         new Shoot(8, predictive: 0.1, coolDown: 700),
-                        new TimedTransition(800, "three_shot")
+                        new TimedTransition(800, "protect three_shot")
                         ),
-                    new State("three_shot",
+                    new State("protect three_shot",
                         new Shoot(8, count: 3, shootAngle: 40, predictive: 0.1, coolDown: 100000,
                             coolDownOffset: 700),
-                        new TimedTransition(1800, "one_shot")
+                        new TimedTransition(1800, "protect one_shot")
                         ),
                     new EntityNotExistsTransition("Drake Baby", 8, "idle")
                     )

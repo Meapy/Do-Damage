@@ -500,7 +500,6 @@ namespace WorldServer.logic
                   new Taunt("You must destroy me. It is the only way to banish him."),
                   new Taunt("Noooo! Shades, come to me. Protect the cornus."),
                   new OrderOnce(100, N("ic boss purifier generator"), "die"),
-                  new OrderOnce(100, N("ic boss manager"), "nothing"),
                   new SetAltTexture(3),
                   new Wander(1.5)
                     )

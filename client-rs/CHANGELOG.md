@@ -28,6 +28,9 @@ details). Add to a group's line when a change adds to it, rather than adding ano
 - **No more giants filling the ring:** Rare, Epic and Legendary monsters could come several times their proper size. Now they're only somewhat bigger than the ordinary ones: a quarter at most for Rare, half for Epic, three quarters for Legendary.
 - **No more freeze as a big wave begins:** the game stood still for a moment when several waves of monsters came at once.
 
+### Bosses and monsters
+- **Fights that skipped a part:** the Marble Colossus's outer rocks fly out in every direction, not only to the right; the Ghost Ship, Giant Crabs and Horned Drakes play each of their attacks in full instead of cutting into a later one; and Oryx the Ascended God uses his three opening patterns in the arenas, as he was meant to, rather than those of his last stand.
+
 ### The Crucible
 - **Second Ascent**, until the end of 9 January (UTC): climb the Crucible twice as often, two climbs a day, or four with a Gilded Realm Pass.
 - **The leaderboard shows more of you:** each place now brings somebody new, so one player's or one group's repeat climbs no longer fill the top ten; everyone's best climb still counts, old five-floor ones included. The Hall of Champions' Crucible boards go by the same places. The best climb says how high it got ("Floor 5 of 10"), and `/crucible status` tells the best solo and the best group climb.

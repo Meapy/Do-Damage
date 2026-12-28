@@ -166,6 +166,36 @@ namespace Tests
                 Assert.Contains(state, Names(data.IdToObjectType[id]));
         }
 
+        // A monster ordered into a state it hasn't got just carries on (OrderBase.Send), so part of the
+        // fight never comes: the Marble Colossus's rocks were told R-9-L and named theirs R-8-L.
+        [Fact]
+        public void EveryOrderNamesAStateThatIsThere()
+        {
+            var data = Db.Value.GameServer.Resources.GameData;
+            var found = new List<string>();
+            foreach (var (monster, state) in Monsters())
+                foreach (var o in state.Behaviors.Where(b => b.GetType().BaseType?.Name == "OrderBase"))
+                {
+                    var type = Field<ushort>(o, "_children");
+                    var name = Field<string>(o, "_targetStateName");
+                    if (Db.Value.Definitions.TryGetValue(type, out var def) && AllStates(def.Item1).All(s => s.Name != name))
+                        found.Add($"{monster}, {state.Name}: orders {data.ObjectTypeToId[type]} into {name}");
+                }
+            Assert.True(found.Count == 0, string.Join("\n", found));
+        }
+
+        // Of two states of one monster with the same name, transitions and orders reach only one.
+        [Fact]
+        public void NoMonsterHasTwoStatesOfOneName()
+        {
+            var data = Db.Value.GameServer.Resources.GameData;
+            var found = new List<string>();
+            foreach (var (type, def) in Db.Value.Definitions)
+                foreach (var twice in AllStates(def.Item1).Where(s => s.Name != "").GroupBy(s => s.Name).Where(g => g.Count() > 1))
+                    found.Add($"{(data.ObjectTypeToId.TryGetValue(type, out var id) ? id : type.ToString("x4"))}: {twice.Key}");
+            Assert.True(found.Count == 0, string.Join("\n", found));
+        }
+
         // One behaviour or transition is shared by every monster of its kind, in worlds that tick on
         // threads of their own: what it remembers belongs in the monster's state (StateStorage),
         // so its fields are set once, as it's made. Those below are looked up the first time they're

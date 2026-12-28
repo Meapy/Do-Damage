@@ -116,7 +116,6 @@ namespace WorldServer.logic
                         new ConditionEffectBehavior(ConditionEffectIndex.Armored, true),
                         new Taunt("Your fervent attacks are no match for my strength! BEGONE!"),
                         new Spawn(N("LH Marble Colossus Laser A"), 1, coolDown: 2000),
-                        new Order(5, N("LH Marble Colossus Laser A"), "1"),
                         new Shoot(10, 3, 30, 5, coolDownOffset: 1400, coolDown: Cd(2800)),
                         new Shoot(10, 16, 22.5, 4, -10, coolDownOffset: 1400, coolDown: Cd(2400)),
                         new TimedTransition(2000, "P-4-01")
@@ -1197,9 +1196,9 @@ namespace WorldServer.logic
                     new State("R-8-D",
                         new Order(3, N("LH Colossus Rock 9"), "R-9-D"),
                         new Duration(new MoveLine(0.8, 112.5), 200),
-                        new Timed(200, new Duration(new MoveLine(135, 135), 200)),
-                        new Timed(400, new Duration(new MoveLine(157.5, 157.5), 200)),
-                        new Timed(600, new Duration(new MoveLine(170, 180), 200)),
+                        new Timed(200, new Duration(new MoveLine(0.8, 135), 200)),
+                        new Timed(400, new Duration(new MoveLine(0.8, 157.5), 200)),
+                        new Timed(600, new Duration(new MoveLine(0.8, 180), 200)),
                         new Timed(800, new Charge(0.7, 25, 200)),
                         new PlayerWithinTransition(1, "R-B"),
                         new TimedTransition(6200, "R-B")
@@ -1226,7 +1225,7 @@ namespace WorldServer.logic
                         new PlayerWithinTransition(1, "R-B"),
                         new TimedTransition(6200, "R-B")
                         ),
-                    new State("R-8-L",
+                    new State("R-9-L",
                         new Duration(new MoveLine(0.8, 157.5), 200),
                         new Timed(200, new Duration(new MoveLine(0.8, 135), 200)),
                         new Timed(400, new Duration(new MoveLine(0.8, 112.5), 200)),
@@ -1235,7 +1234,7 @@ namespace WorldServer.logic
                         new PlayerWithinTransition(1, "R-B"),
                         new TimedTransition(6200, "R-B")
                         ),
-                    new State("R-8-U",
+                    new State("R-9-U",
                         new Duration(new MoveLine(0.8, 247.5), 200),
                         new Timed(200, new Duration(new MoveLine(0.8, 225), 200)),
                         new Timed(400, new Duration(new MoveLine(0.8, 202.5), 200)),
@@ -1244,7 +1243,7 @@ namespace WorldServer.logic
                         new PlayerWithinTransition(1, "R-B"),
                         new TimedTransition(6200, "R-B")
                         ),
-                    new State("R-8-D",
+                    new State("R-9-D",
                         new Duration(new MoveLine(0.8, 90), 200),
                         new Timed(200, new Duration(new MoveLine(0.8, 67.5), 200)),
                         new Timed(400, new Duration(new MoveLine(0.8, 45), 200)),
