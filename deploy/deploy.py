@@ -589,8 +589,8 @@ def ssh_host(machine):
 def site_pages():
     """The Caddyfile lines that serve the website's files: the pages that moved (website/moved.txt)
     as permanent redirects, so search engines and old links find the new ones; files asked for with
-    their build's ?v= kept by browsers for a year (a new build asks for new ones); and 404.html for
-    an address with nothing behind it."""
+    their build's ?v= kept by browsers for a year (a new build asks for new ones), and the pages
+    themselves checked for a newer one each time; and 404.html for an address with nothing behind it."""
     with open(os.path.join(ROOT, "website", "moved.txt"), encoding="utf-8") as f:
         moved = [line.split() for line in f if line.strip() and not line.startswith("#")]
     return ("".join("\tredir %s %s permanent\n" % (old, new) for old, new in moved)
@@ -598,6 +598,8 @@ def site_pages():
               "\t\troot * %(root)s/site\n"
               "\t\t@versioned {\n\t\t\tquery v=*\n\t\t\tfile\n\t\t}\n"
               "\t\theader @versioned Cache-Control \"public, max-age=31536000, immutable\"\n"
+              "\t\t@page {\n\t\t\tpath */ *.html\n\t\t\tnot query v=*\n\t\t}\n"
+              "\t\theader @page Cache-Control no-cache\n"
               "\t\tfile_server\n"
               "\t}\n"
               "\thandle_errors {\n"
