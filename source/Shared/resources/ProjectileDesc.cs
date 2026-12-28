@@ -21,6 +21,8 @@ namespace Shared.resources
         public string ObjectId;
         public bool Parametric;
         public bool PassesCover;
+        // <Harmless/>: it hits no one, only shows where something is
+        public bool Harmless;
         public float Speed;
         public bool Wavy;
         // <ZigZag/>: its Amplitude sways it in straight strokes with sharp turns (a triangle wave
@@ -72,6 +74,7 @@ namespace Shared.resources
             }
             MultiHit = e.HasElement("MultiHit");
             PassesCover = e.HasElement("PassesCover");
+            Harmless = e.HasElement("Harmless");
             ArmorPiercing = e.HasElement("ArmorPiercing");
             Wavy = e.HasElement("Wavy");
             ZigZag = e.HasElement("ZigZag");

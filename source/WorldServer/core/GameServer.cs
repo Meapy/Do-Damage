@@ -147,6 +147,7 @@ namespace WorldServer.core
             PassGiftNews.Init();
             core.worlds.impl.crucible.CrucibleAccess.Listen(this);
             WeeklyStats.Start(Database.Conn);
+            Watching.Start(this);
             // the Arena season this server plays has begun, if it hadn't (its leaderboard's dates);
             // not by an admin-only server (Testing, on the live Redis), which runs each pull
             // request's code before it's released, so a new season starts when it goes live
@@ -474,6 +475,7 @@ namespace WorldServer.core
 
             Log.Info("Saved the week's stats.");
             WeeklyStats.Stop();
+            Watching.Stop();
 
             Log.Info("Saved the community goals.");
             community.CommunityGoals.Stop();

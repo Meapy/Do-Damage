@@ -106,6 +106,8 @@
     login.hidden = true;
     workspace.hidden = false;
     setText("admin-who", name);
+    // a server without the private part has no such list, and no tab for it
+    request("watch").then(function () { el("watch-tab").hidden = false; }, function () { el("watch-tab").hidden = true; });
     showRoute();
     if (timer) clearInterval(timer);
     // a player's page stays as it is: somebody may be reviving a character on it
@@ -163,7 +165,7 @@
   el("admin-refresh").addEventListener("click", function () { loadRoute(); });
 
   // Each view has an address (#economy, #guild/12, #player/345), so Back works and one can be sent on.
-  var TABS = { overview: "overview", online: "online", economy: "economy", guilds: "guilds", guild: "guilds", players: "players", player: "players" };
+  var TABS = { overview: "overview", online: "online", economy: "economy", guilds: "guilds", guild: "guilds", players: "players", player: "players", watch: "watch", watched: "watch" };
   var route = { view: "overview", id: 0 };
   var backTo = "#players";       // the list (everyone, or those online) or guild the last player was opened from
   var loadedAt = 0;              // when anything was last asked for
@@ -174,7 +176,7 @@
     var parts = /^#([a-z]+)(?:\/(\d+))?$/.exec(location.hash) || [];
     var view = Object.prototype.hasOwnProperty.call(TABS, parts[1] || "") ? parts[1] : "overview";
     var id = Number(parts[2]) || 0;
-    if ((view === "guild" || view === "player") && !id) view = TABS[view];
+    if ((view === "guild" || view === "player" || view === "watched") && !id) view = TABS[view];
     return { view: view, id: id };
   }
   function showRoute() {
@@ -197,6 +199,8 @@
     el("guild-page").hidden = route.view !== "guild";
     el("players-list").hidden = route.view !== "players";
     el("player-page").hidden = route.view !== "player";
+    el("watch-list").hidden = route.view !== "watch";
+    el("watched-page").hidden = route.view !== "watched" || shownWatched !== route.id;
     if (route.view === "guild" && shownGuild !== route.id) el("guild-result").hidden = true;
     if (route.view === "player") {
       el("player-result").hidden = true;
@@ -225,6 +229,8 @@
     else if (route.view === "online") load("online", renderOnline);
     else if (route.view === "guild") load("guild?id=" + route.id + "&days=" + days, renderGuild);
     else if (route.view === "players") load(playersPath(), renderPlayers);
+    else if (route.view === "watch") load("watch", renderWatch);
+    else if (route.view === "watched") load("watched?id=" + route.id, renderWatched);
     else if (route.view === "player") load("player?id=" + route.id, renderPlayer);
     else load("overview?days=" + days, function (data) {
       overviewAt = Date.now();
@@ -913,6 +919,98 @@
       (online.admins ? " and " + (online.admins === 1 ? "1 admin" : fmt(online.admins) + " admins") : ""));
   }
   el("online-query").addEventListener("input", showOnline);
+
+  // The Watch tab: what the server's private part has to show, all its words from there
+  var shownWatched = 0;
+  var drawWatch = sortable("watch-table", [
+    ["Player", "name", function (p) { return link("#watched/" + p.id, p.name); }, null, true],
+    ["Noticed", "", function (p) { return p.found.join(", "); }],
+    ["Times", "total", function (p) { return fmt(p.total); }],
+    ["Last", "last", function (p) { return date(p.last); }]
+  ], { key: "last", ascending: false }, function (p) { return "#watched/" + p.id; });
+
+  function setWatch(name, value, input, before) {
+    el("watch-error").hidden = true;
+    input.disabled = true;
+    return request("watchSet", {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams({ name: name, value: String(value) })
+    }).then(function () { return true; }, function (error) {
+      if (/session ended|sign-in required/i.test(error.message)) failSession(error.message);
+      if (input.type === "checkbox") input.checked = before;
+      else input.value = before;
+      el("watch-error").textContent = error.message;
+      el("watch-error").hidden = false;
+      return false;
+    }).then(function (done) { input.disabled = false; return done; });
+  }
+  function renderWatch(data) {
+    setText("watch-intro", data.intro);
+    setText("watch-count", data.players.length === 1 ? "1 player" : fmt(data.players.length) + " players");
+    drawWatch(data.players, "Nobody has been flagged.");
+    clear(el("watch-nearest"));
+    data.nearest.forEach(function (what) {
+      row(el("watch-nearest"), [what.title, what.players.map(function (p) { return p.name + " " + p.percent + "%"; }).join(", ")]);
+      el("watch-nearest").lastChild.title = what.words;
+    });
+    // somebody may be typing in one of these: they stay as they are
+    if (el("view-watch").contains(document.activeElement) && document.activeElement.tagName === "INPUT") return;
+    var switches = el("watch-switches"), numbers = el("watch-numbers");
+    clear(switches);
+    data.switches.forEach(function (s) {
+      var label = node("label", s.acts ? "acts" : ""), box = document.createElement("input");
+      box.type = "checkbox";
+      box.checked = s.on;
+      box.addEventListener("change", function () {
+        var on = box.checked;
+        if (s.acts && on && !window.confirm(s.words + "?\n\nThis changes what happens to people playing now. It can be switched off here again.")) {
+          box.checked = false;
+          return;
+        }
+        setWatch(s.name, on ? 1 : 0, box, !on);
+      });
+      label.appendChild(box);
+      label.appendChild(node("span", "", s.words));
+      switches.appendChild(label);
+    });
+    clear(numbers);
+    data.numbers.forEach(function (s) {
+      var label = node("label"), box = document.createElement("input"), before = s.value;
+      box.type = "number";
+      box.step = "any";
+      box.min = s.min;
+      box.max = s.max;
+      box.value = s.value;
+      box.addEventListener("change", function () {
+        setWatch(s.name, box.value, box, before).then(function (done) { if (done) before = box.value; });
+      });
+      label.appendChild(box);
+      label.appendChild(node("span", "", s.words + " (usually " + s.usual + ")"));
+      numbers.appendChild(label);
+    });
+  }
+  function renderWatched(data) {
+    shownWatched = data.id;
+    el("watched-page").hidden = false;
+    setText("watched-name", data.name);
+    el("watched-player").href = "#player/" + data.id;
+    clear(el("watched-found"));
+    data.found.forEach(function (f) { row(el("watched-found"), [f.title, fmt(f.times), date(f.last), f.worst + "% of the limit", f.words]); });
+    if (!data.found.length) row(el("watched-found"), ["Nothing noticed"]);
+    clear(el("watched-log"));
+    data.log.forEach(function (n) { row(el("watched-log"), [date(n.time), n.title, n.words, n.world, n.acted ? "Yes" : "No"]); });
+    el("watched-clear").hidden = !data.found.length;
+  }
+  el("watched-clear").addEventListener("click", function () {
+    var id = shownWatched;
+    if (!window.confirm("Clear everything noticed about " + el("watched-name").textContent + "? It can't be brought back.")) return;
+    request("watchClear", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: new URLSearchParams({ id: String(id) }) })
+      .then(function () { location.hash = "#watch"; }, function (error) {
+        dataError.textContent = error.message;
+        dataError.hidden = false;
+      });
+  });
 
   // The Players tab's list, searched and sorted by the server, a page at a time
   var playerSort = { key: "seen", ascending: false };

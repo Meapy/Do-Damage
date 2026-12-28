@@ -3,6 +3,7 @@
 /tools/download/
 /tools/*.log
 /build/
+/private/
 /dist/
 /deploy/*.local.json
 /source/Redis/data/

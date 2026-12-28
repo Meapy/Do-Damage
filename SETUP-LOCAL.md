@@ -457,6 +457,19 @@ on GitHub's runners, with the same build, bundle and `install.sh` as from the ma
 kicks nobody (see "Deploys that kick nobody"). It's on since 2.3.2 (2026-10-29), the first release
 it deployed, desktop client included.
 
+**The servers' private part** is C# kept in a private repository and compiled into the servers
+(`source/Directory.Build.targets`); this repository only has the hooks it fills in, which do nothing
+without it. The `deploy` job checks it out into `private/` when it's set up; until then the servers
+are built without it, and the run's summary says so. To set it up:
+1. Make a key pair (`ssh-keygen -t ed25519 -N "" -f <scratch file>`) and add the public half to the
+   private repository as a deploy key, read-only.
+2. Here: the private half as the secret `PRIVATE_REPO_KEY` in the `production` environment, and the
+   repository's name (`owner/name`) as the variable `PRIVATE_REPO`. Delete the key's files.
+
+Pull requests' builds, CI and Testing never have it. A build on this PC takes it from
+`do-damage-private` beside the main checkout. A compiler warning in it shows its file's name in the
+run's log, which is public: keep it free of warnings.
+
 **What runs:**
 - **On a push to `main`** (the release's squash merge), or from the Actions tab ("Run workflow"
   on `main`, with "dry run" and "publish the client" boxes):
@@ -648,6 +661,7 @@ The game's Discord server is https://discord.gg/YTYWTFDRCD (since 2026-11-21; th
 - keeps one message in #server-status up to date (players online, the 24-hour peak and 7 days' uptime, from `/api/app/status`, or the server list if that isn't there);
 - posts every new Marketplace listing to #marketplace (who, what, the price and how long), as the game's chat announces it too ("Marketplace listings" below);
 - posts every Hard Mode character that dies with 1,500 base fame or more (`HardMode.DiscordFame`; not staff's) to #hall-of-iron: the world server adds it to the Redis list `hardmode.deaths` (the last 50, ids from `hardmode.deaths.id`), the bot asks `discord/hardDeaths` every 30 seconds for those after the last it posted (`hard_after` in its state file; on its first start it only notes the newest). The channel is `DISCORD_HARDMODE_CHANNEL`, or else the channel named hall-of-iron, which `setup_server.py --apply` makes (read-only) and writes the id of;
+- posts the server's notices for staff to a private channel, if `DISCORD_STAFF_CHANNEL` names one (`staff_loop`; `discord/staffNotices`, from the servers' private part, asked every 30 seconds; `staff_after` in the state file). It posts nothing in a channel that @everyone can see. Make the channel by hand, let the bot see it and post there, and put its id in `deploy/discord.local.env` and the `DISCORD_ENV` secret;
 - answers `/status`, `/online`, `/wiki <term>` (the wiki's own search index, with links) and `/play`;
 - links members' Discord accounts to their game accounts (`/link`, `/account`, `/resetpassword`, `/unlink`; "Linked accounts" below).
 
@@ -784,6 +798,13 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
     `build_hash_cellar.py`, looks only), so repainting them leaves everyone else's alone.
   - `O4 Lava`, `Elysian Grass`, `Elysian Palm` and `Elysian Pillar` are copies of the realm's, so theirs
     didn't change with them.
+- **The servers' private part** (2026-12-28, 2.7.10; `source/Directory.Build.targets`,
+  `Player.Watch.cs`, `Watching.cs`): code that isn't in this repository can be compiled into the
+  servers and their tests from a private one ("Deploying from GitHub"). The world server tells it
+  what clients say they did (partial methods, empty without it: moves, shots, hits, escapes), and it
+  may turn one down. The staff dashboard has a **Watch** tab when the account server has the part
+  (`admin-dashboard/watch`), with all its words from there, and the Discord bot a private channel for
+  its notices. What it does, its settings and its Redis data are described in that repository only.
 - **XP ducks for level 1 characters** (2026-12-27, 2.7.10; `NexusGuide.NewcomerArrived`,
   `NexusWorld.AddToWorld`): each time a level 1 character enters the Nexus, the pond is filled back up
   to 100 ducks at once, the ones left staying. For anyone else a new flock still waits for the

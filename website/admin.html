@@ -51,6 +51,7 @@
           <button class="admin-tab" role="tab" aria-selected="false" data-view="economy">Economy</button>
           <button class="admin-tab" role="tab" aria-selected="false" data-view="guilds">Guilds</button>
           <button class="admin-tab" role="tab" aria-selected="false" data-view="players">Players</button>
+          <button class="admin-tab" role="tab" aria-selected="false" data-view="watch" id="watch-tab" hidden>Watch</button>
         </div>
         <div class="admin-tools">
           <label class="admin-range">Window
@@ -216,6 +217,39 @@
           </div>
           <div class="admin-table-wrap"><table class="admin-table admin-browse" id="online-table"><thead></thead><tbody></tbody></table></div>
           <p class="admin-footnote">Refreshes every 15 seconds. How long they've been on carries on when they change world or character, when the server updates, and when they're back within about two minutes. Admins are listed, but as everywhere on this dashboard they aren't counted. Hidden means they used /hide, so players don't see them.</p>
+        </section>
+      </div>
+
+      <!-- only on servers with the private part (source/Directory.Build.targets), which says all that's in it -->
+      <div class="admin-view" id="view-watch" role="tabpanel" hidden>
+        <div id="watch-list">
+          <section class="admin-panel">
+            <div class="admin-panel-head"><div><p class="eyebrow">For staff only</p><h2>Watch</h2></div><span class="admin-panel-meta" id="watch-count"></span></div>
+            <p class="admin-empty" id="watch-intro"></p>
+            <div class="admin-table-wrap"><table class="admin-table admin-browse" id="watch-table"><thead></thead><tbody></tbody></table></div>
+          </section>
+          <section class="admin-grid admin-grid-health">
+            <article class="admin-panel">
+              <div class="admin-panel-head"><div><p class="eyebrow">Takes effect within 15 seconds</p><h2>Switches</h2></div></div>
+              <p class="admin-error" id="watch-error" role="alert" hidden></p>
+              <div class="admin-watch-set" id="watch-switches"></div>
+            </article>
+            <article class="admin-panel">
+              <div class="admin-panel-head"><div><p class="eyebrow">Everyone, flagged or not</p><h2>Nearest the limits</h2></div><span class="admin-panel-meta">100% is at the limit</span></div>
+              <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>What</th><th>Who</th></tr></thead><tbody id="watch-nearest"></tbody></table></div>
+            </article>
+          </section>
+          <section class="admin-panel admin-watch-limits">
+            <div class="admin-panel-head"><div><p class="eyebrow">Takes effect within 15 seconds</p><h2>Limits</h2></div></div>
+            <div class="admin-watch-set" id="watch-numbers"></div>
+          </section>
+        </div>
+        <section class="admin-panel" id="watched-page" hidden>
+          <p><a class="admin-link" href="#watch">← Watch</a></p>
+          <div class="admin-panel-head"><div><p class="eyebrow">What was noticed</p><h2 id="watched-name"></h2></div><a class="admin-link" id="watched-player">Player record</a></div>
+          <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>What</th><th>Times</th><th>Last</th><th>Furthest</th><th>Meaning</th></tr></thead><tbody id="watched-found"></tbody></table></div>
+          <div class="admin-table-wrap admin-tall"><table class="admin-table"><thead><tr><th>When</th><th>What</th><th>Seen</th><th>World</th><th>Acted on</th></tr></thead><tbody id="watched-log"></tbody></table></div>
+          <p><button class="btn btn-ghost" type="button" id="watched-clear">Clear this record</button></p>
         </section>
       </div>
 

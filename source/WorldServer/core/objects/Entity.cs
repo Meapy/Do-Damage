@@ -389,6 +389,7 @@ namespace WorldServer.core.objects
             PrevY = prevY;
 
             _spawnPoint ??= new Position(X, Y);
+            (this as Enemy)?.Moved();
         }
 
         public virtual void OnChatTextReceived(Player player, string text)

@@ -20,6 +20,15 @@ dotnet test source\Tests                                                        
 ```
 
 - `Optimize` is on for `WorldServer` and `Shared` in Debug too.
+- **The private part** (`Directory.Build.targets`): C# from a private repository, compiled in when
+  `do-damage-private` is beside the main checkout (worktrees find it too), in `private/`, or where
+  `BSK_PRIVATE` says; `BSK_PRIVATE=none` builds without it, as pull requests' checks do. Changing a
+  hook in `Player.Watch.cs` or `Watching.cs`, or what they're given, needs both to build. Don't
+  describe what it does in this public repository: its README does.
+- **Right after a stack starts**, the account server lists no world server for some seconds, then the
+  first to join can wait seconds for their first tick. Wait until `/char/list` has a `<Server>`, and
+  a little longer, before timing anything. New accounts are few an hour from one address
+  (`RegisterLimit`), until the account server restarts.
 - **Trying a change in game:** `tools/testclient/iso_stack.py start` builds App and WorldServer
   into `build/iso`, on Redis 6380 (a copy of `source/Redis/data`), account 8081 and world 2052;
   `--slot N` adds N, and in a worktree pass `--data-from <main checkout>\source\Redis\data` or it

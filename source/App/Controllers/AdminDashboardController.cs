@@ -23,7 +23,7 @@ namespace App.Controllers
 {
     [ApiController]
     [Route("admin-dashboard")]
-    public sealed class AdminDashboardController : ControllerBase
+    public sealed partial class AdminDashboardController : ControllerBase
     {
         private const string CookieName = "bsk_admin";
         private static readonly TimeSpan SessionLife = TimeSpan.FromHours(8);

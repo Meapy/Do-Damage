@@ -63,6 +63,12 @@ namespace WorldServer.core.net.handlers
                     return;
                 }
 
+                if (!player.TakesMove(time, newX, newY))
+                {
+                    player.MoveReceived(tickTime, time, tickId);
+                    return;
+                }
+
                 if(!player.Client.Account.Admin)
                     if (player.Stars <= 2 && player.Quest != null && player.DistTo(newX, newY) > 50 && player.Quest.DistTo(newX, newY) < 0.25)
                     {
@@ -118,6 +124,9 @@ namespace WorldServer.core.net.handlers
                 player.MovedForAfk();
                 player.UpdateTilesIfMoved();
             }
+
+            else
+                player.TakesMove(time, player.X, player.Y);
 
             player.MoveReceived(tickTime, time, tickId);
         }

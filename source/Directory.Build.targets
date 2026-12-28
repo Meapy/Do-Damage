@@ -1,0 +1,17 @@
+<Project>
+  <!-- The game's private part, if this machine has it: a folder with a subfolder of C# for each
+       project here (server/WorldServer, server/App, server/Shared, server/Tests), compiled into it.
+       Without it everything builds and runs the same, and the hooks it fills in (the partial
+       methods of Player.Watch.cs and Watching.cs) are empty. Where it's looked for: BSK_PRIVATE,
+       private/ in this checkout (the deploy's), then do-damage-private beside the main checkout,
+       from there or from a worktree. BSK_PRIVATE=none builds without it. -->
+  <PropertyGroup>
+    <BskPrivate Condition="'$(BSK_PRIVATE)' != ''">$(BSK_PRIVATE)</BskPrivate>
+    <BskPrivate Condition="'$(BskPrivate)' == '' And Exists('$(MSBuildThisFileDirectory)../private/server')">$(MSBuildThisFileDirectory)../private</BskPrivate>
+    <BskPrivate Condition="'$(BskPrivate)' == '' And Exists('$(MSBuildThisFileDirectory)../../do-damage-private/server')">$(MSBuildThisFileDirectory)../../do-damage-private</BskPrivate>
+    <BskPrivate Condition="'$(BskPrivate)' == '' And Exists('$(MSBuildThisFileDirectory)../../../../../do-damage-private/server')">$(MSBuildThisFileDirectory)../../../../../do-damage-private</BskPrivate>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(BskPrivate)' != '' And Exists('$(BskPrivate)/server/$(MSBuildProjectName)')">
+    <Compile Include="$(BskPrivate)/server/$(MSBuildProjectName)/**/*.cs" LinkBase="private" />
+  </ItemGroup>
+</Project>

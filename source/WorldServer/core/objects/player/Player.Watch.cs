@@ -1,0 +1,46 @@
+using System.Collections.Generic;
+using Shared.resources;
+using WorldServer.core.structures;
+
+namespace WorldServer.core.objects
+{
+    // What the client says it did, told to the server's private part as it comes in
+    // (source/Directory.Build.targets). Without that part the partial methods are empty: nothing
+    // is kept, and everything is taken as it always was. All on the world's thread.
+    public partial class Player
+    {
+        // a Move, before it's taken; refused, the player stays where the server has them
+        partial void OnMove(int time, float x, float y, ref bool take);
+        // put somewhere by the server (a Goto of ours is on its way), and a Goto's answer
+        partial void OnPutAt(float x, float y);
+        partial void OnGotoAck();
+        // a shot of ours, before it's taken; refused, it still uses up its roll
+        partial void OnShot(int time, Item item, int slot, Position from, float angle, ref bool take);
+        // monsters' shots the client has taken in (time -1: it says it has no such shooter)
+        partial void OnShotsSeen(List<ValidatedProjectile> shots, int time);
+        // what the client says of one of them: that it hit us, or something else
+        partial void OnShotAnswered(ValidatedProjectile shot, bool hitUs);
+        // our shot said to have hit something, before it does
+        partial void OnHit(ValidatedProjectile shot, Entity target, int time, ref bool take);
+        // hurt by a monster's shot, after the damage is off our health
+        partial void OnShotHurt(int damage);
+        // asked for the Nexus
+        partial void OnEscape();
+
+        internal bool TakesMove(int time, float x, float y)
+        {
+            var take = true;
+            OnMove(time, x, y, ref take);
+            return take;
+        }
+
+        internal bool TakesShot(int time, Item item, int slot, Position from, float angle)
+        {
+            var take = true;
+            OnShot(time, item, slot, from, angle, ref take);
+            return take;
+        }
+
+        internal void EscapeAsked() => OnEscape();
+    }
+}

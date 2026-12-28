@@ -9,8 +9,12 @@ using WorldServer.networking.packets.outgoing;
 
 namespace WorldServer.core.objects
 {
-    public class Enemy : Character
+    public partial class Enemy : Character
     {
+        // moved (Entity.Move): for the server's private part, as Player.Watch.cs
+        partial void OnMoved();
+        internal void Moved() => OnMoved();
+
         private float _bleeding = 0;
 
         protected StatTypeValue<int> _defense;
