@@ -1055,23 +1055,6 @@ namespace WorldServer.core.objects
             }
         }
 
-        private void AEAddFame(TickTime time, Item item, Position target, ActivateEffect eff)
-        {
-            if (World is TestWorld || Client.Account == null)
-                return;
-
-            StaticLogger.Instance.Info($"Fame: <{Name} {AccountId}> got {eff.Amount} fame from using {item.ObjectId}");
-
-            var acc = Client.Account;
-            var trans = GameServer.Database.Conn.CreateTransaction();
-            GameServer.Database.UpdateCurrency(acc, eff.Amount, CurrencyType.Fame, trans, "itemEffect")
-                .ContinueWith(t =>
-                {
-                    CurrentFame = acc.Fame;
-                });
-            trans.Execute(CommandFlags.FireAndForget);
-        }
-
         private void AEObjectToss(Item item, Position target, ActivateEffect eff)
         {
             GameServer.Resources.GameData.IdToObjectType.TryGetValue(eff.Id == null ? eff.ObjectId : eff.Id, out ushort objType);
@@ -2384,40 +2367,6 @@ namespace WorldServer.core.objects
             SendInfo(durationMS < 0
                 ? "Your XP Booster has been activated until level 20!"
                 : $"Your XP Booster has been activated for {durationMS / 60000} minutes!");
-        }
-
-        private void AEHealingPoison(World world, Player player, ActivateEffect eff)
-        {
-            var remainingHeal = eff.TotalDamage;
-            var perHeal = eff.TotalDamage * 1000 / eff.DurationMS;
-
-            WorldTimer tmr = null;
-            var x = 0;
-
-            bool healTick(World w, TickTime t)
-            {
-                if (player.World == null || w == null)
-                    return true;
-
-                if (x % 4 == 0)
-                {
-                    var thisHeal = perHeal;
-                    if (remainingHeal < thisHeal)
-                        thisHeal = remainingHeal;
-
-                    ActivateHealHp(player, thisHeal);
-
-                    remainingHeal -= thisHeal;
-                    if (remainingHeal <= 0)
-                        return true;
-                }
-                x++;
-
-                tmr.Reset();
-                return false;
-            }
-
-            tmr = world.StartNewTimer(200, healTick);
         }
 
         // plague: an enemy that dies while poisoned spreads it (Contagion, Player.RelicPowers.cs),

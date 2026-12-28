@@ -605,45 +605,6 @@ namespace WorldServer.core.worlds
             enemy.Health += target - enemy.MaxHealth;
             enemy.MaxHealth = target;
         }
-
-        public void AnnounceMVP(Enemy eventDead, string name)
-        {
-            var hitters = eventDead.DamageCounter.GetHitters();
-            if (hitters.Count == 0)
-                return;
-
-            var mvp = hitters.Aggregate((a, b) => a.Value > b.Value ? a : b).Key;
-            if (mvp == null)
-                return;
-
-            var playerCount = hitters.Count;
-            var dmgPercentage = (float)Math.Round(100.0 * (hitters[mvp] / (double)eventDead.DamageCounter.TotalDamage), 0);
-            if (eventDead.Name.Contains("Pentaract"))
-                dmgPercentage = (float)Math.Round(dmgPercentage / 5, 0);
-
-            var sb = new StringBuilder($"{mvp.Name} dealt {dmgPercentage}% damage to {name}");
-            if (playerCount > 1)
-            {
-                var playerAssist = playerCount - 1;
-                if (playerAssist == 1)
-                    _ = sb.Append(" with one other person helping");
-                else
-                    _ = sb.Append($" with {playerAssist} people helping");
-            }
-            else
-                _ = sb.Append(" solo");
-            _ = sb.Append("!");
-            var text = new Text()
-            {
-                BubbleTime = 0,
-                NumStars = -1,
-                Name = "Oryx the Mad God",
-                Txt = sb.ToString(),
-                TextColor = 0xFFFFFF,
-                NameColor = 0xFF681F
-            };
-            World.Broadcast(text);
-        }
         // One event defeated, wherever it was and whichever the players' quest arrows pointed at:
         // every event in the realm counts, the ones its own set pieces brought too.
         public void CountingEvents(string eventDead, Entity at = null)

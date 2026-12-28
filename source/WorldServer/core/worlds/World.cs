@@ -116,10 +116,6 @@ namespace WorldServer.core.worlds
         public WorldBranch WorldBranch { get; private set; }
         public World ParentWorld { get; set; }
 
-        // used for behaviour system
-        // Hashset to have non duplicates
-        private readonly HashSet<string> Labels = new HashSet<string>();
-
         public World(GameServer gameServer, int id, WorldResource resource, World parent = null)
         {
             GameServer = gameServer;
@@ -162,10 +158,6 @@ namespace WorldServer.core.worlds
 
         // the least sight radius players get here (WorldResource.MinSightRadius)
         public int MinSightRadius { get; private set; }
-
-        public bool HasLabel(string labelName) => Labels.Contains(labelName.ToLower());
-        public bool SetLabel(string labelName) => Labels.Equals(labelName.ToLower());
-        public bool RemoveLabel(string labelName) => Labels.Remove(labelName.ToLower());
 
         public virtual bool AllowedAccess(Client client) => true;
 
@@ -339,23 +331,6 @@ namespace WorldServer.core.worlds
                     player.Client.SendPacket(outgoingMessage);
         }
 
-        public void BroadcastToPlayer(OutgoingMessage outgoingMessage, int playerId)
-        {
-            foreach (var player in Players.Values)
-                if (player.Id == playerId)
-                {
-                    player.Client.SendPacket(outgoingMessage);
-                    break;
-                }
-        }
-
-        public void BroadcastToPlayers(OutgoingMessage outgoingMessage, List<int> playerIds)
-        {
-            foreach (var player in Players.Values)
-                if (playerIds.Contains(player.Id))
-                    player.Client.SendPacket(outgoingMessage);
-        }
-
         // the Arena overrides this to hear "GO" (DoomedBattleArena)
         public virtual void ChatReceived(Player player, string text)
         {
@@ -426,16 +401,6 @@ namespace WorldServer.core.worlds
 
         public IEnumerable<Player> GetPlayers() => Players.Values;
 
-        public Position? GetRegionPosition(TileRegion region)
-        {
-            if (Map.Regions.All(t => t.Value != region))
-                return null;
-
-            var reg = Map.Regions.Single(t => t.Value == region);
-
-            return new Position() { X = reg.Key.X, Y = reg.Key.Y };
-        }
-
         // on stacked floors, those of the floor that has them (its height comes from where they are, AddToWorld)
         public virtual KeyValuePair<IntPoint, TileRegion>[] GetSpawnPoints() =>
             (Levels?.FirstOrDefault(l => l.Regions.Values.Contains(TileRegion.Spawn)) ?? Map).Regions.Where(t => t.Value == TileRegion.Spawn).ToArray();
@@ -475,8 +440,6 @@ namespace WorldServer.core.worlds
                 }
             return best;
         }
-
-        public virtual KeyValuePair<IntPoint, TileRegion>[] GetRegionPoints(TileRegion region) => Map.Regions.Where(t => t.Value == region).ToArray();
 
         /// <summary>The region's squares on every floor (Map's alone in a flat world), each with the
         /// height of the ground there (its floor's, plus a Lift).</summary>
@@ -955,24 +918,6 @@ namespace WorldServer.core.worlds
         {
             foreach (var player in Players.Values)
                 action?.Invoke(player);
-        }
-
-        public void ObjsWithin(Entity host, double radius, List<Entity> enemies)
-        {
-            var radSqr = radius * radius;
-            foreach (var enemy in EnemiesCollision.HitTest(host.X, host.Y, radius))
-            {
-                if (enemy.SqDistTo(host.X, host.Y) >= radSqr)
-                    continue;
-                enemies.Add(enemy);
-            }
-        }
-
-        public void WorldAnnouncement(string message)
-        {
-            var announcement = string.Concat("<ANNOUNCMENT> ", message);
-            foreach (var player in Players.Values)
-                player.SendInfo(announcement);
         }
 
         protected void FromWorldMap(Stream dat)

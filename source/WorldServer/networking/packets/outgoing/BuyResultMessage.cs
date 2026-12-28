@@ -2,13 +2,6 @@
 
 namespace WorldServer.networking.packets.outgoing
 {
-    public enum BuyResultType
-    {
-        Success = 0,
-        NotEnoughGold = 1,
-        NotEnoughFame = 2
-    }
-
     public class BuyResultMessage : OutgoingMessage
     {
         public const int Success = 0;

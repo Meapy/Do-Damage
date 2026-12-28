@@ -45,41 +45,6 @@ namespace Shared.database
             _entries = Database.HashGetAll(Key).ToDictionary(x => x.Name, x => new KeyValuePair<byte[], bool>(x.Value, false));
         }
 
-        public async Task ReloadAsync(ITransaction trans = null, string field = null)
-        {
-            if (field != null && _entries != null)
-            {
-                var tf = trans != null ? trans.HashGetAsync(Key, field) : Database.HashGetAsync(Key, field);
-
-                try
-                {
-                    await tf;
-
-                    _entries[field] = new KeyValuePair<byte[], bool>(tf.Result, false);
-                }
-                catch { }
-
-                return;
-            }
-
-            var t = trans != null ? trans.HashGetAllAsync(Key) : Database.HashGetAllAsync(Key);
-
-            try
-            {
-                await t;
-
-                _entries = t.Result.ToDictionary(x => x.Name, x => new KeyValuePair<byte[], bool>(x.Value, false));
-            }
-            catch { }
-        }
-
-        protected async void GetAllEntriesAsync()
-        {
-            var result = await Database.HashGetAllAsync(_key);
-
-            _entries = result.ToDictionary(x => x.Name, x => new KeyValuePair<byte[], bool>(x.Value, false));
-        }
-
         protected T GetValue<T>(RedisValue key, T def = default)
         {
             if (key.IsNullOrEmpty || !_entries.TryGetValue(key, out KeyValuePair<byte[], bool> val) || val.Key == null)

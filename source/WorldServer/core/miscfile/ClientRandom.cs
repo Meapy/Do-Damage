@@ -14,10 +14,6 @@ namespace WorldServer.core.miscfile
 
         public double NextDouble() => Gen() / 2147483647.0;
 
-        public double NextDoubleRange(double min, double max) => min + (max - min) * NextDouble();
-
-        public uint NextInt() => Gen();
-
         public uint NextIntRange(uint min, uint max) => min == max ? min : min + Gen() % (max - min);
 
         public double NextNormal(double min = 0, double max = 1)

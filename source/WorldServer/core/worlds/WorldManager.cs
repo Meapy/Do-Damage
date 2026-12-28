@@ -343,8 +343,6 @@ namespace WorldServer.core.worlds
 
         public World GetWorld(int id) => Worlds.TryGetValue(id, out World ret) ? ret : null;
         public World GetGuild(int guildId) => Guilds.TryGetValue(guildId, out var ret) ? ret : null;
-        public int GetGuildId(int gameId) => WorldToGuildId.TryGetValue(gameId, out var ret) ? ret : -1;
-
         public void RemoveWorld(World world)
         {
             // a realm gone some other way than closing still takes its Nexus portal with it, so the

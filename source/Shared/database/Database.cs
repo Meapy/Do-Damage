@@ -223,17 +223,6 @@ namespace Shared.database
                 return false;
         }
 
-        public void AddToTreasury(int amount, ITransaction transaction = null)
-        {
-            if (transaction != null)
-            {
-                transaction.StringIncrementAsync("collectedTaxes", amount);
-                return;
-            }
-
-            _db.StringIncrement("collectedTaxes", amount, CommandFlags.FireAndForget);
-        }
-
         public void Ban(int accId, string reason = "", int liftTime = -1)
         {
             var acc = new DbAccount(_db, accId)
@@ -288,14 +277,6 @@ namespace Shared.database
         }
 
         public void CleanLegends() => DbLegend.Clean(_db);
-
-        public void CreateAndSetHashToAllGuilds()
-        {
-            var lastGuildId = (int)_db.StringGet("nextGuildId");
-
-            for (var i = 1; i <= lastGuildId; i++)
-                _db.HashSet($"guild.{i}", "guildLootBoost", 0);
-        }
 
         public DbCreateStatus CreateCharacter(DbAccount acc, ushort type, ushort skinType, out DbChar character, bool hardMode = false)
         {
@@ -377,48 +358,6 @@ namespace Shared.database
             tran.HashIncrementAsync(acc.Key, "vaultCount");
 
             return null;
-        }
-
-        public int CreateGiftChest(DbAccount acc) => (int)_db.HashIncrement(acc.Key, "giftCount");
-
-        public DbAccount CreateGuestAccount(string uuid)
-        {
-            var newAccounts = _resources.Settings.NewAccounts;
-            var acnt = new DbAccount(_db, 0)
-            {
-                UUID = uuid,
-                Name = GuestNames[(uint)uuid.GetHashCode() % GuestNames.Length],
-                Rank = 0,
-                Admin = false,
-                NameChosen = false,
-                FirstDeath = true,
-                GuildId = 0,
-                GuildRank = 0,
-                VaultCount = newAccounts.VaultCount,
-                MaxCharSlot = newAccounts.MaxCharSlot,
-                RegTime = DateTime.Now,
-                Guest = true,
-                StoredPotions = new int[8],
-                Fame = newAccounts.Fame,
-                TotalFame = newAccounts.Fame,
-                Credits = newAccounts.Credits,
-                TotalCredits = newAccounts.Credits,
-                PassResetToken = ""
-            };
-
-            // make sure guest have all classes if they are supposed to
-            var stats = new DbClassStats(acnt);
-
-            if (newAccounts.ClassesUnlocked)
-            {
-                foreach (var @class in _resources.GameData.Classes.Keys)
-                    stats.Unlock(@class);
-                stats.FlushAsync();
-            }
-            else
-                _db.KeyDelete("classStats.0");
-
-            return acnt;
         }
 
         public DbGuildCreateStatus CreateGuild(string guildName, out DbGuild guild)
@@ -652,8 +591,6 @@ namespace Shared.database
             acc.Guest = isGuest;
             acc.FlushAsync();
         }
-
-        public bool HasUUID(string uuid) => _db.HashExists("logins", uuid.ToUpperInvariant());
 
         public void IgnoreAccount(DbAccount target, DbAccount acc, bool add)
         {
@@ -934,8 +871,6 @@ namespace Shared.database
         }
 
         public DbClassStats ReadClassStats(DbAccount acc) => new DbClassStats(acc);
-
-        public DbVault ReadVault(DbAccount acc) => new DbVault(acc);
 
         public DbRegisterStatus Register(string uuid, string password, bool isGuest, out DbAccount acc)
         {
@@ -1228,30 +1163,6 @@ namespace Shared.database
             acc.FlushAsync();
 
             return true;
-        }
-
-        public void UpdateAllCurrency()
-        {
-            var lastGuildId = (int)_db.StringGet("nextGuildId");
-
-            for (var i = 1; i <= lastGuildId; i++)
-                _db.HashSet($"guild.{i}", "guildCurrency", 0);
-        }
-
-        public void UpdateAllGuildPoints()
-        {
-            var lastGuildId = (int)_db.StringGet("nextGuildId");
-
-            for (var i = 1; i <= lastGuildId; i++)
-                _db.HashSet($"guild.{i}", "guildPoints", 0);
-        }
-
-        public void UpdateAllPlayer()
-        {
-            var lastaccid = (int)_db.StringGet("nextAccId");
-
-            for (var i = 1; i <= lastaccid; i++)
-                _db.HashSet($"account.{i}", "enemyKilled", 0);
         }
 
         public Task UpdateCredit(DbAccount acc, int amount, ITransaction transaction = null, string source = "other")

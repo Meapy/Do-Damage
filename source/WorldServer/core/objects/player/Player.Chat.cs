@@ -97,22 +97,6 @@ namespace WorldServer.core.objects
             }
         }
 
-        public void SendClientText(string text) => Client.SendPacket(new Text()
-        {
-            BubbleTime = 0,
-            NumStars = -1,
-            Name = "*Client*",
-            Txt = text
-        });
-
-        public void SendClientTextFormat(string text, params object[] args) => Client.SendPacket(new Text()
-        {
-            BubbleTime = 0,
-            NumStars = -1,
-            Name = "*Client*",
-            Txt = string.Format(text, args)
-        });
-
         public void SendEnemy(string name, string text) => Client.SendPacket(new Text()
         {
             BubbleTime = 0,
@@ -121,28 +105,12 @@ namespace WorldServer.core.objects
             Txt = text
         });
 
-        public void SendEnemyFormat(string name, string text, params object[] args) => Client.SendPacket(new Text()
-        {
-            BubbleTime = 0,
-            NumStars = -1,
-            Name = $"#{name}",
-            Txt = string.Format(text, args)
-        });
-
         public void SendError(string text) => Client.SendPacket(new Text()
         {
             BubbleTime = 0,
             NumStars = -1,
             Name = "*Error*",
             Txt = text
-        });
-
-        public void SendErrorFormat(string text, params object[] args) => Client.SendPacket(new Text()
-        {
-            BubbleTime = 0,
-            NumStars = -1,
-            Name = "*Error*",
-            Txt = string.Format(text, args)
         });
 
         public void SendHelp(string text)
@@ -155,14 +123,6 @@ namespace WorldServer.core.objects
                 Txt = text
             });
         }
-
-        public void SendHelpFormat(string text, params object[] args) => Client.SendPacket(new Text()
-        {
-            BubbleTime = 0,
-            NumStars = -1,
-            Name = "*Help*",
-            Txt = string.Format(text, args)
-        });
 
         public void SendInfo(string text) => Client.SendPacket(new Text()
         {

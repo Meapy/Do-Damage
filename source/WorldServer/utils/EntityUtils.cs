@@ -460,17 +460,6 @@ namespace WorldServer.utils
             return ret;
         }
 
-        public static Entity GetNearestEntityByGroup(this Entity entity, double dist, string group)
-        {
-            // function speed might be a problem
-            var entities = entity.GetNearestEntitiesByGroup(dist, group).ToArray();
-
-            if (entities.Length <= 0)
-                return null;
-
-            return entities.Aggregate((curmin, x) => curmin == null || x.SqDistTo(entity) < curmin.SqDistTo(entity) ? x : curmin);
-        }
-
         public static Entity GetNearestEntityByName(this Entity entity, double dist, string id)
         {
             // function speed might be a problem

@@ -19,23 +19,6 @@ namespace WorldServer.core.net.handlers
 
         public static bool IsAvailable(Client client) => client.GameServer.WorldManager.Nexus.MarketEnabled;
 
-        public static bool IsEnabledOrAdminOnly(Client client)
-        {
-            var player = client.Player;
-            if (player.Client.Account.IsAdmin)
-                return true;
-
-            if (player.GameServer.Configuration.serverInfo.adminOnly)
-            {
-                if (!player.GameServer.IsWhitelisted(player.AccountId))
-                {
-                    player.SendError("This feature (as of right now) is Admin only!");
-                    return false;
-                }
-            }
-            return true;
-        }
-
         // Whether the player may take items out of this entity's slots: their own inventory, or a
         // bag or chest within a tile of them that is theirs or everyone's (as InvSwap allows).
         // Other players, enemies and bags out of reach or soulbound to someone else are not.

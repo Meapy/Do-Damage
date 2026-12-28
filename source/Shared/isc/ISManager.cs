@@ -76,35 +76,7 @@ namespace Shared.isc
             });
         }
 
-        public string AnnounceInstance(string user, string message)
-        {
-            lock(_dicLock)
-            {
-                var serverInfos = _servers.Values.Where(server => server.type == ServerType.World).ToArray();
-
-                if (serverInfos.Length == 0)
-                    return "There is no connected server to AppEngine to publish announcement.";
-
-                for (var i = 0; i < serverInfos.Length; i++)
-                    Publish(Channel.Announce, new AnnounceMsg() { User = user, Message = message }, serverInfos[i].instanceId);
-
-                return $"Announcement published to **{serverInfos.Length}** connected server{(serverInfos.Length > 1 ? "s" : "")}.";
-            }
-        }
-
         public void Dispose() => Shutdown();
-
-        public string GetAppEngineInstance()
-        {
-            lock (_dicLock)
-                return _servers.Values.SingleOrDefault(_ => _.type == ServerType.Account)?.instanceId;
-        }
-
-        public string[] GetServerGuids()
-        {
-            lock (_dicLock)
-                return _servers.Keys.ToArray();
-        }
 
         public ServerInfo GetServerInfo(string instanceId)
         {

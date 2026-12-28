@@ -58,25 +58,6 @@ namespace Shared
 
         public override bool Remove(TKey key) => dictionary.Remove(key);
 
-        // Removes the left-over weak references for entries in the dictionary
-        // whose key or value has already been reclaimed by the garbage
-        // collector. This will reduce the dictionary's Count by the number
-        // of dead key-value pairs that were eliminated.
-        public void RemoveCollectedEntries()
-        {
-            var toRemove = new List<object>();
-
-            foreach (KeyValuePair<object, TValue> pair in dictionary)
-            {
-                var weakKey = (WeakReference<TKey>)pair.Key;
-
-                if (!weakKey.IsAlive) toRemove.Add(weakKey);
-            }
-
-            if (toRemove != null)
-                foreach (object key in toRemove) dictionary.Remove(key);
-        }
-
         public override bool TryGetValue(TKey key, out TValue value)
         {
             if (dictionary.TryGetValue(key, out TValue weakValue))

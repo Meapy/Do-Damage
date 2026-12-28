@@ -3,13 +3,6 @@ using Shared.database.account;
 
 namespace Shared.database.guild
 {
-    public enum GuildCreateStatus
-    {
-        Ok,
-        InvalidName,
-        UsedName
-    }
-
     public enum GuildRank : byte
     {
         Initiate = 0,

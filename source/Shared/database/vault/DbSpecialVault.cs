@@ -40,32 +40,6 @@ namespace Shared.database.vault
             return false;
         }
 
-        public bool IsFull()
-        {
-            var count = 0;
-            for (var i = 0; i < Items.Length; i++)
-                if (Items[i] != ushort.MaxValue)
-                    count++;
-            return count >= 8;
-        }
-
-        public static bool AddItem(DbAccount acc, ushort itemType, string itemData)
-        {
-            for (var i = 0; i < 6; i++)
-            {
-                var chest = new DbSpecialVault(acc, i);
-                if (chest.IsFull())
-                    continue;
-                if (chest.IsFull() && i == 5)
-                    return false;
-
-                chest.SetItem(itemType, ItemData.CreateData(itemData));
-                chest.FlushAsync();
-                return true;
-            }
-            return false;
-        }
-
         public bool SetItem(ushort item, ItemData data)
         {
             if (Field == null || DataField == null)

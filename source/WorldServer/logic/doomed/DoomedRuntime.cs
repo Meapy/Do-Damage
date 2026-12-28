@@ -936,22 +936,6 @@ namespace WorldServer.logic.doomed
         }
     }
 
-    internal class NotState : Behavior
-    {
-        private readonly string name;
-        private readonly Behavior[] behave;
-        public NotState(string name, params Behavior[] behave) { this.name = name; this.behave = behave; }
-
-        protected override bool TickCore(TickTime time)
-        {
-            if (Host.State == name)
-                return false;
-            foreach (var i in behave)
-                i.Tick(Host, time);
-            return true;
-        }
-    }
-
     internal class SubState : Behavior
     {
         private readonly string name;
@@ -1018,31 +1002,6 @@ namespace WorldServer.logic.doomed
         protected override void BehaveCore(BehaviorCondition cond, TickTime time, string msg, Player player) => behav.Tick(Host, time);
     }
 
-    // runs the behaviour percent% of the time
-    internal class RandomDo : Behavior
-    {
-        private readonly int percent;
-        private readonly Behavior result;
-        public RandomDo(int percent, Behavior result) { this.percent = percent; this.result = result; }
-        protected override bool TickCore(TickTime time) => Rng.Next(1, 100) <= percent && result.Tick(Host, time);
-    }
-
-    internal class ConditionalState : ConditionalBehavior
-    {
-        private readonly BehaviorCondition cond;
-        private readonly string name;
-        private readonly Behavior[] behave;
-        public ConditionalState(BehaviorCondition cond, string name, params Behavior[] behave) { this.cond = cond; this.name = name; this.behave = behave; }
-        public override BehaviorCondition Condition => cond;
-
-        protected override void BehaveCore(BehaviorCondition c, TickTime time, string msg, Player player)
-        {
-            if (Host.State == name)
-                foreach (var i in behave)
-                    i.Tick(Host, time);
-        }
-    }
-
     internal class ChatEvent : ConditionalBehavior
     {
         private readonly Behavior[] behaves;
@@ -1053,7 +1012,6 @@ namespace WorldServer.logic.doomed
         public ChatEvent(params Behavior[] behaves) => this.behaves = behaves;
         public override BehaviorCondition Condition => BehaviorCondition.OnChat;
         public ChatEvent SetChats(params string[] chat) { this.chat = chat; return this; }
-        public ChatEvent FalseEvent(params Behavior[] falseBehaves) { this.falseBehaves = falseBehaves; return this; }
         public ChatEvent AdminOnly() { adminOnly = true; return this; }
 
         protected override void BehaveCore(BehaviorCondition cond, TickTime time, string msg, Player player)

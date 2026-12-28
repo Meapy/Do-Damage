@@ -6,11 +6,7 @@ namespace App
 {
     public static class ResponseHelper
     {
-        public static void InternalServerError(this HttpResponse httpResponse, string error) => Send(httpResponse, null, "<Error>Internal Server Error</Error>", 500);
-
         public static void CreateError(this HttpResponse httpResponse, string error) => Send(httpResponse, "application/xml", $"<Error>{error}</Error>", 404);
-
-        public static void CreateFatalError(this HttpResponse httpResponse, string error) => Send(httpResponse, "application/xml", $"<FatalError>{error}</FatalError>", 404);
 
         public static void CreateSuccess(this HttpResponse httpResponse) => Send(httpResponse, "text/plain", "<Success/>");
 

@@ -24,13 +24,6 @@ namespace Shared
             Array.Reverse(arr);
             return BitConverter.ToSingle(arr, 0);
         }
-        public override double ReadDouble()
-        {
-            var arr = base.ReadBytes(sizeof(double));
-            Array.Reverse(arr);
-            return BitConverter.ToDouble(arr, 0);
-        }
-
         public string ReadUTF16() => Encoding.UTF8.GetString(ReadBytes(ReadInt16()));
         public string ReadUTF32() => Encoding.UTF8.GetString(ReadBytes(ReadInt32()));
     }

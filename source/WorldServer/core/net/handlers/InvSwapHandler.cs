@@ -479,20 +479,5 @@ namespace WorldServer.core.net.handlers
 
         // a player's slots go up to the swap-out row; a container's are all below 20
         private static int SlotLimit(IContainer con) => con is Player ? InventoryConstants.SWAP_END : InventoryConstants.SWAP_FIRST;
-
-        public static void HandleUnavailableInventoryAction(Player player, Item item, int slotId, Random random, IContainer container)
-        {
-            var bag = new Container(player.GameServer, SOULBOUND_LOOT_BAG_TYPE, 60000, true)
-            {
-                BagOwners = new[] { player.AccountId },
-                BagChar = HardModeRules.BagCharFor(player)
-            };
-            bag.Inventory[0] = container.Inventory[slotId];
-            bag.Inventory.Data[0] = container.Inventory.Data[slotId];
-            bag.Move(player.X + (float)((random.NextDouble() * 2 - 1) * 0.5), player.Y + (float)((random.NextDouble() * 2 - 1) * 0.5));
-            bag.Size = 75;
-            bag.Z = player.Z;
-            player.World.EnterWorld(bag);
-        }
     }
 }

@@ -127,11 +127,5 @@ namespace WorldServer.logic
             else if (a.Parent == null) return null;
             else return _CommonParent(current.Parent, a, b);
         }
-
-        private void ResolveTransition(Dictionary<string, State> states)
-        {
-            foreach (var i in Transitions)
-                i.Resolve(states);
-        }
     }
 }

@@ -43,8 +43,6 @@ namespace WorldServer.core.objects
         public void AwaitMove(int tickId) => _move.Enqueue(tickId);
 
         public long C2STime(int clientTime) => clientTime + TimeMap;
-        public long S2CTime(int serverTime) => serverTime - TimeMap;
-
         public int GotoAckCount() => _gotoAckTimeout.Count;
 
         public void GotoAckReceived()
@@ -127,12 +125,6 @@ namespace WorldServer.core.objects
             RoundTrip = RoundTrip < 0 ? rtt : (RoundTrip * 3 + rtt) / 4;
 
             _pongTime = tickTime.TotalElapsedMs;
-        }
-
-        public void UpdateAckReceived()
-        {
-            if (!_updateAckTimeout.TryDequeue(out var ignored))
-                Client.Disconnect("One too many UpdateAcks");
         }
 
         private bool KeepAlive(TickTime time)

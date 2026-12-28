@@ -142,39 +142,6 @@ namespace WorldServer.core.miscfile
             GameServer.InterServerManager.ServerQuit += AnnounceServerQuit;
         }
 
-        public void Mob(Entity entity, string text)
-        {
-            if (string.IsNullOrWhiteSpace(text) || entity.World == null)
-                return;
-
-            var world = entity.World;
-            var name = entity.ObjectDesc.DisplayId;
-
-            Enemy enemy = null;
-
-            if (entity is Enemy)
-                enemy = entity as Enemy;
-
-            var displayenemy =
-                  enemy.IsLegendary ? $"Legendary {entity.ObjectDesc.DisplayId ?? entity.ObjectDesc.IdName}" :
-                  enemy.IsEpic ? $"Epic {entity.ObjectDesc.DisplayId ?? entity.ObjectDesc.IdName}" :
-                  enemy.IsRare ? $"Rare {entity.ObjectDesc.DisplayId ?? entity.ObjectDesc.IdName}" :
-                  entity.ObjectDesc.DisplayId ?? entity.ObjectDesc.IdName;
-
-            name = displayenemy;
-
-            world.Broadcast(new Text()
-            {
-                ObjectId = entity.Id,
-                BubbleTime = 5,
-                NumStars = -1,
-                Name = $"#{name}",
-                Txt = text
-            });
-
-            StaticLogger.Instance.Info($"[{world.IdName}({world.Id})] <{name}> {text}");
-        }
-
         public void Oryx(World world, string text)
         {
             if (string.IsNullOrWhiteSpace(text))
@@ -277,19 +244,6 @@ namespace WorldServer.core.miscfile
                 Instance = GameServer.InstanceId,
                 To = target,
                 Text = text
-            });
-
-            return true;
-        }
-
-        public bool SendInfoMarket(int accId, string itemId, int realPrice, int resultPrice, int Tax)
-        {
-            GameServer.InterServerManager.Publish(Channel.Chat, new ChatMsg()
-            {
-                Type = ChatType.Info,
-                Instance = GameServer.InstanceId,
-                To = accId,
-                Text = $"<Marketplace> {itemId} has been sold for {realPrice} (You have obtained: {resultPrice}) Fame, included {Tax}% Tax."
             });
 
             return true;
