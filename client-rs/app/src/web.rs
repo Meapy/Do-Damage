@@ -217,8 +217,9 @@ struct Keyboard {
     /// The text boxes last drawn (`textedit::boxes`), and the input's value as the game has it.
     boxes: Vec<crate::textedit::boxes::TextBox>,
     value: String,
-    /// Where a finger last tapped a text box (renderer pixels).
-    tap: Option<(f32, f32)>,
+    /// The text box a finger last tapped: its place among `boxes`, and where the finger was
+    /// (renderer pixels).
+    tap: Option<(usize, (f32, f32))>,
     /// A box was being typed in last frame (the keyboard opens once as one appears).
     typing: bool,
     typed: Vec<Typed>,
@@ -309,11 +310,12 @@ fn keyboard_listen(window: &web_sys::Window) {
         let pos = (((e.client_x() as f64 - rect.left()) * k) as f32, ((e.client_y() as f64 - rect.top()) * k) as f32);
         KEYBOARD.with(|kb| {
             let mut kb = kb.borrow_mut();
-            let Some(b) = kb.boxes.iter().find(|b| inside(b.rect, pos)).cloned() else {
+            let Some(i) = kb.boxes.iter().position(|b| inside(b.rect, pos)) else {
                 kb.tap = None;
                 return;
             };
-            kb.tap = Some(pos);
+            let b = kb.boxes[i].clone();
+            kb.tap = Some((i, pos));
             let Some(input) = kb.input.clone() else { return };
             place(&input, &b, &canvas, k);
             if input.value() != b.text {
@@ -364,11 +366,11 @@ pub fn take_typed() -> Vec<Typed> {
 
 /// The frame's text boxes (`textedit::boxes::end_frame`), with touch play on or off: the
 /// keyboard stays open over the box being typed in, or the one tapped, and closes when there's
-/// none; its text follows the box's.
-pub fn keyboard(touch: bool, boxes: Vec<crate::textedit::boxes::TextBox>) {
+/// none; its text follows the box's. Gives the box it's open over, and its place among them.
+pub fn keyboard(touch: bool, boxes: Vec<crate::textedit::boxes::TextBox>) -> Option<(usize, crate::textedit::boxes::TextBox)> {
     KEYBOARD.with(|kb| {
         let mut kb = kb.borrow_mut();
-        let Some(input) = kb.input.clone() else { return };
+        let input = kb.input.clone()?;
         let active = web_sys::window().and_then(|w| w.document()).and_then(|d| d.active_element()).is_some_and(|a| a == **input);
         let boxes = if touch { boxes } else { Vec::new() };
         let typing = boxes.iter().position(|b| b.typing);
@@ -377,8 +379,9 @@ pub fn keyboard(touch: bool, boxes: Vec<crate::textedit::boxes::TextBox>) {
         if kb.typing && typing.is_none() {
             kb.tap = None;
         }
-        let tap = kb.tap;
-        let bound = typing.or_else(|| tap.and_then(|t| boxes.iter().position(|b| inside(b.rect, t))));
+        // the box tapped, wherever the keyboard opening has moved it
+        kb.tap = kb.tap.and_then(|(i, at)| Some((crate::textedit::boxes::follow(&kb.boxes, &boxes, i, at)?, at)));
+        let bound = typing.or(kb.tap.map(|(i, _)| i));
         let was_typing = kb.typing;
         kb.typing = typing.is_some();
         kb.boxes = boxes;
@@ -387,10 +390,10 @@ pub fn keyboard(touch: bool, boxes: Vec<crate::textedit::boxes::TextBox>) {
             if active {
                 let _ = input.blur();
             }
-            return;
+            return None;
         };
         let b = kb.boxes[i].clone();
-        let Some((canvas, k)) = canvas() else { return };
+        let (canvas, k) = canvas()?;
         place(&input, &b, &canvas, k);
         if kb.value != b.text {
             input.set_value(&b.text);
@@ -401,5 +404,6 @@ pub fn keyboard(touch: bool, boxes: Vec<crate::textedit::boxes::TextBox>) {
         if !active && b.typing && !was_typing {
             take_focus(&input);
         }
-    });
+        active.then_some((i, b))
+    })
 }

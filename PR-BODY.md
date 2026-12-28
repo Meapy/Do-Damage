@@ -93,6 +93,10 @@ Release 2.7.10: the Elder Ice Tomb, the Elder Mad Lab, White Winter's extra whit
 ### Graphics
 - **No more ghost shots:** 227 of the monsters' shots in the Crucible, the Ice Tomb, Realm 2 and the Elder dungeons were drawn again, faded, up to five times behind themselves. On a big or spinning shot, like the Elder Tomb's boomerangs, that looked like a double image, and like more to dodge than there was. Each shot is now drawn once. Their wakes, sparks and glow stay, and they fly and hit as before.
 
+### Phones and tablets
+- **The keyboard stays open on Android:** tapping Name, Email or a password box to register or sign in opened the phone's keyboard and closed it again at once, so new players couldn't make an account there. Now it stays open, the form keeps its size instead of shrinking to half, and the box you're typing in scrolls into what's left of the screen.
+- **Touch controls can't be lost on a phone:** Options' Touch tab let a phone slide Touch controls down to Never, which took away the move stick, the aim, the menu and every other button, and stayed that way after a reload. Phones and tablets now only have When the screen is touched and Always, and one that was left on Never has its controls back by itself. A computer with a touchscreen can still pick Never.
+
 ### Website and wiki
 - **A loot calculator:** a new page in the wiki tells you your chance of any drop. Look up an item to see every monster that drops it, the likeliest first, and how many kills give you an even chance or 90%; or look up a boss to see everything it drops. Say how much of the damage you do and which boosts you have, and it counts them, with the events running now. Type in your kills so far to see how unlucky you've been, open 1, 10 or 100 bags or kill until it drops, and keep a wish list, or add a whole set to it, that tells you which bosses to go to. Every item's and dungeon's page links to it.
 - **A DPS calculator:** a new page in the wiki works out your damage a second: pick your class, weapon and what you're fighting. It says how long a boss would take you alone and what more Attack or Dexterity is worth, and lists every weapon your class can use, best first. Your own stats, other gear, distance and effects such as Damaging are under More options, and you can share your setup with a link.
@@ -373,6 +377,14 @@ disconnected, and no Redis data changes.
 ### Unsent chat lines
 - `ChatHistory` (`client-rs/app/src/main.rs`) keeps the line when a click closes the box or opens a whisper over it (`set_aside`); the chat key and the touch chat button open on it (`open`). An empty line, or only what a key put there (`/g `, `/tell Name `), isn't kept and doesn't replace one that is. It's gone once you leave to the character list and play again. Client only; nobody is disconnected, nothing for the owner to do.
 
+### The phone keyboard on the register form
+- What and why: Android shrinks the page as its keyboard opens (`interactive-widget=resizes-content`), which lays the form out again. The keyboard was kept open for whichever box was under the spot tapped, and with the boxes moved there was none, so the game took the focus away and the keyboard closed. It now follows the box itself (`textedit::boxes::follow`), the menus' sheet keeps the size it has with no keyboard open (`hud::page::sheet_height`), and the page scrolls to the box as the keyboard opens and as it's typed in.
+- Files: `client-rs/app/src/web.rs`, `textedit.rs`, `hud.rs`, `main.rs`. Browser client only; nobody is disconnected, nothing for the owner to do.
+
+### Touch controls set to Never on a phone
+- What and why: `TouchMode::Off` turned touch play off whatever the device, with it the phone layout, the menu button and the phone's keyboard, and it's a saved setting. `TouchMode::choices` leaves it out where the screen is mainly touched (`options::phone`: `(pointer: coarse)`), and `TouchMode::touch_on` reads one saved there as Automatic; the saved setting itself isn't rewritten until the slider is moved.
+- Files: `client-rs/app/src/options.rs`, `main.rs`. Browser client only; nobody is disconnected, nothing for the owner to do.
+
 ### The servers' private part
 - What and why: some server code is better not public, so the servers and their tests can take C# from a private repository when they're built. This one only has the hooks: `Player.Watch.cs` and `Watching.cs` (partial methods, empty without that code), called from the Move, PlayerShoot and Escape handlers, `Player.Projectiles.cs`, `Player.KeepAlive.cs`, `Player.Teleport.cs` and `Entity.Move`. `PlayerHit`'s damage is a method of its own now (`TakeShot`), and `ProjectileDesc` reads `<Harmless/>`.
 - Files: `source/Directory.Build.targets`, those above, the two controllers made partial, `.github/workflows/deploy.yml` (checks it out when set up), the staff dashboard's Watch tab (`website/admin.*`, shown only when the account server has the part) and the Discord bot's private staff channel (`DISCORD_STAFF_CHANNEL`).
@@ -381,6 +393,7 @@ disconnected, and no Redis data changes.
 
 ## Checks
 
+- The phone keyboard and the touch controls: all 249 client tests, with new ones for following a tapped box the page has moved, the menus' size with the keyboard open, and Never on a phone and on a computer. In the browser as an emulated Android phone, the page shrunk as its keyboard does: on the live 2.7.9 every box of the register form closed the keyboard within half a second; with the fix all four keep it, take text and stay in view, and so does going from one to the next. With Never saved, 2.7.9 shows the small desktop layout and the fixed build the phone's. Not tried on a real phone, and moving in a world after Never was not played.
 - Giant monsters in the Arena: all 1,154 server tests, with a new one that no monster or boss of the Arena grows by more than three quarters at any rank. Seen in the game on a test server, beside the old code with the same rounds.
 - The freeze as combined waves spawn: all 247 client tests, with a new one that the quick filters draw what the old ones did; the browser build checked to compile. On test servers, the same waves 11 to 16 twice with the old code and twice with the new: the slowest frame as they spawned went from 335 and 116 ms to 6 and 8 ms. Not timed in the browser.
 - Storage upgrades at twice the fame: all 1,123 server tests, the Key & Pet Storage's upgrade tests at the new prices among them; all 239 client tests; the account server and the wiki built and its vault page read. Not bought in the game.

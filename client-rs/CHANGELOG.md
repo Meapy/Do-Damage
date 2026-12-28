@@ -105,6 +105,10 @@ details). Add to a group's line when a change adds to it, rather than adding ano
 ### Graphics
 - **No more ghost shots:** monsters' shots in the Crucible, the Ice Tomb, Realm 2 and the Elder dungeons no longer drag faded copies of themselves behind them, which looked like a double image and like more shots than there were. Their wakes, sparks and glow stay.
 
+### Phones and tablets
+- **The keyboard stays open on Android:** tapping a box to register or sign in opened the keyboard and closed it again at once. Now it stays, the form keeps its size, and the box you're typing in scrolls into view.
+- **Touch controls can't be lost on a phone:** Touch controls in Options could be slid down to Never, which left a phone with no way to move, aim or open the menu. Phones and tablets no longer have that choice, and if you had picked it, your controls are back.
+
 ### Website and wiki
 - **A DPS calculator:** in the wiki, pick your class, weapon and what you're fighting to see your damage a second, how long a boss would take you, and which of your weapons does the most. You can share your setup with a link.
 - **A loot calculator:** in the wiki, look up any item or boss to see your chance of each drop and how many kills it takes, with your share of the damage and your boosts. Open bags to see how lucky you'd be, and keep a wish list that tells you which bosses to go to.

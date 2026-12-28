@@ -428,6 +428,13 @@ struct App {
     touch_turn_reset: bool,
     /// The screen the menus' page was last scrolled on (another starts at the top).
     page_screen: Option<screens::Screen>,
+    /// The screen's width, and the tallest it's been at that width: its height with no phone
+    /// keyboard open, as Android's shrinks the page.
+    full_size: (u32, u32),
+    /// The text box the phone's keyboard is open over (its place, the screen's height, its text)
+    /// and when (ms) that last changed: the page scrolls to it for a moment then.
+    #[cfg(target_arch = "wasm32")]
+    keyboard_over: Option<(usize, u32, String, i32)>,
     /// The longest the ability's cooldown has been since it was last ready (its pie's whole).
     ability_cd_max: i32,
     /// The renderer draws at this share of the window's pixels (phones: `render_scale`); the
@@ -2561,11 +2568,7 @@ impl App {
     /// the text it types: to the window open, the chat line, or the game.
     /// Whether touch play is on: the controls, the phone layout (Options, Touch).
     fn touch_on(&self) -> bool {
-        match self.settings.touch_mode {
-            options::TouchMode::Auto => self.touch.seen,
-            options::TouchMode::On => true,
-            options::TouchMode::Off => false,
-        }
+        self.settings.touch_mode.touch_on(self.touch.seen, options::phone())
     }
 
     /// Something is open over the world (a window, a menu, the chat box being typed in).
@@ -3395,7 +3398,8 @@ impl App {
                 && self.front.screen != screens::Screen::Replay
                 && rh as f32 / px < hud::COMPACT_BELOW
                 && rh < rw;
-            let sheet_h = if paged { (rh as f32).max(720.0 * 0.75 * px).min(rh as f32 * 1.6) } else { rh as f32 };
+            self.full_size = (rw, if self.full_size.0 == rw { self.full_size.1.max(rh) } else { rh });
+            let sheet_h = if paged { hud::page::sheet_height(rh as f32, self.full_size.1 as f32, px) } else { rh as f32 };
             let pan = if paged && !self.options_ui.open && !self.changelog.open { hud::page::sheet(sheet_h, rh as f32) } else if paged { hud::page::pan().min(sheet_h - rh as f32) } else { 0.0 };
             let page_pos = |p: (f64, f64)| (p.0, p.1 + pan as f64);
             // a saved replay file: played over whatever screen this is
@@ -5117,7 +5121,22 @@ impl App {
             hud::page::reveal(b.rect[1], b.rect[1] + b.rect[3], h as f32);
         }
         #[cfg(target_arch = "wasm32")]
-        web::keyboard(self.touch.on, boxes);
+        {
+            // a tapped box scrolls into what the keyboard leaves of the screen, as the keyboard
+            // opens and as it's typed in; between, a finger may scroll the page
+            let over = web::keyboard(self.touch.on, boxes);
+            let h = self.loaded.as_ref().map_or(0, |l| l.renderer.size().1);
+            self.keyboard_over = over.map(|(i, b)| {
+                let since = match self.keyboard_over.take() {
+                    Some((j, was_h, text, since)) if (j, was_h) == (i, h) && text == b.text => since,
+                    _ => now,
+                };
+                if now - since < 400 {
+                    hud::page::reveal(b.rect[1], b.rect[1] + b.rect[3], h as f32);
+                }
+                (i, h, b.text, since)
+            });
+        }
         #[cfg(not(target_arch = "wasm32"))]
         drop(boxes);
         let portrait = self.touch_portrait();
@@ -5678,7 +5697,7 @@ fn main() {
         show_window: None,
         #[cfg(not(target_arch = "wasm32"))]
         fullscreen_applied: None,
-        touch: touch::Touch::new(touch::page::coarse_pointer() || std::env::args().any(|a| a == "--touch")),
+        touch: touch::Touch::new(options::phone()),
         touch_controls: false,
         touch_binds: Vec::new(),
         touch_test: std::env::args().any(|a| a == "--touch"),
@@ -5686,6 +5705,9 @@ fn main() {
         touch_turn: 0.0,
         touch_turn_reset: false,
         page_screen: None,
+        full_size: (0, 0),
+        #[cfg(target_arch = "wasm32")]
+        keyboard_over: None,
         ability_cd_max: 0,
         input_k: 1.0,
     };

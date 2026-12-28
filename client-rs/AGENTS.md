@@ -71,7 +71,12 @@ fresh worktree's first release build takes about 5 minutes.
   before the page loads. Delete `ResizeObserverEntry.prototype.devicePixelContentBoxSize` too, or
   the emulated scale never reaches winit. `touchEnd` lifts the points it lists, not the rest.
   Count animation frames after each step: an exception thrown in a frame stops the game for good
-  with the picture still up, so a screenshot alone looks fine.
+  with the picture still up, so a screenshot alone looks fine. No keyboard opens there: once
+  `document.activeElement` is the page's `input`, set the metrics again about 210 pixels less tall,
+  as Android's keyboard shrinks the page, and check the input still has the focus a second later
+  (type with `Input.insertText`). Wait for `window.bskReady` and for `#loader` to go before the
+  first tap, and serve the build with the gateway: Python's `http.server` drops some of the
+  hundreds of downloads. With builds running beside it the headless page can stop drawing.
 - **Window title** is "Do Damage", never "betterSkillys" (the AIR client's). Settings and the
   saved login stay in `betterSkillys-rs` folders.
 

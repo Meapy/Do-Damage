@@ -63,6 +63,18 @@ pub mod boxes {
         boxes
     }
 
+    /// Where the box a finger tapped is among this frame's: `i` its place among the `last`
+    /// frame's, `at` where it was tapped. It's the same box while the same boxes show, wherever
+    /// they've moved to: Android's keyboard shrinks the page as it opens, which moves them out
+    /// from under the tap. With other boxes shown, the one now under the tap, if any.
+    #[cfg(any(test, target_arch = "wasm32"))]
+    pub fn follow(last: &[TextBox], now: &[TextBox], i: usize, at: (f32, f32)) -> Option<usize> {
+        if i < now.len() && last.len() == now.len() && last.iter().zip(now).all(|(a, b)| a.masked == b.masked) {
+            return Some(i);
+        }
+        now.iter().position(|b| at.0 >= b.rect[0] && at.1 >= b.rect[1] && at.0 < b.rect[0] + b.rect[2] && at.1 < b.rect[1] + b.rect[3])
+    }
+
     /// Whether a point was on a text box last frame.
     pub fn on_box(pos: (f64, f64)) -> bool {
         let (x, y) = (pos.0 as f32, pos.1 as f32);
@@ -482,6 +494,22 @@ pub mod clipboard {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn the_tapped_box_is_followed_as_the_keyboard_moves_it() {
+        let form = |y: f32, h: f32| -> Vec<boxes::TextBox> {
+            (0..4).map(|i| boxes::TextBox { rect: [10.0, y + i as f32 * h * 2.0, 100.0, h], text: String::new(), masked: i > 1, typing: false, keys: false }).collect()
+        };
+        let (before, after) = (form(100.0, 30.0), form(20.0, 12.0));
+        // the Password box, tapped, then moved from under the finger by the shrunk page
+        let at = (50.0, 235.0);
+        assert_eq!(boxes::follow(&before, &before, 2, at), Some(2));
+        assert_eq!(boxes::follow(&before, &after, 2, at), Some(2));
+        // another screen: only a box that's under the tap
+        assert_eq!(boxes::follow(&before, &after[..1], 2, at), None);
+        assert_eq!(boxes::follow(&before, &before[2..3], 2, at), Some(0));
+        assert_eq!(boxes::follow(&before, &[], 2, at), None);
+    }
 
     #[test]
     fn editing() {

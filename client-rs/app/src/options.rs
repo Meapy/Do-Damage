@@ -341,6 +341,26 @@ impl TouchMode {
     /// In the slider's order, left to right.
     const ALL: [TouchMode; 3] = [TouchMode::Off, TouchMode::Auto, TouchMode::On];
 
+    /// The ones there are to pick: a phone or tablet (`phone`) can't be played with the touch
+    /// controls off, nor Options found again to turn them back on.
+    fn choices(phone: bool) -> &'static [TouchMode] {
+        if phone { &TouchMode::ALL[1..] } else { &TouchMode::ALL }
+    }
+
+    /// Its place among them: a Never saved on a phone counts as Automatic.
+    fn place(self, phone: bool) -> usize {
+        TouchMode::choices(phone).iter().position(|&m| m == self).unwrap_or(0)
+    }
+
+    /// Whether touch play is on; `seen`: the screen was touched since a mouse last moved.
+    pub fn touch_on(self, seen: bool, phone: bool) -> bool {
+        match TouchMode::choices(phone)[self.place(phone)] {
+            TouchMode::Off => false,
+            TouchMode::Auto => seen,
+            TouchMode::On => true,
+        }
+    }
+
     fn name(self) -> &'static str {
         match self {
             TouchMode::Off => "off",
@@ -1044,11 +1064,20 @@ fn set_slider(slider: Slider, track: [f32; 4], x: f64, settings: &mut Settings) 
         Slider::ChatSize => settings.chat_size = CHAT_MIN + v * (CHAT_MAX - CHAT_MIN),
         Slider::ChatAlpha => settings.chat_alpha = v,
         Slider::Pings => settings.pings_from = PingsFrom::ALL[(f * (PingsFrom::ALL.len() - 1) as f32).round() as usize],
-        Slider::TouchMode => settings.touch_mode = TouchMode::ALL[(f * (TouchMode::ALL.len() - 1) as f32).round() as usize],
+        Slider::TouchMode => {
+            let modes = TouchMode::choices(phone());
+            settings.touch_mode = modes[(f * (modes.len() - 1) as f32).round() as usize];
+        }
         Slider::TouchSize => settings.touch_size = TOUCH_SIZE_MIN + v * (TOUCH_SIZE_MAX - TOUCH_SIZE_MIN),
         Slider::TouchAlpha => settings.touch_alpha = TOUCH_ALPHA_MIN + v * (1.0 - TOUCH_ALPHA_MIN),
         Slider::CrosshairSize => settings.crosshair_look.size = crosshair::SIZE_MIN + v * (crosshair::SIZE_MAX - crosshair::SIZE_MIN),
     }
+}
+
+/// A phone or tablet, its screen mainly touched (or a --touch test).
+pub fn phone() -> bool {
+    static PHONE: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
+    *PHONE.get_or_init(|| crate::touch::page::coarse_pointer() || std::env::args().any(|a| a == "--touch"))
 }
 
 /// Whether Options shows the Touch tab: in the browser, or a --touch test.
@@ -1474,12 +1503,13 @@ impl OptionsUi {
                         ]
                     }
                     Tab::Touch => {
-                        let i = TouchMode::ALL.iter().position(|&m| m == settings.touch_mode).unwrap_or(1);
-                        let mv = i as f32 / (TouchMode::ALL.len() - 1) as f32;
+                        let modes = TouchMode::choices(phone());
+                        let i = settings.touch_mode.place(phone());
+                        let mv = i as f32 / (modes.len() - 1) as f32;
                         let sv = (settings.touch_size - TOUCH_SIZE_MIN) / (TOUCH_SIZE_MAX - TOUCH_SIZE_MIN);
                         let av = (settings.touch_alpha - TOUCH_ALPHA_MIN) / (1.0 - TOUCH_ALPHA_MIN);
                         vec![
-                            (Slider::TouchMode, tr("Touch controls"), mv, settings.touch_mode.label().to_owned()),
+                            (Slider::TouchMode, tr("Touch controls"), mv, modes[i].label().to_owned()),
                             (Slider::TouchSize, tr("Button size"), sv, pct(settings.touch_size)),
                             (Slider::TouchAlpha, tr("Button opacity"), av, pct(settings.touch_alpha)),
                         ]
@@ -1782,6 +1812,21 @@ impl OptionsUi {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_phone_keeps_its_touch_controls() {
+        // a laptop with a touchscreen may turn them off
+        assert!(!TouchMode::Off.touch_on(true, false));
+        assert_eq!(TouchMode::choices(false)[0], TouchMode::Off);
+        // a phone can't, and one that had is played by touch again
+        assert!(!TouchMode::choices(true).contains(&TouchMode::Off));
+        assert!(TouchMode::Off.touch_on(true, true));
+        assert_eq!(TouchMode::Off.place(true), TouchMode::Auto.place(true));
+        for phone in [false, true] {
+            assert!(TouchMode::Auto.touch_on(true, phone) && !TouchMode::Auto.touch_on(false, phone));
+            assert!(TouchMode::On.touch_on(false, phone));
+        }
+    }
 
     #[test]
     fn sliders_drag() {

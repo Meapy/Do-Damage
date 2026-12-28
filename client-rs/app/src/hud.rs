@@ -156,6 +156,14 @@ pub mod page {
         (s, r)
     }
 
+    /// How tall the menus' sheet is on a touched screen `h` pixels tall (`px` to a CSS pixel),
+    /// `full_h` with no keyboard open: tall enough that text reads at about 10 CSS pixels, and
+    /// the same size with Android's keyboard open, which leaves less of the screen.
+    pub fn sheet_height(h: f32, full_h: f32, px: f32) -> f32 {
+        let want = if full_h / px < super::COMPACT_BELOW { (720.0 * 0.75 * px).min(full_h * 1.6) } else { full_h };
+        want.max(h)
+    }
+
     /// A whole screen laid out `sheet_h` tall on a screen `h` tall (the menus on a phone): it
     /// scrolls as a window taller than the screen does. Gives how far it's scrolled.
     pub fn sheet(sheet_h: f32, h: f32) -> f32 {
@@ -5914,6 +5922,11 @@ mod tests {
     #[test]
     fn a_window_on_a_phone_reads_and_scrolls() {
         // fitted as ever without a reading size
+        // the menus' sheet: a phone's, the same with its keyboard open; a tablet's likewise
+        assert_eq!(page::sheet_height(780.0, 780.0, 2.0), 1080.0);
+        assert_eq!(page::sheet_height(360.0, 780.0, 2.0), 1080.0);
+        assert_eq!(page::sheet_height(800.0, 1600.0, 2.0), 1600.0);
+        assert_eq!(page::sheet_height(600.0, 600.0, 2.0), 960.0);
         page::begin(0.0);
         let (s, r) = page::fit(1688.0, 780.0, 960.0, 640.0, 1.0);
         assert_eq!((s, r[1]), (1.0, 70.0));
