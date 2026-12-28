@@ -16,7 +16,7 @@
 /wiki/gear.html /wiki/equipment.html
 /wiki/imprints.html /wiki/crafting.html#the-enchanter
 /wiki/items.html /wiki/vault.html
-/wiki/loot-simulation.html /wiki/dungeons.html
+/wiki/loot-simulation.html /wiki/loot-calculator.html
 /wiki/necromantic-relic.html /wiki/endgame.html#raising-an-elder-boss
 /wiki/progression.html /wiki/how-to-play.html
 /wiki/realm-2.html /wiki/endgame.html#realm-2

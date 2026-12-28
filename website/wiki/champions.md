@@ -26,7 +26,7 @@ reward for as long as you keep it.
 | **Guild Living and Dead** | A guild's fame | +2% loot for every member | +1% | +0.5% |
 | **Hard Mode Week** | Fame earned this week on a [Hard Mode](hard-mode.html) character | 100 gold | 75 gold | 50 to 10 gold |
 
-The loot boosts from the boards add up to at most +4%. The weekly boards start again every Monday
+The loot boosts from the boards add up to at most +4%, which the [loot calculator](loot-calculator.html) can count. The weekly boards start again every Monday
 at midnight UTC. Hard Mode Week's gold is paid once, when the week ends, and a character that dies
 keeps its place.
 

@@ -354,18 +354,25 @@ namespace WorldServer.logic.loot
         // Every item a seasonal drop names, in season or not (the forge never makes them)
         public static readonly HashSet<string> Items = new HashSet<string>();
 
+        // its season (TimeOfYear.InSeason) and its drops, in season or not (Tests/LootTablesTests.cs
+        // writes them for the wiki's loot calculator)
+        public readonly string Season;
+        public readonly IReadOnlyList<LootDef> Drops;
+
         public SeasonalThreshold(string season, double threshold, params MobDrops[] children)
         {
-            var named = new List<LootDef>();
+            var drops = new List<LootDef>();
             foreach (var i in children)
-                i.Populate(named);
-            Items.UnionWith(named.Where(d => d.Item != null).Select(d => d.Item));
+                i.Populate(drops, new LootDef(null, -1, threshold));
+            Items.UnionWith(drops.Where(d => d.Item != null).Select(d => d.Item));
+            Season = season;
+            Drops = drops;
 
-            if(!TimeOfYear.InSeason(season)) 
+            if (!TimeOfYear.InSeason(season))
                 return;
 
-            foreach (var i in children)
-                i.Populate(LootDefs, new LootDef(null, -1, threshold));
+            foreach (var drop in drops)
+                LootDefs.Add(drop);
         }
     }
 }

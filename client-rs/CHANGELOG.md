@@ -84,6 +84,7 @@ details). Add to a group's line when a change adds to it, rather than adding ano
 
 ### Website and wiki
 - **A DPS calculator:** in the wiki, pick your class, weapon and what you're fighting to see your damage a second, how long a boss would take you, and which of your weapons does the most. You can share your setup with a link.
+- **A loot calculator:** in the wiki, look up any item or boss to see your chance of each drop and how many kills it takes, with your share of the damage and your boosts. Open bags to see how lucky you'd be, and keep a wish list that tells you which bosses to go to.
 - **Class pages are back:** every class has its own wiki page with its stats, its ability and damage a second (DPS) tier by tier, and the special gear it can use. The Classes page compares every class's DPS.
 - **Old wiki links work again:** links and bookmarks from before the wiki was remade now go to the right page. The home page also says you can play on a phone.
 

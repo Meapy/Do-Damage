@@ -403,6 +403,20 @@ class Data:
             self._templates = dict(re.findall(r'public static MobDrops\[\] (\w+)\(\)(.*?)\];', text, re.S))
         return self._templates
 
+    def loot_left(self, monster):
+        """What a boss leaves its loot in, with loot tables of their own: the chest or balloon it turns
+        into or spawns, and its chest spawners (chest_spawners)."""
+        out = []
+        for block in self.inits.get(monster, []):
+            # N("x") in a shared builder is "Elder x" in the Elder version, where there is one
+            for m in re.finditer(r'(?:TransformOnDeath|Spawn|TossObject)\(\s*(N\()?"([^"]*(?:Loot|Chest|Balloon|Treasure|Coffin)[^"]*)"', block):
+                target = m.group(2)
+                if m.group(1) and monster.startswith("Elder ") and "Elder " + target in self.inits:
+                    target = "Elder " + target
+                if self.objects.get(target, {}).get("class") != "Portal":
+                    out.append(target)
+        return out + self.chest_spawners().get(monster, [])
+
     def drops(self, monster, _seen=None):
         """[(kind, id, chance)] a monster drops: kind is 'portal', 'item' or 'tier'. Loot a boss
         leaves in a chest or balloon it turns into or spawns counts as the boss's."""
@@ -415,17 +429,9 @@ class Data:
                 own = [x for x in self.drops(b["boss"]) if x[0] != "portal" and x[1] != res["relic"]]
                 return own + [("item", i, c) for i, c in b["loot"]]
         out = []
-        for block in self.inits.get(monster, []):
-            # N("x") in a shared builder is "Elder x" in the Elder version, where there is one
-            for m in re.finditer(r'(?:TransformOnDeath|Spawn|TossObject)\(\s*(N\()?"([^"]*(?:Loot|Chest|Balloon|Treasure|Coffin)[^"]*)"', block):
-                target = m.group(2)
-                if m.group(1) and monster.startswith("Elder ") and "Elder " + target in self.inits:
-                    target = "Elder " + target
-                if target not in seen and self.objects.get(target, {}).get("class") != "Portal":
-                    out.extend(x for x in self.drops(target, seen) if x[0] != "portal")
-        for spawner in self.chest_spawners().get(monster, []):
-            if spawner not in seen:
-                out.extend(x for x in self.drops(spawner, seen) if x[0] != "portal")
+        for holder in self.loot_left(monster):
+            if holder not in seen:
+                out.extend(x for x in self.drops(holder, seen) if x[0] != "portal")
         for block in self.inits.get(monster, []):
             elder = monster.startswith("Elder ")
             for m in re.finditer(r'DropPortalOnDeath\(\s*(?:target:\s*)?(?:elder\s*\?\s*"([^"]+)"\s*:\s*)?"([^"]+)"\s*(?:,\s*(?:probability:\s*)?([^,)]+))?', block):

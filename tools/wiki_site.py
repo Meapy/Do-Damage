@@ -16,6 +16,7 @@
   tiered first, then the untiered ones, each opening to its numbers and where it comes from
   (wiki_gear.Gear).
 - The DPS calculator (dps-calculator.md): its form, tables and dps-data.js are tools/wiki_dps.py's.
+- The loot calculator (loot-calculator.md): its form, tables and loot-data.js are tools/wiki_loot.py's.
 - Sprites are cut from the client's sheets (client/src) by CSS: the sheets are copied to
   wiki/sheets/ and wiki/sprites.css names them; each sprite is drawn at a whole multiple of its
   pixels, so it stays sharp.
@@ -36,6 +37,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build_wiki as bw  # noqa: E402
 import wiki_data as wd  # noqa: E402
 import wiki_dps  # noqa: E402
+import wiki_loot  # noqa: E402
 import wiki_gear  # noqa: E402
 import wiki_behave as wb  # noqa: E402
 
@@ -120,6 +122,7 @@ HOME_TILES = [("getting-started", "New here?", "Make a character, get free gear 
               ("enemies", "Enemies", "What lives in the realm, land by land, and its events."),
               ("equipment", "Equipment", "Every weapon, ability, armor and ring you can find."),
               ("dps-calculator", "DPS calculator", "Your damage a second with any class, weapon and target."),
+              ("loot-calculator", "Loot calculator", "Your chance of any drop, and how many kills it takes."),
               ("endgame", "Endgame", "The Godlands, realm events, the Oryx chain and raising Elder bosses."),
               ("nexus", "The Nexus", "Crafting, the Marketplace, quests, the Arena, pets, guilds and the rest.")]
 
@@ -228,6 +231,7 @@ class Wiki:
                     self.item_href[it["id"]] = "equipment/%s#%s" % (self.kind_file(slot), it["anchor"])
         self.index = []
         self.dps = wiki_dps.Calculator(self)
+        self.loot = wiki_loot.Calculator(self)
 
     # --- monsters -----------------------------------------------------------------------------
     def mon(self, m):
@@ -398,6 +402,9 @@ class Wiki:
             more.append('<p class="desc">%s</p>' % esc(it["desc"].strip()))
         if src:
             more.append('<dl>%s</dl>' % "".join("<div><dt>%s</dt><dd>%s</dd></div>" % r for r in src))
+        calc = self.loot.link("item", it["id"])
+        if calc:
+            more.append('<p><a href="../%s">Your odds, and how many kills it takes</a></p>' % esc(calc))
         search = " ".join([it["name"], tag, re.sub(r"<[^>]+>", " ", " ".join(v for _, v in src))]).lower()
         return ('<details class="eq" id="%s" data-search="%s" style="--edge:%s"><summary>%s<span class="eq-name">%s</span>'
                 '<span class="eq-tag">%s</span><span class="eq-nums">%s</span><span class="eq-from">%s</span></summary>'
@@ -722,8 +729,9 @@ class Wiki:
                 name = esc(name)
             loot.append('<p class="next-portal">Leaves a portal to %s%s.</p>' % (name, " (%s)" % bw.pct(c) if c and c < 1 else ""))
         if loot:
-            parts.append('<h2 id="loot">Loot</h2><p class="muted">What %s drops. The chances are for each player who did enough damage.</p>%s'
-                         % (esc(info["name"]), "".join(loot)))
+            calc = self.loot.link("from", boss)
+            parts.append('<h2 id="loot">Loot</h2><p class="muted">What %s drops. The chances are for each player who did enough damage%s</p>%s'
+                         % (esc(info["name"]), ', before boosts: <a href="%s%s">work out your own</a>.' % (up, esc(calc)) if calc else ".", "".join(loot)))
         # the regular and Elder versions
         twin = ("Elder " + x["id"]) if ("Elder " + x["id"]) in by_id else x["id"][len("Elder "):] if x["id"].startswith("Elder ") else None
         if twin and twin in by_id:
@@ -761,7 +769,7 @@ class Wiki:
         art = {"getting-started": ("player", "Wizard"), "how-to-play": ("item", "Potion of Attack"),
                "dungeons": ("mon", "Dreadstump the Pirate King"), "bosses": ("mon", "Oryx the Mad God 1"),
                "enemies": ("mon", "Medusa"), "equipment": ("item", self.best(1)["id"] if self.best(1) else ""),
-               "dps-calculator": ("item", "Dirk of Cronus"),
+               "dps-calculator": ("item", "Dirk of Cronus"), "loot-calculator": ("item", "Loot Bag 6"),
                "nexus": ("npc", "Divine Forge"), "endgame": ("mon", "Oryx the Ascended God")}
         tiles = []
         for slug, title, why in HOME_TILES:
@@ -1146,7 +1154,10 @@ class Wiki:
            "bosses": gen_bosses, "realm": gen_realm, "events": gen_events, "camps": gen_camps, "guardians": gen_guardians, "lairs": gen_lairs, "equipment": gen_equipment,
            "empowered-items": gen_empowered_items,
            "dps-calculator": lambda self, used: self.dps.form(used), "dps-weapons": lambda self, used: self.dps.weapons_table(used),
-           "dps-best": lambda self, used: self.dps.best(used), "dps-example": lambda self, used: self.dps.example(used)}
+           "dps-best": lambda self, used: self.dps.best(used), "dps-example": lambda self, used: self.dps.example(used),
+           "loot-calculator": lambda self, used: self.loot.form(used), "loot-bags": lambda self, used: self.loot.bags(used),
+           "loot-wishes": lambda self, used: self.loot.wishes(used), "loot-bosses": lambda self, used: self.loot.bosses(used),
+           "loot-example": lambda self, used: self.loot.example(used)}
 
     def generate(self, name, used):
         if name in self.GEN:
@@ -1350,13 +1361,16 @@ def build(out_root, values=None):
         w.index.extend(p["entries"])
 
     calc = w.dps.data()  # first: its weapons' sprites go in sprites.css too
+    drops = w.loot.data()
     css = w.sp.write(out) + w.equip.write_assets(out)
     data = json.dumps(w.index, ensure_ascii=False, separators=(",", ":"))
-    stamp = hashlib.sha1((data + css + calc).encode("utf-8")).hexdigest()[:10]
+    stamp = hashlib.sha1((data + css + calc + drops).encode("utf-8")).hexdigest()[:10]
     with open(os.path.join(out, "search-index.js"), "w", encoding="utf-8", newline="\n") as f:
         f.write("// The wiki's search index, written by tools/wiki_site.py\nwindow.WIKI_INDEX = %s;\n" % data)
     with open(os.path.join(out, "dps-data.js"), "w", encoding="utf-8", newline="\n") as f:
         f.write(calc)
+    with open(os.path.join(out, "loot-data.js"), "w", encoding="utf-8", newline="\n") as f:
+        f.write(drops)
     for url, page in written:
         with open(os.path.join(out, url.replace("/", os.sep)), "w", encoding="utf-8", newline="\n") as f:
             f.write(page.replace("@INDEX@", stamp))

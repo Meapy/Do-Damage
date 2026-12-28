@@ -138,6 +138,10 @@ dotnet test source\Tests                                                        
   stand east of the line or use `--size 1920x1200`. Its banners (`DuatBanner`) show for 3 s, the
   title card 5 s, and scripted runs drift by a second or two: time a `--shot` for one from the
   chat lines in an earlier run's log (the title comes with his first show-of-force line).
+- **Changed what drops?** `LootTablesTests` fails until `tools/loot_tables.json`, which the wiki's
+  loot calculator reads, is written again: `BSK_WRITE_LOOT=1 dotnet test source/Tests --filter
+  LootTables`, and commit it. After a change to the rules of `Loot.Handle`, change
+  `website/wiki/loot.js` too and compare them: `tools/check_loot.js` says how at its top.
 - **Random layouts:** `IceTombTests` with `BSK_LAYOUT_DUMP=<folder>` writes six Ice Tomb layouts
   as JSON; `python tools/ice_tomb/draw_layout.py <out.png> <folder>/seed0.json` draws one with the
   real tiles, quicker than walking them in game. The generator counts any wall-class object as
