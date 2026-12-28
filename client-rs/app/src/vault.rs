@@ -243,7 +243,7 @@ impl Vault {
 
     fn matches(&self, data: &bsk_data::GameData, item: i32) -> bool {
         let q = self.query.trim().to_lowercase();
-        q.is_empty() || data.objects.get(&(item as u16)).is_some_and(|d| d.display_id.to_lowercase().contains(&q))
+        q.is_empty() || data.objects.get(&(item as u16)).is_some_and(|d| d.called(&q))
     }
 
     /// The chests with an item matching the search (all of them with none).

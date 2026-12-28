@@ -287,7 +287,7 @@ pub fn explain(e: &str) -> String {
         "this account is linked to discord already" => tr("This account is linked to Discord already."),
         "this account isn't linked to discord" => tr("This account isn't linked to Discord."),
         "" => tr("Something went wrong. Try again."),
-        _ => return e.trim().to_owned(),
+        _ => return crate::content::said(e.trim()),
     };
     text.to_owned()
 }

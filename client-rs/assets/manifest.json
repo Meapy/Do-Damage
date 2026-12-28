@@ -5205,6 +5205,24 @@
    }
   ]
  },
+ "texts": {
+  "de": "lang/de.json",
+  "es": "lang/es.json",
+  "fr": "lang/fr.json",
+  "id": "lang/id.json",
+  "it": "lang/it.json",
+  "ja": "lang/ja.json",
+  "ko": "lang/ko.json",
+  "nl": "lang/nl.json",
+  "pl": "lang/pl.json",
+  "pt": "lang/pt.json",
+  "ru": "lang/ru.json",
+  "tr": "lang/tr.json",
+  "uk": "lang/uk.json",
+  "vi": "lang/vi.json",
+  "zh-tw": "lang/zh-tw.json",
+  "zh": "lang/zh.json"
+ },
  "screens": {
   "title": "kabam/rotmg/ui/view/ProjectOryx1.png"
  },

@@ -230,6 +230,7 @@ pub enum Toggle {
     OthersDamage,
     Linger,
     DungeonGuide,
+    EnglishNames,
     Adventurers,
     AimStick,
     AimAssist,
@@ -478,6 +479,8 @@ pub struct Settings {
     /// A Gilded Realm Pass shows the shortest way to a dungeon's boss as a trail of arrows
     /// (guide.rs); off, the server isn't asked for it.
     pub dungeon_guide: bool,
+    /// Items, monsters and places keep their English names whatever the language.
+    pub english_names: bool,
     /// The Lantern Company, the NPC adventurers of the Nexus and Realm 2 (a new player's guide
     /// shows either way).
     pub adventurers: bool,
@@ -580,6 +583,7 @@ impl Default for Settings {
             auto_realm: false,
             linger: true,
             dungeon_guide: true,
+            english_names: false,
             adventurers: true,
             crosshair: true,
             crosshair_look: Look::default(),
@@ -686,6 +690,7 @@ impl Settings {
             Toggle::AutoRealm => &mut self.auto_realm,
             Toggle::Linger => &mut self.linger,
             Toggle::DungeonGuide => &mut self.dungeon_guide,
+            Toggle::EnglishNames => &mut self.english_names,
             Toggle::Adventurers => &mut self.adventurers,
             Toggle::OthersDamage => &mut self.others_damage,
             Toggle::AimStick => &mut self.aim_stick,
@@ -734,6 +739,7 @@ impl Settings {
         flag("autoUseRealmMaterials", self.auto_realm);
         flag("lingerAtGrave", self.linger);
         flag("dungeonGuide", self.dungeon_guide);
+        flag("englishNames", self.english_names);
         flag("npcAdventurers", self.adventurers);
         flag("othersDamageNumbers", self.others_damage);
         flag("touchAimStick", self.aim_stick);
@@ -836,6 +842,7 @@ impl Settings {
                 "autoUseRealmMaterials" => s.auto_realm = on,
                 "lingerAtGrave" => s.linger = on,
                 "dungeonGuide" => s.dungeon_guide = on,
+                "englishNames" => s.english_names = on,
                 "npcAdventurers" => s.adventurers = on,
                 "pingsFrom" => s.pings_from = PingsFrom::from_name(value).unwrap_or_default(),
                 "touchControls" => s.touch_mode = TouchMode::from_name(value).unwrap_or_default(),
@@ -877,6 +884,7 @@ impl Settings {
         let s = crate::login::store::load("settings").map_or_else(Settings::default, |t| Settings::from_text(&t));
         s.note_keys();
         crate::i18n::apply(Some(&s.language).filter(|l| !l.is_empty()).map(|l| l.as_str()));
+        crate::content::set_english_names(s.english_names);
         s
     }
 
@@ -884,6 +892,7 @@ impl Settings {
         crate::login::store::save("settings", Some(&self.to_text()));
         self.note_keys();
         crate::i18n::apply(Some(&self.language).filter(|l| !l.is_empty()).map(|l| l.as_str()));
+        crate::content::set_english_names(self.english_names);
     }
 
     /// In the browser, the keys the controls use stay the game's (web.rs).
@@ -1250,7 +1259,10 @@ impl OptionsUi {
                     }
                     // The player's own drawing stays.
                     Tab::Crosshair => settings.crosshair_look = Look { custom: settings.crosshair_look.custom, ..d.crosshair_look },
-                    Tab::Language => settings.language.clear(),
+                    Tab::Language => {
+                        settings.language.clear();
+                        settings.english_names = false;
+                    }
                 }
                 return true;
             }
@@ -1419,6 +1431,10 @@ impl OptionsUi {
                         ui.label(&aside, row[0] + row[2] - 14.0 * s - aw, row[1] + (row[3] - a * 1.22) / 2.0, a, false, color::TEXT_MUTED);
                     }
                     self.hits.push((Hit::Language(lang), row));
+                }
+                if i18n::index() != 0 {
+                    let y = body[1] + per_col as f32 * 46.0 * s + 2.0 * s;
+                    self.switches(ui, [body[0], y, body[2]], s, 1, &[(Toggle::EnglishNames, mark("Keep the English names of items, monsters and places"))], settings, mouse);
                 }
             }
             Tab::Crosshair => self.draw_crosshair_tab(ui, lay, body, s, settings, mouse),

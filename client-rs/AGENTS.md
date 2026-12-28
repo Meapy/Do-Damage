@@ -108,9 +108,27 @@ used. For text players see:
   must count in `boxes::takes_keys`. In a desktop browser winit has no input methods yet.
 - German and Russian run a third longer: `Ui::label_fit` and `button` shrink a line to fit; check
   new windows with `--lang de` and `--lang ru` in a `--shot`, and wrapped text with `--lang ja`.
-- Not translated: what the server sends (chat, item and monster names, NPC speech, quest titles,
-  board names), player names and the logs. A server name the client shows as its own label is
-  looked up in a `server::` list (as `community::SERVER_NAMES`), else shown as sent.
+- **The game's data and what the servers send** (`app/src/content.rs`): item, monster and place
+  names, descriptions, quests, speech, messages. The servers and the XML stay English; tables of
+  their own, `client/src/lang/<code>.json` (`names` and `lines`, English to the language's own; the
+  manifest's `texts`), are loaded for the language in use.
+  - Names: `GameData::rename` puts them in every `display_id`, so draw that. `desc.english` is the
+    name as the data has it: compare with that or `desc.id`, never `display_id`, and search with
+    `desc.called(query)`. A name from an object's stats goes through `content::object_name`.
+  - Text in the XML: `content::line`. Messages: a new field players read goes into
+    `content::localise`; code that acts on a server's wording must read it before (as `Game` does
+    with `Text`, which is left to `add_chat`). Players' own chat is never translated.
+  - New content or server lines: `python tools/lang_content.py --missing` lists what the tables
+    lack (shown in English until then); add it to all 16 in the same commit, using the names as
+    the table has them, and `--prune` what the game no longer has. A line filled in by the server is
+    kept with numbered holes ("{0} has joined the guild!"), found again by its pattern, so write
+    server lines as one whole interpolated string, not joined pieces (a choice in a hole, `(n == 1 ?
+    "item waits" : "items wait")`, becomes a line for each answer; what can't be read out of the code
+    goes in the tool's `JOINED`). To find what a screen still shows in English, play it with
+    `RUST_LOG=debug` and look for "not translated" in the log. Then run `tools/build_fonts.py` and
+    `tools/gen_rs_manifest.py` (a new language) and the client's `content` tests (holes, fonts).
+- Not translated: player names, the What's New window and the logs. A goal's tier and Overdrive
+  names are the client's own (`community::SERVER_NAMES`).
 
 ## Gateway (browser play)
 
@@ -143,7 +161,9 @@ python tools\testclient\iso_stack.py --slot 1 stop
   chat line says which). `/god` heals after each hit but doesn't stop one burst from killing: don't stand
   on a boss that fires rings (`/empower`, then `/tppos` a few tiles away).
 - `iso_stack.py start` makes Tester (account 1) an admin, so `/dungeon`, `/tq`, `/empower` work;
-  with no account 1 in the data (a fresh stack) it says so. Start a client only once the world
+  with no account 1 in the data (a fresh stack, or `--main-data` from a worktree) it says so: use
+  `--data-from <main checkout>/source/Redis/data`, which only counts while `build/iso<N>/redis` has no
+  `appendonly.aof` of its own. Start a client only once the world
   server takes players: port 2052 (plus the slot) listens and its log (`build/iso<N>/ws/ws.out`)
   has `NexusGuide.OpenDungeon` (`RealmManager.Restore` or `opened again` don't always show).
   Before that the account server lists no world servers and the client stops at the server list,

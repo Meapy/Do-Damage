@@ -563,6 +563,8 @@ def main():
         "fonts": {"regular": "com/company/ui/fonts/MyriadPro.otf", "bold": "com/company/ui/fonts/MyriadProBold.otf",
                   "others": [{"name": n, "regular": f"com/company/ui/fonts/noto/{f}-Regular.{x}",
                               "bold": f"com/company/ui/fonts/noto/{f}-Bold.{x}"} for n, f, x in OTHER_FONTS]},
+        # The game's names, descriptions and server lines in other languages (tools/lang_content.py).
+        "texts": {os.path.basename(p)[:-5]: "lang/" + os.path.basename(p) for p in sorted(glob.glob(os.path.join(SRC, "lang", "*.json")))},
         # The title screen's background (TitleView's NewHomeScreen).
         "screens": {"title": "kabam/rotmg/ui/view/ProjectOryx1.png"},
         # Emotes: words in chat and speech balloons drawn as pictures.

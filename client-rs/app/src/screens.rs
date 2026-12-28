@@ -1155,7 +1155,7 @@ impl Front {
 
     /// "Back" to the main menu, top left of the sign-in and register screens.
     fn back_home(&mut self, ui: &mut Ui, s: f32, mouse: (f64, f64)) {
-        self.button(ui, Target::ToHome, [16.0 * s, 16.0 * s, 110.0 * s, 38.0 * s], "\u{2039} Back", Kind::Secondary, s, mouse);
+        self.button(ui, Target::ToHome, [16.0 * s, 16.0 * s, 110.0 * s, 38.0 * s], &format!("\u{2039} {}", tr("Back")), Kind::Secondary, s, mouse);
     }
 
     fn draw_login(&mut self, ui: &mut Ui, w: f32, h: f32, s: f32, mouse: (f64, f64), now: i32) {

@@ -113,8 +113,11 @@ def cut(job):
     options.drop_tables += ["GSUB", "GPOS", "GDEF", "BASE", "VORG", "vhea", "vmtx", "DSIG", "STAT"]
     font = subset.load_font(os.path.join(src, name), options)
     cutter = subset.Subsetter(options)
-    with open(os.path.join(ROOT, "client-rs", "app", "lang", LANG[script] + ".json"), encoding="utf-8") as f:
+    code = LANG[script] + ".json"
+    with open(os.path.join(ROOT, "client-rs", "app", "lang", code), encoding="utf-8") as f:
         said = {ord(c) for line in json.load(f).values() for c in line}
+    with open(os.path.join(ROOT, "client", "src", "lang", code), encoding="utf-8") as f:
+        said |= {ord(c) for part in json.load(f).values() for line in part.values() for c in line}
     cutter.populate(unicodes=CHARS[script] | said)
     cutter.subset(font)
     out = os.path.join(OUT, name)

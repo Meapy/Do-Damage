@@ -267,7 +267,7 @@ impl Forge {
             .data
             .objects
             .get(&line.forged)
-            .map(|d| realm::forms(&d.xml).into_iter().map(|(a, b, c)| (a.to_owned(), b.to_owned(), c.to_owned())).collect())
+            .map(|d| realm::forms(&d.xml).into_iter().map(|(a, b, c)| (crate::content::line(a).to_owned(), crate::content::line(b).to_owned(), crate::content::line(c).to_owned())).collect())
             .unwrap_or_default();
         let carried = self.carried_forged(&line);
         let card_w = (inner_w - 10.0 * s) / 2.0;

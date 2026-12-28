@@ -95,10 +95,14 @@ impl View {
         View { want: board.map(str::to_owned), ..View::default() }
     }
 
-    pub fn set(&mut self, data: Champions, now: i32) {
+    pub fn set(&mut self, mut data: Champions, now: i32) {
         if let Some(i) = self.want.as_deref().and_then(|w| data.boards.iter().position(|b| b.id.eq_ignore_ascii_case(w) || b.name.eq_ignore_ascii_case(w))) {
             self.tab = i;
             self.want = None;
+        }
+        for b in &mut data.boards {
+            b.name = crate::content::said(&b.name);
+            b.description = crate::content::said(&b.description);
         }
         self.tab = self.tab.min(data.boards.len().saturating_sub(1));
         (self.data, self.error, self.received) = (Some(data), None, now);

@@ -140,7 +140,7 @@ impl Picture {
                 let (name, object_type) = world
                     .objects
                     .get(&d.object_id)
-                    .map(|o| (o.name().map(str::to_owned).or_else(|| data.objects.get(&o.object_type).map(|d| d.display_id.clone())).unwrap_or_default(), o.object_type))
+                    .map(|o| (o.name().map(crate::content::object_name).or_else(|| data.objects.get(&o.object_type).map(|d| d.display_id.clone())).unwrap_or_default(), o.object_type))
                     .unwrap_or_default();
                 let hitters = crate::game::full_hitters(d);
                 let mine_assist = d.mine_assist.unwrap_or(0);
@@ -384,7 +384,10 @@ impl Glass {
             ServerMessage::SpectateFeed(f) => {
                 let Some(p) = self.picture.as_mut().filter(|p| p.serial == f.serial) else { return };
                 match ServerMessage::decode(f.kind, &f.body.0) {
-                    Ok(inner) => p.apply(&inner, now, data),
+                    Ok(mut inner) => {
+                        crate::content::localise(&mut inner);
+                        p.apply(&inner, now, data)
+                    }
                     Err(e) => log::warn!("scrying glass: message {} didn't read: {e}", f.kind),
                 }
             }
@@ -526,7 +529,7 @@ impl Glass {
         if let Some(p) = &self.picture {
             let size = (h * 0.09).clamp(9.0, 13.0).round();
             let mut ui = Ui { renderer: r, sprites, data, redrawer: rd, fonts, text };
-            let line = format!("{} · {}", p.name, p.world_name);
+            let line = format!("{} · {}", p.name, crate::content::object_name(&p.world_name));
             let lw = ui.measure(&line, size, true).min(screen[2] - 8.0 * px);
             let (lx, ly) = (screen[0] + (screen[2] - lw) / 2.0, screen[1] + screen[3] - size * 1.35 - px);
             ui.rect(lx - 3.0 * px, ly - px, lw + 6.0 * px, size * 1.3 + 2.0 * px, 0x000000, 0.55);
@@ -676,7 +679,7 @@ impl Glass {
             }
             ui.label(&p.name, x, (mid - ui.digit_middle(ns, true)).round(), ns, true, color::TEXT);
             x += ui.measure(&p.name, ns, true) + 10.0 * s;
-            let world = tf!("in {world}", world = p.world_name);
+            let world = tf!("in {world}", world = crate::content::object_name(&p.world_name));
             ui.label(&world, x, (mid - ui.digit_middle(ns, false)).round(), ns, false, color::TEXT_DIM);
         }
         let cb = [r[0] + r[2] - 42.0 * s, (mid - 14.0 * s).round(), 28.0 * s, 28.0 * s];

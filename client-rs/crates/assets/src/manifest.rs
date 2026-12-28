@@ -14,6 +14,9 @@ pub struct Manifest {
     pub object_xml: Vec<String>,
     pub region_xml: Vec<String>,
     pub fonts: Fonts,
+    /// The game's text in each language but English (code -> file).
+    #[serde(default)]
+    pub texts: std::collections::HashMap<String, String>,
     /// Images for the screens outside the game.
     #[serde(default)]
     pub screens: Screens,

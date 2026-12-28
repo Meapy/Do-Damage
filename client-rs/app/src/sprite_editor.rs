@@ -931,7 +931,7 @@ impl SpriteEditor {
         let s = crate::screens::scale(w, h);
         self.resolve(ui);
 
-        self.button(ui, Hit::Back, [16.0 * s, 16.0 * s, 110.0 * s, 38.0 * s], "\u{2039} Back", Kind::Secondary, s, mouse);
+        self.button(ui, Hit::Back, [16.0 * s, 16.0 * s, 110.0 * s, 38.0 * s], &format!("\u{2039} {}", tr("Back")), Kind::Secondary, s, mouse);
         let title = tr("Sprite Editor");
         let ts = (26.0 * s).round();
         let tw = ui.measure(title, ts, true);

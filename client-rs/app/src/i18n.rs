@@ -115,6 +115,11 @@ fn table(i: usize) -> &'static HashMap<&'static str, &'static str> {
     })
 }
 
+/// The language in use's place in `LANGUAGES`.
+pub fn index() -> usize {
+    CURRENT.load(Ordering::Relaxed)
+}
+
 pub fn current() -> &'static Language {
     &LANGUAGES[CURRENT.load(Ordering::Relaxed)]
 }

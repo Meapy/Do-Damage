@@ -1968,6 +1968,13 @@ pub fn draw(scene: &Scene, renderer: &mut Renderer, redrawer: &mut Redrawer, gro
             continue;
         }
         let Some(name) = obj.name() else { continue };
+        let known;
+        let name = if player {
+            name
+        } else {
+            known = crate::content::object_name(name);
+            &known
+        };
         let ignored = player
             && scene.ignored.is_some_and(|set| {
                 let account = obj.stat_str(38).map(str::to_owned).or_else(|| obj.stat_int(38).map(|v| v.to_string()));

@@ -1386,7 +1386,7 @@ pub fn interact_target(world: &World, data: &GameData) -> Option<Interact> {
                     data.objects.get(&(item as u16)).map_or_else(|| d.display_id.clone(), |i| i.display_id.clone())
                 }
                 InteractKind::Shop { .. } => d.display_id.clone(),
-                InteractKind::Portal => o.name().map(str::to_owned).unwrap_or_else(|| d.display_id.clone()),
+                InteractKind::Portal => o.name().map(crate::content::object_name).unwrap_or_else(|| d.display_id.clone()),
             },
             kind,
         })
@@ -2104,7 +2104,7 @@ pub fn draw_panel(ui: &mut Ui, lay: &Layout, world: &World, colors: &mut MapColo
     if !world.name.is_empty() {
         let size = lay.font(11.0);
         let [mx, my, _, mh] = mini.rect;
-        ui.label(&world.name, mx + 5.0 * s, my + mh - size * 1.3 - 2.0 * s, size, true, color::TEXT);
+        ui.label(&crate::content::object_name(&world.name), mx + 5.0 * s, my + mh - size * 1.3 - 2.0 * s, size, true, color::TEXT);
     }
     // Zoom in and out, in the corner.
     let levels = minimap_levels(world).len();
@@ -3028,6 +3028,7 @@ pub fn realm_lines(data: &GameData, item: i32, item_data: &str, bond: bool) -> V
     let chosen = realm::form(item_data);
     let temper = realm::temper(item_data);
     if let Some(&(name, what, awakened)) = forms.get(chosen) {
+        let (name, what, awakened) = (crate::content::line(name), crate::content::line(what), crate::content::line(awakened));
         lines.push(Line::new(name, 13.0, true, color::GOLD));
         lines.push(Line::new(what, 12.0, false, DESCRIPTION));
         if realm::awakened(temper) {
@@ -3099,9 +3100,9 @@ pub fn imprint_lines(data: &GameData, item: i32, imprints: [u32; 4], me: Option<
             fitting[kind as usize] = value;
         }
         let kind_name = imprint_kind(kind);
-        let name = if works { format!("{} ({kind_name})", imp.name) } else { tf!("{imprint} ({kind}, does nothing here)", imprint = imp.name, kind = kind_name) };
+        let name = if works { format!("{} ({kind_name})", crate::content::line(imp.name)) } else { tf!("{imprint} ({kind}, does nothing here)", imprint = crate::content::line(imp.name), kind = kind_name) };
         lines.push(Line::new(&name, 12.0, true, if works { kind.color() } else { color::TEXT_MUTED }));
-        lines.push(Line::new(imp.description, 11.0, false, color::TEXT_DIM));
+        lines.push(Line::new(crate::content::line(imp.description), 11.0, false, color::TEXT_DIM));
         // the Apotheosis of Balance's stats
         if let Some((up, [a, b])) = imp.picks().then(|| imprint::choice(value)).flatten() {
             let name = |i: u8| stat_name(STAT_IDS[i as usize]);
@@ -4394,7 +4395,7 @@ fn draw_boss(
     object_icon(ui, q.object_type, slot[0] + slot[2] / 2.0, slot[1] + slot[3] / 2.0, slot[2] - 2.0 * s);
     let _ = desc;
     // The name, and the health bar under it.
-    let name = q.name().unwrap_or(&desc.display_id).to_owned();
+    let name = q.name().map_or_else(|| desc.display_id.clone(), crate::content::object_name);
     let ns = lay.font(13.0);
     let mut nx = r[0] + 52.0 * s;
     // A rare, epic or legendary enemy's rank before its name, in its glow colour (stat 115).
@@ -4788,7 +4789,7 @@ impl ChatLine {
             to => {
                 (name_color, text_color) = (0x00F0FF, 0x00F0FF);
                 if self.name == me {
-                    out.push(("To: ".to_owned(), 0x00F0FF, false));
+                    out.push((format!("{} ", tr("To:")), 0x00F0FF, false));
                     name = to.to_owned();
                 }
             }
@@ -4800,12 +4801,13 @@ impl ChatLine {
             out.push((format!("<{name}> "), name_color, false));
         }
         if self.is_help_call() {
-            out.push((HELP_CALL_PREFIX.to_owned(), text_color, false));
-            if let Some(place) = self.help_call_place() {
-                out.push((format!("{place}. Accept the call or /visit them, or "), text_color, false));
-            }
-            out.push((HELP_CALL_LINK.to_owned(), color::ACCENT_HI, true));
-            out.push((".".to_owned(), text_color, false));
+            let place = crate::content::object_name(help_call_place(&self.text).unwrap_or(""));
+            // the link stands where the language has it
+            let line = tf!("is requesting help in {place}. Accept the call or /visit them, or {link}.", place, link = "\n");
+            let (before, after) = line.split_once('\n').unwrap_or((&line, ""));
+            out.push((before.to_owned(), text_color, false));
+            out.push((tr("click here to join and help").to_owned(), color::ACCENT_HI, true));
+            out.push((after.to_owned(), text_color, false));
         } else {
             out.push((self.text.clone(), text_color, false));
         }
@@ -4813,16 +4815,19 @@ impl ChatLine {
     }
 
     fn is_help_call(&self) -> bool {
-        !self.name.is_empty() && self.help_call_place().is_some()
+        !self.name.is_empty() && is_help_text(&self.text)
     }
+}
 
-    fn help_call_place(&self) -> Option<&str> {
-        self.text
-            .strip_prefix(HELP_CALL_PREFIX)?
-            .strip_suffix(HELP_CALL_SUFFIX)?
-            .strip_suffix(HELP_CALL_MIDDLE)
-            .filter(|place| !place.is_empty())
-    }
+/// The world a call for help names, as the server words it.
+fn help_call_place(text: &str) -> Option<&str> {
+    text.strip_prefix("is requesting help in ")?
+        .strip_suffix(". Accept the call or /visit them, or click here to join and help.")
+        .filter(|place| !place.is_empty())
+}
+
+pub fn is_help_text(text: &str) -> bool {
+    help_call_place(text).is_some()
 }
 
 /// A line being typed: its text, scrolled to keep the cursor in sight, the selection behind it
@@ -4856,11 +4861,6 @@ pub fn draw_line_edit(ui: &mut Ui, e: &crate::textedit::LineEdit, r: [f32; 4], s
         ui.rect(x.round(), ty, (size / 14.0).max(1.0).round(), size * 1.2, color::TEXT, 1.0);
     }
 }
-
-const HELP_CALL_PREFIX: &str = "is requesting help in ";
-const HELP_CALL_MIDDLE: &str = ". Accept the call or /visit them, or ";
-const HELP_CALL_LINK: &str = "click here to join and help";
-const HELP_CALL_SUFFIX: &str = "click here to join and help.";
 
 /// A wrapped chat row: the rank star leading it (a line's first row only), its pieces and the
 /// player a help link visits.
@@ -5861,7 +5861,13 @@ pub(crate) fn wrap(
 ) -> Vec<Vec<(String, u32, bool)>> {
     let mut rows = vec![Vec::new()];
     let mut x = indent;
-    for (piece, color, clickable) in pieces {
+    let lines = pieces.iter().flat_map(|(piece, color, clickable)| piece.trim_end_matches('\n').split('\n').enumerate().map(move |(n, l)| (n, l, color, clickable)));
+    for (n, piece, color, clickable) in lines {
+        // (a line of its own in what a server sent: who's online)
+        if n > 0 {
+            rows.push(Vec::new());
+            x = 0.0;
+        }
         for word in crate::text::pieces(piece) {
             let w = ui.measure_rich(word, size);
             if x + w > max_w && x > 0.0 {
@@ -6198,8 +6204,8 @@ mod tests {
         assert!(line
             .pieces("Me")
             .iter()
-            .any(|(piece, _, clickable)| piece == HELP_CALL_LINK && *clickable));
-        assert!(line.pieces("Me").iter().any(|(piece, _, _)| piece == "Snake Pit. Accept the call or /visit them, or "));
+            .any(|(piece, _, clickable)| piece == "click here to join and help" && *clickable));
+        assert!(line.pieces("Me").iter().any(|(piece, _, _)| piece.ends_with("Snake Pit. Accept the call or /visit them, or ")));
         line.text = "click here to join and help".into();
         assert!(line.pieces("Me").iter().all(|(_, _, clickable)| !clickable));
     }

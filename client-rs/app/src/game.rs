@@ -612,7 +612,7 @@ impl Game {
         // TradeDone can be lost in the switch (both players taking the same portal)
         self.trade = None;
         self.sent_view_radius = MIN_VIEW_RADIUS;
-        self.status = format!("Entering {}…", r.name);
+        self.status = tf!("Entering {world}…", world = r.name);
     }
 
     /// Keeps the map seen of the world being left (`seen_maps`), the oldest let go past SEEN_MAPS.
@@ -750,7 +750,10 @@ impl Game {
                     };
                     self.ended = true;
                 }
-                SocketEvent::Message(msg) => self.handle(&msg, now, data),
+                SocketEvent::Message(mut msg) => {
+                    crate::content::localise(&mut msg);
+                    self.handle(&msg, now, data)
+                }
             }
             if self.ended || self.socket_done {
                 break;
@@ -762,7 +765,7 @@ impl Game {
     fn set_quest_damage(&mut self, object_id: i32, object_type: Option<u16>, hitters: Vec<Hitter>, mine: (i32, i32), data: &GameData) {
         let seen = self.world.as_ref().and_then(|w| w.objects.get(&object_id)).map(|o| {
             let desc = data.objects.get(&o.object_type);
-            let name = o.name().map(str::to_owned).or_else(|| desc.map(|d| d.display_id.clone())).unwrap_or_default();
+            let name = o.name().map(crate::content::object_name).or_else(|| desc.map(|d| d.display_id.clone())).unwrap_or_default();
             (name, o.object_type)
         });
         let kept = self.quest_damage.as_ref().filter(|q| q.object_id == object_id).map(|q| (q.name.clone(), q.object_type));
@@ -922,7 +925,7 @@ impl Game {
                     // Kept for the new version, which goes through the portal instead.
                     self.socket.close();
                     self.world = None;
-                    self.status = format!("Entering {}…", r.name);
+                    self.status = tf!("Entering {world}…", world = r.name);
                     self.held = Some(r);
                     return;
                 }
@@ -1095,7 +1098,7 @@ impl Game {
             // GameServerConnection.onText: a balloon over the speaker, coloured by who it is.
             let speaker = self.world.as_ref().and_then(|w| w.objects.get(&t.object_id));
             if let (Some(o), true) = (speaker, t.object_id >= 0 && t.bubble_time > 0) {
-                let enemy = data.objects.get(&o.object_type).is_some_and(|d| d.enemy);
+                let (enemy, speaker_is_player) = data.objects.get(&o.object_type).map_or((false, true), |d| (d.enemy, d.player));
                 // a monster's quip is an enemy's balloon; anyone else's aside (a Nexus villager's,
                 // NexusVillagers) a plain one
                 use crate::options::bubble;
@@ -1115,7 +1118,7 @@ impl Game {
                 self.bubbles.retain(|b| b.object_id != t.object_id);
                 self.bubbles.push(crate::view::Bubble {
                     object_id: t.object_id,
-                    text: t.text.clone(),
+                    text: if speaker_is_player { t.text.clone() } else { crate::content::said(&t.text) },
                     colors,
                     kind,
                     at: now,
@@ -1320,7 +1323,7 @@ impl Game {
                 let text = if n.text == "Lucky!" {
                     crate::i18n::tr("Lucky!").to_owned()
                 } else {
-                    crate::particles::cache::callout(&n.text).map_or_else(|| n.text.clone(), str::to_owned)
+                    crate::particles::cache::callout(&n.text).map_or_else(|| crate::content::said(&n.text), str::to_owned)
                 };
                 self.floaters.push(crate::view::Floater {
                     object_id: n.object_id,
@@ -1493,6 +1496,22 @@ impl Game {
         if let Some(sound) = crate::bosssound::voice(name, text) {
             self.sounds.push((format!("crucible/{sound}"), 0.9, false));
         }
+        // The server's own lines and what monsters and villagers say, in our language; what
+        // players say is theirs. (A help call is put together where it's drawn: it has a link.)
+        let own = stars < 0 && recipient.is_empty() && !crate::hud::is_help_text(text);
+        let (speaker, said);
+        let (name, text) = match name.strip_prefix('#') {
+            _ if !own => (name, text),
+            Some(who) => {
+                (speaker, said) = (format!("#{}", crate::content::object_name(who)), crate::content::said(text));
+                (speaker.as_str(), said.as_str())
+            }
+            None if matches!(name, "" | "&" | "*Help*" | "*Error*") => {
+                said = crate::content::said(text);
+                (name, said.as_str())
+            }
+            None => (name, text),
+        };
         // TextBox.tellers_: who we last whispered with, newest last.
         let me = self.world.as_ref().and_then(|w| w.player()).and_then(|p| p.name()).unwrap_or("").to_owned();
         let other = if !recipient.is_empty() && recipient == me {
@@ -1534,7 +1553,7 @@ impl Game {
         }
         if let Some(world) = self.world.as_mut().filter(|w| w.levels.is_some() && text.eq_ignore_ascii_case("/floors")) {
             world.see_through = !world.see_through;
-            let line = if world.see_through { "The floors are see-through: you can see what is under them." } else { "The floors are solid again." };
+            let line = if world.see_through { tr("The floors are see-through: you can see what is under them.") } else { tr("The floors are solid again.") };
             let now = self.now;
             self.add_chat("", "", line, 0, 0, -1, now);
             return;

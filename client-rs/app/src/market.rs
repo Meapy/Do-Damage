@@ -732,6 +732,11 @@ impl Market {
     }
 
     /// Every tradeable item, by name, for a buy order's search (once).
+    /// Items have new names (`content`): search by those.
+    pub fn renamed(&mut self) {
+        self.catalog.clear();
+    }
+
     fn catalog(&mut self, data: &GameData) -> &[(u16, String)] {
         if self.catalog.is_empty() {
             let mut all: Vec<(u16, String)> = data
@@ -784,7 +789,7 @@ impl Market {
                     return false;
                 }
                 let Some(d) = data.objects.get(&l.item_type) else { return false };
-                if !q.is_empty() && !d.display_id.to_lowercase().contains(&q) && !l.seller.to_lowercase().contains(&q) {
+                if !q.is_empty() && !d.called(&q) && !l.seller.to_lowercase().contains(&q) {
                     return false;
                 }
                 let slot = d.xml.int("SlotType", 0);

@@ -60,6 +60,7 @@ def manifest_files():
     files.update([m["particles"], m["fonts"]["regular"], m["fonts"]["bold"]])
     files.update(f[w] for f in m["fonts"].get("others", []) for w in ("regular", "bold"))
     files.update(m.get("screens", {}).values())
+    files.update(m.get("texts", {}).values())
     return sorted(files)
 
 

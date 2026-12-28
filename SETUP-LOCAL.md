@@ -3646,9 +3646,10 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   (`language=<code>`), else the system's (Windows' display language, `LANG`, the browser's) is
   used; `--lang <code>` overrides it for one run. The client's tests fail while a table lacks a
   line, keeps one no longer used, has different `{names}` or the wrong number of forms, or uses a
-  character the font lacks. What the server sends (chat, item names, quests'
-  and goals' titles and descriptions) stays in English, except the goals' tier and Overdrive
-  names, which the client knows (`community::SERVER_NAMES`).
+  character the font lacks. The servers and the game's data stay English; the client puts names,
+  descriptions, quests, speech and server messages into its language as they arrive
+  (`content.rs`, tables in `client/src/lang/`, kept up with `tools/lang_content.py`), or keeps
+  names in English if the player says so (`englishNames`).
 
 - **/summon for everyone, with a Yes/No** (2026-11-02; `SummonCommand` in
   `DoomedRealmsCommands.cs`, `Player.Visits.cs`, `VisitBook.Request.Summon`,

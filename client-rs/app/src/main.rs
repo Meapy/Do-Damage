@@ -13,6 +13,7 @@ mod collection;
 mod community;
 mod goldsale;
 mod connected;
+mod content;
 mod crosshair;
 mod crucible;
 mod arena;
@@ -111,12 +112,17 @@ struct Loaded {
     /// Where the fonts for other scripts come from, when one is first needed.
     source: AssetSource,
     other_fonts: Vec<bsk_assets::OtherFont>,
+    /// The game's text in each language, and which `data` is named in (`content`).
+    texts: std::collections::HashMap<String, String>,
+    named: (usize, bool, bool),
 }
 
 enum UserEvent {
     Ready(Box<Loaded>),
     /// Another script's font (`Fonts::wanted`), by name.
     Font(String, FontFiles),
+    /// The game's text in a language (`content::wanted`), by code.
+    Texts(&'static str, Result<Vec<u8>, String>),
     Failed(String),
 }
 
@@ -1182,6 +1188,17 @@ async fn load_font(source: &AssetSource, font: &bsk_assets::OtherFont) -> FontFi
     Ok((regular.map_err(|e| e.to_string())?, bold.map_err(|e| e.to_string())?))
 }
 
+async fn load_texts(source: &AssetSource, texts: &std::collections::HashMap<String, String>, code: &str) -> Result<Vec<u8>, String> {
+    source.load(texts.get(code).ok_or("not in the manifest")?).await.map_err(|e| e.to_string())
+}
+
+/// The game's text in a language; without it, names and what the servers say stay in English.
+fn add_texts(code: &str, file: Result<Vec<u8>, String>) {
+    if let Err(e) = file.and_then(|f| content::add(code, &f)) {
+        log::warn!("the game's text in {code}: {e}");
+    }
+}
+
 async fn load(window: Arc<Window>) -> Result<Box<Loaded>, String> {
     let size = window.inner_size();
     let mut renderer = Renderer::new(window, size.width, size.height).await?;
@@ -1192,13 +1209,24 @@ async fn load(window: Arc<Window>) -> Result<Box<Loaded>, String> {
     // The sprites, the game data and the fonts download together (in a browser they're 500 files).
     // With them, the letters of the languages' names and the font of the language in use.
     let at_once: Vec<_> = manifest.fonts.others.iter().filter(|f| f.name == "names" || Some(f.name.as_str()) == i18n::current().font).collect();
-    let (sprites, data, (regular, bold), others) = futures::join!(
+    let lang = content::wanted();
+    let (sprites, data, (regular, bold), others, texts) = futures::join!(
         Sprites::load(&source, &manifest, &mut renderer),
         GameData::load(&source, &manifest),
         async { futures::join!(source.load(&manifest.fonts.regular), source.load(&manifest.fonts.bold)) },
-        futures::future::join_all(at_once.iter().map(|f| load_font(&source, f)))
+        futures::future::join_all(at_once.iter().map(|f| load_font(&source, f))),
+        async {
+            match lang {
+                Some(code) => Some((code, load_texts(&source, &manifest.texts, code).await)),
+                None => None,
+            }
+        }
     );
-    let (sprites, data) = (sprites?, data?);
+    let (sprites, mut data) = (sprites?, data?);
+    if let Some((code, file)) = texts {
+        add_texts(code, file);
+    }
+    data.rename(content::name);
     log::info!(
         "loaded {} sheets ({} atlas pages), {} grounds, {} objects in {} ms",
         manifest.sheet_files().len(),
@@ -1222,6 +1250,8 @@ async fn load(window: Arc<Window>) -> Result<Box<Loaded>, String> {
         ground: Default::default(),
         source,
         other_fonts: manifest.fonts.others,
+        texts: manifest.texts,
+        named: content::stamp(),
     }))
 }
 
@@ -1235,7 +1265,7 @@ impl App {
         self.phase = Phase::Menu;
         match login::startup() {
             Ok(start) => {
-                self.front.endpoint_label = format!("Account server: {}", start.endpoint.account);
+                self.front.endpoint_label = tf!("Account server: {address}", address = start.endpoint.account);
                 self.audio = Some(audio::Audio::new(&start.endpoint.account));
                 #[cfg(not(target_arch = "wasm32"))]
                 {
@@ -1288,7 +1318,7 @@ impl App {
         self.signed_in_with_token = false;
         self.token_asked = false;
         self.guest = false;
-        self.front.busy = "Signing in…".into();
+        self.front.busy = tr("Signing in…").into();
         self.front.message = None;
         self.front.show(screens::Screen::Busy);
     }
@@ -4946,6 +4976,28 @@ impl App {
         }
     }
 
+    /// The game's text in the language in use: load it when it's first picked, and give the data
+    /// its names.
+    fn load_texts(&mut self) {
+        let Some(l) = &mut self.loaded else { return };
+        if let Some(code) = content::wanted() {
+            let (source, proxy, texts) = (l.source.clone(), self.proxy.clone(), l.texts.clone());
+            let task = async move {
+                let file = load_texts(&source, &texts, code).await;
+                let _ = proxy.send_event(UserEvent::Texts(code, file));
+            };
+            #[cfg(not(target_arch = "wasm32"))]
+            pollster::block_on(task);
+            #[cfg(target_arch = "wasm32")]
+            wasm_bindgen_futures::spawn_local(task);
+        }
+        if l.named != content::stamp() {
+            l.named = content::stamp();
+            l.data.rename(content::name);
+            self.market.renamed();
+        }
+    }
+
     /// Load the fonts this frame's letters lacked.
     fn load_fonts(&mut self) {
         let Some(l) = &self.loaded else { return };
@@ -5003,6 +5055,7 @@ impl App {
         // screen scrolls to the one being typed in
         let boxes = textedit::boxes::end_frame();
         self.load_fonts();
+        self.load_texts();
         self.input_method(boxes.iter().find(|b| b.keys));
         if let (true, Some(b), Some(h)) = (self.touch.on, boxes.iter().find(|b| b.typing), self.loaded.as_ref().map(|l| l.renderer.size().1)) {
             hud::page::reveal(b.rect[1], b.rect[1] + b.rect[3], h as f32);
@@ -5273,6 +5326,7 @@ impl ApplicationHandler<UserEvent> for App {
                     l.fonts.add(&name, files);
                 }
             }
+            UserEvent::Texts(code, file) => add_texts(code, file),
             UserEvent::Failed(e) => {
                 log::error!("startup failed: {e}");
                 event_loop.exit();

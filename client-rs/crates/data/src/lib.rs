@@ -37,6 +37,13 @@ pub struct GameData {
 }
 
 impl GameData {
+    /// Give every object the name `name` makes of its English one.
+    pub fn rename(&mut self, name: impl Fn(&str) -> &str) {
+        for d in self.objects.values_mut() {
+            d.display_id = name(&d.english).to_owned();
+        }
+    }
+
     /// Read every ground and object file of the manifest.
     pub async fn load(source: &AssetSource, manifest: &Manifest) -> Result<Self, String> {
         // All at once: in a browser each is a download.

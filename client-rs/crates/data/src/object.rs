@@ -284,7 +284,10 @@ impl ModelLook {
 pub struct ObjectDesc {
     pub object_type: u16,
     pub id: String,
+    /// The name players see, in their language (`GameData::rename`).
     pub display_id: String,
+    /// That name as the data has it.
+    pub english: String,
     pub class: ObjectClass,
     pub texture: TextureData,
     /// `<Top>`: a wall's top face.
@@ -455,6 +458,11 @@ const OP_ITEMS: [&str; 36] = [
 ];
 
 impl ObjectDesc {
+    /// Whether its name has `query` (in lower case) in it, in the player's language or English.
+    pub fn called(&self, query: &str) -> bool {
+        self.display_id.to_lowercase().contains(query) || self.english.to_lowercase().contains(query)
+    }
+
     /// Whether the server refuses to let this item be traded, sold on the market or dropped for
     /// others: admin items and the OP ones around them, the Realmforged items, and what's marked
     /// `<Untradeable/>` (the Lantern Company's gifts). Everything else can, Soulbound or not.
@@ -498,6 +506,7 @@ impl ObjectDesc {
             object_type: xml.attr_int("type", 0) as u16,
             id: xml.attr("id").unwrap_or("").to_owned(),
             display_id: display_name(xml.text_of("DisplayId"), xml.attr("id")),
+            english: display_name(xml.text_of("DisplayId"), xml.attr("id")),
             class: ObjectClass::parse(xml.text_of("Class").unwrap_or("")),
             texture: TextureData::from_xml(xml),
             top: xml.child("Top").map(TextureData::from_xml),
