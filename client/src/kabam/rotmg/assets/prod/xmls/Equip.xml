@@ -7767,7 +7767,7 @@
 		</Texture>
 		<SlotType>10</SlotType>
 		<Ethereal/>
-		<Description>An incantation that unlocks the Wine Cellar. \n\nKeys can only be used once you have 10 or more stars!</Description>
+		<Description>An incantation that once unlocked the Wine Cellar. No longer needed: Oryx now leaves the Wine Cellar's portal open.</Description>
 		<Sound>use_key</Sound>
 		<Consumable/>
 		<BagType>4</BagType>
@@ -21643,6 +21643,7 @@
 		<Admin/>
 		<Description>It's healthy!\nMaxes any class to 8/8 and adds a Backpack.</Description>
 		<Sound>use_potion</Sound>
+		<Exp>200000</Exp>
 		<Activate stat="0" amount="2000">IncrementStat</Activate>
 		<Activate stat="3" amount="2000">IncrementStat</Activate>
 		<Activate stat="20" amount="2000">IncrementStat</Activate>

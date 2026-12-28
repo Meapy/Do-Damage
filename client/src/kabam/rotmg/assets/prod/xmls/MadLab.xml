@@ -15,9 +15,9 @@
         <AnimatedTexture><File>chars16x16rEncounters</File><Index>40</Index></AnimatedTexture>
 
         <God/>
-        <Quest/>
-        <NoArticle/>
-
+		<Quest/>
+		<NoArticle/>
+        
         <AltTexture id="1">
             <Texture><File>invisible</File><Index>0</Index></Texture>
         </AltTexture>
@@ -27,8 +27,8 @@
         <DeathSound>monster/dark_elves_death</DeathSound>
         <Size>150</Size>
         <ShadowSize>50</ShadowSize>
-        <MaxHitPoints>55000</MaxHitPoints>
-        <Defense>25</Defense>
+        <MaxHitPoints>25000</MaxHitPoints>
+        <Defense>20</Defense>
         <XpMult>0.7</XpMult>
         <StasisImmune/>
 
@@ -47,9 +47,9 @@
 
 
 
-
-
-
+ 
+        
+        
     </Object>
 
 
@@ -620,35 +620,35 @@
         <Enemy/>
         <Class>Character</Class>
         <Group>Mad Lab</Group>
-
+        
         <God/>
-
+        
         <AnimatedTexture><File>chars16x16rEncounters</File><Index>44</Index></AnimatedTexture>
-
-        <AltTexture id="1">
+        
+        <AltTexture id="1"> 
             <AnimatedTexture><File>chars16x16rEncounters</File><Index>45</Index></AnimatedTexture>
         </AltTexture>
-
+        
         <AltTexture id="2">
             <AnimatedTexture><File>chars8x8rPets1</File><Index>0x00</Index></AnimatedTexture>
         </AltTexture>
-
+        
         <AltTexture id="3">
             <AnimatedTexture><File>chars8x8rPets1</File><Index>0x02</Index></AnimatedTexture>
         </AltTexture>
-
+        
         <AltTexture id="4">
             <AnimatedTexture><File>chars8x8rPets1</File><Index>0x04</Index></AnimatedTexture>
         </AltTexture>
-
+        
         <AltTexture id="5">
             <AnimatedTexture><File>chars8x8rPets1</File><Index>0x09</Index></AnimatedTexture>
         </AltTexture>
-
+        
         <AltTexture id="6">
             <AnimatedTexture><File>chars8x8rPets1</File><Index>0x03</Index></AnimatedTexture>
         </AltTexture>
-
+        
         <AltTexture id="7">
             <AnimatedTexture><File>chars8x8rPets1</File><Index>0x08</Index></AnimatedTexture>
         </AltTexture>
@@ -656,14 +656,14 @@
         <AltTexture id="8">
             <AnimatedTexture><File>chars16x16rEncounters</File><Index>44</Index></AnimatedTexture>
         </AltTexture>
-
-
+        
+        
         <HitSound>monster/demons_hit</HitSound>
         <DeathSound>monster/demons_death</DeathSound>
         <Size>200</Size>
         <ShadowSize>50</ShadowSize>
-        <MaxHitPoints>60000</MaxHitPoints>
-        <Defense>30</Defense>
+        <MaxHitPoints>35000</MaxHitPoints>
+        <Defense>25</Defense>
         <XpMult>0.8</XpMult>
         <StasisImmune/>
 
@@ -674,7 +674,7 @@
             <LifetimeMS>1500</LifetimeMS>
             <Size>160</Size>
         </Projectile>
-
+        
         <Projectile id="2">
             <ObjectId>White Ball</ObjectId>
             <Speed>50</Speed>
@@ -682,7 +682,7 @@
             <LifetimeMS>20000</LifetimeMS>
             <Size>200</Size>
         </Projectile>
-
+        
         <Projectile id="3">
             <ObjectId>Invisible</ObjectId>
             <Size>0</Size>
@@ -691,7 +691,7 @@
             <LifetimeMS>1000</LifetimeMS>
             <ConditionEffect duration="2">Slowed</ConditionEffect>
         </Projectile>
-
+        
         <Projectile id="4">
             <ObjectId>H Creation Energy</ObjectId>
             <Size>280</Size>
@@ -699,7 +699,7 @@
             <Damage>200</Damage>
             <LifetimeMS>3000</LifetimeMS>
         </Projectile>
-
+        
         <Projectile id="5">
             <ObjectId>H Creation Shockwave</ObjectId>
             <Size>180</Size>
@@ -708,7 +708,7 @@
             <LifetimeMS>400</LifetimeMS>
             <ConditionEffect duration="3.5">Slowed</ConditionEffect>
         </Projectile>
-
+        
         <Projectile id="6">
             <ObjectId>H Creation Blast</ObjectId>
             <Size>280</Size>
@@ -716,37 +716,37 @@
             <Damage>200</Damage>
             <LifetimeMS>1000</LifetimeMS>
         </Projectile>
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
 
+        
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+        
+        
     </Object>
 
 

@@ -663,10 +663,10 @@
          <Index>0x5f</Index>
       </Texture>
       <SlotType>10</SlotType>
-      <Description>Unlocks the portal Oryx leaves behind in his Chamber, leading to the Wine Cellar, like a Wine Cellar Incantation.</Description>
+      <Description>Once unlocked the portal Oryx leaves behind in his Chamber. No longer needed: Oryx now leaves the Wine Cellar's portal open.</Description>
       <Sound>use_key</Sound>
       <Consumable/>
-
+       
       <Activate radius="25" targetId="Locked Wine Cellar Portal" newId="Wine Cellar Portal" onlyInArea="Oryx's Chamber" customString="Wine Cellar unlocked by">ChangeObject</Activate>
       <feedPower>200</feedPower>
       <BagType>7</BagType>

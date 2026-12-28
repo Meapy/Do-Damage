@@ -204,130 +204,130 @@
       </Projectile>
    </Object>
    <Object type="0x6006" id="Ghost of Skuld">
-      <Enemy/>
-      <Class>Character</Class>
-      <Mid/>
-      <Cemetery/>
-      <DropLocation>0x511c,0x511d,0x511e,0x511f,0xc6d,0xc6e,0x5344,0x5345</DropLocation>
-      <AnimatedTexture>
-         <File>chars16x16rEncounters</File>
-         <Index>66</Index>
-      </AnimatedTexture>
-      <AltTexture id="1">
-         <AnimatedTexture>
-            <File>chars16x16rEncounters</File>
-            <Index>66</Index>
-         </AnimatedTexture>
-         <Effect particle="SwirlingMist" cooldown="0.1">XMLEffect</Effect>
-      </AltTexture>
-      <AltTexture id="2">
-         <AnimatedTexture>
-            <File>chars16x16rEncounters</File>
-            <Index>73</Index>
-         </AnimatedTexture>
-      </AltTexture>
-      <AltTexture id="3">
-         <AnimatedTexture>
-            <File>chars16x16rEncounters</File>
-            <Index>76</Index>
-         </AnimatedTexture>
-      </AltTexture>
-      <AltTexture id="4">
-         <AnimatedTexture>
-            <File>chars16x16rEncounters</File>
-            <Index>76</Index>
-         </AnimatedTexture>
-         <Effect particle="SwirlingMist" cooldown="0.1">XMLEffect</Effect>
-      </AltTexture>
-      <AltTexture id="5">
-         <AnimatedTexture>
-            <File>chars16x16rEncounters</File>
-            <Index>68</Index>
-         </AnimatedTexture>
-      </AltTexture>
-      <AltTexture id="6">
-         <AnimatedTexture>
-            <File>chars16x16rEncounters</File>
-            <Index>69</Index>
-         </AnimatedTexture>
-      </AltTexture>
-      <AltTexture id="7">
-         <AnimatedTexture>
-            <File>chars16x16rEncounters</File>
-            <Index>70</Index>
-         </AnimatedTexture>
-      </AltTexture>
-      <AltTexture id="8">
-         <AnimatedTexture>
-            <File>chars16x16rEncounters</File>
-            <Index>71</Index>
-         </AnimatedTexture>
-      </AltTexture>
-      <AltTexture id="9">
-         <AnimatedTexture>
-            <File>chars16x16rEncounters</File>
-            <Index>72</Index>
-         </AnimatedTexture>
-      </AltTexture>
-      <AltTexture id="10">
-         <AnimatedTexture>
-            <File>chars16x16rEncounters</File>
-            <Index>67</Index>
-         </AnimatedTexture>
-      </AltTexture>
-      <AltTexture id="11">
-         <Texture>
-            <File>invisible</File>
-            <Index>0</Index>
-         </Texture>
-      </AltTexture>
-      <AltTexture id="12">
-         <Texture>
-            <File>lofiCharBig</File>
-            <Index>0x0a</Index>
-         </Texture>
-      </AltTexture>
-      <AltTexture id="13">
-         <Texture>
-            <File>lofiCharBig</File>
-            <Index>0x0b</Index>
-         </Texture>
-      </AltTexture>
-      <HitSound>monster/flaming_skulls_hit</HitSound>
-      <DeathSound>monster/flayers_death</DeathSound>
-      <Size>120</Size>
-      <ShadowSize>60</ShadowSize>
-      <MaxHitPoints>130000</MaxHitPoints>
-      <XpMult>0.85</XpMult>
-      <Defense>15</Defense>
-      <StasisImmune/>
-      <Projectile id="0">
-         <ObjectId>Ghost Cross</ObjectId>
-         <Damage>140</Damage>
-         <Speed>40</Speed>
-         <Size>120</Size>
-         <LifetimeMS>3500</LifetimeMS>
-      </Projectile>
-      <Projectile id="1">
-         <ObjectId>Ghost X</ObjectId>
-         <Damage>115</Damage>
-         <Speed>55</Speed>
-         <Size>100</Size>
-         <LifetimeMS>3000</LifetimeMS>
-         <MultiHit/>
-         <ConditionEffect duration="1.5">Paralyzed</ConditionEffect>
-      </Projectile>
-      <Projectile id="2">
-         <ObjectId>Giga Ghost X</ObjectId>
-         <Damage>250</Damage>
-         <Speed>35</Speed>
-         <Size>180</Size>
-         <LifetimeMS>5500</LifetimeMS>
-         <MultiHit/>
-         <Boomerang/>
-         <PassesCover/>
-      </Projectile>
-   </Object>
+		<Enemy/>
+		<Class>Character</Class>
+		<Mid/>
+		<Cemetery/>
+		<DropLocation>0x511c,0x511d,0x511e,0x511f,0xc6d,0xc6e,0x5344,0x5345</DropLocation>
+		<AnimatedTexture>
+			<File>chars16x16rEncounters</File>
+			<Index>66</Index>
+		</AnimatedTexture>
+		<AltTexture id="1">
+			<AnimatedTexture>
+				<File>chars16x16rEncounters</File>
+				<Index>66</Index>
+			</AnimatedTexture>
+			<Effect particle="SwirlingMist" cooldown="0.1">XMLEffect</Effect>
+		</AltTexture>
+		<AltTexture id="2">
+			<AnimatedTexture>
+				<File>chars16x16rEncounters</File>
+				<Index>73</Index>
+			</AnimatedTexture>
+		</AltTexture>
+		<AltTexture id="3">
+			<AnimatedTexture>
+				<File>chars16x16rEncounters</File>
+				<Index>76</Index>
+			</AnimatedTexture>
+		</AltTexture>
+		<AltTexture id="4">
+			<AnimatedTexture>
+				<File>chars16x16rEncounters</File>
+				<Index>76</Index>
+			</AnimatedTexture>
+			<Effect particle="SwirlingMist" cooldown="0.1">XMLEffect</Effect>
+		</AltTexture>
+		<AltTexture id="5">
+			<AnimatedTexture>
+				<File>chars16x16rEncounters</File>
+				<Index>68</Index>
+			</AnimatedTexture>
+		</AltTexture>
+		<AltTexture id="6">
+			<AnimatedTexture>
+				<File>chars16x16rEncounters</File>
+				<Index>69</Index>
+			</AnimatedTexture>
+		</AltTexture>
+		<AltTexture id="7">
+			<AnimatedTexture>
+				<File>chars16x16rEncounters</File>
+				<Index>70</Index>
+			</AnimatedTexture>
+		</AltTexture>
+		<AltTexture id="8">
+			<AnimatedTexture>
+				<File>chars16x16rEncounters</File>
+				<Index>71</Index>
+			</AnimatedTexture>
+		</AltTexture>
+		<AltTexture id="9">
+			<AnimatedTexture>
+				<File>chars16x16rEncounters</File>
+				<Index>72</Index>
+			</AnimatedTexture>
+		</AltTexture>
+		<AltTexture id="10">
+			<AnimatedTexture>
+				<File>chars16x16rEncounters</File>
+				<Index>67</Index>
+			</AnimatedTexture>
+		</AltTexture>
+		<AltTexture id="11">
+			<Texture>
+				<File>invisible</File>
+				<Index>0</Index>
+			</Texture>
+		</AltTexture>
+		<AltTexture id="12">
+			<Texture>
+				<File>lofiCharBig</File>
+				<Index>0x0a</Index>
+			</Texture>
+		</AltTexture>
+		<AltTexture id="13">
+			<Texture>
+				<File>lofiCharBig</File>
+				<Index>0x0b</Index>
+			</Texture>
+		</AltTexture>
+		<HitSound>monster/flaming_skulls_hit</HitSound>
+		<DeathSound>monster/flayers_death</DeathSound>
+		<Size>120</Size>
+		<ShadowSize>60</ShadowSize>
+		<MaxHitPoints>50000</MaxHitPoints>
+		<XpMult>0.85</XpMult>
+		<Defense>15</Defense>
+		<StasisImmune/>
+		<Projectile id="0">
+			<ObjectId>Ghost Cross</ObjectId>
+			<Damage>140</Damage>
+			<Speed>40</Speed>
+			<Size>120</Size>
+			<LifetimeMS>3500</LifetimeMS>
+		</Projectile>
+		<Projectile id="1">
+			<ObjectId>Ghost X</ObjectId>
+			<Damage>115</Damage>
+			<Speed>55</Speed>
+			<Size>100</Size>
+			<LifetimeMS>3000</LifetimeMS>
+			<MultiHit/>
+			<ConditionEffect duration="1.5">Paralyzed</ConditionEffect>
+		</Projectile>
+		<Projectile id="2">
+			<ObjectId>Giga Ghost X</ObjectId>
+			<Damage>250</Damage>
+			<Speed>35</Speed>
+			<Size>180</Size>
+			<LifetimeMS>5500</LifetimeMS>
+			<MultiHit/>
+			<Boomerang/>
+			<PassesCover/>
+		</Projectile>
+	</Object>
    <Object type="0x6002" id="Halloween Zombie Spawner">
       <Enemy/>
       <Class>Character</Class>
