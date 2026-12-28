@@ -13,7 +13,6 @@ use bsk_render::{AtlasRect, Filter, Quad, Renderer, Tint};
 use rustc_hash::FxHashMap;
 use std::borrow::Cow;
 use std::cell::RefCell;
-use std::collections::HashMap;
 
 /// Room around each glyph for its glow.
 const PAD: i32 = 3;
@@ -416,7 +415,7 @@ pub struct Style {
 
 #[derive(Default)]
 pub struct Text {
-    glyphs: HashMap<Kept, Glyph>,
+    glyphs: FxHashMap<Kept, Glyph>,
 }
 
 impl Text {

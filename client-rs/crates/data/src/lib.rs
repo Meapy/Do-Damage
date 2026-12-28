@@ -28,7 +28,7 @@ pub struct GameData {
     pub object_ids: rustc_hash::FxHashMap<String, u16>,
     pub ground_ids: HashMap<String, u16>,
     /// 3D models by name (`<Model>` in object XML).
-    pub models: HashMap<String, Model>,
+    pub models: rustc_hash::FxHashMap<String, Model>,
     /// Particles by id (particles.xml), for objects' `XMLEffect`s.
     pub particles: HashMap<String, ParticleDesc>,
     /// The classes players can pick (`<Player/>` objects, not `<AdminOnly/>`), by type: the item

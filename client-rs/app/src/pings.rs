@@ -564,7 +564,7 @@ pub fn kind_of(data: &GameData, world: &World, id: i32, object_type: u16) -> Opt
         Some(HELP)
     } else if d.enemy && d.class == ObjectClass::Character {
         Some(DANGER)
-    } else if d.class == ObjectClass::Container && d.xml.has("Loot") {
+    } else if d.class == ObjectClass::Container && d.loot {
         Some(LOOT)
     } else if matches!(d.class, ObjectClass::Portal | ObjectClass::GuildHallPortal) {
         Some(GO)

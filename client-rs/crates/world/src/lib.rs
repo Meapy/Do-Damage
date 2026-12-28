@@ -86,8 +86,8 @@ pub struct GameObj {
     /// How long the glide to the tick position takes, ms.
     glide_ms: f64,
     /// Every stat the server has sent, latest value.
-    pub stats: HashMap<u8, StatValue>,
-    stat_updated_at: HashMap<u8, i32>,
+    pub stats: rustc_hash::FxHashMap<u8, StatValue>,
+    stat_updated_at: rustc_hash::FxHashMap<u8, i32>,
     /// Whether it shows its walk frames: we hold a direction, or it glides (or just did) to a
     /// tick that moved it.
     pub moving: bool,
@@ -636,8 +636,8 @@ impl World {
             move_y: 0.0,
             last_tick_update_time: time,
             glide_ms: 0.0,
-            stats: HashMap::new(),
-            stat_updated_at: HashMap::new(),
+            stats: Default::default(),
+            stat_updated_at: Default::default(),
             moving: false,
             walk_until: i32::MIN / 2,
             walk_speed: 0.0,

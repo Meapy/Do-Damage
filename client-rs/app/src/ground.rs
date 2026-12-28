@@ -56,6 +56,51 @@ pub struct TileLayers {
     pub sink: i32,
 }
 
+/// The side of a chunk of `Squares`, in squares.
+const CHUNK: usize = 32;
+
+/// Something kept for each square of a map once it's worked out, in chunks made as they're first
+/// needed: a realm is 2048 squares a side, and we only ever see a little of it.
+struct Squares<T> {
+    width: usize,
+    height: usize,
+    chunks: Vec<Option<Box<[Option<T>]>>>,
+}
+
+impl<T: Copy> Squares<T> {
+    fn new(width: i32, height: i32) -> Self {
+        let (width, height) = (width.max(0) as usize, height.max(0) as usize);
+        let chunks = width.div_ceil(CHUNK) * height.div_ceil(CHUNK);
+        Self { width, height, chunks: std::iter::repeat_with(|| None).take(chunks).collect() }
+    }
+
+    /// Square (x, y)'s chunk and its place there, if it's on the map.
+    fn at(&self, x: i32, y: i32) -> Option<(usize, usize)> {
+        let (x, y) = (usize::try_from(x).ok()?, usize::try_from(y).ok()?);
+        (x < self.width && y < self.height).then(|| (x / CHUNK + y / CHUNK * self.width.div_ceil(CHUNK), x % CHUNK + y % CHUNK * CHUNK))
+    }
+
+    /// What's kept for a square (None: not worked out).
+    fn get(&self, x: i32, y: i32) -> Option<T> {
+        let (chunk, i) = self.at(x, y)?;
+        self.chunks[chunk].as_ref()?[i]
+    }
+
+    fn set(&mut self, x: i32, y: i32, value: T) {
+        if let Some((chunk, i)) = self.at(x, y) {
+            self.chunks[chunk].get_or_insert_with(|| vec![None; CHUNK * CHUNK].into_boxed_slice())[i] = Some(value);
+        }
+    }
+
+    fn forget(&mut self, x: i32, y: i32) {
+        if let Some((chunk, i)) = self.at(x, y) {
+            if let Some(chunk) = &mut self.chunks[chunk] {
+                chunk[i] = None;
+            }
+        }
+    }
+}
+
 #[derive(Default)]
 pub struct Ground {
     /// Per quadrant (0..4): the six mask sets, each a list of 4×4 alpha images.
@@ -72,7 +117,9 @@ pub struct Ground {
     /// flat map), for the World `world_id`, up to `log_seen` of its tile log and `layers_seen`
     /// of its floors (`World::layers_gen`). A square is worked out again when it or a neighbour
     /// changes.
-    squares: Vec<Vec<Option<Option<TileLayers>>>>,
+    squares: Vec<Squares<Option<TileLayers>>>,
+    /// The map's size `squares` is for.
+    size: (i32, i32),
     world_id: u64,
     log_seen: usize,
     layers_seen: u32,
@@ -230,11 +277,12 @@ impl Ground {
     /// Forget squares whose tile, or a neighbour's, changed since last time (all of them for a
     /// new map).
     fn sync(&mut self, world: &World) {
-        let n = (world.width.max(0) * world.height.max(0)) as usize;
         let floors = world.level_count();
-        if self.world_id != world.id() || self.squares.first().map_or(0, |s| s.len()) != n {
+        let size = (world.width, world.height);
+        if self.world_id != world.id() || self.squares.is_empty() || self.size != size {
             self.world_id = world.id();
-            self.squares = vec![vec![None; n]; floors];
+            self.size = size;
+            self.squares = (0..floors).map(|_| Squares::new(size.0, size.1)).collect();
             self.log_seen = 0;
             self.layers_seen = world.layers_gen();
             self.walls.clear();
@@ -243,10 +291,7 @@ impl Ground {
         if self.layers_seen != world.layers_gen() || self.squares.len() != floors {
             self.layers_seen = world.layers_gen();
             self.squares.truncate(1);
-            self.squares.resize(floors, vec![None; n]);
-            for s in self.squares.iter_mut().skip(1) {
-                s.iter_mut().for_each(|c| *c = None);
-            }
+            self.squares.resize_with(floors, || Squares::new(size.0, size.1));
         }
         let log = world.tile_log();
         if self.log_seen == log.len() {
@@ -259,11 +304,8 @@ impl Ground {
             let (x, y) = (i as i32 % w, i as i32 / w);
             for dy in -1..=1 {
                 for dx in -1..=1 {
-                    let (nx, ny) = (x + dx, y + dy);
-                    if nx >= 0 && ny >= 0 && nx < w && ny < world.height {
-                        for floor in self.squares.iter_mut() {
-                            floor[(nx + ny * w) as usize] = None;
-                        }
+                    for floor in self.squares.iter_mut() {
+                        floor.forget(x + dx, y + dy);
                     }
                 }
             }
@@ -284,14 +326,12 @@ impl Ground {
         if x < 0 || y < 0 || x >= world.width || y >= world.height {
             return None;
         }
-        let i = (x + y * world.width) as usize;
-        let cached = *self.squares.get(level as usize)?.get(i)?;
-        if let Some(cached) = cached {
+        if let Some(cached) = self.squares.get(level as usize)?.get(x, y) {
             return cached;
         }
         let at = Floor { world, level };
         let layers = self.work_out(at, data, sprites, renderer, x, y);
-        self.squares[level as usize][i] = Some(layers);
+        self.squares[level as usize].set(x, y, layers);
         layers
     }
 
@@ -688,6 +728,37 @@ pub fn scroll(kind: AnimateKind, dx: f64, dy: f64, time: i32) -> (f64, f64) {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn squares_are_kept_in_chunks_made_as_needed() {
+        // a realm's: nothing made until something is kept, then only its chunk
+        let mut s: Squares<i32> = Squares::new(2048, 2048);
+        assert_eq!((s.chunks.len(), s.get(1000, 1000)), (64 * 64, None));
+        assert!(s.chunks.iter().all(|c| c.is_none()));
+        for (x, y) in [(1000, 1000), (1001, 1000), (0, 0), (2047, 2047)] {
+            s.set(x, y, x + y * 10_000);
+        }
+        for (x, y) in [(1000, 1000), (1001, 1000), (0, 0), (2047, 2047)] {
+            assert_eq!(s.get(x, y), Some(x + y * 10_000));
+        }
+        assert_eq!(s.chunks.iter().filter(|c| c.is_some()).count(), 3);
+        s.forget(1000, 1000);
+        assert_eq!((s.get(1000, 1000), s.get(1001, 1000).is_some()), (None, true));
+        // off the map, and a map whose sides aren't whole chunks
+        let mut s: Squares<i32> = Squares::new(33, 5);
+        for (x, y) in [(-1, 0), (0, -1), (33, 0), (0, 5)] {
+            s.set(x, y, 1);
+            s.forget(x, y);
+            assert_eq!(s.get(x, y), None);
+        }
+        for y in 0..5 {
+            for x in 0..33 {
+                s.set(x, y, x * 10 + y);
+            }
+        }
+        assert!((0..5).all(|y| (0..33).all(|x| s.get(x, y) == Some(x * 10 + y))));
+        assert_eq!(Squares::<i32>::new(0, 0).get(0, 0), None);
+    }
 
     #[test]
     fn rotation_is_clockwise() {

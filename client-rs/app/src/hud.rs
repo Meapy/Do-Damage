@@ -802,10 +802,10 @@ pub fn cut_rect(renderer: &mut Renderer, r: [f32; 4], cut: f32, cuts: [bool; 4],
 /// `GameObject.getColor`: the `<Color>`, else the texture's most common colour).
 #[derive(Default)]
 pub struct MapColors {
-    tiles: HashMap<u16, u32>,
+    tiles: rustc_hash::FxHashMap<u16, u32>,
     /// `tiles` by tile type (u32::MAX: not worked out yet).
     tile_fast: Vec<u32>,
-    objects: HashMap<u16, u32>,
+    objects: rustc_hash::FxHashMap<u16, u32>,
 }
 
 fn most_common_color(img: &image::RgbaImage) -> u32 {
@@ -3449,7 +3449,7 @@ pub fn draw_bag_previews(ui: &mut Ui, world: &World, camera: &crate::view::Camer
     let icon = 26.0 * s;
     let pad = 3.0 * s;
     for o in world.objects.values() {
-        if !ui.data.objects.get(&o.object_type).is_some_and(|d| d.class == ObjectClass::Container && d.xml.has("Loot")) {
+        if !ui.data.objects.get(&o.object_type).is_some_and(|d| d.class == ObjectClass::Container && d.loot) {
             continue;
         }
         let items: Vec<i32> = (0..8u8).map(|i| o.stat_int(slot_stat(i)).unwrap_or(-1)).filter(|&t| t > 0).collect();

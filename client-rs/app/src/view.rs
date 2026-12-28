@@ -142,7 +142,7 @@ fn draw_model_shadow(scene: &Scene, renderer: &mut Renderer, obj: &GameObj, desc
 thread_local! {
     /// Each model's shadow outline at each turn it's placed at (`shadow_hull`), by its vertex
     /// list's address (models live as long as the game data) and the turn.
-    static SHADOW_HULLS: std::cell::RefCell<std::collections::HashMap<(usize, u32), std::rc::Rc<Vec<[f64; 2]>>>> =
+    static SHADOW_HULLS: std::cell::RefCell<rustc_hash::FxHashMap<(usize, u32), std::rc::Rc<Vec<[f64; 2]>>>> =
         Default::default();
 }
 
@@ -1639,7 +1639,7 @@ pub fn draw(scene: &Scene, renderer: &mut Renderer, redrawer: &mut Redrawer, gro
     // Shiny items: a bag with one in it sparkles, and whoever wears one glints (`shiny.rs`)
     for (_, item) in items.iter() {
         let Item::Sprite { obj, desc } = item else { continue };
-        let bag = matches!(desc.class, ObjectClass::Container | ObjectClass::OneWayContainer) && desc.xml.has("Loot");
+        let bag = matches!(desc.class, ObjectClass::Container | ObjectClass::OneWayContainer) && desc.loot;
         if !(bag || desc.player) || hidden(obj) || scene.particles.disabled || is_ghost(scene, obj, desc) || !crate::shiny::holds(obj, if bag { 8 } else { 4 }) {
             continue;
         }
@@ -1834,7 +1834,7 @@ pub fn draw(scene: &Scene, renderer: &mut Renderer, redrawer: &mut Redrawer, gro
     // (the server's `Turret.cs`: their health wears down, and allies heal it).
     for (_, item) in items.iter().filter(|_| scene.show.hp_bars) {
         let Item::Sprite { obj, desc } = item else { continue };
-        let turret = desc.xml.has("TurretHead");
+        let turret = desc.turret_head.is_some();
         // a ghost has no health to show
         if !(desc.enemy || desc.player || turret) || (desc.no_mini_map && !turret) || fade(scene, obj, desc) <= 0.0 || hidden(obj) || is_ghost(scene, obj, desc) {
             continue;
@@ -1954,12 +1954,12 @@ pub fn draw(scene: &Scene, renderer: &mut Renderer, redrawer: &mut Redrawer, gro
         let (Item::Sprite { obj, desc } | Item::Model { obj, desc, .. }) = item else { continue };
         let player = desc.player && Some(obj.id) != world.me;
         // Portal.draw: the Nexus's realm portals show their name and player count.
-        let realm_portal = desc.class == ObjectClass::Portal && desc.xml.has("NexusPortal");
+        let realm_portal = desc.class == ObjectClass::Portal && desc.nexus_portal;
         if !(desc.show_name || player || realm_portal) || fade(scene, obj, desc) <= 0.0 || hidden(obj) {
             continue;
         }
         // the Lantern Company: in their own colour, with "NPC" under it, so nobody takes one for a player
-        if !player && desc.xml.has("Company") {
+        if !player && desc.company {
             let [px, py] = scene.stand(obj);
             let style = Style { size: (16.0 * k).round().max(9.0), bold: true, color: COMPANY_COLOR };
             text.draw_centered(fonts, renderer, &desc.display_id, px, py, style);
@@ -2021,7 +2021,7 @@ pub fn draw(scene: &Scene, renderer: &mut Renderer, redrawer: &mut Redrawer, gro
 /// `GameObject.draw` for sprite objects. Returns where the sprite's top centre is drawn.
 /// One of the Lantern Company, strolling about: not a new player's own guide (`newcomer.rs`).
 pub fn is_adventurer(desc: &ObjectDesc) -> bool {
-    desc.show_name && !desc.player && desc.xml.has("Company") && !is_guide(desc)
+    desc.show_name && !desc.player && desc.company && !is_guide(desc)
 }
 
 /// The Company's teal, for their names.
@@ -2058,7 +2058,7 @@ fn fade(scene: &Scene, obj: &GameObj, desc: &ObjectDesc) -> f32 {
             obj.stat_int_remaining(bsk_proto::stat::LIFETIME_MS, scene.time),
             PORTAL_EXPIRY_WARNING_MS,
         )
-    } else if matches!(desc.class, ObjectClass::Container | ObjectClass::OneWayContainer) && desc.xml.has("Loot") {
+    } else if matches!(desc.class, ObjectClass::Container | ObjectClass::OneWayContainer) && desc.loot {
         (
             obj.stat_int_remaining(bsk_proto::stat::HEALTH, scene.time),
             BAG_EXPIRY_WARNING_MS,
@@ -2076,7 +2076,7 @@ fn fade(scene: &Scene, obj: &GameObj, desc: &ObjectDesc) -> f32 {
 /// player's reflection wearing theirs (`<Reflection/>`: the Duat's, DuatReflection.cs); none for
 /// a ghost, one faded out, or while particles are off.
 fn wearer(scene: &Scene, obj: &GameObj, desc: &ObjectDesc, me: Option<i32>, k: f32) -> Option<crate::auras::Wearer> {
-    if !(desc.player || desc.xml.has("Reflection")) || scene.particles.disabled || is_ghost(scene, obj, desc) {
+    if !(desc.player || desc.reflection) || scene.particles.disabled || is_ghost(scene, obj, desc) {
         return None;
     }
     let aura = obj.stat_int(bsk_proto::stat::AURA).unwrap_or(0).clamp(0, 255) as u8;
@@ -2204,7 +2204,7 @@ fn draw_sprite_faded(scene: &Scene, renderer: &mut Renderer, redrawer: &mut Redr
     let glow = glow_stat.and_then(|s| obj.stat_int(s)).filter(|&g| g > 0 && g <= 0xFF_FFFF).unwrap_or(0) as u32;
     let ghost = is_ghost(scene, obj, desc);
     // one of the Scroll of the Ka's clones (`<KaClone/>`): a pale violet ghost of its player
-    let ka = !ghost && !desc.player && !desc.enemy && desc.xml.has("KaClone");
+    let ka = !ghost && !desc.player && !desc.enemy && desc.ka_clone;
     let glow = if ghost { GHOST_GLOW } else if ka { KA_GLOW } else { glow };
     let sprite = redrawer.get_glowing(scene.sprites, renderer, look.src, look.mirror, size, dye, glow)?;
     // The canvas's bottom centre stands on the object (raised by its z); sprites scale with the
@@ -2320,12 +2320,12 @@ fn draw_headed(scene: &Scene, renderer: &mut Renderer, redrawer: &mut Redrawer, 
 /// turned the way it aims (particles/turret.rs), kicked back by a shot, on its base's turntable
 /// `turret::HEAD_Z` tiles up, where its shots leave the barrel.
 fn draw_turret_head(scene: &Scene, renderer: &mut Renderer, redrawer: &mut Redrawer, obj: &GameObj, desc: &ObjectDesc) {
-    let index = desc.xml.int("TurretHead", -1);
-    let Some(file) = desc.xml.child("Texture").and_then(|t| t.child("File")).map(|f| f.text.trim().to_owned()) else { return };
-    if index < 0 || fade(scene, obj, desc) <= 0.0 {
+    let Some(index) = desc.turret_head.and_then(|i| u32::try_from(i).ok()) else { return };
+    if fade(scene, obj, desc) <= 0.0 {
         return;
     }
-    let Some(src) = scene.sprites.tile_src(&file, index as u32) else { return };
+    let Some(file) = desc.xml.child("Texture").and_then(|t| t.child("File")) else { return };
+    let Some(src) = scene.sprites.tile_src(file.text.trim(), index) else { return };
     let size = obj.stat_int(2).unwrap_or(desc.min_size);
     let Some(sprite) = redrawer.get_padded(scene.sprites, renderer, src, false, size, None, true) else { return };
     let cam = scene.camera;
@@ -2485,7 +2485,7 @@ struct ModelTri {
 thread_local! {
     /// By the model (its vertex list's address: models live as long as the game data), its turn
     /// and how it's lit and sorted (`ModelView::key`).
-    static MODEL_VIEWS: std::cell::RefCell<std::collections::HashMap<(usize, u32, u32, bool), ModelView>> = Default::default();
+    static MODEL_VIEWS: std::cell::RefCell<rustc_hash::FxHashMap<(usize, u32, u32, bool), ModelView>> = Default::default();
 }
 
 /// How far a decal is drawn in front of its place (tiles toward the viewer), over the face it
