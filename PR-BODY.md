@@ -48,6 +48,7 @@ Release 2.7.10: the Elder Ice Tomb, the Elder Mad Lab, White Winter's extra whit
 - **Revived characters leave the Legends:** when staff brought a character back, it stayed on the Legends as if it were still dead. Now its death goes from the week's, month's, all-time and Hard Mode boards, Recent Deaths and the Scrying Glass's replays, as it already did from the player's graveyard. Characters revived before this are taken off too. If one dies again, it's listed again.
 
 ### Quests and goals
+- **This month's gift is a Lil' Bes:** until the end of 25 January (UTC), every account with 5 stars can claim a free Bes on the quest log's Daily Rewards tab, as with the Lil' Oryx and the character slot and vault chest before. His generator, otherwise a rare drop from Bes in the Tomb of the Ancients, comes to the vault's gift chest. He does about 600 damage a second, breaks armor and heals his owner; using him replaces the pet you have out.
 - **Half the fame:** daily, weekly and monthly quests, the bonuses for finishing a set, achievements and the Warcaller's goals (every tier, Overdrive and the top prize) now pay about half the fame they did, in round numbers: a daily quest 50 to 100, a weekly 200 to 300, a monthly 750 to 1,100, an achievement's tiers 10, 50, 125 and 375. Their items, potions and loot rolls are the same, and so are the daily login rewards and First Steps. A reward earned but not claimed yet pays the new amount.
 
 ### Elder dungeons
@@ -239,6 +240,10 @@ Release 2.7.10: the Elder Ice Tomb, the Elder Mad Lab, White Winter's extra whit
 - World server and website redeploy; nobody is disconnected. The client shows what the server sends. No Redis data changes: amounts are read when a reward is claimed, so earned but unclaimed ones, this week's goals included, pay the new amount. Nothing for the owner to do.
 - Left as they were: the daily login rewards, First Steps, the Realm Pass.
 
+### The Lil' Bes gift
+- `lil_bes_2027_01` in `quests.json`'s `gifts`: a Bes Generator, once per account, 28 December to 25 January (UTC days, both included). The December gift ended on the 27th. Its title and text are in all 17 of `client/src/lang/*.json`.
+- World server, and the client for the translations (an older one shows the gift in English); nobody is disconnected. Redis: the claim is kept by id in the account's quest state like any gift's; nothing migrated. Nothing for the owner to do. It can only be claimed once this release is deployed: if that's late, move `until`.
+
 ### XP ducks for level 1 characters
 - What and why: asked for by the owner. A level 1 character entering the Nexus has the Support Bot replace the ducks that were shot, up to 100, on free tiles of the pond; the ones left stay. Every arrival at level 1 counts, not only a character's first. The check every five minutes, a new flock once all are gone, is unchanged.
 - `NexusGuide.cs` (`NewcomerArrived`, `SpawnGifts`), `NexusWorld.cs` (`AddToWorld`); the wiki's Nexus page, which also said ten minutes for five.
@@ -283,6 +288,7 @@ Release 2.7.10: the Elder Ice Tomb, the Elder Mad Lab, White Winter's extra whit
 
 ## Checks
 
+- The Lil' Bes gift: all 1,115 server tests, with a new one for its first and last day, what it gives and once per account; all 237 client tests; no line missing in any language; the wiki built and its Quests page read. Not claimed in the game: it goes the same way as the two gifts before it. No native speaker has read the translations.
 - The loot calculator: all 1,114 server tests, one of them comparing the calculator's drop tables with the game's. The page's maths against the server's own functions for every drop of every monster in it and four kinds of player: 49,780 chances, all the same. The simulator against the odds for 90 bosses, 40,000 kills each. Links from 1,144 items, bosses and dungeons to it open what they name. Used in a browser on a desktop and at a phone's size: both searches, options, kills so far, bags, wish list, sets, shared links, Back. Not compared with bags dropped in the game.
 - The DPS calculator: the page's script and the wiki's own maths agree on all 268 weapons in six setups each, and the number of shots that hit agrees with shots flown step by step for six weapons that spread, but for one shot at a few distances. The site built and every page audited; the calculator used in a browser, at phone size too. Not compared with a Training Dummy in the game.
 - The website and wiki for search engines: the site built and every page audited by a script (titles and descriptions there, unlike any other page's and short enough, one h1, tags, breadcrumbs that parse, no broken links or anchors). On a real Caddy with the deploy's own lines: all 56 old addresses answer 301 to a page that's there, a wrong address gets the 404 page as a 404, only files with `?v=` are cached. The deploy's Caddyfile for the website's machine passes `caddy validate`. Looked at in the browser: the home page, a class page and Classes, the first and last at a phone's size too. Not checked: the gateway's page with its new title, as built for the web.

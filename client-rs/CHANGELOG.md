@@ -60,6 +60,7 @@ details). Add to a group's line when a change adds to it, rather than adding ano
 - **Revived characters leave the Legends:** when staff bring a character back, its death goes from every Legends board, Recent Deaths and the Scrying Glass's replays, as it does from your graveyard. Characters revived before now are taken off too.
 
 ### Quests and goals
+- **This month's gift is a Lil' Bes:** until the end of 25 January (UTC), every account can claim a free Bes pet on the quest log's Daily Rewards tab (from 5 stars). His generator comes to your vault's gift chest: use it to make him your pet.
 - **Half the fame:** quests, their bonuses, achievements and the Warcaller's goals now pay about half the fame they did, in round numbers. Their items and loot rolls are the same, and so are the daily login rewards and First Steps. A reward you've earned but not claimed yet pays the new amount.
 
 ### Elder dungeons

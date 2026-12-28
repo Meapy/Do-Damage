@@ -432,6 +432,22 @@ namespace Tests
             Assert.False(book.ClaimGift(gift.Id, open).Ok);
         }
 
+        [Fact]
+        public void JanuarysGiftIsALilBes()
+        {
+            var gift = Data.Gift("lil_bes_2027_01");
+            Assert.NotNull(gift);
+            var book = NewBook();
+            Assert.DoesNotContain(gift, book.OpenGifts(new DateTime(2026, 12, 27, 23, 59, 0, DateTimeKind.Utc)));
+            Assert.DoesNotContain(gift, book.OpenGifts(new DateTime(2027, 1, 26, 0, 0, 0, DateTimeKind.Utc)));
+            Assert.Equal(gift, book.OpenGifts(new DateTime(2026, 12, 28, 0, 0, 0, DateTimeKind.Utc)).Single());
+            var open = new DateTime(2027, 1, 25, 23, 59, 0, DateTimeKind.Utc);
+            var claim = book.ClaimGift(gift.Id, open);
+            Assert.True(claim.Ok, claim.Message);
+            Assert.Equal("Bes Generator", claim.Rewards.Single().Item);
+            Assert.False(book.ClaimGift(gift.Id, open).Ok);
+        }
+
         // First Steps: one after another for a new account, each owed once, a pet at the end
         [Fact]
         public void FirstStepsGoOneByOneToAPet()
