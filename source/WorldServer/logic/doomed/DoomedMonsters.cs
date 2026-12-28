@@ -196,19 +196,19 @@ namespace WorldServer.logic.doomed
             null,
             new LootBehavior(
                         new LootDef(0, 6, 0, 8,
-                            Tuple.Create(0.1, (ILoot) new TierLoot(1, ItemType.Ability)),
-                            Tuple.Create(0.1, (ILoot) new TierLoot(2, ItemType.Ability)),
+                            Tuple.Create(0.05, (ILoot) new TierLoot(1, ItemType.Ability)),
+                            Tuple.Create(0.05, (ILoot) new TierLoot(2, ItemType.Ability)),
                             Tuple.Create(0.5, (ILoot) PotionLoot.Instance)
                             ),
                         Tuple.Create(100, new LootDef(0, 3, 0, 8,
-                            Tuple.Create(0.20, (ILoot) new TierLoot(6, ItemType.Weapon)),
-                            Tuple.Create(0.12, (ILoot) new TierLoot(7, ItemType.Weapon)),
-                            Tuple.Create(0.20, (ILoot) new TierLoot(6, ItemType.Armor)),
-                            Tuple.Create(0.12, (ILoot) new TierLoot(7, ItemType.Armor)),
-                            Tuple.Create(0.80, (ILoot) new TierLoot(2, ItemType.Ring)),
-                            Tuple.Create(0.20, (ILoot) new TierLoot(3, ItemType.Ring)),
+                            Tuple.Create(0.1, (ILoot) new TierLoot(6, ItemType.Weapon)),
+                            Tuple.Create(0.06, (ILoot) new TierLoot(7, ItemType.Weapon)),
+                            Tuple.Create(0.1, (ILoot) new TierLoot(6, ItemType.Armor)),
+                            Tuple.Create(0.06, (ILoot) new TierLoot(7, ItemType.Armor)),
+                            Tuple.Create(0.4, (ILoot) new TierLoot(2, ItemType.Ring)),
+                            Tuple.Create(0.1, (ILoot) new TierLoot(3, ItemType.Ring)),
                             Tuple.Create(0.008, (ILoot)new ItemLoot("Ent Ancient Sword")),
-                            Tuple.Create(0.05, (ILoot) new TierLoot(3, ItemType.Ability))
+                            Tuple.Create(0.025, (ILoot) new TierLoot(3, ItemType.Ability))
                             ))
                         ));
 
@@ -294,8 +294,8 @@ namespace WorldServer.logic.doomed
                         Tuple.Create(0.06, (ILoot) new ItemLoot("Tincture of Dexterity")),
                         Tuple.Create(0.06, (ILoot) new ItemLoot("Tincture of Life")),
                         Tuple.Create(0.08, (ILoot) new ItemLoot("Green Drake Egg")),
-                        Tuple.Create(0.01, (ILoot) new StatPotionLoot(StatPotion.Att)),
-                        Tuple.Create(0.03, (ILoot) new TierLoot(7, ItemType.Armor))
+                        Tuple.Create(0.005, (ILoot) new StatPotionLoot(StatPotion.Att)),
+                        Tuple.Create(0.015, (ILoot) new TierLoot(7, ItemType.Armor))
                         ))
                     ));
 
@@ -322,20 +322,20 @@ namespace WorldServer.logic.doomed
             null,
             new LootBehavior(
                         new LootDef(0, 4, 0, 8,
-                            Tuple.Create(0.01, (ILoot) new TierLoot(1, ItemType.Ability)),
-                            Tuple.Create(0.01, (ILoot) new TierLoot(2, ItemType.Ability)),
-                            Tuple.Create(0.01, (ILoot) new TierLoot(5, ItemType.Weapon)),
-                            Tuple.Create(0.01, (ILoot) new TierLoot(5, ItemType.Armor)),
+                            Tuple.Create(0.005, (ILoot) new TierLoot(1, ItemType.Ability)),
+                            Tuple.Create(0.005, (ILoot) new TierLoot(2, ItemType.Ability)),
+                            Tuple.Create(0.005, (ILoot) new TierLoot(5, ItemType.Weapon)),
+                            Tuple.Create(0.005, (ILoot) new TierLoot(5, ItemType.Armor)),
                             Tuple.Create(0.5, (ILoot) PotionLoot.Instance)
                             ),
                         Tuple.Create(100, new LootDef(0, 2, 0, 8,
-                            Tuple.Create(0.10, (ILoot) new TierLoot(6, ItemType.Weapon)),
-                            Tuple.Create(0.06, (ILoot) new TierLoot(7, ItemType.Weapon)),
-                            Tuple.Create(0.10, (ILoot) new TierLoot(6, ItemType.Armor)),
-                            Tuple.Create(0.06, (ILoot) new TierLoot(7, ItemType.Armor)),
-                            Tuple.Create(0.20, (ILoot) new TierLoot(2, ItemType.Ring)),
-                            Tuple.Create(0.10, (ILoot) new TierLoot(3, ItemType.Ring)),
-                            Tuple.Create(0.01, (ILoot) new TierLoot(3, ItemType.Ability))
+                            Tuple.Create(0.05, (ILoot) new TierLoot(6, ItemType.Weapon)),
+                            Tuple.Create(0.03, (ILoot) new TierLoot(7, ItemType.Weapon)),
+                            Tuple.Create(0.05, (ILoot) new TierLoot(6, ItemType.Armor)),
+                            Tuple.Create(0.03, (ILoot) new TierLoot(7, ItemType.Armor)),
+                            Tuple.Create(0.1, (ILoot) new TierLoot(2, ItemType.Ring)),
+                            Tuple.Create(0.05, (ILoot) new TierLoot(3, ItemType.Ring)),
+                            Tuple.Create(0.005, (ILoot) new TierLoot(3, ItemType.Ability))
                             ))
                         ));
 
@@ -920,7 +920,7 @@ namespace WorldServer.logic.doomed
             null,
             new LootBehavior(
                     new LootDef(0, 2, 0, 8,
-                        Tuple.Create(0.03, (ILoot) new TierLoot(5, ItemType.Armor)),
+                        Tuple.Create(0.015, (ILoot) new TierLoot(5, ItemType.Armor)),
                         Tuple.Create(0.03, (ILoot) HpPotionLoot.Instance)
                         )
                     ));
@@ -961,7 +961,7 @@ namespace WorldServer.logic.doomed
                         Tuple.Create(0.03, (ILoot) MpPotionLoot.Instance)
                         ),
                     Tuple.Create(1, new LootDef(0, 1, 0, 8,
-                        Tuple.Create(0.05, (ILoot) new TierLoot(4, ItemType.Armor))
+                        Tuple.Create(0.025, (ILoot) new TierLoot(4, ItemType.Armor))
                         ))
                     ));
 
@@ -1039,7 +1039,7 @@ namespace WorldServer.logic.doomed
                         Tuple.Create(0.03, (ILoot) HpPotionLoot.Instance)
                         ),
                     Tuple.Create(1, new LootDef(0, 1, 0, 8,
-                        Tuple.Create(0.01, (ILoot) new TierLoot(2, ItemType.Ring))
+                        Tuple.Create(0.005, (ILoot) new TierLoot(2, ItemType.Ring))
                         ))
                     ));
 
@@ -5690,7 +5690,7 @@ namespace WorldServer.logic.doomed
             null,
             new LootBehavior(
                     new LootDef(0, 2, 0, 8,
-                        Tuple.Create(0.05, (ILoot) new TierLoot(4, ItemType.Armor)),
+                        Tuple.Create(0.025, (ILoot) new TierLoot(4, ItemType.Armor)),
                         Tuple.Create(0.03, (ILoot) MpPotionLoot.Instance)
                         )
                     ));
@@ -6857,7 +6857,7 @@ namespace WorldServer.logic.doomed
             null,
             new LootBehavior(
                     new LootDef(0, 2, 0, 8,
-                        Tuple.Create(0.03, (ILoot) new TierLoot(5, ItemType.Weapon)),
+                        Tuple.Create(0.015, (ILoot) new TierLoot(5, ItemType.Weapon)),
                         Tuple.Create(0.03, (ILoot) HpPotionLoot.Instance)
                         )
                     ));
@@ -7380,7 +7380,7 @@ namespace WorldServer.logic.doomed
             new LootBehavior(
                     new LootDef(0, 2, 0, 8,
                         Tuple.Create(0.03, (ILoot) HpPotionLoot.Instance),
-                        Tuple.Create(0.03, (ILoot) new TierLoot(5, ItemType.Weapon))
+                        Tuple.Create(0.015, (ILoot) new TierLoot(5, ItemType.Weapon))
                         )
                     ));
 
@@ -7587,16 +7587,16 @@ namespace WorldServer.logic.doomed
             null,
             new LootBehavior(LootDef.Empty,
                     Tuple.Create(100, new LootDef(0, 2, 0, 8,
-                        Tuple.Create(0.02, (ILoot) new ItemLoot("Golden Sword")),
-                        Tuple.Create(0.02, (ILoot) new ItemLoot("Ring of Greater Defense")),
-                        Tuple.Create(0.02, (ILoot) new ItemLoot("Steel Helm")),
+                        Tuple.Create(0.01, (ILoot) new ItemLoot("Golden Sword")),
+                        Tuple.Create(0.01, (ILoot) new ItemLoot("Ring of Greater Defense")),
+                        Tuple.Create(0.01, (ILoot) new ItemLoot("Steel Helm")),
                             Tuple.Create(0.01, (ILoot)new ItemLoot("Red Demon Generator")),
                             Tuple.Create(0.01, (ILoot)new ItemLoot("Large Red Diamond Cloth")),
                             Tuple.Create(0.01, (ILoot)new ItemLoot("Small Red Diamond Cloth")),
                         Tuple.Create(0.5, (ILoot) HpPotionLoot.Instance),
                         Tuple.Create(0.5, (ILoot) MpPotionLoot.Instance),
-                        Tuple.Create(0.01, (ILoot) new StatPotionLoot(StatPotion.Spd)),
-                        Tuple.Create(0.01, (ILoot) new StatPotionLoot(StatPotion.Att))
+                        Tuple.Create(0.005, (ILoot) new StatPotionLoot(StatPotion.Spd)),
+                        Tuple.Create(0.005, (ILoot) new StatPotionLoot(StatPotion.Att))
                         ))
                     ));
 

@@ -34,12 +34,12 @@ namespace WorldServer.logic
                 new Spawn("Hobbit Archer", maxChildren: 4, coolDown: 12000, givesNoXp: false),
                 new Spawn("Hobbit Rogue", maxChildren: 3, coolDown: 6000, givesNoXp: false)
                 ),
-            new TierLoot(2, ItemType.Weapon, 0.3),
-            new TierLoot(2, ItemType.Armor, 0.3),
-            new TierLoot(1, ItemType.Ring, 0.11),
-            new TierLoot(1, ItemType.Ability, 0.39),
-            new TierLoot(2, ItemType.Ability, 0.15),
-            new TierLoot(2, ItemType.Ring, 0.04),
+            new TierLoot(2, ItemType.Weapon, 0.15),
+            new TierLoot(2, ItemType.Armor, 0.15),
+            new TierLoot(1, ItemType.Ring, 0.055),
+            new TierLoot(1, ItemType.Ability, 0.195),
+            new TierLoot(2, ItemType.Ability, 0.075),
+            new TierLoot(2, ItemType.Ring, 0.02),
             new ItemLoot("Health Potion", 0.02),
             new ItemLoot("Magic Potion", 0.02)
             )
@@ -109,12 +109,12 @@ namespace WorldServer.logic
                 new Spawn("Undead Hobbit Archer", maxChildren: 4, coolDown: 12000, givesNoXp: false),
                 new Spawn("Undead Hobbit Rogue", maxChildren: 3, coolDown: 6000, givesNoXp: false)
                 ),
-            new TierLoot(3, ItemType.Weapon, 0.3),
-            new TierLoot(3, ItemType.Armor, 0.3),
-            new TierLoot(1, ItemType.Ring, 0.12),
-            new TierLoot(1, ItemType.Ability, 0.39),
-            new TierLoot(2, ItemType.Ability, 0.2),
-            new TierLoot(2, ItemType.Ring, 0.06),
+            new TierLoot(3, ItemType.Weapon, 0.15),
+            new TierLoot(3, ItemType.Armor, 0.15),
+            new TierLoot(1, ItemType.Ring, 0.06),
+            new TierLoot(1, ItemType.Ability, 0.195),
+            new TierLoot(2, ItemType.Ability, 0.1),
+            new TierLoot(2, ItemType.Ring, 0.03),
             new ItemLoot("Magic Potion", 0.03)
             )
         .Init("Undead Hobbit Archer",
@@ -252,12 +252,12 @@ namespace WorldServer.logic
                 new Spawn("Elf Swordsman", maxChildren: 4, coolDown: 7000, givesNoXp: false),
                 new Spawn("Elf Mage", maxChildren: 1, coolDown: 8000, givesNoXp: false)
                 ),
-            new TierLoot(2, ItemType.Weapon, 0.36),
-            new TierLoot(2, ItemType.Armor, 0.36),
-            new TierLoot(1, ItemType.Ring, 0.11),
-            new TierLoot(1, ItemType.Ability, 0.39),
-            new TierLoot(2, ItemType.Ability, 0.15),
-            new TierLoot(2, ItemType.Ring, 0.04),
+            new TierLoot(2, ItemType.Weapon, 0.18),
+            new TierLoot(2, ItemType.Armor, 0.18),
+            new TierLoot(1, ItemType.Ring, 0.055),
+            new TierLoot(1, ItemType.Ability, 0.195),
+            new TierLoot(2, ItemType.Ability, 0.075),
+            new TierLoot(2, ItemType.Ring, 0.02),
             new ItemLoot("Health Potion", 0.02),
             new ItemLoot("Magic Potion", 0.02)
             )
@@ -363,12 +363,12 @@ namespace WorldServer.logic
                 new Spawn("Goblin Rogue", maxChildren: 7, coolDown: 12000, givesNoXp: false),
                 new Spawn("Goblin Warrior", maxChildren: 7, coolDown: 12000, givesNoXp: false)
                 ),
-            new TierLoot(3, ItemType.Weapon, 0.3),
-            new TierLoot(3, ItemType.Armor, 0.3),
-            new TierLoot(1, ItemType.Ring, 0.09),
-            new TierLoot(1, ItemType.Ability, 0.38),
-            new TierLoot(2, ItemType.Ability, 0.2),
-            new TierLoot(2, ItemType.Ring, 0.06),
+            new TierLoot(3, ItemType.Weapon, 0.15),
+            new TierLoot(3, ItemType.Armor, 0.15),
+            new TierLoot(1, ItemType.Ring, 0.045),
+            new TierLoot(1, ItemType.Ability, 0.19),
+            new TierLoot(2, ItemType.Ability, 0.1),
+            new TierLoot(2, ItemType.Ring, 0.03),
             new ItemLoot("Health Potion", 0.02),
             new ItemLoot("Magic Potion", 0.02)
             )
@@ -442,12 +442,12 @@ namespace WorldServer.logic
                 new Spawn("Sandsman Archer", maxChildren: 2, coolDown: 10000, givesNoXp: false),
                 new Spawn("Sandsman Sorcerer", maxChildren: 3, coolDown: 8000, givesNoXp: false)
                 ),
-            new TierLoot(3, ItemType.Weapon, 0.3),
-            new TierLoot(3, ItemType.Armor, 0.3),
-            new TierLoot(1, ItemType.Ring, 0.11),
-            new TierLoot(1, ItemType.Ability, 0.39),
-            new TierLoot(2, ItemType.Ability, 0.15),
-            new TierLoot(2, ItemType.Ring, 0.04),
+            new TierLoot(3, ItemType.Weapon, 0.15),
+            new TierLoot(3, ItemType.Armor, 0.15),
+            new TierLoot(1, ItemType.Ring, 0.055),
+            new TierLoot(1, ItemType.Ability, 0.195),
+            new TierLoot(2, ItemType.Ability, 0.075),
+            new TierLoot(2, ItemType.Ring, 0.02),
             new ItemLoot("Health Potion", 0.04),
             new ItemLoot("Tan Cat Generator", 0.00125)
             )
@@ -518,12 +518,12 @@ namespace WorldServer.logic
                     ),
                 new DropPortalOnDeath("Pirate Cave Portal", .01)
                 ),
-            new TierLoot(2, ItemType.Weapon, 0.14),
-            new TierLoot(2, ItemType.Armor, 0.19),
-            new TierLoot(1, ItemType.Ring, 0.05),
-            new TierLoot(1, ItemType.Ability, 0.28),
-            new TierLoot(2, ItemType.Ability, 0.12),
-            new TierLoot(2, ItemType.Ring, 0.04),
+            new TierLoot(2, ItemType.Weapon, 0.07),
+            new TierLoot(2, ItemType.Armor, 0.095),
+            new TierLoot(1, ItemType.Ring, 0.025),
+            new TierLoot(1, ItemType.Ability, 0.14),
+            new TierLoot(2, ItemType.Ability, 0.06),
+            new TierLoot(2, ItemType.Ring, 0.02),
             new ItemLoot("Health Potion", 0.02),
             new ItemLoot("Magic Potion", 0.02),
             new ItemLoot("Crab Generator", 0.000625)

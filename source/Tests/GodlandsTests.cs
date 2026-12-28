@@ -27,12 +27,13 @@ namespace Tests
             return (res.GameData, db.Definitions.Keys.ToHashSet(), db);
         });
 
-        private static Tuple<string, double>[] Gods()
+        private static Dictionary<TerrainType, Tuple<int, Tuple<string, double>[]>> Region()
         {
             var field = typeof(RealmManager).GetField("RegionMobs", BindingFlags.NonPublic | BindingFlags.Static);
-            var table = (Dictionary<TerrainType, Tuple<int, Tuple<string, double>[]>>)field.GetValue(null);
-            return table[TerrainType.Mountains].Item2;
+            return (Dictionary<TerrainType, Tuple<int, Tuple<string, double>[]>>)field.GetValue(null);
         }
+
+        private static Tuple<string, double>[] Gods() => Region()[TerrainType.Mountains].Item2;
 
         // the chances are taken in turn against one roll: over 1 and the last are never picked
         [Fact]
@@ -82,7 +83,7 @@ namespace Tests
         {
             var (data, _, db) = Game.Value;
             var defs = new List<LootDef>();
-            foreach (var drop in db.Definitions[data.IdToObjectType[monster]].Item2)
+            foreach (var drop in db.Definitions[data.IdToObjectType[monster]].Item2 ?? new Loot())
                 drop.Populate(defs);
             return defs.Where(counts).Sum(d => d.Probabilty);
         }
@@ -96,6 +97,17 @@ namespace Tests
             {
                 Assert.True(Potions(god) is >= 0.0199 and <= 0.0751, $"{god}: {Potions(god)}");
                 Assert.True(Gear(god) is >= 0.2 and <= 0.361, $"{god}'s gear: {Gear(god)}");
+            }
+        }
+
+        // the easier monsters on the way there: three pieces from four kills at most, no stat potion
+        [Fact]
+        public void TheRealmsMonstersDropLittleGear()
+        {
+            foreach (var mob in Region().Where(r => r.Key != TerrainType.Mountains).SelectMany(r => r.Value.Item2).Select(m => m.Item1))
+            {
+                Assert.True(Gear(mob) <= 0.751, $"{mob}'s gear: {Gear(mob)}");
+                Assert.Equal(0, Potions(mob));
             }
         }
 

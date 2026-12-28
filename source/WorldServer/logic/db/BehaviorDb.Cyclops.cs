@@ -77,8 +77,8 @@ namespace WorldServer.logic
                     ),
                 new Shoot(3)
                 ),
-            new ItemLoot("Golden Sword", 0.02),
-            new ItemLoot("Studded Leather Armor", 0.02),
+            new ItemLoot("Golden Sword", 0.01),
+            new ItemLoot("Studded Leather Armor", 0.01),
             new ItemLoot("Health Potion", 0.05)
             )
         .Init("Cyclops Warrior",
@@ -90,8 +90,8 @@ namespace WorldServer.logic
                     ),
                 new Shoot(3)
                 ),
-            new ItemLoot("Golden Sword", 0.03),
-            new ItemLoot("Golden Shield", 0.02),
+            new ItemLoot("Golden Sword", 0.015),
+            new ItemLoot("Golden Shield", 0.01),
             new ItemLoot("Health Potion", 0.05)
             )
         .Init("Cyclops Noble",
@@ -103,8 +103,8 @@ namespace WorldServer.logic
                     ),
                 new Shoot(3)
                 ),
-            new ItemLoot("Golden Dagger", 0.02),
-            new ItemLoot("Studded Leather Armor", 0.02),
+            new ItemLoot("Golden Dagger", 0.01),
+            new ItemLoot("Studded Leather Armor", 0.01),
             new ItemLoot("Health Potion", 0.05)
             )
         .Init("Cyclops Prince",
@@ -116,9 +116,9 @@ namespace WorldServer.logic
                     ),
                 new Shoot(3)
                 ),
-            new ItemLoot("Mithril Dagger", 0.02),
-            new ItemLoot("Plate Mail", 0.02),
-            new ItemLoot("Seal of the Divine", 0.01),
+            new ItemLoot("Mithril Dagger", 0.01),
+            new ItemLoot("Plate Mail", 0.01),
+            new ItemLoot("Seal of the Divine", 0.005),
             new ItemLoot("Health Potion", 0.05)
             )
         .Init("Cyclops King",
@@ -130,8 +130,8 @@ namespace WorldServer.logic
                     ),
                 new Shoot(3)
                 ),
-            new ItemLoot("Golden Sword", 0.02),
-            new ItemLoot("Mithril Armor", 0.02),
+            new ItemLoot("Golden Sword", 0.01),
+            new ItemLoot("Mithril Armor", 0.01),
             new ItemLoot("Health Potion", 0.05)
             );
     }

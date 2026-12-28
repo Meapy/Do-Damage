@@ -494,6 +494,11 @@ namespace WorldServer.core.objects
             var playerDesc = GameServer.Resources.GameData.Classes[ObjectType];
             return playerDesc.Stats.Where((t, i) => Stats.Base[i] >= t.MaxValue).Count();
         }
+
+        // whether the stat of this index is at its class's highest, or past it
+        public bool IsStatMaxed(int idx) =>
+            Stats.Base[idx] >= GameServer.Resources.GameData.Classes[ObjectType].Stats[idx].MaxValue;
+
         public override void Init(World owner)
         {
             base.Init(owner);

@@ -19,7 +19,7 @@ namespace WorldServer.logic
                     new Wander(1.4)
                     )
                 ),
-            new TierLoot(5, ItemType.Weapon, 0.02),
+            new TierLoot(5, ItemType.Weapon, 0.01),
             new ItemLoot("Magic Potion", 0.05)
             )
         .Init("Ice Sprite",
@@ -31,7 +31,7 @@ namespace WorldServer.logic
                     new Wander(1.4)
                     )
                 ),
-            new TierLoot(2, ItemType.Ability, 0.04),
+            new TierLoot(2, ItemType.Ability, 0.02),
             new ItemLoot("Magic Potion", 0.05),
             new ItemLoot("White Cat Generator", 0.000625)
             )
@@ -44,7 +44,7 @@ namespace WorldServer.logic
                     new Wander(1.4)
                     )
                 ),
-            new TierLoot(6, ItemType.Armor, 0.01),
+            new TierLoot(6, ItemType.Armor, 0.005),
             new ItemLoot("Magic Potion", 0.05),
             new ItemLoot("Purple Penguin Generator", 0.000625)
             )
@@ -59,13 +59,13 @@ namespace WorldServer.logic
                     new Wander(0.6)
                     )
                 ),
-            new TierLoot(4, ItemType.Weapon, 0.18),
-            new TierLoot(5, ItemType.Weapon, 0.05),
-            new TierLoot(5, ItemType.Armor, 0.21),
-            new TierLoot(6, ItemType.Armor, 0.035),
+            new TierLoot(4, ItemType.Weapon, 0.09),
+            new TierLoot(5, ItemType.Weapon, 0.025),
+            new TierLoot(5, ItemType.Armor, 0.105),
+            new TierLoot(6, ItemType.Armor, 0.0175),
             new ItemLoot("Magic Potion", 0.03),
-            new TierLoot(2, ItemType.Ring, 0.07),
-            new TierLoot(2, ItemType.Ability, 0.17)
+            new TierLoot(2, ItemType.Ring, 0.035),
+            new TierLoot(2, ItemType.Ability, 0.085)
             )
         .Init("Orc Queen",
             new State(
@@ -189,14 +189,14 @@ namespace WorldServer.logic
                         )
                     )
                 ),
-            new TierLoot(5, ItemType.Weapon, 0.14),
-            new TierLoot(6, ItemType.Weapon, 0.05),
-            new TierLoot(5, ItemType.Armor, 0.19),
-            new TierLoot(6, ItemType.Armor, 0.02),
-            new TierLoot(2, ItemType.Ring, 0.07),
-            new TierLoot(3, ItemType.Ring, 0.001),
-            new TierLoot(2, ItemType.Ability, 0.28),
-            new TierLoot(3, ItemType.Ability, 0.01),
+            new TierLoot(5, ItemType.Weapon, 0.07),
+            new TierLoot(6, ItemType.Weapon, 0.025),
+            new TierLoot(5, ItemType.Armor, 0.095),
+            new TierLoot(6, ItemType.Armor, 0.01),
+            new TierLoot(2, ItemType.Ring, 0.035),
+            new TierLoot(3, ItemType.Ring, 0.0005),
+            new TierLoot(2, ItemType.Ability, 0.14),
+            new TierLoot(3, ItemType.Ability, 0.005),
             new ItemLoot("Health Potion", 0.15),
             new ItemLoot("Magic Potion", 0.07)
             )
@@ -257,12 +257,12 @@ namespace WorldServer.logic
                     new TimedTransition(1000, "idle")
                     )
                 ),
-            new TierLoot(4, ItemType.Weapon, 0.14),
-            new TierLoot(5, ItemType.Weapon, 0.05),
-            new TierLoot(5, ItemType.Armor, 0.20),
-            new TierLoot(6, ItemType.Armor, 0.02),
-            new TierLoot(2, ItemType.Ring, 0.07),
-            new TierLoot(2, ItemType.Ability, 0.27),
+            new TierLoot(4, ItemType.Weapon, 0.07),
+            new TierLoot(5, ItemType.Weapon, 0.025),
+            new TierLoot(5, ItemType.Armor, 0.1),
+            new TierLoot(6, ItemType.Armor, 0.01),
+            new TierLoot(2, ItemType.Ring, 0.035),
+            new TierLoot(2, ItemType.Ability, 0.135),
             new ItemLoot("Health Potion", 0.15),
             new ItemLoot("Magic Potion", 0.10),
             new ItemLoot("Blue Snail Generator", 0.000625)
@@ -328,13 +328,13 @@ namespace WorldServer.logic
                     ),
                 new Reproduce(densityMax: 1, densityRadius: 100)
                 ),
-            new TierLoot(3, ItemType.Weapon, 0.22),
-            new TierLoot(4, ItemType.Weapon, 0.05),
-            new TierLoot(3, ItemType.Armor, 0.22),
-            new TierLoot(4, ItemType.Armor, 0.12),
-            new TierLoot(5, ItemType.Armor, 0.02),
-            new TierLoot(1, ItemType.Ring, 0.1),
-            new TierLoot(1, ItemType.Ability, 0.21),
+            new TierLoot(3, ItemType.Weapon, 0.11),
+            new TierLoot(4, ItemType.Weapon, 0.025),
+            new TierLoot(3, ItemType.Armor, 0.11),
+            new TierLoot(4, ItemType.Armor, 0.06),
+            new TierLoot(5, ItemType.Armor, 0.01),
+            new TierLoot(1, ItemType.Ring, 0.05),
+            new TierLoot(1, ItemType.Ability, 0.105),
             new ItemLoot("Health Potion", 0.24),
             new ItemLoot("Magic Potion", 0.07)
             )
@@ -348,7 +348,7 @@ namespace WorldServer.logic
                 ),
             new ItemLoot("Health Potion", 0.01),
             new ItemLoot("Magic Potion", 0.01),
-            new TierLoot(2, ItemType.Armor, 0.01),
+            new TierLoot(2, ItemType.Armor, 0.005),
             new ItemLoot("Bat Generator", 0.0005)
             )
         .Init("Red Spider",
@@ -490,13 +490,13 @@ namespace WorldServer.logic
                     new TimedTransition(2600, "Circling")
                     )
                 ),
-            new TierLoot(3, ItemType.Weapon, 0.2),
-            new TierLoot(4, ItemType.Weapon, 0.12),
-            new TierLoot(3, ItemType.Armor, 0.2),
-            new TierLoot(4, ItemType.Armor, 0.15),
-            new TierLoot(5, ItemType.Armor, 0.02),
-            new TierLoot(1, ItemType.Ring, 0.11),
-            new TierLoot(1, ItemType.Ability, 0.38),
+            new TierLoot(3, ItemType.Weapon, 0.1),
+            new TierLoot(4, ItemType.Weapon, 0.06),
+            new TierLoot(3, ItemType.Armor, 0.1),
+            new TierLoot(4, ItemType.Armor, 0.075),
+            new TierLoot(5, ItemType.Armor, 0.01),
+            new TierLoot(1, ItemType.Ring, 0.055),
+            new TierLoot(1, ItemType.Ability, 0.19),
             new ItemLoot("Magic Potion", 0.03)
             )
         .Init("Werelion",
@@ -533,12 +533,12 @@ namespace WorldServer.logic
                     new TimedTransition(30000, "idle")
                     )
                 ),
-            new TierLoot(4, ItemType.Weapon, 0.18),
-            new TierLoot(5, ItemType.Weapon, 0.05),
-            new TierLoot(5, ItemType.Armor, 0.24),
-            new TierLoot(6, ItemType.Armor, 0.03),
-            new TierLoot(2, ItemType.Ring, 0.07),
-            new TierLoot(2, ItemType.Ability, 0.2),
+            new TierLoot(4, ItemType.Weapon, 0.09),
+            new TierLoot(5, ItemType.Weapon, 0.025),
+            new TierLoot(5, ItemType.Armor, 0.12),
+            new TierLoot(6, ItemType.Armor, 0.015),
+            new TierLoot(2, ItemType.Ring, 0.035),
+            new TierLoot(2, ItemType.Ability, 0.1),
             new ItemLoot("Health Potion", 0.04),
             new ItemLoot("Magic Potion", 0.05),
             new ItemLoot("Lion Generator", 0.00125)
@@ -640,14 +640,14 @@ namespace WorldServer.logic
                     new EntityNotExistsTransition("Drake Baby", 8, "idle")
                     )
                 ),
-            new TierLoot(5, ItemType.Weapon, 0.14),
-            new TierLoot(6, ItemType.Weapon, 0.05),
-            new TierLoot(5, ItemType.Armor, 0.19),
-            new TierLoot(6, ItemType.Armor, 0.02),
-            new TierLoot(2, ItemType.Ring, 0.07),
-            new TierLoot(3, ItemType.Ring, 0.001),
-            new TierLoot(2, ItemType.Ability, 0.28),
-            new TierLoot(3, ItemType.Ability, 0.001),
+            new TierLoot(5, ItemType.Weapon, 0.07),
+            new TierLoot(6, ItemType.Weapon, 0.025),
+            new TierLoot(5, ItemType.Armor, 0.095),
+            new TierLoot(6, ItemType.Armor, 0.01),
+            new TierLoot(2, ItemType.Ring, 0.035),
+            new TierLoot(3, ItemType.Ring, 0.0005),
+            new TierLoot(2, ItemType.Ability, 0.14),
+            new TierLoot(3, ItemType.Ability, 0.0005),
             new ItemLoot("Health Potion", 0.09),
             new ItemLoot("Magic Potion", 0.12)
             )
@@ -799,12 +799,12 @@ namespace WorldServer.logic
                     new TimedTransition(1000, "idle")
                     )
                 ),
-            new TierLoot(4, ItemType.Weapon, 0.14),
-            new TierLoot(5, ItemType.Weapon, 0.05),
-            new TierLoot(5, ItemType.Armor, 0.19),
-            new TierLoot(6, ItemType.Armor, 0.02),
-            new TierLoot(2, ItemType.Ring, 0.07),
-            new TierLoot(2, ItemType.Ability, 0.27),
+            new TierLoot(4, ItemType.Weapon, 0.07),
+            new TierLoot(5, ItemType.Weapon, 0.025),
+            new TierLoot(5, ItemType.Armor, 0.095),
+            new TierLoot(6, ItemType.Armor, 0.01),
+            new TierLoot(2, ItemType.Ring, 0.035),
+            new TierLoot(2, ItemType.Ability, 0.135),
             new ItemLoot("Health Potion", 0.12),
             new ItemLoot("Magic Potion", 0.10)
             )
@@ -853,13 +853,13 @@ namespace WorldServer.logic
                         )
                     )
                 ),
-            new TierLoot(3, ItemType.Weapon, 0.2),
-            new TierLoot(4, ItemType.Weapon, 0.12),
-            new TierLoot(3, ItemType.Armor, 0.2),
-            new TierLoot(4, ItemType.Armor, 0.15),
-            new TierLoot(5, ItemType.Armor, 0.02),
-            new TierLoot(1, ItemType.Ring, 0.11),
-            new TierLoot(1, ItemType.Ability, 0.38),
+            new TierLoot(3, ItemType.Weapon, 0.1),
+            new TierLoot(4, ItemType.Weapon, 0.06),
+            new TierLoot(3, ItemType.Armor, 0.1),
+            new TierLoot(4, ItemType.Armor, 0.075),
+            new TierLoot(5, ItemType.Armor, 0.01),
+            new TierLoot(1, ItemType.Ring, 0.055),
+            new TierLoot(1, ItemType.Ability, 0.19),
             new ItemLoot("Magic Potion", 0.03),
             new ItemLoot("Grey Cat Generator", 0.000625)
             );

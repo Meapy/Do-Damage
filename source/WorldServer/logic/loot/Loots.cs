@@ -276,6 +276,22 @@ namespace WorldServer.logic.loot
                 : white;
         }
 
+        // the stat (its index) each Potion of Max maxes. Life's and Mana's aren't here: they drop as
+        // often whether it's maxed or not
+        public static readonly Dictionary<string, int> MaxPotionStats = new Dictionary<string, int>
+        {
+            ["Potion of Max Attack"] = 2,
+            ["Potion of Max Defense"] = 3,
+            ["Potion of Max Speed"] = 4,
+            ["Potion of Max Dexterity"] = 5,
+            ["Potion of Max Vitality"] = 6,
+            ["Potion of Max Wisdom"] = 7,
+        };
+
+        // a Potion of Max drops half as often for a character whose stat is at its highest already
+        public static double MaxPotionRate(string item, Func<int, bool> maxed) =>
+            item != null && MaxPotionStats.TryGetValue(item, out var stat) && maxed(stat) ? 0.5 : 1;
+
         // a boss's drops under a LootRate: that share of them, rounded up, picked at random
         public static List<Item> KeepShare(List<Item> drops, double share)
         {
@@ -423,6 +439,7 @@ namespace WorldServer.logic.loot
                                 ? i.RepeatProbability
                                 : i.Probabilty;
                         var own = itemChance * EventRate(item, events, DateTime.UtcNow);
+                        own *= MaxPotionRate(item.ObjectId, player.IsStatMaxed);
                         // Hard Mode: a white bag's item twice as likely, the Necromantic Relic 1.5 times
                         if (player.IsHardMode)
                             own *= core.HardModeRules.DropRate(item);
