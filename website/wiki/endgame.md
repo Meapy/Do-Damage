@@ -15,7 +15,7 @@ The far end of the realm: grey rock where the gods roam. `/godlands` takes you s
 {{gen:godlands}}
 
 They drop the realm's best gear and stat potions. Each god drops one kind of potion, more often
-the tougher it is (about 1 in 25 from a small god that comes in a group, up to 1 in 7 from
+the tougher it is (about 1 in 50 from a small god that comes in a group, up to 1 in 13 from
 Fenrir), and several drop dungeon portals. Five of them walk alone, out of the old myths, each a
 fight of its own:
 

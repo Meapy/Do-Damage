@@ -81,8 +81,8 @@ namespace WorldServer.logic
                     ),
                 new Threshold(0.01,
                     new ItemLoot("Priest Generator", 0.01),
-                    new ItemLoot("Potion of Vitality", 1),
-                    new ItemLoot("Potion of Dexterity", 1),
+                    new ItemLoot("Potion of Vitality", 0.35),
+                    new ItemLoot("Potion of Dexterity", 0.35),
                     new ItemLoot("Helm of the Juggernaut", 0.004)
                     )
             )

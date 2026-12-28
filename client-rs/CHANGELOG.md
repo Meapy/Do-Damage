@@ -23,6 +23,7 @@ details). Add to a group's line when a change adds to it, rather than adding ano
 
 ### Realm 2
 - **No more crowds of Metal Golems:** the grey golems made more of themselves wherever players were, each with four satellites, until they filled the forests. Now there are only as many as of any other golem.
+- **Fewer stat potions from the realm:** the Godlands' gods, the lands' monsters, quests and camps drop them half as often, and a realm event brings between a half and one on average, at most half of what it did; the Hermit God's two are no longer certain. Gear, untiered items and dungeons' potions are as they were.
 
 ### The Crucible
 - **Second Ascent**, until the end of 9 January (UTC): climb the Crucible twice as often, two climbs a day, or four with a Gilded Realm Pass.

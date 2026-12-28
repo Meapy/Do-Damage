@@ -1531,14 +1531,14 @@ namespace WorldServer.logic
                     new ItemLoot("Tablet of the King's Avatar", 0.005)
                     ),
                 new Threshold(0.005,
-                    new ItemLoot("Potion of Defense", .2),
-                    new ItemLoot("Potion of Attack", .2),
-                    new ItemLoot("Potion of Speed", .2),
-                    new ItemLoot("Potion of Vitality", .2),
-                    new ItemLoot("Potion of Wisdom", .2),
-                    new ItemLoot("Potion of Dexterity", .2),
-                    new ItemLoot("Potion of Life", .2),
-                    new ItemLoot("Potion of Mana", .2)
+                    new ItemLoot("Potion of Defense", .1),
+                    new ItemLoot("Potion of Attack", .1),
+                    new ItemLoot("Potion of Speed", .1),
+                    new ItemLoot("Potion of Vitality", .1),
+                    new ItemLoot("Potion of Wisdom", .1),
+                    new ItemLoot("Potion of Dexterity", .1),
+                    new ItemLoot("Potion of Life", .1),
+                    new ItemLoot("Potion of Mana", .1)
                 ),
                 new Threshold(0.005,
                     new TierLoot(11, ItemType.Weapon, .1),

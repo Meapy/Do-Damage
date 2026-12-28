@@ -246,7 +246,7 @@ namespace WorldServer.logic
                 LootTemplates.BasicDrop()
                 ),
             new Threshold(.005,
-                LootTemplates.BasicPots()
+                LootTemplates.EventPots()
                 ),
             new ItemLoot("Lil' Ghost Ship Generator", 0.015)
             )

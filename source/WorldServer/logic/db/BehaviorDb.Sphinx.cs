@@ -95,7 +95,7 @@ namespace WorldServer.logic
                     LootTemplates.BasicDrop()
                     ),
                 new Threshold(0.005,
-                    LootTemplates.BasicPots()
+                    LootTemplates.EventPots()
                     ),
                 new Threshold(0.03,
                     new ItemLoot("Sphinx Generator", 0.0075),

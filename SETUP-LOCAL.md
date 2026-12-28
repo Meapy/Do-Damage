@@ -788,6 +788,13 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
     (`make_elder.py`, `looks.py`, `monsters.py`, `shots.py`). `make_elder.py` moves the cells of
     `ElderAssets8x8.png`: `ManorVault.xml` (both copies) names three of them by hand, its shelves, so
     look at them after a run.
+- **Fewer stat potions from the realm** (2026-12-28, 2.7.10; `MobDrops.cs`, the realm's
+  `BehaviorDb.*.cs`): the Godlands' gods, `R2Mob`, `R2Quest` and `R2Camp` drop them at half the
+  chance (gods 2% to 7.5%). A realm event brings about 0.5 to 0.9 a player before boosts, however
+  many bosses it takes: `EventPots` for one killed whole, `EventPartPots` for each of the statues,
+  guardian bees and the Thief's coffers, `PentaractPots` for each tower; the Thief with all three
+  coffers 1.4. `BasicPots` is for dungeon and Arena bosses. `GodlandsTests` holds gods and events
+  to these; a new event uses `EventPots`. The Arena's rounds with the same monsters drop fewer too.
 - **Half the fame from quests, achievements and the Warcaller** (2026-12-27, 2.7.10; `quests.json`
   `quests`, `bonus`, `tierRewards`; `community.json`): every fame reward halved and rounded (to 10s
   below 100, but 75 stays; 25s up to 500; 50s above). Login rewards and First Steps are as they
@@ -2031,8 +2038,8 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   experience) and each turns wrathful when the other is gone (`EntityNotExistsTransition`).
   Fenrir uses `LeapStrike` and keeps up to three `Fenrir Pup`s (no loot; they vanish when he
   does). The same day the Godlands' drops were evened out in `BehaviorDb.Mountain.cs`: each god's
-  potion chance follows its health (4% at 1,000, 6% at 2,000, 10-15% for the new gods, 15% for the
-  Headless Horseman's Wisdom), the potions spread across the six stats, and every pet generator
+  potion chance follows its health (half of what it was then since 2.7.10: 2% at 1,000, 3% at 2,000,
+  5-7.5% for the new gods, 7.5% for the Headless Horseman's Wisdom), the potions spread across the six stats, and every pet generator
   inside the god's damage threshold. `LootTemplates.MountainDrop` is unchanged (Realm 2 and the
   Hive share it). `GodlandsTests` checks the table adds up to 1 and that every god has a
   behaviour. Client and world server ship together; nothing in Redis.

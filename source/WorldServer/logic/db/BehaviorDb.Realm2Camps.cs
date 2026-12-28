@@ -35,7 +35,7 @@ namespace WorldServer.logic
                     new TierLoot(3, ItemType.Ability, 0.12), new TierLoot(4, ItemType.Ability, 0.05 + 0.03 * t),
                     new TierLoot(3, ItemType.Ring, 0.12), new TierLoot(4, ItemType.Ring, 0.05 + 0.03 * t)),
                 new Threshold(0.025,
-                    new ItemLoot(potionA, 0.15 + 0.1 * t), new ItemLoot(potionB, 0.15 + 0.1 * t)),
+                    new ItemLoot(potionA, 0.075 + 0.05 * t), new ItemLoot(potionB, 0.075 + 0.05 * t)),
             }.Concat(extra).ToArray();
         }
 
@@ -701,7 +701,7 @@ namespace WorldServer.logic
                 new DropPortalOnDeath("Treasure Cave Portal", 0.2, xAdjustment: 2)
                 ),
             R2Camp(3, "Potion of Vitality", "Potion of Wisdom",
-                new Threshold(0.025, new ItemLoot("Potion of Life", 0.03), new ItemLoot("Potion of Mana", 0.03))))
+                new Threshold(0.025, new ItemLoot("Potion of Life", 0.015), new ItemLoot("Potion of Mana", 0.015))))
         .Init("R2 Dragon's Treasure",
             new State(
                 R2CampStats(9000, 10),
@@ -718,7 +718,7 @@ namespace WorldServer.logic
                 ),
             new Threshold(0.05,
                 new TierLoot(5, ItemType.Ring, 0.12), new TierLoot(4, ItemType.Ring, 0.2), new TierLoot(5, ItemType.Ability, 0.06),
-                new ItemLoot("Potion of Dexterity", 0.4), new ItemLoot("Potion of Speed", 0.4)))
+                new ItemLoot("Potion of Dexterity", 0.2), new ItemLoot("Potion of Speed", 0.2)))
 
         // ---------------------------------------------------------------- the Iron Marshal, who holds a
         // waystone with his file: they march round him and fire on his word, and their bodies take
@@ -792,7 +792,7 @@ namespace WorldServer.logic
                     )
                 ),
             R2Camp(3, "Potion of Attack", "Potion of Defense",
-                new Threshold(0.025, new ItemLoot("Potion of Life", 0.06))))
+                new Threshold(0.025, new ItemLoot("Potion of Life", 0.03))))
         .Init("R2 Marshal's Soldier",
             new State(
                 new EntityNotExistsTransition("R2 Iron Marshal", 45, "Dismissed"),
@@ -881,7 +881,7 @@ namespace WorldServer.logic
                     )
                 ),
             R2Camp(3, "Potion of Wisdom", "Potion of Dexterity",
-                new Threshold(0.025, new ItemLoot("Potion of Mana", 0.06))))
+                new Threshold(0.025, new ItemLoot("Potion of Mana", 0.03))))
         .Init("R2 Magistrate's Double",
             new State(
                 new EntityNotExistsTransition("R2 Gilded Magistrate", 45, "Dismissed"),
@@ -953,7 +953,7 @@ namespace WorldServer.logic
                     )
                 ),
             R2Camp(3, "Potion of Vitality", "Potion of Wisdom",
-                new Threshold(0.025, new ItemLoot("Potion of Life", 0.03), new ItemLoot("Potion of Mana", 0.03))))
+                new Threshold(0.025, new ItemLoot("Potion of Life", 0.015), new ItemLoot("Potion of Mana", 0.015))))
         .Init("R2 Orb of Dawn",
             new State(
                 new EntityNotExistsTransition("R2 Pale Prophet", 45, "Out"),

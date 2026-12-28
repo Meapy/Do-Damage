@@ -26,7 +26,7 @@ namespace WorldServer.logic
                     LootTemplates.BasicDrop()
                     ),
                 new Threshold(0.005,
-                    LootTemplates.BasicPots()
+                    LootTemplates.EventPots()
                     ),
             new Threshold(0.01,
                 new ItemLoot("Skull Shrine Generator", 0.0075),

@@ -231,7 +231,7 @@ namespace WorldServer.logic
                     LootTemplates.BasicDrop()
                     ),
                 new Threshold(.005,
-                    LootTemplates.BasicPots()
+                    LootTemplates.EventPots()
                     ),
             new ItemLoot("Lil' Crystal Prisoner Generator", 0.01)
                 )

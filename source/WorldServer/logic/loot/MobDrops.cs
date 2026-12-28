@@ -233,7 +233,8 @@ namespace WorldServer.logic.loot
             ];
         }
 
-        public static MobDrops[] PentaractPots()
+        // a realm event's potions: about half of one a kill (BasicPots, a dungeon boss's, is twice that)
+        public static MobDrops[] EventPots()
         {
             return
             [
@@ -246,18 +247,46 @@ namespace WorldServer.logic.loot
             ];
         }
 
+        // the same for an event killed in parts (the statues, the guardian bees, the Gilded Thief's
+        // coffers), for each of them; PentaractPots for each of the Pentaract's five towers
+        public static MobDrops[] EventPartPots()
+        {
+            return
+            [
+                new ItemLoot("Potion of Defense", .04),
+                new ItemLoot("Potion of Attack", .04),
+                new ItemLoot("Potion of Speed", .04),
+                new ItemLoot("Potion of Vitality", .04),
+                new ItemLoot("Potion of Wisdom", .04),
+                new ItemLoot("Potion of Dexterity", .04)
+            ];
+        }
+
+        public static MobDrops[] PentaractPots()
+        {
+            return
+            [
+                new ItemLoot("Potion of Defense", .025),
+                new ItemLoot("Potion of Attack", .025),
+                new ItemLoot("Potion of Speed", .025),
+                new ItemLoot("Potion of Vitality", .025),
+                new ItemLoot("Potion of Wisdom", .025),
+                new ItemLoot("Potion of Dexterity", .025)
+            ];
+        }
+
         public static MobDrops[] StrongerPots()
         {
             return
             [
-                new ItemLoot("Potion of Defense", .2),
-                new ItemLoot("Potion of Attack", .2),
-                new ItemLoot("Potion of Speed", .2),
-                new ItemLoot("Potion of Vitality", .2),
-                new ItemLoot("Potion of Wisdom", .2),
-                new ItemLoot("Potion of Dexterity", .2),
-                new ItemLoot("Potion of Life", .2),
-                new ItemLoot("Potion of Mana", .2)
+                new ItemLoot("Potion of Defense", .1),
+                new ItemLoot("Potion of Attack", .1),
+                new ItemLoot("Potion of Speed", .1),
+                new ItemLoot("Potion of Vitality", .1),
+                new ItemLoot("Potion of Wisdom", .1),
+                new ItemLoot("Potion of Dexterity", .1),
+                new ItemLoot("Potion of Life", .1),
+                new ItemLoot("Potion of Mana", .1)
             ];
         }
     }

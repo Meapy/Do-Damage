@@ -19,8 +19,8 @@ namespace WorldServer.logic
             // the realm's signature line: its UT and Realmforged item (tools/build_realm_lines.py)
             new Threshold(0.005, ut, forged),
             new Threshold(0.005, LootTemplates.BasicDrop()),
-            new Threshold(0.005, LootTemplates.BasicPots()),
-            new Threshold(0.01, new ItemLoot(potionA, 0.5), new ItemLoot(potionB, 0.5)),
+            new Threshold(0.005, LootTemplates.EventPots()),
+            new Threshold(0.01, new ItemLoot(potionA, 0.2), new ItemLoot(potionB, 0.2)),
             new Threshold(0.01, rare),
         };
 

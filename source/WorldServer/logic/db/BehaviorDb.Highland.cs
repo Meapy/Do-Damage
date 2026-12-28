@@ -836,10 +836,10 @@ namespace WorldServer.logic
                    )
                 ),
             new Threshold(.01,
-                new ItemLoot("Potion of Vitality", 1),
-                new ItemLoot("Potion of Dexterity", 1),
-                new ItemLoot("Potion of Defense", 1),
-                new ItemLoot("Potion of Speed", 1)
+                new ItemLoot("Potion of Vitality", 0.25),
+                new ItemLoot("Potion of Dexterity", 0.25),
+                new ItemLoot("Potion of Defense", 0.25),
+                new ItemLoot("Potion of Speed", 0.25)
                 ),
             new ItemLoot("Karate Penguin Red Generator", 0.00125),
             new ItemLoot("Karate Penguin Blue Generator", 0.00125),

@@ -47,7 +47,7 @@ namespace WorldServer.logic
                 new ItemLoot("Cube Generator", 0.0075)
                 ),
             new Threshold(.005,
-                LootTemplates.BasicPots()
+                LootTemplates.EventPots()
                 )
             )
         .Init("Cube Overseer",

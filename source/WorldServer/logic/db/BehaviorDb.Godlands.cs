@@ -103,7 +103,7 @@ namespace WorldServer.logic
                 LootTemplates.MountainDrop()
                 ),
             new Threshold(0.01,
-                new ItemLoot("Potion of Attack", 0.12)
+                new ItemLoot("Potion of Attack", 0.06)
                 )
             )
         // his illusions: they look just like him, and burst into knives when struck
@@ -184,7 +184,7 @@ namespace WorldServer.logic
                 LootTemplates.MountainDrop()
                 ),
             new Threshold(0.01,
-                new ItemLoot("Potion of Wisdom", 0.13)
+                new ItemLoot("Potion of Wisdom", 0.065)
                 )
             )
         // ================================================================ Raijin
@@ -235,7 +235,7 @@ namespace WorldServer.logic
                 LootTemplates.MountainDrop()
                 ),
             new Threshold(0.01,
-                new ItemLoot("Potion of Speed", 0.11)
+                new ItemLoot("Potion of Speed", 0.055)
                 )
             )
         // ================================================================ Apollo and Artemis
@@ -286,7 +286,7 @@ namespace WorldServer.logic
                 LootTemplates.MountainDrop()
                 ),
             new Threshold(0.01,
-                new ItemLoot("Potion of Vitality", 0.1)
+                new ItemLoot("Potion of Vitality", 0.05)
                 )
             )
         .Init("Huntress Artemis",
@@ -323,7 +323,7 @@ namespace WorldServer.logic
                 LootTemplates.MountainDrop()
                 ),
             new Threshold(0.01,
-                new ItemLoot("Potion of Dexterity", 0.1)
+                new ItemLoot("Potion of Dexterity", 0.05)
                 )
             )
         // ================================================================ Fenrir
@@ -371,7 +371,7 @@ namespace WorldServer.logic
                 LootTemplates.MountainDrop()
                 ),
             new Threshold(0.01,
-                new ItemLoot("Potion of Defense", 0.15)
+                new ItemLoot("Potion of Defense", 0.075)
                 )
             )
         .Init("Fenrir Pup",

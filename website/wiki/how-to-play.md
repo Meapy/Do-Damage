@@ -106,7 +106,8 @@ A stat potion raises one stat for good:
 
 Each class has a highest value for each stat. All eight at their highest is called **maxed**. A
 potion drunk on a maxed stat is wasted, so keep spares in the **potion storage** in your vault.
-Bosses are where potions come from: the Godlands' gods and the harder dungeons drop the most.
+Bosses are where potions come from: the harder dungeons drop the most, realm events and the
+Godlands' gods one now and then.
 
 ## The realm
 
