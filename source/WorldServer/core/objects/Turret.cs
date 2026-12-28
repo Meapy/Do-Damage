@@ -113,7 +113,7 @@ namespace WorldServer.core.objects
         // `dist` (on its floor). Allies' summons never turn on turrets.
         public static Turret NearestFor(Entity host, double dist)
         {
-            if (host?.World == null || host is not Enemy en || en.AllyOwnerId != -1)
+            if (host?.World == null || !host.World.HadTurret || host is not Enemy en || en.AllyOwnerId != -1)
                 return null;
             Turret best = null;
             var bestSq = dist * dist;
@@ -148,7 +148,7 @@ namespace WorldServer.core.objects
         public static List<Turret> TurretsNear(World world, float x, float y, float radius)
         {
             var found = new List<Turret>();
-            if (world == null)
+            if (world == null || !world.HadTurret)
                 return found;
             foreach (var e in world.EnemiesCollision.HitTest(x, y, radius))
                 if (e is Turret t && !t.Gone && t.World == world && t.DistTo(x, y) < radius)

@@ -16,7 +16,7 @@ namespace Tests
     public class RandomDungeonTests
     {
         private static readonly Lazy<Resources> Res = new Lazy<Resources>(() =>
-            new Resources(Path.Combine(AppContext.BaseDirectory, "resources"), true, false));
+            new Resources(Path.Combine(AppContext.BaseDirectory, "resources"), true));
 
         private readonly ITestOutputHelper _out;
 

@@ -383,8 +383,10 @@ namespace WorldServer.core.objects
 
             var prevX = X;
             var prevY = Y;
-            X = x;
-            Y = y;
+            // both at once, so those who see it are told once
+            var movedX = _x.Change(x);
+            if ((_y.Change(y) || movedX) && HasStatListeners)
+                InvokeMoved();
             PrevX = prevX;
             PrevY = prevY;
 

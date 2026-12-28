@@ -33,27 +33,8 @@ namespace Shared.resources
         private readonly Dictionary<string, byte[]> WorldDataCache = new Dictionary<string, byte[]>(StringComparer.OrdinalIgnoreCase);
         private static readonly Logger Log = LogManager.GetCurrentClassLogger();
 
-        public XElement ObjectCombinedXML;
-        public XElement CombinedXMLPlayers;
-        public XElement GroundCombinedXML;
-        public XElement SkinsCombinedXML;
-
-        public void Initialize(bool exportXmls)
+        private void AddGrounds(XElement root) => root.Elements("Ground").Select(e =>
         {
-            if (exportXmls)
-            {
-                ObjectCombinedXML = new XElement("Objects");
-                CombinedXMLPlayers = new XElement("Objects");
-                GroundCombinedXML = new XElement("Grounds");
-                SkinsCombinedXML = new XElement("Objects");
-            }
-        }
-
-        private void AddGrounds(XElement root, bool exportXmls = false) => root.Elements("Ground").Select(e =>
-        {
-            if (exportXmls)
-                GroundCombinedXML.Add(e);
-
             var id = e.GetAttribute<string>("id");
             var type = e.GetAttribute<ushort>("type");
 
@@ -71,20 +52,10 @@ namespace Shared.resources
             return e;
         }).ToArray();
 
-        private void AddObjects(XElement root, bool exportXmls = false)
+        private void AddObjects(XElement root)
         {
             foreach (var e in root.Elements("Object"))
             {
-                if (exportXmls)
-                {
-                    if (e.Element("Player") != null)
-                        CombinedXMLPlayers.Add(e);
-                    else if (e.Element("Skin") != null)
-                        SkinsCombinedXML.Add(e);
-                    else
-                        ObjectCombinedXML.Add(e);
-                }
-
                 var cls = e.GetValue<string>("Class");
                 if (string.IsNullOrWhiteSpace(cls))
                     continue;
@@ -187,7 +158,7 @@ namespace Shared.resources
             }
         }
 
-        public void LoadXmls(string basePath, string ext, bool exportXmls = false)
+        public void LoadXmls(string basePath, string ext)
         {
             var xmls = Directory.GetFiles(basePath, ext, SearchOption.AllDirectories);
             for (var i = 0; i < xmls.Length; i++)
@@ -196,7 +167,7 @@ namespace Shared.resources
 
                 try
                 {
-                    ProcessXml(XElement.Parse(xml), exportXmls);
+                    ProcessXml(XElement.Parse(xml));
                 }
                 catch (Exception e)
                 {
@@ -249,11 +220,11 @@ namespace Shared.resources
             }
         }
 
-        private void ProcessXml(XElement root, bool exportXmls = false)
+        private void ProcessXml(XElement root)
         { 
             AddWorlds(root);
-            AddObjects(root, exportXmls);
-            AddGrounds(root, exportXmls);
+            AddObjects(root);
+            AddGrounds(root);
         }
     }
 }

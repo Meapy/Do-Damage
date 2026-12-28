@@ -11,7 +11,7 @@ namespace Tests
     public class MapEventsTests
     {
         private static readonly Lazy<Resources> Res = new Lazy<Resources>(() =>
-            new Resources(Path.Combine(AppContext.BaseDirectory, "resources"), true, false));
+            new Resources(Path.Combine(AppContext.BaseDirectory, "resources"), true));
 
         private static DateTime Utc(int year, int month, int day, int hour = 0, int minute = 0, int second = 0) =>
             new DateTime(year, month, day, hour, minute, second, DateTimeKind.Utc);

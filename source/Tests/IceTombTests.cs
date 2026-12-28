@@ -18,7 +18,7 @@ namespace Tests
     public class IceTombTests
     {
         private static readonly Lazy<Resources> Res = new Lazy<Resources>(() =>
-            new Resources(Path.Combine(AppContext.BaseDirectory, "resources"), true, false));
+            new Resources(Path.Combine(AppContext.BaseDirectory, "resources"), true));
 
         private static readonly string[] Goals = { "Seal of the Warden", "Seal of the Oracle", "Seal of the Reaver", "Sealed Door" };
 

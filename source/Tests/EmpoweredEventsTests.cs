@@ -17,7 +17,7 @@ namespace Tests
     public class EmpoweredEventsTests
     {
         private static readonly Lazy<Resources> Res = new Lazy<Resources>(() =>
-            new Resources(Path.Combine(AppContext.BaseDirectory, "resources"), true, false));
+            new Resources(Path.Combine(AppContext.BaseDirectory, "resources"), true));
 
         private static Dictionary<string, string[]> EventParts() =>
             (Dictionary<string, string[]>)typeof(RealmManager).GetField("EventParts", BindingFlags.NonPublic | BindingFlags.Static).GetValue(null);

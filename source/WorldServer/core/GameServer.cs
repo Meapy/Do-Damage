@@ -74,7 +74,7 @@ namespace WorldServer.core
             ThreadPool.GetMinThreads(out int workerThreads, out int completionPortThreads);
             ThreadPool.SetMinThreads(250, completionPortThreads);
 
-            Resources = new Resources(Configuration.serverSettings.resourceFolder, true, true);
+            Resources = new Resources(Configuration.serverSettings.resourceFolder, true);
             DamageEvent = new DamageEvent(Configuration.serverSettings, Resources.GameData);
             Database = new Database(Resources, Configuration);
             // read (or made) now rather than at the first Hello; the account server hands it out
@@ -108,29 +108,6 @@ namespace WorldServer.core
 
         public void Run()
         {
-#if DEBUG
-            if (!Directory.Exists("GenerateXMLS"))
-                _ = Directory.CreateDirectory("GenerateXMLS");
-
-            var f = File.CreateText("GenerateXMLS/EmbeddedData_ObjectsCXML.xml");
-            f.Write(Resources.GameData.ObjectCombinedXML.ToString());
-            f.Close();
-
-            var f3 = File.CreateText("GenerateXMLS/EmbeddedData_SkinsCXML.xml");
-            f3.Write(Resources.GameData.SkinsCombinedXML.ToString());
-            f3.Close();
-
-            var f4 = File.CreateText("GenerateXMLS/EmbeddedData_PlayersCXML.xml");
-            f4.Write(Resources.GameData.CombinedXMLPlayers.ToString());
-            f4.Close();
-
-            var f2 = File.CreateText("GenerateXMLS/EmbeddedData_GroundsCXML.xml");
-            f2.Write(Resources.GameData.GroundCombinedXML.ToString());
-            f2.Close();
-
-            Log.Info("XMLs have been generated.");
-#endif
-
             CommandManager.Initialize(this);
             Loot.Initialize(this);
             MobDrops.Initialize(this);

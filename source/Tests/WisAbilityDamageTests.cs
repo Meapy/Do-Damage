@@ -12,7 +12,7 @@ namespace Tests
     public class WisAbilityDamageTests
     {
         private static readonly Lazy<XmlData> Data = new Lazy<XmlData>(() =>
-            new Resources(Path.Combine(AppContext.BaseDirectory, "resources"), true, false).GameData);
+            new Resources(Path.Combine(AppContext.BaseDirectory, "resources"), true).GameData);
 
         // every class gets the same at its own maximum, whatever the maximum is
         [Theory]

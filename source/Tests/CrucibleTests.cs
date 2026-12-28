@@ -27,7 +27,7 @@ namespace Tests
 
         private static readonly Lazy<(XmlData Data, BehaviorDb Db)> Game = new Lazy<(XmlData, BehaviorDb)>(() =>
         {
-            var res = new Resources(Path.Combine(AppContext.BaseDirectory, "resources"), true, false);
+            var res = new Resources(Path.Combine(AppContext.BaseDirectory, "resources"), true);
             var server = (GameServer)RuntimeHelpers.GetUninitializedObject(typeof(GameServer));
             typeof(GameServer).GetProperty(nameof(GameServer.Resources)).SetValue(server, res);
             var db = new BehaviorDb(server);

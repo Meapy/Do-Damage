@@ -857,6 +857,7 @@ namespace WorldServer.core.worlds
                 if (entity is Player p)
                     p.Client.SendPacket(Layers());
             }
+            HadTurret |= entity is Turret;
             if (entity is Player player)
             {
                 if (!player.IsAdmin)
@@ -1043,6 +1044,8 @@ namespace WorldServer.core.worlds
         // monsters' shots followed against the Mechanic's turrets (TurretShots.cs), made with the
         // first shot fired in this world
         private TurretShots _turretShots;
+        /// <summary>Whether a Mechanic has put a turret up here: until one has, nothing looks for them.</summary>
+        public bool HadTurret { get; private set; }
         public TurretShots TurretShots => _turretShots ??= new TurretShots(this);
 
         // FindPlayerTarget, or with no player to go for, the nearest turret within `turretRange`

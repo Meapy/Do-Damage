@@ -88,10 +88,7 @@ namespace WorldServer.core.connection
                 return;
 
             var s = (SendToken)e.UserToken;
-            var bytesToSend = s.BytesAvailable > ConnectionListener.BUFFER_SIZE ? ConnectionListener.BUFFER_SIZE : s.BytesAvailable;
-
-            e.SetBuffer(s.BufferOffset, bytesToSend);
-            Buffer.BlockCopy(s.Data, s.BytesSent, e.Buffer, s.BufferOffset, bytesToSend);
+            e.SetBuffer(s.Data, s.BytesSent, s.BytesAvailable);
 
             sendState = SendState.Sending;
 
@@ -164,7 +161,7 @@ namespace WorldServer.core.connection
                 {
                     var packet = Overflow;
                     Overflow = null;
-                    var bytesWritten = packet.Write(s.Data, 0);
+                    var bytesWritten = Write(packet, s);
                     if (bytesWritten == 0)
                         StaticLogger.Instance.Error($"Dropped a {packet.MessageId} message to {Client.Account?.Name} that is bigger than the send buffer");
                     else if (bytesWritten.HasValue)
@@ -173,7 +170,7 @@ namespace WorldServer.core.connection
 
                 while (Pending.TryDequeue(out var packet))
                 {
-                    var bytesWritten = packet.Write(s.Data, s.BytesAvailable);
+                    var bytesWritten = Write(packet, s);
                     if (!bytesWritten.HasValue)
                         continue;
 
@@ -194,9 +191,17 @@ namespace WorldServer.core.connection
             }
         }
 
+        // as OutgoingMessage.Write, after what the buffer has: 0 when it doesn't fit even in the biggest
+        private static int? Write(OutgoingMessage packet, SendToken s)
+        {
+            int? written;
+            while ((written = packet.Write(s.Data, s.BytesAvailable)) == 0 && s.Grow()) { }
+            return written;
+        }
+
         public void Reset()
         {
-            ((SendToken)SocketAsyncEventArgs.UserToken).Reset();
+            ((SendToken)SocketAsyncEventArgs.UserToken).Renew();
             Pending = new ConcurrentQueue<OutgoingMessage>();
             Overflow = null;
             sendState = SendState.Awaiting;
@@ -229,8 +234,6 @@ namespace WorldServer.core.connection
         {
             if (Client.State == ProtocolState.Disconnected)
                 return;
-
-            e.SetBuffer(e.Offset, ConnectionListener.BUFFER_SIZE);
 
             bool willRaiseEvent;
             try
@@ -294,20 +297,21 @@ namespace WorldServer.core.connection
 
                 if (r.BytesRead == ReceiveToken.PrefixLength)
                 {
-                    r.PacketLength = IPAddress.NetworkToHostOrder(BitConverter.ToInt32(r.PacketBytes, 0));
+                    var length = IPAddress.NetworkToHostOrder(BitConverter.ToInt32(r.PacketBytes, 0));
 
-                    if (r.PacketLength == 1014001516)
+                    if (length == 1014001516)
                     {
                         SendPolicyFile();
                         r.Reset();
                         break;
                     }
 
-                    if (r.PacketLength < ReceiveToken.PrefixLength || r.PacketLength > ConnectionListener.BUFFER_SIZE)
+                    if (length < ReceiveToken.PrefixLength || length > ConnectionListener.MAX_PACKET)
                     {
                         r.Reset();
                         break;
                     }
+                    r.Expect(length);
                 }
 
                 if (r.BytesRead == r.PacketLength)
@@ -394,7 +398,7 @@ namespace WorldServer.core.connection
 
         private static int ReadPacketBytes(SocketAsyncEventArgs e, ReceiveToken r, int bytesNotRead)
         {
-            var offset = r.BufferOffset + e.BytesTransferred - bytesNotRead;
+            var offset = e.BytesTransferred - bytesNotRead;
             var remainingBytes = r.PacketLength - r.BytesRead;
 
             if (bytesNotRead < remainingBytes)

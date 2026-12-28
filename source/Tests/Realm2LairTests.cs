@@ -14,7 +14,7 @@ namespace Tests
     public class Realm2LairTests
     {
         private static readonly Lazy<Resources> Res = new Lazy<Resources>(() =>
-            new Resources(Path.Combine(AppContext.BaseDirectory, "resources"), true, false));
+            new Resources(Path.Combine(AppContext.BaseDirectory, "resources"), true));
 
         public static IEnumerable<object[]> Lands() => Realm2Themes.Events.Select(t => new object[] { t.Key });
 

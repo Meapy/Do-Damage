@@ -15,7 +15,7 @@ namespace Tests
     public class ShinyTests
     {
         private static readonly Lazy<Resources> Res = new Lazy<Resources>(() =>
-            new Resources(Path.Combine(AppContext.BaseDirectory, "resources"), true, false));
+            new Resources(Path.Combine(AppContext.BaseDirectory, "resources"), true));
 
         private static XmlData Data => Res.Value.GameData;
         private static Item Named(string id) => Data.Items[Data.IdToObjectType[id]];

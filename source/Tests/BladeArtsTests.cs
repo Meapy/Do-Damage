@@ -12,7 +12,7 @@ namespace Tests
     public class BladeArtsTests
     {
         private static readonly Lazy<XmlData> Data = new Lazy<XmlData>(() =>
-            new Resources(Path.Combine(AppContext.BaseDirectory, "resources"), true, false).GameData);
+            new Resources(Path.Combine(AppContext.BaseDirectory, "resources"), true).GameData);
 
         private static PlayerDesc Blademaster => (PlayerDesc)Data.Value.ObjectDescs[Data.Value.IdToObjectType["Blademaster"]];
 

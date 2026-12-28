@@ -111,7 +111,7 @@ namespace Tests
             {
                 var resources = Path.Combine(AppContext.BaseDirectory, "resources");
                 _worlds = Path.Combine(resources, "worlds");
-                var res = new Resources(resources, true, false);
+                var res = new Resources(resources, true);
                 _data = res.GameData;
 
                 // BehaviorDb reads the game data through its GameServer; nothing else is needed

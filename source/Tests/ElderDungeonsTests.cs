@@ -933,7 +933,7 @@ namespace Tests
             public Audit()
             {
                 var resources = Path.Combine(AppContext.BaseDirectory, "resources");
-                var res = new Resources(resources, true, false);
+                var res = new Resources(resources, true);
                 var server = (GameServer)RuntimeHelpers.GetUninitializedObject(typeof(GameServer));
                 typeof(GameServer).GetProperty(nameof(GameServer.Resources)).SetValue(server, res);
                 var db = new BehaviorDb(server);

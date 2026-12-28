@@ -15,7 +15,7 @@ namespace Tests
     public class RealmSnapshotsTests
     {
         private static readonly Lazy<Resources> Res = new Lazy<Resources>(() =>
-            new Resources(Path.Combine(AppContext.BaseDirectory, "resources"), true, false));
+            new Resources(Path.Combine(AppContext.BaseDirectory, "resources"), true));
 
         [Fact]
         public void ReadsBackWhatItWrites()

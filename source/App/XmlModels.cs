@@ -9,6 +9,7 @@ using Shared.database.account;
 using Shared.database.character;
 using Shared.database.character.inventory;
 using Shared.database.guild;
+using Shared.database.leaderboard;
 using Shared.database.news;
 using Shared.database.vault;
 

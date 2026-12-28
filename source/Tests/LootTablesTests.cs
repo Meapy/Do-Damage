@@ -39,7 +39,7 @@ namespace Tests
 
         private static readonly Lazy<(XmlData Data, SortedDictionary<string, List<Row>> Loot, HashSet<string> Empowered, Dictionary<string, List<(Item Item, double Weight)>> Pools)> Game = new(() =>
         {
-            var res = new Resources(Path.Combine(AppContext.BaseDirectory, "resources"), true, false);
+            var res = new Resources(Path.Combine(AppContext.BaseDirectory, "resources"), true);
             var server = (GameServer)RuntimeHelpers.GetUninitializedObject(typeof(GameServer));
             typeof(GameServer).GetProperty(nameof(GameServer.Resources)).SetValue(server, res);
             var db = new BehaviorDb(server);
