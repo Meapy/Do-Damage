@@ -62,8 +62,9 @@ fresh worktree's first release build takes about 5 minutes.
   `coalescedEvents: [itself]` (winit reads only the coalesced list where the browser has one), or
   the finger never moves. The front screens can't be tried by `--fingers`: a test window in the
   background gets about one frame there, so the script never runs; use the browser.
-- **A new flag** must also be listed in `login::startup`, which refuses any other: the run then
-  stays on the main menu with no sign-in and nothing in the log.
+- **A new flag** must also be listed in `app/src/args.rs` (`ALONE` or `VALUED`; a test looks for
+  ones that aren't): the client refuses any other, and the run then stays on the main menu with no
+  sign-in and nothing in the log.
 - **A whole phone, emulated:** drive a headless Edge over the DevTools protocol (Node has
   `WebSocket`; `--user-data-dir` must be a full path): `Emulation.setDeviceMetricsOverride`
   (844x390, scale 3, mobile), `setTouchEmulationEnabled`, `Input.dispatchTouchEvent` for real
