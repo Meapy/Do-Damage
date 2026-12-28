@@ -92,7 +92,7 @@ namespace WorldServer.logic
                     new ItemLoot("Realmforged Wraps of the Sand Riddle", 0.0005)
                     ),
                 new Threshold(0.005,
-                    LootTemplates.BasicDrop()
+                    LootTemplates.EventDrop()
                     ),
                 new Threshold(0.005,
                     LootTemplates.EventPots()

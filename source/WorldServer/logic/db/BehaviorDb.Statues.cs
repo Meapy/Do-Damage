@@ -168,7 +168,7 @@ namespace WorldServer.logic
                    LootTemplates.EventPartPots()
                    ),
                new Threshold(0.01,
-                   LootTemplates.BasicDrop()
+                   LootTemplates.EventPartDrop()
                    ),
                 new Threshold(0.01,
                     new ItemLoot("Kageboshi", 0.004)
@@ -321,7 +321,7 @@ namespace WorldServer.logic
                     LootTemplates.EventPartPots()
                     ),
                 new Threshold(0.01,
-                    LootTemplates.BasicDrop()
+                    LootTemplates.EventPartDrop()
                     ),
                 new Threshold(0.01,
                     new ItemLoot("Kageboshi", 0.004)

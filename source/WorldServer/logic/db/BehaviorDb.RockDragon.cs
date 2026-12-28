@@ -135,7 +135,7 @@ namespace WorldServer.logic
                     new ItemLoot("Realmforged Dragonscale Wakizashi", 0.0005)
                     ),
                 new Threshold(0.005,
-                    LootTemplates.BasicDrop()
+                    LootTemplates.EventDrop()
                     ),
                 new Threshold(0.005,
                     LootTemplates.EventPots()

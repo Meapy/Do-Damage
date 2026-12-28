@@ -395,7 +395,8 @@ class Data:
 
     def _loot_templates(self):
         """{name: source of its list} for the shared drop lists in MobDrops.cs (LootTemplates:
-        MountainDrop, the godlands gods'; BasicDrop and StrongerDrop, many dungeon bosses')."""
+        MountainDrop, the godlands gods'; EventDrop, the realm events'; BasicDrop and StrongerDrop,
+        many dungeon bosses')."""
         if not hasattr(self, "_templates"):
             with open(os.path.join(LOGIC, "loot", "MobDrops.cs"), encoding="utf-8-sig") as f:
                 text = f.read()

@@ -111,7 +111,7 @@ namespace WorldServer.logic
                 new ItemLoot("Pickpocket's Twinblades", 0.005),
                 new ItemLoot("Realmforged Pickpocket's Twinblades", 0.0005)
                 ),
-            new Threshold(0.005, LootTemplates.BasicDrop()),
+            new Threshold(0.005, LootTemplates.EventDrop()),
             new Threshold(0.005, LootTemplates.EventPots()),
             new Threshold(0.01,
                 new ItemLoot("Heart of Gold Prism", 0.006),
@@ -164,8 +164,8 @@ namespace WorldServer.logic
                 ),
             new Threshold(0.01, LootTemplates.EventPartPots()),
             new Threshold(0.01,
-                new TierLoot(5, ItemType.Ring, 0.15),
-                new TierLoot(6, ItemType.Ring, 0.05))
+                new TierLoot(5, ItemType.Ring, 0.075),
+                new TierLoot(6, ItemType.Ring, 0.025))
             )
         .Init("Gilded Mimic",
             new State(
@@ -175,7 +175,7 @@ namespace WorldServer.logic
                 new Taunt(0.3, new Cooldown(8000, 3000), "Chomp chomp!", "Who's the treasure now?", "Gold teeth, gold bite!")
                 ),
             new Threshold(0.01, LootTemplates.EventPartPots()),
-            new Threshold(0.01, LootTemplates.BasicDrop()))
+            new Threshold(0.01, LootTemplates.EventPartDrop()))
 
         // ================================================================ the Starborn Colossus
         .Init("Starborn Colossus",
@@ -273,7 +273,7 @@ namespace WorldServer.logic
                 new ItemLoot("Starfallen Wings", 0.005),
                 new ItemLoot("Realmforged Starfallen Wings", 0.0005)
                 ),
-            new Threshold(0.005, LootTemplates.BasicDrop()),
+            new Threshold(0.005, LootTemplates.EventDrop()),
             new Threshold(0.005, LootTemplates.EventPots()),
             new Threshold(0.01,
                 new ItemLoot("Comet of Calamity", 0.006),
@@ -367,7 +367,7 @@ namespace WorldServer.logic
                 new ItemLoot("Scroll of the Blight Mother", 0.005),
                 new ItemLoot("Realmforged Scroll of the Blight Mother", 0.0005)
                 ),
-            new Threshold(0.005, LootTemplates.BasicDrop()),
+            new Threshold(0.005, LootTemplates.EventDrop()),
             new Threshold(0.005, LootTemplates.EventPots()),
             new Threshold(0.01,
                 new ItemLoot("Gaseous Glaive", 0.006),
@@ -495,7 +495,7 @@ namespace WorldServer.logic
                 new ItemLoot("Rimesong Lute", 0.005),
                 new ItemLoot("Realmforged Rimesong Lute", 0.0005)
                 ),
-            new Threshold(0.005, LootTemplates.BasicDrop()),
+            new Threshold(0.005, LootTemplates.EventDrop()),
             new Threshold(0.005, LootTemplates.EventPots()),
             new Threshold(0.01,
                 new ItemLoot("Frozen Wand", 0.004),

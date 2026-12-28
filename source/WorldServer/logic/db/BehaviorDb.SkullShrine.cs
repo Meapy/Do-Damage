@@ -23,7 +23,7 @@ namespace WorldServer.logic
                     new ItemLoot("Realmforged Censer of the Bonefields", 0.0005)
                     ),
                 new Threshold(0.005,
-                    LootTemplates.BasicDrop()
+                    LootTemplates.EventDrop()
                     ),
                 new Threshold(0.005,
                     LootTemplates.EventPots()

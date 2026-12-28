@@ -30,10 +30,10 @@ namespace WorldServer.logic
             return new MobDrops[]
             {
                 new Threshold(0.025,
-                    new TierLoot(8 + t, ItemType.Weapon, 0.14), new TierLoot(9 + t, ItemType.Weapon, 0.07),
-                    new TierLoot(9 + t, ItemType.Armor, 0.14), new TierLoot(10 + t, ItemType.Armor, 0.07),
-                    new TierLoot(3, ItemType.Ability, 0.12), new TierLoot(4, ItemType.Ability, 0.05 + 0.03 * t),
-                    new TierLoot(3, ItemType.Ring, 0.12), new TierLoot(4, ItemType.Ring, 0.05 + 0.03 * t)),
+                    new TierLoot(8 + t, ItemType.Weapon, 0.07), new TierLoot(9 + t, ItemType.Weapon, 0.035),
+                    new TierLoot(9 + t, ItemType.Armor, 0.07), new TierLoot(10 + t, ItemType.Armor, 0.035),
+                    new TierLoot(3, ItemType.Ability, 0.06), new TierLoot(4, ItemType.Ability, 0.025 + 0.015 * t),
+                    new TierLoot(3, ItemType.Ring, 0.06), new TierLoot(4, ItemType.Ring, 0.025 + 0.015 * t)),
                 new Threshold(0.025,
                     new ItemLoot(potionA, 0.075 + 0.05 * t), new ItemLoot(potionB, 0.075 + 0.05 * t)),
             }.Concat(extra).ToArray();
@@ -136,7 +136,7 @@ namespace WorldServer.logic
                     ),
                 new State("Gone", new Suicide())
                 ),
-            new Threshold(0.01, new TierLoot(6, ItemType.Weapon, 0.05), new TierLoot(6, ItemType.Armor, 0.05)))
+            new Threshold(0.01, new TierLoot(6, ItemType.Weapon, 0.025), new TierLoot(6, ItemType.Armor, 0.025)))
         .Init("R2 Tavern Cutlass",
             new State(
                 new EntityNotExistsTransition("R2 Haunted Piano", 40, "Gone"),
@@ -146,7 +146,7 @@ namespace WorldServer.logic
                     ),
                 new State("Gone", new Suicide())
                 ),
-            new Threshold(0.01, new TierLoot(7, ItemType.Weapon, 0.05), new TierLoot(7, ItemType.Armor, 0.05)))
+            new Threshold(0.01, new TierLoot(7, ItemType.Weapon, 0.025), new TierLoot(7, ItemType.Armor, 0.025)))
 
         // ---------------------------------------------------------------- the Werewolf Pack: the
         // alpha circles while its wolves hunt, and howls for more
@@ -211,7 +211,7 @@ namespace WorldServer.logic
                     ),
                 new State("Gone", new Suicide())
                 ),
-            new Threshold(0.01, new TierLoot(8, ItemType.Weapon, 0.04), new TierLoot(8, ItemType.Armor, 0.04)))
+            new Threshold(0.01, new TierLoot(8, ItemType.Weapon, 0.02), new TierLoot(8, ItemType.Armor, 0.02)))
 
         // ---------------------------------------------------------------- the Beast Merchant: lets his
         // animals out one by one; once the last is down he has only his chains
@@ -717,7 +717,7 @@ namespace WorldServer.logic
                     )
                 ),
             new Threshold(0.05,
-                new TierLoot(5, ItemType.Ring, 0.12), new TierLoot(4, ItemType.Ring, 0.2), new TierLoot(5, ItemType.Ability, 0.06),
+                new TierLoot(5, ItemType.Ring, 0.06), new TierLoot(4, ItemType.Ring, 0.1), new TierLoot(5, ItemType.Ability, 0.03),
                 new ItemLoot("Potion of Dexterity", 0.2), new ItemLoot("Potion of Speed", 0.2)))
 
         // ---------------------------------------------------------------- the Iron Marshal, who holds a

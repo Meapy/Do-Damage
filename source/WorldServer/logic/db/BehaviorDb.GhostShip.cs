@@ -243,7 +243,7 @@ namespace WorldServer.logic
                 new ItemLoot("Trap of the Vile Spirit", 0.001)
                 ),
             new Threshold(.005,
-                LootTemplates.BasicDrop()
+                LootTemplates.EventDrop()
                 ),
             new Threshold(.005,
                 LootTemplates.EventPots()

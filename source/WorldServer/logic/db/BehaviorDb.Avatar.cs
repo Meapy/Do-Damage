@@ -1541,14 +1541,14 @@ namespace WorldServer.logic
                     new ItemLoot("Potion of Mana", .1)
                 ),
                 new Threshold(0.005,
-                    new TierLoot(11, ItemType.Weapon, .1),
-                    new TierLoot(12, ItemType.Weapon, .05),
-                    new TierLoot(5, ItemType.Ability, .1),
-                    new TierLoot(6, ItemType.Ability, .05),
-                    new TierLoot(12, ItemType.Armor, .1),
-                    new TierLoot(13, ItemType.Armor, .05),
-                    new TierLoot(5, ItemType.Ring, .1),
-                    new TierLoot(6, ItemType.Ring, .05)
+                    new TierLoot(11, ItemType.Weapon, 0.05),
+                    new TierLoot(12, ItemType.Weapon, 0.025),
+                    new TierLoot(5, ItemType.Ability, 0.05),
+                    new TierLoot(6, ItemType.Ability, 0.025),
+                    new TierLoot(12, ItemType.Armor, 0.05),
+                    new TierLoot(13, ItemType.Armor, 0.025),
+                    new TierLoot(5, ItemType.Ring, 0.05),
+                    new TierLoot(6, ItemType.Ring, 0.025)
                 )
             )
             .Init("shtrs shadowmans",

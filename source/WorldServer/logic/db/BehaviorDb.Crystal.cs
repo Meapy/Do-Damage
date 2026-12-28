@@ -228,7 +228,7 @@ namespace WorldServer.logic
                     new ItemLoot("Crystal Dagger", 0.003)
                     ),
                 new Threshold(.005,
-                    LootTemplates.BasicDrop()
+                    LootTemplates.EventDrop()
                     ),
                 new Threshold(.005,
                     LootTemplates.EventPots()

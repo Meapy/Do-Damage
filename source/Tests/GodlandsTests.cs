@@ -73,35 +73,47 @@ namespace Tests
                 Assert.False(data.ObjectDescs[data.IdToObjectType[name]].God, name);
         }
 
-        // the stat potions a kill brings somebody who helped, on average, before the loot boosts
-        private static double Potions(string monster)
+        // the stat potions, and the tiered gear, a kill brings somebody who helped, on average, before
+        // the loot boosts
+        private static double Potions(string monster) => Drops(monster, d => ServerEvents.IsStatPotion(d.Item));
+        private static double Gear(string monster) => Drops(monster, d => d.ItemType != ItemType.None);
+
+        private static double Drops(string monster, Func<LootDef, bool> counts)
         {
             var (data, _, db) = Game.Value;
             var defs = new List<LootDef>();
             foreach (var drop in db.Definitions[data.IdToObjectType[monster]].Item2)
                 drop.Populate(defs);
-            return defs.Where(d => ServerEvents.IsStatPotion(d.Item)).Sum(d => d.Probabilty);
+            return defs.Where(counts).Sum(d => d.Probabilty);
         }
 
-        // a god's potion is a find: 2% from the small ones to 7.5% from the toughest
+        // a god's potion is a find: 2% from the small ones to 7.5% from the toughest; gear comes
+        // from one kill in three
         [Fact]
-        public void AGodSeldomDropsAPotion()
+        public void AGodSeldomDropsAPotionOrGear()
         {
             foreach (var god in Gods().Select(g => g.Item1).Concat(new[] { "Huntress Artemis", "Paper Bot", "Steel Bot", "Lucky Djinn", "Lucky Ent God" }))
+            {
                 Assert.True(Potions(god) is >= 0.0199 and <= 0.0751, $"{god}: {Potions(god)}");
+                Assert.True(Gear(god) is >= 0.2 and <= 0.361, $"{god}'s gear: {Gear(god)}");
+            }
         }
 
         // a whole realm event brings about half a potion to one, however many bosses it takes to beat;
-        // the Gilded Thief, all three of whose coffers must be caught, a little more
+        // the Gilded Thief, all three of whose coffers must be caught, a little more. Gear: a quarter to
+        // a half of a piece, his three quarters at most
         [Fact]
-        public void ARealmEventBringsAboutAPotionAtMost()
+        public void ARealmEventBringsLittle()
         {
             foreach (var line in RealmLines.All)
             {
-                var potions = line.Bosses.Length > 1 ? line.Bosses.Sum(Potions) : Potions(line.Bosses[0]) * line.Kills;
-                if (line.Event == "Gilded Thief")
-                    potions += 3 * Math.Max(Potions("Gilded Coffer"), Potions("Gilded Mimic"));
-                Assert.True(potions >= 0.45 && potions <= (line.Event == "Gilded Thief" ? 1.45 : 0.95), $"{line.Event}: {potions}");
+                var thief = line.Event == "Gilded Thief";
+                double Whole(Func<string, double> of) =>
+                    (line.Bosses.Length > 1 ? line.Bosses.Sum(of) : of(line.Bosses[0]) * line.Kills)
+                    + (thief ? 3 * Math.Max(of("Gilded Coffer"), of("Gilded Mimic")) : 0);
+                var (potions, gear) = (Whole(Potions), Whole(Gear));
+                Assert.True(potions >= 0.45 && potions <= (thief ? 1.45 : 0.95), $"{line.Event}: {potions}");
+                Assert.True(gear >= 0.25 && gear <= (thief ? 0.75 : 0.45), $"{line.Event}'s gear: {gear}");
             }
         }
     }

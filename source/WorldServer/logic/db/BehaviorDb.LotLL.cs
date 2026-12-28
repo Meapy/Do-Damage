@@ -114,7 +114,7 @@ namespace WorldServer.logic
                     new ItemLoot("Realmforged Coat of the Lost Lands", 0.0005)
                     ),
                 new Threshold(0.005,
-                    LootTemplates.BasicDrop()
+                    LootTemplates.EventDrop()
                 ),
                 new Threshold(0.005,
                     LootTemplates.EventPots()

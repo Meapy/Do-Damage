@@ -72,7 +72,20 @@ namespace WorldServer.logic
                 new TierLoot(7, ItemType.Armor, 0.015)
                 ),
             new Threshold(0.05,
-                LootTemplates.MountainDrop()
+                new TierLoot(6, ItemType.Weapon, .1),
+                new TierLoot(7, ItemType.Weapon, .06),
+                new TierLoot(8, ItemType.Weapon, .04),
+                new TierLoot(9, ItemType.Weapon, .02),
+                new TierLoot(6, ItemType.Armor, .1),
+                new TierLoot(7, ItemType.Armor, .06),
+                new TierLoot(8, ItemType.Armor, .04),
+                new TierLoot(9, ItemType.Armor, .04),
+                new TierLoot(10, ItemType.Armor, .02),
+                new TierLoot(2, ItemType.Ability, .06),
+                new TierLoot(3, ItemType.Ability, .04),
+                new TierLoot(4, ItemType.Ability, .04),
+                new TierLoot(3, ItemType.Ring, .06),
+                new TierLoot(4, ItemType.Ring, .04)
                 ),
             new ItemLoot("Bee Generator", 0.015)
             )

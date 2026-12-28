@@ -64,7 +64,7 @@ namespace WorldServer.logic
                 new ItemLoot("Seal of Blasphemous Prayer", 0.003)
                 ),
             new Threshold(.005,
-                LootTemplates.BasicDrop()
+                LootTemplates.PentaractDrop()
                 ),
             new Threshold(0.001,
                 LootTemplates.PentaractPots()
