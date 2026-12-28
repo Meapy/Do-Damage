@@ -300,6 +300,7 @@
     renderRanks("dungeon-leaders", weekly.dungeonLeaders, "clears", " clears");
     renderRanks("top-monsters", weekly.topMonsters, "kills", " kills");
     renderWeeklyDays(weekly.days);
+    renderCountries(data.countries || []);
     renderGold(data.gold || {});
     renderEconomy(data.economy || {});
   }
@@ -330,6 +331,39 @@
     if (!target.children.length)
       target.appendChild(node("p", "admin-empty", "No entries recorded."));
   }
+
+  // The countries of those who played in the window: the first dozen, and the rest when asked for
+  var countries = [], allCountries = false, FIRST_COUNTRIES = 12;
+  function renderCountries(records) {
+    countries = records;
+    var listed = countries.filter(function (country) { return country.code; });
+    var target = el("countries");
+    clear(target);
+    var known = listed.length;
+    var players = countries.reduce(function (sum, country) { return sum + country.players; }, 0);
+    var unknown = players - listed.reduce(function (sum, country) { return sum + country.players; }, 0);
+    setText("countries-count", !players ? "" : (known === 1 ? "1 country" : fmt(known) + " countries") + " · " + (players === 1 ? "1 player" : fmt(players) + " players") +
+      (unknown ? ", " + fmt(unknown) + " unknown" : ""));
+    listed.slice(0, allCountries ? known : FIRST_COUNTRIES).forEach(function (country, index) {
+      var item = node("div", "admin-rank");
+      item.appendChild(node("span", "admin-rank-number", String(index + 1).padStart(2, "0")));
+      var name = node("span", "admin-rank-name", countryName(country.code));
+      if (country.online) name.appendChild(node("small", "admin-on", fmt(country.online) + " online"));
+      item.appendChild(name);
+      item.appendChild(node("strong", "admin-rank-value", country.players === 1 ? "1 player" : fmt(country.players) + " players"));
+      target.appendChild(item);
+    });
+    el("countries-empty").hidden = known > 0;
+    setText("countries-empty", players ? "No countries known yet: they need the country database on the game's server, and fill in as players sign in."
+      : "Nobody has played in this window yet.");
+    el("countries-more").hidden = known <= FIRST_COUNTRIES;
+    el("countries-more").setAttribute("aria-expanded", String(allCountries));
+    setText("countries-more", allCountries ? "Show fewer" : "Show all " + fmt(known) + " countries");
+  }
+  el("countries-more").addEventListener("click", function () {
+    allCountries = !allCountries;
+    renderCountries(countries);
+  });
 
   function renderWeekly(counts) {
     var items = [

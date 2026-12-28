@@ -143,6 +143,9 @@ namespace App.Controllers
                 },
                 economy = EconomyPeriod(db, days, 0, now, admins),
                 popularDungeons = DungeonPeriod(db, days, 0, now, admins),
+                countries = StaffCountry.Since(db, now.Date.AddDays(-days + 1),
+                    StaffOnline.Of(_core.ISManager.GetServerList()).Where(player => !player.Testing).Select(player => player.AccountId).ToArray(), admins)
+                    .Select(country => new { code = country.Code, players = country.Players, online = country.Online }),
                 gold = GoldSummary(db, admins),
                 historyDays = days
             });

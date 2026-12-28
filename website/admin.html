@@ -96,6 +96,13 @@
           </article>
         </section>
 
+        <section class="admin-panel admin-countries-panel">
+          <div class="admin-panel-head"><div><p class="eyebrow">Last <span class="js-range">7</span> days</p><h2>Where they play from</h2></div><span class="admin-panel-meta" id="countries-count"></span></div>
+          <div class="admin-rank-list admin-countries" id="countries"></div>
+          <p class="admin-empty" id="countries-empty" hidden></p>
+          <button class="btn btn-ghost admin-more" id="countries-more" type="button" aria-controls="countries" hidden></button>
+        </section>
+
         <section class="admin-grid admin-grid-money">
           <article class="admin-panel">
             <div class="admin-panel-head"><div><p class="eyebrow">All time</p><h2>Gold store</h2></div><span class="admin-panel-meta">paid orders</span></div>
@@ -109,7 +116,7 @@
             <div class="admin-rank-list" id="top-monsters"></div>
           </article>
         </section>
-        <p class="admin-footnote">Player-level economy and dungeon tracking, weekly unique-player counts and daily activity start when this build is deployed. Older activity cannot be reconstructed from current records; no historical values are guessed. Private Testing worlds are excluded from live-world health.</p>
+        <p class="admin-footnote">Player-level economy and dungeon tracking, weekly unique-player counts and daily activity start when this build is deployed. Older activity cannot be reconstructed from current records; no historical values are guessed. A player's country is that of their latest game sign-in, worked out on the server from its address; a VPN shows its own country. Private Testing worlds are excluded from live-world health.</p>
       </div>
 
       <div class="admin-view" id="view-economy" role="tabpanel" hidden>
