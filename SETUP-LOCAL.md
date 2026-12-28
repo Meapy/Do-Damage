@@ -769,6 +769,19 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
 
 ## Changes from upstream
 
+- **Oryx's Sanctuary, Inferno and Elysium redrawn** (2026-12-28, 2.7.10; `tools/oryx_worlds/`): in the
+  Elder dungeons' style, looks only. `looks.py` paints the `OryxWorlds*.png` sheets (`floors.py`,
+  `walls.py`, `things.py` and `grove.py` for props, `shots.py`, `court.py`, `horde.py`, and `mad_god.py`,
+  `infernal.py` and `celestial.py` for Oryx 3, 4 and 5; `actors.py` says who is painted by what) and points both copies of the
+  three worlds' XML at them; `build_hash_cellar.py` and `build_elysium.py` run it last.
+  - The Inferno and the Elysium are recoloured from the Sanctuary's looks of before, which its XML no
+    longer has: `stock.json` keeps them, and `looks.stock` gives them back to those two scripts. A new
+    piece of any of the three needs a painter in `FLOORS`, `WALLS`, `THINGS` or `ACTORS`, or it keeps its
+    old look; one that's named there and isn't in the XML stops the script.
+  - The Inferno's monsters throw their own copies of the common shots (`INFERNO_SHOTS` in
+    `build_hash_cellar.py`, looks only), so repainting them leaves everyone else's alone.
+  - `O4 Lava`, `Elysian Grass`, `Elysian Palm` and `Elysian Pillar` are copies of the realm's, so theirs
+    didn't change with them.
 - **XP ducks for level 1 characters** (2026-12-27, 2.7.10; `NexusGuide.NewcomerArrived`,
   `NexusWorld.AddToWorld`): each time a level 1 character enters the Nexus, the pond is filled back up
   to 100 ducks at once, the ones left staying. For anyone else a new flock still waits for the

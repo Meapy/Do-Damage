@@ -6181,3158 +6181,1506 @@
 	</Object>
 	<Object type="0x30f" id="O3 White Spear">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x150</Index>
-		</Texture>
-		<AngleCorrection>1</AngleCorrection>
+		<Texture><File>oryxWorlds16x16</File><Index>0xa7</Index></Texture><Glow size="0.9" strength="0.16">0x7C70EB</Glow>		<AngleCorrection>1</AngleCorrection>
 	</Object>
 	<Object type="0x329" id="O3 White Missile">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x151</Index>
-		</Texture>
-		<AngleCorrection>1</AngleCorrection>
+		<Texture><File>oryxWorlds16x16</File><Index>0xa8</Index></Texture><Glow size="0.9" strength="0.16">0x8378EB</Glow>		<AngleCorrection>1</AngleCorrection>
 	</Object>
 	<Object type="0x376" id="O3 White Shockwave">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x152</Index>
-		</Texture>
-		<AngleCorrection>1</AngleCorrection>
+		<Texture><File>oryxWorlds16x16</File><Index>0xa9</Index></Texture><Glow size="0.9" strength="0.16">0x7F74EB</Glow>		<AngleCorrection>1</AngleCorrection>
 	</Object>
 	<Object type="0x486" id="O3 White Stake">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x153</Index>
-		</Texture>
-		<AngleCorrection>1</AngleCorrection>
+		<Texture><File>oryxWorlds16x16</File><Index>0xaa</Index></Texture><Glow size="0.9" strength="0.16">0x8A80EA</Glow>		<AngleCorrection>1</AngleCorrection>
 	</Object>
 	<Object type="0x517" id="O3 White Glaive">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x154</Index>
-		</Texture>
-		<AngleCorrection>1</AngleCorrection>
+		<Texture><File>oryxWorlds16x16</File><Index>0xab</Index></Texture><Glow size="0.9" strength="0.16">0x8479EA</Glow>		<AngleCorrection>1</AngleCorrection>
 	</Object>
 	<Object type="0x583" id="O3 White Blast">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x155</Index>
-		</Texture>
-		<AngleCorrection>1</AngleCorrection>
+		<Texture><File>oryxWorlds16x16</File><Index>0xac</Index></Texture><Glow size="0.9" strength="0.16">0x867BEB</Glow>		<AngleCorrection>1</AngleCorrection>
 	</Object>
 	<Object type="0x931" id="O3 White Bash">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x156</Index>
-		</Texture>
-		<AngleCorrection>1</AngleCorrection>
+		<Texture><File>oryxWorlds16x16</File><Index>0xad</Index></Texture><Glow size="0.9" strength="0.16">0x8479EB</Glow>		<AngleCorrection>1</AngleCorrection>
 	</Object>
 	<Object type="0x974" id="O3 White Bolt">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x157</Index>
-		</Texture>
-		<AngleCorrection>1</AngleCorrection>
+		<Texture><File>oryxWorlds16x16</File><Index>0xae</Index></Texture><Glow size="0.9" strength="0.16">0x8175EB</Glow>		<AngleCorrection>1</AngleCorrection>
 	</Object>
 	<Object type="0x9e0" id="O3 White Wave">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x158</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0xaf</Index></Texture><Glow size="0.9" strength="0.16">0x8E83EB</Glow>	</Object>
 	<Object type="0x9ff" id="O3 White Wheel NRot">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x159</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0xb0</Index></Texture><Glow size="0.9" strength="0.16">0x7F74EB</Glow>	</Object>
 	<Object type="0xb00" id="O3 White Star NRot">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x15a</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0xb1</Index></Texture><Glow size="0.9" strength="0.16">0x8378EB</Glow>	</Object>
 	<Object type="0xbc0" id="O3 White Spinner NRot">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x15b</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0xb2</Index></Texture><Glow size="0.9" strength="0.16">0x857AEB</Glow>	</Object>
 	<Object type="0xbdd" id="O3 White Magic NRot">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x15c</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0xb3</Index></Texture><Glow size="0.9" strength="0.16">0x8A7FEB</Glow>	</Object>
 	<Object type="0x1e51" id="O3 White Wheel SRot">
 		<Class>Projectile</Class>
 		<Rotation>80</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x159</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0xb0</Index></Texture><Glow size="0.9" strength="0.16">0x7F74EB</Glow>	</Object>
 	<Object type="0x2312" id="O3 White Star SRot">
 		<Class>Projectile</Class>
 		<Rotation>80</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x15a</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0xb1</Index></Texture><Glow size="0.9" strength="0.16">0x8378EB</Glow>	</Object>
 	<Object type="0x23e0" id="O3 White Spinner SRot">
 		<Class>Projectile</Class>
 		<Rotation>80</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x15b</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0xb2</Index></Texture><Glow size="0.9" strength="0.16">0x857AEB</Glow>	</Object>
 	<Object type="0x2589" id="O3 White Magic SRot">
 		<Class>Projectile</Class>
 		<Rotation>80</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x15c</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0xb3</Index></Texture><Glow size="0.9" strength="0.16">0x8A7FEB</Glow>	</Object>
 	<Object type="0x25c8" id="O3 White Wheel MRot">
 		<Class>Projectile</Class>
 		<Rotation>135</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x159</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0xb0</Index></Texture><Glow size="0.9" strength="0.16">0x7F74EB</Glow>	</Object>
 	<Object type="0x2653" id="O3 White Star MRot">
 		<Class>Projectile</Class>
 		<Rotation>135</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x15a</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0xb1</Index></Texture><Glow size="0.9" strength="0.16">0x8378EB</Glow>	</Object>
 	<Object type="0x261b" id="O3 White Spinner MRot">
 		<Class>Projectile</Class>
 		<Rotation>135</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x15b</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0xb2</Index></Texture><Glow size="0.9" strength="0.16">0x857AEB</Glow>	</Object>
 	<Object type="0x2724" id="O3 White Magic MRot">
 		<Class>Projectile</Class>
 		<Rotation>135</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x15c</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0xb3</Index></Texture><Glow size="0.9" strength="0.16">0x8A7FEB</Glow>	</Object>
 	<Object type="0x2754" id="O3 White Wheel FRot">
 		<Class>Projectile</Class>
 		<Rotation>300</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x159</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0xb0</Index></Texture><Glow size="0.9" strength="0.16">0x7F74EB</Glow>	</Object>
 	<Object type="0x2975" id="O3 White Star FRot">
 		<Class>Projectile</Class>
 		<Rotation>300</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x15a</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0xb1</Index></Texture><Glow size="0.9" strength="0.16">0x8378EB</Glow>	</Object>
 	<Object type="0x2f03" id="O3 White Spinner FRot">
 		<Class>Projectile</Class>
 		<Rotation>300</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x15b</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0xb2</Index></Texture><Glow size="0.9" strength="0.16">0x857AEB</Glow>	</Object>
 	<Object type="0x2f1f" id="O3 White Magic FRot">
 		<Class>Projectile</Class>
 		<Rotation>300</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x15c</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0xb3</Index></Texture><Glow size="0.9" strength="0.16">0x8A7FEB</Glow>	</Object>
 	<Object type="0xf16" id="O3 White Slash">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x15d</Index>
-		</Texture>
-		<AngleCorrection>1</AngleCorrection>
+		<Texture><File>oryxWorlds16x16</File><Index>0xb4</Index></Texture><Glow size="0.9" strength="0.16">0x8A81EB</Glow>		<AngleCorrection>1</AngleCorrection>
 	</Object>
 	<Object type="0xf24" id="O3 White Beam">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x15e</Index>
-		</Texture>
-		<AngleCorrection>1</AngleCorrection>
+		<Texture><File>oryxWorlds16x16</File><Index>0xb5</Index></Texture><Glow size="0.9" strength="0.16">0x8378EB</Glow>		<AngleCorrection>1</AngleCorrection>
 	</Object>
 	<Object type="0xfc7" id="O3 White Stab">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x15f</Index>
-		</Texture>
-		<AngleCorrection>1</AngleCorrection>
+		<Texture><File>oryxWorlds16x16</File><Index>0xb6</Index></Texture><Glow size="0.9" strength="0.16">0x7D71EB</Glow>		<AngleCorrection>1</AngleCorrection>
 	</Object>
 	<Object type="0x1660" id="O3 White Mid Laser 3">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x160</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0xb7</Index></Texture><Glow size="0.9" strength="0.16">0x7B6AEB</Glow>	</Object>
 	<Object type="0x197c" id="O3 White Mid Laser 2">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x161</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0xb8</Index></Texture><Glow size="0.9" strength="0.16">0x7D6DEB</Glow>	</Object>
 	<Object type="0x1ad9" id="O3 White Mid Laser 1">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x162</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0xb9</Index></Texture><Glow size="0.9" strength="0.16">0x7F6FEB</Glow>	</Object>
 	<Object type="0x1b13" id="O3 White Small Laser 3">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x163</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0xba</Index></Texture><Glow size="0.9" strength="0.16">0x7A69EB</Glow>	</Object>
 	<Object type="0x224a" id="O3 White Small Laser 2">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x164</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0xbb</Index></Texture><Glow size="0.9" strength="0.16">0x7260EB</Glow>	</Object>
 	<Object type="0x225d" id="O3 White Small Laser 1">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x165</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0xbc</Index></Texture><Glow size="0.9" strength="0.16">0x7C6CEB</Glow>	</Object>
 	<Object type="0x1e48" id="O3 Red Spear">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x170</Index>
-		</Texture>
-		<AngleCorrection>1</AngleCorrection>
+		<Texture><File>oryxWorlds16x16</File><Index>0xbd</Index></Texture><Glow size="0.9" strength="0.16">0xEB4A1D</Glow>		<AngleCorrection>1</AngleCorrection>
 	</Object>
 	<Object type="0x36a5" id="O3 Red Missile">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x171</Index>
-		</Texture>
-		<AngleCorrection>1</AngleCorrection>
+		<Texture><File>oryxWorlds16x16</File><Index>0xbe</Index></Texture><Glow size="0.9" strength="0.16">0xEB5820</Glow>		<AngleCorrection>1</AngleCorrection>
 	</Object>
 	<Object type="0x36ee" id="O3 Red Shockwave">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x172</Index>
-		</Texture>
-		<AngleCorrection>1</AngleCorrection>
+		<Texture><File>oryxWorlds16x16</File><Index>0xbf</Index></Texture><Glow size="0.9" strength="0.16">0xEB7C47</Glow>		<AngleCorrection>1</AngleCorrection>
 	</Object>
 	<Object type="0x36f9" id="O3 Red Stake">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x173</Index>
-		</Texture>
-		<AngleCorrection>1</AngleCorrection>
+		<Texture><File>oryxWorlds16x16</File><Index>0xc0</Index></Texture><Glow size="0.9" strength="0.16">0xEB6627</Glow>		<AngleCorrection>1</AngleCorrection>
 	</Object>
 	<Object type="0x371b" id="O3 Red Glaive">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x174</Index>
-		</Texture>
-		<AngleCorrection>1</AngleCorrection>
+		<Texture><File>oryxWorlds16x16</File><Index>0xc1</Index></Texture><Glow size="0.9" strength="0.16">0xEA5A25</Glow>		<AngleCorrection>1</AngleCorrection>
 	</Object>
 	<Object type="0x3cd9" id="O3 Red Blast">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x175</Index>
-		</Texture>
-		<AngleCorrection>1</AngleCorrection>
+		<Texture><File>oryxWorlds16x16</File><Index>0xc2</Index></Texture><Glow size="0.9" strength="0.16">0xEB5F24</Glow>		<AngleCorrection>1</AngleCorrection>
 	</Object>
 	<Object type="0x3fa9" id="O3 Red Bash">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x176</Index>
-		</Texture>
-		<AngleCorrection>1</AngleCorrection>
+		<Texture><File>oryxWorlds16x16</File><Index>0xc3</Index></Texture><Glow size="0.9" strength="0.16">0xEB5622</Glow>		<AngleCorrection>1</AngleCorrection>
 	</Object>
 	<Object type="0x3fdc" id="O3 Red Bolt">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x177</Index>
-		</Texture>
-		<AngleCorrection>1</AngleCorrection>
+		<Texture><File>oryxWorlds16x16</File><Index>0xc4</Index></Texture><Glow size="0.9" strength="0.16">0xEB5A28</Glow>		<AngleCorrection>1</AngleCorrection>
 	</Object>
 	<Object type="0x4859" id="O3 Red Wave">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x178</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0xc5</Index></Texture><Glow size="0.9" strength="0.16">0xEB672C</Glow>	</Object>
 	<Object type="0x4af6" id="O3 Red Wheel NRot">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x179</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0xc6</Index></Texture><Glow size="0.9" strength="0.16">0xEB511E</Glow>	</Object>
 	<Object type="0x4b49" id="O3 Red Star NRot">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x17a</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0xc7</Index></Texture><Glow size="0.9" strength="0.16">0xEB6D32</Glow>	</Object>
 	<Object type="0x4b97" id="O3 Red Spinner NRot">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x17b</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0xc8</Index></Texture><Glow size="0.9" strength="0.16">0xEB5E26</Glow>	</Object>
 	<Object type="0x4ccd" id="O3 Red Magic NRot">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x17c</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0xc9</Index></Texture><Glow size="0.9" strength="0.16">0xEB6528</Glow>	</Object>
 	<Object type="0x5b4b" id="O3 Red Wheel SRot">
 		<Class>Projectile</Class>
 		<Rotation>80</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x179</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0xc6</Index></Texture><Glow size="0.9" strength="0.16">0xEB511E</Glow>	</Object>
 	<Object type="0x5be2" id="O3 Red Star SRot">
 		<Class>Projectile</Class>
 		<Rotation>80</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x17a</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0xc7</Index></Texture><Glow size="0.9" strength="0.16">0xEB6D32</Glow>	</Object>
 	<Object type="0x5bfc" id="O3 Red Spinner SRot">
 		<Class>Projectile</Class>
 		<Rotation>80</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x17b</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0xc8</Index></Texture><Glow size="0.9" strength="0.16">0xEB5E26</Glow>	</Object>
 	<Object type="0x6429" id="O3 Red Magic SRot">
 		<Class>Projectile</Class>
 		<Rotation>80</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x17c</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0xc9</Index></Texture><Glow size="0.9" strength="0.16">0xEB6528</Glow>	</Object>
 	<Object type="0x6446" id="O3 Red Wheel MRot">
 		<Class>Projectile</Class>
 		<Rotation>135</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x179</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0xc6</Index></Texture><Glow size="0.9" strength="0.16">0xEB511E</Glow>	</Object>
 	<Object type="0x6457" id="O3 Red Star MRot">
 		<Class>Projectile</Class>
 		<Rotation>135</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x17a</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0xc7</Index></Texture><Glow size="0.9" strength="0.16">0xEB6D32</Glow>	</Object>
 	<Object type="0x6459" id="O3 Red Spinner MRot">
 		<Class>Projectile</Class>
 		<Rotation>135</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x17b</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0xc8</Index></Texture><Glow size="0.9" strength="0.16">0xEB5E26</Glow>	</Object>
 	<Object type="0xabb5" id="O3 Red Magic MRot">
 		<Class>Projectile</Class>
 		<Rotation>135</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x17c</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0xc9</Index></Texture><Glow size="0.9" strength="0.16">0xEB6528</Glow>	</Object>
 	<Object type="0x6468" id="O3 Red Wheel FRot">
 		<Class>Projectile</Class>
 		<Rotation>300</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x179</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0xc6</Index></Texture><Glow size="0.9" strength="0.16">0xEB511E</Glow>	</Object>
 	<Object type="0x6482" id="O3 Red Star FRot">
 		<Class>Projectile</Class>
 		<Rotation>300</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x17a</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0xc7</Index></Texture><Glow size="0.9" strength="0.16">0xEB6D32</Glow>	</Object>
 	<Object type="0x6489" id="O3 Red Spinner FRot">
 		<Class>Projectile</Class>
 		<Rotation>300</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x17b</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0xc8</Index></Texture><Glow size="0.9" strength="0.16">0xEB5E26</Glow>	</Object>
 	<Object type="0x6490" id="O3 Red Magic FRot">
 		<Class>Projectile</Class>
 		<Rotation>300</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x17c</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0xc9</Index></Texture><Glow size="0.9" strength="0.16">0xEB6528</Glow>	</Object>
 	<Object type="0x6d98" id="O3 Red Slash">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x17d</Index>
-		</Texture>
-		<AngleCorrection>1</AngleCorrection>
+		<Texture><File>oryxWorlds16x16</File><Index>0xca</Index></Texture><Glow size="0.9" strength="0.16">0xEA803C</Glow>		<AngleCorrection>1</AngleCorrection>
 	</Object>
 	<Object type="0x6d9e" id="O3 Red Beam">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x17e</Index>
-		</Texture>
-		<AngleCorrection>1</AngleCorrection>
+		<Texture><File>oryxWorlds16x16</File><Index>0xcb</Index></Texture><Glow size="0.9" strength="0.16">0xEB5B28</Glow>		<AngleCorrection>1</AngleCorrection>
 	</Object>
 	<Object type="0x6fb0" id="O3 Red Stab">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x17f</Index>
-		</Texture>
-		<AngleCorrection>1</AngleCorrection>
+		<Texture><File>oryxWorlds16x16</File><Index>0xcc</Index></Texture><Glow size="0.9" strength="0.16">0xEB4B1B</Glow>		<AngleCorrection>1</AngleCorrection>
 	</Object>
 	<Object type="0x711f" id="O3 Red Mid Laser 3">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x180</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0xcd</Index></Texture><Glow size="0.9" strength="0.16">0xEB8B30</Glow>	</Object>
 	<Object type="0x72ac" id="O3 Red Mid Laser 2">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x181</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0xce</Index></Texture><Glow size="0.9" strength="0.16">0xEB8421</Glow>	</Object>
 	<Object type="0x73d9" id="O3 Red Mid Laser 1">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x182</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0xcf</Index></Texture><Glow size="0.9" strength="0.16">0xEB8223</Glow>	</Object>
 	<Object type="0x74a0" id="O3 Red Small Laser 3">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x183</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0xd0</Index></Texture><Glow size="0.9" strength="0.16">0xEB8F27</Glow>	</Object>
 	<Object type="0xab57" id="O3 Red Small Laser 2">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x184</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0xd1</Index></Texture><Glow size="0.9" strength="0.16">0xEB831F</Glow>	</Object>
 	<Object type="0xab62" id="O3 Red Small Laser 1">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x185</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0xd2</Index></Texture><Glow size="0.9" strength="0.16">0xEB8D29</Glow>	</Object>
 	<Object type="0xabf6" id="O3 Purple Spear">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x190</Index>
-		</Texture>
-		<AngleCorrection>1</AngleCorrection>
+		<Texture><File>oryxWorlds16x16</File><Index>0xd3</Index></Texture><Glow size="0.9" strength="0.16">0x9D26EB</Glow>		<AngleCorrection>1</AngleCorrection>
 	</Object>
 	<Object type="0xac0b" id="O3 Purple Missile">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x191</Index>
-		</Texture>
-		<AngleCorrection>1</AngleCorrection>
+		<Texture><File>oryxWorlds16x16</File><Index>0xd4</Index></Texture><Glow size="0.9" strength="0.16">0xA529EB</Glow>		<AngleCorrection>1</AngleCorrection>
 	</Object>
 	<Object type="0xac12" id="O3 Purple Shockwave">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x192</Index>
-		</Texture>
-		<AngleCorrection>1</AngleCorrection>
+		<Texture><File>oryxWorlds16x16</File><Index>0xd5</Index></Texture><Glow size="0.9" strength="0.16">0xBB58EB</Glow>		<AngleCorrection>1</AngleCorrection>
 	</Object>
 	<Object type="0xb25f" id="O3 Purple Stake">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x193</Index>
-		</Texture>
-		<AngleCorrection>1</AngleCorrection>
+		<Texture><File>oryxWorlds16x16</File><Index>0xd6</Index></Texture><Glow size="0.9" strength="0.16">0xAE31EB</Glow>		<AngleCorrection>1</AngleCorrection>
 	</Object>
 	<Object type="0xb3ee" id="O3 Purple Glaive">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x194</Index>
-		</Texture>
-		<AngleCorrection>1</AngleCorrection>
+		<Texture><File>oryxWorlds16x16</File><Index>0xd7</Index></Texture><Glow size="0.9" strength="0.16">0xA631EB</Glow>		<AngleCorrection>1</AngleCorrection>
 	</Object>
 	<Object type="0xc4ff" id="O3 Purple Blast">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x195</Index>
-		</Texture>
-		<AngleCorrection>1</AngleCorrection>
+		<Texture><File>oryxWorlds16x16</File><Index>0xd8</Index></Texture><Glow size="0.9" strength="0.16">0xAA2DEB</Glow>		<AngleCorrection>1</AngleCorrection>
 	</Object>
 	<Object type="0x482" id="O3 Purple Bash">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x196</Index>
-		</Texture>
-		<AngleCorrection>1</AngleCorrection>
+		<Texture><File>oryxWorlds16x16</File><Index>0xd9</Index></Texture><Glow size="0.9" strength="0.16">0xA42CEB</Glow>		<AngleCorrection>1</AngleCorrection>
 	</Object>
 	<Object type="0x90d" id="O3 Purple Bolt">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x197</Index>
-		</Texture>
-		<AngleCorrection>1</AngleCorrection>
+		<Texture><File>oryxWorlds16x16</File><Index>0xda</Index></Texture><Glow size="0.9" strength="0.16">0xA635EB</Glow>		<AngleCorrection>1</AngleCorrection>
 	</Object>
 	<Object type="0x90c" id="O3 Purple Wave">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x198</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0xdb</Index></Texture><Glow size="0.9" strength="0.16">0xAD38EB</Glow>	</Object>
 	<Object type="0x481" id="O3 Purple Wheel NRot">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x199</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0xdc</Index></Texture><Glow size="0.9" strength="0.16">0xA127EB</Glow>	</Object>
 	<Object type="0x92e" id="O3 Purple Star NRot">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x19a</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0xdd</Index></Texture><Glow size="0.9" strength="0.16">0xB23FEB</Glow>	</Object>
 	<Object type="0x92f" id="O3 Purple Spinner NRot">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x19b</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0xde</Index></Texture><Glow size="0.9" strength="0.16">0xA931EB</Glow>	</Object>
 	<Object type="0xafe" id="O3 Purple Magic NRot">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x19c</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0xdf</Index></Texture><Glow size="0.9" strength="0.16">0xAD32EB</Glow>	</Object>
 	<Object type="0xafd" id="O3 Purple Wheel SRot">
 		<Class>Projectile</Class>
 		<Rotation>80</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x199</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0xdc</Index></Texture><Glow size="0.9" strength="0.16">0xA127EB</Glow>	</Object>
 	<Object type="0xbcb" id="O3 Purple Star SRot">
 		<Class>Projectile</Class>
 		<Rotation>80</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x19a</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0xdd</Index></Texture><Glow size="0.9" strength="0.16">0xB23FEB</Glow>	</Object>
 	<Object type="0xbcc" id="O3 Purple Spinner SRot">
 		<Class>Projectile</Class>
 		<Rotation>80</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x19b</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0xde</Index></Texture><Glow size="0.9" strength="0.16">0xA931EB</Glow>	</Object>
 	<Object type="0xbff" id="O3 Purple Magic SRot">
 		<Class>Projectile</Class>
 		<Rotation>80</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x19c</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0xdf</Index></Texture><Glow size="0.9" strength="0.16">0xAD32EB</Glow>	</Object>
 	<Object type="0xc00" id="O3 Purple Wheel MRot">
 		<Class>Projectile</Class>
 		<Rotation>135</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x199</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0xdc</Index></Texture><Glow size="0.9" strength="0.16">0xA127EB</Glow>	</Object>
 	<Object type="0x1888" id="O3 Purple Star MRot">
 		<Class>Projectile</Class>
 		<Rotation>135</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x19a</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0xdd</Index></Texture><Glow size="0.9" strength="0.16">0xB23FEB</Glow>	</Object>
 	<Object type="0x1889" id="O3 Purple Spinner MRot">
 		<Class>Projectile</Class>
 		<Rotation>135</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x19b</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0xde</Index></Texture><Glow size="0.9" strength="0.16">0xA931EB</Glow>	</Object>
 	<Object type="0x1898" id="O3 Purple Magic MRot">
 		<Class>Projectile</Class>
 		<Rotation>135</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x19c</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0xdf</Index></Texture><Glow size="0.9" strength="0.16">0xAD32EB</Glow>	</Object>
 	<Object type="0x1899" id="O3 Purple Wheel FRot">
 		<Class>Projectile</Class>
 		<Rotation>300</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x199</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0xdc</Index></Texture><Glow size="0.9" strength="0.16">0xA127EB</Glow>	</Object>
 	<Object type="0x18cc" id="O3 Purple Star FRot">
 		<Class>Projectile</Class>
 		<Rotation>300</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x19a</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0xdd</Index></Texture><Glow size="0.9" strength="0.16">0xB23FEB</Glow>	</Object>
 	<Object type="0x18cd" id="O3 Purple Spinner FRot">
 		<Class>Projectile</Class>
 		<Rotation>300</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x19b</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0xde</Index></Texture><Glow size="0.9" strength="0.16">0xA931EB</Glow>	</Object>
 	<Object type="0x20c0" id="O3 Purple Magic FRot">
 		<Class>Projectile</Class>
 		<Rotation>300</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x19c</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0xdf</Index></Texture><Glow size="0.9" strength="0.16">0xAD32EB</Glow>	</Object>
 	<Object type="0x20c1" id="O3 Purple Slash">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x19d</Index>
-		</Texture>
-		<AngleCorrection>1</AngleCorrection>
+		<Texture><File>oryxWorlds16x16</File><Index>0xe0</Index></Texture><Glow size="0.9" strength="0.16">0xBD48EB</Glow>		<AngleCorrection>1</AngleCorrection>
 	</Object>
 	<Object type="0x222e" id="O3 Purple Beam">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x19e</Index>
-		</Texture>
-		<AngleCorrection>1</AngleCorrection>
+		<Texture><File>oryxWorlds16x16</File><Index>0xe1</Index></Texture><Glow size="0.9" strength="0.16">0xA734EB</Glow>		<AngleCorrection>1</AngleCorrection>
 	</Object>
 	<Object type="0x222f" id="O3 Purple Stab">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x19f</Index>
-		</Texture>
-		<AngleCorrection>1</AngleCorrection>
+		<Texture><File>oryxWorlds16x16</File><Index>0xe2</Index></Texture><Glow size="0.9" strength="0.16">0x9D23EB</Glow>		<AngleCorrection>1</AngleCorrection>
 	</Object>
 	<Object type="0x2f22" id="O3 Purple Mid Laser 3">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x1a0</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0xe3</Index></Texture><Glow size="0.9" strength="0.16">0xA412EB</Glow>	</Object>
 	<Object type="0x2f21" id="O3 Purple Mid Laser 2">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x1a1</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0xe4</Index></Texture><Glow size="0.9" strength="0.16">0x980AEA</Glow>	</Object>
 	<Object type="0x36fc" id="O3 Purple Mid Laser 1">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x1a2</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0xe5</Index></Texture><Glow size="0.9" strength="0.16">0x9A0EEA</Glow>	</Object>
 	<Object type="0x36fb" id="O3 Purple Small Laser 3">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x1a3</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0xe6</Index></Texture><Glow size="0.9" strength="0.16">0x9D00EB</Glow>	</Object>
 	<Object type="0x4ae3" id="O3 Purple Small Laser 2">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x1a4</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0xe7</Index></Texture><Glow size="0.9" strength="0.16">0x9704EB</Glow>	</Object>
 	<Object type="0x4ae2" id="O3 Purple Small Laser 1">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x1a5</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0xe8</Index></Texture><Glow size="0.9" strength="0.16">0x9F07EB</Glow>	</Object>
 	<Object type="0x6496" id="O3 Blue Spear">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x1b0</Index>
-		</Texture>
-		<AngleCorrection>1</AngleCorrection>
+		<Texture><File>oryxWorlds16x16</File><Index>0xe9</Index></Texture><Glow size="0.9" strength="0.16">0x275BEB</Glow>		<AngleCorrection>1</AngleCorrection>
 	</Object>
 	<Object type="0x649e" id="O3 Blue Missile">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x1b1</Index>
-		</Texture>
-		<AngleCorrection>1</AngleCorrection>
+		<Texture><File>oryxWorlds16x16</File><Index>0xea</Index></Texture><Glow size="0.9" strength="0.16">0x2C66EA</Glow>		<AngleCorrection>1</AngleCorrection>
 	</Object>
 	<Object type="0x650b" id="O3 Blue Shockwave">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x1b2</Index>
-		</Texture>
-		<AngleCorrection>1</AngleCorrection>
+		<Texture><File>oryxWorlds16x16</File><Index>0xeb</Index></Texture><Glow size="0.9" strength="0.16">0x4E7FEB</Glow>		<AngleCorrection>1</AngleCorrection>
 	</Object>
 	<Object type="0x651a" id="O3 Blue Stake">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x1b3</Index>
-		</Texture>
-		<AngleCorrection>1</AngleCorrection>
+		<Texture><File>oryxWorlds16x16</File><Index>0xec</Index></Texture><Glow size="0.9" strength="0.16">0x3472EB</Glow>		<AngleCorrection>1</AngleCorrection>
 	</Object>
 	<Object type="0x6554" id="O3 Blue Glaive">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x1b4</Index>
-		</Texture>
-		<AngleCorrection>1</AngleCorrection>
+		<Texture><File>oryxWorlds16x16</File><Index>0xed</Index></Texture><Glow size="0.9" strength="0.16">0x2F68EB</Glow>		<AngleCorrection>1</AngleCorrection>
 	</Object>
 	<Object type="0x65dd" id="O3 Blue Blast">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x1b5</Index>
-		</Texture>
-		<AngleCorrection>1</AngleCorrection>
+		<Texture><File>oryxWorlds16x16</File><Index>0xee</Index></Texture><Glow size="0.9" strength="0.16">0x306CEB</Glow>		<AngleCorrection>1</AngleCorrection>
 	</Object>
 	<Object type="0x6fe6" id="O3 Blue Bash">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x1b6</Index>
-		</Texture>
-		<AngleCorrection>1</AngleCorrection>
+		<Texture><File>oryxWorlds16x16</File><Index>0xef</Index></Texture><Glow size="0.9" strength="0.16">0x2D65EA</Glow>		<AngleCorrection>1</AngleCorrection>
 	</Object>
 	<Object type="0xb271" id="O3 Blue Bolt">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x1b7</Index>
-		</Texture>
-		<AngleCorrection>1</AngleCorrection>
+		<Texture><File>oryxWorlds16x16</File><Index>0xf0</Index></Texture><Glow size="0.9" strength="0.16">0x3167EB</Glow>		<AngleCorrection>1</AngleCorrection>
 	</Object>
 	<Object type="0x4b4e" id="O3 Blue Wave">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x1b8</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0xf1</Index></Texture><Glow size="0.9" strength="0.16">0x3673EB</Glow>	</Object>
 	<Object type="0x4b4f" id="O3 Blue Wheel NRot">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x1b9</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0xf2</Index></Texture><Glow size="0.9" strength="0.16">0x2960EB</Glow>	</Object>
 	<Object type="0x5e23" id="O3 Blue Star NRot">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x1ba</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0xf3</Index></Texture><Glow size="0.9" strength="0.16">0x3D75EB</Glow>	</Object>
 	<Object type="0x5e24" id="O3 Blue Spinner NRot">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x1bb</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0xf4</Index></Texture><Glow size="0.9" strength="0.16">0x316BEB</Glow>	</Object>
 	<Object type="0x5efe" id="O3 Blue Magic NRot">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x1bc</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0xf5</Index></Texture><Glow size="0.9" strength="0.16">0x3471EB</Glow>	</Object>
 	<Object type="0x5eff" id="O3 Blue Wheel SRot">
 		<Class>Projectile</Class>
 		<Rotation>80</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x1b9</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0xf2</Index></Texture><Glow size="0.9" strength="0.16">0x2960EB</Glow>	</Object>
 	<Object type="0x6fb8" id="O3 Blue Star SRot">
 		<Class>Projectile</Class>
 		<Rotation>80</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x1ba</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0xf3</Index></Texture><Glow size="0.9" strength="0.16">0x3D75EB</Glow>	</Object>
 	<Object type="0x6fb9" id="O3 Blue Spinner SRot">
 		<Class>Projectile</Class>
 		<Rotation>80</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x1bb</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0xf4</Index></Texture><Glow size="0.9" strength="0.16">0x316BEB</Glow>	</Object>
 	<Object type="0x7161" id="O3 Blue Magic SRot">
 		<Class>Projectile</Class>
 		<Rotation>80</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x1bc</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0xf5</Index></Texture><Glow size="0.9" strength="0.16">0x3471EB</Glow>	</Object>
 	<Object type="0x7162" id="O3 Blue Wheel MRot">
 		<Class>Projectile</Class>
 		<Rotation>135</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x1b9</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0xf2</Index></Texture><Glow size="0.9" strength="0.16">0x2960EB</Glow>	</Object>
 	<Object type="0x73d0" id="O3 Blue Star MRot">
 		<Class>Projectile</Class>
 		<Rotation>135</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x1ba</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0xf3</Index></Texture><Glow size="0.9" strength="0.16">0x3D75EB</Glow>	</Object>
 	<Object type="0x73d1" id="O3 Blue Spinner MRot">
 		<Class>Projectile</Class>
 		<Rotation>135</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x1bb</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0xf4</Index></Texture><Glow size="0.9" strength="0.16">0x316BEB</Glow>	</Object>
 	<Object type="0xac09" id="O3 Blue Magic MRot">
 		<Class>Projectile</Class>
 		<Rotation>135</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x1bc</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0xf5</Index></Texture><Glow size="0.9" strength="0.16">0x3471EB</Glow>	</Object>
 	<Object type="0xac08" id="O3 Blue Wheel FRot">
 		<Class>Projectile</Class>
 		<Rotation>300</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x1b9</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0xf2</Index></Texture><Glow size="0.9" strength="0.16">0x2960EB</Glow>	</Object>
 	<Object type="0xac0e" id="O3 Blue Star FRot">
 		<Class>Projectile</Class>
 		<Rotation>300</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x1ba</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0xf3</Index></Texture><Glow size="0.9" strength="0.16">0x3D75EB</Glow>	</Object>
 	<Object type="0xac0f" id="O3 Blue Spinner FRot">
 		<Class>Projectile</Class>
 		<Rotation>300</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x1bb</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0xf4</Index></Texture><Glow size="0.9" strength="0.16">0x316BEB</Glow>	</Object>
 	<Object type="0xb26d" id="O3 Blue Magic FRot">
 		<Class>Projectile</Class>
 		<Rotation>300</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x1bc</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0xf5</Index></Texture><Glow size="0.9" strength="0.16">0x3471EB</Glow>	</Object>
 	<Object type="0xb26e" id="O3 Blue Slash">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x1bd</Index>
-		</Texture>
-		<AngleCorrection>1</AngleCorrection>
+		<Texture><File>oryxWorlds16x16</File><Index>0xf6</Index></Texture><Glow size="0.9" strength="0.16">0x4886EB</Glow>		<AngleCorrection>1</AngleCorrection>
 	</Object>
 	<Object type="0xc003" id="O3 Blue Beam">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x1be</Index>
-		</Texture>
-		<AngleCorrection>1</AngleCorrection>
+		<Texture><File>oryxWorlds16x16</File><Index>0xf7</Index></Texture><Glow size="0.9" strength="0.16">0x3168EB</Glow>		<AngleCorrection>1</AngleCorrection>
 	</Object>
 	<Object type="0xc004" id="O3 Blue Stab">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x1bf</Index>
-		</Texture>
-		<AngleCorrection>1</AngleCorrection>
+		<Texture><File>oryxWorlds16x16</File><Index>0xf8</Index></Texture><Glow size="0.9" strength="0.16">0x255CEB</Glow>		<AngleCorrection>1</AngleCorrection>
 	</Object>
 	<Object type="0xc006" id="O3 Blue Mid Laser 3">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x1c0</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0xf9</Index></Texture><Glow size="0.9" strength="0.16">0x377BEB</Glow>	</Object>
 	<Object type="0xc007" id="O3 Blue Mid Laser 2">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x1c1</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0xfa</Index></Texture><Glow size="0.9" strength="0.16">0x2C74EB</Glow>	</Object>
 	<Object type="0xcfd" id="O3 Blue Mid Laser 1">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x1c2</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0xfb</Index></Texture><Glow size="0.9" strength="0.16">0x3172EB</Glow>	</Object>
 	<Object type="0xcfe" id="O3 Blue Small Laser 3">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x1c3</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0xfc</Index></Texture><Glow size="0.9" strength="0.16">0x297EEB</Glow>	</Object>
 	<Object type="0xcff" id="O3 Blue Small Laser 2">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x1c4</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0xfd</Index></Texture><Glow size="0.9" strength="0.16">0x2371EB</Glow>	</Object>
 	<Object type="0x1e1d" id="O3 Blue Small Laser 1">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x1c5</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0xfe</Index></Texture><Glow size="0.9" strength="0.16">0x2F7DEB</Glow>	</Object>
 	<Object type="0xb440" id="O3 Green Spear">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x1d0</Index>
-		</Texture>
-		<AngleCorrection>1</AngleCorrection>
+		<Texture><File>oryxWorlds16x16</File><Index>0xff</Index></Texture><Glow size="0.9" strength="0.16">0x69EB30</Glow>		<AngleCorrection>1</AngleCorrection>
 	</Object>
 	<Object type="0x1e1e" id="O3 Green Missile">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x1d1</Index>
-		</Texture>
-		<AngleCorrection>1</AngleCorrection>
+		<Texture><File>oryxWorlds16x16</File><Index>0x100</Index></Texture><Glow size="0.9" strength="0.16">0x75EB2E</Glow>		<AngleCorrection>1</AngleCorrection>
 	</Object>
 	<Object type="0x1e1f" id="O3 Green Shockwave">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x1d2</Index>
-		</Texture>
-		<AngleCorrection>1</AngleCorrection>
+		<Texture><File>oryxWorlds16x16</File><Index>0x101</Index></Texture><Glow size="0.9" strength="0.16">0xA5EA5D</Glow>		<AngleCorrection>1</AngleCorrection>
 	</Object>
 	<Object type="0x36fe" id="O3 Green Stake">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x1d3</Index>
-		</Texture>
-		<AngleCorrection>1</AngleCorrection>
+		<Texture><File>oryxWorlds16x16</File><Index>0x102</Index></Texture><Glow size="0.9" strength="0.16">0x82EB34</Glow>		<AngleCorrection>1</AngleCorrection>
 	</Object>
 	<Object type="0x36ff" id="O3 Green Glaive">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x1d4</Index>
-		</Texture>
-		<AngleCorrection>1</AngleCorrection>
+		<Texture><File>oryxWorlds16x16</File><Index>0x103</Index></Texture><Glow size="0.9" strength="0.16">0x79EB39</Glow>		<AngleCorrection>1</AngleCorrection>
 	</Object>
 	<Object type="0x3700" id="O3 Green Blast">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x1d5</Index>
-		</Texture>
-		<AngleCorrection>1</AngleCorrection>
+		<Texture><File>oryxWorlds16x16</File><Index>0x104</Index></Texture><Glow size="0.9" strength="0.16">0x7CEA30</Glow>		<AngleCorrection>1</AngleCorrection>
 	</Object>
 	<Object type="0x5b43" id="O3 Green Bash">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x1d6</Index>
-		</Texture>
-		<AngleCorrection>1</AngleCorrection>
+		<Texture><File>oryxWorlds16x16</File><Index>0x105</Index></Texture><Glow size="0.9" strength="0.16">0x74EB33</Glow>		<AngleCorrection>1</AngleCorrection>
 	</Object>
 	<Object type="0x5b44" id="O3 Green Bolt">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x1d7</Index>
-		</Texture>
-		<AngleCorrection>1</AngleCorrection>
+		<Texture><File>oryxWorlds16x16</File><Index>0x106</Index></Texture><Glow size="0.9" strength="0.16">0x7DEB3E</Glow>		<AngleCorrection>1</AngleCorrection>
 	</Object>
 	<Object type="0x5b45" id="O3 Green Wave">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x1d8</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0x107</Index></Texture><Glow size="0.9" strength="0.16">0x83EB3E</Glow>	</Object>
 	<Object type="0x5f0d" id="O3 Green Wheel NRot">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x1d9</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0x108</Index></Texture><Glow size="0.9" strength="0.16">0x6EEB2D</Glow>	</Object>
 	<Object type="0x5f0e" id="O3 Green Star NRot">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x1da</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0x109</Index></Texture><Glow size="0.9" strength="0.16">0x90EB42</Glow>	</Object>
 	<Object type="0x5f0f" id="O3 Green Spinner NRot">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x1db</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0x10a</Index></Texture><Glow size="0.9" strength="0.16">0x7DEB38</Glow>	</Object>
 	<Object type="0x6225" id="O3 Green Magic NRot">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x1dc</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0x10b</Index></Texture><Glow size="0.9" strength="0.16">0x81EB35</Glow>	</Object>
 	<Object type="0x6224" id="O3 Green Wheel SRot">
 		<Class>Projectile</Class>
 		<Rotation>80</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x1d9</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0x108</Index></Texture><Glow size="0.9" strength="0.16">0x6EEB2D</Glow>	</Object>
 	<Object type="0x6223" id="O3 Green Star SRot">
 		<Class>Projectile</Class>
 		<Rotation>80</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x1da</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0x109</Index></Texture><Glow size="0.9" strength="0.16">0x90EB42</Glow>	</Object>
 	<Object type="0x6505" id="O3 Green Spinner SRot">
 		<Class>Projectile</Class>
 		<Rotation>80</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x1db</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0x10a</Index></Texture><Glow size="0.9" strength="0.16">0x7DEB38</Glow>	</Object>
 	<Object type="0x6506" id="O3 Green Magic SRot">
 		<Class>Projectile</Class>
 		<Rotation>80</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x1dc</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0x10b</Index></Texture><Glow size="0.9" strength="0.16">0x81EB35</Glow>	</Object>
 	<Object type="0x6507" id="O3 Green Wheel MRot">
 		<Class>Projectile</Class>
 		<Rotation>135</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x1d9</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0x108</Index></Texture><Glow size="0.9" strength="0.16">0x6EEB2D</Glow>	</Object>
 	<Object type="0x6dbb" id="O3 Green Star MRot">
 		<Class>Projectile</Class>
 		<Rotation>135</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x1da</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0x109</Index></Texture><Glow size="0.9" strength="0.16">0x90EB42</Glow>	</Object>
 	<Object type="0x6dbc" id="O3 Green Spinner MRot">
 		<Class>Projectile</Class>
 		<Rotation>135</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x1db</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0x10a</Index></Texture><Glow size="0.9" strength="0.16">0x7DEB38</Glow>	</Object>
 	<Object type="0x6dbd" id="O3 Green Magic MRot">
 		<Class>Projectile</Class>
 		<Rotation>135</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x1dc</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0x10b</Index></Texture><Glow size="0.9" strength="0.16">0x81EB35</Glow>	</Object>
 	<Object type="0x6de2" id="O3 Green Wheel FRot">
 		<Class>Projectile</Class>
 		<Rotation>300</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x1d9</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0x108</Index></Texture><Glow size="0.9" strength="0.16">0x6EEB2D</Glow>	</Object>
 	<Object type="0x6de3" id="O3 Green Star FRot">
 		<Class>Projectile</Class>
 		<Rotation>300</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x1da</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0x109</Index></Texture><Glow size="0.9" strength="0.16">0x90EB42</Glow>	</Object>
 	<Object type="0x6de4" id="O3 Green Spinner FRot">
 		<Class>Projectile</Class>
 		<Rotation>300</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x1db</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0x10a</Index></Texture><Glow size="0.9" strength="0.16">0x7DEB38</Glow>	</Object>
 	<Object type="0x75fc" id="O3 Green Magic FRot">
 		<Class>Projectile</Class>
 		<Rotation>300</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x1dc</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0x10b</Index></Texture><Glow size="0.9" strength="0.16">0x81EB35</Glow>	</Object>
 	<Object type="0x75fd" id="O3 Green Slash">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x1dd</Index>
-		</Texture>
-		<AngleCorrection>1</AngleCorrection>
+		<Texture><File>oryxWorlds16x16</File><Index>0x10c</Index></Texture><Glow size="0.9" strength="0.16">0x9DEB46</Glow>		<AngleCorrection>1</AngleCorrection>
 	</Object>
 	<Object type="0x75fe" id="O3 Green Beam">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x1de</Index>
-		</Texture>
-		<AngleCorrection>1</AngleCorrection>
+		<Texture><File>oryxWorlds16x16</File><Index>0x10d</Index></Texture><Glow size="0.9" strength="0.16">0x7CEB3E</Glow>		<AngleCorrection>1</AngleCorrection>
 	</Object>
 	<Object type="0x488" id="O3 Green Stab">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x1df</Index>
-		</Texture>
-		<AngleCorrection>1</AngleCorrection>
+		<Texture><File>oryxWorlds16x16</File><Index>0x10e</Index></Texture><Glow size="0.9" strength="0.16">0x67EB2C</Glow>		<AngleCorrection>1</AngleCorrection>
 	</Object>
 	<Object type="0x489" id="O3 Green Mid Laser 3">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x1e0</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0x10f</Index></Texture><Glow size="0.9" strength="0.16">0x8CEA36</Glow>	</Object>
 	<Object type="0x48a" id="O3 Green Mid Laser 2">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x1e1</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0x110</Index></Texture><Glow size="0.9" strength="0.16">0x7FEB22</Glow>	</Object>
 	<Object type="0x48b" id="O3 Green Mid Laser 1">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x1e2</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0x111</Index></Texture><Glow size="0.9" strength="0.16">0x81EA2D</Glow>	</Object>
 	<Object type="0xbb8" id="O3 Green Small Laser 3">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x1e3</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0x112</Index></Texture><Glow size="0.9" strength="0.16">0x84EB11</Glow>	</Object>
 	<Object type="0xbb9" id="O3 Green Small Laser 2">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x1e4</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0x113</Index></Texture><Glow size="0.9" strength="0.16">0x7CEA17</Glow>	</Object>
 	<Object type="0xbba" id="O3 Green Small Laser 1">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x1e5</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0x114</Index></Texture><Glow size="0.9" strength="0.16">0x87EB1F</Glow>	</Object>
 	<Object type="0xbbb" id="O3 Black Spear">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x1f0</Index>
-		</Texture>
-		<AngleCorrection>1</AngleCorrection>
+		<Texture><File>oryxWorlds16x16</File><Index>0x115</Index></Texture><Glow size="0.9" strength="0.16">0xA6C6EB</Glow>		<AngleCorrection>1</AngleCorrection>
 	</Object>
 	<Object type="0x1821" id="O3 Black Missile">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x1f1</Index>
-		</Texture>
-		<AngleCorrection>1</AngleCorrection>
+		<Texture><File>oryxWorlds16x16</File><Index>0x116</Index></Texture><Glow size="0.9" strength="0.16">0xA3C6EB</Glow>		<AngleCorrection>1</AngleCorrection>
 	</Object>
 	<Object type="0x1822" id="O3 Black Shockwave">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x1f2</Index>
-		</Texture>
-		<AngleCorrection>1</AngleCorrection>
+		<Texture><File>oryxWorlds16x16</File><Index>0x117</Index></Texture><Glow size="0.9" strength="0.16">0xA9CDEB</Glow>		<AngleCorrection>1</AngleCorrection>
 	</Object>
 	<Object type="0x1823" id="O3 Black Stake">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x1f3</Index>
-		</Texture>
-		<AngleCorrection>1</AngleCorrection>
+		<Texture><File>oryxWorlds16x16</File><Index>0x118</Index></Texture><Glow size="0.9" strength="0.16">0x9FC6EB</Glow>		<AngleCorrection>1</AngleCorrection>
 	</Object>
 	<Object type="0x1824" id="O3 Black Glaive">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x1f4</Index>
-		</Texture>
-		<AngleCorrection>1</AngleCorrection>
+		<Texture><File>oryxWorlds16x16</File><Index>0x119</Index></Texture><Glow size="0.9" strength="0.16">0xA6C9EB</Glow>		<AngleCorrection>1</AngleCorrection>
 	</Object>
 	<Object type="0x51f6" id="O3 Black Blast">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x1f5</Index>
-		</Texture>
-		<AngleCorrection>1</AngleCorrection>
+		<Texture><File>oryxWorlds16x16</File><Index>0x11a</Index></Texture><Glow size="0.9" strength="0.16">0xA5C8EB</Glow>		<AngleCorrection>1</AngleCorrection>
 	</Object>
 	<Object type="0x51f5" id="O3 Black Bash">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x1f6</Index>
-		</Texture>
-		<AngleCorrection>1</AngleCorrection>
+		<Texture><File>oryxWorlds16x16</File><Index>0x11b</Index></Texture><Glow size="0.9" strength="0.16">0xB0CDEB</Glow>		<AngleCorrection>1</AngleCorrection>
 	</Object>
 	<Object type="0x51f4" id="O3 Black Bolt">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x1f7</Index>
-		</Texture>
-		<AngleCorrection>1</AngleCorrection>
+		<Texture><File>oryxWorlds16x16</File><Index>0x11c</Index></Texture><Glow size="0.9" strength="0.16">0xAACBEB</Glow>		<AngleCorrection>1</AngleCorrection>
 	</Object>
 	<Object type="0x51f3" id="O3 Black Wave">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x1f8</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0x11d</Index></Texture><Glow size="0.9" strength="0.16">0xABCCEB</Glow>	</Object>
 	<Object type="0x605f" id="O3 Black Wheel NRot">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x1f9</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0x11e</Index></Texture><Glow size="0.9" strength="0.16">0xA2C4EB</Glow>	</Object>
 	<Object type="0x6060" id="O3 Black Star NRot">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x1fa</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0x11f</Index></Texture><Glow size="0.9" strength="0.16">0xA4C9EA</Glow>	</Object>
 	<Object type="0x6061" id="O3 Black Spinner NRot">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x1fb</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0x120</Index></Texture><Glow size="0.9" strength="0.16">0xA5C8EB</Glow>	</Object>
 	<Object type="0x6062" id="O3 Black Magic NRot">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x1fc</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0x121</Index></Texture><Glow size="0.9" strength="0.16">0xA3C8EB</Glow>	</Object>
 	<Object type="0x6dd5" id="O3 Black Wheel SRot">
 		<Class>Projectile</Class>
 		<Rotation>80</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x1f9</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0x11e</Index></Texture><Glow size="0.9" strength="0.16">0xA2C4EB</Glow>	</Object>
 	<Object type="0x6dd6" id="O3 Black Star SRot">
 		<Class>Projectile</Class>
 		<Rotation>80</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x1fa</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0x11f</Index></Texture><Glow size="0.9" strength="0.16">0xA4C9EA</Glow>	</Object>
 	<Object type="0x6dd7" id="O3 Black Spinner SRot">
 		<Class>Projectile</Class>
 		<Rotation>80</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x1fb</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0x120</Index></Texture><Glow size="0.9" strength="0.16">0xA5C8EB</Glow>	</Object>
 	<Object type="0x6dd8" id="O3 Black Magic SRot">
 		<Class>Projectile</Class>
 		<Rotation>80</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x1fc</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0x121</Index></Texture><Glow size="0.9" strength="0.16">0xA3C8EB</Glow>	</Object>
 	<Object type="0x6fb2" id="O3 Black Wheel MRot">
 		<Class>Projectile</Class>
 		<Rotation>135</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x1f9</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0x11e</Index></Texture><Glow size="0.9" strength="0.16">0xA2C4EB</Glow>	</Object>
 	<Object type="0x6fb3" id="O3 Black Star MRot">
 		<Class>Projectile</Class>
 		<Rotation>135</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x1fa</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0x11f</Index></Texture><Glow size="0.9" strength="0.16">0xA4C9EA</Glow>	</Object>
 	<Object type="0x6fb4" id="O3 Black Spinner MRot">
 		<Class>Projectile</Class>
 		<Rotation>135</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x1fb</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0x120</Index></Texture><Glow size="0.9" strength="0.16">0xA5C8EB</Glow>	</Object>
 	<Object type="0x6fb5" id="O3 Black Magic MRot">
 		<Class>Projectile</Class>
 		<Rotation>135</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x1fc</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0x121</Index></Texture><Glow size="0.9" strength="0.16">0xA3C8EB</Glow>	</Object>
 	<Object type="0x7138" id="O3 Black Wheel FRot">
 		<Class>Projectile</Class>
 		<Rotation>300</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x1f9</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0x11e</Index></Texture><Glow size="0.9" strength="0.16">0xA2C4EB</Glow>	</Object>
 	<Object type="0x7139" id="O3 Black Star FRot">
 		<Class>Projectile</Class>
 		<Rotation>300</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x1fa</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0x11f</Index></Texture><Glow size="0.9" strength="0.16">0xA4C9EA</Glow>	</Object>
 	<Object type="0x713a" id="O3 Black Spinner FRot">
 		<Class>Projectile</Class>
 		<Rotation>300</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x1fb</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0x120</Index></Texture><Glow size="0.9" strength="0.16">0xA5C8EB</Glow>	</Object>
 	<Object type="0x713b" id="O3 Black Magic FRot">
 		<Class>Projectile</Class>
 		<Rotation>300</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x1fc</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0x121</Index></Texture><Glow size="0.9" strength="0.16">0xA3C8EB</Glow>	</Object>
 	<Object type="0x7406" id="O3 Black Slash">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x1fd</Index>
-		</Texture>
-		<AngleCorrection>1</AngleCorrection>
+		<Texture><File>oryxWorlds16x16</File><Index>0x122</Index></Texture><Glow size="0.9" strength="0.16">0xA6CBEB</Glow>		<AngleCorrection>1</AngleCorrection>
 	</Object>
 	<Object type="0x7407" id="O3 Black Beam">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x1fe</Index>
-		</Texture>
-		<AngleCorrection>1</AngleCorrection>
+		<Texture><File>oryxWorlds16x16</File><Index>0x123</Index></Texture><Glow size="0.9" strength="0.16">0xAACBEB</Glow>		<AngleCorrection>1</AngleCorrection>
 	</Object>
 	<Object type="0x7408" id="O3 Black Stab">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x1ff</Index>
-		</Texture>
-		<AngleCorrection>1</AngleCorrection>
+		<Texture><File>oryxWorlds16x16</File><Index>0x124</Index></Texture><Glow size="0.9" strength="0.16">0x99BEEB</Glow>		<AngleCorrection>1</AngleCorrection>
 	</Object>
 	<Object type="0x7409" id="O3 Black Mid Laser 3">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x200</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0x125</Index></Texture><Glow size="0.9" strength="0.16">0xAED1EB</Glow>	</Object>
 	<Object type="0x7f96" id="O3 Black Mid Laser 2">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x201</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0x126</Index></Texture><Glow size="0.9" strength="0.16">0xA6CDEB</Glow>	</Object>
 	<Object type="0x7f97" id="O3 Black Mid Laser 1">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x202</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0x127</Index></Texture><Glow size="0.9" strength="0.16">0xAACFEB</Glow>	</Object>
 	<Object type="0x7f98" id="O3 Black Small Laser 3">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x203</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0x128</Index></Texture><Glow size="0.9" strength="0.16">0xA0CAEB</Glow>	</Object>
 	<Object type="0x7f99" id="O3 Black Small Laser 2">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x204</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0x129</Index></Texture><Glow size="0.9" strength="0.16">0xA1CBEB</Glow>	</Object>
 	<Object type="0xaaa5" id="O3 Black Small Laser 1">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x205</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0x12a</Index></Texture><Glow size="0.9" strength="0.16">0xA6CDEB</Glow>	</Object>
 	<Object type="0xaaa6" id="O3 White Big Shockwave">
 		<Class>Projectile</Class>
 		<AngleCorrection>1</AngleCorrection>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x50</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x1a</Index></Texture><Glow size="0.9" strength="0.16">0x7F75EB</Glow>	</Object>
 	<Object type="0xaaa7" id="O3 White Big Bolt">
 		<Class>Projectile</Class>
 		<AngleCorrection>1</AngleCorrection>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x52</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x1b</Index></Texture><Glow size="0.9" strength="0.16">0x887EEB</Glow>	</Object>
 	<Object type="0xaba1" id="O3 White Big Blast">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x53</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x1c</Index></Texture><Animation prob="1.0"><Frame time="0.09"><Texture><File>oryxWorlds32x32</File><Index>0x1c</Index></Texture></Frame><Frame time="0.09"><Texture><File>oryxWorlds32x32</File><Index>0x1d</Index></Texture></Frame><Frame time="0.09"><Texture><File>oryxWorlds32x32</File><Index>0x1e</Index></Texture></Frame></Animation><Glow size="0.9" strength="0.16">0x958BEB</Glow>	</Object>
 	<Object type="0xaba2" id="O3 White Big Missile">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x54</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x1f</Index></Texture><Animation prob="1.0"><Frame time="0.09"><Texture><File>oryxWorlds32x32</File><Index>0x1f</Index></Texture></Frame><Frame time="0.09"><Texture><File>oryxWorlds32x32</File><Index>0x20</Index></Texture></Frame><Frame time="0.09"><Texture><File>oryxWorlds32x32</File><Index>0x21</Index></Texture></Frame></Animation><Glow size="0.9" strength="0.16">0x8D83EA</Glow>	</Object>
 	<Object type="0xaba3" id="O3 White Big Spike">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x55</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x22</Index></Texture><Animation prob="1.0"><Frame time="0.09"><Texture><File>oryxWorlds32x32</File><Index>0x22</Index></Texture></Frame><Frame time="0.09"><Texture><File>oryxWorlds32x32</File><Index>0x23</Index></Texture></Frame><Frame time="0.09"><Texture><File>oryxWorlds32x32</File><Index>0x24</Index></Texture></Frame></Animation><Glow size="0.9" strength="0.16">0x8A7FEB</Glow>	</Object>
 	<Object type="0xaba4" id="O3 White Big Wave">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x56</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x25</Index></Texture><Glow size="0.9" strength="0.16">0x8A80EB</Glow>	</Object>
 	<Object type="0xaffc" id="O3 White Big Bash">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x57</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x26</Index></Texture><Animation prob="1.0"><Frame time="0.09"><Texture><File>oryxWorlds32x32</File><Index>0x26</Index></Texture></Frame><Frame time="0.09"><Texture><File>oryxWorlds32x32</File><Index>0x27</Index></Texture></Frame><Frame time="0.09"><Texture><File>oryxWorlds32x32</File><Index>0x28</Index></Texture></Frame></Animation><Glow size="0.9" strength="0.16">0x857BEA</Glow>	</Object>
 	<Object type="0xaffd" id="O3 White Big Spear">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x58</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x29</Index></Texture><Glow size="0.9" strength="0.16">0x887DEB</Glow>	</Object>
 	<Object type="0xaffe" id="O3 White Big Star NRot">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x51</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x2a</Index></Texture><Glow size="0.9" strength="0.16">0x8074EB</Glow>	</Object>
 	<Object type="0xafff" id="O3 White Big Disk NRot">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x59</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x2b</Index></Texture><Glow size="0.9" strength="0.16">0x8277EB</Glow>	</Object>
 	<Object type="0xaaa8" id="O3 White Big Wheel NRot">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x5a</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x2c</Index></Texture><Glow size="0.9" strength="0.16">0x7E73EB</Glow>	</Object>
 	<Object type="0xab14" id="O3 White Big Spinner NRot">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x5b</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x2d</Index></Texture><Glow size="0.9" strength="0.16">0x8277EB</Glow>	</Object>
 	<Object type="0xab15" id="O3 White Big Ball NRot">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x5c</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x2e</Index></Texture><Glow size="0.9" strength="0.16">0x8277EB</Glow>	</Object>
 	<Object type="0x8dd" id="O3 White Big Star SRot">
 		<Class>Projectile</Class>
 		<Rotation>80</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x51</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x2a</Index></Texture><Glow size="0.9" strength="0.16">0x8074EB</Glow>	</Object>
 	<Object type="0x8de" id="O3 White Big Disk SRot">
 		<Class>Projectile</Class>
 		<Rotation>80</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x59</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x2b</Index></Texture><Glow size="0.9" strength="0.16">0x8277EB</Glow>	</Object>
 	<Object type="0x8df" id="O3 White Big Wheel SRot">
 		<Class>Projectile</Class>
 		<Rotation>80</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x5a</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x2c</Index></Texture><Glow size="0.9" strength="0.16">0x7E73EB</Glow>	</Object>
 	<Object type="0x6fb" id="O3 White Big Spinner SRot">
 		<Class>Projectile</Class>
 		<Rotation>80</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x5b</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x2d</Index></Texture><Glow size="0.9" strength="0.16">0x8277EB</Glow>	</Object>
 	<Object type="0x6fc" id="O3 White Big Ball SRot">
 		<Class>Projectile</Class>
 		<Rotation>80</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x5c</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x2e</Index></Texture><Glow size="0.9" strength="0.16">0x8277EB</Glow>	</Object>
 	<Object type="0x6fd" id="O3 White Big Star MRot">
 		<Class>Projectile</Class>
 		<Rotation>135</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x51</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x2a</Index></Texture><Glow size="0.9" strength="0.16">0x8074EB</Glow>	</Object>
 	<Object type="0x6fe" id="O3 White Big Disk MRot">
 		<Class>Projectile</Class>
 		<Rotation>135</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x59</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x2b</Index></Texture><Glow size="0.9" strength="0.16">0x8277EB</Glow>	</Object>
 	<Object type="0x6ff" id="O3 White Big Wheel MRot">
 		<Class>Projectile</Class>
 		<Rotation>135</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x5a</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x2c</Index></Texture><Glow size="0.9" strength="0.16">0x7E73EB</Glow>	</Object>
 	<Object type="0x198d" id="O3 White Big Spinner MRot">
 		<Class>Projectile</Class>
 		<Rotation>135</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x5b</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x2d</Index></Texture><Glow size="0.9" strength="0.16">0x8277EB</Glow>	</Object>
 	<Object type="0x198c" id="O3 White Big Ball MRot">
 		<Class>Projectile</Class>
 		<Rotation>135</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x5c</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x2e</Index></Texture><Glow size="0.9" strength="0.16">0x8277EB</Glow>	</Object>
 	<Object type="0x21ef" id="O3 White Big Star FRot">
 		<Class>Projectile</Class>
 		<Rotation>300</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x51</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x2a</Index></Texture><Glow size="0.9" strength="0.16">0x8074EB</Glow>	</Object>
 	<Object type="0x198e" id="O3 White Big Disk FRot">
 		<Class>Projectile</Class>
 		<Rotation>300</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x59</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x2b</Index></Texture><Glow size="0.9" strength="0.16">0x8277EB</Glow>	</Object>
 	<Object type="0x198f" id="O3 White Big Wheel FRot">
 		<Class>Projectile</Class>
 		<Rotation>300</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x5a</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x2c</Index></Texture><Glow size="0.9" strength="0.16">0x7E73EB</Glow>	</Object>
 	<Object type="0x1990" id="O3 White Big Spinner FRot">
 		<Class>Projectile</Class>
 		<Rotation>300</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x5b</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x2d</Index></Texture><Glow size="0.9" strength="0.16">0x8277EB</Glow>	</Object>
 	<Object type="0x21ee" id="O3 White Big Ball FRot">
 		<Class>Projectile</Class>
 		<Rotation>300</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x5c</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x2e</Index></Texture><Glow size="0.9" strength="0.16">0x8277EB</Glow>	</Object>
 	<Object type="0xab16" id="O3 White Big Laser 4">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0xb0</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x2f</Index></Texture><Glow size="0.9" strength="0.16">0x867AEB</Glow>	</Object>
 	<Object type="0xab17" id="O3 White Big Laser 3">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0xb1</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x30</Index></Texture><Glow size="0.9" strength="0.16">0x887CEB</Glow>	</Object>
 	<Object type="0x8db" id="O3 White Big Laser 2">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0xb2</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x31</Index></Texture><Glow size="0.9" strength="0.16">0x867AEB</Glow>	</Object>
 	<Object type="0x8dc" id="O3 White Big Laser 1">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0xb3</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x32</Index></Texture><Glow size="0.9" strength="0.16">0x8478EB</Glow>	</Object>
 	<Object type="0x21f0" id="O3 Red Big Shockwave">
 		<Class>Projectile</Class>
 		<AngleCorrection>1</AngleCorrection>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x60</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x33</Index></Texture><Glow size="0.9" strength="0.16">0xEB7A44</Glow>	</Object>
 	<Object type="0x21f1" id="O3 Red Big Bolt">
 		<Class>Projectile</Class>
 		<AngleCorrection>1</AngleCorrection>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x62</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x34</Index></Texture><Glow size="0.9" strength="0.16">0xEB6A2F</Glow>	</Object>
 	<Object type="0x21f2" id="O3 Red Big Blast">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x63</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x35</Index></Texture><Animation prob="1.0"><Frame time="0.09"><Texture><File>oryxWorlds32x32</File><Index>0x35</Index></Texture></Frame><Frame time="0.09"><Texture><File>oryxWorlds32x32</File><Index>0x36</Index></Texture></Frame><Frame time="0.09"><Texture><File>oryxWorlds32x32</File><Index>0x37</Index></Texture></Frame></Animation><Glow size="0.9" strength="0.16">0xEB813D</Glow>	</Object>
 	<Object type="0x271e" id="O3 Red Big Missile">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x64</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x38</Index></Texture><Animation prob="1.0"><Frame time="0.09"><Texture><File>oryxWorlds32x32</File><Index>0x38</Index></Texture></Frame><Frame time="0.09"><Texture><File>oryxWorlds32x32</File><Index>0x39</Index></Texture></Frame><Frame time="0.09"><Texture><File>oryxWorlds32x32</File><Index>0x3a</Index></Texture></Frame></Animation><Glow size="0.9" strength="0.16">0xEB7032</Glow>	</Object>
 	<Object type="0x271f" id="O3 Red Big Spike">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x65</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x3b</Index></Texture><Animation prob="1.0"><Frame time="0.09"><Texture><File>oryxWorlds32x32</File><Index>0x3b</Index></Texture></Frame><Frame time="0.09"><Texture><File>oryxWorlds32x32</File><Index>0x3c</Index></Texture></Frame><Frame time="0.09"><Texture><File>oryxWorlds32x32</File><Index>0x3d</Index></Texture></Frame></Animation><Glow size="0.9" strength="0.16">0xEB682C</Glow>	</Object>
 	<Object type="0x2720" id="O3 Red Big Wave">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x66</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x3e</Index></Texture><Glow size="0.9" strength="0.16">0xEB662A</Glow>	</Object>
 	<Object type="0x2721" id="O3 Red Big Bash">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x67</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x3f</Index></Texture><Animation prob="1.0"><Frame time="0.09"><Texture><File>oryxWorlds32x32</File><Index>0x3f</Index></Texture></Frame><Frame time="0.09"><Texture><File>oryxWorlds32x32</File><Index>0x40</Index></Texture></Frame><Frame time="0.09"><Texture><File>oryxWorlds32x32</File><Index>0x41</Index></Texture></Frame></Animation><Glow size="0.9" strength="0.16">0xEB632A</Glow>	</Object>
 	<Object type="0x2722" id="O3 Red Big Spear">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x68</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x42</Index></Texture><Glow size="0.9" strength="0.16">0xEB6428</Glow>	</Object>
 	<Object type="0x4aeb" id="O3 Red Big Star NRot">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x61</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x43</Index></Texture><Glow size="0.9" strength="0.16">0xEB4F1D</Glow>	</Object>
 	<Object type="0x4aec" id="O3 Red Big Disk NRot">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x69</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x44</Index></Texture><Glow size="0.9" strength="0.16">0xEB5B26</Glow>	</Object>
 	<Object type="0x4aed" id="O3 Red Big Wheel NRot">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x6a</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x45</Index></Texture><Glow size="0.9" strength="0.16">0xEB5725</Glow>	</Object>
 	<Object type="0x4aee" id="O3 Red Big Spinner NRot">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x6b</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x46</Index></Texture><Glow size="0.9" strength="0.16">0xEA6028</Glow>	</Object>
 	<Object type="0x4aef" id="O3 Red Big Ball NRot">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x6c</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x47</Index></Texture><Glow size="0.9" strength="0.16">0xEB5B27</Glow>	</Object>
 	<Object type="0x6423" id="O3 Red Big Star SRot">
 		<Class>Projectile</Class>
 		<Rotation>80</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x61</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x43</Index></Texture><Glow size="0.9" strength="0.16">0xEB4F1D</Glow>	</Object>
 	<Object type="0x6424" id="O3 Red Big Disk SRot">
 		<Class>Projectile</Class>
 		<Rotation>80</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x69</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x44</Index></Texture><Glow size="0.9" strength="0.16">0xEB5B26</Glow>	</Object>
 	<Object type="0x6425" id="O3 Red Big Wheel SRot">
 		<Class>Projectile</Class>
 		<Rotation>80</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x6a</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x45</Index></Texture><Glow size="0.9" strength="0.16">0xEB5725</Glow>	</Object>
 	<Object type="0x6426" id="O3 Red Big Spinner SRot">
 		<Class>Projectile</Class>
 		<Rotation>80</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x6b</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x46</Index></Texture><Glow size="0.9" strength="0.16">0xEA6028</Glow>	</Object>
 	<Object type="0x6427" id="O3 Red Big Ball SRot">
 		<Class>Projectile</Class>
 		<Rotation>80</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x6c</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x47</Index></Texture><Glow size="0.9" strength="0.16">0xEB5B27</Glow>	</Object>
 	<Object type="0x7591" id="O3 Red Big Star MRot">
 		<Class>Projectile</Class>
 		<Rotation>135</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x61</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x43</Index></Texture><Glow size="0.9" strength="0.16">0xEB4F1D</Glow>	</Object>
 	<Object type="0x7592" id="O3 Red Big Disk MRot">
 		<Class>Projectile</Class>
 		<Rotation>135</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x69</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x44</Index></Texture><Glow size="0.9" strength="0.16">0xEB5B26</Glow>	</Object>
 	<Object type="0x7593" id="O3 Red Big Wheel MRot">
 		<Class>Projectile</Class>
 		<Rotation>135</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x6a</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x45</Index></Texture><Glow size="0.9" strength="0.16">0xEB5725</Glow>	</Object>
 	<Object type="0x7594" id="O3 Red Big Spinner MRot">
 		<Class>Projectile</Class>
 		<Rotation>135</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x6b</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x46</Index></Texture><Glow size="0.9" strength="0.16">0xEA6028</Glow>	</Object>
 	<Object type="0x7595" id="O3 Red Big Ball MRot">
 		<Class>Projectile</Class>
 		<Rotation>135</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x6c</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x47</Index></Texture><Glow size="0.9" strength="0.16">0xEB5B27</Glow>	</Object>
 	<Object type="0xabc0" id="O3 Red Big Star FRot">
 		<Class>Projectile</Class>
 		<Rotation>300</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x61</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x43</Index></Texture><Glow size="0.9" strength="0.16">0xEB4F1D</Glow>	</Object>
 	<Object type="0xabc1" id="O3 Red Big Disk FRot">
 		<Class>Projectile</Class>
 		<Rotation>300</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x69</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x44</Index></Texture><Glow size="0.9" strength="0.16">0xEB5B26</Glow>	</Object>
 	<Object type="0xabc2" id="O3 Red Big Wheel FRot">
 		<Class>Projectile</Class>
 		<Rotation>300</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x6a</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x45</Index></Texture><Glow size="0.9" strength="0.16">0xEB5725</Glow>	</Object>
 	<Object type="0xabc3" id="O3 Red Big Spinner FRot">
 		<Class>Projectile</Class>
 		<Rotation>300</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x6b</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x46</Index></Texture><Glow size="0.9" strength="0.16">0xEA6028</Glow>	</Object>
 	<Object type="0xabc4" id="O3 Red Big Ball FRot">
 		<Class>Projectile</Class>
 		<Rotation>300</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x6c</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x47</Index></Texture><Glow size="0.9" strength="0.16">0xEB5B27</Glow>	</Object>
 	<Object type="0x301" id="O3 Red Big Laser 4">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0xb4</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x48</Index></Texture><Glow size="0.9" strength="0.16">0xEB4F27</Glow>	</Object>
 	<Object type="0x302" id="O3 Red Big Laser 3">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0xb5</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x49</Index></Texture><Glow size="0.9" strength="0.16">0xEA4A23</Glow>	</Object>
 	<Object type="0x303" id="O3 Red Big Laser 2">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0xb6</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x4a</Index></Texture><Glow size="0.9" strength="0.16">0xEB4B21</Glow>	</Object>
 	<Object type="0x304" id="O3 Red Big Laser 1">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0xb7</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x4b</Index></Texture><Glow size="0.9" strength="0.16">0xEB4B20</Glow>	</Object>
 	<Object type="0x305" id="O3 Purple Big Shockwave">
 		<Class>Projectile</Class>
 		<AngleCorrection>1</AngleCorrection>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x70</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x4c</Index></Texture><Glow size="0.9" strength="0.16">0xBA55EB</Glow>	</Object>
 	<Object type="0x306" id="O3 Purple Big Bolt">
 		<Class>Projectile</Class>
 		<AngleCorrection>1</AngleCorrection>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x72</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x4d</Index></Texture><Glow size="0.9" strength="0.16">0xB03BEA</Glow>	</Object>
 	<Object type="0x308" id="O3 Purple Big Blast">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x73</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x4e</Index></Texture><Animation prob="1.0"><Frame time="0.09"><Texture><File>oryxWorlds32x32</File><Index>0x4e</Index></Texture></Frame><Frame time="0.09"><Texture><File>oryxWorlds32x32</File><Index>0x4f</Index></Texture></Frame><Frame time="0.09"><Texture><File>oryxWorlds32x32</File><Index>0x50</Index></Texture></Frame></Animation><Glow size="0.9" strength="0.16">0xBC4AEB</Glow>	</Object>
 	<Object type="0x309" id="O3 Purple Big Missile">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x74</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x51</Index></Texture><Animation prob="1.0"><Frame time="0.09"><Texture><File>oryxWorlds32x32</File><Index>0x51</Index></Texture></Frame><Frame time="0.09"><Texture><File>oryxWorlds32x32</File><Index>0x52</Index></Texture></Frame><Frame time="0.09"><Texture><File>oryxWorlds32x32</File><Index>0x53</Index></Texture></Frame></Animation><Glow size="0.9" strength="0.16">0xB33EEA</Glow>	</Object>
 	<Object type="0x30a" id="O3 Purple Big Spike">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x75</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x54</Index></Texture><Animation prob="1.0"><Frame time="0.09"><Texture><File>oryxWorlds32x32</File><Index>0x54</Index></Texture></Frame><Frame time="0.09"><Texture><File>oryxWorlds32x32</File><Index>0x55</Index></Texture></Frame><Frame time="0.09"><Texture><File>oryxWorlds32x32</File><Index>0x56</Index></Texture></Frame></Animation><Glow size="0.9" strength="0.16">0xAF38EB</Glow>	</Object>
 	<Object type="0x30b" id="O3 Purple Big Wave">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x76</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x57</Index></Texture><Glow size="0.9" strength="0.16">0xAD36EB</Glow>	</Object>
 	<Object type="0x30c" id="O3 Purple Big Bash">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x77</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x58</Index></Texture><Animation prob="1.0"><Frame time="0.09"><Texture><File>oryxWorlds32x32</File><Index>0x58</Index></Texture></Frame><Frame time="0.09"><Texture><File>oryxWorlds32x32</File><Index>0x59</Index></Texture></Frame><Frame time="0.09"><Texture><File>oryxWorlds32x32</File><Index>0x5a</Index></Texture></Frame></Animation><Glow size="0.9" strength="0.16">0xAC37EB</Glow>	</Object>
 	<Object type="0x30d" id="O3 Purple Big Spear">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x78</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x5b</Index></Texture><Glow size="0.9" strength="0.16">0xAC32EB</Glow>	</Object>
 	<Object type="0x38a" id="O3 Purple Big Star NRot">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x71</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x5c</Index></Texture><Glow size="0.9" strength="0.16">0x9F27EB</Glow>	</Object>
 	<Object type="0x38b" id="O3 Purple Big Disk NRot">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x79</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x5d</Index></Texture><Glow size="0.9" strength="0.16">0xA731EB</Glow>	</Object>
 	<Object type="0x38c" id="O3 Purple Big Wheel NRot">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x7a</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x5e</Index></Texture><Glow size="0.9" strength="0.16">0xA531EA</Glow>	</Object>
 	<Object type="0x38d" id="O3 Purple Big Spinner NRot">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x7b</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x5f</Index></Texture><Glow size="0.9" strength="0.16">0xAB34EB</Glow>	</Object>
 	<Object type="0x38e" id="O3 Purple Big Ball NRot">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x7c</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x60</Index></Texture><Glow size="0.9" strength="0.16">0xA734EB</Glow>	</Object>
 	<Object type="0x38f" id="O3 Purple Big Star SRot">
 		<Class>Projectile</Class>
 		<Rotation>80</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x71</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x5c</Index></Texture><Glow size="0.9" strength="0.16">0x9F27EB</Glow>	</Object>
 	<Object type="0xe1f" id="O3 Purple Big Disk SRot">
 		<Class>Projectile</Class>
 		<Rotation>80</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x79</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x5d</Index></Texture><Glow size="0.9" strength="0.16">0xA731EB</Glow>	</Object>
 	<Object type="0xe20" id="O3 Purple Big Wheel SRot">
 		<Class>Projectile</Class>
 		<Rotation>80</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x7a</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x5e</Index></Texture><Glow size="0.9" strength="0.16">0xA531EA</Glow>	</Object>
 	<Object type="0xe21" id="O3 Purple Big Spinner SRot">
 		<Class>Projectile</Class>
 		<Rotation>80</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x7b</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x5f</Index></Texture><Glow size="0.9" strength="0.16">0xAB34EB</Glow>	</Object>
 	<Object type="0xe22" id="O3 Purple Big Ball SRot">
 		<Class>Projectile</Class>
 		<Rotation>80</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x7c</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x60</Index></Texture><Glow size="0.9" strength="0.16">0xA734EB</Glow>	</Object>
 	<Object type="0xe23" id="O3 Purple Big Star MRot">
 		<Class>Projectile</Class>
 		<Rotation>135</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x71</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x5c</Index></Texture><Glow size="0.9" strength="0.16">0x9F27EB</Glow>	</Object>
 	<Object type="0xe24" id="O3 Purple Big Disk MRot">
 		<Class>Projectile</Class>
 		<Rotation>135</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x79</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x5d</Index></Texture><Glow size="0.9" strength="0.16">0xA731EB</Glow>	</Object>
 	<Object type="0xe6a" id="O3 Purple Big Wheel MRot">
 		<Class>Projectile</Class>
 		<Rotation>135</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x7a</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x5e</Index></Texture><Glow size="0.9" strength="0.16">0xA531EA</Glow>	</Object>
 	<Object type="0xe6b" id="O3 Purple Big Spinner MRot">
 		<Class>Projectile</Class>
 		<Rotation>135</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x7b</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x5f</Index></Texture><Glow size="0.9" strength="0.16">0xAB34EB</Glow>	</Object>
 	<Object type="0xe6c" id="O3 Purple Big Ball MRot">
 		<Class>Projectile</Class>
 		<Rotation>135</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x7c</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x60</Index></Texture><Glow size="0.9" strength="0.16">0xA734EB</Glow>	</Object>
 	<Object type="0xe6d" id="O3 Purple Big Star FRot">
 		<Class>Projectile</Class>
 		<Rotation>300</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x71</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x5c</Index></Texture><Glow size="0.9" strength="0.16">0x9F27EB</Glow>	</Object>
 	<Object type="0xe6f" id="O3 Purple Big Disk FRot">
 		<Class>Projectile</Class>
 		<Rotation>300</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x79</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x5d</Index></Texture><Glow size="0.9" strength="0.16">0xA731EB</Glow>	</Object>
 	<Object type="0xe72" id="O3 Purple Big Wheel FRot">
 		<Class>Projectile</Class>
 		<Rotation>300</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x7a</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x5e</Index></Texture><Glow size="0.9" strength="0.16">0xA531EA</Glow>	</Object>
 	<Object type="0xe73" id="O3 Purple Big Spinner FRot">
 		<Class>Projectile</Class>
 		<Rotation>300</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x7b</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x5f</Index></Texture><Glow size="0.9" strength="0.16">0xAB34EB</Glow>	</Object>
 	<Object type="0xe74" id="O3 Purple Big Ball FRot">
 		<Class>Projectile</Class>
 		<Rotation>300</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x7c</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x60</Index></Texture><Glow size="0.9" strength="0.16">0xA734EB</Glow>	</Object>
 	<Object type="0xe75" id="O3 Purple Big Laser 4">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0xb8</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x61</Index></Texture><Glow size="0.9" strength="0.16">0x9215EB</Glow>	</Object>
 	<Object type="0xe76" id="O3 Purple Big Laser 3">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0xb9</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x62</Index></Texture><Glow size="0.9" strength="0.16">0x9113EA</Glow>	</Object>
 	<Object type="0xe77" id="O3 Purple Big Laser 2">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0xba</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x63</Index></Texture><Glow size="0.9" strength="0.16">0x9012EB</Glow>	</Object>
 	<Object type="0x17aa" id="O3 Purple Big Laser 1">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0xbb</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x64</Index></Texture><Glow size="0.9" strength="0.16">0x8F11EA</Glow>	</Object>
 	<Object type="0xe6e" id="O3 Blue Big Shockwave">
 		<Class>Projectile</Class>
 		<AngleCorrection>1</AngleCorrection>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x80</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x65</Index></Texture><Glow size="0.9" strength="0.16">0x4C7FEB</Glow>	</Object>
 	<Object type="0x17ab" id="O3 Blue Big Bolt">
 		<Class>Projectile</Class>
 		<AngleCorrection>1</AngleCorrection>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x82</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x66</Index></Texture><Glow size="0.9" strength="0.16">0x3A75EB</Glow>	</Object>
 	<Object type="0x17ac" id="O3 Blue Big Blast">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x83</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x67</Index></Texture><Animation prob="1.0"><Frame time="0.09"><Texture><File>oryxWorlds32x32</File><Index>0x67</Index></Texture></Frame><Frame time="0.09"><Texture><File>oryxWorlds32x32</File><Index>0x68</Index></Texture></Frame><Frame time="0.09"><Texture><File>oryxWorlds32x32</File><Index>0x69</Index></Texture></Frame></Animation><Glow size="0.9" strength="0.16">0x4987EB</Glow>	</Object>
 	<Object type="0x17ad" id="O3 Blue Big Missile">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x84</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x6a</Index></Texture><Animation prob="1.0"><Frame time="0.09"><Texture><File>oryxWorlds32x32</File><Index>0x6a</Index></Texture></Frame><Frame time="0.09"><Texture><File>oryxWorlds32x32</File><Index>0x6b</Index></Texture></Frame><Frame time="0.09"><Texture><File>oryxWorlds32x32</File><Index>0x6c</Index></Texture></Frame></Animation><Glow size="0.9" strength="0.16">0x3D7AEB</Glow>	</Object>
 	<Object type="0x17ae" id="O3 Blue Big Spike">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x85</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x6d</Index></Texture><Animation prob="1.0"><Frame time="0.09"><Texture><File>oryxWorlds32x32</File><Index>0x6d</Index></Texture></Frame><Frame time="0.09"><Texture><File>oryxWorlds32x32</File><Index>0x6e</Index></Texture></Frame><Frame time="0.09"><Texture><File>oryxWorlds32x32</File><Index>0x6f</Index></Texture></Frame></Animation><Glow size="0.9" strength="0.16">0x3873EB</Glow>	</Object>
 	<Object type="0x17af" id="O3 Blue Big Wave">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x86</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x70</Index></Texture><Glow size="0.9" strength="0.16">0x3572EB</Glow>	</Object>
 	<Object type="0x201a" id="O3 Blue Big Bash">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x87</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x71</Index></Texture><Animation prob="1.0"><Frame time="0.09"><Texture><File>oryxWorlds32x32</File><Index>0x71</Index></Texture></Frame><Frame time="0.09"><Texture><File>oryxWorlds32x32</File><Index>0x72</Index></Texture></Frame><Frame time="0.09"><Texture><File>oryxWorlds32x32</File><Index>0x73</Index></Texture></Frame></Animation><Glow size="0.9" strength="0.16">0x356EEB</Glow>	</Object>
 	<Object type="0x201b" id="O3 Blue Big Spear">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x88</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x74</Index></Texture><Glow size="0.9" strength="0.16">0x3370EB</Glow>	</Object>
 	<Object type="0x201c" id="O3 Blue Big Star NRot">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x81</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x75</Index></Texture><Glow size="0.9" strength="0.16">0x285FEB</Glow>	</Object>
 	<Object type="0x201d" id="O3 Blue Big Disk NRot">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x89</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x76</Index></Texture><Glow size="0.9" strength="0.16">0x3068EB</Glow>	</Object>
 	<Object type="0x201e" id="O3 Blue Big Wheel NRot">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x8a</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x77</Index></Texture><Glow size="0.9" strength="0.16">0x2F64EA</Glow>	</Object>
 	<Object type="0x201f" id="O3 Blue Big Spinner NRot">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x8b</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x78</Index></Texture><Glow size="0.9" strength="0.16">0x336CEB</Glow>	</Object>
 	<Object type="0x6e0b" id="O3 Blue Big Ball NRot">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x8c</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x79</Index></Texture><Glow size="0.9" strength="0.16">0x3168EB</Glow>	</Object>
 	<Object type="0x6e0c" id="O3 Blue Big Star SRot">
 		<Class>Projectile</Class>
 		<Rotation>80</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x81</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x75</Index></Texture><Glow size="0.9" strength="0.16">0x285FEB</Glow>	</Object>
 	<Object type="0x6e0d" id="O3 Blue Big Disk SRot">
 		<Class>Projectile</Class>
 		<Rotation>80</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x89</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x76</Index></Texture><Glow size="0.9" strength="0.16">0x3068EB</Glow>	</Object>
 	<Object type="0x6e0e" id="O3 Blue Big Wheel SRot">
 		<Class>Projectile</Class>
 		<Rotation>80</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x8a</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x77</Index></Texture><Glow size="0.9" strength="0.16">0x2F64EA</Glow>	</Object>
 	<Object type="0x6e0f" id="O3 Blue Big Spinner SRot">
 		<Class>Projectile</Class>
 		<Rotation>80</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x8b</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x78</Index></Texture><Glow size="0.9" strength="0.16">0x336CEB</Glow>	</Object>
 	<Object type="0x6e10" id="O3 Blue Big Ball SRot">
 		<Class>Projectile</Class>
 		<Rotation>80</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x8c</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x79</Index></Texture><Glow size="0.9" strength="0.16">0x3168EB</Glow>	</Object>
 	<Object type="0x7514" id="O3 Blue Big Star MRot">
 		<Class>Projectile</Class>
 		<Rotation>135</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x81</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x75</Index></Texture><Glow size="0.9" strength="0.16">0x285FEB</Glow>	</Object>
 	<Object type="0x7515" id="O3 Blue Big Disk MRot">
 		<Class>Projectile</Class>
 		<Rotation>135</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x89</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x76</Index></Texture><Glow size="0.9" strength="0.16">0x3068EB</Glow>	</Object>
 	<Object type="0x7516" id="O3 Blue Big Wheel MRot">
 		<Class>Projectile</Class>
 		<Rotation>135</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x8a</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x77</Index></Texture><Glow size="0.9" strength="0.16">0x2F64EA</Glow>	</Object>
 	<Object type="0x7517" id="O3 Blue Big Spinner MRot">
 		<Class>Projectile</Class>
 		<Rotation>135</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x8b</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x78</Index></Texture><Glow size="0.9" strength="0.16">0x336CEB</Glow>	</Object>
 	<Object type="0x7518" id="O3 Blue Big Ball MRot">
 		<Class>Projectile</Class>
 		<Rotation>135</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x8c</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x79</Index></Texture><Glow size="0.9" strength="0.16">0x3168EB</Glow>	</Object>
 	<Object type="0x7519" id="O3 Blue Big Star FRot">
 		<Class>Projectile</Class>
 		<Rotation>300</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x81</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x75</Index></Texture><Glow size="0.9" strength="0.16">0x285FEB</Glow>	</Object>
 	<Object type="0x758a" id="O3 Blue Big Disk FRot">
 		<Class>Projectile</Class>
 		<Rotation>300</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x89</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x76</Index></Texture><Glow size="0.9" strength="0.16">0x3068EB</Glow>	</Object>
 	<Object type="0x758b" id="O3 Blue Big Wheel FRot">
 		<Class>Projectile</Class>
 		<Rotation>300</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x8a</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x77</Index></Texture><Glow size="0.9" strength="0.16">0x2F64EA</Glow>	</Object>
 	<Object type="0x758c" id="O3 Blue Big Spinner FRot">
 		<Class>Projectile</Class>
 		<Rotation>300</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x8b</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x78</Index></Texture><Glow size="0.9" strength="0.16">0x336CEB</Glow>	</Object>
 	<Object type="0x758d" id="O3 Blue Big Ball FRot">
 		<Class>Projectile</Class>
 		<Rotation>300</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x8c</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x79</Index></Texture><Glow size="0.9" strength="0.16">0x3168EB</Glow>	</Object>
 	<Object type="0x758e" id="O3 Blue Big Laser 4">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0xbc</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x7a</Index></Texture><Glow size="0.9" strength="0.16">0x2D4CEB</Glow>	</Object>
 	<Object type="0x758f" id="O3 Blue Big Laser 3">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0xbd</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x7b</Index></Texture><Glow size="0.9" strength="0.16">0x2C50EB</Glow>	</Object>
 	<Object type="0xab4a" id="O3 Blue Big Laser 2">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0xbe</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x7c</Index></Texture><Glow size="0.9" strength="0.16">0x2B4FEB</Glow>	</Object>
 	<Object type="0xab4b" id="O3 Blue Big Laser 1">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0xbf</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x7d</Index></Texture><Glow size="0.9" strength="0.16">0x2A4EEB</Glow>	</Object>
 	<Object type="0xab4c" id="O3 Green Big Shockwave">
 		<Class>Projectile</Class>
 		<AngleCorrection>1</AngleCorrection>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x90</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x7e</Index></Texture><Glow size="0.9" strength="0.16">0xA2EB59</Glow>	</Object>
 	<Object type="0xab4d" id="O3 Green Big Bolt">
 		<Class>Projectile</Class>
 		<AngleCorrection>1</AngleCorrection>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x92</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x7f</Index></Texture><Glow size="0.9" strength="0.16">0x8AEB40</Glow>	</Object>
 	<Object type="0xab4e" id="O3 Green Big Blast">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x93</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x80</Index></Texture><Animation prob="1.0"><Frame time="0.09"><Texture><File>oryxWorlds32x32</File><Index>0x80</Index></Texture></Frame><Frame time="0.09"><Texture><File>oryxWorlds32x32</File><Index>0x81</Index></Texture></Frame><Frame time="0.09"><Texture><File>oryxWorlds32x32</File><Index>0x82</Index></Texture></Frame></Animation><Glow size="0.9" strength="0.16">0x9BEB4A</Glow>	</Object>
 	<Object type="0xab4f" id="O3 Green Big Missile">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x94</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x83</Index></Texture><Animation prob="1.0"><Frame time="0.09"><Texture><File>oryxWorlds32x32</File><Index>0x83</Index></Texture></Frame><Frame time="0.09"><Texture><File>oryxWorlds32x32</File><Index>0x84</Index></Texture></Frame><Frame time="0.09"><Texture><File>oryxWorlds32x32</File><Index>0x85</Index></Texture></Frame></Animation><Glow size="0.9" strength="0.16">0x8EEB41</Glow>	</Object>
 	<Object type="0x4a9" id="O3 Green Big Spike">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x95</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x86</Index></Texture><Animation prob="1.0"><Frame time="0.09"><Texture><File>oryxWorlds32x32</File><Index>0x86</Index></Texture></Frame><Frame time="0.09"><Texture><File>oryxWorlds32x32</File><Index>0x87</Index></Texture></Frame><Frame time="0.09"><Texture><File>oryxWorlds32x32</File><Index>0x88</Index></Texture></Frame></Animation><Glow size="0.9" strength="0.16">0x86EB3C</Glow>	</Object>
 	<Object type="0x4aa" id="O3 Green Big Wave">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x96</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x89</Index></Texture><Glow size="0.9" strength="0.16">0x83EB3A</Glow>	</Object>
 	<Object type="0x4ab" id="O3 Green Big Bash">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x97</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x8a</Index></Texture><Animation prob="1.0"><Frame time="0.09"><Texture><File>oryxWorlds32x32</File><Index>0x8a</Index></Texture></Frame><Frame time="0.09"><Texture><File>oryxWorlds32x32</File><Index>0x8b</Index></Texture></Frame><Frame time="0.09"><Texture><File>oryxWorlds32x32</File><Index>0x8c</Index></Texture></Frame></Animation><Glow size="0.9" strength="0.16">0x83EB3C</Glow>	</Object>
 	<Object type="0x4ac" id="O3 Green Big Spear">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x98</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x8d</Index></Texture><Glow size="0.9" strength="0.16">0x81EB35</Glow>	</Object>
 	<Object type="0x4ad" id="O3 Green Big Star NRot">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x91</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x8e</Index></Texture><Glow size="0.9" strength="0.16">0x6CEB2F</Glow>	</Object>
 	<Object type="0x4af" id="O3 Green Big Disk NRot">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x99</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x8f</Index></Texture><Glow size="0.9" strength="0.16">0x7CEB38</Glow>	</Object>
 	<Object type="0x6ca" id="O3 Green Big Wheel NRot">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x9a</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x90</Index></Texture><Glow size="0.9" strength="0.16">0x7AEB3A</Glow>	</Object>
 	<Object type="0x6cb" id="O3 Green Big Spinner NRot">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x9b</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x91</Index></Texture><Glow size="0.9" strength="0.16">0x81EB38</Glow>	</Object>
 	<Object type="0x6cc" id="O3 Green Big Ball NRot">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x9c</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x92</Index></Texture><Glow size="0.9" strength="0.16">0x7CEB3C</Glow>	</Object>
 	<Object type="0x6cd" id="O3 Green Big Star SRot">
 		<Class>Projectile</Class>
 		<Rotation>80</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x91</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x8e</Index></Texture><Glow size="0.9" strength="0.16">0x6CEB2F</Glow>	</Object>
 	<Object type="0x6ce" id="O3 Green Big Disk SRot">
 		<Class>Projectile</Class>
 		<Rotation>80</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x99</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x8f</Index></Texture><Glow size="0.9" strength="0.16">0x7CEB38</Glow>	</Object>
 	<Object type="0x6cf" id="O3 Green Big Wheel SRot">
 		<Class>Projectile</Class>
 		<Rotation>80</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x9a</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x90</Index></Texture><Glow size="0.9" strength="0.16">0x7AEB3A</Glow>	</Object>
 	<Object type="0x6d0" id="O3 Green Big Spinner SRot">
 		<Class>Projectile</Class>
 		<Rotation>80</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x9b</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x91</Index></Texture><Glow size="0.9" strength="0.16">0x81EB38</Glow>	</Object>
 	<Object type="0xb99" id="O3 Green Big Ball SRot">
 		<Class>Projectile</Class>
 		<Rotation>80</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x9c</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x92</Index></Texture><Glow size="0.9" strength="0.16">0x7CEB3C</Glow>	</Object>
 	<Object type="0xb9a" id="O3 Green Big Star MRot">
 		<Class>Projectile</Class>
 		<Rotation>135</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x91</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x8e</Index></Texture><Glow size="0.9" strength="0.16">0x6CEB2F</Glow>	</Object>
 	<Object type="0xb9b" id="O3 Green Big Disk MRot">
 		<Class>Projectile</Class>
 		<Rotation>135</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x99</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x8f</Index></Texture><Glow size="0.9" strength="0.16">0x7CEB38</Glow>	</Object>
 	<Object type="0xb9c" id="O3 Green Big Wheel MRot">
 		<Class>Projectile</Class>
 		<Rotation>135</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x9a</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x90</Index></Texture><Glow size="0.9" strength="0.16">0x7AEB3A</Glow>	</Object>
 	<Object type="0xb9d" id="O3 Green Big Spinner MRot">
 		<Class>Projectile</Class>
 		<Rotation>135</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x9b</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x91</Index></Texture><Glow size="0.9" strength="0.16">0x81EB38</Glow>	</Object>
 	<Object type="0xb9e" id="O3 Green Big Ball MRot">
 		<Class>Projectile</Class>
 		<Rotation>135</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x9c</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x92</Index></Texture><Glow size="0.9" strength="0.16">0x7CEB3C</Glow>	</Object>
 	<Object type="0xb9f" id="O3 Green Big Star FRot">
 		<Class>Projectile</Class>
 		<Rotation>300</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x91</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x8e</Index></Texture><Glow size="0.9" strength="0.16">0x6CEB2F</Glow>	</Object>
 	<Object type="0x21e2" id="O3 Green Big Disk FRot">
 		<Class>Projectile</Class>
 		<Rotation>300</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x99</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x8f</Index></Texture><Glow size="0.9" strength="0.16">0x7CEB38</Glow>	</Object>
 	<Object type="0x21e3" id="O3 Green Big Wheel FRot">
 		<Class>Projectile</Class>
 		<Rotation>300</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x9a</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x90</Index></Texture><Glow size="0.9" strength="0.16">0x7AEB3A</Glow>	</Object>
 	<Object type="0x21e4" id="O3 Green Big Spinner FRot">
 		<Class>Projectile</Class>
 		<Rotation>300</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x9b</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x91</Index></Texture><Glow size="0.9" strength="0.16">0x81EB38</Glow>	</Object>
 	<Object type="0x21e5" id="O3 Green Big Ball FRot">
 		<Class>Projectile</Class>
 		<Rotation>300</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x9c</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x92</Index></Texture><Glow size="0.9" strength="0.16">0x7CEB3C</Glow>	</Object>
 	<Object type="0x21e6" id="O3 Green Big Laser 4">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0xc0</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x93</Index></Texture><Glow size="0.9" strength="0.16">0x85EB3B</Glow>	</Object>
 	<Object type="0x21e7" id="O3 Green Big Laser 3">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0xc1</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x94</Index></Texture><Glow size="0.9" strength="0.16">0x83EB36</Glow>	</Object>
 	<Object type="0x21e8" id="O3 Green Big Laser 2">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0xc2</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x95</Index></Texture><Glow size="0.9" strength="0.16">0x82EB33</Glow>	</Object>
 	<Object type="0x2235" id="O3 Green Big Laser 1">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0xc3</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x96</Index></Texture><Glow size="0.9" strength="0.16">0x81EB32</Glow>	</Object>
 	<Object type="0x2236" id="O3 Black Big Shockwave">
 		<Class>Projectile</Class>
 		<AngleCorrection>1</AngleCorrection>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0xa0</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x97</Index></Texture><Glow size="0.9" strength="0.16">0xA9CDEB</Glow>	</Object>
 	<Object type="0x2237" id="O3 Black Big Bolt">
 		<Class>Projectile</Class>
 		<AngleCorrection>1</AngleCorrection>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0xa2</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x98</Index></Texture><Glow size="0.9" strength="0.16">0xA6CAEB</Glow>	</Object>
 	<Object type="0x2238" id="O3 Black Big Blast">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0xa3</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x99</Index></Texture><Animation prob="1.0"><Frame time="0.09"><Texture><File>oryxWorlds32x32</File><Index>0x99</Index></Texture></Frame><Frame time="0.09"><Texture><File>oryxWorlds32x32</File><Index>0x9a</Index></Texture></Frame><Frame time="0.09"><Texture><File>oryxWorlds32x32</File><Index>0x9b</Index></Texture></Frame></Animation><Glow size="0.9" strength="0.16">0xAACDEB</Glow>	</Object>
 	<Object type="0x2239" id="O3 Black Big Missile">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0xa4</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x9c</Index></Texture><Animation prob="1.0"><Frame time="0.09"><Texture><File>oryxWorlds32x32</File><Index>0x9c</Index></Texture></Frame><Frame time="0.09"><Texture><File>oryxWorlds32x32</File><Index>0x9d</Index></Texture></Frame><Frame time="0.09"><Texture><File>oryxWorlds32x32</File><Index>0x9e</Index></Texture></Frame></Animation><Glow size="0.9" strength="0.16">0xA9CCEB</Glow>	</Object>
 	<Object type="0x223a" id="O3 Black Big Spike">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0xa5</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x9f</Index></Texture><Animation prob="1.0"><Frame time="0.09"><Texture><File>oryxWorlds32x32</File><Index>0x9f</Index></Texture></Frame><Frame time="0.09"><Texture><File>oryxWorlds32x32</File><Index>0xa0</Index></Texture></Frame><Frame time="0.09"><Texture><File>oryxWorlds32x32</File><Index>0xa1</Index></Texture></Frame></Animation><Glow size="0.9" strength="0.16">0xABCCEB</Glow>	</Object>
 	<Object type="0x223b" id="O3 Black Big Wave">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0xa6</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0xa2</Index></Texture><Glow size="0.9" strength="0.16">0xA8CAEB</Glow>	</Object>
 	<Object type="0x4ae" id="O3 Black Big Bash">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0xa7</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0xa3</Index></Texture><Animation prob="1.0"><Frame time="0.09"><Texture><File>oryxWorlds32x32</File><Index>0xa3</Index></Texture></Frame><Frame time="0.09"><Texture><File>oryxWorlds32x32</File><Index>0xa4</Index></Texture></Frame><Frame time="0.09"><Texture><File>oryxWorlds32x32</File><Index>0xa5</Index></Texture></Frame></Animation><Glow size="0.9" strength="0.16">0xACCCEB</Glow>	</Object>
 	<Object type="0xb264" id="O3 Black Big Spear">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0xa8</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0xa6</Index></Texture><Glow size="0.9" strength="0.16">0xA6C9EB</Glow>	</Object>
 	<Object type="0xb265" id="O3 Black Big Star NRot">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0xa1</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0xa7</Index></Texture><Glow size="0.9" strength="0.16">0xACCAEB</Glow>	</Object>
 	<Object type="0xb266" id="O3 Black Big Disk NRot">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0xa9</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0xa8</Index></Texture><Glow size="0.9" strength="0.16">0xA7C9EB</Glow>	</Object>
 	<Object type="0xb267" id="O3 Black Big Wheel NRot">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0xaa</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0xa9</Index></Texture><Glow size="0.9" strength="0.16">0xA3C7EA</Glow>	</Object>
 	<Object type="0xb268" id="O3 Black Big Spinner NRot">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0xab</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0xaa</Index></Texture><Glow size="0.9" strength="0.16">0xA7C9EB</Glow>	</Object>
 	<Object type="0xb269" id="O3 Black Big Ball NRot">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0xac</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0xab</Index></Texture><Glow size="0.9" strength="0.16">0xACCCEB</Glow>	</Object>
 	<Object type="0xb26a" id="O3 Black Big Star SRot">
 		<Class>Projectile</Class>
 		<Rotation>80</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0xa1</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0xa7</Index></Texture><Glow size="0.9" strength="0.16">0xACCAEB</Glow>	</Object>
 	<Object type="0x784" id="O3 Black Big Disk SRot">
 		<Class>Projectile</Class>
 		<Rotation>80</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0xa9</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0xa8</Index></Texture><Glow size="0.9" strength="0.16">0xA7C9EB</Glow>	</Object>
 	<Object type="0x783" id="O3 Black Big Wheel SRot">
 		<Class>Projectile</Class>
 		<Rotation>80</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0xaa</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0xa9</Index></Texture><Glow size="0.9" strength="0.16">0xA3C7EA</Glow>	</Object>
 	<Object type="0x782" id="O3 Black Big Spinner SRot">
 		<Class>Projectile</Class>
 		<Rotation>80</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0xab</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0xaa</Index></Texture><Glow size="0.9" strength="0.16">0xA7C9EB</Glow>	</Object>
 	<Object type="0x781" id="O3 Black Big Ball SRot">
 		<Class>Projectile</Class>
 		<Rotation>80</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0xac</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0xab</Index></Texture><Glow size="0.9" strength="0.16">0xACCCEB</Glow>	</Object>
 	<Object type="0x77f" id="O3 Black Big Star MRot">
 		<Class>Projectile</Class>
 		<Rotation>135</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0xa1</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0xa7</Index></Texture><Glow size="0.9" strength="0.16">0xACCAEB</Glow>	</Object>
 	<Object type="0x777d" id="O3 Black Big Disk MRot">
 		<Class>Projectile</Class>
 		<Rotation>135</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0xa9</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0xa8</Index></Texture><Glow size="0.9" strength="0.16">0xA7C9EB</Glow>	</Object>
 	<Object type="0x821" id="O3 Black Big Wheel MRot">
 		<Class>Projectile</Class>
 		<Rotation>135</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0xaa</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0xa9</Index></Texture><Glow size="0.9" strength="0.16">0xA3C7EA</Glow>	</Object>
 	<Object type="0x822" id="O3 Black Big Spinner MRot">
 		<Class>Projectile</Class>
 		<Rotation>135</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0xab</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0xaa</Index></Texture><Glow size="0.9" strength="0.16">0xA7C9EB</Glow>	</Object>
 	<Object type="0x823" id="O3 Black Big Ball MRot">
 		<Class>Projectile</Class>
 		<Rotation>135</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0xac</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0xab</Index></Texture><Glow size="0.9" strength="0.16">0xACCCEB</Glow>	</Object>
 	<Object type="0x824" id="O3 Black Big Star FRot">
 		<Class>Projectile</Class>
 		<Rotation>300</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0xa1</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0xa7</Index></Texture><Glow size="0.9" strength="0.16">0xACCAEB</Glow>	</Object>
 	<Object type="0x825" id="O3 Black Big Disk FRot">
 		<Class>Projectile</Class>
 		<Rotation>300</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0xa9</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0xa8</Index></Texture><Glow size="0.9" strength="0.16">0xA7C9EB</Glow>	</Object>
 	<Object type="0x826" id="O3 Black Big Wheel FRot">
 		<Class>Projectile</Class>
 		<Rotation>300</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0xaa</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0xa9</Index></Texture><Glow size="0.9" strength="0.16">0xA3C7EA</Glow>	</Object>
 	<Object type="0x827" id="O3 Black Big Spinner FRot">
 		<Class>Projectile</Class>
 		<Rotation>300</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0xab</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0xaa</Index></Texture><Glow size="0.9" strength="0.16">0xA7C9EB</Glow>	</Object>
 	<Object type="0x828" id="O3 Black Big Ball FRot">
 		<Class>Projectile</Class>
 		<Rotation>300</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0xac</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0xab</Index></Texture><Glow size="0.9" strength="0.16">0xACCCEB</Glow>	</Object>
 	<Object type="0x19df" id="O3 Black Big Laser 4">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0xc4</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0xac</Index></Texture><Glow size="0.9" strength="0.16">0xB9D6EB</Glow>	</Object>
 	<Object type="0x19e0" id="O3 Black Big Laser 3">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0xc5</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0xad</Index></Texture><Glow size="0.9" strength="0.16">0xB7D5EA</Glow>	</Object>
 	<Object type="0x19e1" id="O3 Black Big Laser 2">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0xc6</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0xae</Index></Texture><Glow size="0.9" strength="0.16">0xB6D5EB</Glow>	</Object>
 	<Object type="0x19e2" id="O3 Black Big Laser 1">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0xc7</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0xaf</Index></Texture><Glow size="0.9" strength="0.16">0xB6D5EB</Glow>	</Object>
 	<Object type="0x6dea" id="O3 Scimitar">
 		<Class>Projectile</Class>
 		<AngleCorrection>1</AngleCorrection>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0xd0</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0xb0</Index></Texture><Glow size="0.9" strength="0.16">0x71ABEB</Glow>	</Object>
 	<Object type="0x6deb" id="O3 Battleaxe NRot">
 		<Class>Projectile</Class>
 		<AngleCorrection>1</AngleCorrection>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0xd1</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0xb1</Index></Texture><Glow size="0.9" strength="0.16">0x77A6EB</Glow>	</Object>
 	<Object type="0x6dec" id="O3 Battleaxe SRot">
 		<Class>Projectile</Class>
 		<AngleCorrection>1</AngleCorrection>
 		<Rotation>80</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0xd1</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0xb1</Index></Texture><Glow size="0.9" strength="0.16">0x77A6EB</Glow>	</Object>
 	<Object type="0x6ded" id="O3 Battleaxe MRot">
 		<Class>Projectile</Class>
 		<AngleCorrection>1</AngleCorrection>
 		<Rotation>135</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0xd1</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0xb1</Index></Texture><Glow size="0.9" strength="0.16">0x77A6EB</Glow>	</Object>
 	<Object type="0x6dee" id="O3 Battleaxe FRot">
 		<Class>Projectile</Class>
 		<AngleCorrection>1</AngleCorrection>
 		<Rotation>300</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0xd1</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0xb1</Index></Texture><Glow size="0.9" strength="0.16">0x77A6EB</Glow>	</Object>
 	<Object type="0x6def" id="O3 Knife">
 		<Class>Projectile</Class>
 		<AngleCorrection>1</AngleCorrection>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0xd2</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0xb2</Index></Texture><Glow size="0.9" strength="0.16">0x83B9EB</Glow>	</Object>
 	<Object type="0x780" id="O3 Pike">
 		<Class>Projectile</Class>
 		<AngleCorrection>1</AngleCorrection>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0xd3</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0x19</Index></Texture><Glow size="0.9" strength="0.16">0x79C5EB</Glow>	</Object>
 	<Object type="0x77d" id="O3 Rapier">
 		<Class>Projectile</Class>
 		<AngleCorrection>1</AngleCorrection>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0xd4</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0xb3</Index></Texture><Glow size="0.9" strength="0.16">0x67C0EB</Glow>	</Object>
 	<Object type="0x77e" id="O3 Broadsword">
 		<Class>Projectile</Class>
 		<AngleCorrection>1</AngleCorrection>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0xd5</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0xb4</Index></Texture><Glow size="0.9" strength="0.16">0x5BA7EB</Glow>	</Object>
 	<Object type="0x19e3" id="O3 Claymore">
 		<Class>Projectile</Class>
 		<AngleCorrection>1</AngleCorrection>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0xd6</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0xb5</Index></Texture><Glow size="0.9" strength="0.16">0x7DB2EB</Glow>	</Object>
 	<Object type="0x19e4" id="O3 Greatsword">
 		<Class>Projectile</Class>
 		<AngleCorrection>1</AngleCorrection>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0xd7</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0xb6</Index></Texture><Glow size="0.9" strength="0.16">0x6CA1EB</Glow>	</Object>
 	<Object type="0x19e5" id="O3 Halberd NRot">
 		<Class>Projectile</Class>
 		<AngleCorrection>1</AngleCorrection>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0xd8</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0xb7</Index></Texture><Glow size="0.9" strength="0.16">0x79B0EB</Glow>	</Object>
 	<Object type="0xaae4" id="O3 Halberd SRot">
 		<Class>Projectile</Class>
 		<AngleCorrection>1</AngleCorrection>
 		<Rotation>80</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0xd8</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0xb7</Index></Texture><Glow size="0.9" strength="0.16">0x79B0EB</Glow>	</Object>
 	<Object type="0xaae3" id="O3 Halberd MRot">
 		<Class>Projectile</Class>
 		<AngleCorrection>1</AngleCorrection>
 		<Rotation>135</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0xd8</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0xb7</Index></Texture><Glow size="0.9" strength="0.16">0x79B0EB</Glow>	</Object>
 	<Object type="0xaae5" id="O3 Halberd FRot">
 		<Class>Projectile</Class>
 		<AngleCorrection>1</AngleCorrection>
 		<Rotation>300</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0xd8</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0xb7</Index></Texture><Glow size="0.9" strength="0.16">0x79B0EB</Glow>	</Object>
 	<Object type="0x752d" id="O3 Longsword">
 		<Class>Projectile</Class>
 		<AngleCorrection>1</AngleCorrection>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0xd9</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0xb8</Index></Texture><Glow size="0.9" strength="0.16">0x89C2EB</Glow>	</Object>
 	<Object type="0xaae2" id="O3 Katana">
 		<Class>Projectile</Class>
 		<AngleCorrection>1</AngleCorrection>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0xda</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0xb9</Index></Texture><Glow size="0.9" strength="0.16">0x61B4EB</Glow>	</Object>
 	<Object type="0x2811" id="Red Bolt">
 		<Class>Projectile</Class>
 		<Texture>
@@ -9494,506 +7842,242 @@
 	</Object>
 	<Object type="0xb41a" id="O3 Exalted Spear">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x340</Index>
-		</Texture>
-		<AngleCorrection>1</AngleCorrection>
+		<Texture><File>oryxWorlds16x16</File><Index>0x12b</Index></Texture><Glow size="0.9" strength="0.16">0xEB9424</Glow>		<AngleCorrection>1</AngleCorrection>
 	</Object>
 	<Object type="0xb41b" id="O3 Exalted Missile">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x341</Index>
-		</Texture>
-		<AngleCorrection>1</AngleCorrection>
+		<Texture><File>oryxWorlds16x16</File><Index>0x12c</Index></Texture><Glow size="0.9" strength="0.16">0xEB9E2A</Glow>		<AngleCorrection>1</AngleCorrection>
 	</Object>
 	<Object type="0xb41d" id="O3 Exalted Shockwave">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x342</Index>
-		</Texture>
-		<AngleCorrection>1</AngleCorrection>
+		<Texture><File>oryxWorlds16x16</File><Index>0x12d</Index></Texture><Glow size="0.9" strength="0.16">0xEBA648</Glow>		<AngleCorrection>1</AngleCorrection>
 	</Object>
 	<Object type="0xb443" id="O3 Exalted Stake">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x343</Index>
-		</Texture>
-		<AngleCorrection>1</AngleCorrection>
+		<Texture><File>oryxWorlds16x16</File><Index>0x12e</Index></Texture><Glow size="0.9" strength="0.16">0xEBA632</Glow>		<AngleCorrection>1</AngleCorrection>
 	</Object>
 	<Object type="0xb444" id="O3 Exalted Glaive">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x344</Index>
-		</Texture>
-		<AngleCorrection>1</AngleCorrection>
+		<Texture><File>oryxWorlds16x16</File><Index>0x12f</Index></Texture><Glow size="0.9" strength="0.16">0xEA9E2D</Glow>		<AngleCorrection>1</AngleCorrection>
 	</Object>
 	<Object type="0xb445" id="O3 Exalted Blast">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x345</Index>
-		</Texture>
-		<AngleCorrection>1</AngleCorrection>
+		<Texture><File>oryxWorlds16x16</File><Index>0x130</Index></Texture><Glow size="0.9" strength="0.16">0xEBA22E</Glow>		<AngleCorrection>1</AngleCorrection>
 	</Object>
 	<Object type="0xb446" id="O3 Exalted Bash">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x346</Index>
-		</Texture>
-		<AngleCorrection>1</AngleCorrection>
+		<Texture><File>oryxWorlds16x16</File><Index>0x131</Index></Texture><Glow size="0.9" strength="0.16">0xEB9D2A</Glow>		<AngleCorrection>1</AngleCorrection>
 	</Object>
 	<Object type="0xb447" id="O3 Exalted Bolt">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x347</Index>
-		</Texture>
-		<AngleCorrection>1</AngleCorrection>
+		<Texture><File>oryxWorlds16x16</File><Index>0x132</Index></Texture><Glow size="0.9" strength="0.16">0xEB9C2E</Glow>		<AngleCorrection>1</AngleCorrection>
 	</Object>
 	<Object type="0xb448" id="O3 Exalted Wave">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x348</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0x133</Index></Texture><Glow size="0.9" strength="0.16">0xEBA634</Glow>	</Object>
 	<Object type="0xb449" id="O3 Exalted Wheel NRot">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x349</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0x134</Index></Texture><Glow size="0.9" strength="0.16">0xEB9926</Glow>	</Object>
 	<Object type="0xb44a" id="O3 Exalted Star NRot">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x34a</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0x135</Index></Texture><Glow size="0.9" strength="0.16">0xEBA539</Glow>	</Object>
 	<Object type="0xb44b" id="O3 Exalted Spinner NRot">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x34b</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0x136</Index></Texture><Glow size="0.9" strength="0.16">0xEBA02F</Glow>	</Object>
 	<Object type="0xb44c" id="O3 Exalted Magic NRot">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x34c</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0x137</Index></Texture><Glow size="0.9" strength="0.16">0xEBA532</Glow>	</Object>
 	<Object type="0xb44d" id="O3 Exalted Wheel SRot">
 		<Class>Projectile</Class>
 		<Rotation>80</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x349</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0x134</Index></Texture><Glow size="0.9" strength="0.16">0xEB9926</Glow>	</Object>
 	<Object type="0xb44e" id="O3 Exalted Star SRot">
 		<Class>Projectile</Class>
 		<Rotation>80</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x34a</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0x135</Index></Texture><Glow size="0.9" strength="0.16">0xEBA539</Glow>	</Object>
 	<Object type="0xb44f" id="O3 Exalted Spinner SRot">
 		<Class>Projectile</Class>
 		<Rotation>80</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x34b</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0x136</Index></Texture><Glow size="0.9" strength="0.16">0xEBA02F</Glow>	</Object>
 	<Object type="0xb450" id="O3 Exalted Magic SRot">
 		<Class>Projectile</Class>
 		<Rotation>80</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x34c</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0x137</Index></Texture><Glow size="0.9" strength="0.16">0xEBA532</Glow>	</Object>
 	<Object type="0xb451" id="O3 Exalted Wheel MRot">
 		<Class>Projectile</Class>
 		<Rotation>135</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x349</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0x134</Index></Texture><Glow size="0.9" strength="0.16">0xEB9926</Glow>	</Object>
 	<Object type="0xb452" id="O3 Exalted Star MRot">
 		<Class>Projectile</Class>
 		<Rotation>135</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x34a</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0x135</Index></Texture><Glow size="0.9" strength="0.16">0xEBA539</Glow>	</Object>
 	<Object type="0xb453" id="O3 Exalted Spinner MRot">
 		<Class>Projectile</Class>
 		<Rotation>135</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x34b</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0x136</Index></Texture><Glow size="0.9" strength="0.16">0xEBA02F</Glow>	</Object>
 	<Object type="0xb454" id="O3 Exalted Magic MRot">
 		<Class>Projectile</Class>
 		<Rotation>135</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x34c</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0x137</Index></Texture><Glow size="0.9" strength="0.16">0xEBA532</Glow>	</Object>
 	<Object type="0xb455" id="O3 Exalted Wheel FRot">
 		<Class>Projectile</Class>
 		<Rotation>300</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x349</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0x134</Index></Texture><Glow size="0.9" strength="0.16">0xEB9926</Glow>	</Object>
 	<Object type="0xb456" id="O3 Exalted Star FRot">
 		<Class>Projectile</Class>
 		<Rotation>300</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x34a</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0x135</Index></Texture><Glow size="0.9" strength="0.16">0xEBA539</Glow>	</Object>
 	<Object type="0xb457" id="O3 Exalted Spinner FRot">
 		<Class>Projectile</Class>
 		<Rotation>300</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x34b</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0x136</Index></Texture><Glow size="0.9" strength="0.16">0xEBA02F</Glow>	</Object>
 	<Object type="0xb458" id="O3 Exalted Magic FRot">
 		<Class>Projectile</Class>
 		<Rotation>300</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x34c</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0x137</Index></Texture><Glow size="0.9" strength="0.16">0xEBA532</Glow>	</Object>
 	<Object type="0xb459" id="O3 Exalted Slash">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x34d</Index>
-		</Texture>
-		<AngleCorrection>1</AngleCorrection>
+		<Texture><File>oryxWorlds16x16</File><Index>0x138</Index></Texture><Glow size="0.9" strength="0.16">0xEAB046</Glow>		<AngleCorrection>1</AngleCorrection>
 	</Object>
 	<Object type="0xb45a" id="O3 Exalted Beam">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x34e</Index>
-		</Texture>
-		<AngleCorrection>1</AngleCorrection>
+		<Texture><File>oryxWorlds16x16</File><Index>0x139</Index></Texture><Glow size="0.9" strength="0.16">0xEA9D2E</Glow>		<AngleCorrection>1</AngleCorrection>
 	</Object>
 	<Object type="0xb45b" id="O3 Exalted Stab">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x34f</Index>
-		</Texture>
-		<AngleCorrection>1</AngleCorrection>
+		<Texture><File>oryxWorlds16x16</File><Index>0x13a</Index></Texture><Glow size="0.9" strength="0.16">0xEB9623</Glow>		<AngleCorrection>1</AngleCorrection>
 	</Object>
 	<Object type="0xb45c" id="O3 Exalted Mid Laser 3">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x350</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0x13b</Index></Texture><Glow size="0.9" strength="0.16">0xEBC835</Glow>	</Object>
 	<Object type="0xb45d" id="O3 Exalted Mid Laser 2">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x351</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0x13c</Index></Texture><Glow size="0.9" strength="0.16">0xEBCB36</Glow>	</Object>
 	<Object type="0xb45e" id="O3 Exalted Mid Laser 1">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x352</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0x13d</Index></Texture><Glow size="0.9" strength="0.16">0xEBCC38</Glow>	</Object>
 	<Object type="0xb45f" id="O3 Exalted Small Laser 3">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x353</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0x13e</Index></Texture><Glow size="0.9" strength="0.16">0xEBC834</Glow>	</Object>
 	<Object type="0xb460" id="O3 Exalted Small Laser 2">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x354</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0x13f</Index></Texture><Glow size="0.9" strength="0.16">0xEBC52B</Glow>	</Object>
 	<Object type="0xb461" id="O3 Exalted Small Laser 1">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects8x8</File>
-			<Index>0x355</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds16x16</File><Index>0x140</Index></Texture><Glow size="0.9" strength="0.16">0xEBC936</Glow>	</Object>
 	<Object type="0xb462" id="O3 Exalted Big Shockwave">
 		<Class>Projectile</Class>
 		<AngleCorrection>1</AngleCorrection>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x1b0</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0xba</Index></Texture><Glow size="0.9" strength="0.16">0xEBA646</Glow>	</Object>
 	<Object type="0xb463" id="O3 Exalted Big Bolt">
 		<Class>Projectile</Class>
 		<AngleCorrection>1</AngleCorrection>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x1b2</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0xbb</Index></Texture><Glow size="0.9" strength="0.16">0xEBA637</Glow>	</Object>
 	<Object type="0xb466" id="O3 Exalted Big Blast">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x1b3</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0xbc</Index></Texture><Animation prob="1.0"><Frame time="0.09"><Texture><File>oryxWorlds32x32</File><Index>0xbc</Index></Texture></Frame><Frame time="0.09"><Texture><File>oryxWorlds32x32</File><Index>0xbd</Index></Texture></Frame><Frame time="0.09"><Texture><File>oryxWorlds32x32</File><Index>0xbe</Index></Texture></Frame></Animation><Glow size="0.9" strength="0.16">0xEBB347</Glow>	</Object>
 	<Object type="0xb467" id="O3 Exalted Big Missile">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x1b4</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0xbf</Index></Texture><Animation prob="1.0"><Frame time="0.09"><Texture><File>oryxWorlds32x32</File><Index>0xbf</Index></Texture></Frame><Frame time="0.09"><Texture><File>oryxWorlds32x32</File><Index>0xc0</Index></Texture></Frame><Frame time="0.09"><Texture><File>oryxWorlds32x32</File><Index>0xc1</Index></Texture></Frame></Animation><Glow size="0.9" strength="0.16">0xEAAA3B</Glow>	</Object>
 	<Object type="0xb468" id="O3 Exalted Big Spike">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x1b5</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0xc2</Index></Texture><Animation prob="1.0"><Frame time="0.09"><Texture><File>oryxWorlds32x32</File><Index>0xc2</Index></Texture></Frame><Frame time="0.09"><Texture><File>oryxWorlds32x32</File><Index>0xc3</Index></Texture></Frame><Frame time="0.09"><Texture><File>oryxWorlds32x32</File><Index>0xc4</Index></Texture></Frame></Animation><Glow size="0.9" strength="0.16">0xEBA635</Glow>	</Object>
 	<Object type="0xb469" id="O3 Exalted Big Wave">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x1b6</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0xc5</Index></Texture><Glow size="0.9" strength="0.16">0xEBA533</Glow>	</Object>
 	<Object type="0xb46a" id="O3 Exalted Big Bash">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x1b7</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0xc6</Index></Texture><Animation prob="1.0"><Frame time="0.09"><Texture><File>oryxWorlds32x32</File><Index>0xc6</Index></Texture></Frame><Frame time="0.09"><Texture><File>oryxWorlds32x32</File><Index>0xc7</Index></Texture></Frame><Frame time="0.09"><Texture><File>oryxWorlds32x32</File><Index>0xc8</Index></Texture></Frame></Animation><Glow size="0.9" strength="0.16">0xEBA232</Glow>	</Object>
 	<Object type="0xb46b" id="O3 Exalted Big Spear">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x1b8</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0xc9</Index></Texture><Glow size="0.9" strength="0.16">0xEBA432</Glow>	</Object>
 	<Object type="0xb46c" id="O3 Exalted Big Star NRot">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x1b1</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0xca</Index></Texture><Glow size="0.9" strength="0.16">0xEB9826</Glow>	</Object>
 	<Object type="0xb46d" id="O3 Exalted Big Disk NRot">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x1b9</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0xcb</Index></Texture><Glow size="0.9" strength="0.16">0xEB9E2D</Glow>	</Object>
 	<Object type="0xb46e" id="O3 Exalted Big Wheel NRot">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x1ba</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0xcc</Index></Texture><Glow size="0.9" strength="0.16">0xEB9A2B</Glow>	</Object>
 	<Object type="0xb46f" id="O3 Exalted Big Spinner NRot">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x1bb</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0xcd</Index></Texture><Glow size="0.9" strength="0.16">0xEBA030</Glow>	</Object>
 	<Object type="0xb470" id="O3 Exalted Big Ball NRot">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x1bc</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0xce</Index></Texture><Glow size="0.9" strength="0.16">0xEA9D2E</Glow>	</Object>
 	<Object type="0xb471" id="O3 Exalted Big Star SRot">
 		<Class>Projectile</Class>
 		<Rotation>80</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x1b1</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0xca</Index></Texture><Glow size="0.9" strength="0.16">0xEB9826</Glow>	</Object>
 	<Object type="0xb472" id="O3 Exalted Big Disk SRot">
 		<Class>Projectile</Class>
 		<Rotation>80</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x1b9</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0xcb</Index></Texture><Glow size="0.9" strength="0.16">0xEB9E2D</Glow>	</Object>
 	<Object type="0xb473" id="O3 Exalted Big Wheel SRot">
 		<Class>Projectile</Class>
 		<Rotation>80</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x1ba</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0xcc</Index></Texture><Glow size="0.9" strength="0.16">0xEB9A2B</Glow>	</Object>
 	<Object type="0xb474" id="O3 Exalted Big Spinner SRot">
 		<Class>Projectile</Class>
 		<Rotation>80</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x1bb</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0xcd</Index></Texture><Glow size="0.9" strength="0.16">0xEBA030</Glow>	</Object>
 	<Object type="0xb475" id="O3 Exalted Big Ball SRot">
 		<Class>Projectile</Class>
 		<Rotation>80</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x1bc</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0xce</Index></Texture><Glow size="0.9" strength="0.16">0xEA9D2E</Glow>	</Object>
 	<Object type="0xb476" id="O3 Exalted Big Star MRot">
 		<Class>Projectile</Class>
 		<Rotation>135</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x1b1</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0xca</Index></Texture><Glow size="0.9" strength="0.16">0xEB9826</Glow>	</Object>
 	<Object type="0xb477" id="O3 Exalted Big Disk MRot">
 		<Class>Projectile</Class>
 		<Rotation>135</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x1b9</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0xcb</Index></Texture><Glow size="0.9" strength="0.16">0xEB9E2D</Glow>	</Object>
 	<Object type="0xb478" id="O3 Exalted Big Wheel MRot">
 		<Class>Projectile</Class>
 		<Rotation>135</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x1ba</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0xcc</Index></Texture><Glow size="0.9" strength="0.16">0xEB9A2B</Glow>	</Object>
 	<Object type="0xb479" id="O3 Exalted Big Spinner MRot">
 		<Class>Projectile</Class>
 		<Rotation>135</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x1bb</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0xcd</Index></Texture><Glow size="0.9" strength="0.16">0xEBA030</Glow>	</Object>
 	<Object type="0xb47a" id="O3 Exalted Big Ball MRot">
 		<Class>Projectile</Class>
 		<Rotation>135</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x1bc</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0xce</Index></Texture><Glow size="0.9" strength="0.16">0xEA9D2E</Glow>	</Object>
 	<Object type="0xb47b" id="O3 Exalted Big Star FRot">
 		<Class>Projectile</Class>
 		<Rotation>300</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x1b1</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0xca</Index></Texture><Glow size="0.9" strength="0.16">0xEB9826</Glow>	</Object>
 	<Object type="0xb47c" id="O3 Exalted Big Disk FRot">
 		<Class>Projectile</Class>
 		<Rotation>300</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x1b9</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0xcb</Index></Texture><Glow size="0.9" strength="0.16">0xEB9E2D</Glow>	</Object>
 	<Object type="0xb47d" id="O3 Exalted Big Wheel FRot">
 		<Class>Projectile</Class>
 		<Rotation>300</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x1ba</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0xcc</Index></Texture><Glow size="0.9" strength="0.16">0xEB9A2B</Glow>	</Object>
 	<Object type="0xb47e" id="O3 Exalted Big Spinner FRot">
 		<Class>Projectile</Class>
 		<Rotation>300</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x1bb</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0xcd</Index></Texture><Glow size="0.9" strength="0.16">0xEBA030</Glow>	</Object>
 	<Object type="0xb47f" id="O3 Exalted Big Ball FRot">
 		<Class>Projectile</Class>
 		<Rotation>300</Rotation>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x1bc</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0xce</Index></Texture><Glow size="0.9" strength="0.16">0xEA9D2E</Glow>	</Object>
 	<Object type="0xb480" id="O3 Exalted Big Laser 4">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x1c0</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0xcf</Index></Texture><Glow size="0.9" strength="0.16">0xEBC145</Glow>	</Object>
 	<Object type="0xb481" id="O3 Exalted Big Laser 3">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x1c1</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0xd0</Index></Texture><Glow size="0.9" strength="0.16">0xEBC346</Glow>	</Object>
 	<Object type="0xb482" id="O3 Exalted Big Laser 2">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x1c2</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0xd1</Index></Texture><Glow size="0.9" strength="0.16">0xEBC346</Glow>	</Object>
 	<Object type="0xb483" id="O3 Exalted Big Laser 1">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>oryxSanctuaryObjects16x16</File>
-			<Index>0x1c3</Index>
-		</Texture>
-	</Object>
+		<Texture><File>oryxWorlds32x32</File><Index>0xd2</Index></Texture><Glow size="0.9" strength="0.16">0xEBC143</Glow>	</Object>
 	<Object type="0x4883" id="Avarice Projectile">
 		<Class>Projectile</Class>
 		<Texture>

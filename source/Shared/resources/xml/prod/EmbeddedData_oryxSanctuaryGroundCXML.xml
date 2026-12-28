@@ -2,11 +2,7 @@
 
 <GroundTypes>
    <Ground type="0xb133" id="O3 Sanctuary Rug Base">
-      <Texture>
-         <File>oryxSanctuaryObjects8x8</File>
-         <Index>0x21</Index>
-      </Texture>
-   </Ground>
+      <Texture><File>oryxWorlds16x16</File><Index>0x00</Index></Texture><Mosaic w="4" h="4" run="true"/><Color>0x2C264C</Color>   </Ground>
    <Ground type="0xb134" id="O3 Sanctuary Rug Edge L">
       <Color>0x962929</Color>
       <Texture>
@@ -302,33 +298,13 @@
       </Texture>
    </Ground>
    <Ground type="0xac23" id="O3 Sanctuary Rug D Edge L">
-      <Color>0xC60037</Color>
-      <Texture>
-         <File>oryxSanctuaryObjects8x8</File>
-         <Index>0xa0</Index>
-      </Texture>
-   </Ground>
+      <Texture><File>oryxWorlds16x16</File><Index>0x10</Index></Texture><Mosaic w="1" h="2" run="true"/><Color>0x4D2242</Color>   </Ground>
    <Ground type="0xac24" id="O3 Sanctuary Rug D Edge R">
-      <Color>0xC60037</Color>
-      <Texture>
-         <File>oryxSanctuaryObjects8x8</File>
-         <Index>0xa6</Index>
-      </Texture>
-   </Ground>
+      <Texture><File>oryxWorlds16x16</File><Index>0x12</Index></Texture><Mosaic w="1" h="2" run="true"/><Color>0x4D2242</Color>   </Ground>
    <Ground type="0xac25" id="O3 Sanctuary Rug D Edge U">
-      <Color>0xC60037</Color>
-      <Texture>
-         <File>oryxSanctuaryObjects8x8</File>
-         <Index>0x91</Index>
-      </Texture>
-   </Ground>
+      <Texture><File>oryxWorlds16x16</File><Index>0x14</Index></Texture><Mosaic w="2" h="1" run="true"/><Color>0x4D2242</Color>   </Ground>
    <Ground type="0xac26" id="O3 Sanctuary Rug D Edge D">
-      <Color>0xC60037</Color>
-      <Texture>
-         <File>oryxSanctuaryObjects8x8</File>
-         <Index>0xd1</Index>
-      </Texture>
-   </Ground>
+      <Texture><File>oryxWorlds16x16</File><Index>0x16</Index></Texture><Mosaic w="2" h="1" run="true"/><Color>0x4D2242</Color>   </Ground>
    <Ground type="0xac27" id="O3 Sanctuary Rug D Corner UL">
       <Color>0xC60037</Color>
       <Texture>
@@ -386,155 +362,55 @@
       </Texture>
    </Ground>
    <Ground type="0xac2f" id="O3 Sanctuary Rug D Emblem 1">
-      <Texture>
-         <File>oryxSanctuaryObjects8x8</File>
-         <Index>0xa2</Index>
-      </Texture>
-   </Ground>
+      <Texture><File>oryxWorlds16x16</File><Index>0x18</Index></Texture><Color>0x472547</Color>   </Ground>
    <Ground type="0xac30" id="O3 Sanctuary Rug D Emblem 2">
-      <Texture>
-         <File>oryxSanctuaryObjects8x8</File>
-         <Index>0xa3</Index>
-      </Texture>
-   </Ground>
+      <Texture><File>oryxWorlds16x16</File><Index>0x19</Index></Texture><Color>0x3F203F</Color>   </Ground>
    <Ground type="0xac31" id="O3 Sanctuary Rug D Emblem 3">
-      <Texture>
-         <File>oryxSanctuaryObjects8x8</File>
-         <Index>0xa4</Index>
-      </Texture>
-   </Ground>
+      <Texture><File>oryxWorlds16x16</File><Index>0x1a</Index></Texture><Color>0x482547</Color>   </Ground>
    <Ground type="0xac32" id="O3 Sanctuary Rug D Emblem 4">
-      <Texture>
-         <File>oryxSanctuaryObjects8x8</File>
-         <Index>0xb2</Index>
-      </Texture>
-   </Ground>
+      <Texture><File>oryxWorlds16x16</File><Index>0x1b</Index></Texture><Color>0x43203E</Color>   </Ground>
    <Ground type="0xac33" id="O3 Sanctuary Rug D Emblem 5">
-      <Texture>
-         <File>oryxSanctuaryObjects8x8</File>
-         <Index>0xb3</Index>
-      </Texture>
-   </Ground>
+      <Texture><File>oryxWorlds16x16</File><Index>0x1c</Index></Texture><Color>0x5D1E38</Color>   </Ground>
    <Ground type="0xac34" id="O3 Sanctuary Rug D Emblem 6">
-      <Texture>
-         <File>oryxSanctuaryObjects8x8</File>
-         <Index>0xb4</Index>
-      </Texture>
-   </Ground>
+      <Texture><File>oryxWorlds16x16</File><Index>0x1d</Index></Texture><Color>0x44203D</Color>   </Ground>
    <Ground type="0xac35" id="O3 Sanctuary Rug D Emblem 7">
-      <Texture>
-         <File>oryxSanctuaryObjects8x8</File>
-         <Index>0xc2</Index>
-      </Texture>
-   </Ground>
+      <Texture><File>oryxWorlds16x16</File><Index>0x1e</Index></Texture><Color>0x422548</Color>   </Ground>
    <Ground type="0xac36" id="O3 Sanctuary Rug D Emblem 8">
-      <Texture>
-         <File>oryxSanctuaryObjects8x8</File>
-         <Index>0xc3</Index>
-      </Texture>
-   </Ground>
+      <Texture><File>oryxWorlds16x16</File><Index>0x1f</Index></Texture><Color>0x47203D</Color>   </Ground>
    <Ground type="0xac37" id="O3 Sanctuary Rug D Emblem 9">
-      <Texture>
-         <File>oryxSanctuaryObjects8x8</File>
-         <Index>0xc4</Index>
-      </Texture>
-   </Ground>
+      <Texture><File>oryxWorlds16x16</File><Index>0x20</Index></Texture><Color>0x422548</Color>   </Ground>
    <Ground type="0x127" id="O3 SDF 0 B">
-      <Texture>
-         <File>oryxSanctuaryObjects8x8</File>
-         <Index>0x210</Index>
-      </Texture>
-   </Ground>
+      <Texture><File>oryxWorlds16x16</File><Index>0x21</Index></Texture><Mosaic w="8" h="8" run="true"/><Color>0x2E383F</Color>   </Ground>
    <Ground type="0xaae1" id="O3 SDF 1 B">
-      <Texture>
-         <File>oryxSanctuaryObjects8x8</File>
-         <Index>0x211</Index>
-      </Texture>
-   </Ground>
+      <Texture><File>oryxWorlds16x16</File><Index>0x21</Index></Texture><Mosaic w="8" h="8" run="true"/><Color>0x2E383F</Color>   </Ground>
    <Ground type="0xb16d" id="O3 SDF 2 B">
-      <Texture>
-         <File>oryxSanctuaryObjects8x8</File>
-         <Index>0x212</Index>
-      </Texture>
-   </Ground>
+      <Texture><File>oryxWorlds16x16</File><Index>0x21</Index></Texture><Mosaic w="8" h="8" run="true"/><Color>0x2E383F</Color>   </Ground>
    <Ground type="0x3cda" id="O3 SDF 3 B">
-      <Texture>
-         <File>oryxSanctuaryObjects8x8</File>
-         <Index>0x213</Index>
-      </Texture>
-   </Ground>
+      <Texture><File>oryxWorlds16x16</File><Index>0x21</Index></Texture><Mosaic w="8" h="8" run="true"/><Color>0x2E383F</Color>   </Ground>
    <Ground type="0x3cdb" id="O3 SDF 4 B">
-      <Texture>
-         <File>oryxSanctuaryObjects8x8</File>
-         <Index>0x214</Index>
-      </Texture>
-   </Ground>
+      <Texture><File>oryxWorlds16x16</File><Index>0x21</Index></Texture><Mosaic w="8" h="8" run="true"/><Color>0x2E383F</Color>   </Ground>
    <Ground type="0x1a9e" id="O3 SDF 5 B">
-      <Texture>
-         <File>oryxSanctuaryObjects8x8</File>
-         <Index>0x215</Index>
-      </Texture>
-   </Ground>
+      <Texture><File>oryxWorlds16x16</File><Index>0x21</Index></Texture><Mosaic w="8" h="8" run="true"/><Color>0x2E383F</Color>   </Ground>
    <Ground type="0x1a9f" id="O3 SDF 6 B">
-      <Texture>
-         <File>oryxSanctuaryObjects8x8</File>
-         <Index>0x216</Index>
-      </Texture>
-   </Ground>
+      <Texture><File>oryxWorlds16x16</File><Index>0x21</Index></Texture><Mosaic w="8" h="8" run="true"/><Color>0x2E383F</Color>   </Ground>
    <Ground type="0x1aa0" id="O3 SDF 7 B">
-      <Texture>
-         <File>oryxSanctuaryObjects8x8</File>
-         <Index>0x217</Index>
-      </Texture>
-   </Ground>
+      <Texture><File>oryxWorlds16x16</File><Index>0x21</Index></Texture><Mosaic w="8" h="8" run="true"/><Color>0x2E383F</Color>   </Ground>
    <Ground type="0x3cdd" id="O3 SDF 8 B">
-      <Texture>
-         <File>oryxSanctuaryObjects8x8</File>
-         <Index>0x218</Index>
-      </Texture>
-   </Ground>
+      <Texture><File>oryxWorlds16x16</File><Index>0x21</Index></Texture><Mosaic w="8" h="8" run="true"/><Color>0x2E383F</Color>   </Ground>
    <Ground type="0x3cde" id="O3 SDF 9 B">
-      <Texture>
-         <File>oryxSanctuaryObjects8x8</File>
-         <Index>0x219</Index>
-      </Texture>
-   </Ground>
+      <Texture><File>oryxWorlds16x16</File><Index>0x21</Index></Texture><Mosaic w="8" h="8" run="true"/><Color>0x2E383F</Color>   </Ground>
    <Ground type="0x3cdf" id="O3 SDF 10 B">
-      <Texture>
-         <File>oryxSanctuaryObjects8x8</File>
-         <Index>0x21a</Index>
-      </Texture>
-   </Ground>
+      <Texture><File>oryxWorlds16x16</File><Index>0x21</Index></Texture><Mosaic w="8" h="8" run="true"/><Color>0x2E383F</Color>   </Ground>
    <Ground type="0xab11" id="O3 SDF 11 B">
-      <Texture>
-         <File>oryxSanctuaryObjects8x8</File>
-         <Index>0x21b</Index>
-      </Texture>
-   </Ground>
+      <Texture><File>oryxWorlds16x16</File><Index>0x21</Index></Texture><Mosaic w="8" h="8" run="true"/><Color>0x2E383F</Color>   </Ground>
    <Ground type="0xab12" id="O3 SDF 12 B">
-      <Texture>
-         <File>oryxSanctuaryObjects8x8</File>
-         <Index>0x21c</Index>
-      </Texture>
-   </Ground>
+      <Texture><File>oryxWorlds16x16</File><Index>0x21</Index></Texture><Mosaic w="8" h="8" run="true"/><Color>0x2E383F</Color>   </Ground>
    <Ground type="0xab13" id="O3 SDF 13 B">
-      <Texture>
-         <File>oryxSanctuaryObjects8x8</File>
-         <Index>0x21d</Index>
-      </Texture>
-   </Ground>
+      <Texture><File>oryxWorlds16x16</File><Index>0x21</Index></Texture><Mosaic w="8" h="8" run="true"/><Color>0x2E383F</Color>   </Ground>
    <Ground type="0x10d4" id="O3 SDF 14 B">
-      <Texture>
-         <File>oryxSanctuaryObjects8x8</File>
-         <Index>0x21e</Index>
-      </Texture>
-   </Ground>
+      <Texture><File>oryxWorlds16x16</File><Index>0x21</Index></Texture><Mosaic w="8" h="8" run="true"/><Color>0x2E383F</Color>   </Ground>
    <Ground type="0x10d5" id="O3 SDF 15 B">
-      <Texture>
-         <File>oryxSanctuaryObjects8x8</File>
-         <Index>0x21f</Index>
-      </Texture>
-   </Ground>
+      <Texture><File>oryxWorlds16x16</File><Index>0x21</Index></Texture><Mosaic w="8" h="8" run="true"/><Color>0x2E383F</Color>   </Ground>
    <Ground type="0x10d6" id="O3 SDF 0 D">
       <Texture>
          <File>oryxSanctuaryObjects8x8</File>
@@ -1884,114 +1760,7 @@
       </Texture>
    </Ground>
    <Ground type="0xb052" id="O3 Normal Tile">
-      <Color>0x192744</Color>
-      <RandomTexture>
-         <Texture>
-            <File>oryxSanctuaryObjects8x8</File>
-            <Index>0x70</Index>
-         </Texture>
-         <Texture>
-            <File>oryxSanctuaryObjects8x8</File>
-            <Index>0x71</Index>
-         </Texture>
-         <Texture>
-            <File>oryxSanctuaryObjects8x8</File>
-            <Index>0x72</Index>
-         </Texture>
-         <Texture>
-            <File>oryxSanctuaryObjects8x8</File>
-            <Index>0x73</Index>
-         </Texture>
-         <Texture>
-            <File>oryxSanctuaryObjects8x8</File>
-            <Index>0x74</Index>
-         </Texture>
-         <Texture>
-            <File>oryxSanctuaryObjects8x8</File>
-            <Index>0x75</Index>
-         </Texture>
-         <Texture>
-            <File>oryxSanctuaryObjects8x8</File>
-            <Index>0x76</Index>
-         </Texture>
-         <Texture>
-            <File>oryxSanctuaryObjects8x8</File>
-            <Index>0x77</Index>
-         </Texture>
-         <Texture>
-            <File>oryxSanctuaryObjects8x8</File>
-            <Index>0x78</Index>
-         </Texture>
-         <Texture>
-            <File>oryxSanctuaryObjects8x8</File>
-            <Index>0x79</Index>
-         </Texture>
-         <Texture>
-            <File>oryxSanctuaryObjects8x8</File>
-            <Index>0x7a</Index>
-         </Texture>
-         <Texture>
-            <File>oryxSanctuaryObjects8x8</File>
-            <Index>0x7b</Index>
-         </Texture>
-         <Texture>
-            <File>oryxSanctuaryObjects8x8</File>
-            <Index>0x7c</Index>
-         </Texture>
-         <Texture>
-            <File>oryxSanctuaryObjects8x8</File>
-            <Index>0x7d</Index>
-         </Texture>
-         <Texture>
-            <File>oryxSanctuaryObjects8x8</File>
-            <Index>0x7e</Index>
-         </Texture>
-         <Texture>
-            <File>oryxSanctuaryObjects8x8</File>
-            <Index>0x7f</Index>
-         </Texture>
-         <Texture>
-            <File>oryxSanctuaryObjects8x8</File>
-            <Index>0x81</Index>
-         </Texture>
-         <Texture>
-            <File>oryxSanctuaryObjects8x8</File>
-            <Index>0x82</Index>
-         </Texture>
-         <Texture>
-            <File>oryxSanctuaryObjects8x8</File>
-            <Index>0x83</Index>
-         </Texture>
-         <Texture>
-            <File>oryxSanctuaryObjects8x8</File>
-            <Index>0x84</Index>
-         </Texture>
-         <Texture>
-            <File>oryxSanctuaryObjects8x8</File>
-            <Index>0x85</Index>
-         </Texture>
-         <Texture>
-            <File>oryxSanctuaryObjects8x8</File>
-            <Index>0x86</Index>
-         </Texture>
-         <Texture>
-            <File>oryxSanctuaryObjects8x8</File>
-            <Index>0x87</Index>
-         </Texture>
-         <Texture>
-            <File>oryxSanctuaryObjects8x8</File>
-            <Index>0x88</Index>
-         </Texture>
-         <Texture>
-            <File>oryxSanctuaryObjects8x8</File>
-            <Index>0x89</Index>
-         </Texture>
-         <Texture>
-            <File>oryxSanctuaryObjects8x8</File>
-            <Index>0x8a</Index>
-         </Texture>
-      </RandomTexture>
-   </Ground>
+      <Texture><File>oryxWorlds16x16</File><Index>0x61</Index></Texture><Mosaic w="8" h="8" run="true"/><Color>0x1E2B44</Color>   </Ground>
    <Ground type="0xb055" id="O3 Dark Tile Corner">
       <Color>0x5A5B63</Color>
       <Texture>

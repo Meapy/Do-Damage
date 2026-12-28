@@ -2050,9 +2050,11 @@ def _sprite(d, sets, name, out_root):
 
 
 def _size(d, name):
+    """How big the game draws it, in %: its Size, less for one drawn finer (its Detail)."""
     el = d.elements.get(name)
     try:
-        return int(el.findtext("Size")) if el is not None and el.findtext("Size") else 100
+        size = int(el.findtext("Size")) if el is not None and el.findtext("Size") else 100
+        return round(size / float(el.findtext("Detail") or 1)) if el is not None else size
     except ValueError:
         return 100
 
@@ -2062,19 +2064,19 @@ def stage_bosses(d, out_root):
     stage's boss, its first frame cut from its sheet with CSS, each part with
     data-boss="<sheet url> x y w h" so scene.js builds the same pixels in 3D; and {{HERO_HOST}},
     the hero's minions and players (HERO_HOST, HERO_PARTY) for scene.js alone: data-host (the name), data-boss, data-size
-    (the game's Size, in %) and data-anim (walk and attack frames beside the first)."""
+    (the game's size, in %) and data-anim (walk and attack frames beside the first)."""
     sets = wd.image_sets()
     os.makedirs(os.path.join(out_root, "oryx"), exist_ok=True)
     out = {}
     for n, names in enumerate(STAGE_BOSSES):
-        parts, big = [], False
+        parts, big = [], ""
         for name in names:
             url, x, y, tw, th, _ = _sprite(d, sets, name, out_root)
-            big = big or th > 16
+            big = " huge" if th > 32 else big or (" big" if th > 16 else "")
             parts.append('<i style="background-image:url(%s);background-position:-%dpx -%dpx;width:%dpx;height:%dpx"'
                          ' data-boss="%s %d %d %d %d"></i>' % (url, x, y, tw, th, url, x, y, tw, th))
         out["BOSS_%d" % (n + 1)] = '<span class="boss%s%s" role="img" aria-label="%s">%s</span>' % (
-            " big" if big else "", " pair" if len(parts) > 1 else "", esc(STAGE_LABELS[n]), "".join(parts))
+            big, " pair" if len(parts) > 1 else "", esc(STAGE_LABELS[n]), "".join(parts))
     host = []
     for name in HERO_HOST + HERO_PARTY + ["Oryx the Ascended God"]:
         url, x, y, tw, th, anim = _sprite(d, sets, name, out_root)

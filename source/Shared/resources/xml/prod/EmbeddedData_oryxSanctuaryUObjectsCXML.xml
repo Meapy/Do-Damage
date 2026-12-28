@@ -978,11 +978,7 @@
    <Object type="0xaae7" id="O3 Backwards Pike">
       <Class>Projectile</Class>
       <AngleCorrection>5</AngleCorrection>
-      <Texture>
-         <File>oryxSanctuaryObjects16x16</File>
-         <Index>0xd3</Index>
-      </Texture>
-   </Object>
+      <Texture><File>oryxWorlds32x32</File><Index>0x19</Index></Texture><Glow size="0.9" strength="0.16">0x79C5EB</Glow>   </Object>
    <Object type="0x19e6" id="O3C Backwards Pike Create">
       <Enemy/>
       <Class>GameObject</Class>
@@ -2634,33 +2630,29 @@
    </Object>
    <Object type="0x4df1" id="O3C Torch Wall Flame">
       <Class>GameObject</Class>
+      <Detail>2</Detail>
       <Texture>
-         <File>oryxSanctuaryObjects8x8</File>
-         <Index>0x235</Index>
+         <File>oryxWorlds16x16</File><Index>0xa3</Index>
       </Texture>
       <Animation sync="true" prob="1" period="0.6">
          <Frame time="0.15">
             <Texture>
-               <File>oryxSanctuaryObjects8x8</File>
-               <Index>0x235</Index>
+               <File>oryxWorlds16x16</File><Index>0xa3</Index>
             </Texture>
          </Frame>
          <Frame time="0.15">
             <Texture>
-               <File>oryxSanctuaryObjects8x8</File>
-               <Index>0x236</Index>
+               <File>oryxWorlds16x16</File><Index>0xa4</Index>
             </Texture>
          </Frame>
          <Frame time="0.15">
             <Texture>
-               <File>oryxSanctuaryObjects8x8</File>
-               <Index>0x237</Index>
+               <File>oryxWorlds16x16</File><Index>0xa5</Index>
             </Texture>
          </Frame>
          <Frame time="0.15">
             <Texture>
-               <File>oryxSanctuaryObjects8x8</File>
-               <Index>0x238</Index>
+               <File>oryxWorlds16x16</File><Index>0xa6</Index>
             </Texture>
          </Frame>
       </Animation>

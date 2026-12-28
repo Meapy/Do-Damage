@@ -26,6 +26,9 @@ Outputs (generated, don't edit):
   HashCellarCharsDown16x16.png and HashCellarOryx16x16.png in the client's custom/images (registered for the Rust client by
   tools/gen_rs_manifest.py).
 Type codes are kept stable in tools/hash_cellar/types.json.
+
+How it all looks is then drawn by tools/oryx_worlds/looks.py, on sheets of its own (OryxWorlds*.png),
+from the burnt sprites made here; portals and incantations keep these.
 """
 import base64
 import copy
@@ -39,6 +42,7 @@ import zlib
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from make_elder import read_png, write_png  # noqa: E402
 import draw_oryx_gates as gates  # noqa: E402
+from oryx_worlds import looks  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 XML_DIR = os.path.join(ROOT, "source", "Shared", "resources", "xml")
@@ -229,7 +233,7 @@ def load(tag, *files):
     for name in files:
         for e in ET.parse(os.path.join(PROD_XML, name)).getroot().iter(tag):
             out.setdefault(e.get("id"), e)
-    return out
+    return looks.stock(out)
 
 
 def write_xml(paths, root_tag, elements, comment):
@@ -293,6 +297,8 @@ def court(types, chars, sanctuary, cellar):
             e.append(p)
         for d in e.iter("Damage"):
             d.text = str(int(round(int(d.text) * COURT_DAMAGE)))
+        for oid in e.iter("ObjectId"):
+            oid.text = INFERNO_SHOTS.get(oid.text, oid.text)
         exp = e.find("Exp")
         if exp is not None:
             exp.text = "2000"
@@ -306,6 +312,27 @@ def court(types, chars, sanctuary, cellar):
 # (his projectiles in DoomedRealms.xml point at them).
 RED_RAMP = [(0.0, (24, 2, 2)), (0.3, (110, 8, 8)), (0.6, (200, 24, 16)), (0.85, (255, 64, 32)), (1.0, (255, 120, 64))]
 FIRE_RAMP = [(0.0, (40, 4, 2)), (0.35, (170, 30, 10)), (0.7, (255, 110, 20)), (1.0, (255, 214, 100))]
+# The game's common shots, which half its monsters throw, and the Inferno's own of each: only looks
+# differ (tools/oryx_worlds/shots.py draws them). The court, the Minion and the Assassin get them
+# here; Oryx 4's in DoomedRealms.xml name them.
+INFERNO_SHOTS = {
+    "Fire Bolt": "Inferno Bolt",
+    "Dark Gray Spinner": "Inferno Cinder Spinner",
+    "Gray Spinner": "Inferno Ash Spinner",
+    "Silver Shield": "Inferno Shield",
+    "White Ball": "Inferno Ball",
+    "White Ball Blast": "Inferno Ball Blast",
+    "White Blue Bubble": "Inferno Bubble",
+    "White Bullet": "Inferno Bullet",
+    "White Flame": "Inferno White Flame",
+    "White Star Stunner": "Inferno Stunner",
+    "White Superblast": "Inferno Superblast",
+    "Assassin Slash": "Inferno Slash",
+    "Assassin Swipe": "Inferno Swipe",
+    "Blue Bolt": "Inferno Brand",
+    "Blue Shuriken": "Inferno Shuriken",
+    "Red Fire": "Inferno Brimstone",
+}
 BURNT_OBJECTS = {
     "Infernal Element": ("Guardian Element 1", RED_RAMP, {"White Flame": "Infernal Flame", "White Bullet": "Infernal Flame"}),
     "Infernal Outer Element": ("Outer Guardian Element", RED_RAMP, {"White Flame": "Infernal Flame"}),
@@ -313,8 +340,9 @@ BURNT_OBJECTS = {
     "Hellfire Bolt": ("White Bolt", FIRE_RAMP, {}),
     "Hellfire Star": ("Green Star", FIRE_RAMP, {}),
     # Oryx 4's own minions and Assassins, burnt and stronger than Oryx 1's (BehaviorDb.OryxChamber.cs)
-    "Infernal Minion of Oryx": ("Minion of Oryx", CHAR_RAMP, {"Green Star": "Hellfire Star"}),
-    "Infernal Assassin of Oryx": ("Assassin of Oryx", CHAR_RAMP, {}),
+    "Infernal Minion of Oryx": ("Minion of Oryx", CHAR_RAMP, {"Green Star": "Hellfire Star", **INFERNO_SHOTS}),
+    "Infernal Assassin of Oryx": ("Assassin of Oryx", CHAR_RAMP, INFERNO_SHOTS),
+    **{own: (common, FIRE_RAMP, {}) for common, own in INFERNO_SHOTS.items()},
 }
 # what the copies are called and where they lead, where they need it, and their stats
 BURNT_FIELDS = {
@@ -393,6 +421,8 @@ def burnt_objects(types, sheets, everything, chars, chars_down):
                 if node is None:
                     node = ET.SubElement(shot, tag)
                 node.text = text
+        if e.findtext("AngleCorrection") == "3":    # drawn lying the way the others do
+            e.find("AngleCorrection").text = "1"
         retexture(e, sheets, stops)
         burn_anim(e, chars, chars_down)
         out.append(e)
@@ -416,6 +446,14 @@ def locked_portals(types, sheets):
                                  "Oryx's Inferno", "Oryx's Inferno"))
     out.append(gates.locked_object(types.get(LOCKED_INFERNO, OBJECT_TYPES), LOCKED_INFERNO, gates.INFERNO_LOCKED))
     return out
+
+
+def lava(types, blend):
+    """The Inferno's own lava: the game's, with its own look (tools/oryx_worlds/floors.py)."""
+    e = copy.deepcopy(blend)
+    e.set("type", types.get(LAVA_TILE, GROUND_TYPES))
+    e.set("id", LAVA_TILE)
+    return e
 
 
 def molten(types, sheets, lava):
@@ -462,7 +500,7 @@ ARCH = (o4("O3 Wall Arch 1"), o4("O3 Wall Arch 2"))
 COLUMN = o4("O3 Wall Column 1")
 TORCH = o4("O3C Torch Wall Flame")
 BANNERS = [o4(b) for b in ("O3 G Banner", "O3 D Banner", "O3 O Banner", "O3 L Banner", "O3 B Banner")]
-LAVA_TILE = "Lava Blend"
+LAVA_TILE, LAVA_BASE = "O4 Lava", "Lava Blend"
 
 
 def sdf(x, y):
@@ -704,7 +742,7 @@ def main():
     # every O3 tile and furnishing the map uses, burnt
     o3_grounds = load("Ground", "EmbeddedData_oryxSanctuaryGroundCXML.xml")
     o3_objects = load("Object", "EmbeddedData_oryxSanctuaryObjectsCXML.xml", "EmbeddedData_oryxSanctuaryUObjectsCXML.xml")
-    used_grounds = sorted({t for row in g.ground for t in row if t and t.startswith("O4") and t != MOLTEN})
+    used_grounds = sorted({t for row in g.ground for t in row if t and t.startswith("O4") and t not in (MOLTEN, LAVA_TILE)})
     used_objects = sorted({t for row in g.obj for t in row if t and t.startswith("O4")})
     grounds, objects = [], []
     for name in used_grounds:
@@ -733,7 +771,9 @@ def main():
     rows_down = []
     objects += burnt_objects(types, sheets, everything, rows, rows_down)
     objects += locked_portals(types, sheets)
-    grounds.append(molten(types, sheets, load("Ground", "EmbeddedData_GroundCXML.xml")[LAVA_TILE]))
+    blend = load("Ground", "EmbeddedData_GroundCXML.xml")[LAVA_BASE]
+    grounds.append(molten(types, sheets, blend))
+    grounds.append(lava(types, blend))
 
     used = {src for sh in sheets.values() for src, _, _ in sh.cells}
     sources = {k: read_png(SOURCE_SHEETS[k][0]) for k in used}
@@ -758,6 +798,7 @@ def main():
               "Generated by tools/build_hash_cellar.py: Oryx's Inferno's walls, furnishings, portals and Infernal Court, and the Sanctuary's locked portal. Do not edit.")
     save_map(g)
     types.save()
+    looks.main()
     print("wrote %s (%dx%d), %d grounds, %d objects" % (OUT_MAP, W, H, len(grounds), len(objects)))
 
     if "--preview" in sys.argv:

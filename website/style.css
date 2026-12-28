@@ -161,6 +161,7 @@ code { font: .86em var(--pixel); padding: .1em .35em; background: var(--surface)
 /* without WebGL the sprite itself stands where the scene would be */
 .hero-art { position: absolute; right: 12%; top: 50%; transform: translateY(-55%); }
 .hero-art .boss i { zoom: 12; }
+.hero-art .boss.huge i { zoom: 3; }
 .has-scene .hero-art { display: none; }
 .hero-copy { position: relative; max-width: 640px; padding-bottom: 56px; }
 .hero h1 {
@@ -337,9 +338,11 @@ body.lb-open { overflow: hidden; }
 .boss { display: flex; align-items: flex-end; justify-content: center; gap: 2px; min-width: 48px; }
 .boss i { display: block; flex: none; zoom: 3; image-rendering: pixelated; }
 .boss.big i { zoom: 1.6; }
+.boss.huge i { zoom: .8; }
 .stop .boss { width: 128px; height: 104px; align-items: center; background: radial-gradient(closest-side, rgba(241, 236, 255, .09), transparent); }
 .stop .boss i { zoom: 6; }
 .stop .boss.big i { zoom: 3.2; }
+.stop .boss.huge i { zoom: 1.6; }
 .stop .boss.pair i { zoom: 3.6; }
 .stop h3 { margin-bottom: .4em; font: 400 1.25rem/1.15 var(--display); color: var(--text); }
 .stop p { margin: 0; color: var(--text-dim); font-size: .97rem; max-width: 34em; }
@@ -1010,6 +1013,7 @@ body.lb-open { overflow: hidden; }
   .stop .boss { width: 96px; height: 84px; }
   .stop .boss i { zoom: 5; }
   .stop .boss.big i { zoom: 2.6; }
+  .stop .boss.huge i { zoom: 1.3; }
   .stop .boss.pair i { zoom: 2.8; }
   .danger { grid-column: 3; justify-self: start; margin-top: 14px; }
   .depth { font-size: 1.7rem; }
@@ -1028,6 +1032,7 @@ body.lb-open { overflow: hidden; }
   .hero-stage::after { background: linear-gradient(0deg, var(--bg) 0%, rgba(12, 9, 21, .85) 45%, rgba(12, 9, 21, .2) 75%, rgba(12, 9, 21, .5) 100%); }
   .hero-art { right: 50%; top: 200px; transform: translate(50%, -50%); }
   .hero-art .boss i { zoom: 7; }
+  .hero-art .boss.huge i { zoom: 1.75; }
 }
 @media (max-width: 640px) {
   .hero { padding-top: 360px; }
@@ -1043,6 +1048,7 @@ body.lb-open { overflow: hidden; }
   .stop .boss { width: 72px; height: 72px; }
   .stop .boss i { zoom: 4; }
   .stop .boss.big i { zoom: 2; }
+  .stop .boss.huge i { zoom: 1; }
   .stop .boss.pair i { zoom: 2.1; }
   .danger { grid-column: 2; margin-top: 0; }
   .stop h3 { font-size: 1.1rem; }

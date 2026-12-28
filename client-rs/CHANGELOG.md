@@ -84,6 +84,9 @@ details). Add to a group's line when a change adds to it, rather than adding ano
 - **Speech above their heads:** what an Elder or Necromantic boss says shows over it, not across its face.
 - **A clear way over the lava:** in the Elder Abyss, the path that keeps you out of the lava was red squares on red lava. Now it's pale stone slabs, so you can see at a glance where it's safe to walk.
 
+### Oryx 3, 4 and 5
+- **His three worlds redrawn:** Oryx's Sanctuary, Inferno and Elysium look as good as the Elder dungeons now, each in its own colours: floors, walls, rugs, banners and torches, the Inferno's lava, the Elysium's sea and island, all three Oryxes and their courts, and their shots. Oryx is drawn at four times the detail in the Inferno and the Elysium, the Inferno's banners hang in burning tatters, the Elysium's court wears halos, and the Inferno's monsters throw fire of their own instead of everyone's bolts. The floors are calmer, so shots are easier to see. The fights haven't changed.
+
 ### Skins
 - **The Realm Pass's skins redrawn:** each has something nobody else has, from the Archmage's crown of ice and the Stargazer's telescope to the heart burning on Pyreheart's chest, and most have eyes that glow in the dark of a hood or helm.
 - **The big Armoire skins redrawn:** the ten sold for 800 gold each have a shape of their own and a clear face.

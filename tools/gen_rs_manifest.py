@@ -181,6 +181,11 @@ RS_ONLY_SETS = [
     ("elderStates48x48", "kabam/rotmg/assets/custom/images/ElderStates48x48.png", 48, 48),
     ("elderThings48x48", "kabam/rotmg/assets/custom/images/ElderThings48x48.png", 48, 48),
     ("elderShots48x48", "kabam/rotmg/assets/custom/images/ElderShots48x48.png", 48, 48),
+    # Oryx's Sanctuary, Inferno and Elysium: floors, walls, props, shots (tools/oryx_worlds/looks.py)
+    ("oryxWorlds16x16", "kabam/rotmg/assets/custom/images/OryxWorlds16x16.png", 16, 16),
+    ("oryxWorlds32x32", "kabam/rotmg/assets/custom/images/OryxWorlds32x32.png", 32, 32),
+    ("oryxWorlds48x48", "kabam/rotmg/assets/custom/images/OryxWorlds48x48.png", 48, 48),
+    ("oryxWorlds64x64", "kabam/rotmg/assets/custom/images/OryxWorlds64x64.png", 64, 64),
     ("elderTiles16x16", "kabam/rotmg/assets/custom/images/ElderTiles16x16.png", 16, 16),
     # Realm 2's grounds, scenery, walls, key and portal (tools/build_realm2.py)
     ("realm2Env8x8", "kabam/rotmg/assets/custom/images/Realm2Env8x8.png", 8, 8),
@@ -301,7 +306,12 @@ RS_ONLY_CHARS = [
     # the Elder bosses and their Necromantic forms (tools/elder/looks.py)
     ("elderBosses48x48", "kabam/rotmg/assets/custom/images/ElderBosses48x48.png", 48, 48, 336, 48, "right"),
     ("raisedBosses48x48", "kabam/rotmg/assets/custom/images/RaisedBosses48x48.png", 48, 48, 336, 48, "right"),
-    # and the dungeons' smaller monsters (tools/elder/monsters.py)
+    # the courts of Oryx's Sanctuary, Inferno and Elysium, and the three Oryxes (tools/oryx_worlds/looks.py)
+    ("oryxWorldsChars48x48", "kabam/rotmg/assets/custom/images/OryxWorldsChars48x48.png", 48, 48, 336, 48, "right"),
+    ("oryxWorldsCharsDown48x48", "kabam/rotmg/assets/custom/images/OryxWorldsCharsDown48x48.png", 48, 48, 336, 48, "down"),
+    ("oryxWorldsGod64x64", "kabam/rotmg/assets/custom/images/OryxWorldsGod64x64.png", 64, 64, 448, 64, "right"),
+    ("oryxWorldsGodsDown80x80", "kabam/rotmg/assets/custom/images/OryxWorldsGodsDown80x80.png", 80, 80, 560, 80, "down"),
+    # and the Elder dungeons' smaller monsters (tools/elder/monsters.py)
     ("elderMonsters48x48", "kabam/rotmg/assets/custom/images/ElderMonsters48x48.png", 48, 48, 336, 48, "right"),
     ("elderMonsters2x48x48", "kabam/rotmg/assets/custom/images/ElderMonsters2x48x48.png", 48, 48, 336, 48, "right"),
     # Realm 2's monsters and quest monsters (tools/build_realm2.py)

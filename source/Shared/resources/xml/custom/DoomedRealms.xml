@@ -13679,10 +13679,9 @@
 		<DisplayId>Oryx the Infernal Mad God</DisplayId>
 		<Enemy />
 		<Class>Character</Class>
-		<AnimatedTexture>
-			<File>hashCellarOryx16x16</File>
-			<Index>0</Index>
-		</AnimatedTexture>
+		<Detail>3.571</Detail>
+		<Restless/>
+		<AnimatedTexture><File>oryxWorldsGodsDown80x80</File><Index>0x00</Index></AnimatedTexture>
 		<HitSound>monster/oryx_hit</HitSound>
 		<DeathSound>monster/oryx_death</DeathSound>
 		<Quest />
@@ -13695,7 +13694,7 @@
 		<Defense>65</Defense>
 		<XpMult>0.65</XpMult>
 		<Projectile id="0">
-			<ObjectId>White Bullet</ObjectId>
+			<ObjectId>Inferno Bullet</ObjectId>
 			<Speed>30</Speed>
 			<Damage>260</Damage>
 			<Size>120</Size>
@@ -13703,7 +13702,7 @@
 			<MultiHit />
 		</Projectile>
 		<Projectile id="1">
-			<ObjectId>White Flame</ObjectId>
+			<ObjectId>Inferno White Flame</ObjectId>
 			<Speed>100</Speed>
 			<Damage>480</Damage>
 			<Size>250</Size>
@@ -13719,7 +13718,7 @@
 			<MultiHit />
 		</Projectile>
 		<Projectile id="3">
-			<ObjectId>Fire Bolt</ObjectId>
+			<ObjectId>Inferno Bolt</ObjectId>
 			<Speed>100</Speed>
 			<Damage>140</Damage>
 			<LifetimeMS>2000</LifetimeMS>
@@ -13732,7 +13731,7 @@
 			<ConditionEffect duration="9">Slowed</ConditionEffect>
 		</Projectile>
 		<Projectile id="5">
-			<ObjectId>White Blue Bubble</ObjectId>
+			<ObjectId>Inferno Bubble</ObjectId>
 			<Speed>30</Speed>
 			<Damage>200</Damage>
 			<Size>90</Size>
@@ -13741,7 +13740,7 @@
 			<MultiHit />
 		</Projectile>
 		<Projectile id="6">
-			<ObjectId>White Ball</ObjectId>
+			<ObjectId>Inferno Ball</ObjectId>
 			<Speed>30</Speed>
 			<Damage>220</Damage>
 			<Size>100</Size>
@@ -13749,7 +13748,7 @@
 			<MultiHit />
 		</Projectile>
 		<Projectile id="7">
-			<ObjectId>Silver Shield</ObjectId>
+			<ObjectId>Inferno Shield</ObjectId>
 			<Speed>30</Speed>
 			<Damage>390</Damage>
 			<Size>130</Size>
@@ -13757,7 +13756,7 @@
 			<MultiHit />
 		</Projectile>
 		<Projectile id="8">
-			<ObjectId>White Bullet</ObjectId>
+			<ObjectId>Inferno Bullet</ObjectId>
 			<Speed>40</Speed>
 			<Damage>190</Damage>
 			<Size>90</Size>
@@ -13766,7 +13765,7 @@
 			<MultiHit />
 		</Projectile>
 		<Projectile id="9">
-			<ObjectId>White Bullet</ObjectId>
+			<ObjectId>Inferno Bullet</ObjectId>
 			<Speed>55</Speed>
 			<Damage>450</Damage>
 			<Size>200</Size>
@@ -13774,14 +13773,14 @@
 			<MultiHit />
 		</Projectile>
 		<Projectile id="12">
-			<ObjectId>White Bullet</ObjectId>
+			<ObjectId>Inferno Bullet</ObjectId>
 			<Speed>30</Speed>
 			<Damage>220</Damage>
 			<Size>75</Size>
 			<LifetimeMS>1900</LifetimeMS>
 		</Projectile>
 		<Projectile id="13">
-			<ObjectId>Dark Gray Spinner</ObjectId>
+			<ObjectId>Inferno Cinder Spinner</ObjectId>
 			<Speed>90</Speed>
 			<Size>100</Size>
 			<Damage>10</Damage>
@@ -13790,7 +13789,7 @@
 			<MultiHit />
 		</Projectile>
 		<Projectile id="14">
-			<ObjectId>Gray Spinner</ObjectId>
+			<ObjectId>Inferno Ash Spinner</ObjectId>
 			<Speed>90</Speed>
 			<Size>100</Size>
 			<Damage>10</Damage>
@@ -13799,7 +13798,7 @@
 			<MultiHit />
 		</Projectile>
 		<Projectile id="15">
-			<ObjectId>White Ball</ObjectId>
+			<ObjectId>Inferno Ball</ObjectId>
 			<Speed>10</Speed>
 			<Size>100</Size>
 			<Damage>200</Damage>
@@ -13810,7 +13809,7 @@
 			<MultiHit />
 		</Projectile>
 		<Projectile id="16">
-			<ObjectId>White Superblast</ObjectId>
+			<ObjectId>Inferno Superblast</ObjectId>
 			<Speed>55</Speed>
 			<Size>240</Size>
 			<Damage>410</Damage>
@@ -13819,14 +13818,14 @@
 			<ConditionEffect duration="4">Weak</ConditionEffect>
 		</Projectile>
 		<Projectile id="17">
-			<ObjectId>White Ball Blast</ObjectId>
+			<ObjectId>Inferno Ball Blast</ObjectId>
 			<Speed>85</Speed>
 			<Size>120</Size>
 			<Damage>280</Damage>
 			<LifetimeMS>3000</LifetimeMS>
 		</Projectile>
 		<Projectile id="18">
-			<ObjectId>White Star Stunner</ObjectId>
+			<ObjectId>Inferno Stunner</ObjectId>
 			<Speed>40</Speed>
 			<Size>100</Size>
 			<Damage>500</Damage>
@@ -13835,7 +13834,7 @@
 			<MultiHit />
 		</Projectile>
 		<Projectile id="19">
-			<ObjectId>White Ball Blast</ObjectId>
+			<ObjectId>Inferno Ball Blast</ObjectId>
 			<Speed>35</Speed>
 			<Size>90</Size>
 			<Damage>200</Damage>
@@ -13847,10 +13846,8 @@
 	<Object type="0xD2C2" id="Knight of Doom">
 		<Enemy />
 		<Class>Character</Class>
-		<AnimatedTexture>
-			<File>drRemote_draw_9772594</File>
-			<Index>0</Index>
-		</AnimatedTexture>
+		<Detail>3.571</Detail>
+		<AnimatedTexture><File>oryxWorldsChars48x48</File><Index>0x08</Index></AnimatedTexture>
 		<HitSound />
 		<DeathSound />
 		<Size>100</Size>
@@ -13866,10 +13863,8 @@
 	</Object>
 	<Object type="0xD2C3" id="Tree of Doom">
 		<Class>Character</Class>
-		<AnimatedTexture>
-			<File>drRemote_draw_220164173</File>
-			<Index>0</Index>
-		</AnimatedTexture>
+		<Detail>3.571</Detail>
+		<Texture><File>oryxWorlds64x64</File><Index>0x05</Index></Texture>
 		<HitSound>monster/trees_hit</HitSound>
 		<DeathSound>monster/trees_death</DeathSound>
 		<MaxHitPoints>2000</MaxHitPoints>
@@ -14187,11 +14182,7 @@
 	</Object>
 	<Object type="0xD2D2" id="Knight DoomB">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>drRemote_draw_21442058</File>
-			<Index>0</Index>
-		</Texture>
-		<ParticleTrail />
+		<Texture><File>oryxWorlds16x16</File><Index>0x141</Index></Texture><Glow size="0.9" strength="0.16">0xEB535E</Glow>		<ParticleTrail />
 		<AngleCorrection>1</AngleCorrection>
 	</Object>
 	<Object type="0xD2D3" id="Elder Red Spider">

@@ -11,10 +11,9 @@
             <Index>0</Index>
          </AnimatedTexture>
       </Portrait>
-      <AnimatedTexture>
-         <File>oryxSanctuaryChars32x32</File>
-         <Index>0</Index>
-      </AnimatedTexture>
+      <Detail>1.786</Detail>
+      <Restless/>
+      <AnimatedTexture><File>oryxWorldsGod64x64</File><Index>0x00</Index></AnimatedTexture>
       <AltTexture id="72">
          <AnimatedTexture>
             <File>oryxSanctuaryChars32x32</File>
@@ -1430,14 +1429,14 @@
       <DisplayId>Oryx the Mad God</DisplayId>
       <Enemy/>
       <Class>Character</Class>
+      <Detail>2</Detail>
       <Texture>
          <File>invisible</File>
          <Index>0</Index>
       </Texture>
       <AltTexture id="1">
          <Texture>
-            <File>lofiChar8x8</File>
-            <Index>0xb4</Index>
+            <File>oryxWorlds16x16</File><Index>0xa1</Index>
          </Texture>
       </AltTexture>
       <Size>120</Size>
@@ -1447,14 +1446,14 @@
       <DisplayId>Oryx the Mad God</DisplayId>
       <Enemy/>
       <Class>Character</Class>
+      <Detail>2</Detail>
       <Texture>
          <File>invisible</File>
          <Index>0</Index>
       </Texture>
       <AltTexture id="1">
          <Texture>
-            <File>lofiChar8x8</File>
-            <Index>0xb4</Index>
+            <File>oryxWorlds16x16</File><Index>0xa1</Index>
          </Texture>
       </AltTexture>
       <Size>120</Size>
@@ -1464,14 +1463,13 @@
       <DisplayId>Messenger of Wrath</DisplayId>
       <Enemy/>
       <Class>Character</Class>
+      <Detail>1.786</Detail>
       <Texture>
-         <File>oryxSanctuaryObjects16x16</File>
-         <Index>0x160</Index>
+         <File>oryxWorlds48x48</File><Index>0x00</Index>
       </Texture>
       <AltTexture id="1">
          <Texture>
-            <File>oryxSanctuaryObjects16x16</File>
-            <Index>0x163</Index>
+            <File>oryxWorlds48x48</File><Index>0x01</Index>
          </Texture>
       </AltTexture>
       <HitSound>monster/minion_of_oryx_hit</HitSound>
@@ -1501,14 +1499,13 @@
       <DisplayId>Messenger of Pride</DisplayId>
       <Enemy/>
       <Class>Character</Class>
+      <Detail>1.786</Detail>
       <Texture>
-         <File>oryxSanctuaryObjects16x16</File>
-         <Index>0x161</Index>
+         <File>oryxWorlds48x48</File><Index>0x02</Index>
       </Texture>
       <AltTexture id="1">
          <Texture>
-            <File>oryxSanctuaryObjects16x16</File>
-            <Index>0x163</Index>
+            <File>oryxWorlds48x48</File><Index>0x01</Index>
          </Texture>
       </AltTexture>
       <HitSound>monster/minion_of_oryx_hit</HitSound>
@@ -1538,14 +1535,13 @@
       <DisplayId>Messenger of Envy</DisplayId>
       <Enemy/>
       <Class>Character</Class>
+      <Detail>1.786</Detail>
       <Texture>
-         <File>oryxSanctuaryObjects16x16</File>
-         <Index>0x162</Index>
+         <File>oryxWorlds48x48</File><Index>0x03</Index>
       </Texture>
       <AltTexture id="1">
          <Texture>
-            <File>oryxSanctuaryObjects16x16</File>
-            <Index>0x163</Index>
+            <File>oryxWorlds48x48</File><Index>0x01</Index>
          </Texture>
       </AltTexture>
       <HitSound>monster/minion_of_oryx_hit</HitSound>
@@ -1678,9 +1674,9 @@
    </Object>
    <Object type="0xb485" id="O3 Wine Glass">
       <Class>GameObject</Class>
+      <Detail>2</Detail>
       <Texture>
-         <File>oryxSanctuaryObjects8x8</File>
-         <Index>0x5f</Index>
+         <File>oryxWorlds16x16</File><Index>0xa2</Index>
       </Texture>
       <Size>100</Size>
    </Object>
@@ -3241,10 +3237,8 @@
       <Class>Character</Class>
       <Group>Gemsbok Minions</Group>
       <Enemy/>
-      <AnimatedTexture>
-         <File>oryxSanctuaryChars16x16</File>
-         <Index>6</Index>
-      </AnimatedTexture>
+      <Detail>1.786</Detail>
+      <AnimatedTexture><File>oryxWorldsChars48x48</File><Index>0x00</Index></AnimatedTexture>
       <HitSound>monster/lizard_god_hit</HitSound>
       <DeathSound>monster/lizard_god_death</DeathSound>
       <Size>100</Size>
@@ -3275,10 +3269,8 @@
       <Class>Character</Class>
       <Group>Gemsbok Minions</Group>
       <Enemy/>
-      <AnimatedTexture>
-         <File>oryxSanctuaryChars16x16</File>
-         <Index>5</Index>
-      </AnimatedTexture>
+      <Detail>1.786</Detail>
+      <AnimatedTexture><File>oryxWorldsChars48x48</File><Index>0x01</Index></AnimatedTexture>
       <HitSound>monster/lizard_god_hit</HitSound>
       <DeathSound>monster/lizard_god_death</DeathSound>
       <Size>100</Size>
@@ -3353,10 +3345,8 @@
       <Class>Character</Class>
       <Group>Leucoryx Minions</Group>
       <Enemy/>
-      <AnimatedTexture>
-         <File>oryxSanctuaryChars16x16</File>
-         <Index>8</Index>
-      </AnimatedTexture>
+      <Detail>1.786</Detail>
+      <AnimatedTexture><File>oryxWorldsChars48x48</File><Index>0x02</Index></AnimatedTexture>
       <HitSound>monster/hobbits_hit</HitSound>
       <DeathSound>monster/hobbits_death</DeathSound>
       <MaxHitPoints>9750</MaxHitPoints>
@@ -3415,10 +3405,8 @@
       <Class>Character</Class>
       <Group>Leucoryx Minions</Group>
       <Enemy/>
-      <AnimatedTexture>
-         <File>oryxSanctuaryChars16x16</File>
-         <Index>13</Index>
-      </AnimatedTexture>
+      <Detail>1.786</Detail>
+      <AnimatedTexture><File>oryxWorldsChars48x48</File><Index>0x03</Index></AnimatedTexture>
       <HitSound>monster/hobbits_hit</HitSound>
       <DeathSound>monster/hobbits_death</DeathSound>
       <MaxHitPoints>12000</MaxHitPoints>
@@ -3508,10 +3496,8 @@
       <Class>Character</Class>
       <Group>Leucoryx Minions</Group>
       <Enemy/>
-      <AnimatedTexture>
-         <File>oryxSanctuaryChars16x16</File>
-         <Index>9</Index>
-      </AnimatedTexture>
+      <Detail>1.786</Detail>
+      <AnimatedTexture><File>oryxWorldsChars48x48</File><Index>0x04</Index></AnimatedTexture>
       <HitSound>monster/hobbits_hit</HitSound>
       <DeathSound>monster/hobbits_death</DeathSound>
       <MaxHitPoints>10500</MaxHitPoints>
@@ -4970,10 +4956,8 @@
       <Class>Character</Class>
       <Group>Beisa Minions</Group>
       <Enemy/>
-      <AnimatedTexture>
-         <File>oryxSanctuaryChars16x16</File>
-         <Index>11</Index>
-      </AnimatedTexture>
+      <Detail>1.786</Detail>
+      <AnimatedTexture><File>oryxWorldsChars48x48</File><Index>0x05</Index></AnimatedTexture>
       <HitSound>monster/minion_of_oryx_hit</HitSound>
       <DeathSound>monster/minion_of_oryx_death</DeathSound>
       <MaxHitPoints>12000</MaxHitPoints>
@@ -5039,10 +5023,8 @@
       <Class>Character</Class>
       <Group>Beisa Minions</Group>
       <Enemy/>
-      <AnimatedTexture>
-         <File>oryxSanctuaryChars16x16</File>
-         <Index>10</Index>
-      </AnimatedTexture>
+      <Detail>1.786</Detail>
+      <AnimatedTexture><File>oryxWorldsChars48x48</File><Index>0x06</Index></AnimatedTexture>
       <HitSound>monster/minion_of_oryx_hit</HitSound>
       <DeathSound>monster/minion_of_oryx_death</DeathSound>
       <MaxHitPoints>10500</MaxHitPoints>
@@ -5124,10 +5106,8 @@
       <Class>Character</Class>
       <Group>Beisa Minions</Group>
       <Enemy/>
-      <AnimatedTexture>
-         <File>oryxSanctuaryChars16x16</File>
-         <Index>12</Index>
-      </AnimatedTexture>
+      <Detail>1.786</Detail>
+      <AnimatedTexture><File>oryxWorldsChars48x48</File><Index>0x07</Index></AnimatedTexture>
       <HitSound>monster/minion_of_oryx_hit</HitSound>
       <DeathSound>monster/minion_of_oryx_death</DeathSound>
       <MaxHitPoints>11250</MaxHitPoints>
@@ -5192,51 +5172,48 @@
    </Object>
    <Object type="0xb1eb" id="O3 G Banner">
       <Class>GameObject</Class>
+      <Detail>2</Detail>
       <Texture>
-         <File>oryxSanctuaryObjects32x32</File>
-         <Index>0x10</Index>
+         <File>oryxWorlds64x64</File><Index>0x00</Index>
       </Texture>
       <ShadowSize>50</ShadowSize>
    </Object>
    <Object type="0xb1ec" id="O3 D Banner">
       <Class>GameObject</Class>
+      <Detail>2</Detail>
       <Texture>
-         <File>oryxSanctuaryObjects32x32</File>
-         <Index>0x11</Index>
+         <File>oryxWorlds64x64</File><Index>0x01</Index>
       </Texture>
       <ShadowSize>50</ShadowSize>
    </Object>
    <Object type="0xb1ed" id="O3 L Banner">
       <Class>GameObject</Class>
+      <Detail>2</Detail>
       <Texture>
-         <File>oryxSanctuaryObjects32x32</File>
-         <Index>0x12</Index>
+         <File>oryxWorlds64x64</File><Index>0x02</Index>
       </Texture>
       <ShadowSize>50</ShadowSize>
    </Object>
    <Object type="0xb1ef" id="O3 B Banner">
       <Class>GameObject</Class>
+      <Detail>2</Detail>
       <Texture>
-         <File>oryxSanctuaryObjects32x32</File>
-         <Index>0x13</Index>
+         <File>oryxWorlds64x64</File><Index>0x03</Index>
       </Texture>
       <ShadowSize>50</ShadowSize>
    </Object>
    <Object type="0xb1f0" id="O3 O Banner">
       <Class>GameObject</Class>
+      <Detail>2</Detail>
       <Texture>
-         <File>oryxSanctuaryObjects32x32</File>
-         <Index>0x14</Index>
+         <File>oryxWorlds64x64</File><Index>0x04</Index>
       </Texture>
       <ShadowSize>50</ShadowSize>
    </Object>
    <Object type="0xb1f1" id="O3 Wall Column 1">
       <Class>GameObject</Class>
       <Model>Candy Col Whole</Model>
-      <Texture>
-         <File>oryxSanctuaryObjects16x16</File>
-         <Index>0x40</Index>
-      </Texture>
+      <Texture><File>oryxWorlds32x32</File><Index>0x00</Index></Texture>
       <Static/>
       <OccupySquare/>
       <FullOccupy/>
@@ -5319,11 +5296,7 @@
    <Object type="0xb1f6" id="O3 Wall Arch 1">
       <Class>GameObject</Class>
       <Model>Candy Col Whole</Model>
-      <Texture>
-         <File>oryxSanctuaryObjects16x16</File>
-         <Index>0x45</Index>
-      </Texture>
-      <Static/>
+      <Texture><File>oryxWorlds32x32</File><Index>0x01</Index></Texture><ModelTexture><File>oryxWorlds32x32</File><Index>0x01</Index></ModelTexture><ModelTexture><File>oryxWorlds32x32</File><Index>0x02</Index></ModelTexture>      <Static/>
       <OccupySquare/>
       <FullOccupy/>
       <EnemyOccupySquare/>
@@ -5331,11 +5304,7 @@
    <Object type="0xb1f7" id="O3 Wall Arch 2">
       <Class>GameObject</Class>
       <Model>Candy Col Whole</Model>
-      <Texture>
-         <File>oryxSanctuaryObjects16x16</File>
-         <Index>0x46</Index>
-      </Texture>
-      <Static/>
+      <Texture><File>oryxWorlds32x32</File><Index>0x03</Index></Texture><ModelTexture><File>oryxWorlds32x32</File><Index>0x03</Index></ModelTexture><ModelTexture><File>oryxWorlds32x32</File><Index>0x04</Index></ModelTexture>      <Static/>
       <OccupySquare/>
       <FullOccupy/>
       <EnemyOccupySquare/>
@@ -5391,11 +5360,7 @@
    <Object type="0xb1fc" id="O3 Wall 1">
       <Class>GameObject</Class>
       <Model>Candy Col Whole</Model>
-      <Texture>
-         <File>oryxSanctuaryObjects16x16</File>
-         <Index>0x4b</Index>
-      </Texture>
-      <Static/>
+      <Texture><File>oryxWorlds32x32</File><Index>0x05</Index></Texture><ModelTexture><File>oryxWorlds32x32</File><Index>0x05</Index></ModelTexture><ModelTexture><File>oryxWorlds32x32</File><Index>0x06</Index></ModelTexture><ModelTexture><File>oryxWorlds32x32</File><Index>0x07</Index></ModelTexture><ModelTexture><File>oryxWorlds32x32</File><Index>0x08</Index></ModelTexture><ModelTexture><File>oryxWorlds32x32</File><Index>0x09</Index></ModelTexture><ModelTexture><File>oryxWorlds32x32</File><Index>0x0a</Index></ModelTexture>      <Static/>
       <OccupySquare/>
       <FullOccupy/>
       <EnemyOccupySquare/>
@@ -5769,58 +5734,46 @@
    </Object>
    <Object type="0x258e" id="O3 Treasure Pile">
       <Class>GameObject</Class>
+      <Detail>2</Detail>
       <RandomTexture>
          <Texture>
-            <File>oryxSanctuaryObjects16x16</File>
-            <Index>0x11</Index>
+            <File>oryxWorlds32x32</File><Index>0x0b</Index>
          </Texture>
          <Texture>
-            <File>oryxSanctuaryObjects16x16</File>
-            <Index>0x12</Index>
+            <File>oryxWorlds32x32</File><Index>0x0c</Index>
          </Texture>
          <Texture>
-            <File>oryxSanctuaryObjects16x16</File>
-            <Index>0x13</Index>
+            <File>oryxWorlds32x32</File><Index>0x0d</Index>
          </Texture>
          <Texture>
-            <File>oryxSanctuaryObjects16x16</File>
-            <Index>0x14</Index>
+            <File>oryxWorlds32x32</File><Index>0x0e</Index>
          </Texture>
          <Texture>
-            <File>oryxSanctuaryObjects16x16</File>
-            <Index>0x15</Index>
+            <File>oryxWorlds32x32</File><Index>0x0f</Index>
          </Texture>
          <Texture>
-            <File>oryxSanctuaryObjects16x16</File>
-            <Index>0x16</Index>
+            <File>oryxWorlds32x32</File><Index>0x10</Index>
          </Texture>
          <Texture>
-            <File>oryxSanctuaryObjects16x16</File>
-            <Index>0x17</Index>
+            <File>oryxWorlds32x32</File><Index>0x11</Index>
          </Texture>
          <Texture>
-            <File>oryxSanctuaryObjects16x16</File>
-            <Index>0x18</Index>
+            <File>oryxWorlds32x32</File><Index>0x12</Index>
          </Texture>
          <Texture>
-            <File>oryxSanctuaryObjects16x16</File>
-            <Index>0x19</Index>
+            <File>oryxWorlds32x32</File><Index>0x13</Index>
          </Texture>
          <Texture>
-            <File>oryxSanctuaryObjects16x16</File>
-            <Index>0x1a</Index>
+            <File>oryxWorlds32x32</File><Index>0x14</Index>
          </Texture>
          <Texture>
-            <File>oryxSanctuaryObjects16x16</File>
-            <Index>0x1b</Index>
+            <File>oryxWorlds32x32</File><Index>0x15</Index>
          </Texture>
          <Texture>
-            <File>oryxSanctuaryObjects16x16</File>
-            <Index>0x1c</Index>
+            <File>oryxWorlds32x32</File><Index>0x16</Index>
          </Texture>
          <Texture>
-            <File>oryxSanctuaryObjects16x16</File>
-            <Index>0x1d</Index>
+            <File>oryxWorlds32x32</File><Index>0x17</Index>
          </Texture>
       </RandomTexture>
       <OccupySquare/>
@@ -6572,10 +6525,7 @@
    <Object type="0xb42e" id="O3 Wall Gate">
       <Class>GameObject</Class>
       <Model>Candy Col Whole</Model>
-      <Texture>
-         <File>oryxSanctuaryObjects16x16</File>
-         <Index>0x4e</Index>
-      </Texture>
+      <Texture><File>oryxWorlds32x32</File><Index>0x18</Index></Texture>
       <Static/>
       <OccupySquare/>
       <FullOccupy/>

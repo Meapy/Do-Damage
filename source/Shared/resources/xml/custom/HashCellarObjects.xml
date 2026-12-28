@@ -2,25 +2,25 @@
 <Objects>
 	<Object type="0x5980" id="O4 B Banner">
 		<Class>GameObject</Class>
+		<Detail>2</Detail>
 		<Texture>
-			<File>hashCellar32x32</File>
-			<Index>0x00</Index>
+			<File>oryxWorlds64x64</File><Index>0x06</Index>
 		</Texture>
 		<ShadowSize>50</ShadowSize>
 	</Object>
 	<Object type="0x5981" id="O4 D Banner">
 		<Class>GameObject</Class>
+		<Detail>2</Detail>
 		<Texture>
-			<File>hashCellar32x32</File>
-			<Index>0x01</Index>
+			<File>oryxWorlds64x64</File><Index>0x07</Index>
 		</Texture>
 		<ShadowSize>50</ShadowSize>
 	</Object>
 	<Object type="0x5982" id="O4 G Banner">
 		<Class>GameObject</Class>
+		<Detail>2</Detail>
 		<Texture>
-			<File>hashCellar32x32</File>
-			<Index>0x02</Index>
+			<File>oryxWorlds64x64</File><Index>0x08</Index>
 		</Texture>
 		<ShadowSize>50</ShadowSize>
 	</Object>
@@ -34,28 +34,24 @@
 	</Object>
 	<Object type="0x5983" id="O4 L Banner">
 		<Class>GameObject</Class>
+		<Detail>2</Detail>
 		<Texture>
-			<File>hashCellar32x32</File>
-			<Index>0x03</Index>
+			<File>oryxWorlds64x64</File><Index>0x09</Index>
 		</Texture>
 		<ShadowSize>50</ShadowSize>
 	</Object>
 	<Object type="0x5984" id="O4 O Banner">
 		<Class>GameObject</Class>
+		<Detail>2</Detail>
 		<Texture>
-			<File>hashCellar32x32</File>
-			<Index>0x04</Index>
+			<File>oryxWorlds64x64</File><Index>0x0a</Index>
 		</Texture>
 		<ShadowSize>50</ShadowSize>
 	</Object>
 	<Object type="0x5985" id="O4 Wall 1">
 		<Class>GameObject</Class>
 		<Model>Candy Col Whole</Model>
-		<Texture>
-			<File>hashCellar16x16</File>
-			<Index>0x00</Index>
-		</Texture>
-		<Static />
+		<Texture><File>oryxWorlds32x32</File><Index>0xd3</Index></Texture><ModelTexture><File>oryxWorlds32x32</File><Index>0xd3</Index></ModelTexture><ModelTexture><File>oryxWorlds32x32</File><Index>0xd4</Index></ModelTexture><ModelTexture><File>oryxWorlds32x32</File><Index>0xd5</Index></ModelTexture><ModelTexture><File>oryxWorlds32x32</File><Index>0xd6</Index></ModelTexture><ModelTexture><File>oryxWorlds32x32</File><Index>0xd7</Index></ModelTexture><ModelTexture><File>oryxWorlds32x32</File><Index>0xd8</Index></ModelTexture>		<Static />
 		<OccupySquare />
 		<FullOccupy />
 		<EnemyOccupySquare />
@@ -63,11 +59,7 @@
 	<Object type="0x5986" id="O4 Wall Arch 1">
 		<Class>GameObject</Class>
 		<Model>Candy Col Whole</Model>
-		<Texture>
-			<File>hashCellar16x16</File>
-			<Index>0x01</Index>
-		</Texture>
-		<Static />
+		<Texture><File>oryxWorlds32x32</File><Index>0xd9</Index></Texture><ModelTexture><File>oryxWorlds32x32</File><Index>0xd9</Index></ModelTexture><ModelTexture><File>oryxWorlds32x32</File><Index>0xda</Index></ModelTexture>		<Static />
 		<OccupySquare />
 		<FullOccupy />
 		<EnemyOccupySquare />
@@ -75,11 +67,7 @@
 	<Object type="0x5987" id="O4 Wall Arch 2">
 		<Class>GameObject</Class>
 		<Model>Candy Col Whole</Model>
-		<Texture>
-			<File>hashCellar16x16</File>
-			<Index>0x02</Index>
-		</Texture>
-		<Static />
+		<Texture><File>oryxWorlds32x32</File><Index>0xdb</Index></Texture><ModelTexture><File>oryxWorlds32x32</File><Index>0xdb</Index></ModelTexture><ModelTexture><File>oryxWorlds32x32</File><Index>0xdc</Index></ModelTexture>		<Static />
 		<OccupySquare />
 		<FullOccupy />
 		<EnemyOccupySquare />
@@ -87,10 +75,7 @@
 	<Object type="0x5988" id="O4 Wall Column 1">
 		<Class>GameObject</Class>
 		<Model>Candy Col Whole</Model>
-		<Texture>
-			<File>hashCellar16x16</File>
-			<Index>0x03</Index>
-		</Texture>
+		<Texture><File>oryxWorlds32x32</File><Index>0xdd</Index></Texture>
 		<Static />
 		<OccupySquare />
 		<FullOccupy />
@@ -99,10 +84,7 @@
 	<Object type="0x5997" id="O4 Wall Gate">
 		<Class>GameObject</Class>
 		<Model>Candy Col Whole</Model>
-		<Texture>
-			<File>hashCellar16x16</File>
-			<Index>0x04</Index>
-		</Texture>
+		<Texture><File>oryxWorlds32x32</File><Index>0xde</Index></Texture>
 		<Static />
 		<OccupySquare />
 		<FullOccupy />
@@ -111,33 +93,29 @@
 	</Object>
 	<Object type="0x5989" id="O4C Torch Wall Flame">
 		<Class>GameObject</Class>
+		<Detail>2</Detail>
 		<Texture>
-			<File>hashCellar8x8</File>
-			<Index>0x39</Index>
+			<File>oryxWorlds16x16</File><Index>0x273</Index>
 		</Texture>
 		<Animation sync="true" prob="1" period="0.6">
 			<Frame time="0.15">
 				<Texture>
-					<File>hashCellar8x8</File>
-					<Index>0x39</Index>
+					<File>oryxWorlds16x16</File><Index>0x273</Index>
 				</Texture>
 			</Frame>
 			<Frame time="0.15">
 				<Texture>
-					<File>hashCellar8x8</File>
-					<Index>0x3a</Index>
+					<File>oryxWorlds16x16</File><Index>0x274</Index>
 				</Texture>
 			</Frame>
 			<Frame time="0.15">
 				<Texture>
-					<File>hashCellar8x8</File>
-					<Index>0x3b</Index>
+					<File>oryxWorlds16x16</File><Index>0x275</Index>
 				</Texture>
 			</Frame>
 			<Frame time="0.15">
 				<Texture>
-					<File>hashCellar8x8</File>
-					<Index>0x3c</Index>
+					<File>oryxWorlds16x16</File><Index>0x276</Index>
 				</Texture>
 			</Frame>
 		</Animation>
@@ -148,10 +126,9 @@
 	<Object type="0x598A" id="Infernal Officer">
 		<Class>Character</Class>
 		<Enemy />
-		<AnimatedTexture>
-			<File>hashCellarChars16x16</File>
-			<Index>0</Index>
-		</AnimatedTexture>
+		<Detail>1.786</Detail>
+		<Restless/>
+		<AnimatedTexture><File>oryxWorldsChars48x48</File><Index>0x09</Index></AnimatedTexture>
 		<HitSound>monster/minion_of_oryx_hit</HitSound>
 		<DeathSound>monster/minion_of_oryx_death</DeathSound>
 		<MaxHitPoints>12000</MaxHitPoints>
@@ -213,7 +190,7 @@
 			<MultiHit />
 		</Projectile>
 		<Projectile id="10">
-			<ObjectId>Blue Shuriken</ObjectId>
+			<ObjectId>Inferno Shuriken</ObjectId>
 			<Damage>117</Damage>
 			<Speed>70</Speed>
 			<LifetimeMS>4000</LifetimeMS>
@@ -221,13 +198,13 @@
 			<Boomerang />
 		</Projectile>
 		<Projectile id="11">
-			<ObjectId>Blue Bolt</ObjectId>
+			<ObjectId>Inferno Brand</ObjectId>
 			<Damage>93</Damage>
 			<Speed>55</Speed>
 			<LifetimeMS>4000</LifetimeMS>
 		</Projectile>
 		<Projectile id="12">
-			<ObjectId>Blue Shuriken</ObjectId>
+			<ObjectId>Inferno Shuriken</ObjectId>
 			<Damage>117</Damage>
 			<Speed>70</Speed>
 			<LifetimeMS>4000</LifetimeMS>
@@ -237,10 +214,9 @@
 	<Object type="0x598B" id="Brimstone Major">
 		<Class>Character</Class>
 		<Enemy />
-		<AnimatedTexture>
-			<File>hashCellarChars16x16</File>
-			<Index>1</Index>
-		</AnimatedTexture>
+		<Detail>1.786</Detail>
+		<Restless/>
+		<AnimatedTexture><File>oryxWorldsChars48x48</File><Index>0x0a</Index></AnimatedTexture>
 		<HitSound>monster/minion_of_oryx_hit</HitSound>
 		<DeathSound>monster/minion_of_oryx_death</DeathSound>
 		<MaxHitPoints>11250</MaxHitPoints>
@@ -303,31 +279,31 @@
 			<MultiHit />
 		</Projectile>
 		<Projectile id="10">
-			<ObjectId>Red Fire</ObjectId>
+			<ObjectId>Inferno Brimstone</ObjectId>
 			<Damage>58</Damage>
 			<Speed>140</Speed>
 			<LifetimeMS>400</LifetimeMS>
 		</Projectile>
 		<Projectile id="11">
-			<ObjectId>Red Fire</ObjectId>
+			<ObjectId>Inferno Brimstone</ObjectId>
 			<Damage>58</Damage>
 			<Speed>120</Speed>
 			<LifetimeMS>400</LifetimeMS>
 		</Projectile>
 		<Projectile id="12">
-			<ObjectId>Red Fire</ObjectId>
+			<ObjectId>Inferno Brimstone</ObjectId>
 			<Damage>58</Damage>
 			<Speed>100</Speed>
 			<LifetimeMS>400</LifetimeMS>
 		</Projectile>
 		<Projectile id="13">
-			<ObjectId>Red Fire</ObjectId>
+			<ObjectId>Inferno Brimstone</ObjectId>
 			<Damage>58</Damage>
 			<Speed>80</Speed>
 			<LifetimeMS>500</LifetimeMS>
 		</Projectile>
 		<Projectile id="14">
-			<ObjectId>Red Fire</ObjectId>
+			<ObjectId>Inferno Brimstone</ObjectId>
 			<Damage>58</Damage>
 			<Speed>60</Speed>
 			<LifetimeMS>500</LifetimeMS>
@@ -336,10 +312,9 @@
 	<Object type="0x598C" id="Cinder Cleric">
 		<Class>Character</Class>
 		<Enemy />
-		<AnimatedTexture>
-			<File>hashCellarChars16x16</File>
-			<Index>2</Index>
-		</AnimatedTexture>
+		<Detail>1.786</Detail>
+		<Restless/>
+		<AnimatedTexture><File>oryxWorldsChars48x48</File><Index>0x0b</Index></AnimatedTexture>
 		<HitSound>monster/hobbits_hit</HitSound>
 		<DeathSound>monster/hobbits_death</DeathSound>
 		<MaxHitPoints>12000</MaxHitPoints>
@@ -401,10 +376,9 @@
 	<Object type="0x598D" id="Doom Cardinal">
 		<Class>Character</Class>
 		<Enemy />
-		<AnimatedTexture>
-			<File>hashCellarChars16x16</File>
-			<Index>3</Index>
-		</AnimatedTexture>
+		<Detail>1.786</Detail>
+		<Restless/>
+		<AnimatedTexture><File>oryxWorldsChars48x48</File><Index>0x0c</Index></AnimatedTexture>
 		<HitSound>monster/hobbits_hit</HitSound>
 		<DeathSound>monster/hobbits_death</DeathSound>
 		<MaxHitPoints>10500</MaxHitPoints>
@@ -426,7 +400,7 @@
 			<ConditionEffect duration="0.4">Paralyzed</ConditionEffect>
 		</Projectile>
 		<Projectile id="10">
-			<ObjectId>Blue Shuriken</ObjectId>
+			<ObjectId>Inferno Shuriken</ObjectId>
 			<Damage>117</Damage>
 			<Speed>70</Speed>
 			<LifetimeMS>4000</LifetimeMS>
@@ -440,9 +414,9 @@
 		<Defense>1000</Defense>
 		<Enemy />
 		<StasisImmune />
+		<Detail>2</Detail>
 		<Texture>
-			<File>hashCellar8x8</File>
-			<Index>0x3d</Index>
+			<File>oryxWorlds16x16</File><Index>0x277</Index>
 		</Texture>
 		<Projectile id="0">
 			<ObjectId>Infernal Flame</ObjectId>
@@ -473,9 +447,9 @@
 		<Defense>1000</Defense>
 		<Enemy />
 		<StasisImmune />
+		<Detail>2</Detail>
 		<Texture>
-			<File>hashCellar8x8</File>
-			<Index>0x3d</Index>
+			<File>oryxWorlds16x16</File><Index>0x277</Index>
 		</Texture>
 		<Projectile id="0">
 			<ObjectId>Infernal Flame</ObjectId>
@@ -491,45 +465,29 @@
 	</Object>
 	<Object type="0x5990" id="Infernal Flame">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>hashCellar8x8</File>
-			<Index>0x3e</Index>
-		</Texture>
-		<AngleCorrection>1</AngleCorrection>
+		<Texture><File>oryxWorlds16x16</File><Index>0x278</Index></Texture><Animation prob="1.0"><Frame time="0.09"><Texture><File>oryxWorlds16x16</File><Index>0x278</Index></Texture></Frame><Frame time="0.09"><Texture><File>oryxWorlds16x16</File><Index>0x279</Index></Texture></Frame><Frame time="0.09"><Texture><File>oryxWorlds16x16</File><Index>0x27a</Index></Texture></Frame></Animation><Glow size="0.9" strength="0.16">0xEB6D1F</Glow>		<AngleCorrection>1</AngleCorrection>
 	</Object>
 	<Object type="0x5991" id="Hellfire Bolt">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>hashCellar8x8</File>
-			<Index>0x3f</Index>
-		</Texture>
-		<AngleCorrection>1</AngleCorrection>
+		<Texture><File>oryxWorlds16x16</File><Index>0x27b</Index></Texture><Glow size="0.9" strength="0.16">0xEB5419</Glow>		<AngleCorrection>1</AngleCorrection>
 	</Object>
 	<Object type="0x5992" id="Hellfire Star">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>hashCellar8x8</File>
-			<Index>0x40</Index>
-		</Texture>
-		<Rotation>100</Rotation>
+		<Texture><File>oryxWorlds16x16</File><Index>0x27c</Index></Texture><Glow size="0.9" strength="0.16">0xEB601A</Glow>		<Rotation>100</Rotation>
 	</Object>
 	<Object type="0x5998" id="Infernal Minion of Oryx">
 		<Class>Character</Class>
 		<MaxHitPoints>8000</MaxHitPoints>
 		<Defense>20</Defense>
 		<Enemy />
-		<AnimatedTexture>
-			<File>hashCellarCharsDown16x16</File>
-			<Index>0</Index>
-		</AnimatedTexture>
+		<Detail>1.786</Detail>
+		<Restless/>
+		<AnimatedTexture><File>oryxWorldsCharsDown48x48</File><Index>0x00</Index></AnimatedTexture>
 		<AltTexture id="1">
-			<AnimatedTexture>
-				<File>hashCellarChars16x16</File>
-				<Index>4</Index>
-			</AnimatedTexture>
+			<AnimatedTexture><File>oryxWorldsChars48x48</File><Index>0x0d</Index></AnimatedTexture>
 		</AltTexture>
 		<Projectile id="0">
-			<ObjectId>Fire Bolt</ObjectId>
+			<ObjectId>Inferno Bolt</ObjectId>
 			<Speed>70</Speed>
 			<Damage>77</Damage>
 			<Size>80</Size>
@@ -550,15 +508,11 @@
 	<Object type="0x5999" id="Infernal Assassin of Oryx">
 		<Class>Character</Class>
 		<Enemy />
-		<AnimatedTexture>
-			<File>hashCellarChars16x16</File>
-			<Index>5</Index>
-		</AnimatedTexture>
+		<Detail>1.786</Detail>
+		<Restless/>
+		<AnimatedTexture><File>oryxWorldsChars48x48</File><Index>0x0e</Index></AnimatedTexture>
 		<AltTexture id="1">
-			<AnimatedTexture>
-				<File>hashCellarChars16x16</File>
-				<Index>6</Index>
-			</AnimatedTexture>
+			<AnimatedTexture><File>oryxWorldsChars48x48</File><Index>0x0f</Index></AnimatedTexture>
 		</AltTexture>
 		<MaxHitPoints>7000</MaxHitPoints>
 		<Defense>18</Defense>
@@ -566,20 +520,80 @@
 		<Size>100</Size>
 		<ShadowSize>100</ShadowSize>
 		<Projectile id="0">
-			<ObjectId>Assassin Swipe</ObjectId>
+			<ObjectId>Inferno Swipe</ObjectId>
 			<Speed>65</Speed>
 			<Damage>148</Damage>
 			<Size>100</Size>
 			<LifetimeMS>1200</LifetimeMS>
 		</Projectile>
 		<Projectile id="1">
-			<ObjectId>Assassin Slash</ObjectId>
+			<ObjectId>Inferno Slash</ObjectId>
 			<Damage>108</Damage>
 			<Speed>40</Speed>
 			<LifetimeMS>1200</LifetimeMS>
 			<Size>100</Size>
 		</Projectile>
 	</Object>
+	<Object type="0x599A" id="Inferno Bolt">
+		<Class>Projectile</Class>
+		<Texture><File>oryxWorlds16x16</File><Index>0x27d</Index></Texture><Glow size="0.9" strength="0.16">0xEB6724</Glow>		<AngleCorrection>1</AngleCorrection>
+	</Object>
+	<Object type="0x599B" id="Inferno Cinder Spinner">
+		<Class>Projectile</Class>
+		<Texture><File>oryxWorlds16x16</File><Index>0x27e</Index></Texture><Glow size="0.9" strength="0.16">0xEA742B</Glow>		<Rotation>150</Rotation>
+	</Object>
+	<Object type="0x599C" id="Inferno Ash Spinner">
+		<Class>Projectile</Class>
+		<Texture><File>oryxWorlds16x16</File><Index>0x27f</Index></Texture><Glow size="0.9" strength="0.16">0xEBBAA5</Glow>		<Rotation>150</Rotation>
+	</Object>
+	<Object type="0x599D" id="Inferno Shield">
+		<Class>Projectile</Class>
+		<Texture><File>oryxWorlds16x16</File><Index>0x280</Index></Texture><Glow size="0.9" strength="0.16">0xEBA08D</Glow>		<AngleCorrection>1</AngleCorrection>
+	</Object>
+	<Object type="0x599E" id="Inferno Ball">
+		<Class>Projectile</Class>
+		<Texture><File>oryxWorlds16x16</File><Index>0x281</Index></Texture><Glow size="0.9" strength="0.16">0xEB9A52</Glow>	</Object>
+	<Object type="0x599F" id="Inferno Ball Blast">
+		<Class>Projectile</Class>
+		<Texture><File>oryxWorlds16x16</File><Index>0x282</Index></Texture><Animation prob="1.0"><Frame time="0.09"><Texture><File>oryxWorlds16x16</File><Index>0x282</Index></Texture></Frame><Frame time="0.09"><Texture><File>oryxWorlds16x16</File><Index>0x283</Index></Texture></Frame><Frame time="0.09"><Texture><File>oryxWorlds16x16</File><Index>0x284</Index></Texture></Frame></Animation><Glow size="0.9" strength="0.16">0xEA8E47</Glow>		<AngleCorrection>1</AngleCorrection>
+	</Object>
+	<Object type="0x59A0" id="Inferno Bubble">
+		<Class>Projectile</Class>
+		<Texture><File>oryxWorlds16x16</File><Index>0x285</Index></Texture><Glow size="0.9" strength="0.16">0xEB7032</Glow>	</Object>
+	<Object type="0x59A1" id="Inferno Bullet">
+		<Class>Projectile</Class>
+		<Texture><File>oryxWorlds16x16</File><Index>0x286</Index></Texture><Glow size="0.9" strength="0.16">0xEB8342</Glow>	</Object>
+	<Object type="0x59A2" id="Inferno White Flame">
+		<Class>Projectile</Class>
+		<Texture><File>oryxWorlds16x16</File><Index>0x287</Index></Texture><Animation prob="1.0"><Frame time="0.09"><Texture><File>oryxWorlds16x16</File><Index>0x287</Index></Texture></Frame><Frame time="0.09"><Texture><File>oryxWorlds16x16</File><Index>0x288</Index></Texture></Frame><Frame time="0.09"><Texture><File>oryxWorlds16x16</File><Index>0x289</Index></Texture></Frame></Animation><Glow size="0.9" strength="0.16">0xEBAA94</Glow>		<AngleCorrection>1</AngleCorrection>
+	</Object>
+	<Object type="0x59A3" id="Inferno Stunner">
+		<Class>Projectile</Class>
+		<Texture><File>oryxWorlds16x16</File><Index>0x28a</Index></Texture><Glow size="0.9" strength="0.16">0xEB7133</Glow>		<Rotation>70</Rotation>
+	</Object>
+	<Object type="0x59A4" id="Inferno Superblast">
+		<Class>Projectile</Class>
+		<Texture><File>oryxWorlds32x32</File><Index>0xdf</Index></Texture><Animation prob="1.0"><Frame time="0.09"><Texture><File>oryxWorlds32x32</File><Index>0xdf</Index></Texture></Frame><Frame time="0.09"><Texture><File>oryxWorlds32x32</File><Index>0xe0</Index></Texture></Frame><Frame time="0.09"><Texture><File>oryxWorlds32x32</File><Index>0xe1</Index></Texture></Frame></Animation><Glow size="0.9" strength="0.16">0xEB9853</Glow>		<AngleCorrection>1</AngleCorrection>
+	</Object>
+	<Object type="0x59A5" id="Inferno Slash">
+		<Class>Projectile</Class>
+		<Texture><File>oryxWorlds16x16</File><Index>0x28b</Index></Texture><Glow size="0.9" strength="0.16">0xEB823B</Glow>		<AngleCorrection>1</AngleCorrection>
+	</Object>
+	<Object type="0x59A6" id="Inferno Swipe">
+		<Class>Projectile</Class>
+		<Texture><File>oryxWorlds16x16</File><Index>0x28c</Index></Texture><Glow size="0.9" strength="0.16">0xEB7632</Glow>		<AngleCorrection>1</AngleCorrection>
+	</Object>
+	<Object type="0x59A7" id="Inferno Brand">
+		<Class>Projectile</Class>
+		<Texture><File>oryxWorlds16x16</File><Index>0x28d</Index></Texture><Glow size="0.9" strength="0.16">0xEB8B2E</Glow>		<AngleCorrection>1</AngleCorrection>
+	</Object>
+	<Object type="0x59A8" id="Inferno Shuriken">
+		<Class>Projectile</Class>
+		<Texture><File>oryxWorlds16x16</File><Index>0x28e</Index></Texture><Glow size="0.9" strength="0.16">0xEB9231</Glow>		<Rotation>50</Rotation>
+	</Object>
+	<Object type="0x59A9" id="Inferno Brimstone">
+		<Class>Projectile</Class>
+		<Texture><File>oryxWorlds16x16</File><Index>0x28f</Index></Texture><Animation prob="1.0"><Frame time="0.09"><Texture><File>oryxWorlds16x16</File><Index>0x28f</Index></Texture></Frame><Frame time="0.09"><Texture><File>oryxWorlds16x16</File><Index>0x290</Index></Texture></Frame><Frame time="0.09"><Texture><File>oryxWorlds16x16</File><Index>0x291</Index></Texture></Frame></Animation><Glow size="0.9" strength="0.16">0xEB621A</Glow>	</Object>
 	<Object type="0x5994" id="Locked Oryx's Sanctuary Portal">
 		<Class>Portal</Class>
 		<LockedPortal />

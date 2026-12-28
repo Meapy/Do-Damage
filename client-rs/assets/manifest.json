@@ -1772,6 +1772,30 @@
    "h": 48
   },
   {
+   "name": "oryxWorlds16x16",
+   "file": "kabam/rotmg/assets/custom/images/OryxWorlds16x16.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "oryxWorlds32x32",
+   "file": "kabam/rotmg/assets/custom/images/OryxWorlds32x32.png",
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "oryxWorlds48x48",
+   "file": "kabam/rotmg/assets/custom/images/OryxWorlds48x48.png",
+   "w": 48,
+   "h": 48
+  },
+  {
+   "name": "oryxWorlds64x64",
+   "file": "kabam/rotmg/assets/custom/images/OryxWorlds64x64.png",
+   "w": 64,
+   "h": 64
+  },
+  {
    "name": "elderTiles16x16",
    "file": "kabam/rotmg/assets/custom/images/ElderTiles16x16.png",
    "w": 16,
@@ -3882,6 +3906,46 @@
    "sheet_w": 336,
    "sheet_h": 48,
    "dir": "right"
+  },
+  {
+   "name": "oryxWorldsChars48x48",
+   "file": "kabam/rotmg/assets/custom/images/OryxWorldsChars48x48.png",
+   "mask": null,
+   "w": 48,
+   "h": 48,
+   "sheet_w": 336,
+   "sheet_h": 48,
+   "dir": "right"
+  },
+  {
+   "name": "oryxWorldsCharsDown48x48",
+   "file": "kabam/rotmg/assets/custom/images/OryxWorldsCharsDown48x48.png",
+   "mask": null,
+   "w": 48,
+   "h": 48,
+   "sheet_w": 336,
+   "sheet_h": 48,
+   "dir": "down"
+  },
+  {
+   "name": "oryxWorldsGod64x64",
+   "file": "kabam/rotmg/assets/custom/images/OryxWorldsGod64x64.png",
+   "mask": null,
+   "w": 64,
+   "h": 64,
+   "sheet_w": 448,
+   "sheet_h": 64,
+   "dir": "right"
+  },
+  {
+   "name": "oryxWorldsGodsDown80x80",
+   "file": "kabam/rotmg/assets/custom/images/OryxWorldsGodsDown80x80.png",
+   "mask": null,
+   "w": 80,
+   "h": 80,
+   "sheet_w": 560,
+   "sheet_h": 80,
+   "dir": "down"
   },
   {
    "name": "elderMonsters48x48",

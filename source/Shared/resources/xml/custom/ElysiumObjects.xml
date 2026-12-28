@@ -3,10 +3,7 @@
 	<Object type="0x5400" id="O5 Wall 1">
 		<Class>GameObject</Class>
 		<Model>Candy Col Whole</Model>
-		<Texture>
-			<File>elysium16x16</File>
-			<Index>0x00</Index>
-		</Texture>
+		<Texture><File>oryxWorlds32x32</File><Index>0xe2</Index></Texture><ModelTexture><File>oryxWorlds32x32</File><Index>0xe2</Index></ModelTexture><ModelTexture><File>oryxWorlds32x32</File><Index>0xe3</Index></ModelTexture><ModelTexture><File>oryxWorlds32x32</File><Index>0xe4</Index></ModelTexture><ModelTexture><File>oryxWorlds32x32</File><Index>0xe5</Index></ModelTexture><ModelTexture><File>oryxWorlds32x32</File><Index>0xe6</Index></ModelTexture><ModelTexture><File>oryxWorlds32x32</File><Index>0xe7</Index></ModelTexture>
 		<Static />
 		<OccupySquare />
 		<FullOccupy />
@@ -15,10 +12,7 @@
 	<Object type="0x5401" id="O5 Wall Arch 1">
 		<Class>GameObject</Class>
 		<Model>Candy Col Whole</Model>
-		<Texture>
-			<File>elysium16x16</File>
-			<Index>0x01</Index>
-		</Texture>
+		<Texture><File>oryxWorlds32x32</File><Index>0xe8</Index></Texture><ModelTexture><File>oryxWorlds32x32</File><Index>0xe8</Index></ModelTexture><ModelTexture><File>oryxWorlds32x32</File><Index>0xe9</Index></ModelTexture>
 		<Static />
 		<OccupySquare />
 		<FullOccupy />
@@ -27,10 +21,7 @@
 	<Object type="0x5402" id="O5 Wall Arch 2">
 		<Class>GameObject</Class>
 		<Model>Candy Col Whole</Model>
-		<Texture>
-			<File>elysium16x16</File>
-			<Index>0x02</Index>
-		</Texture>
+		<Texture><File>oryxWorlds32x32</File><Index>0xea</Index></Texture><ModelTexture><File>oryxWorlds32x32</File><Index>0xea</Index></ModelTexture><ModelTexture><File>oryxWorlds32x32</File><Index>0xeb</Index></ModelTexture>
 		<Static />
 		<OccupySquare />
 		<FullOccupy />
@@ -39,10 +30,7 @@
 	<Object type="0x5403" id="O5 Wall Column 1">
 		<Class>GameObject</Class>
 		<Model>Candy Col Whole</Model>
-		<Texture>
-			<File>elysium16x16</File>
-			<Index>0x03</Index>
-		</Texture>
+		<Texture><File>oryxWorlds32x32</File><Index>0xec</Index></Texture>
 		<Static />
 		<OccupySquare />
 		<FullOccupy />
@@ -51,10 +39,7 @@
 	<Object type="0x5436" id="O5 Wall Eye">
 		<Class>GameObject</Class>
 		<Model>Candy Col Whole</Model>
-		<Texture>
-			<File>elysium16x16</File>
-			<Index>0x04</Index>
-		</Texture>
+		<Texture><File>oryxWorlds32x32</File><Index>0xed</Index></Texture>
 		<Static />
 		<OccupySquare />
 		<FullOccupy />
@@ -63,10 +48,15 @@
 	<Object type="0x5404" id="Ascended Noble">
 		<Class>Character</Class>
 		<Enemy />
-		<AnimatedTexture>
-			<File>elysiumChars16x16</File>
-			<Index>0</Index>
-		</AnimatedTexture>
+		<Detail>1.786</Detail>
+		<Restless/>
+		<AnimatedTexture><File>oryxWorldsChars48x48</File><Index>0x10</Index></AnimatedTexture>
+		<AltTexture id="1">
+			<Texture>
+				<File>invisible</File>
+				<Index>0</Index>
+			</Texture>
+		</AltTexture>
 		<HitSound>monster/lizard_god_hit</HitSound>
 		<DeathSound>monster/lizard_god_death</DeathSound>
 		<Size>100</Size>
@@ -75,12 +65,6 @@
 		<Exp>2500</Exp>
 		<StasisImmune />
 		<StunImmune />
-		<AltTexture id="1">
-			<Texture>
-				<File>invisible</File>
-				<Index>0</Index>
-			</Texture>
-		</AltTexture>
 		<Projectile id="0">
 			<ObjectId>Sunfire Missile</ObjectId>
 			<Damage>210</Damage>
@@ -104,10 +88,15 @@
 	<Object type="0x5405" id="Ascended Aristocrat">
 		<Class>Character</Class>
 		<Enemy />
-		<AnimatedTexture>
-			<File>elysiumChars16x16</File>
-			<Index>1</Index>
-		</AnimatedTexture>
+		<Detail>1.786</Detail>
+		<Restless/>
+		<AnimatedTexture><File>oryxWorldsChars48x48</File><Index>0x11</Index></AnimatedTexture>
+		<AltTexture id="1">
+			<Texture>
+				<File>invisible</File>
+				<Index>0</Index>
+			</Texture>
+		</AltTexture>
 		<HitSound>monster/lizard_god_hit</HitSound>
 		<DeathSound>monster/lizard_god_death</DeathSound>
 		<Size>100</Size>
@@ -116,12 +105,6 @@
 		<Exp>2500</Exp>
 		<StasisImmune />
 		<ParalyzeImmune />
-		<AltTexture id="1">
-			<Texture>
-				<File>invisible</File>
-				<Index>0</Index>
-			</Texture>
-		</AltTexture>
 		<Projectile id="0">
 			<ObjectId>Azure Lance</ObjectId>
 			<Damage>120</Damage>
@@ -146,10 +129,9 @@
 	<Object type="0x5406" id="Ascended Sergeant">
 		<Class>Character</Class>
 		<Enemy />
-		<AnimatedTexture>
-			<File>elysiumChars16x16</File>
-			<Index>2</Index>
-		</AnimatedTexture>
+		<Detail>1.786</Detail>
+		<Restless/>
+		<AnimatedTexture><File>oryxWorldsChars48x48</File><Index>0x12</Index></AnimatedTexture>
 		<HitSound>monster/minion_of_oryx_hit</HitSound>
 		<DeathSound>monster/minion_of_oryx_death</DeathSound>
 		<MaxHitPoints>17000</MaxHitPoints>
@@ -196,10 +178,9 @@
 	<Object type="0x5407" id="Ascended Officer">
 		<Class>Character</Class>
 		<Enemy />
-		<AnimatedTexture>
-			<File>elysiumChars16x16</File>
-			<Index>3</Index>
-		</AnimatedTexture>
+		<Detail>1.786</Detail>
+		<Restless/>
+		<AnimatedTexture><File>oryxWorldsChars48x48</File><Index>0x13</Index></AnimatedTexture>
 		<HitSound>monster/minion_of_oryx_hit</HitSound>
 		<DeathSound>monster/minion_of_oryx_death</DeathSound>
 		<MaxHitPoints>17000</MaxHitPoints>
@@ -238,10 +219,9 @@
 	<Object type="0x5408" id="Ascended Major">
 		<Class>Character</Class>
 		<Enemy />
-		<AnimatedTexture>
-			<File>elysiumChars16x16</File>
-			<Index>4</Index>
-		</AnimatedTexture>
+		<Detail>1.786</Detail>
+		<Restless/>
+		<AnimatedTexture><File>oryxWorldsChars48x48</File><Index>0x14</Index></AnimatedTexture>
 		<HitSound>monster/minion_of_oryx_hit</HitSound>
 		<DeathSound>monster/minion_of_oryx_death</DeathSound>
 		<MaxHitPoints>17000</MaxHitPoints>
@@ -281,10 +261,9 @@
 	<Object type="0x5409" id="Ascended Deacon">
 		<Class>Character</Class>
 		<Enemy />
-		<AnimatedTexture>
-			<File>elysiumChars16x16</File>
-			<Index>5</Index>
-		</AnimatedTexture>
+		<Detail>1.786</Detail>
+		<Restless/>
+		<AnimatedTexture><File>oryxWorldsChars48x48</File><Index>0x15</Index></AnimatedTexture>
 		<HitSound>monster/hobbits_hit</HitSound>
 		<DeathSound>monster/hobbits_death</DeathSound>
 		<MaxHitPoints>17000</MaxHitPoints>
@@ -315,10 +294,9 @@
 	<Object type="0x540A" id="Ascended Cleric">
 		<Class>Character</Class>
 		<Enemy />
-		<AnimatedTexture>
-			<File>elysiumChars16x16</File>
-			<Index>6</Index>
-		</AnimatedTexture>
+		<Detail>1.786</Detail>
+		<Restless/>
+		<AnimatedTexture><File>oryxWorldsChars48x48</File><Index>0x16</Index></AnimatedTexture>
 		<HitSound>monster/hobbits_hit</HitSound>
 		<DeathSound>monster/hobbits_death</DeathSound>
 		<MaxHitPoints>17000</MaxHitPoints>
@@ -371,10 +349,9 @@
 	<Object type="0x540B" id="Ascended Cardinal">
 		<Class>Character</Class>
 		<Enemy />
-		<AnimatedTexture>
-			<File>elysiumChars16x16</File>
-			<Index>7</Index>
-		</AnimatedTexture>
+		<Detail>1.786</Detail>
+		<Restless/>
+		<AnimatedTexture><File>oryxWorldsChars48x48</File><Index>0x17</Index></AnimatedTexture>
 		<HitSound>monster/hobbits_hit</HitSound>
 		<DeathSound>monster/hobbits_death</DeathSound>
 		<MaxHitPoints>17000</MaxHitPoints>
@@ -405,14 +382,13 @@
 	<Object type="0x540E" id="Ascended Warden">
 		<Enemy />
 		<Class>Character</Class>
+		<Detail>1.786</Detail>
 		<Texture>
-			<File>elysium16x16</File>
-			<Index>0x05</Index>
+			<File>oryxWorlds48x48</File><Index>0x04</Index>
 		</Texture>
 		<AltTexture id="1">
 			<Texture>
-				<File>elysium16x16</File>
-				<Index>0x06</Index>
+				<File>oryxWorlds48x48</File><Index>0x05</Index>
 			</Texture>
 		</AltTexture>
 		<HitSound>monster/minion_of_oryx_hit</HitSound>
@@ -442,168 +418,105 @@
 	</Object>
 	<Object type="0x540F" id="Sunfire Missile">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>elysium8x8</File>
-			<Index>0x4e</Index>
-		</Texture>
+		<Texture><File>oryxWorlds16x16</File><Index>0x633</Index></Texture><Glow size="0.9" strength="0.16">0xEBA525</Glow>
 		<AngleCorrection>1</AngleCorrection>
 	</Object>
 	<Object type="0x5410" id="Azure Lance">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>elysium8x8</File>
-			<Index>0x4f</Index>
-		</Texture>
+		<Texture><File>oryxWorlds16x16</File><Index>0x634</Index></Texture><Glow size="0.9" strength="0.16">0x8385EB</Glow>
 		<AngleCorrection>1</AngleCorrection>
 	</Object>
 	<Object type="0x5411" id="Halo Wheel">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>elysium8x8</File>
-			<Index>0x50</Index>
-		</Texture>
+		<Texture><File>oryxWorlds16x16</File><Index>0x635</Index></Texture><Glow size="0.9" strength="0.16">0x8D42EB</Glow>
 	</Object>
 	<Object type="0x5412" id="Gilded Stake">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>elysium8x8</File>
-			<Index>0x51</Index>
-		</Texture>
+		<Texture><File>oryxWorlds16x16</File><Index>0x636</Index></Texture><Glow size="0.9" strength="0.16">0xEBAC2D</Glow>
 		<AngleCorrection>1</AngleCorrection>
 	</Object>
 	<Object type="0x5413" id="Seraph Shockwave">
 		<Class>Projectile</Class>
 		<AngleCorrection>1</AngleCorrection>
-		<Texture>
-			<File>elysium16x16</File>
-			<Index>0x07</Index>
-		</Texture>
+		<Texture><File>oryxWorlds32x32</File><Index>0xee</Index></Texture><Glow size="0.9" strength="0.16">0x5896EA</Glow>
 	</Object>
 	<Object type="0x5414" id="Radiant Beam">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>elysium8x8</File>
-			<Index>0x52</Index>
-		</Texture>
+		<Texture><File>oryxWorlds16x16</File><Index>0x637</Index></Texture><Glow size="0.9" strength="0.16">0x3482EB</Glow>
 		<AngleCorrection>1</AngleCorrection>
 	</Object>
 	<Object type="0x5415" id="Radiant Stake">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>elysium8x8</File>
-			<Index>0x53</Index>
-		</Texture>
+		<Texture><File>oryxWorlds16x16</File><Index>0x638</Index></Texture><Glow size="0.9" strength="0.16">0x8A90EB</Glow>
 		<AngleCorrection>1</AngleCorrection>
 	</Object>
 	<Object type="0x5416" id="Holy Orb">
 		<Class>Projectile</Class>
 		<Rotation>135</Rotation>
-		<Texture>
-			<File>elysium8x8</File>
-			<Index>0x54</Index>
-		</Texture>
+		<Texture><File>oryxWorlds16x16</File><Index>0x639</Index></Texture><Glow size="0.9" strength="0.16">0x8A8FEB</Glow>
 	</Object>
 	<Object type="0x5417" id="Divine Spike">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>elysium16x16</File>
-			<Index>0x08</Index>
-		</Texture>
+		<Texture><File>oryxWorlds32x32</File><Index>0xef</Index></Texture><Animation prob="1.0"><Frame time="0.09"><Texture><File>oryxWorlds32x32</File><Index>0xef</Index></Texture></Frame><Frame time="0.09"><Texture><File>oryxWorlds32x32</File><Index>0xf0</Index></Texture></Frame><Frame time="0.09"><Texture><File>oryxWorlds32x32</File><Index>0xf1</Index></Texture></Frame></Animation><Glow size="0.9" strength="0.16">0xEAAB31</Glow>
 	</Object>
 	<Object type="0x5418" id="Holy Wave">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>elysium8x8</File>
-			<Index>0x55</Index>
-		</Texture>
+		<Texture><File>oryxWorlds16x16</File><Index>0x63a</Index></Texture><Glow size="0.9" strength="0.16">0x398CEB</Glow>
 	</Object>
 	<Object type="0x5419" id="Celestial Bolt">
 		<Class>Projectile</Class>
 		<AngleCorrection>1</AngleCorrection>
-		<Texture>
-			<File>elysium16x16</File>
-			<Index>0x09</Index>
-		</Texture>
+		<Texture><File>oryxWorlds32x32</File><Index>0xf2</Index></Texture><Glow size="0.9" strength="0.16">0x9B56EB</Glow>
 	</Object>
 	<Object type="0x541A" id="Sun Shockwave">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>elysium8x8</File>
-			<Index>0x56</Index>
-		</Texture>
+		<Texture><File>oryxWorlds16x16</File><Index>0x63b</Index></Texture><Glow size="0.9" strength="0.16">0xEBBB56</Glow>
 		<AngleCorrection>1</AngleCorrection>
 	</Object>
 	<Object type="0x541B" id="Divine Spear">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>elysium8x8</File>
-			<Index>0x57</Index>
-		</Texture>
+		<Texture><File>oryxWorlds16x16</File><Index>0x63c</Index></Texture><Glow size="0.9" strength="0.16">0xEB9E20</Glow>
 		<AngleCorrection>1</AngleCorrection>
 	</Object>
 	<Object type="0x5422" id="Stilling Mote">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>elysium8x8</File>
-			<Index>0x58</Index>
-		</Texture>
+		<Texture><File>oryxWorlds16x16</File><Index>0x63d</Index></Texture><Glow size="0.9" strength="0.16">0x3486EB</Glow>
 		<Rotation>100</Rotation>
 	</Object>
 	<Object type="0x5423" id="Wounding Mote">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>elysium8x8</File>
-			<Index>0x59</Index>
-		</Texture>
+		<Texture><File>oryxWorlds16x16</File><Index>0x63e</Index></Texture><Glow size="0.9" strength="0.16">0xEBA626</Glow>
 		<Rotation>100</Rotation>
 	</Object>
 	<Object type="0x5424" id="Swift Mote">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>elysium8x8</File>
-			<Index>0x5a</Index>
-		</Texture>
+		<Texture><File>oryxWorlds16x16</File><Index>0x63f</Index></Texture><Glow size="0.9" strength="0.16">0x878CEB</Glow>
 		<Rotation>100</Rotation>
 	</Object>
 	<Object type="0x5425" id="Blighting Mote">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>elysium8x8</File>
-			<Index>0x5b</Index>
-		</Texture>
+		<Texture><File>oryxWorlds16x16</File><Index>0x640</Index></Texture><Glow size="0.9" strength="0.16">0x934AEA</Glow>
 		<Rotation>100</Rotation>
 	</Object>
 	<Object type="0x5426" id="Bleeding Ray">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>elysium8x8</File>
-			<Index>0x5c</Index>
-		</Texture>
+		<Texture><File>oryxWorlds16x16</File><Index>0x641</Index></Texture><Glow size="0.9" strength="0.16">0xEBA62D</Glow>
 		<AngleCorrection>1</AngleCorrection>
 	</Object>
 	<Object type="0x5427" id="Blighting Ray">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>elysium8x8</File>
-			<Index>0x5d</Index>
-		</Texture>
+		<Texture><File>oryxWorlds16x16</File><Index>0x642</Index></Texture><Glow size="0.9" strength="0.16">0x914AEB</Glow>
 		<AngleCorrection>1</AngleCorrection>
 	</Object>
 	<Object type="0x5428" id="Breaking Ray">
 		<Class>Projectile</Class>
-		<Texture>
-			<File>elysium8x8</File>
-			<Index>0x5e</Index>
-		</Texture>
+		<Texture><File>oryxWorlds16x16</File><Index>0x643</Index></Texture><Glow size="0.9" strength="0.16">0x3681EB</Glow>
 		<AngleCorrection>1</AngleCorrection>
 	</Object>
 	<Object type="0x541D" id="O5 Holy Gate">
 		<Class>GameObject</Class>
 		<Model>Candy Col Whole</Model>
-		<Texture>
-			<File>elysium16x16</File>
-			<Index>0x0a</Index>
-		</Texture>
+		<Texture><File>oryxWorlds32x32</File><Index>0xf3</Index></Texture>
 		<Static />
 		<OccupySquare />
 		<FullOccupy />
@@ -620,33 +533,29 @@
 	</Object>
 	<Object type="0x541F" id="O5C Torch Wall Flame">
 		<Class>GameObject</Class>
+		<Detail>2</Detail>
 		<Texture>
-			<File>elysium8x8</File>
-			<Index>0x60</Index>
+			<File>oryxWorlds16x16</File><Index>0x644</Index>
 		</Texture>
 		<Animation sync="true" prob="1" period="0.6">
 			<Frame time="0.15">
 				<Texture>
-					<File>elysium8x8</File>
-					<Index>0x60</Index>
+					<File>oryxWorlds16x16</File><Index>0x644</Index>
 				</Texture>
 			</Frame>
 			<Frame time="0.15">
 				<Texture>
-					<File>elysium8x8</File>
-					<Index>0x61</Index>
+					<File>oryxWorlds16x16</File><Index>0x645</Index>
 				</Texture>
 			</Frame>
 			<Frame time="0.15">
 				<Texture>
-					<File>elysium8x8</File>
-					<Index>0x62</Index>
+					<File>oryxWorlds16x16</File><Index>0x646</Index>
 				</Texture>
 			</Frame>
 			<Frame time="0.15">
 				<Texture>
-					<File>elysium8x8</File>
-					<Index>0x63</Index>
+					<File>oryxWorlds16x16</File><Index>0x647</Index>
 				</Texture>
 			</Frame>
 		</Animation>
@@ -656,33 +565,29 @@
 	</Object>
 	<Object type="0x5420" id="O5C Violet Flame">
 		<Class>GameObject</Class>
+		<Detail>2</Detail>
 		<Texture>
-			<File>elysium8x8</File>
-			<Index>0x64</Index>
+			<File>oryxWorlds16x16</File><Index>0x648</Index>
 		</Texture>
 		<Animation sync="true" prob="1" period="0.6">
 			<Frame time="0.15">
 				<Texture>
-					<File>elysium8x8</File>
-					<Index>0x64</Index>
+					<File>oryxWorlds16x16</File><Index>0x648</Index>
 				</Texture>
 			</Frame>
 			<Frame time="0.15">
 				<Texture>
-					<File>elysium8x8</File>
-					<Index>0x65</Index>
+					<File>oryxWorlds16x16</File><Index>0x649</Index>
 				</Texture>
 			</Frame>
 			<Frame time="0.15">
 				<Texture>
-					<File>elysium8x8</File>
-					<Index>0x66</Index>
+					<File>oryxWorlds16x16</File><Index>0x64a</Index>
 				</Texture>
 			</Frame>
 			<Frame time="0.15">
 				<Texture>
-					<File>elysium8x8</File>
-					<Index>0x67</Index>
+					<File>oryxWorlds16x16</File><Index>0x64b</Index>
 				</Texture>
 			</Frame>
 		</Animation>
@@ -742,39 +647,23 @@
 		<ShowName />
 		<Enemy />
 		<Class>Character</Class>
-		<AnimatedTexture>
-			<File>elysiumOryx16x16</File>
-			<Index>0</Index>
-		</AnimatedTexture>
+		<Detail>3.571</Detail>
+		<Restless/>
+		<AnimatedTexture><File>oryxWorldsGodsDown80x80</File><Index>0x01</Index></AnimatedTexture>
 		<AltTexture id="1">
-			<AnimatedTexture>
-				<File>elysiumOryx16x16</File>
-				<Index>1</Index>
-			</AnimatedTexture>
+			<AnimatedTexture><File>oryxWorldsGodsDown80x80</File><Index>0x02</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="2">
-			<AnimatedTexture>
-				<File>hashCellarOryx16x16</File>
-				<Index>0</Index>
-			</AnimatedTexture>
+			<AnimatedTexture><File>oryxWorldsGodsDown80x80</File><Index>0x00</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="3">
-			<AnimatedTexture>
-				<File>oryxSanctuaryChars32x32</File>
-				<Index>0</Index>
-			</AnimatedTexture>
+			<AnimatedTexture><File>oryxWorldsGod64x64</File><Index>0x00</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="4">
-			<Texture>
-				<File>lofiChar16x16</File>
-				<Index>0x54</Index>
-			</Texture>
+			<AnimatedTexture><File>oryxWorldsGodsDown80x80</File><Index>0x03</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="5">
-			<AnimatedTexture>
-				<File>chars16x16dEncounters2</File>
-				<Index>37</Index>
-			</AnimatedTexture>
+			<AnimatedTexture><File>oryxWorldsGodsDown80x80</File><Index>0x04</Index></AnimatedTexture>
 		</AltTexture>
 		<HitSound>monster/oryx_hit</HitSound>
 		<DeathSound>monster/oryx_death</DeathSound>
@@ -872,9 +761,9 @@
 	<Object type="0x542A" id="Stilling Star">
 		<Class>Character</Class>
 		<Enemy />
+		<Detail>3</Detail>
 		<Texture>
-			<File>elysium8x8</File>
-			<Index>0x68</Index>
+			<File>oryxWorlds32x32</File><Index>0xf4</Index>
 		</Texture>
 		<Size>150</Size>
 		<MaxHitPoints>10000</MaxHitPoints>
@@ -893,9 +782,9 @@
 	<Object type="0x542B" id="Wounding Star">
 		<Class>Character</Class>
 		<Enemy />
+		<Detail>3</Detail>
 		<Texture>
-			<File>elysium8x8</File>
-			<Index>0x69</Index>
+			<File>oryxWorlds32x32</File><Index>0xf5</Index>
 		</Texture>
 		<Size>150</Size>
 		<MaxHitPoints>10000</MaxHitPoints>
@@ -914,9 +803,9 @@
 	<Object type="0x542C" id="Swift Star">
 		<Class>Character</Class>
 		<Enemy />
+		<Detail>3</Detail>
 		<Texture>
-			<File>elysium8x8</File>
-			<Index>0x6a</Index>
+			<File>oryxWorlds32x32</File><Index>0xf6</Index>
 		</Texture>
 		<Size>150</Size>
 		<MaxHitPoints>10000</MaxHitPoints>
@@ -934,9 +823,9 @@
 	<Object type="0x542D" id="Blighting Star">
 		<Class>Character</Class>
 		<Enemy />
+		<Detail>3</Detail>
 		<Texture>
-			<File>elysium8x8</File>
-			<Index>0x6b</Index>
+			<File>oryxWorlds32x32</File><Index>0xf7</Index>
 		</Texture>
 		<Size>150</Size>
 		<MaxHitPoints>10000</MaxHitPoints>
@@ -955,9 +844,9 @@
 	<Object type="0x542E" id="Halo Orb">
 		<Class>Character</Class>
 		<Enemy />
+		<Detail>2.6</Detail>
 		<Texture>
-			<File>elysium8x8</File>
-			<Index>0x6c</Index>
+			<File>oryxWorlds32x32</File><Index>0xf8</Index>
 		</Texture>
 		<Size>110</Size>
 		<MaxHitPoints>10000</MaxHitPoints>
@@ -1010,9 +899,9 @@
 	</Object>
 	<Object type="0x5430" id="Elysian Cloud">
 		<Class>Character</Class>
+		<Detail>4</Detail>
 		<Texture>
-			<File>elysium16x16</File>
-			<Index>0x0b</Index>
+			<File>oryxWorlds64x64</File><Index>0x0b</Index>
 		</Texture>
 		<Size>230</Size>
 		<MaxHitPoints>1000</MaxHitPoints>
@@ -1020,9 +909,9 @@
 	</Object>
 	<Object type="0x5431" id="Elysian Cloudlet">
 		<Class>Character</Class>
+		<Detail>4</Detail>
 		<Texture>
-			<File>elysium16x16</File>
-			<Index>0x0b</Index>
+			<File>oryxWorlds64x64</File><Index>0x0b</Index>
 		</Texture>
 		<Size>150</Size>
 		<MaxHitPoints>1000</MaxHitPoints>
@@ -1030,9 +919,9 @@
 	</Object>
 	<Object type="0x5432" id="Divine Ichor">
 		<Class>Character</Class>
+		<Detail>2</Detail>
 		<Texture>
-			<File>elysium16x16</File>
-			<Index>0x0c</Index>
+			<File>oryxWorlds32x32</File><Index>0xf9</Index>
 		</Texture>
 		<Size>110</Size>
 		<MaxHitPoints>1000</MaxHitPoints>
@@ -1042,9 +931,9 @@
 	<Object type="0x5433" id="Ichor Sprite">
 		<Class>Character</Class>
 		<Enemy />
+		<Detail>2</Detail>
 		<Texture>
-			<File>elysium16x16</File>
-			<Index>0x0d</Index>
+			<File>oryxWorlds32x32</File><Index>0xfa</Index>
 		</Texture>
 		<Size>90</Size>
 		<MaxHitPoints>2500</MaxHitPoints>
@@ -1064,194 +953,100 @@
 		<Class>Character</Class>
 		<Enemy />
 		<Portrait>
-			<AnimatedTexture>
-				<File>lostHallsChars16x16</File>
-				<Index>5</Index>
-			</AnimatedTexture>
+			<AnimatedTexture><File>elderBosses48x48</File><Index>0x2c</Index></AnimatedTexture>
 		</Portrait>
-		<AnimatedTexture>
-			<File>lostHallsChars16x16</File>
-			<Index>5</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderBosses48x48</File><Index>0x2c</Index></AnimatedTexture>
+		<Detail>1.786</Detail>
+		<Restless/>
 		<AltTexture id="1">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x01</Index>
-			</Texture>
+			<Texture><File>elderStates48x48</File><Index>0x13</Index></Texture>
 		</AltTexture>
 		<AltTexture id="2">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x02</Index>
-			</Texture>
+			<Texture><File>elderStates48x48</File><Index>0x14</Index></Texture>
 		</AltTexture>
 		<AltTexture id="3">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x03</Index>
-			</Texture>
+			<Texture><File>elderStates48x48</File><Index>0x15</Index></Texture>
 		</AltTexture>
 		<AltTexture id="4">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x04</Index>
-			</Texture>
+			<Texture><File>elderStates48x48</File><Index>0x16</Index></Texture>
 		</AltTexture>
 		<AltTexture id="5">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x05</Index>
-			</Texture>
+			<Texture><File>elderStates48x48</File><Index>0x17</Index></Texture>
 		</AltTexture>
 		<AltTexture id="6">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x14</Index>
-			</Texture>
+			<Texture><File>elderStates48x48</File><Index>0x18</Index></Texture>
 		</AltTexture>
 		<AltTexture id="7">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x15</Index>
-			</Texture>
+			<Texture><File>elderStates48x48</File><Index>0x19</Index></Texture>
 		</AltTexture>
 		<AltTexture id="8">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x16</Index>
-			</Texture>
+			<Texture><File>elderStates48x48</File><Index>0x1a</Index></Texture>
 		</AltTexture>
 		<AltTexture id="9">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x17</Index>
-			</Texture>
+			<Texture><File>elderStates48x48</File><Index>0x1b</Index></Texture>
 		</AltTexture>
 		<AltTexture id="10">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x18</Index>
-			</Texture>
+			<Texture><File>elderStates48x48</File><Index>0x1c</Index></Texture>
 		</AltTexture>
 		<AltTexture id="11">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x19</Index>
-			</Texture>
+			<Texture><File>elderStates48x48</File><Index>0x1d</Index></Texture>
 		</AltTexture>
 		<AltTexture id="12">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x1a</Index>
-			</Texture>
+			<Texture><File>elderStates48x48</File><Index>0x1e</Index></Texture>
 		</AltTexture>
 		<AltTexture id="13">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x1b</Index>
-			</Texture>
+			<Texture><File>elderStates48x48</File><Index>0x1f</Index></Texture>
 		</AltTexture>
 		<AltTexture id="14">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x1c</Index>
-			</Texture>
+			<Texture><File>elderStates48x48</File><Index>0x20</Index></Texture>
 		</AltTexture>
 		<AltTexture id="15">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x1d</Index>
-			</Texture>
+			<Texture><File>elderStates48x48</File><Index>0x21</Index></Texture>
 		</AltTexture>
 		<AltTexture id="16">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x1e</Index>
-			</Texture>
+			<Texture><File>elderStates48x48</File><Index>0x22</Index></Texture>
 		</AltTexture>
 		<AltTexture id="17">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x1f</Index>
-			</Texture>
+			<Texture><File>elderStates48x48</File><Index>0x23</Index></Texture>
 		</AltTexture>
 		<AltTexture id="18">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x25</Index>
-			</Texture>
+			<Texture><File>elderStates48x48</File><Index>0x24</Index></Texture>
 		</AltTexture>
 		<AltTexture id="19">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x26</Index>
-			</Texture>
+			<Texture><File>elderStates48x48</File><Index>0x25</Index></Texture>
 		</AltTexture>
 		<AltTexture id="20">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x27</Index>
-			</Texture>
+			<Texture><File>elderStates48x48</File><Index>0x26</Index></Texture>
 		</AltTexture>
 		<AltTexture id="21">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x28</Index>
-			</Texture>
+			<Texture><File>elderStates48x48</File><Index>0x27</Index></Texture>
 		</AltTexture>
 		<AltTexture id="22">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x29</Index>
-			</Texture>
+			<Texture><File>elderStates48x48</File><Index>0x28</Index></Texture>
 		</AltTexture>
 		<AltTexture id="23">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x2a</Index>
-			</Texture>
+			<Texture><File>elderStates48x48</File><Index>0x29</Index></Texture>
 		</AltTexture>
 		<AltTexture id="24">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x2b</Index>
-			</Texture>
+			<Texture><File>elderStates48x48</File><Index>0x2a</Index></Texture>
 		</AltTexture>
 		<AltTexture id="25">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x2c</Index>
-			</Texture>
+			<Texture><File>elderStates48x48</File><Index>0x2b</Index></Texture>
 		</AltTexture>
 		<AltTexture id="26">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x2d</Index>
-			</Texture>
+			<Texture><File>elderStates48x48</File><Index>0x2c</Index></Texture>
 		</AltTexture>
 		<AltTexture id="27">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x2e</Index>
-			</Texture>
+			<Texture><File>elderStates48x48</File><Index>0x2d</Index></Texture>
 		</AltTexture>
 		<AltTexture id="28">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x2f</Index>
-			</Texture>
+			<Texture><File>elderStates48x48</File><Index>0x2e</Index></Texture>
 		</AltTexture>
 		<AltTexture id="29">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x30</Index>
-			</Texture>
+			<Texture><File>elderStates48x48</File><Index>0x2f</Index></Texture>
 		</AltTexture>
 		<AltTexture id="30">
-			<Texture>
-				<File>invisible</File>
-				<Index>0</Index>
-			</Texture>
+			<Texture><File>invisible</File><Index>0</Index></Texture>
 		</AltTexture>
 		<Size>200</Size>
 		<MaxHitPoints>60000</MaxHitPoints>
@@ -1266,7 +1061,7 @@
 		<DazedImmune />
 		<StasisImmune />
 		<Projectile id="0">
-			<ObjectId>Void Bullet</ObjectId>
+			<ObjectId>Elder Shot: Void Splinter</ObjectId>
 			<Damage>190</Damage>
 			<Speed>100</Speed>
 			<LifetimeMS>2500</LifetimeMS>
@@ -1275,7 +1070,7 @@
 			<ConditionEffect duration="2">Darkness</ConditionEffect>
 		</Projectile>
 		<Projectile id="1">
-			<ObjectId>Void Bullet</ObjectId>
+			<ObjectId>Elder Shot: Void Splinter</ObjectId>
 			<Damage>170</Damage>
 			<Speed>70</Speed>
 			<LifetimeMS>3000</LifetimeMS>
@@ -1285,7 +1080,7 @@
 			<MultiHit />
 		</Projectile>
 		<Projectile id="2">
-			<ObjectId>Void Wheel</ObjectId>
+			<ObjectId>Elder Shot: Void Wheelhead</ObjectId>
 			<Damage>200</Damage>
 			<Speed>80</Speed>
 			<LifetimeMS>2000</LifetimeMS>
@@ -1294,7 +1089,7 @@
 			<ConditionEffect duration="2">Unstable</ConditionEffect>
 		</Projectile>
 		<Projectile id="3">
-			<ObjectId>Void Shuriken</ObjectId>
+			<ObjectId>Elder Shot: Void Caltrop</ObjectId>
 			<Damage>240</Damage>
 			<Speed>100</Speed>
 			<LifetimeMS>1800</LifetimeMS>
@@ -1303,7 +1098,7 @@
 			<ConditionEffect duration="2">Quiet</ConditionEffect>
 		</Projectile>
 		<Projectile id="4">
-			<ObjectId>Void Shockwave</ObjectId>
+			<ObjectId>Elder Shot: Void Tremor</ObjectId>
 			<Damage>200</Damage>
 			<Speed>50</Speed>
 			<LifetimeMS>3500</LifetimeMS>
@@ -1314,13 +1109,63 @@
 	</Object>
 	<Object type="0x5435" id="Ascended Totem">
 		<Class>GameObject</Class>
+		<Detail>2</Detail>
 		<Texture>
-			<File>elysium32x32</File>
-			<Index>0x00</Index>
+			<File>oryxWorlds64x64</File><Index>0x0c</Index>
 		</Texture>
 		<Size>120</Size>
 		<ShadowSize>140</ShadowSize>
 		<Static />
 		<OccupySquare />
+	</Object>
+	<Object type="0x5437" id="Elysian Palm">
+		<Class>GameObject</Class>
+		<Detail>4</Detail>
+		<RandomTexture>
+			<Texture>
+				<File>oryxWorlds32x32</File><Index>0xfb</Index>
+			</Texture>
+			<Texture>
+				<File>oryxWorlds32x32</File><Index>0xfc</Index>
+			</Texture>
+			<Texture>
+				<File>oryxWorlds32x32</File><Index>0xfd</Index>
+			</Texture>
+		</RandomTexture>
+		<MinSize>140</MinSize>
+		<MaxSize>160</MaxSize>
+		<SizeStep>20</SizeStep>
+		<Static />
+		<OccupySquare />
+	</Object>
+	<Object type="0x5438" id="Elysian Pillar">
+		<Class>GameObject</Class>
+		<Size>120</Size>
+		<ShadowSize>120</ShadowSize>
+		<Static />
+		<OccupySquare />
+		<Detail>4</Detail>
+		<RandomTexture>
+			<Texture>
+				<File>oryxWorlds64x64</File><Index>0x0d</Index>
+			</Texture>
+			<Texture>
+				<File>oryxWorlds64x64</File><Index>0x0e</Index>
+			</Texture>
+			<Texture>
+				<File>oryxWorlds64x64</File><Index>0x0f</Index>
+			</Texture>
+			<Texture>
+				<File>oryxWorlds64x64</File><Index>0x10</Index>
+			</Texture>
+			<Texture>
+				<File>ancientRuinsObjects16x16</File>
+				<Index>0x08</Index>
+			</Texture>
+			<Texture>
+				<File>ancientRuinsObjects16x16</File>
+				<Index>0x09</Index>
+			</Texture>
+		</RandomTexture>
 	</Object>
 </Objects>
