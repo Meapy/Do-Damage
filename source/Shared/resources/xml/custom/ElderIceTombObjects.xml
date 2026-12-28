@@ -26,7 +26,6 @@
 				</Texture>
 			</Frame>
 		</Animation>
-		<Afterimage>1</Afterimage>
 		<Glow size="0.9" strength="0.2">0x5CB6FF</Glow>
 	</Object>
 	<Object type="0xCC41" id="Elder Frost Bolt">
@@ -55,7 +54,6 @@
 				</Texture>
 			</Frame>
 		</Animation>
-		<Afterimage>2</Afterimage>
 		<Glow size="0.9" strength="0.2">0x5CB6FF</Glow>
 	</Object>
 	<Object type="0xCC42" id="Elder Tomb Snowflake">
@@ -113,7 +111,6 @@
 				</Texture>
 			</Frame>
 		</Animation>
-		<Afterimage>3</Afterimage>
 		<Glow size="0.9" strength="0.2">0x5CB6FF</Glow>
 	</Object>
 	<Object type="0xCC44" id="Elder Frost Axe">
@@ -143,7 +140,6 @@
 			</Frame>
 		</Animation>
 		<Rotation>55</Rotation>
-		<Afterimage>2</Afterimage>
 		<Glow size="0.9" strength="0.2">0x5CB6FF</Glow>
 	</Object>
 	<Object type="0xCC45" id="Elder Aurora Ribbon">
@@ -172,7 +168,6 @@
 				</Texture>
 			</Frame>
 		</Animation>
-		<Afterimage>2</Afterimage>
 		<Glow size="0.9" strength="0.2">0x39FFB0</Glow>
 	</Object>
 	<Object type="0xCC46" id="Elder Violet Ribbon">
@@ -201,7 +196,6 @@
 				</Texture>
 			</Frame>
 		</Animation>
-		<Afterimage>2</Afterimage>
 		<Glow size="0.9" strength="0.2">0xAD71FF</Glow>
 	</Object>
 	<Object type="0xCC47" id="Elder Aurora Spark">
@@ -288,7 +282,6 @@
 				</Texture>
 			</Frame>
 		</Animation>
-		<Afterimage>2</Afterimage>
 		<Glow size="0.9" strength="0.2">0x5CB6FF</Glow>
 	</Object>
 	<Object type="0xCC4A" id="Elder Wraith Wisp">
@@ -317,7 +310,6 @@
 				</Texture>
 			</Frame>
 		</Animation>
-		<Afterimage>1</Afterimage>
 		<Glow size="0.9" strength="0.2">0xAD71FF</Glow>
 	</Object>
 	<Object type="0xCC4B" id="Elder Ice Boulder">
@@ -375,7 +367,6 @@
 				</Texture>
 			</Frame>
 		</Animation>
-		<Afterimage>1</Afterimage>
 		<Glow size="0.9" strength="0.2">0x8C7CFF</Glow>
 	</Object>
 	<Object type="0xCC4D" id="Elder Steel Shard">
@@ -404,7 +395,6 @@
 				</Texture>
 			</Frame>
 		</Animation>
-		<Afterimage>1</Afterimage>
 		<Glow size="0.9" strength="0.2">0x7C9CE0</Glow>
 	</Object>
 	<Object type="0xCC4E" id="Elder Ice Tomb Wall">
@@ -2078,7 +2068,6 @@
 				</Texture>
 			</Frame>
 		</Animation>
-		<Afterimage>1</Afterimage>
 		<Glow size="0.9" strength="0.18">0x4CFFC4</Glow>
 	</Object>
 	<Object type="0xCC83" id="Raised Tomb Snowflake">
@@ -2136,7 +2125,6 @@
 				</Texture>
 			</Frame>
 		</Animation>
-		<Afterimage>3</Afterimage>
 		<Glow size="0.9" strength="0.18">0x4CFFC4</Glow>
 	</Object>
 	<Object type="0xCC85" id="Raised Frost Axe">
@@ -2166,7 +2154,6 @@
 			</Frame>
 		</Animation>
 		<Rotation>55</Rotation>
-		<Afterimage>2</Afterimage>
 		<Glow size="0.9" strength="0.18">0x4CFFC4</Glow>
 	</Object>
 	<Object type="0xCC86" id="Raised Aurora Ribbon">
@@ -2195,7 +2182,6 @@
 				</Texture>
 			</Frame>
 		</Animation>
-		<Afterimage>2</Afterimage>
 		<Glow size="0.9" strength="0.18">0x4CFFC4</Glow>
 	</Object>
 	<Object type="0xCC87" id="Raised Violet Ribbon">
@@ -2224,7 +2210,6 @@
 				</Texture>
 			</Frame>
 		</Animation>
-		<Afterimage>2</Afterimage>
 		<Glow size="0.9" strength="0.18">0xAD71FF</Glow>
 	</Object>
 	<Object type="0xCC88" id="Raised Aurora Spark">
@@ -2311,7 +2296,6 @@
 				</Texture>
 			</Frame>
 		</Animation>
-		<Afterimage>2</Afterimage>
 		<Glow size="0.9" strength="0.18">0x4CFFC4</Glow>
 	</Object>
 	<Object type="0xCC8B" id="Raised Ice Boulder">
@@ -2369,7 +2353,6 @@
 				</Texture>
 			</Frame>
 		</Animation>
-		<Afterimage>1</Afterimage>
 		<Glow size="0.9" strength="0.18">0x4CFFC4</Glow>
 	</Object>
 	<Object type="0xCC8D" id="Raised Steel Shard">
@@ -2398,7 +2381,6 @@
 				</Texture>
 			</Frame>
 		</Animation>
-		<Afterimage>1</Afterimage>
 		<Glow size="0.9" strength="0.18">0x4CFFC4</Glow>
 	</Object>
 </Objects>

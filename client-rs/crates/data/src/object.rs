@@ -331,8 +331,6 @@ pub struct ObjectDesc {
     /// little off the ground (Ouroveth, the Crucible's serpent, and every length of him): for its
     /// looks up to this `AltTexture`; past it, it stands as others do.
     pub heading: Option<i32>,
-    /// `<Afterimage>`: a shot's look leaves this many copies of itself fading behind it in flight.
-    pub afterimages: i32,
     /// A shot's look, besides its picture.
     pub shot: ShotLook,
     pub dont_face_movement: bool,
@@ -533,7 +531,6 @@ impl ObjectDesc {
             restless: xml.has("Restless"),
             detail: xml.number("Detail", 1.0).max(0.1) as f32,
             heading: xml.child("Heading").map(|h| crate::xml::as3_int(&h.text)),
-            afterimages: xml.int("Afterimage", 0).clamp(0, 6),
             shot: ShotLook::of(xml),
             dont_face_movement: xml.has("DontFaceMovement"),
             min_size,

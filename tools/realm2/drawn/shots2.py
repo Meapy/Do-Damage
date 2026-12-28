@@ -1528,7 +1528,7 @@ def broken_chain(f):
 # ------------------------------------------------------------------------------------------------
 # the list
 
-# the ones that turn as they fly (ms a radian), and those with copies of themselves fading behind
+# the ones that turn as they fly (ms a radian)
 SPIN = {
     cube_star: 180, cube_orb: 200, hypercube: 160, pentagram: 160, blinding_eye: 260, ruin_stone: 150, warlord_flail: 90, pincer: 60,
     kelp_twist: 110, tide_orb: 140, ship_hook: 60, ships_wheel: 130, maelstrom: 130, sun_wheel: 160, shrine_sigil: 140, thrown_bone: 80,
@@ -1539,15 +1539,6 @@ SPIN = {
     ale_bottle: 80, wolf_fang: 90, false_star: 130, magistrates_seal: 160, dawn_spark: 150, prophets_star: 130, dusk_star: 160,
     trickster_star: 130, gear: 140, clock_face: 300, static_burst: 110, night_star: 170, raptor_quill: 185, ghost_feather: 185,
     ptero_feather: 120, parrot_feather: 120,
-}
-GHOSTS = {
-    1: (cube_bolt, lattice_bolt, prism_shard, blood_thorn, relic_shard, scarab_shot, bone_shard, marrow_spike, petal_dart, jade_shard,
-        bamboo_leaf, dragon_fang, gold_stinger, red_stinger, starlight_shard, thorn, toadstool_spear, sprout_spear, bat_shot, brood_spike,
-        rainbow_shard, dusk_bolt, serpent_bolt, forge_bolt, white_ray, red_ray, gold_ray, green_ray, violet_ray, reaper_scythe, pincer,
-        shuriken, sickle, gold_glaive, red_glaive, lightning_shot, chain_scythe),
-    2: (sentry_slash, cutlass_slash, royal_slash, bandit_slash, steel_slash, gold_slash, molten_slash, sabre_slash, spectral_arrow,
-        barbed_arrow, gilded_dart, moon_arrow, sun_spear, arcane_lance, thiefs_dagger, false_blade, trickster_dagger, blue_tracer,
-        musket_ball, comet_tail, raptor_claw, wolf_claw, tiger_claw, clock_hand),
 }
 # seconds a frame: .08 but for these
 SLOW = {.12: (hypercube, blinding_eye, ruin_stone, gargoyle_stone, moss_boulder, kaiju_rock, warlord_flail, stone_lotus, silencing_seal,
@@ -1567,6 +1558,6 @@ def _named():
     return out
 
 
-# an object's name -> (what draws a frame of it, seconds a frame, copies behind it, its spin or None)
-SHOTS = {name: (fn, next((t for t, fns in SLOW.items() if fn in fns), .08), next((n for n, fns in GHOSTS.items() if fn in fns), 0), SPIN.get(fn))
+# an object's name -> (what draws a frame of it, seconds a frame, its spin or None)
+SHOTS = {name: (fn, next((t for t, fns in SLOW.items() if fn in fns), .08), SPIN.get(fn))
          for name, fn in _named().items()}

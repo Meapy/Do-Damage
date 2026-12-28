@@ -191,7 +191,8 @@ python tools\testclient\iso_stack.py --slot 1 stop
   `/smite <radius> <damage>` to wear it down (`/nothing` lines pad `--say` out to wait). It closes
   after 11 lands, so test at most 10 a run.
 - No server is needed for the menu and sign-in screens (`--account http://127.0.0.1:1 --shot ...`)
-  or a death replay (`--account http://127.0.0.1:1 --replay <file>`).
+  or a death replay (`--account http://127.0.0.1:1 --replay <file>`; it starts once the game has loaded,
+  so a `--shot-after` under 20 may show its first frame).
 
 ### The bot
 

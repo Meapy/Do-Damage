@@ -465,8 +465,7 @@ def orbit(f, mat, back):
 # what each dungeon's shots are: stock shot -> (its new name, its painter[, its spin])
 
 
-# the forms that leave copies of themselves behind, and those too heavy to flicker
-GHOSTS = {slash: 2, dagger: 1, lance: 1, trident: 1, arrow: 1, lightning: 1, boomerang: 1, glaive: 1}
+# the forms too heavy to flicker
 HEAVY = (boulder, page, spinner, cloud, orbit, ring, shield)
 
 
@@ -474,7 +473,6 @@ def _(fn, *a, **kw):
     def draw(f):
         return fn(f, *a, **kw)
     draw.form, draw.args = fn.__name__, a
-    draw.ghosts = GHOSTS.get(fn, 0)
     draw.time = .12 if fn in HEAVY else .08
     return draw
 

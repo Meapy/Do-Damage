@@ -137,15 +137,15 @@ def echo_shard(f):
 
 
 def shots():
-    """name -> (frames, seconds a frame, copies drawn fading behind it)"""
+    """name -> (frames, seconds a frame)"""
     return {
-        "Dawn Crescent": ([dawn_crescent(f) for f in range(FRAMES)], .06, 3),
-        "Pathfinder": ([pathfinder(f) for f in range(FRAMES)], .06, 3),
-        "Climbing Star": ([climbing_star(f) for f in range(FRAMES)], .07, 0),
-        "Shadow Knife": ([shadow_knife(f) for f in range(FRAMES)], .06, 2),
-        "Sun Lance": ([sun_lance(f) for f in range(FRAMES)], .06, 4),
-        "Dawn Spark": ([dawn_spark(f) for f in range(FRAMES)], .08, 0),
-        "Echo Shard": ([echo_shard(f) for f in range(FRAMES)], .07, 0),
+        "Dawn Crescent": ([dawn_crescent(f) for f in range(FRAMES)], .06),
+        "Pathfinder": ([pathfinder(f) for f in range(FRAMES)], .06),
+        "Climbing Star": ([climbing_star(f) for f in range(FRAMES)], .07),
+        "Shadow Knife": ([shadow_knife(f) for f in range(FRAMES)], .06),
+        "Sun Lance": ([sun_lance(f) for f in range(FRAMES)], .06),
+        "Dawn Spark": ([dawn_spark(f) for f in range(FRAMES)], .08),
+        "Echo Shard": ([echo_shard(f) for f in range(FRAMES)], .07),
     }
 
 

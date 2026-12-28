@@ -869,15 +869,13 @@ def animated(e, sheet, file, frames, time):
 
 
 def shot_objects(types, shots32, mod, out):
-    """A drawing module's shots: animated, and trailing copies of themselves or spinning as it says."""
-    for name, (frames, time, ghosts) in mod.shots().items():
+    """A drawing module's shots: animated, and spinning if it says so."""
+    for name, (frames, time) in mod.shots().items():
         e = ET.Element("Object", {"type": types.get(name, OBJECT_TYPES), "id": name})
         sub(e, "Class", "Projectile")
         animated(e, shots32, SHOTS32[0], frames, time)
         if name in getattr(mod, "SPIN", {}):
             sub(e, "Rotation", mod.SPIN[name])  # they spin as they fly
-        if ghosts:
-            sub(e, "Afterimage", ghosts)
         out.append(e)
 
 

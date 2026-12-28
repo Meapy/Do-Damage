@@ -195,8 +195,6 @@ def build():
             lines.append("\t\t<Rotation>%d</Rotation>" % spin)
         theme, stock, dead = specs[name][:3]
         lines += extras(shots.look_of(theme, stock), imgs[3 + 3 * k])
-        if getattr(draw, "ghosts", 0):
-            lines.append("\t\t<Afterimage>%d</Afterimage>" % draw.ghosts)
         lines.append("\t</Object>")
     with open(TYPES, "w", encoding="utf-8", newline="\n") as f:
         json.dump(types, f, indent=1, sort_keys=True)

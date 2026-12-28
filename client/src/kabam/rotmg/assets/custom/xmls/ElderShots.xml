@@ -44,7 +44,6 @@
 		</Animation>
 		<Body w="32" back="8" />
 		<Glow size="0.9" strength="0.13">0xFFC64B</Glow>
-		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD803" id="Elder Shot: Amber Fang">
 		<Class>Projectile</Class>
@@ -177,7 +176,6 @@
 		</Animation>
 		<Body w="32" back="8" />
 		<Glow size="0.9" strength="0.19">0xBFD7FF</Glow>
-		<Afterimage>2</Afterimage>
 	</Object>
 	<Object type="0xD80F" id="Elder Shot: Balaam's Blue Eye">
 		<Class>Projectile</Class>
@@ -222,7 +220,6 @@
 		</Animation>
 		<Body w="32" back="8" />
 		<Glow size="0.9" strength="0.10">0x4199FF</Glow>
-		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD813" id="Elder Shot: Basaran's Rime">
 		<Class>Projectile</Class>
@@ -312,7 +309,6 @@
 		</Animation>
 		<Body w="32" back="8" />
 		<Glow size="0.9" strength="0.14">0x3992FF</Glow>
-		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD81B" id="Elder Shot: Blizzard Mote">
 		<Class>Projectile</Class>
@@ -402,7 +398,6 @@
 		</Animation>
 		<Body w="32" back="8" />
 		<Glow size="0.9" strength="0.14">0xFFD5A6</Glow>
-		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD823" id="Elder Shot: Bone Star">
 		<Class>Projectile</Class>
@@ -471,7 +466,6 @@
 		</Animation>
 		<Body w="32" back="8" />
 		<Glow size="0.9" strength="0.13">0xFF6A0D</Glow>
-		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD829" id="Elder Shot: Broken Oath">
 		<Class>Projectile</Class>
@@ -516,7 +510,6 @@
 		</Animation>
 		<Body w="32" back="8" />
 		<Glow size="0.9" strength="0.19">0xFF2649</Glow>
-		<Afterimage>2</Afterimage>
 	</Object>
 	<Object type="0xD82D" id="Elder Shot: Chilled Venom">
 		<Class>Projectile</Class>
@@ -561,7 +554,6 @@
 		</Animation>
 		<Body w="32" back="8" />
 		<Glow size="0.9" strength="0.30">0xFFCC26</Glow>
-		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD9D7" id="Elder Shot: Coil Storm">
 		<Class>Projectile</Class>
@@ -641,7 +633,6 @@
 		</Animation>
 		<Body w="32" back="8" />
 		<Glow size="0.9" strength="0.19">0xFFBE4D</Glow>
-		<Afterimage>2</Afterimage>
 	</Object>
 	<Object type="0xD836" id="Elder Shot: Commander's Brand">
 		<Class>Projectile</Class>
@@ -686,7 +677,6 @@
 		</Animation>
 		<Body w="32" back="8" />
 		<Glow size="0.9" strength="0.14">0xFF7859</Glow>
-		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD83A" id="Elder Shot: Coral Trident">
 		<Class>Projectile</Class>
@@ -698,7 +688,6 @@
 		</Animation>
 		<Body w="32" back="8" />
 		<Glow size="0.9" strength="0.18">0xFF8362</Glow>
-		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD83B" id="Elder Shot: Corpse-Candle">
 		<Class>Projectile</Class>
@@ -733,7 +722,6 @@
 		</Animation>
 		<Body w="32" back="8" />
 		<Glow size="0.9" strength="0.13">0xFFA73C</Glow>
-		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD83E" id="Elder Shot: Crab Pincer">
 		<Class>Projectile</Class>
@@ -779,7 +767,6 @@
 		</Animation>
 		<Body w="32" back="8" />
 		<Glow size="0.9" strength="0.10">0xFF3A31</Glow>
-		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD841" id="Elder Shot: Cult Ice">
 		<Class>Projectile</Class>
@@ -802,7 +789,6 @@
 		</Animation>
 		<Body w="32" back="8" />
 		<Glow size="0.9" strength="0.30">0xBF79FF</Glow>
-		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD843" id="Elder Shot: Cultfire">
 		<Class>Projectile</Class>
@@ -869,7 +855,6 @@
 		</Animation>
 		<Body w="32" back="8" />
 		<Glow size="0.9" strength="0.14">0xFFCE93</Glow>
-		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD849" id="Elder Shot: Demon's Bolt">
 		<Class>Projectile</Class>
@@ -926,7 +911,6 @@
 		</Animation>
 		<Body w="32" back="8" />
 		<Glow size="0.9" strength="0.14">0x9DFF42</Glow>
-		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD84E" id="Elder Shot: Dragonfire">
 		<Class>Projectile</Class>
@@ -1017,7 +1001,6 @@
 		<Rotation>110</Rotation>
 		<Body w="32" back="0" />
 		<Glow size="0.9" strength="0.15">0xFFA1E1</Glow>
-		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD856" id="Elder Shot: Dutchman's Wheel">
 		<Class>Projectile</Class>
@@ -1064,7 +1047,6 @@
 		<Rotation>110</Rotation>
 		<Body w="32" back="0" />
 		<Glow size="0.9" strength="0.15">0xFFB86E</Glow>
-		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD85A" id="Elder Shot: Egg Sac">
 		<Class>Projectile</Class>
@@ -1167,7 +1149,6 @@
 		</Animation>
 		<Body w="32" back="8" />
 		<Glow size="0.9" strength="0.10">0xBBFF71</Glow>
-		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD863" id="Elder Shot: Fearful Light">
 		<Class>Projectile</Class>
@@ -1190,7 +1171,6 @@
 		</Animation>
 		<Body w="32" back="8" />
 		<Glow size="0.9" strength="0.14">0xA857FF</Glow>
-		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD865" id="Elder Shot: Fire Asp Spit">
 		<Class>Projectile</Class>
@@ -1235,7 +1215,6 @@
 		</Animation>
 		<Body w="32" back="8" />
 		<Glow size="0.9" strength="0.19">0x4BB8FF</Glow>
-		<Afterimage>2</Afterimage>
 	</Object>
 	<Object type="0xD869" id="Elder Shot: Flung Mask">
 		<Class>Projectile</Class>
@@ -1292,7 +1271,6 @@
 		</Animation>
 		<Body w="32" back="8" />
 		<Glow size="0.9" strength="0.19">0x42AAFF</Glow>
-		<Afterimage>2</Afterimage>
 	</Object>
 	<Object type="0xD86E" id="Elder Shot: Frozen Boulder">
 		<Class>Projectile</Class>
@@ -1316,7 +1294,6 @@
 		<Rotation>110</Rotation>
 		<Body w="32" back="0" />
 		<Glow size="0.9" strength="0.15">0x4CB9FF</Glow>
-		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD870" id="Elder Shot: Frozen Stiff">
 		<Class>Projectile</Class>
@@ -1361,7 +1338,6 @@
 		</Animation>
 		<Body w="32" back="8" />
 		<Glow size="0.9" strength="0.30">0xFFCC26</Glow>
-		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD874" id="Elder Shot: Gargoyle Shard">
 		<Class>Projectile</Class>
@@ -1385,7 +1361,6 @@
 		<Rotation>110</Rotation>
 		<Body w="32" back="0" />
 		<Glow size="0.9" strength="0.15">0xFFF347</Glow>
-		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD876" id="Elder Shot: Gilded Column">
 		<Class>Projectile</Class>
@@ -1421,7 +1396,6 @@
 		<Rotation>110</Rotation>
 		<Body w="32" back="0" />
 		<Glow size="0.9" strength="0.15">0x40A2FF</Glow>
-		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD879" id="Elder Shot: Golden Swell">
 		<Class>Projectile</Class>
@@ -1455,7 +1429,6 @@
 		</Animation>
 		<Body w="32" back="8" />
 		<Glow size="0.9" strength="0.30">0xC07BFF</Glow>
-		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD87C" id="Elder Shot: Golem's Sorrow">
 		<Class>Projectile</Class>
@@ -1478,7 +1451,6 @@
 		</Animation>
 		<Body w="32" back="8" />
 		<Glow size="0.9" strength="0.13">0xFFBF45</Glow>
-		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD87E" id="Elder Shot: Grapeshot">
 		<Class>Projectile</Class>
@@ -1523,7 +1495,6 @@
 		</Animation>
 		<Body w="32" back="8" />
 		<Glow size="0.9" strength="0.10">0xACFF55</Glow>
-		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD882" id="Elder Shot: Green Confetti">
 		<Class>Projectile</Class>
@@ -1581,7 +1552,6 @@
 		</Animation>
 		<Body w="32" back="8" />
 		<Glow size="0.9" strength="0.19">0xFF71A7</Glow>
-		<Afterimage>2</Afterimage>
 	</Object>
 	<Object type="0xD887" id="Elder Shot: Harpoon">
 		<Class>Projectile</Class>
@@ -1593,7 +1563,6 @@
 		</Animation>
 		<Body w="32" back="8" />
 		<Glow size="0.9" strength="0.14">0xFFE1BD</Glow>
-		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD888" id="Elder Shot: Heart's Blood Bolt">
 		<Class>Projectile</Class>
@@ -1706,7 +1675,6 @@
 		</Animation>
 		<Body w="32" back="8" />
 		<Glow size="0.9" strength="0.14">0x51C8FF</Glow>
-		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD892" id="Elder Shot: Icicle">
 		<Class>Projectile</Class>
@@ -1786,7 +1754,6 @@
 		<Rotation>110</Rotation>
 		<Body w="32" back="0" />
 		<Glow size="0.9" strength="0.19">0xFFD176</Glow>
-		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD899" id="Elder Shot: Ivory Breath">
 		<Class>Projectile</Class>
@@ -1864,7 +1831,6 @@
 		</Animation>
 		<Body w="32" back="8" />
 		<Glow size="0.9" strength="0.10">0xFFCD95</Glow>
-		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD8A0" id="Elder Shot: Jolly Roger">
 		<Class>Projectile</Class>
@@ -1887,7 +1853,6 @@
 		</Animation>
 		<Body w="32" back="8" />
 		<Glow size="0.9" strength="0.13">0xFFBA46</Glow>
-		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD8A2" id="Elder Shot: King's Ember">
 		<Class>Projectile</Class>
@@ -1956,7 +1921,6 @@
 		</Animation>
 		<Body w="32" back="8" />
 		<Glow size="0.9" strength="0.19">0x40FFCF</Glow>
-		<Afterimage>2</Afterimage>
 	</Object>
 	<Object type="0xD8A8" id="Elder Shot: Lantern Blast">
 		<Class>Projectile</Class>
@@ -1979,7 +1943,6 @@
 		</Animation>
 		<Body w="32" back="8" />
 		<Glow size="0.9" strength="0.10">0x6D6BFF</Glow>
-		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD8AA" id="Elder Shot: Lapis Shard">
 		<Class>Projectile</Class>
@@ -2093,7 +2056,6 @@
 		</Animation>
 		<Body w="32" back="8" />
 		<Glow size="0.9" strength="0.10">0xFFD8D3</Glow>
-		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD8B4" id="Elder Shot: Lost Black Spiral">
 		<Class>Projectile</Class>
@@ -2258,7 +2220,6 @@
 		<Rotation>110</Rotation>
 		<Body w="32" back="0" />
 		<Glow size="0.9" strength="0.15">0xFFC43E</Glow>
-		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD8C1" id="Elder Shot: Marble Spike">
 		<Class>Projectile</Class>
@@ -2350,7 +2311,6 @@
 		<Rotation>110</Rotation>
 		<Body w="32" back="0" />
 		<Glow size="0.9" strength="0.15">0xFFDD7E</Glow>
-		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD8C9" id="Elder Shot: Mourner's Light">
 		<Class>Projectile</Class>
@@ -2407,7 +2367,6 @@
 		<Rotation>110</Rotation>
 		<Body w="32" back="0" />
 		<Glow size="0.9" strength="0.15">0xADCFFF</Glow>
-		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD8CD" id="Elder Shot: Nightshade Venom">
 		<Class>Projectile</Class>
@@ -2465,7 +2424,6 @@
 		<Rotation>110</Rotation>
 		<Body w="32" back="0" />
 		<Glow size="0.9" strength="0.19">0xA556FF</Glow>
-		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD8D2" id="Elder Shot: Obsidian Spear">
 		<Class>Projectile</Class>
@@ -2477,7 +2435,6 @@
 		</Animation>
 		<Body w="32" back="8" />
 		<Glow size="0.9" strength="0.14">0xFFCA96</Glow>
-		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD8D3" id="Elder Shot: Obsidian Splinter">
 		<Class>Projectile</Class>
@@ -2578,7 +2535,6 @@
 		</Animation>
 		<Body w="32" back="8" />
 		<Glow size="0.9" strength="0.14">0xFF4149</Glow>
-		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD8DB" id="Elder Shot: Pink Colada">
 		<Class>Projectile</Class>
@@ -2624,7 +2580,6 @@
 		</Animation>
 		<Body w="32" back="8" />
 		<Glow size="0.9" strength="0.14">0xA1FF24</Glow>
-		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD8DF" id="Elder Shot: Priest's Crook">
 		<Class>Projectile</Class>
@@ -2649,7 +2604,6 @@
 		<Rotation>110</Rotation>
 		<Body w="32" back="0" />
 		<Glow size="0.9" strength="0.15">0xD4B0FF</Glow>
-		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD8E1" id="Elder Shot: Prismfire">
 		<Class>Projectile</Class>
@@ -2717,7 +2671,6 @@
 		<Rotation>110</Rotation>
 		<Body w="32" back="0" />
 		<Glow size="0.9" strength="0.15">0xFF8106</Glow>
-		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD8E7" id="Elder Shot: Rat's Tail">
 		<Class>Projectile</Class>
@@ -2751,7 +2704,6 @@
 		</Animation>
 		<Body w="32" back="8" />
 		<Glow size="0.9" strength="0.10">0x5DFF88</Glow>
-		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD8EA" id="Elder Shot: Reef Spear">
 		<Class>Projectile</Class>
@@ -2763,7 +2715,6 @@
 		</Animation>
 		<Body w="32" back="8" />
 		<Glow size="0.9" strength="0.14">0xFFD497</Glow>
-		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD9DC" id="Elder Shot: Rending Arc">
 		<Class>Projectile</Class>
@@ -2775,7 +2726,6 @@
 		</Animation>
 		<Body w="32" back="8" />
 		<Glow size="0.9" strength="0.19">0xFFCD1A</Glow>
-		<Afterimage>2</Afterimage>
 	</Object>
 	<Object type="0xD8EB" id="Elder Shot: Requiem">
 		<Class>Projectile</Class>
@@ -2876,7 +2826,6 @@
 		</Animation>
 		<Body w="32" back="8" />
 		<Glow size="0.9" strength="0.13">0xFFBA56</Glow>
-		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD8F4" id="Elder Shot: Sapphire Ankh">
 		<Class>Projectile</Class>
@@ -2981,7 +2930,6 @@
 		</Animation>
 		<Body w="32" back="8" />
 		<Glow size="0.9" strength="0.19">0x46A9FF</Glow>
-		<Afterimage>2</Afterimage>
 	</Object>
 	<Object type="0xD8FC" id="Elder Shot: Shark Tooth">
 		<Class>Projectile</Class>
@@ -3017,7 +2965,6 @@
 		<Rotation>110</Rotation>
 		<Body w="32" back="0" />
 		<Glow size="0.9" strength="0.15">0xFF805F</Glow>
-		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD8FF" id="Elder Shot: Shield of Bes">
 		<Class>Projectile</Class>
@@ -3040,7 +2987,6 @@
 		</Animation>
 		<Body w="32" back="8" />
 		<Glow size="0.9" strength="0.14">0xFFE392</Glow>
-		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD9DE" id="Elder Shot: Shock Front">
 		<Class>Projectile</Class>
@@ -3188,7 +3134,6 @@
 		</Animation>
 		<Body w="32" back="8" />
 		<Glow size="0.9" strength="0.19">0x49B4FF</Glow>
-		<Afterimage>2</Afterimage>
 	</Object>
 	<Object type="0xD90D" id="Elder Shot: Spectral Blue Glaive">
 		<Class>Projectile</Class>
@@ -3201,7 +3146,6 @@
 		<Rotation>110</Rotation>
 		<Body w="32" back="0" />
 		<Glow size="0.9" strength="0.19">0x61C2FF</Glow>
-		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD90E" id="Elder Shot: Spectral Green Cut">
 		<Class>Projectile</Class>
@@ -3213,7 +3157,6 @@
 		</Animation>
 		<Body w="32" back="8" />
 		<Glow size="0.9" strength="0.19">0x3CFFCB</Glow>
-		<Afterimage>2</Afterimage>
 	</Object>
 	<Object type="0xD90F" id="Elder Shot: Spectral Green Glaive">
 		<Class>Projectile</Class>
@@ -3226,7 +3169,6 @@
 		<Rotation>110</Rotation>
 		<Body w="32" back="0" />
 		<Glow size="0.9" strength="0.19">0x4DFFCB</Glow>
-		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD910" id="Elder Shot: Spectral Red Cut">
 		<Class>Projectile</Class>
@@ -3238,7 +3180,6 @@
 		</Animation>
 		<Body w="32" back="8" />
 		<Glow size="0.9" strength="0.19">0xFF2244</Glow>
-		<Afterimage>2</Afterimage>
 	</Object>
 	<Object type="0xD911" id="Elder Shot: Spectral Red Glaive">
 		<Class>Projectile</Class>
@@ -3251,7 +3192,6 @@
 		<Rotation>110</Rotation>
 		<Body w="32" back="0" />
 		<Glow size="0.9" strength="0.19">0xFF4054</Glow>
-		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD912" id="Elder Shot: Squid's Beak">
 		<Class>Projectile</Class>
@@ -3309,7 +3249,6 @@
 		</Animation>
 		<Body w="32" back="8" />
 		<Glow size="0.9" strength="0.19">0xCCE1FF</Glow>
-		<Afterimage>2</Afterimage>
 	</Object>
 	<Object type="0xD917" id="Elder Shot: Storm Surge">
 		<Class>Projectile</Class>
@@ -3390,7 +3329,6 @@
 		</Animation>
 		<Body w="32" back="8" />
 		<Glow size="0.9" strength="0.13">0xE0EFFF</Glow>
-		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD91D" id="Elder Shot: Swordfish Lance">
 		<Class>Projectile</Class>
@@ -3402,7 +3340,6 @@
 		</Animation>
 		<Body w="32" back="8" />
 		<Glow size="0.9" strength="0.14">0x81FFFE</Glow>
-		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD91E" id="Elder Shot: Swordsman's Cut">
 		<Class>Projectile</Class>
@@ -3414,7 +3351,6 @@
 		</Animation>
 		<Body w="32" back="8" />
 		<Glow size="0.9" strength="0.19">0xE1EFFF</Glow>
-		<Afterimage>2</Afterimage>
 	</Object>
 	<Object type="0xD91F" id="Elder Shot: Swung Lantern">
 		<Class>Projectile</Class>
@@ -3438,7 +3374,6 @@
 		</Animation>
 		<Body w="32" back="8" />
 		<Glow size="0.9" strength="0.18">0xFFC52E</Glow>
-		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD921" id="Elder Shot: Thorn Burr">
 		<Class>Projectile</Class>
@@ -3508,7 +3443,6 @@
 		</Animation>
 		<Body w="32" back="8" />
 		<Glow size="0.9" strength="0.14">0xFFCB5B</Glow>
-		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD927" id="Elder Shot: Torment">
 		<Class>Projectile</Class>
@@ -3701,7 +3635,6 @@
 		</Animation>
 		<Body w="32" back="8" />
 		<Glow size="0.9" strength="0.14">0xA754FF</Glow>
-		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD936" id="Elder Shot: Valus's Brand">
 		<Class>Projectile</Class>
@@ -3848,7 +3781,6 @@
 		</Animation>
 		<Body w="32" back="8" />
 		<Glow size="0.9" strength="0.14">0xFF1A99</Glow>
-		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD941" id="Elder Shot: Void Maw">
 		<Class>Projectile</Class>
@@ -3928,7 +3860,6 @@
 		</Animation>
 		<Body w="32" back="8" />
 		<Glow size="0.9" strength="0.10">0xFFF7F6</Glow>
-		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD948" id="Elder Shot: Wedding Rose">
 		<Class>Projectile</Class>
@@ -4051,7 +3982,6 @@
 		</Animation>
 		<Body w="32" back="8" />
 		<Glow size="0.9" strength="0.30">0xFFCB27</Glow>
-		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD952" id="Elder Shot: Yellow Confetti">
 		<Class>Projectile</Class>
@@ -4154,7 +4084,6 @@
 		</Animation>
 		<Body w="32" back="8" />
 		<Glow size="0.9" strength="0.14">0x76FFD6</Glow>
-		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD95A" id="Raised Shot: Bloodbat">
 		<Class>Projectile</Class>
@@ -4267,7 +4196,6 @@
 		</Animation>
 		<Body w="32" back="8" />
 		<Glow size="0.9" strength="0.19">0xD3FFE9</Glow>
-		<Afterimage>2</Afterimage>
 	</Object>
 	<Object type="0xD964" id="Raised Shot: Conga Note">
 		<Class>Projectile</Class>
@@ -4290,7 +4218,6 @@
 		</Animation>
 		<Body w="32" back="8" />
 		<Glow size="0.9" strength="0.18">0xB07DFF</Glow>
-		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD966" id="Raised Shot: Corpse-Candle">
 		<Class>Projectile</Class>
@@ -4314,7 +4241,6 @@
 		</Animation>
 		<Body w="32" back="8" />
 		<Glow size="0.9" strength="0.13">0xB8DEFF</Glow>
-		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD9E6" id="Raised Shot: Crimson Fumes">
 		<Class>Projectile</Class>
@@ -4349,7 +4275,6 @@
 		</Animation>
 		<Body w="32" back="8" />
 		<Glow size="0.9" strength="0.30">0xD1ABFF</Glow>
-		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD96A" id="Raised Shot: Cultfire">
 		<Class>Projectile</Class>
@@ -4417,7 +4342,6 @@
 		</Animation>
 		<Body w="32" back="8" />
 		<Glow size="0.9" strength="0.14">0x63FFD4</Glow>
-		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD970" id="Raised Shot: Dragonfire">
 		<Class>Projectile</Class>
@@ -4453,7 +4377,6 @@
 		<Rotation>110</Rotation>
 		<Body w="32" back="0" />
 		<Glow size="0.9" strength="0.15">0x9D5DFF</Glow>
-		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD973" id="Raised Shot: Dutchman's Wheel">
 		<Class>Projectile</Class>
@@ -4489,7 +4412,6 @@
 		<Rotation>110</Rotation>
 		<Body w="32" back="0" />
 		<Glow size="0.9" strength="0.15">0xAA6FFF</Glow>
-		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD976" id="Raised Shot: Egg Sac">
 		<Class>Projectile</Class>
@@ -4546,7 +4468,6 @@
 		</Animation>
 		<Body w="32" back="8" />
 		<Glow size="0.9" strength="0.14">0xB378FF</Glow>
-		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD97B" id="Raised Shot: Fire-Drill Ember">
 		<Class>Projectile</Class>
@@ -4570,7 +4491,6 @@
 		<Rotation>110</Rotation>
 		<Body w="32" back="0" />
 		<Glow size="0.9" strength="0.15">0x4DFFC1</Glow>
-		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD97D" id="Raised Shot: Gaius's Thunder">
 		<Class>Projectile</Class>
@@ -4582,7 +4502,6 @@
 		</Animation>
 		<Body w="32" back="8" />
 		<Glow size="0.9" strength="0.30">0xF9FFEA</Glow>
-		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD97E" id="Raised Shot: Geb's Boomerang">
 		<Class>Projectile</Class>
@@ -4595,7 +4514,6 @@
 		<Rotation>110</Rotation>
 		<Body w="32" back="0" />
 		<Glow size="0.9" strength="0.15">0x4BFFBF</Glow>
-		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD97F" id="Raised Shot: Gilded Column">
 		<Class>Projectile</Class>
@@ -4630,7 +4548,6 @@
 		</Animation>
 		<Body w="32" back="8" />
 		<Glow size="0.9" strength="0.13">0xA265FF</Glow>
-		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD982" id="Raised Shot: Grapeshot">
 		<Class>Projectile</Class>
@@ -4711,7 +4628,6 @@
 		<Rotation>110</Rotation>
 		<Body w="32" back="0" />
 		<Glow size="0.9" strength="0.19">0xD4FFEB</Glow>
-		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD989" id="Raised Shot: Ivory Breath">
 		<Class>Projectile</Class>
@@ -4767,7 +4683,6 @@
 		</Animation>
 		<Body w="32" back="8" />
 		<Glow size="0.9" strength="0.10">0x9249FF</Glow>
-		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD98E" id="Raised Shot: King's Ember">
 		<Class>Projectile</Class>
@@ -4801,7 +4716,6 @@
 		</Animation>
 		<Body w="32" back="8" />
 		<Glow size="0.9" strength="0.19">0x31FFBB</Glow>
-		<Afterimage>2</Afterimage>
 	</Object>
 	<Object type="0xD991" id="Raised Shot: Limoz's Quill">
 		<Class>Projectile</Class>
@@ -4848,7 +4762,6 @@
 		<Rotation>110</Rotation>
 		<Body w="32" back="0" />
 		<Glow size="0.9" strength="0.15">0xD8FFEA</Glow>
-		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD995" id="Raised Shot: Marble Spike">
 		<Class>Projectile</Class>
@@ -4918,7 +4831,6 @@
 		<Rotation>110</Rotation>
 		<Body w="32" back="0" />
 		<Glow size="0.9" strength="0.15">0x94FFD7</Glow>
-		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD99B" id="Raised Shot: Mourning Spirit">
 		<Class>Projectile</Class>
@@ -4953,7 +4865,6 @@
 		<Rotation>110</Rotation>
 		<Body w="32" back="0" />
 		<Glow size="0.9" strength="0.15">0x7AFFFA</Glow>
-		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD99D" id="Raised Shot: Nikao's Breath">
 		<Class>Projectile</Class>
@@ -4989,7 +4900,6 @@
 		<Rotation>110</Rotation>
 		<Body w="32" back="0" />
 		<Glow size="0.9" strength="0.19">0xB177FF</Glow>
-		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD9A0" id="Raised Shot: Obsidian Splinter">
 		<Class>Projectile</Class>
@@ -5034,7 +4944,6 @@
 		</Animation>
 		<Body w="32" back="8" />
 		<Glow size="0.9" strength="0.14">0xAF78FF</Glow>
-		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD9A4" id="Raised Shot: Pink Confetti">
 		<Class>Projectile</Class>
@@ -5092,7 +5001,6 @@
 		<Rotation>110</Rotation>
 		<Body w="32" back="0" />
 		<Glow size="0.9" strength="0.15">0xB57FFF</Glow>
-		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD9A9" id="Raised Shot: Reed Arrow">
 		<Class>Projectile</Class>
@@ -5104,7 +5012,6 @@
 		</Animation>
 		<Body w="32" back="8" />
 		<Glow size="0.9" strength="0.10">0x5AFFC5</Glow>
-		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD9E8" id="Raised Shot: Rending Arc">
 		<Class>Projectile</Class>
@@ -5116,7 +5023,6 @@
 		</Animation>
 		<Body w="32" back="8" />
 		<Glow size="0.9" strength="0.19">0x9AFFCE</Glow>
-		<Afterimage>2</Afterimage>
 	</Object>
 	<Object type="0xD9AA" id="Raised Shot: Rusted Sword">
 		<Class>Projectile</Class>
@@ -5128,7 +5034,6 @@
 		</Animation>
 		<Body w="32" back="8" />
 		<Glow size="0.9" strength="0.13">0xA161FF</Glow>
-		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD9AB" id="Raised Shot: Scale of Feargus">
 		<Class>Projectile</Class>
@@ -5267,7 +5172,6 @@
 		</Animation>
 		<Body w="32" back="8" />
 		<Glow size="0.9" strength="0.13">0xC1FFF2</Glow>
-		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD9B6" id="Raised Shot: Swung Lantern">
 		<Class>Projectile</Class>
@@ -5291,7 +5195,6 @@
 		</Animation>
 		<Body w="32" back="8" />
 		<Glow size="0.9" strength="0.18">0xF6FFDB</Glow>
-		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD9B8" id="Raised Shot: Thorn Burr">
 		<Class>Projectile</Class>
@@ -5349,7 +5252,6 @@
 		</Animation>
 		<Body w="32" back="8" />
 		<Glow size="0.9" strength="0.14">0xE1FFE8</Glow>
-		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD9BD" id="Raised Shot: Twilight Star">
 		<Class>Projectile</Class>
@@ -5521,7 +5423,6 @@
 		</Animation>
 		<Body w="32" back="8" />
 		<Glow size="0.9" strength="0.14">0xA464FF</Glow>
-		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xD9CA" id="Raised Shot: Void Maw">
 		<Class>Projectile</Class>

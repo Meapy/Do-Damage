@@ -1076,7 +1076,7 @@ def build(preview=None):
     # the monsters' shots, three frames each (realm2/drawn/shots.py)
     shots32 = Sheet(32, cols=24)
     fired = {p.findtext("ObjectId") for o in objects for p in o.findall("Projectile")}
-    for name, (draw, time, ghosts, spin) in shots2.SHOTS.items():
+    for name, (draw, time, spin) in shots2.SHOTS.items():
         if name not in fired:
             raise SystemExit("nothing fires %s" % name)
         frames = [shots32.add(draw(f)) for f in range(3)]
@@ -1088,8 +1088,6 @@ def build(preview=None):
             texture(sub(anim, "Frame", time=str(time)), SHOTS32[0], i)
         if spin:
             sub(o, "Rotation", spin)
-        if ghosts:
-            sub(o, "Afterimage", ghosts)
         objects.append(o)
 
     # the portal: a gateway like the realm's, a gem for each land round its arch and a vortex

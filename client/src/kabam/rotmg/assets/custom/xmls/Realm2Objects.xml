@@ -10395,7 +10395,6 @@
 				</Texture>
 			</Frame>
 		</Animation>
-		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0x7A70" id="R2 Prism Shard">
 		<Class>Projectile</Class>
@@ -10423,7 +10422,6 @@
 				</Texture>
 			</Frame>
 		</Animation>
-		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0x7A71" id="R2 Lattice Bolt">
 		<Class>Projectile</Class>
@@ -10451,7 +10449,6 @@
 				</Texture>
 			</Frame>
 		</Animation>
-		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0x7A72" id="R2 Cube Star">
 		<Class>Projectile</Class>
@@ -10727,7 +10724,6 @@
 				</Texture>
 			</Frame>
 		</Animation>
-		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0x7A7C" id="R2 Sentry Slash">
 		<Class>Projectile</Class>
@@ -10755,7 +10751,6 @@
 				</Texture>
 			</Frame>
 		</Animation>
-		<Afterimage>2</Afterimage>
 	</Object>
 	<Object type="0x7A7D" id="R2 Relic Shard">
 		<Class>Projectile</Class>
@@ -10783,7 +10778,6 @@
 				</Texture>
 			</Frame>
 		</Animation>
-		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0x7A7E" id="R2 Spectral Arrow">
 		<Class>Projectile</Class>
@@ -10811,7 +10805,6 @@
 				</Texture>
 			</Frame>
 		</Animation>
-		<Afterimage>2</Afterimage>
 	</Object>
 	<Object type="0x7A7F" id="R2 Wail">
 		<Class>Projectile</Class>
@@ -10977,7 +10970,6 @@
 			</Frame>
 		</Animation>
 		<Rotation>60</Rotation>
-		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0x7A85" id="R2 Kelp Twist">
 		<Class>Projectile</Class>
@@ -11088,7 +11080,6 @@
 				</Texture>
 			</Frame>
 		</Animation>
-		<Afterimage>2</Afterimage>
 	</Object>
 	<Object type="0x7A89" id="R2 Ship Hook">
 		<Class>Projectile</Class>
@@ -11309,7 +11300,6 @@
 				</Texture>
 			</Frame>
 		</Animation>
-		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0x7A91" id="R2 Mummy Wrap">
 		<Class>Projectile</Class>
@@ -11364,7 +11354,6 @@
 				</Texture>
 			</Frame>
 		</Animation>
-		<Afterimage>2</Afterimage>
 	</Object>
 	<Object type="0x7A93" id="R2 Sun Wheel">
 		<Class>Projectile</Class>
@@ -11501,7 +11490,6 @@
 				</Texture>
 			</Frame>
 		</Animation>
-		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0x7A98" id="R2 Skullfire">
 		<Class>Projectile</Class>
@@ -11638,7 +11626,6 @@
 				</Texture>
 			</Frame>
 		</Animation>
-		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0x7A9D" id="R2 Thrown Bone">
 		<Class>Projectile</Class>
@@ -11776,7 +11763,6 @@
 				</Texture>
 			</Frame>
 		</Animation>
-		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0x7AA2" id="R2 Lantern Flame">
 		<Class>Projectile</Class>
@@ -11860,7 +11846,6 @@
 			</Frame>
 		</Animation>
 		<Rotation>50</Rotation>
-		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0x7AA5" id="R2 Jade Shard">
 		<Class>Projectile</Class>
@@ -11888,7 +11873,6 @@
 				</Texture>
 			</Frame>
 		</Animation>
-		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0x7AA6" id="R2 Bamboo Leaf">
 		<Class>Projectile</Class>
@@ -11916,7 +11900,6 @@
 				</Texture>
 			</Frame>
 		</Animation>
-		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0x7AA7" id="R2 Drakefire">
 		<Class>Projectile</Class>
@@ -12080,7 +12063,6 @@
 				</Texture>
 			</Frame>
 		</Animation>
-		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0x7AAD" id="R2 King's Shield">
 		<Class>Projectile</Class>
@@ -12135,7 +12117,6 @@
 				</Texture>
 			</Frame>
 		</Animation>
-		<Afterimage>2</Afterimage>
 	</Object>
 	<Object type="0x7AAF" id="R2 Arcane Lance">
 		<Class>Projectile</Class>
@@ -12163,7 +12144,6 @@
 				</Texture>
 			</Frame>
 		</Animation>
-		<Afterimage>2</Afterimage>
 	</Object>
 	<Object type="0x7AB0" id="R2 Arcane Orb">
 		<Class>Projectile</Class>
@@ -12356,7 +12336,6 @@
 				</Texture>
 			</Frame>
 		</Animation>
-		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0x7AB7" id="R2 Red Stinger">
 		<Class>Projectile</Class>
@@ -12384,7 +12363,6 @@
 				</Texture>
 			</Frame>
 		</Animation>
-		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0x7AB8" id="R2 Honey Glob">
 		<Class>Projectile</Class>
@@ -12468,7 +12446,6 @@
 			</Frame>
 		</Animation>
 		<Rotation>70</Rotation>
-		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0x7ABB" id="R2 Red Glaive">
 		<Class>Projectile</Class>
@@ -12497,7 +12474,6 @@
 			</Frame>
 		</Animation>
 		<Rotation>70</Rotation>
-		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0x7ABC" id="R2 Gold Coin">
 		<Class>Projectile</Class>
@@ -12552,7 +12528,6 @@
 				</Texture>
 			</Frame>
 		</Animation>
-		<Afterimage>2</Afterimage>
 	</Object>
 	<Object type="0x7ABE" id="R2 Gold Burst">
 		<Class>Projectile</Class>
@@ -12607,7 +12582,6 @@
 				</Texture>
 			</Frame>
 		</Animation>
-		<Afterimage>2</Afterimage>
 	</Object>
 	<Object type="0x7AC0" id="R2 Molten Gold">
 		<Class>Projectile</Class>
@@ -12746,7 +12720,6 @@
 				</Texture>
 			</Frame>
 		</Animation>
-		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0x7AC5" id="R2 Meteor">
 		<Class>Projectile</Class>
@@ -12829,7 +12802,6 @@
 				</Texture>
 			</Frame>
 		</Animation>
-		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0x7AC8" id="R2 Red Ray">
 		<Class>Projectile</Class>
@@ -12857,7 +12829,6 @@
 				</Texture>
 			</Frame>
 		</Animation>
-		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0x7AC9" id="R2 Gold Ray">
 		<Class>Projectile</Class>
@@ -12885,7 +12856,6 @@
 				</Texture>
 			</Frame>
 		</Animation>
-		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0x7ACA" id="R2 Green Ray">
 		<Class>Projectile</Class>
@@ -12913,7 +12883,6 @@
 				</Texture>
 			</Frame>
 		</Animation>
-		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0x7ACB" id="R2 Violet Ray">
 		<Class>Projectile</Class>
@@ -12941,7 +12910,6 @@
 				</Texture>
 			</Frame>
 		</Animation>
-		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0x7ACC" id="R2 Comet">
 		<Class>Projectile</Class>
@@ -12996,7 +12964,6 @@
 				</Texture>
 			</Frame>
 		</Animation>
-		<Afterimage>2</Afterimage>
 	</Object>
 	<Object type="0x7ACE" id="R2 Colossus Star">
 		<Class>Projectile</Class>
@@ -13135,7 +13102,6 @@
 				</Texture>
 			</Frame>
 		</Animation>
-		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0x7AD3" id="R2 Web Spit">
 		<Class>Projectile</Class>
@@ -13219,7 +13185,6 @@
 				</Texture>
 			</Frame>
 		</Animation>
-		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0x7AD6" id="R2 Blight Wave">
 		<Class>Projectile</Class>
@@ -13301,7 +13266,6 @@
 				</Texture>
 			</Frame>
 		</Animation>
-		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0x7AD9" id="R2 Frost Howl">
 		<Class>Projectile</Class>
@@ -13629,7 +13593,6 @@
 			</Frame>
 		</Animation>
 		<Rotation>60</Rotation>
-		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0x7AE5" id="R2 Reaper Scythe">
 		<Class>Projectile</Class>
@@ -13658,7 +13621,6 @@
 			</Frame>
 		</Animation>
 		<Rotation>70</Rotation>
-		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0x7AE6" id="R2 Bat Screech">
 		<Class>Projectile</Class>
@@ -13713,7 +13675,6 @@
 				</Texture>
 			</Frame>
 		</Animation>
-		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0x7AE8" id="R2 Boo">
 		<Class>Projectile</Class>
@@ -13960,7 +13921,6 @@
 				</Texture>
 			</Frame>
 		</Animation>
-		<Afterimage>2</Afterimage>
 	</Object>
 	<Object type="0x7AF1" id="R2 Raptor Quill">
 		<Class>Projectile</Class>
@@ -14374,7 +14334,6 @@
 				</Texture>
 			</Frame>
 		</Animation>
-		<Afterimage>2</Afterimage>
 	</Object>
 	<Object type="0x7B00" id="R2 Wolf Claw">
 		<Class>Projectile</Class>
@@ -14402,7 +14361,6 @@
 				</Texture>
 			</Frame>
 		</Animation>
-		<Afterimage>2</Afterimage>
 	</Object>
 	<Object type="0x7B01" id="R2 Wolf Fang">
 		<Class>Projectile</Class>
@@ -14485,7 +14443,6 @@
 				</Texture>
 			</Frame>
 		</Animation>
-		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0x7B04" id="R2 Tiger Claw">
 		<Class>Projectile</Class>
@@ -14513,7 +14470,6 @@
 				</Texture>
 			</Frame>
 		</Animation>
-		<Afterimage>2</Afterimage>
 	</Object>
 	<Object type="0x7B05" id="R2 Basilisk Spit">
 		<Class>Projectile</Class>
@@ -14568,7 +14524,6 @@
 				</Texture>
 			</Frame>
 		</Animation>
-		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0x7B07" id="R2 Parrot Feather">
 		<Class>Projectile</Class>
@@ -14624,7 +14579,6 @@
 				</Texture>
 			</Frame>
 		</Animation>
-		<Afterimage>2</Afterimage>
 	</Object>
 	<Object type="0x7B09" id="R2 False Star">
 		<Class>Projectile</Class>
@@ -14680,7 +14634,6 @@
 				</Texture>
 			</Frame>
 		</Animation>
-		<Afterimage>2</Afterimage>
 	</Object>
 	<Object type="0x7B0B" id="R2 Rebel Shield">
 		<Class>Projectile</Class>
@@ -14762,7 +14715,6 @@
 				</Texture>
 			</Frame>
 		</Animation>
-		<Afterimage>2</Afterimage>
 	</Object>
 	<Object type="0x7B0E" id="R2 Barbed Arrow">
 		<Class>Projectile</Class>
@@ -14790,7 +14742,6 @@
 				</Texture>
 			</Frame>
 		</Animation>
-		<Afterimage>2</Afterimage>
 	</Object>
 	<Object type="0x7B0F" id="R2 Brood Spike">
 		<Class>Projectile</Class>
@@ -14818,7 +14769,6 @@
 				</Texture>
 			</Frame>
 		</Animation>
-		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0x7B10" id="R2 Brood Goo">
 		<Class>Projectile</Class>
@@ -14927,7 +14877,6 @@
 				</Texture>
 			</Frame>
 		</Animation>
-		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0x7B14" id="R2 Molten Slash">
 		<Class>Projectile</Class>
@@ -14955,7 +14904,6 @@
 				</Texture>
 			</Frame>
 		</Animation>
-		<Afterimage>2</Afterimage>
 	</Object>
 	<Object type="0x7B15" id="R2 Thrown Ember">
 		<Class>Projectile</Class>
@@ -15010,7 +14958,6 @@
 				</Texture>
 			</Frame>
 		</Animation>
-		<Afterimage>2</Afterimage>
 	</Object>
 	<Object type="0x7B17" id="R2 Red Shell">
 		<Class>Projectile</Class>
@@ -15065,7 +15012,6 @@
 				</Texture>
 			</Frame>
 		</Animation>
-		<Afterimage>2</Afterimage>
 	</Object>
 	<Object type="0x7B19" id="R2 Gilded Dart">
 		<Class>Projectile</Class>
@@ -15093,7 +15039,6 @@
 				</Texture>
 			</Frame>
 		</Animation>
-		<Afterimage>2</Afterimage>
 	</Object>
 	<Object type="0x7B1A" id="R2 Magistrate's Seal">
 		<Class>Projectile</Class>
@@ -15177,7 +15122,6 @@
 				</Texture>
 			</Frame>
 		</Animation>
-		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0x7B1D" id="R2 Prophet's Star">
 		<Class>Projectile</Class>
@@ -15288,7 +15232,6 @@
 				</Texture>
 			</Frame>
 		</Animation>
-		<Afterimage>2</Afterimage>
 	</Object>
 	<Object type="0x7B21" id="R2 Trickster Star">
 		<Class>Projectile</Class>
@@ -15371,7 +15314,6 @@
 				</Texture>
 			</Frame>
 		</Animation>
-		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0x7B24" id="R2 Clock Hand">
 		<Class>Projectile</Class>
@@ -15399,7 +15341,6 @@
 				</Texture>
 			</Frame>
 		</Animation>
-		<Afterimage>2</Afterimage>
 	</Object>
 	<Object type="0x7B25" id="R2 Gear">
 		<Class>Projectile</Class>
@@ -15510,7 +15451,6 @@
 				</Texture>
 			</Frame>
 		</Animation>
-		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0x7B29" id="R2 Static Burst">
 		<Class>Projectile</Class>
@@ -15621,7 +15561,6 @@
 				</Texture>
 			</Frame>
 		</Animation>
-		<Afterimage>2</Afterimage>
 	</Object>
 	<Object type="0x7B2D" id="R2 Crescent">
 		<Class>Projectile</Class>

@@ -378,7 +378,7 @@ WALLS = []   # (the wall's element, a glacier wall?), for main() to give each it
 
 def objects(types, s8, s16, shots32, s48, c48, c80):
     out = []
-    for name, (frames, time, ghosts) in shot_art.shots().items():
+    for name, (frames, time) in shot_art.shots().items():
         e = ET.Element("Object", {"type": types.get(name, OBJECT_TYPES), "id": name})
         sub(e, "Class", "Projectile")
         cells = [shots32.add(f) for f in frames]
@@ -388,8 +388,6 @@ def objects(types, s8, s16, shots32, s48, c48, c80):
             texture(sub(anim, "Frame", time=time), SHOTS32[0], idx)
         if name in shot_art.SPIN:
             sub(e, "Rotation", shot_art.SPIN[name])
-        if ghosts:
-            sub(e, "Afterimage", ghosts)
         out.append(e)
 
     # the walls: blocks of old ice, frosted on top; some with a sconce of blue flame

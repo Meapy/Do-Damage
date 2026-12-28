@@ -74,6 +74,9 @@ Release 2.7.10: the Elder Ice Tomb, the Elder Mad Lab, White Winter's extra whit
 - **Old set skins redrawn:** the Rosen Blade, Lost Golem (burning fists), Horrific Sorcerer (a squid's head), Parasitic Host (one eye, and a mouth in its chest) and Crystal Kunoichi. The Twilight Archmage, Ghost Archer and Acidified Assassin are retouched: clearer shapes and eyes.
 - **Smaller attacks:** they swung something as big as themselves out to one side, whichever way they faced. Now the weapon is at most half their size, stays in the hand and points where they face. The First White Star and the Asura of a Thousand Cuts strike this way too; the rest of them is as it was.
 
+### Graphics
+- **No more ghost shots:** 227 of the monsters' shots in the Crucible, the Ice Tomb, Realm 2 and the Elder dungeons were drawn again, faded, up to five times behind themselves. On a big or spinning shot, like the Elder Tomb's boomerangs, that looked like a double image, and like more to dodge than there was. Each shot is now drawn once. Their wakes, sparks and glow stay, and they fly and hit as before.
+
 ### Website and wiki
 - **A loot calculator:** a new page in the wiki tells you your chance of any drop. Look up an item to see every monster that drops it, the likeliest first, and how many kills give you an even chance or 90%; or look up a boss to see everything it drops. Say how much of the damage you do and which boosts you have, and it counts them, with the events running now. Type in your kills so far to see how unlucky you've been, open 1, 10 or 100 bags or kill until it drops, and keep a wish list, or add a whole set to it, that tells you which bosses to go to. Every item's and dungeon's page links to it.
 - **A DPS calculator:** a new page in the wiki works out your damage a second: pick your class, weapon and what you're fighting. It says how long a boss would take you alone and what more Attack or Dexterity is worth, and lists every weapon your class can use, best first. Your own stats, other gear, distance and effects such as Damaging are under More options, and you can share your setup with a link.
@@ -293,6 +296,14 @@ Release 2.7.10: the Elder Ice Tomb, the Elder Mad Lab, White Winter's extra whit
 - Only the website needs redeploying. Nobody is disconnected. No Redis data. Nothing for the owner to do.
 - Not counted, and said on the page: time per kill, the brown bags anyone can take, the Crucible boards' extra loot, potions from the Duat's rewards, the Arena's halving for bosses met elsewhere too, Shiny versions. Monsters that nothing in the game brings in are left out.
 
+### Ghosts behind shots
+The Rust client drew a shot's picture again behind it for each `<Afterimage>` its object asked for (new in 2.7.9). The
+effect is gone: the drawing (`client-rs/app/src/view.rs`), the field (`client-rs/crates/data/src/object.rs`), the tag in
+both copies of `CrucibleObjects`, `IceTombObjects`, `ElderIceTombObjects`, `ElderShots` and `Realm2Objects`, and the
+numbers in what writes them (`tools/build_crucible.py`, `build_ice_tomb.py`, `build_realm2.py`, `elder/shots.py` and their
+drawing modules). No picture changed. Only the client needs redeploying; the server never read the tag. Nobody is
+disconnected, and no Redis data changes.
+
 ## Checks
 
 - The Lil' Bes gift: all 1,115 server tests, with a new one for its first and last day, what it gives and once per account; all 237 client tests; no line missing in any language; the wiki built and its Quests page read. Not claimed in the game: it goes the same way as the two gifts before it. No native speaker has read the translations.
@@ -333,3 +344,4 @@ Release 2.7.10: the Elder Ice Tomb, the Elder Mad Lab, White Winter's extra whit
 - Half the fame: the server's quest, community goal, First Steps, Hard Mode week and Hall of Champions tests; the wiki built and its Quests page read. Not opened in the game.
 - XP ducks for level 1 characters: all 1,086 server tests; the wiki built and its Nexus page read. On an isolated stack with the bot: with 58 of the 100 shot, a level 20 coming in left the other 42 as they were, and a level 1 coming in made them 100 again; the same from an empty pond.
 - The Company against the raised Limon: all 1,111 server tests, with new ones for how fast they beat him and where nobody dies; all client tests; the wiki built and its page read. On an isolated stack with new accounts, a level 20 character with 128 health: standing still without a shot and with the guide sent away, the Company came with the ritual, beat him 89 s after he rose and the step counted (it didn't at first: no quest counts a kill no player hit); blows that would have killed healed to full, several times over. Seen in the client: all eight round him in his second phase. Hard Mode wasn't played, only its rule tested.
+- Ghosts behind shots: all client tests; the Crucible, Ice Tomb, Realm 2 and Elder shot generators rerun in a scratch copy, their XML and pictures the same as those committed. Saved replays of the Elder Tomb, Elder Abyss and Elder Undead Lair played in the new client: shots drawn once, wakes intact. The Tomb's boomerangs themselves weren't caught in a picture.

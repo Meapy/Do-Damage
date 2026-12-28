@@ -2726,8 +2726,8 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
     see-through pixel of a character or shot, so a glow shows only on what's solid (`Figure.halo`). The map grows northward: a floor's middle is counted up from the south edge
     (`RISE`); the size in Dungeons.xml has to match `W, H`.
   - **What the Rust client reads for them:** `<Mosaic w h/>` on a ground (its pictures are one, laid by
-    position), `<Lit/>` (bright on a darkened floor), `<Animation>` and `<Afterimage>` on a shot's object
-    (it plays its frames, and leaves fading copies of itself), `<Restless/>` (a character that moves while standing). Older clients
+    position), `<Lit/>` (bright on a darkened floor), `<Animation>` on a shot's object
+    (it plays its frames), `<Restless/>` (a character that moves while standing). Older clients
     draw all of it plainly.
   - **And for the Elder dungeons:** on a ground, `<Mosaic w h run="true"/>` with one `<Texture>` (the rest follow
     it in the sheet), also inside its `<Top>`; either may flow (`<Animate>`, `<TopAnimate>`) without a seam.

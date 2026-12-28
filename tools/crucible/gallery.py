@@ -144,14 +144,14 @@ def gilt_shard(f):
 
 
 def shots():
-    """name -> (frames, seconds a frame, copies drawn fading behind it)"""
+    """name -> (frames, seconds a frame)"""
     return {
-        "Ink Lash": ([ink_lash(f) for f in range(FRAMES)], .07, 3),
-        "Living Blot": ([blot(f) for f in range(FRAMES)], .12, 0),
-        "Pure Pigment": ([pigment(f) for f in range(FRAMES)], .07, 0),
-        "Palette Knife": ([palette_knife(f) for f in range(FRAMES)], .12, 2),
-        "Master's Stroke": ([masters_stroke(f) for f in range(FRAMES)], .06, 5),
-        "Gilt Splinter": ([gilt_shard(f) for f in range(FRAMES)], .06, 2),
+        "Ink Lash": ([ink_lash(f) for f in range(FRAMES)], .07),
+        "Living Blot": ([blot(f) for f in range(FRAMES)], .12),
+        "Pure Pigment": ([pigment(f) for f in range(FRAMES)], .07),
+        "Palette Knife": ([palette_knife(f) for f in range(FRAMES)], .12),
+        "Master's Stroke": ([masters_stroke(f) for f in range(FRAMES)], .06),
+        "Gilt Splinter": ([gilt_shard(f) for f in range(FRAMES)], .06),
     }
 
 

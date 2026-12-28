@@ -86,6 +86,9 @@ details). Add to a group's line when a change adds to it, rather than adding ano
 - **Old set skins redrawn:** the Rosen Blade, Lost Golem, Horrific Sorcerer, Parasitic Host and Crystal Kunoichi now look like what they're called. The Twilight Archmage, Ghost Archer and Acidified Assassin have clearer shapes and eyes.
 - **Smaller attacks:** all the redrawn skins, the First White Star and the Asura of a Thousand Cuts strike with a weapon that stays in the hand and points where they face, not a huge swing beside them.
 
+### Graphics
+- **No more ghost shots:** monsters' shots in the Crucible, the Ice Tomb, Realm 2 and the Elder dungeons no longer drag faded copies of themselves behind them, which looked like a double image and like more shots than there were. Their wakes, sparks and glow stay.
+
 ### Website and wiki
 - **A DPS calculator:** in the wiki, pick your class, weapon and what you're fighting to see your damage a second, how long a boss would take you, and which of your weapons does the most. You can share your setup with a link.
 - **A loot calculator:** in the wiki, look up any item or boss to see your chance of each drop and how many kills it takes, with your share of the damage and your boosts. Open bags to see how lucky you'd be, and keep a wish list that tells you which bosses to go to.

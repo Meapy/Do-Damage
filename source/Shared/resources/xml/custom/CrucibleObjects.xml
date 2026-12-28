@@ -26,7 +26,6 @@
 				</Texture>
 			</Frame>
 		</Animation>
-		<Afterimage>2</Afterimage>
 	</Object>
 	<Object type="0xC681" id="Rending Splinter">
 		<Class>Projectile</Class>
@@ -54,7 +53,6 @@
 				</Texture>
 			</Frame>
 		</Animation>
-		<Afterimage>3</Afterimage>
 	</Object>
 	<Object type="0xC682" id="Iron Rivet">
 		<Class>Projectile</Class>
@@ -110,7 +108,6 @@
 				</Texture>
 			</Frame>
 		</Animation>
-		<Afterimage>2</Afterimage>
 	</Object>
 	<Object type="0xC683" id="Forge Hammer">
 		<Class>Projectile</Class>
@@ -139,7 +136,6 @@
 			</Frame>
 		</Animation>
 		<Rotation>45</Rotation>
-		<Afterimage>2</Afterimage>
 	</Object>
 	<Object type="0xC642" id="Trident Bolt">
 		<Class>Projectile</Class>
@@ -167,7 +163,6 @@
 				</Texture>
 			</Frame>
 		</Animation>
-		<Afterimage>3</Afterimage>
 	</Object>
 	<Object type="0xC684" id="Riptide Trident">
 		<Class>Projectile</Class>
@@ -195,7 +190,6 @@
 				</Texture>
 			</Frame>
 		</Animation>
-		<Afterimage>3</Afterimage>
 	</Object>
 	<Object type="0xC643" id="Tide Orb">
 		<Class>Projectile</Class>
@@ -305,7 +299,6 @@
 				</Texture>
 			</Frame>
 		</Animation>
-		<Afterimage>2</Afterimage>
 	</Object>
 	<Object type="0xC645" id="Magma Ball">
 		<Class>Projectile</Class>
@@ -333,7 +326,6 @@
 				</Texture>
 			</Frame>
 		</Animation>
-		<Afterimage>2</Afterimage>
 	</Object>
 	<Object type="0xC646" id="Cinder">
 		<Class>Projectile</Class>
@@ -361,7 +353,6 @@
 				</Texture>
 			</Frame>
 		</Animation>
-		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xC687" id="Ember">
 		<Class>Projectile</Class>
@@ -389,7 +380,6 @@
 				</Texture>
 			</Frame>
 		</Animation>
-		<Afterimage>2</Afterimage>
 	</Object>
 	<Object type="0xC688" id="Molten Drop">
 		<Class>Projectile</Class>
@@ -417,7 +407,6 @@
 				</Texture>
 			</Frame>
 		</Animation>
-		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xC689" id="Slag Boulder">
 		<Class>Projectile</Class>
@@ -473,7 +462,6 @@
 				</Texture>
 			</Frame>
 		</Animation>
-		<Afterimage>3</Afterimage>
 	</Object>
 	<Object type="0xC647" id="Gear Shot">
 		<Class>Projectile</Class>
@@ -584,7 +572,6 @@
 				</Texture>
 			</Frame>
 		</Animation>
-		<Afterimage>3</Afterimage>
 	</Object>
 	<Object type="0xC68C" id="Rewind Blade">
 		<Class>Projectile</Class>
@@ -612,7 +599,6 @@
 				</Texture>
 			</Frame>
 		</Animation>
-		<Afterimage>3</Afterimage>
 	</Object>
 	<Object type="0xC68D" id="Stolen Moment">
 		<Class>Projectile</Class>
@@ -668,7 +654,6 @@
 				</Texture>
 			</Frame>
 		</Animation>
-		<Afterimage>3</Afterimage>
 	</Object>
 	<Object type="0xC68E" id="Decree Lance">
 		<Class>Projectile</Class>
@@ -696,7 +681,6 @@
 				</Texture>
 			</Frame>
 		</Animation>
-		<Afterimage>3</Afterimage>
 	</Object>
 	<Object type="0xC64B" id="Sovereign Star">
 		<Class>Projectile</Class>
@@ -752,7 +736,6 @@
 				</Texture>
 			</Frame>
 		</Animation>
-		<Afterimage>2</Afterimage>
 	</Object>
 	<Object type="0xC68F" id="Gilded Quill">
 		<Class>Projectile</Class>
@@ -780,7 +763,6 @@
 				</Texture>
 			</Frame>
 		</Animation>
-		<Afterimage>3</Afterimage>
 	</Object>
 	<Object type="0xC64D" id="Void Ember">
 		<Class>Projectile</Class>
@@ -808,7 +790,6 @@
 				</Texture>
 			</Frame>
 		</Animation>
-		<Afterimage>2</Afterimage>
 	</Object>
 	<Object type="0xC690" id="Halo Shard">
 		<Class>Projectile</Class>
@@ -2899,7 +2880,6 @@
 				</Texture>
 			</Frame>
 		</Animation>
-		<Afterimage>3</Afterimage>
 	</Object>
 	<Object type="0xC699" id="Static Orb">
 		<Class>Projectile</Class>
@@ -2975,7 +2955,6 @@
 				</Texture>
 			</Frame>
 		</Animation>
-		<Afterimage>4</Afterimage>
 	</Object>
 	<Object type="0xC69C" id="Drum Beat">
 		<Class>Projectile</Class>
@@ -3003,7 +2982,6 @@
 				</Texture>
 			</Frame>
 		</Animation>
-		<Afterimage>2</Afterimage>
 	</Object>
 	<Object type="0xC69D" id="Storm Feather">
 		<Class>Projectile</Class>
@@ -3031,7 +3009,6 @@
 				</Texture>
 			</Frame>
 		</Animation>
-		<Afterimage>2</Afterimage>
 	</Object>
 	<Object type="0xC6A6" id="Ink Lash">
 		<Class>Projectile</Class>
@@ -3059,7 +3036,6 @@
 				</Texture>
 			</Frame>
 		</Animation>
-		<Afterimage>3</Afterimage>
 	</Object>
 	<Object type="0xC6A7" id="Living Blot">
 		<Class>Projectile</Class>
@@ -3141,7 +3117,6 @@
 				</Texture>
 			</Frame>
 		</Animation>
-		<Afterimage>2</Afterimage>
 	</Object>
 	<Object type="0xC6AA" id="Master's Stroke">
 		<Class>Projectile</Class>
@@ -3169,7 +3144,6 @@
 				</Texture>
 			</Frame>
 		</Animation>
-		<Afterimage>5</Afterimage>
 	</Object>
 	<Object type="0xC6AB" id="Gilt Splinter">
 		<Class>Projectile</Class>
@@ -3197,7 +3171,6 @@
 				</Texture>
 			</Frame>
 		</Animation>
-		<Afterimage>2</Afterimage>
 	</Object>
 	<Object type="0xC6B5" id="Sky Fang">
 		<Class>Projectile</Class>
@@ -3225,7 +3198,6 @@
 				</Texture>
 			</Frame>
 		</Animation>
-		<Afterimage>3</Afterimage>
 	</Object>
 	<Object type="0xC6B6" id="Plume Dart">
 		<Class>Projectile</Class>
@@ -3253,7 +3225,6 @@
 				</Texture>
 			</Frame>
 		</Animation>
-		<Afterimage>2</Afterimage>
 	</Object>
 	<Object type="0xC6B7" id="Wind Scale">
 		<Class>Projectile</Class>
@@ -3308,7 +3279,6 @@
 				</Texture>
 			</Frame>
 		</Animation>
-		<Afterimage>4</Afterimage>
 	</Object>
 	<Object type="0xC6B9" id="Acid Gob">
 		<Class>Projectile</Class>
@@ -3390,7 +3360,6 @@
 				</Texture>
 			</Frame>
 		</Animation>
-		<Afterimage>2</Afterimage>
 	</Object>
 	<Object type="0xC6C9" id="Razor Card">
 		<Class>Projectile</Class>
@@ -3418,7 +3387,6 @@
 				</Texture>
 			</Frame>
 		</Animation>
-		<Afterimage>2</Afterimage>
 	</Object>
 	<Object type="0xC6CA" id="High Chip">
 		<Class>Projectile</Class>
@@ -3473,7 +3441,6 @@
 				</Texture>
 			</Frame>
 		</Animation>
-		<Afterimage>2</Afterimage>
 	</Object>
 	<Object type="0xC6CC" id="Black Spade">
 		<Class>Projectile</Class>
@@ -3501,7 +3468,6 @@
 				</Texture>
 			</Frame>
 		</Animation>
-		<Afterimage>3</Afterimage>
 	</Object>
 	<Object type="0xC6CD" id="Loaded Die">
 		<Class>Projectile</Class>
@@ -3583,7 +3549,6 @@
 				</Texture>
 			</Frame>
 		</Animation>
-		<Afterimage>4</Afterimage>
 	</Object>
 	<Object type="0xC6D8" id="Dawn Crescent">
 		<Class>Projectile</Class>
@@ -3611,7 +3576,6 @@
 				</Texture>
 			</Frame>
 		</Animation>
-		<Afterimage>3</Afterimage>
 	</Object>
 	<Object type="0xC6D9" id="Pathfinder">
 		<Class>Projectile</Class>
@@ -3639,7 +3603,6 @@
 				</Texture>
 			</Frame>
 		</Animation>
-		<Afterimage>3</Afterimage>
 	</Object>
 	<Object type="0xC6DA" id="Climbing Star">
 		<Class>Projectile</Class>
@@ -3694,7 +3657,6 @@
 				</Texture>
 			</Frame>
 		</Animation>
-		<Afterimage>2</Afterimage>
 	</Object>
 	<Object type="0xC6DC" id="Sun Lance">
 		<Class>Projectile</Class>
@@ -3722,7 +3684,6 @@
 				</Texture>
 			</Frame>
 		</Animation>
-		<Afterimage>4</Afterimage>
 	</Object>
 	<Object type="0xC6DD" id="Dawn Spark">
 		<Class>Projectile</Class>

@@ -2413,19 +2413,9 @@ fn draw_projectile(scene: &Scene, renderer: &mut Renderer, redrawer: &mut Redraw
     // how far the picture's middle trails the shot's, on the screen
     let behind = back as f32 * size as f32 / 100.0 * 5.0 * k;
     let (bx, by) = (angle.cos() as f32 * behind, angle.sin() as f32 * behind);
-    let mut at = |x: f64, y: f64, tint: Tint| {
-        let [px, py] = cam.to_screen(x, y, p.z + p.floor);
-        let quad = Quad::rotated(px - bx, py - by, sprite.w as f32 * k, sprite.h as f32 * k, angle as f32);
-        renderer.sprite(sprite.rect, quad, tint);
-    };
-    // the copies fading behind it, the furthest first: only a look, the shot itself is what hits
-    let step = 0.2 * sprite.w as f64 / TILE_PX;
-    for i in (1..=look_desc.afterimages).rev() {
-        let mut ghost = tint;
-        ghost.mul[3] *= 0.42 * (1.0 - i as f32 / (look_desc.afterimages + 1) as f32);
-        at(p.x - p.heading.cos() * step * i as f64, p.y - p.heading.sin() * step * i as f64, ghost);
-    }
-    at(p.x, p.y, tint);
+    let [px, py] = cam.to_screen(p.x, p.y, p.z + p.floor);
+    let quad = Quad::rotated(px - bx, py - by, sprite.w as f32 * k, sprite.h as f32 * k, angle as f32);
+    renderer.sprite(sprite.rect, quad, tint);
 }
 
 /// `Object3D.draw`: the model turned by the object's Rotation (degrees) and its own turn
