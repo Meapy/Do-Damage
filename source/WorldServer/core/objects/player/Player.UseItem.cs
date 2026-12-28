@@ -2137,7 +2137,7 @@ namespace WorldServer.core.objects
         // held and mana lasts (Player.Effects takes it off when the mana runs out)
         private ConditionEffectIndex? _heldAbilityEffect;
 
-        private void AEShurikenAbility(int time, TickTime tickTime, Item item, Position target, ActivateEffect eff, int useType)
+        internal void AEShurikenAbility(int time, TickTime tickTime, Item item, Position target, ActivateEffect eff, int useType)
         {
             ConditionEffectIndex effect = ConditionEffectIndex.NinjaSpeedy;
             if (eff.ConditionEffect != null)
@@ -2156,6 +2156,8 @@ namespace WorldServer.core.objects
                     if (Mana >= item.MpEndCost)
                         Mana -= item.MpEndCost;
                     RemoveCondition(effect);
+                    // its drain ends with it: it went on until the mana was nearly out
+                    RemoveCondition(ConditionEffectIndex.ManaDeplete);
                     _heldAbilityEffect = null;
                     break;
             }

@@ -35,6 +35,7 @@ details). Add to a group's line when a change adds to it, rather than adding ano
 
 ### Ninja
 - **No more negative mana:** holding a star as your mana ran out could take it below zero, where you couldn't let go of the star and got no mana back. Now the star stops at zero and your mana comes back as usual.
+- **Let go and the drain stops:** the Daybreak Chakram, and the Knight's Crystal Shield, kept draining your mana after you let go, until it was nearly gone.
 
 ### Items
 - **Pet generators fit their slots:** the Kitsune Spirit, Jade Golem, Oni Warlord, Abyssal Krakenling, Ember Matriarch, Ember Wyrmling, Lantern Wisp and Pyramid Artifact Generators no longer spill over the items around them in the vault, your bags and everywhere else.

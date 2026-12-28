@@ -1,9 +1,11 @@
 using System.Collections.Generic;
 using System.Reflection;
 using System.Runtime.CompilerServices;
+using System.Xml.Linq;
 using Shared.resources;
 using WorldServer.core.net.stats;
 using WorldServer.core.objects;
+using WorldServer.core.worlds;
 using Xunit;
 
 namespace Tests
@@ -43,6 +45,23 @@ namespace Tests
             player.DrainHeldStar(0.1f);
             Assert.Equal(4, player.Mana);
             Assert.True(player.HasConditionEffect(ConditionEffectIndex.NinjaSpeedy));
+        }
+
+        // the Crystal Shield's drain (ManaDeplete) is for as long as it's held
+        [Fact]
+        public void LettingGoOfAHeldAbilityEndsItsDrain()
+        {
+            var player = Holding(200);
+            var item = (Item)RuntimeHelpers.GetUninitializedObject(typeof(Item));
+            var held = new ActivateEffect(XElement.Parse("<Activate effect=\"Invulnerable\">ShurikenAbility</Activate>"));
+
+            player.AEShurikenAbility(0, default, item, default, held, Player.START_USE);
+            Assert.True(player.HasConditionEffect(ConditionEffectIndex.Invulnerable));
+            Assert.True(player.HasConditionEffect(ConditionEffectIndex.ManaDeplete));
+
+            player.AEShurikenAbility(0, default, item, default, held, Player.END_USE);
+            Assert.False(player.HasConditionEffect(ConditionEffectIndex.Invulnerable));
+            Assert.False(player.HasConditionEffect(ConditionEffectIndex.ManaDeplete));
         }
 
         [Fact]

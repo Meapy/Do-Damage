@@ -23,6 +23,7 @@ Release 2.7.10: the Elder Ice Tomb, the Elder Mad Lab, White Winter's extra whit
 
 ### Ninja
 - **No more negative mana:** a held star that ran you out of mana could take it below zero, most easily when something Quieted you. From then on the star couldn't be let go, no mana came back, and it kept falling until you left. Now the star stops at zero, and your mana comes back as usual.
+- **Let go and the drain stops:** the Daybreak Chakram (40 mana a second) and the Knight's Crystal Shield (70) went on draining after you let go, until your mana was nearly gone. Now they drain only while held, as their tooltips say.
 
 ### Items
 - **Pet generators fit their slots:** eight of them (Kitsune Spirit, Jade Golem, Oni Warlord, Abyssal Krakenling, Ember Matriarch, Ember Wyrmling, Lantern Wisp and Pyramid Artifact) were drawn up to ten times too big, or twice too wide, over the items around them. They're now the size of any other item wherever items show: the vault, bags, trades, the Marketplace, the forge.
@@ -166,6 +167,7 @@ Release 2.7.10: the Elder Ice Tomb, the Elder Mad Lab, White Winter's extra whit
 ### Negative mana
 - What and why: reported by the owner with a picture (a Ninja at -191). A held star's drain (`Player.Effects.cs`) stopped only at exactly 0, and went past it when Quiet had just emptied the mana, when a slow tick took 2 from the last 1, or when the star was pressed at 0. Below 0, `UseItem` also refused the release (less mana than the star's `MpCost` of 0), and nothing regenerates while a star is held. The drain now stops at 0 or less, and `Player.Mana` never goes below 0, whatever takes it.
 - World server only; nobody is disconnected. No Redis data to migrate: a character saved below 0 comes back in at 0.
+- The Crystal Shield and the Daybreak Chakram (`NinjaST1`): `AEShurikenAbility` took off the held effect on release but not `ManaDeplete`, which went on until less than a second's worth was left. It goes with the release now, which makes both cheaper to use in short bursts.
 
 ### Tooltips with only a name beside the icon
 - `draw_tooltip` (`client-rs/app/src/hud.rs`) took a tooltip's first two lines to be the title and its tag, so an item without a tag (pet stones) had its first rule drawn beside the icon. `lines_beside_icon` stops at the rule, and a title alone is centred on the icon. Client only.
@@ -307,7 +309,7 @@ disconnected, and no Redis data changes.
 ## Checks
 
 - The Lil' Bes gift: all 1,115 server tests, with a new one for its first and last day, what it gives and once per account; all 237 client tests; no line missing in any language; the wiki built and its Quests page read. Not claimed in the game: it goes the same way as the two gifts before it. No native speaker has read the translations.
-- Negative mana: all 1,120 server tests, with new ones for a held star running out on an ordinary tick, on a slow one and with none to begin with, and for mana never going below 0. Not played in the game.
+- Negative mana: all 1,121 server tests, with new ones for a held star running out on an ordinary tick, on a slow one and with none to begin with, for mana never going below 0, and for a held ability's drain ending as it's let go. Not played in the game.
 - The loot calculator: all 1,114 server tests, one of them comparing the calculator's drop tables with the game's. The page's maths against the server's own functions for every drop of every monster in it and four kinds of player: 49,780 chances, all the same. The simulator against the odds for 90 bosses, 40,000 kills each. Links from 1,144 items, bosses and dungeons to it open what they name. Used in a browser on a desktop and at a phone's size: both searches, options, kills so far, bags, wish list, sets, shared links, Back. Not compared with bags dropped in the game.
 - The DPS calculator: the page's script and the wiki's own maths agree on all 268 weapons in six setups each, and the number of shots that hit agrees with shots flown step by step for six weapons that spread, but for one shot at a few distances. The site built and every page audited; the calculator used in a browser, at phone size too. Not compared with a Training Dummy in the game.
 - The website and wiki for search engines: the site built and every page audited by a script (titles and descriptions there, unlike any other page's and short enough, one h1, tags, breadcrumbs that parse, no broken links or anchors). On a real Caddy with the deploy's own lines: all 56 old addresses answer 301 to a page that's there, a wrong address gets the 404 page as a 404, only files with `?v=` are cached. The deploy's Caddyfile for the website's machine passes `caddy validate`. Looked at in the browser: the home page, a class page and Classes, the first and last at a phone's size too. Not checked: the gateway's page with its new title, as built for the web.
