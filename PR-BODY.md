@@ -113,7 +113,13 @@ Release 2.7.10: the Elder Ice Tomb, the Elder Mad Lab, White Winter's extra whit
 - `redraw_padded`, `outline` and `glow_filter` go a row at a time, with running sums for the glow's blur, about four times as fast for the same pictures. With the proper sizes a Legendary boss's picture takes 1.6 ms.
 - `--bench` also logs the slowest frame of each two seconds.
 - Client; the sizes are the world server's. Nobody is disconnected.
-- Not done: the world server's full garbage collections stopped every world for 0.3 to 1.2 seconds seven times from 26 to 28 December (its log's "GC pause"); that is another lag spike, not this one.
+
+### Where the world server's long pauses go
+- What and why: asked for by the owner. The start of a full background garbage collection stopped every world for 0.3 to 1.6 seconds ten times from 18 to 29 December. The cause isn't known yet: the log didn't say which step took the time, and the same collection takes under 1 ms on a test stack.
+- `GcPauseLog` now adds to each "GC pause" line how long stopping the threads, preparing, collecting and restarting them took, and the processor time the server used since the pause before. Little of it across a long pause means the machine gave the server no time; a lot means the collector was working ("system": in Linux).
+- Ruled out, in SETUP-LOCAL.md beside the collector's settings: memory handed back to Linux, disk reads, the size of the heap, the hourly `drop_caches`.
+- World server; nobody is disconnected. No Redis data touched, nothing for the owner to do.
+- Not done: the pauses themselves. Read the first long one in the log after this is live.
 
 ### The Elder Ice Tomb
 - What and why: asked for by the owner; the Ice Tomb was the hardest dungeon without an Elder version. `BehaviorDb.IceTomb.cs` builds both tombs from one `FrozenTombBehaviours(db, elder)`; the Elder phases' floors are in `IceTombElder.cs`. Taken from the other Elder dungeons: braziers that light the floors round them, tiered loot a step up, and an Elder-only phase for each mini-boss. The regular fight is unchanged but for the portal it can leave.

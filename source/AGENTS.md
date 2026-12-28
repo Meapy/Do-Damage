@@ -224,7 +224,7 @@ dotnet test source\Tests                                                        
   `/opt/bsk/build/live/<slot>/logs/wServer/`, `/opt/bsk/app/logs/` and `journalctl -u bsk-world` /
   `-u 'bsk-gateway@*'`. Slow ticks (>200 ms) and message passes (>100 ms) are logged; every 30 s
   each busy world logs "Tick stats" (`core/worlds/TickProfile.cs`), and GC pauses over 50 ms log
-  "GC pause" (`core/GcPauseLog.cs`): measure with those. `python deploy\deploy.py --status` shows
+  "GC pause" with where the time went (`core/GcPauseLog.cs`): measure with those. `python deploy\deploy.py --status` shows
   the VPS services and slots; Redis there is `redis-cli -p 6379`.
 - **Deploying** comes with the next release (ask the owner first; ../AGENTS.md, Git): world
   servers roll (below), the account server restart pauses sign-ins for seconds, a new gateway
