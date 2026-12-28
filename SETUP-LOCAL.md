@@ -4230,7 +4230,8 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
     all four tabs; the Imprints tab lists only what fits the picked gear, everything with none,
     and scrolls); imprint marks in the trade window, player cards and the character list
     (`<ItemDatas>`); damage that ignored defense (`DamageMessage.Pierce`, now set for `noDef`) in
-    purple, and Wounds' count no longer shown; any click closes the chat box, 500 lines kept across
+    purple, and Wounds' count no longer shown; any click closes the chat box
+    (since 2.7.10 keeping the unsent line for the next Enter: `ChatHistory`), 500 lines kept across
     characters, wheel scrolling and a scroll bar; the fame bar full with no goal. Ships with a
     client release; an older client ignores message 117 and keeps working.
 

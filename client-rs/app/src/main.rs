@@ -687,9 +687,29 @@ struct ChatHistory {
     lines: Vec<String>,
     at: Option<usize>,
     draft: String,
+    /// What was typed when the box was closed by a click, for the chat key to bring back.
+    unsent: Option<textedit::LineEdit>,
 }
 
 impl ChatHistory {
+    /// The box closes, or opens on something else, by a click: keep what was typed in it. An
+    /// empty line, or one with only what a key put there ("/g ", "/tell Name "), isn't kept and
+    /// leaves the last kept one.
+    fn set_aside(&mut self, input: Option<textedit::LineEdit>) {
+        self.reset_navigation();
+        let Some(input) = input else { return };
+        let words: Vec<&str> = input.text.split_whitespace().collect();
+        if !matches!(words[..], [] | ["/" | "/g" | "/p" | "/tell"] | ["/tell", _]) {
+            self.unsent = Some(input);
+        }
+    }
+
+    /// The line the chat key opens the box on: the one set aside, or an empty one.
+    fn open(&mut self) -> textedit::LineEdit {
+        self.reset_navigation();
+        self.unsent.take().unwrap_or_else(|| chat_line(String::new()))
+    }
+
     fn submit(&mut self, line: &str) {
         self.lines.push(line.to_owned());
         self.reset_navigation();
@@ -1852,6 +1872,7 @@ impl App {
         self.search_map = 0;
         self.chat_input = None;
         self.chat_history.reset_navigation();
+        self.chat_history.unsent = None;
         self.game_menu = false;
         self.npcs.close();
         self.quests.reset();
@@ -2666,8 +2687,10 @@ impl App {
                 self.keys.clear();
             }
             touch::Control::Chat => {
-                self.chat_history.reset_navigation();
-                self.chat_input = Some(chat_line(String::new()));
+                // (tapped with the box open, it stays as it is)
+                if self.chat_input.is_none() {
+                    self.chat_input = Some(self.chat_history.open());
+                }
                 self.keys.clear();
             }
             touch::Control::Fullscreen => touch::page::toggle_fullscreen(),
@@ -3048,16 +3071,16 @@ impl App {
             }
             // TextBox's keys: chat, a command, a tell (Tab cycles who to), guild and party.
             let open = match bind {
-                Some(Bind::Chat) => Some(String::new()),
-                Some(Bind::Command) => Some("/".to_owned()),
-                Some(Bind::Tell) => Some(self.tell_prefix()),
-                Some(Bind::GuildChat) => Some("/g ".to_owned()),
-                Some(Bind::PartyChat) => Some("/p ".to_owned()),
+                Some(Bind::Chat) => Some(self.chat_history.open()),
+                Some(Bind::Command) => Some(chat_line("/")),
+                Some(Bind::Tell) => Some(chat_line(self.tell_prefix())),
+                Some(Bind::GuildChat) => Some(chat_line("/g ")),
+                Some(Bind::PartyChat) => Some(chat_line("/p ")),
                 _ => None,
             };
             if open.is_some() {
                 self.chat_history.reset_navigation();
-                self.chat_input = open.map(chat_line);
+                self.chat_input = open;
                 self.keys.clear();
                 self.mouse_down = false;
                 return;
@@ -3778,7 +3801,8 @@ impl App {
                 }
             }
             // A click anywhere while the chat box is open closes it, and does nothing else (a
-            // player's name in the chat still opens a whisper).
+            // player's name in the chat still opens a whisper). What was typed is kept for the
+            // next time it opens.
             if self.chat_input.is_some() {
                 let chat_clicks = &self.chat_clicks;
                 let on_click = |(x, y): (f64, f64)| {
@@ -3793,8 +3817,7 @@ impl App {
                 // (by touch, not a tap on the box itself, which brings the keyboard back)
                 let on_box = |pos| self.touch.on && textedit::boxes::on_box(pos);
                 if self.clicks.iter().any(|&(down, pos)| down && !on_click(pos) && !on_box(pos)) {
-                    self.chat_input = None;
-                    self.chat_history.reset_navigation();
+                    self.chat_history.set_aside(self.chat_input.take());
                     self.clicks.clear();
                     self.mouse_down = false;
                 }
@@ -4301,7 +4324,7 @@ impl App {
                                 match here {
                                     Some(o) => self.hud.open_menu(o.id, pos),
                                     None => {
-                                        self.chat_history.reset_navigation();
+                                        self.chat_history.set_aside(self.chat_input.take());
                                         self.chat_input = Some(chat_line(format!("/tell {name} ")));
                                     }
                                 }
@@ -4347,7 +4370,7 @@ impl App {
                         continue;
                     }
                     if let Some(line) = apply_action(game, p, action, now, data) {
-                        self.chat_history.reset_navigation();
+                        self.chat_history.set_aside(self.chat_input.take());
                         self.chat_input = Some(chat_line(line));
                     }
                 }
@@ -5709,6 +5732,32 @@ mod held_keys_tests {
 #[cfg(test)]
 mod chat_history_tests {
     use super::{chat_line, ChatHistory};
+
+    #[test]
+    fn a_line_clicked_away_from_comes_back_once() {
+        let mut history = ChatHistory::default();
+        let mut line = chat_line("hello there");
+        line.cursor = 5;
+        history.set_aside(Some(line.clone()));
+        // the cursor comes back where it was, too
+        assert_eq!(history.open(), line);
+        assert_eq!(history.open(), chat_line(""));
+    }
+
+    #[test]
+    fn a_line_with_nothing_typed_leaves_the_kept_one() {
+        let mut history = ChatHistory::default();
+        history.set_aside(Some(chat_line("hello")));
+        for bare in ["", "  ", "/", "/g ", "/p ", "/tell Bob "] {
+            history.set_aside(Some(chat_line(bare)));
+        }
+        history.set_aside(None);
+        assert_eq!(history.open().text, "hello");
+        for typed in ["/g hi", "/tell Bob hi", "/nexus"] {
+            history.set_aside(Some(chat_line(typed)));
+            assert_eq!(history.open().text, typed);
+        }
+    }
 
     #[test]
     fn up_and_down_recall_lines_and_restore_the_draft() {

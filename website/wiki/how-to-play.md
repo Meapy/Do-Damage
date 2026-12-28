@@ -21,7 +21,7 @@ blurb: The controls, your stats, loot, potions, and what's at stake.
 | <kbd>0</kbd> | Enter a portal, or talk to who's beside you |
 | <kbd>R</kbd> | Back to the Nexus |
 | Middle mouse | Ping a spot for your party and guild |
-| <kbd>Enter</kbd> | Chat. <kbd>Tab</kbd> whispers, <kbd>G</kbd> guild chat, <kbd>P</kbd> party chat; the menu by the chat box picks what it shows |
+| <kbd>Enter</kbd> | Chat. <kbd>Tab</kbd> whispers, <kbd>G</kbd> guild chat, <kbd>P</kbd> party chat; the menu by the chat box picks what it shows. Click away and your unsent line is kept for the next <kbd>Enter</kbd>; <kbd>Escape</kbd> drops it |
 
 Every key can be changed in Options (<kbd>O</kbd>). Its **Graphics** tab has **World brightness**, if
 the world is too bright or too dark for you, and switches for the glow, vivid colours and HDR.

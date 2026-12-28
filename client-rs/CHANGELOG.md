@@ -58,6 +58,9 @@ details). Add to a group's line when a change adds to it, rather than adding ano
 - **Every translation gone over:** the ten there were have had thousands of lines corrected: words that said the wrong thing, the same thing called by two names, and stiff or broken sentences.
 - **Chat in your own script:** everyone now sees Korean, Japanese and Chinese in chat, whatever language they play in, and you can type them in the desktop game with your keyboard's usual input. Quick lines in any alphabet but the Latin one are no longer dropped as spam.
 
+### Chat
+- **Click away without losing your message:** a click outside the chat box still closes it, but what you were typing is there when you open chat again. Escape throws it away.
+
 ### First Steps
 - **Everyone can beat the raised Elder Limon:** the whole Lantern Company comes running as you use Morrow's Relic, even if you sent your guide away. They fight him to the end now, instead of stopping at a third of his health, and hunt the souls and sprites that chase you, while Bram's shield, Dorrin's shout and Sister Oda's bigger heals keep you going. Land some hits of your own for his loot.
 - **You can't die in your own Elder Sprite World:** a blow that would kill you puts you back at full health where you stand, every time. Not in Hard Mode.
