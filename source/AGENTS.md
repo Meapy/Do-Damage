@@ -424,6 +424,9 @@ dotnet test source\Tests                                                        
   `/fame/replay` or the client's `--screen replay:<account>:<char>`. A new kind of record goes
   in as a new kind number (older clients pass unknown kinds over), not a new `Version`: the keys
   held (`KindKeys`, from the client's `REPLAY_KEYS`) are kind 4.
+- **How players found us** (`Shared/database/FoundUsPoll.cs`): the hash `poll.foundUs`, account id to
+  `<answer>|<unix time>` (`skip`: closed the card), and `poll.foundUs.asked.<account>`, a day long. To
+  see the client's card again on a test stack, `HDEL` the one and `DEL` the other, then enter the Nexus.
 - **Gold store** (`Shared/database/GoldStore.cs`, `App/Controllers/GoldController.cs`):
   `gold.order.<id>` hashes (paid ones kept for good: they're the payment records),
   `gold.orders.<acc>`, `gold.capture.<id>`, `gold.sales`, `gold.log`, `gold.session.<token>`,

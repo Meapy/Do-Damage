@@ -227,6 +227,9 @@ pub struct Game {
     pub keys: Vec<u32>,
     /// A gold discount the server just told us of (`GlobalNotification` kind 1), for its banner.
     pub gold_sale: Option<crate::goldsale::Notice>,
+    /// The server asks how we found the game (true), or a new world came, where an earlier
+    /// question doesn't belong (false): for the Nexus's card (`foundus.rs`).
+    pub found_us: Option<bool>,
     /// When merchants last spoke (`Merchant.update`'s balloons every 5 s), and which message.
     merchant_talk: std::collections::HashMap<i32, (i32, usize)>,
     /// When the ability (Space) can be used again (`Player.nextAltAttack_`).
@@ -571,6 +574,7 @@ impl Game {
             teleport_asked: None,
             keys: Vec::new(),
             gold_sale: None,
+            found_us: None,
             merchant_talk: Default::default(),
             next_ability: 0,
             next_note: 0,
@@ -824,6 +828,7 @@ impl Game {
                 // whose picture the quest arrow drew at the view's edge until a new quest came
                 self.quest = None;
                 self.guide.clear();
+                self.found_us = Some(false);
                 self.first_guide = None;
                 self.first_guide_hello = false;
                 self.white_bag_at = None;
@@ -1021,6 +1026,7 @@ impl Game {
             ServerMessage::GlobalNotification(n) if n.kind == crate::goldsale::KIND => {
                 self.gold_sale = crate::goldsale::parse(&n.text);
             }
+            ServerMessage::GlobalNotification(n) if n.kind == crate::foundus::KIND => self.found_us = Some(true),
             ServerMessage::GlobalNotification(n) => {
                 let key = match n.text.as_str() {
                     "yellow" => Some(0xF5D33C),

@@ -50,6 +50,7 @@ details). Add to a group's line when a change adds to it, rather than adding ano
 
 ### Nexus
 - **A full pond for new characters:** whenever a level 1 character comes to the Nexus, the XP ducks on the pond are back up to 100, even if some of the last ones are still swimming.
+- **How did you find us?** A small card in the corner of the Nexus asks, once. Pick an answer or close it, and it doesn't come back.
 
 ### Languages
 - **Seven new languages:** Korean, Japanese, Chinese (Simplified and Traditional), Thai, Vietnamese and Indonesian, eighteen in all. The game starts in your computer's language; change it in Options, under Language.

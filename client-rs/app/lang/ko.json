@@ -2333,5 +2333,10 @@
 "is requesting help in {place}. Accept the call or /visit them, or {link}.": "님이 {place}에서 도움을 요청합니다. 요청을 수락하거나 /visit을 쓰거나 {link}.",
 "click here to join and help": "여기를 클릭해 도와주러 가세요",
 "Keep the English names of items, monsters and places": "아이템, 몬스터, 장소 이름을 영어로 유지",
-"Account server: {address}": "계정 서버: {address}"
+"Account server: {address}": "계정 서버: {address}",
+"How did you find Do Damage?": "Do Damage를 어떻게 알게 되셨나요?",
+"RealmDex website": "RealmDex 웹사이트",
+"RealmDex Discord": "RealmDex Discord",
+"Friends": "친구",
+"Thank you!": "감사합니다!"
 }

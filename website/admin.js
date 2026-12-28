@@ -301,6 +301,7 @@
     renderRanks("top-monsters", weekly.topMonsters, "kills", " kills");
     renderWeeklyDays(weekly.days);
     renderCountries(data.countries || []);
+    renderFoundUs(data.foundUs || {});
     renderGold(data.gold || {});
     renderEconomy(data.economy || {});
   }
@@ -364,6 +365,34 @@
     allCountries = !allCountries;
     renderCountries(countries);
   });
+
+  // The Nexus poll: how each answer did, the most given first (FoundUsPoll)
+  function renderFoundUs(data) {
+    var answers = (data.answers || []).slice().sort(function (a, b) { return b.players - a.players; });
+    var total = answers.reduce(function (sum, answer) { return sum + answer.players; }, 0);
+    var most = Math.max(1, answers.length ? answers[0].players : 0);
+    var recent = answers.reduce(function (sum, answer) { return sum + answer.recent; }, 0);
+    var skipped = Number(data.skipped) || 0;
+    var target = el("found-us");
+    clear(target);
+    setText("found-count", (total === 1 ? "1 answer" : fmt(total) + " answers") + (recent ? " · +" + fmt(recent) + " in " + selectedDays + " days" : "") + (skipped ? " · " + fmt(skipped) + " closed it" : ""));
+    el("found-empty").hidden = total > 0;
+    target.hidden = !total;
+    if (!total) return;
+    answers.forEach(function (answer) {
+      var item = node("div", "admin-server");
+      var name = node("span", "admin-server-name", answer.name);
+      if (answer.recent) name.appendChild(node("small", "admin-on", "+" + fmt(answer.recent)));
+      item.appendChild(name);
+      item.appendChild(node("strong", "admin-server-load", fmt(answer.players) + " · " + Math.round(answer.players / total * 100) + "%"));
+      var meter = node("span", "admin-meter");
+      var fill = node("i", "admin-meter-fill");
+      fill.style.width = (answer.players / most * 100).toFixed(1) + "%";
+      meter.appendChild(fill);
+      item.appendChild(meter);
+      target.appendChild(item);
+    });
+  }
 
   function renderWeekly(counts) {
     var items = [

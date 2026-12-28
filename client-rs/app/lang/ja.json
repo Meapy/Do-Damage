@@ -2333,5 +2333,10 @@
 "is requesting help in {place}. Accept the call or /visit them, or {link}.": "が{place}で助けを求めています。呼びかけに応じるか、/visitを使うか、{link}。",
 "click here to join and help": "ここをクリックして助けに行きましょう",
 "Keep the English names of items, monsters and places": "アイテム、モンスター、場所の名前を英語のままにする",
-"Account server: {address}": "アカウントサーバー: {address}"
+"Account server: {address}": "アカウントサーバー: {address}",
+"How did you find Do Damage?": "Do Damageをどこで知りましたか？",
+"RealmDex website": "RealmDexのサイト",
+"RealmDex Discord": "RealmDexのDiscord",
+"Friends": "友だち",
+"Thank you!": "ありがとうございます！"
 }

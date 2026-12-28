@@ -119,6 +119,8 @@ namespace App.Controllers
                 return new { name, kills = entry.Kills };
             }).ToArray();
 
+            var foundUs = FoundUsPoll.Read(db, now.Date.AddDays(-days + 1), admins);
+
             return Ok(new
             {
                 generatedAt = now,
@@ -146,6 +148,11 @@ namespace App.Controllers
                 countries = StaffCountry.Since(db, now.Date.AddDays(-days + 1),
                     StaffOnline.Of(_core.ISManager.GetServerList()).Where(player => !player.Testing).Select(player => player.AccountId).ToArray(), admins)
                     .Select(country => new { code = country.Code, players = country.Players, online = country.Online }),
+                foundUs = new
+                {
+                    answers = foundUs.Answers.Select(answer => new { id = answer.Id, name = answer.Label, players = answer.Players, recent = answer.Recent }),
+                    skipped = foundUs.Skipped
+                },
                 gold = GoldSummary(db, admins),
                 historyDays = days
             });

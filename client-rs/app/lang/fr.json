@@ -2333,5 +2333,10 @@
 "is requesting help in {place}. Accept the call or /visit them, or {link}.": "demande de l'aide ici : {place}. Acceptez l'appel, utilisez /visit ou {link}.",
 "click here to join and help": "cliquez ici pour aller l'aider",
 "Keep the English names of items, monsters and places": "Garder les noms anglais des objets, monstres et lieux",
-"Account server: {address}": "Serveur de comptes : {address}"
+"Account server: {address}": "Serveur de comptes : {address}",
+"How did you find Do Damage?": "Comment avez-vous découvert Do Damage ?",
+"RealmDex website": "Site de RealmDex",
+"RealmDex Discord": "Discord de RealmDex",
+"Friends": "Amis",
+"Thank you!": "Merci !"
 }

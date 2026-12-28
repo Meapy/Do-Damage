@@ -2333,5 +2333,10 @@
 "is requesting help in {place}. Accept the call or /visit them, or {link}.": "просить про допомогу. Місце: {place}. Прийміть виклик, введіть /visit або {link}.",
 "click here to join and help": "натисніть тут, щоб прийти на допомогу",
 "Keep the English names of items, monsters and places": "Залишити англійські назви предметів, монстрів і місць",
-"Account server: {address}": "Сервер облікових записів: {address}"
+"Account server: {address}": "Сервер облікових записів: {address}",
+"How did you find Do Damage?": "Як ви дізналися про Do Damage?",
+"RealmDex website": "Сайт RealmDex",
+"RealmDex Discord": "Discord RealmDex",
+"Friends": "Друзі",
+"Thank you!": "Дякуємо!"
 }

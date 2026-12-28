@@ -2333,5 +2333,10 @@
 "is requesting help in {place}. Accept the call or /visit them, or {link}.": "yardım istiyor. Yer: {place}. Çağrıyı kabul et, /visit kullan ya da {link}.",
 "click here to join and help": "katılıp yardım etmek için buraya tıkla",
 "Keep the English names of items, monsters and places": "Eşya, canavar ve yer adları İngilizce kalsın",
-"Account server: {address}": "Hesap sunucusu: {address}"
+"Account server: {address}": "Hesap sunucusu: {address}",
+"How did you find Do Damage?": "Do Damage'ı nereden buldun?",
+"RealmDex website": "RealmDex sitesi",
+"RealmDex Discord": "RealmDex Discord'u",
+"Friends": "Arkadaşlar",
+"Thank you!": "Teşekkürler!"
 }

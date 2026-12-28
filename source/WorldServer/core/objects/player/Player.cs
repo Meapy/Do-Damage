@@ -563,6 +563,9 @@ namespace WorldServer.core.objects
                     SendInfo($"{sale.Name}: all gold is {sale.PercentOff}% off in the Gold Store (dodmg.com/gold.html) for the next " +
                              (hours > 1 ? $"{hours} hours." : $"{Math.Max(1, (int)Math.Ceiling(saleLeft.Value.TotalMinutes))} minutes."));
                 }
+                // how they found the game: a small card, until they answer or close it
+                if (Shared.database.FoundUsPoll.ToAsk(Client.GameServer.Database.Conn, AccountId))
+                    Client.SendPacket(GlobalNotificationMessage.AskFoundUs());
             }
 
             commands.Command.AutoAim.Resend(this);

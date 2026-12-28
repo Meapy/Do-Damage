@@ -2333,5 +2333,10 @@
 "is requesting help in {place}. Accept the call or /visit them, or {link}.": "กำลัง​ขอ​ความ​ช่วย​เหลือ​ใน {place} ตอบรับหรือใช้ /visit ไปหา หรือ {link}",
 "click here to join and help": "คลิก​ที่​นี่​เพื่อ​เข้า​ร่วม​และ​ช่วย​เหลือ",
 "Keep the English names of items, monsters and places": "ใช้​ชื่อ​ภาษา​อังกฤษ​สำหรับ​ไอ​เทม มอนสเตอร์ และสถานที่",
-"Account server: {address}": "เซิร์ฟเวอร์​บัญชี: {address}"
+"Account server: {address}": "เซิร์ฟเวอร์​บัญชี: {address}",
+"How did you find Do Damage?": "คุณรู้จัก Do Damage จากไหน?",
+"RealmDex website": "เว็บไซต์ RealmDex",
+"RealmDex Discord": "Discord ของ RealmDex",
+"Friends": "เพื่อน",
+"Thank you!": "ขอบคุณ!"
 }

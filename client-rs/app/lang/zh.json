@@ -2333,5 +2333,10 @@
 "is requesting help in {place}. Accept the call or /visit them, or {link}.": "在{place}请求帮助。接受请求、使用 /visit，或{link}。",
 "click here to join and help": "点击这里前去帮忙",
 "Keep the English names of items, monsters and places": "物品、怪物和地点保留英文名称",
-"Account server: {address}": "账号服务器：{address}"
+"Account server: {address}": "账号服务器：{address}",
+"How did you find Do Damage?": "你是从哪里知道 Do Damage 的？",
+"RealmDex website": "RealmDex 网站",
+"RealmDex Discord": "RealmDex 的 Discord",
+"Friends": "朋友",
+"Thank you!": "谢谢！"
 }

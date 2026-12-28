@@ -307,6 +307,9 @@ Example, the Arena (portal in the shrine's floor north-west of the spawn; monste
 
 ### Pitfalls
 
+- **A build that fails to link** with `LNK2019` naming the client's own functions (`...llvm.<number>`)
+  has a stale incremental cache, not a fault in the code: delete
+  `client-rs/target/debug/incremental/betterskillys-*` and build again.
 - **Git Bash:** use `MSYS_NO_PATHCONV=1` and `C:/Users/...` paths for `--credentials` and
   `--shot`: a `/c/Users/...` path stays on the sign-in screen or saves nothing.
 - **A monster that isn't drawn** shows only its shadow and health bar, with nothing in the log (its

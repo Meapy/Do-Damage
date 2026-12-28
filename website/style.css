@@ -1247,7 +1247,10 @@ a.admin-kpi:hover, a.admin-kpi:focus-visible { border-color: var(--good); }
 .admin-rank-name { overflow: hidden; color: var(--text-dim); text-overflow: ellipsis; white-space: nowrap; }
 .admin-rank-value { color: var(--gold); font-size: .78rem; font-variant-numeric: tabular-nums; }
 .admin-rank-list.compact .admin-rank { min-height: 34px; }
-.admin-countries-panel { margin-top: 12px; }
+.admin-countries-panel, .admin-found-panel { margin-top: 12px; }
+.admin-found { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 4px 24px; }
+.admin-found[hidden] { display: none; }
+.admin-found small { margin-left: 8px; font-size: .72rem; }
 .admin-countries { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); column-gap: 24px; }
 .admin-countries .admin-rank { min-height: 34px; }
 .admin-countries small { margin-left: 8px; font-size: .72rem; }
@@ -1390,7 +1393,7 @@ a.admin-kpi:hover, a.admin-kpi:focus-visible { border-color: var(--good); }
   .admin-weekly-metric { grid-template-columns: 1fr; gap: 3px; }
   .admin-weekly-metric strong { text-align: left; }
   .admin-tools { flex-wrap: wrap; }
-  .admin-countries-panel .admin-panel-head { flex-direction: column; gap: 6px; }
+  .admin-countries-panel .admin-panel-head, .admin-found-panel .admin-panel-head { flex-direction: column; gap: 6px; }
   .admin-updated { margin-left: auto; }
   .admin-player-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .admin-player-head { align-items: flex-start; flex-direction: column; }

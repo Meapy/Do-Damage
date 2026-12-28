@@ -36,6 +36,7 @@ mod itemtip;
 mod login;
 mod lute;
 mod forge;
+mod foundus;
 mod newcomer;
 mod quests;
 mod market;
@@ -362,6 +363,7 @@ struct App {
     community_acts: Vec<community::Act>,
     /// A gold discount's banner (Black Friday), shown on entering the Nexus.
     gold_sale: goldsale::GoldSale,
+    found_us: foundus::FoundUs,
     /// The Collection (the vault's stand) and the Pen Keeper's window, and what they ask of the
     /// server: a Collection request, the Pen Keeper's acts (act, inventory slot).
     collection: collection::Collection,
@@ -3969,6 +3971,22 @@ impl App {
                     login::open_link(screens::GOLD_STORE);
                 }
             }
+            // How we found the game: the Nexus's card takes the clicks on it.
+            match game.found_us.take() {
+                Some(true) => self.found_us.ask(now),
+                Some(false) => self.found_us.clear(),
+                None => {}
+            }
+            let card = &mut self.found_us;
+            self.clicks.retain(|&(down, pos)| match down.then(|| card.click(pos)).flatten() {
+                Some(answer) => {
+                    if let Some(answer) = answer {
+                        game.say(&answer);
+                    }
+                    false
+                }
+                None => true,
+            });
             // The community goals: a click on a banner opens them; while open they take the mouse.
             if !self.community.open && !self.quests.open && !self.pass.open && !self.options_ui.open && !self.game_menu {
                 let (window, acts) = (&mut self.community, &mut self.community_acts);
@@ -4344,6 +4362,7 @@ impl App {
                 }
             }
             self.touch.hud = built.as_ref().map(|p| p.hud_rects(&lay)).unwrap_or_else(|| lay.hud_boxes().collect());
+            self.touch.hud.extend(self.found_us.rect());
             panel = built;
             if let Some(world) = &game.world {
                 self.hud.minimap_zoom = self.hud.minimap_zoom.min(hud::minimap_levels(world).len() - 1);
@@ -4464,7 +4483,7 @@ impl App {
         let mut aim_at = None;
         let mut ping = None;
         // Pings wait while a window has the mouse.
-        let windows_open = self.game_menu
+        let window_over = self.game_menu
             || self.options_ui.open
             || self.changelog.open
             || self.market.open
@@ -4474,8 +4493,8 @@ impl App {
             || self.quests.open
             || self.pass.open
             || self.community.open
-            || self.npcs.window.is_some()
-            || self.hud.drag.is_some();
+            || self.npcs.window.is_some();
+        let windows_open = window_over || self.hud.drag.is_some();
         if windows_open || !matches!(&self.phase, Phase::Playing(g) if g.world.as_ref().is_some_and(|w| w.player().is_some())) {
             self.pings.cancel();
         }
@@ -4890,6 +4909,11 @@ impl App {
                     let button = self.hud.pass.map(|_| lay.pass_button(self.hud.in_vault));
                     self.pass.draw_toasts(&mut ui, &lay, button, below, now);
                 }
+                if window_over || self.collection.open || self.pet_pen.open || self.key_pets.open {
+                    self.found_us.hide();
+                } else {
+                    self.found_us.draw(&mut ui, &lay, mouse, now);
+                }
                 prof::mark("chat..windows");
                 hud::draw_overlay(&mut ui, &lay, world, p, &self.hud, mouse);
                 self.pings.draw(&mut ui, mouse, lay.s, now);
@@ -4914,6 +4938,7 @@ impl App {
             && !self.community.open
             && !self.community.on_banner(mouse)
             && !self.gold_sale.on(mouse)
+            && !self.found_us.on(mouse)
             && !self.collection.open
             && !self.pet_pen.open
             && !self.key_pets.open
@@ -5592,6 +5617,7 @@ fn main() {
         community: Default::default(),
         community_acts: Vec::new(),
         gold_sale: Default::default(),
+        found_us: Default::default(),
         collection: Default::default(),
         pet_pen: Default::default(),
         key_pets: Default::default(),
