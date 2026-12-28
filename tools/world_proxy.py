@@ -50,6 +50,7 @@ SLOT_BY_RANGE = {1: "a", 2: "b"}       # world id // 1000000
 MAX_FIRST = 1 << 20
 RESTART_HOURS = 2  # a deploy --reuse waits for a hand-over (60 minutes) and a start (10)
 REVIVE_AFTER = 5     # seconds the active world server must be gone before another is started
+LOG_BYTES = 5 << 20  # past this proxy.log becomes proxy.log.1 and a new one begins
 REVIVE_BACKOFF = 300  # at most one such start per 5 minutes, so a server that can't start doesn't loop
 
 STATE_DIR = None
@@ -59,11 +60,33 @@ log_file = None
 
 
 def log(msg):
+    """Never raises: a full disk or a closed console must not cost anyone their connection."""
+    global log_file
     line = time.strftime("%Y-%m-%d %H:%M:%S ") + msg
-    print(line, flush=True)
-    if log_file:
+    try:
+        print(line, flush=True)
+    except (OSError, ValueError):
+        pass
+    if STATE_DIR is None:
+        return
+    try:
+        if log_file is None:
+            log_file = open(os.path.join(STATE_DIR, "proxy.log"), "a", encoding="utf-8")
         log_file.write(line + "\n")
         log_file.flush()
+        if log_file.tell() > LOG_BYTES:
+            path = log_file.name
+            log_file.close()
+            log_file = None  # opened anew by the next line
+            os.replace(path, path + ".1")
+    except (OSError, ValueError):
+        # what couldn't be written stays in the file's buffer: start over with a new one
+        broken, log_file = log_file, None
+        try:
+            if broken is not None:
+                broken.close()
+        except (OSError, ValueError):
+            pass
 
 
 def load_state():
@@ -222,6 +245,14 @@ def run_tool(args, out_name):
                             + state.get("tool_args", []) + args, stdout=out, stderr=subprocess.STDOUT, **flags)
 
 
+def write_result(code):
+    """The requested command's exit code, for `rolling_restart.py request` (whole or not at all)."""
+    path = os.path.join(STATE_DIR, "deploy.result")
+    with open(path + ".new", "w", encoding="utf-8") as f:
+        json.dump({"code": code}, f)
+    os.replace(path + ".new", path)
+
+
 def process_alive(pid):
     """Whether a world server still runs with this process id (as rolling_restart.alive)."""
     if not pid:
@@ -261,7 +292,8 @@ def collect_stopped():
 
 async def supervise():
     """Reloads the state, and runs a rolling restart when the active server asks for one, or the
-    command a deploy asks for (deploy.request)."""
+    command a deploy asks for (deploy.request). An error in one round is logged and the next goes
+    on: this runs beside the connections and must never end them."""
     restarting = None
     restart_started = 0
     deploying = None
@@ -269,84 +301,93 @@ async def supervise():
     reviving = None
     gone_for = 0
     last_revive = 0
+    last_error, error_said = None, 0
     while True:
-        load_state()
-        collect_stopped()
-        active = state.get("active")
-        # The active world server crashed (its process is gone, nothing is replacing it): start
-        # another from its last build, or everyone gets "didn't answer" until someone notices.
-        if reviving is not None and reviving.poll() is not None:
-            log("starting a new world server finished (exit code %s)%s" % (
-                reviving.returncode, "" if reviving.returncode == 0 else ": see restart.log"))
-            reviving = None
-        b = state.get("backends", {}).get(active) if active else None
-        if (b and not b.get("starting") and b.get("pid") and reviving is None and restarting is None
-                and deploying is None and not process_alive(b["pid"])):
-            gone_for += 1
-            if gone_for >= REVIVE_AFTER and time.time() - last_revive > REVIVE_BACKOFF:
-                log("world server %s (pid %s) has stopped without being replaced: starting a new one" % (active, b["pid"]))
-                reviving = run_tool(["up", "--no-build"], "restart.log")
-                last_revive = time.time()
+        try:
+            load_state()
+            collect_stopped()
+            active = state.get("active")
+            # The active world server crashed (its process is gone, nothing is replacing it): start
+            # another from its last build, or everyone gets "didn't answer" until someone notices.
+            if reviving is not None and reviving.poll() is not None:
+                log("starting a new world server finished (exit code %s)%s" % (
+                    reviving.returncode, "" if reviving.returncode == 0 else ": see restart.log"))
+                reviving = None
+            b = state.get("backends", {}).get(active) if active else None
+            if (b and not b.get("starting") and b.get("pid") and reviving is None and restarting is None
+                    and deploying is None and not process_alive(b["pid"])):
+                gone_for += 1
+                if gone_for >= REVIVE_AFTER and time.time() - last_revive > REVIVE_BACKOFF:
+                    log("world server %s (pid %s) has stopped without being replaced: starting a new one" % (active, b["pid"]))
+                    last_revive = time.time()
+                    gone_for = 0
+                    reviving = run_tool(["up", "--no-build"], "restart.log")
+            else:
                 gone_for = 0
-        else:
-            gone_for = 0
-        request = active and os.path.join(STATE_DIR, active, "restart.request")
-        deploy_request = os.path.join(STATE_DIR, "deploy.request")
-        for slot in ("a", "b"):
-            other = os.path.join(STATE_DIR, slot, "restart.request")
-            if slot != active and os.path.exists(other):
+            request = active and os.path.join(STATE_DIR, active, "restart.request")
+            deploy_request = os.path.join(STATE_DIR, "deploy.request")
+            for slot in ("a", "b"):
+                other = os.path.join(STATE_DIR, slot, "restart.request")
+                if slot != active and os.path.exists(other):
+                    try:
+                        os.remove(other)
+                        log("world server %s asked for a restart, but it isn't the active one (it's being replaced): "
+                            "dropped" % slot)
+                    except OSError:
+                        pass
+            if restarting is not None and restarting.poll() is None and time.time() - restart_started > RESTART_HOURS * 3600:
+                log("the scheduled restart is still running after %d hours: stopping it" % RESTART_HOURS)
+                restarting.terminate()
+                restart_started = time.time()  # once more after as long, if it doesn't stop
+            if restarting is not None and restarting.poll() is not None:
+                log("scheduled restart finished (exit code %s)%s" % (
+                    restarting.returncode, "" if restarting.returncode == 0 else ": see restart.log"))
+                restarting = None
+            if deploying is not None and deploying.poll() is not None:
+                log("requested command finished (exit code %s)" % deploying.returncode)
+                write_result(deploying.returncode)  # if it can't be written, tried again next round
+                deploying = None
+            if request and os.path.exists(request):
+                if restarting is None and deploying is None:
+                    try:
+                        os.remove(request)
+                    except OSError:
+                        pass
+                    log("world server %s asks for its scheduled restart: starting a new one beside it" % active)
+                    restarting = run_tool(["deploy", "--reuse"], "restart.log")
+                    restart_started = time.time()
+                    waiting_said = False
+                elif not waiting_said:
+                    log("world server %s asks for its scheduled restart: waiting for the %s that is running" % (
+                        active, "scheduled restart" if restarting is not None else "requested command"))
+                    waiting_said = True
+            if os.path.exists(deploy_request) and restarting is None and deploying is None:
                 try:
-                    os.remove(other)
-                    log("world server %s asked for a restart, but it isn't the active one (it's being replaced): "
-                        "dropped" % slot)
-                except OSError:
-                    pass
-        if restarting is not None and restarting.poll() is None and time.time() - restart_started > RESTART_HOURS * 3600:
-            log("the scheduled restart is still running after %d hours: stopping it" % RESTART_HOURS)
-            restarting.terminate()
-            restart_started = time.time()  # once more after as long, if it doesn't stop
-        if restarting is not None and restarting.poll() is not None:
-            log("scheduled restart finished (exit code %s)%s" % (
-                restarting.returncode, "" if restarting.returncode == 0 else ": see restart.log"))
-            restarting = None
-        if deploying is not None and deploying.poll() is not None:
-            log("requested command finished (exit code %s)" % deploying.returncode)
-            with open(os.path.join(STATE_DIR, "deploy.result"), "w", encoding="utf-8") as f:
-                json.dump({"code": deploying.returncode}, f)
-            deploying = None
-        if request and os.path.exists(request):
-            if restarting is None and deploying is None:
-                try:
-                    os.remove(request)
-                except OSError:
-                    pass
-                log("world server %s asks for its scheduled restart: starting a new one beside it" % active)
-                restarting = run_tool(["deploy", "--reuse"], "restart.log")
-                restart_started = time.time()
-                waiting_said = False
-            elif not waiting_said:
-                log("world server %s asks for its scheduled restart: waiting for the %s that is running" % (
-                    active, "scheduled restart" if restarting is not None else "requested command"))
-                waiting_said = True
-        if os.path.exists(deploy_request) and restarting is None and deploying is None:
-            try:
-                with open(deploy_request, encoding="utf-8") as f:
-                    args = [str(a) for a in json.load(f)]
-                os.remove(deploy_request)
-            except (OSError, ValueError):
-                args = None
-            if args:
-                log("running the requested command: %s" % " ".join(args))
-                deploying = run_tool(args, "deploy.log")
+                    with open(deploy_request, encoding="utf-8") as f:
+                        args = [str(a) for a in json.load(f)]
+                    os.remove(deploy_request)
+                except (OSError, ValueError):
+                    args = None
+                if args:
+                    log("running the requested command: %s" % " ".join(args))
+                    try:
+                        deploying = run_tool(args, "deploy.log")
+                    except OSError as e:
+                        log("couldn't run it: %s" % e)
+                        write_result(1)
+        except Exception as e:
+            error = "%s: %s" % (type(e).__name__, e)
+            if error != last_error or time.time() - error_said > 60:
+                log("error while supervising, going on: " + error)
+                last_error, error_said = error, time.time()
         await asyncio.sleep(1)
 
 
 async def main():
-    global STATE_DIR, log_file
+    global STATE_DIR
     if len(sys.argv) != 2:
         sys.exit(__doc__)
     STATE_DIR = os.path.abspath(sys.argv[1])
-    log_file = open(os.path.join(STATE_DIR, "proxy.log"), "a", encoding="utf-8")
     load_state()
     if not state:
         sys.exit("no state in %s (start it with tools/rolling_restart.py up)" % STATE_DIR)
