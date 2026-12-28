@@ -640,7 +640,6 @@ namespace WorldServer.core.objects
             chr.LDBoostTime = LDBoostTime;
             chr.Datas = Inventory.Data.GetDatas();
 
-            Client.Account.TotalFame = Client.Account.Fame;
             Stats.ReCalculateValues();
         }
         public override void Tick(ref TickTime time)

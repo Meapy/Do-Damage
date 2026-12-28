@@ -14,6 +14,6 @@ namespace Shared.database.vault
 
         public DbAccount Account { get; private set; }
 
-        public ushort[] this[int index] { get => GetValue<ushort[]>("vault." + index) ?? Enumerable.Repeat((ushort)0xffff, 8).ToArray(); set => SetValue("vault." + index, value); }
+        public ushort[] this[int index] { get => GetValue<ushort[]>("vault." + index) ?? Enumerable.Repeat((ushort)0xffff, 8).ToArray(); set => SetValue("vault." + index, value, always: true); }
     }
 }

@@ -200,7 +200,13 @@ namespace Shared.database
             }
         }
 
-        protected void SetValue<T>(RedisValue key, T val)
+        /// <summary>
+        /// Sets a field, to be written by the next flush if it isn't what the object last read or
+        /// wrote. `always` writes it regardless: for fields that scripts also write straight to
+        /// Redis (a character's items, by the Marketplace and the storages), where what the object
+        /// holds may be older than what Redis does.
+        /// </summary>
+        protected void SetValue<T>(RedisValue key, T val, bool always = false)
         {
             if (val == null)
                 return;
@@ -236,7 +242,7 @@ namespace Shared.database
             else
                 throw new NotSupportedException();
 
-            if (!_entries.ContainsKey(Key) || _entries[Key].Key == null || !buff.SequenceEqual(_entries[Key].Key))
+            if (always || !_entries.TryGetValue(key, out var had) || had.Key == null || !buff.AsSpan().SequenceEqual(had.Key))
                 _entries[key] = new KeyValuePair<byte[], bool>(buff, true);
         }
 

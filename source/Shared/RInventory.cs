@@ -12,12 +12,12 @@ namespace Shared
         public ushort[] Items
         {
             get => GetValue<ushort[]>(Field) ?? Enumerable.Repeat((ushort)0xffff, 8).ToArray(); 
-            set => SetValue(Field, value); 
+            set => SetValue(Field, value, always: true); // scripts write chests too (RedisObject.SetValue)
         }
         public ItemData[] ItemDatas
         {
             get => GetValue<ItemData[]>(DataField) ?? new ItemData[28];
-            set => SetValue(DataField, value);
+            set => SetValue(DataField, value, always: true);
         }
     }
 }

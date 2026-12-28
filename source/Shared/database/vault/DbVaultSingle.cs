@@ -21,8 +21,8 @@ namespace Shared.database.vault
             var trans = Database.CreateTransaction();
 
 
-            SetValue(Field, Items);
-            SetValue(DataField, ItemDatas);
+            SetValue(Field, Items, always: true);
+            SetValue(DataField, ItemDatas, always: true);
             FlushAsync(trans);
 
             trans.Execute(CommandFlags.FireAndForget);
