@@ -4541,6 +4541,7 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
     - disk reads (almost no major faults) and swap (none);
     - the heap's size, the players on, or how long the server had been up;
     - the VPS image's own `/etc/cron.hourly/free` (`drop_caches` at 17 minutes past each hour): most came long after it.
+    A test program on that VPS beside the live server (55 s, 2026-12-29: 900,000 linked objects, 540 MB, 30 ticking threads, structures coming and going, seven forced full collections) didn't bring it about: those pauses were 0.3 to 0.9 ms at the start and 0.3 to 0.5 ms at the end. So the VPS and .NET alone don't cause it every time; what's left is something in the real server's own state, collections it starts itself after hours without one, or a rare stall of the host (one of about 40 ms on four of the six CPUs at once in that minute).
     Since 2.7.10 the line also says where the time went ("stopping, preparing, collecting, restarting") and the processor time used since the last pause. Little processor time across a long pause points at the VPS's host; much of it at the collector ("own") or Linux ("system").
   - The WorldServer and Shared projects are compiled with optimisation, in the Debug build that `Run Server.bat` uses too.
 - `wServer.json`: port 2051 instead of 2050, and the public address.

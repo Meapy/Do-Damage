@@ -118,6 +118,7 @@ Release 2.7.10: the Elder Ice Tomb, the Elder Mad Lab, White Winter's extra whit
 - What and why: asked for by the owner. The start of a full background garbage collection stopped every world for 0.3 to 1.6 seconds ten times from 18 to 29 December. The cause isn't known yet: the log didn't say which step took the time, and the same collection takes under 1 ms on a test stack.
 - `GcPauseLog` now adds to each "GC pause" line how long stopping the threads, preparing, collecting and restarting them took, and the processor time the server used since the pause before. Little of it across a long pause means the machine gave the server no time; a lot means the collector was working ("system": in Linux).
 - Ruled out, in SETUP-LOCAL.md beside the collector's settings: memory handed back to Linux, disk reads, the size of the heap, the hourly `drop_caches`.
+- A test program run beside the live server for a minute didn't bring the pause about either (under 1 ms), so it takes the real server's log to find it.
 - World server; nobody is disconnected. No Redis data touched, nothing for the owner to do.
 - Not done: the pauses themselves. Read the first long one in the log after this is live.
 
