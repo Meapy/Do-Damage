@@ -151,8 +151,7 @@ pub fn apply(picked: Option<&str>) {
 
 #[cfg(not(target_arch = "wasm32"))]
 fn arg() -> Option<usize> {
-    let args: Vec<String> = std::env::args().collect();
-    args.iter().position(|a| a == "--lang").and_then(|i| args.get(i + 1)).and_then(|c| find(c))
+    crate::args::value("--lang").and_then(find)
 }
 
 #[cfg(target_arch = "wasm32")]

@@ -1166,9 +1166,7 @@ fn apply(world: &mut World, particles: &mut crate::particles::Particles, floater
             if world.objects.get(&s.owner_id).is_some_and(|o| !o.dead) {
                 let (x, y) = (s.starting_pos.x as f64, s.starting_pos.y as f64);
                 let mut p = Projectile::new(s.owner_id, s.bullet_id, s.container_type as u16, s.bullet_type.unwrap_or(0) as i32, s.angle as f64, now, x, y, 1.0, s.damage, false);
-                if data.objects.get(&(s.container_type as u16)).is_some_and(|d| d.xml.has("TurretHead")) {
-                    p.z = crate::particles::turret::HEAD_Z;
-                }
+                crate::particles::turret::raise_shot(&mut p, data);
                 world.add_projectile(p);
             }
         }

@@ -749,8 +749,7 @@ pub mod page {
     pub fn safe_insets() -> [f32; 4] {
         static SAFE: std::sync::OnceLock<[f32; 4]> = std::sync::OnceLock::new();
         *SAFE.get_or_init(|| {
-            let args: Vec<String> = std::env::args().collect();
-            let arg = args.windows(2).find(|w| w[0] == "--safe").map(|w| w[1].clone()).unwrap_or_default();
+            let arg = crate::args::value("--safe").unwrap_or_default();
             let v: Vec<f32> = arg.split(',').filter_map(|n| n.trim().parse().ok()).collect();
             if v.len() == 4 { [v[0], v[1], v[2], v[3]] } else { [0.0; 4] }
         })

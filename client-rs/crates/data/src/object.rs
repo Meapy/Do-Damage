@@ -340,13 +340,25 @@ pub struct ObjectDesc {
     pub angle_correction: f64,
     pub rotation: f64,
     pub shadow_color: u32,
-    pub projectiles: std::collections::HashMap<i32, ProjectileDesc>,
+    pub projectiles: rustc_hash::FxHashMap<i32, ProjectileDesc>,
     /// `<Animation>`s, played now and then over the texture.
     pub animations: Vec<crate::animation::AnimationData>,
     /// `<Effect>`: particles the object gives off (a fountain's spray, a torch's sparks).
     pub effect: Option<EffectProps>,
     /// `<Corpse/>` (ours): a fallen boss's remains, drawn lying on the ground, grey.
     pub corpse: bool,
+    /// `<TurretHead>`: a Mechanic's turret, and its head's index in its texture's sheet.
+    pub turret_head: Option<i32>,
+    /// `<Loot/>` on a container: a loot bag.
+    pub loot: bool,
+    /// `<NexusPortal/>`: a portal to a realm or the Nexus.
+    pub nexus_portal: bool,
+    /// `<Company/>`: one of the Lantern Company.
+    pub company: bool,
+    /// `<Reflection/>`: water shows it upside down, as it does players.
+    pub reflection: bool,
+    /// `<KaClone/>`: one of the Scroll of the Ka's clones, a pale violet ghost of its player.
+    pub ka_clone: bool,
     pub xml: Element,
 }
 
@@ -549,6 +561,12 @@ impl ObjectDesc {
             animations: xml.children_named("Animation").map(crate::animation::AnimationData::from_xml).collect(),
             effect: xml.child("Effect").map(EffectProps::from_xml),
             corpse: xml.has("Corpse"),
+            turret_head: xml.has("TurretHead").then(|| xml.int("TurretHead", -1)),
+            loot: xml.has("Loot"),
+            nexus_portal: xml.has("NexusPortal"),
+            company: xml.has("Company"),
+            reflection: xml.has("Reflection"),
+            ka_clone: xml.has("KaClone"),
             xml: xml.clone(),
         }
     }

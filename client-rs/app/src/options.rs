@@ -1082,7 +1082,7 @@ pub fn phone() -> bool {
 
 /// Whether Options shows the Touch tab: in the browser, or a --touch test.
 fn touch_tab() -> bool {
-    cfg!(target_arch = "wasm32") || std::env::args().any(|a| a == "--touch")
+    cfg!(target_arch = "wasm32") || crate::args::flag("--touch")
 }
 
 /// A round colour swatch (`pair`: its colour and its middle's), ringed when picked.

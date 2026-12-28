@@ -1156,7 +1156,7 @@ impl Game {
                     let mut shiny = false;
                     for o in &u.new_objs.0 {
                         let Some(d) = data.objects.get(&(o.object_type as u16)) else { continue };
-                        if d.class == ObjectClass::Container && d.xml.has("Loot")
+                        if d.class == ObjectClass::Container && d.loot
                             && (o.status.pos.x as f64 - me.x).hypot(o.status.pos.y as f64 - me.y) < 10.0
                         {
                             near_loot = true;
@@ -1299,10 +1299,7 @@ impl Game {
                 if world.objects.get(&s.owner_id).is_some_and(|o| !o.dead) {
                     let (x, y) = (s.starting_pos.x as f64, s.starting_pos.y as f64);
                     let mut p = Projectile::new(s.owner_id, s.bullet_id, s.container_type as u16, s.bullet_type.unwrap_or(0) as i32, s.angle as f64, now, x, y, 1.0, s.damage, false);
-                    // a turret's shot leaves its barrel, at its head's height
-                    if data.objects.get(&(s.container_type as u16)).is_some_and(|d| d.xml.has("TurretHead")) {
-                        p.z = crate::particles::turret::HEAD_Z;
-                    }
+                    crate::particles::turret::raise_shot(&mut p, data);
                     world.add_projectile(p);
                     // a Mechanic's turret's shot: a flash at its muzzle (particles/turret.rs), as
                     // faint as other players' shots

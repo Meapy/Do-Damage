@@ -3,6 +3,7 @@
 // Release builds on Windows open without a console window behind the game.
 #![cfg_attr(all(windows, not(debug_assertions)), windows_subsystem = "windows")]
 
+mod args;
 mod audio;
 mod auras;
 mod champions;
@@ -125,6 +126,29 @@ enum UserEvent {
     /// The game's text in a language (`content::wanted`), by code.
     Texts(&'static str, Result<Vec<u8>, String>),
     Failed(String),
+}
+
+/// Whether a window is open over the game (or its menu, or the options): the one list of them,
+/// for the mouse, the wheel, the pings and the crosshair. A macro, as `frame` asks while it holds
+/// other parts of the app.
+macro_rules! window_open {
+    ($app:expr) => {
+        ($app.game_menu
+            || $app.options_ui.open
+            || $app.changelog.open
+            || $app.market.open
+            || $app.forge.open
+            || $app.vault.open
+            || $app.glass.open
+            || $app.quests.open
+            || $app.pass.open
+            || $app.community.open
+            || $app.collection.open
+            || $app.pet_pen.open
+            || $app.key_pets.open
+            || $app.npcs.window.is_some()
+            || $app.replay_over_game)
+    };
 }
 
 /// Where we are: the screens before the game, or in it.
@@ -638,9 +662,7 @@ fn npc_act(act: npc::Act, game: &mut Game, npcs: &mut npc::Npcs, now: i32) -> Op
 
 #[cfg(not(target_arch = "wasm32"))]
 fn shot_args() -> Option<(String, f32)> {
-    let args: Vec<String> = std::env::args().collect();
-    let value = |name: &str| args.iter().position(|a| a == name).and_then(|i| args.get(i + 1)).cloned();
-    Some((value("--shot")?, value("--shot-after").and_then(|s| s.parse().ok()).unwrap_or(5.0)))
+    Some((args::value("--shot")?.to_owned(), args::value("--shot-after").and_then(|s| s.parse().ok()).unwrap_or(5.0)))
 }
 
 #[cfg(target_arch = "wasm32")]
@@ -667,17 +689,14 @@ fn frame_cap(max_fps: u32, menu: bool) -> Option<u32> {
 /// `--look off|glow|vivid|all`: the glow and colours for this run, whatever the options say
 /// (screenshots to compare; the settings are left alone).
 fn look_arg() -> Option<(bool, bool)> {
-    let args: Vec<String> = std::env::args().collect();
-    let value = args.iter().position(|a| a == "--look").and_then(|i| args.get(i + 1))?;
+    let value = args::value("--look")?;
     let all = value == "all" || value == "compare";
     Some((value == "glow" || all, value == "vivid" || all))
 }
 
 /// `--brightness <percent>`: the world's brightness for this run, as `--look`.
 fn brightness_arg() -> Option<f32> {
-    let args: Vec<String> = std::env::args().collect();
-    let value = args.iter().position(|a| a == "--brightness").and_then(|i| args.get(i + 1))?;
-    value.parse::<f32>().ok().map(|p| (p / 100.0).clamp(options::BRIGHT_MIN, options::BRIGHT_MAX))
+    args::value("--brightness")?.parse::<f32>().ok().map(|p| (p / 100.0).clamp(options::BRIGHT_MIN, options::BRIGHT_MAX))
 }
 
 fn look(glow: bool, vivid: bool, bright: f32) -> bsk_render::Look {
@@ -819,7 +838,7 @@ fn is_loot_bag(game: &Game, data: &GameData, id: i32) -> bool {
         .as_ref()
         .and_then(|w| w.objects.get(&id))
         .and_then(|o| data.objects.get(&o.object_type))
-        .is_some_and(|d| d.xml.has("Loot"))
+        .is_some_and(|d| d.loot)
 }
 
 /// A stat potion `auto_drink` drinks: a consumable potion whose activates each raise a stat by a
@@ -962,8 +981,7 @@ enum MouseStep {
 fn mouse_script_arg() -> Vec<(i32, MouseStep, (f64, f64))> {
     #[cfg(not(target_arch = "wasm32"))]
     {
-        let args: Vec<String> = std::env::args().collect();
-        let Some(script) = args.iter().position(|a| a == "--mouse-script").and_then(|i| args.get(i + 1)) else { return Vec::new() };
+        let Some(script) = args::value("--mouse-script") else { return Vec::new() };
         let mut steps: Vec<_> = script
             .split(';')
             .filter_map(|step| {
@@ -995,8 +1013,7 @@ fn mouse_script_arg() -> Vec<(i32, MouseStep, (f64, f64))> {
 fn finger_script_arg() -> Vec<(i32, touch::Phase, u64, (f64, f64))> {
     #[cfg(not(target_arch = "wasm32"))]
     {
-        let args: Vec<String> = std::env::args().collect();
-        let Some(script) = args.iter().position(|a| a == "--fingers").and_then(|i| args.get(i + 1)) else { return Vec::new() };
+        let Some(script) = args::value("--fingers") else { return Vec::new() };
         let mut steps: Vec<_> = script
             .split(';')
             .filter_map(|step| {
@@ -1023,15 +1040,8 @@ fn finger_script_arg() -> Vec<(i32, touch::Phase, u64, (f64, f64))> {
 /// `--mouse <x>,<y>` (desktop tests): where the mouse starts, in window pixels (for tooltips
 /// and aiming in screenshots).
 fn mouse_arg() -> Option<(f64, f64)> {
-    #[cfg(not(target_arch = "wasm32"))]
-    {
-        let args: Vec<String> = std::env::args().collect();
-        let v = args.iter().position(|a| a == "--mouse").and_then(|i| args.get(i + 1));
-        if let Some((x, y)) = v.and_then(|v| v.split_once(',')) {
-            return Some((x.parse().ok()?, y.parse().ok()?));
-        }
-    }
-    None
+    let (x, y) = args::value("--mouse")?.split_once(',')?;
+    Some((x.parse().ok()?, y.parse().ok()?))
 }
 
 /// The window's icon: the website's Do Damage crown (tools/draw_client_icon.py), built in. The small
@@ -1053,16 +1063,7 @@ fn say_arg() -> Vec<String> {
 
 /// A flag's text argument (desktop tests).
 fn text_arg(name: &str) -> Option<String> {
-    #[cfg(not(target_arch = "wasm32"))]
-    {
-        let args: Vec<String> = std::env::args().collect();
-        args.iter().position(|a| a == name).and_then(|i| args.get(i + 1)).cloned()
-    }
-    #[cfg(target_arch = "wasm32")]
-    {
-        let _ = name;
-        None
-    }
+    args::value(name).map(str::to_owned)
 }
 
 /// `--walk-to <x>,<y>[;<x>,<y>...]`: walk straight to each world point in turn once in the
@@ -1088,16 +1089,10 @@ fn say_lines() -> Vec<String> {
 /// `--aim <degrees>` (desktop tests): the screen direction scripted fire aims at, or `auto` for
 /// the nearest enemy (staff only: see `say_lines`).
 fn aim_arg() -> Option<f64> {
-    #[cfg(not(target_arch = "wasm32"))]
-    {
-        let args: Vec<String> = std::env::args().collect();
-        match args.iter().position(|a| a == "--aim").and_then(|i| args.get(i + 1)) {
-            Some(v) if v == "auto" => None,
-            v => Some(v.and_then(|v| v.parse::<f64>().ok()).unwrap_or(0.0).to_radians()),
-        }
+    match args::value("--aim") {
+        Some("auto") => None,
+        v => Some(v.and_then(|v| v.parse::<f64>().ok()).unwrap_or(0.0).to_radians()),
     }
-    #[cfg(target_arch = "wasm32")]
-    Some(0.0)
 }
 
 /// What we hold, as `bsk_net::replay::keys` bits: the way we walk (as the keys, or a scripted
@@ -1171,11 +1166,9 @@ fn touch_ability_at(world: &bsk_world::World, data: &bsk_data::GameData, camera:
 fn hold_args() -> Vec<(KeyCode, i32)> {
     #[cfg(not(target_arch = "wasm32"))]
     {
-        let args: Vec<String> = std::env::args().collect();
-        args.windows(2)
-            .filter(|w| w[0] == "--hold")
-            .filter_map(|w| {
-                let (key, ms) = w[1].split_once(':')?;
+        args::values("--hold")
+            .filter_map(|v| {
+                let (key, ms) = v.split_once(':')?;
                 let code = match key {
                     "w" => KeyCode::KeyW,
                     "a" => KeyCode::KeyA,
@@ -1321,7 +1314,7 @@ impl App {
                     // remembered login alone.
                     self.front.remember = false;
                     self.test_login = true;
-                    let stay = cfg!(not(target_arch = "wasm32")) && std::env::args().any(|a| a == "--stay");
+                    let stay = cfg!(not(target_arch = "wasm32")) && args::flag("--stay");
                     self.sign_in(cfg!(not(target_arch = "wasm32")) && !stay);
                 } else if let Some((email, secret)) = login::remembered() {
                     // the password field stays empty: what's kept is a sign-in token
@@ -1480,7 +1473,7 @@ impl App {
                 };
                 let mut game = Game::start(endpoint.target(&g.host, g.port), hello, Join::Load { char_id: g.char_id });
                 game.fallback_to_nexus = true;
-                game.status = format!("Entering {}…", g.name);
+                game.status = tf!("Entering {world}…", world = g.name);
                 game.chat = chat;
                 if let Some(a) = self.settings.camera_angle {
                     game.camera_angle = a;
@@ -1883,21 +1876,7 @@ impl App {
         self.chat_history.reset_navigation();
         self.chat_history.unsent = None;
         self.game_menu = false;
-        self.npcs.close();
-        self.quests.reset();
-        self.pass.reset();
-        self.community.reset();
-        self.vault.reset();
-        self.glass.reset();
-        self.glass_feed_request = None;
-        if std::mem::take(&mut self.replay_over_game) {
-            self.replay = None;
-            self.comments_request = None;
-        }
-        self.collection.reset();
-        self.pet_pen.reset();
-        self.key_pets.reset();
-        self.npc_request = None;
+        self.reset_windows();
         self.keys.clear();
     }
 
@@ -1934,6 +1913,29 @@ impl App {
     }
 
     /// Leave the game for the character list, saying why.
+    /// Closes the game's windows and forgets what was this character's in them: joining a game, and
+    /// leaving it.
+    fn reset_windows(&mut self) {
+        self.npcs.close();
+        self.quests.reset();
+        self.pass.reset();
+        self.community.reset();
+        self.vault.reset();
+        self.glass.reset();
+        self.glass_feed_request = None;
+        if std::mem::take(&mut self.replay_over_game) {
+            self.replay = None;
+            self.comments_request = None;
+        }
+        // these two keep what's the account's (listings, recipes)
+        self.market.open = false;
+        self.forge.open = false;
+        self.collection.reset();
+        self.pet_pen.reset();
+        self.key_pets.reset();
+        self.npc_request = None;
+    }
+
     fn leave_game(&mut self, why: Option<String>) {
         let mut death = None;
         if let Phase::Playing(game) = &mut self.phase {
@@ -1946,21 +1948,7 @@ impl App {
         }
         self.phase = Phase::Menu;
         self.game_menu = false;
-        self.npcs.close();
-        self.quests.reset();
-        self.pass.reset();
-        self.community.reset();
-        self.vault.reset();
-        self.glass.reset();
-        self.glass_feed_request = None;
-        if std::mem::take(&mut self.replay_over_game) {
-            self.replay = None;
-            self.comments_request = None;
-        }
-        self.collection.reset();
-        self.pet_pen.reset();
-        self.key_pets.reset();
-        self.npc_request = None;
+        self.reset_windows();
         self.mouse_down = false;
         self.front.message = why.map(|w| (w, true));
         self.front.show(screens::Screen::Chars);
@@ -2573,23 +2561,7 @@ impl App {
 
     /// Something is open over the world (a window, a menu, the chat box being typed in).
     fn over_world(&self) -> bool {
-        self.game_menu
-            || self.options_ui.open
-            || self.changelog.open
-            || self.market.open
-            || self.forge.open
-            || self.vault.open
-            || self.glass.open
-            || self.quests.open
-            || self.pass.open
-            || self.community.open
-            || self.collection.open
-            || self.pet_pen.open
-            || self.key_pets.open
-            || self.npcs.window.is_some()
-            || self.chat_input.is_some()
-            || self.replay_over_game
-            || self.hud.drag.is_some()
+        window_open!(self) || self.chat_input.is_some() || self.hud.drag.is_some()
     }
 
     /// Touch play this frame: on or off, the controls up or not, and what the fingers did since
@@ -2811,9 +2783,7 @@ impl App {
                 self.forge.scroll(-notches as i32);
             }
             _ => {
-                let free = matches!(self.phase, Phase::Playing(_))
-                    && !(self.game_menu || self.options_ui.open || self.market.open || self.npcs.window.is_some());
-                if free {
+                if matches!(self.phase, Phase::Playing(_)) && !window_open!(self) {
                     self.wheel += lines;
                     while self.wheel >= 1.0 {
                         self.wheel -= 1.0;
@@ -3162,6 +3132,20 @@ impl App {
         None
     }
 
+    /// Waits out what's left of the frame the frame rate cap allows (desktop). Between frames, so
+    /// that the next one draws the input that came meanwhile.
+    #[cfg(not(target_arch = "wasm32"))]
+    fn hold_frame_rate(&mut self) {
+        if let Some(cap) = frame_cap(self.settings.max_fps, matches!(self.phase, Phase::Menu)).filter(|_| self.bench.is_none()) {
+            let frame = std::time::Duration::from_secs_f64(1.0 / cap as f64);
+            let spent = self.frame_start.elapsed();
+            if spent < frame {
+                std::thread::sleep(frame - spent);
+            }
+            self.frame_start = Instant::now();
+        }
+    }
+
     fn frame(&mut self) {
         let now = self.now();
         shiny::set_time(now);
@@ -3351,15 +3335,6 @@ impl App {
         // HDR: SDR white where Windows puts it, and the glow up to twice as bright again.
         let hdr = self.settings.hdr.then(|| bsk_render::Hdr { paper: self.hdr_paper.unwrap_or(1.0), headroom: 2.0 });
         renderer.set_hdr(hdr);
-        #[cfg(not(target_arch = "wasm32"))]
-        if let Some(cap) = frame_cap(self.settings.max_fps, matches!(self.phase, Phase::Menu)).filter(|_| self.bench.is_none()) {
-            let frame = std::time::Duration::from_secs_f64(1.0 / cap as f64);
-            let spent = self.frame_start.elapsed();
-            if spent < frame {
-                std::thread::sleep(frame - spent);
-            }
-            self.frame_start = Instant::now();
-        }
         let lay = layout_for(renderer.size(), self.touch.on, touch_px(&self.window, self.input_k), self.hud.card_open);
         let mut ability = false;
         let mut panel = None;
@@ -4512,17 +4487,7 @@ impl App {
         let mut aim_at = None;
         let mut ping = None;
         // Pings wait while a window has the mouse.
-        let window_over = self.game_menu
-            || self.options_ui.open
-            || self.changelog.open
-            || self.market.open
-            || self.forge.open
-            || self.vault.open
-            || self.glass.open
-            || self.quests.open
-            || self.pass.open
-            || self.community.open
-            || self.npcs.window.is_some();
+        let window_over = window_open!(self);
         let windows_open = window_over || self.hud.drag.is_some();
         if windows_open || !matches!(&self.phase, Phase::Playing(g) if g.world.as_ref().is_some_and(|w| w.player().is_some())) {
             self.pings.cancel();
@@ -4938,7 +4903,7 @@ impl App {
                     let button = self.hud.pass.map(|_| lay.pass_button(self.hud.in_vault));
                     self.pass.draw_toasts(&mut ui, &lay, button, below, now);
                 }
-                if window_over || self.collection.open || self.pet_pen.open || self.key_pets.open {
+                if window_over {
                     self.found_us.hide();
                 } else {
                     self.found_us.draw(&mut ui, &lay, mouse, now);
@@ -4954,24 +4919,11 @@ impl App {
         let crosshair = self.settings.crosshair
             && matches!(&self.phase, Phase::Playing(g) if g.world.is_some() && !g.haunting())
             && !on_hud(mouse)
-            && !self.game_menu
-            && !self.options_ui.open
-            && !self.changelog.open
-            && !self.market.open
-            && !self.forge.open
-            && !self.vault.open
-            && !self.glass.open
-            && !self.quests.open
-            && !self.pass.open
+            && !window_open!(self)
             && !self.quests.on_toast(mouse)
-            && !self.community.open
             && !self.community.on_banner(mouse)
             && !self.gold_sale.on(mouse)
             && !self.found_us.on(mouse)
-            && !self.collection.open
-            && !self.pet_pen.open
-            && !self.key_pets.open
-            && self.npcs.window.is_none()
             && self.hud.drag.is_none()
             && !self.pings.wheel_open(mouse, lay.s, now)
             && !self.grave_ui.on(mouse);
@@ -5197,7 +5149,7 @@ impl App {
                 Err(e) => log::error!("{path}: {e}"),
             }
             // `--look compare`: the same frame again with the look off, beside it.
-            if std::env::args().any(|a| a == "compare") {
+            if args::value("--look") == Some("compare") {
                 renderer.set_look(look(false, false, 1.0));
                 renderer.capture_next_frame();
                 let _ = renderer.present(0x000000);
@@ -5246,19 +5198,23 @@ fn hide_pointer(window: &Option<Arc<Window>>, hidden: &mut bool, hide: bool, pla
     }
 }
 
+/// A test run that plays by itself, leaving the player's windows and mouse alone.
+#[cfg(not(target_arch = "wasm32"))]
+fn scripted_run() -> bool {
+    ["--shot", "--hold", "--mouse-script", "--fingers"].into_iter().any(args::flag)
+}
+
 /// Where a test run's window opens: a scripted run (`--shot`, `--hold`, `--mouse-script`), or any
 /// run given `--display-of <text>`, opens on the display holding the window whose title has that
 /// text (by default Visual Studio Code's, where the tests are run from), else the window in use;
 /// other runs where the system puts them.
 #[cfg(not(target_arch = "wasm32"))]
 fn test_display(event_loop: &ActiveEventLoop) -> Option<winit::monitor::MonitorHandle> {
-    let args: Vec<String> = std::env::args().collect();
-    let wanted = args.iter().position(|a| a == "--display-of").and_then(|i| args.get(i + 1)).cloned();
-    let scripted = args.iter().any(|a| matches!(a.as_str(), "--shot" | "--hold" | "--mouse-script" | "--fingers"));
-    if wanted.is_none() && !scripted {
+    let wanted = args::value("--display-of");
+    if wanted.is_none() && !scripted_run() {
         return None;
     }
-    let (x, y) = window_centre(wanted.as_deref().unwrap_or("Visual Studio Code"))?;
+    let (x, y) = window_centre(wanted.unwrap_or("Visual Studio Code"))?;
     event_loop.available_monitors().find(|m| {
         let (p, s) = (m.position(), m.size());
         x >= p.x && y >= p.y && x < p.x + s.width as i32 && y < p.y + s.height as i32
@@ -5311,8 +5267,7 @@ impl ApplicationHandler<UserEvent> for App {
         #[cfg(not(target_arch = "wasm32"))]
         let attributes = {
             // `--size WxH` (tests): the window's size in physical pixels.
-            let args: Vec<String> = std::env::args().collect();
-            let size = args.iter().position(|a| a == "--size").and_then(|i| args.get(i + 1)).and_then(|v| {
+            let size = args::value("--size").and_then(|v| {
                 let (w, h) = v.split_once('x')?;
                 Some((w.parse::<u32>().ok()?, h.parse::<u32>().ok()?))
             });
@@ -5326,7 +5281,7 @@ impl ApplicationHandler<UserEvent> for App {
             )
             .with_window_icon(window_icon(false))
             // A scripted test run opens behind the window in use, so it doesn't take the keyboard.
-            .with_active(!args.iter().any(|a| matches!(a.as_str(), "--shot" | "--hold" | "--mouse-script" | "--fingers")))
+            .with_active(!scripted_run())
         };
         // ...and on the display the person works on (`test_display`), in its middle.
         #[cfg(not(target_arch = "wasm32"))]
@@ -5532,6 +5487,8 @@ impl ApplicationHandler<UserEvent> for App {
                     event_loop.exit();
                     return;
                 }
+                #[cfg(not(target_arch = "wasm32"))]
+                self.hold_frame_rate();
                 if let Some(window) = &self.window {
                     window.request_redraw();
                 }
@@ -5568,7 +5525,7 @@ fn main() {
         fps_since: Instant::now(),
         fps_shown: 0.0,
         frame_start: Instant::now(),
-        bench: std::env::args().any(|a| a == "--bench").then(|| {
+        bench: args::flag("--bench").then(|| {
             prof::enable();
             Bench::default()
         }),
@@ -5700,7 +5657,7 @@ fn main() {
         touch: touch::Touch::new(options::phone()),
         touch_controls: false,
         touch_binds: Vec::new(),
-        touch_test: std::env::args().any(|a| a == "--touch"),
+        touch_test: args::flag("--touch"),
         touch_ability_at: None,
         touch_turn: 0.0,
         touch_turn_reset: false,

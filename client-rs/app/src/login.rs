@@ -464,7 +464,7 @@ mod tests {
     fn sign_in_tokens() {
         let token = format!("bsk1.{}", "Ab-_9".repeat(8) + "xyz");
         assert!(is_token(&token));
-        assert_eq!(parse_token(Ok(format!("<Token>{token}</Token>"))), Ok(token.clone()));
+        assert_eq!(parse_token(Ok(format!("<Token>{token}</Token>"))), Ok(token));
         assert_eq!(parse_token(Ok("<Error>Email or Password is incorrect</Error>".into())), Err("Wrong email or password.".into()));
         assert!(parse_token(Ok("<Success/>".into())).is_err());
         // a password, even one that starts the same way, isn't one
@@ -490,32 +490,16 @@ pub struct Startup {
 
 #[cfg(not(target_arch = "wasm32"))]
 pub fn startup() -> Result<Startup, String> {
-    let mut account = None;
-    let mut credentials = None;
-    let mut it = std::env::args().skip(1);
-    while let Some(a) = it.next() {
-        match a.as_str() {
-            "--account" => account = it.next(),
-            // Read by main: sign in with --credentials but stay on the character list.
-            "--stay" | "--bench" | "--resume" | "--no-update" | "--touch" => {}
-            "--credentials" => credentials = it.next(),
-            // Read by main (screenshots, scripted input).
-            "--shot" | "--shot-after" | "--look" | "--brightness" | "--hold" | "--cast" | "--walk-to" | "--aim" | "--say" | "--type" | "--npc" | "--chat" | "--quests" | "--pass" | "--champions" | "--effect" | "--size" | "--safe" | "--mouse" | "--mouse-script" | "--fingers" | "--screen" => {
-                it.next();
-            }
-            // Read by i18n (the language for this run).
-            "--lang" => {
-                it.next();
-            }
-            _ => return Err(format!("unknown argument {a}")),
-        }
+    if let Some(a) = crate::args::unknown(crate::args::all()) {
+        return Err(format!("unknown argument {a}"));
     }
-    let account = account
+    let account = crate::args::value("--account")
+        .map(str::to_owned)
         .or_else(|| std::env::var("BSK_ACCOUNT").ok())
         .unwrap_or_else(|| option_env!("BSK_ACCOUNT").unwrap_or("http://127.0.0.1:8080").to_owned());
-    let login = match credentials {
+    let login = match crate::args::value("--credentials") {
         Some(path) => {
-            let text = std::fs::read_to_string(&path).map_err(|e| format!("{path}: {e}"))?;
+            let text = std::fs::read_to_string(path).map_err(|e| format!("{path}: {e}"))?;
             let field = |name: &str| {
                 text.lines()
                     .find_map(|l| l.strip_prefix(name).and_then(|r| r.strip_prefix(':')).map(|v| v.trim().to_owned()))
