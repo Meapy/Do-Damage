@@ -127,6 +127,17 @@ namespace WorldServer.core.objects
             if (HandleDefeat(killer))
                 return;
 
+            // in a new player's own Elder Sprite World: full health again, where they stand
+            if (Guides?.Undying(killer) == true)
+            {
+                Dead = false;
+                Health = 1;
+                ActivateHealHp(this, Stats[0]);
+                Mana = Stats[1];
+                ApplyConditionEffect(ConditionEffectIndex.Invulnerable, 3000);
+                return;
+            }
+
             if (rekt)
             {
                 GenerateGravestone(true);

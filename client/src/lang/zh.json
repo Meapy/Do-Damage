@@ -11300,6 +11300,7 @@
 "{0} was consumed: you are level {1}.": "已服用{0}：你现在是 {1} 级。",
 "{0} was consumed: your {1} is {2} of {3} past its maximum.": "已服用{0}：你的{1}超出上限 {2}/{3}。",
 "{0} won {1} at auction from {2} for {3} {4}.": "{0} 在拍卖中从 {2} 处以 {3} {4} 拍得{1}。",
+"{0} would have killed you there, but nobody dies in their own Elder Sprite World: you're back at full health. Fight on!": "{0}本会在那里要了你的命，但在自己的太古元灵世界里谁也不会死：你的生命值已回满。继续战斗吧！",
 "{0} would have killed you there: the Lantern Company carried you out, just this once. Next time go back to the Nexus sooner, as death is for good.": "{0}本会在那里要了你的命：提灯小队把你抬了出来，仅此一次。下次早点回主城，死亡可是永久的。",
 "{0} year ago": "{0} 年前",
 "{0} years ago": "{0} 年前",

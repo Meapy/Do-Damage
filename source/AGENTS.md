@@ -368,6 +368,10 @@ dotnet test source\Tests                                                        
   the realm has a minute's cooldown for the whole party, so a second run on the same stack may meet it. The Nexus and the realm tick on different threads: only `Company` is shared, under its lock.
   In the guides' Elder Sprite World, which is laid out afresh each visit, `/tq Elder Limon the Sprite
   God Remains` finds the remains; `/smite` does nothing to him while he rises (about 20 s).
+  To get there with `bsk-bot --char new`: `/gear`, `/level 20`, `/questadmin step` four times, `/guide go`,
+  then `/tq` as above and `--vault "wait 44;use 8"` for Morrow's Relic (behind `/gear`'s boosters and
+  Dorrin's potion; without `--fight`, which walks off). Try such a fight with a player who never shoots too: a
+  kill no player had a hand in (`GivesNoXp`) counts for no quest, so `Guides.Fight` counts Limon's itself.
 - **The Realm Pass:** rules in `Shared/pass/` (`PassBookTests`), everything tunable in
   `Shared/resources/data/pass.json` (its `_about`); the game side is `core/pass/PassTracker.cs`,
   fed by the same hooks as the quests. State is the `pass` field of `account.<id>` (JSON), saved

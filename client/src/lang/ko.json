@@ -11300,6 +11300,7 @@
 "{0} was consumed: you are level {1}.": "{0}을(를) 사용했습니다. 현재 {1}레벨입니다.",
 "{0} was consumed: your {1} is {2} of {3} past its maximum.": "{0}을(를) 사용했습니다. {1}: 최대치 초과분 {3} 중 {2}.",
 "{0} won {1} at auction from {2} for {3} {4}.": "{0}이(가) 경매에서 {2}의 {1}을(를) {3} {4}에 낙찰받았습니다.",
+"{0} would have killed you there, but nobody dies in their own Elder Sprite World: you're back at full health. Fight on!": "{0}에게 죽을 뻔했지만, 자신만의 엘더 스프라이트 세계에서는 아무도 죽지 않습니다. 체력이 모두 회복되었습니다. 계속 싸우세요!",
 "{0} would have killed you there: the Lantern Company carried you out, just this once. Next time go back to the Nexus sooner, as death is for good.": "{0}에게 죽을 뻔했지만 이번만은 등불 원정대가 당신을 데리고 나왔습니다. 죽음은 영원하니 다음에는 더 일찍 넥서스로 돌아가세요.",
 "{0} year ago": "{0}년 전",
 "{0} years ago": "{0}년 전",

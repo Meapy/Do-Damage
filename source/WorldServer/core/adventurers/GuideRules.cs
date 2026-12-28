@@ -22,7 +22,7 @@ namespace WorldServer.core.adventurers
         /// other people's dungeons, but Oda, to say how to leave one.
         /// </summary>
         /// <param name="grown">at the level the later steps ask for</param>
-        /// <param name="raised">Limon is up again, and the whole Company with the player</param>
+        /// <param name="raised">Limon is rising or up again, and the whole Company with the player</param>
         public static int[] With(string step, Place place, bool grown, bool raised)
         {
             // a new character after a death: up to level 20 again first
@@ -96,21 +96,34 @@ namespace WorldServer.core.adventurers
         /// <summary>The land for a level: 0 the shore, 1 the midlands, 2 the Godlands' edge.</summary>
         public static int Land(int level) => level < 12 ? 0 : level < 17 ? 1 : 2;
 
-        // the raised Limon: a third of him between all of them, over about a minute, and never his
-        // last tenth
-        private const int ShotsForShare = 8 * 40;
+        // the raised Limon: a newcomer could never wear him down alone, so the Company does, in under a
+        // minute of the time he can be hurt, the last blow too if it comes to that
+        public const float RaisedEveryS = 1.5f;
+        private const int ShotsForRaised = 240;
 
-        /// <summary>What a shot of the Company's takes off the raised boss, of which they've taken `taken` so far.</summary>
-        public static int RaisedHit(int maxHealth, int taken) =>
-            Math.Clamp(maxHealth / 3 - taken, 0, Math.Max(1, maxHealth / 3 / ShotsForShare));
+        /// <summary>What a shot of the Company's (one each every RaisedEveryS) takes off the raised boss.</summary>
+        public static int RaisedHit(int maxHealth) => Math.Max(1, maxHealth / ShotsForRaised);
 
-        public static int RaisedFloor(int maxHealth) => maxHealth / 10;
+        /// <summary>Who goes for the souls and sprites round the player first, and for Limon when there are none.</summary>
+        public static bool Guards(int who) => who is Kestrel or Pip or Fenn;
 
-        public const float HealEveryS = 3;
-        public const float HealReach = 9;
+        public const float GuardReach = 10;     // from the player
+
+        /// <summary>Whether a monster of that fight is one for the guards: not what's as good as unbreakable (his elements).</summary>
+        public static bool Guarded(int maxHealth, int bossHealth) => maxHealth < bossHealth / 5;
+
+        public static int GuardHit(int maxHealth) => maxHealth / 3 + 1;
+
+        /// <summary>How often Bram's shield (Armored) and Dorrin's shout (Berserk) come in that fight: each
+        /// lasts until the next.</summary>
+        public const float ShoutEveryS = 4;
+        public const int ShoutMs = 5000;
+
+        public static float HealEveryS(bool raised) => raised ? 2 : 3;
+        public static float HealReach(bool raised) => raised ? 15 : 9;
 
         /// <summary>What Oda mends every HealEveryS in the player's own Elder Sprite World.</summary>
-        public static int Heals(int maxHealth) => Math.Max(20, maxHealth * 7 / 100);
+        public static int Heals(int maxHealth, bool raised) => Math.Max(20, maxHealth * (raised ? 12 : 7) / 100);
 
         // ---- death
 
@@ -123,9 +136,16 @@ namespace WorldServer.core.adventurers
         public const int ArrivalStandMs = 60000;
 
         /// <summary>
+        /// Whether a blow that would kill the player leaves them at full health instead, where they
+        /// stand, every time: in the Elder Sprite World of their own, so anyone can finish it.
+        /// Never a Hard Mode character.
+        /// </summary>
+        public static bool Undying(Place place, bool hardMode) => place == Place.Elder && !hardMode;
+
+        /// <summary>
         /// Which rescue a blow that would kill the player spends (null: none, and it kills): one in
-        /// the realm on the way to level 20, one from the first Sprite World to the raised Limon.
-        /// Never a Hard Mode character's.
+        /// the realm on the way to level 20, one from the first Sprite World on (in the Elder one
+        /// they're Undying). Never a Hard Mode character's.
         /// </summary>
         public static string Rescue(string step, Place place, bool hardMode, ICollection<string> had)
         {

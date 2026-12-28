@@ -31,6 +31,7 @@ namespace WorldServer.core.adventurers
         private bool _fought;                   // "lanterns up!"
         private int _reminders, _progress = -1;
         private float _quiet, _here, _warnIn, _attendIn;
+        private TickTime _time;
         private (int Who, float In)? _aside;    // someone here only to say one thing (NewcomerState.Say)
         private GuideStateMessage _sent;
         private float _sentAgo;
@@ -98,6 +99,7 @@ namespace WorldServer.core.adventurers
             var step = Step;
             if (step == null && _with.Count == 0 && _step == null)
                 return;
+            _time = time;
             var dt = time.DeltaTime;
             _here += dt;
             if (step?.Id != _step)
@@ -129,12 +131,13 @@ namespace WorldServer.core.adventurers
         private void Attend(QuestDef step)
         {
             _with.RemoveAll(c => c.World == null);
-            if (!Guided)
+            var raising = Raising;
+            if (!Guided && !raising)
             {
                 Dismiss(_ => true);
                 return;
             }
-            var want = (step == null ? Array.Empty<int>() : GuideRules.With(step.Id, Where, Grown, Raised != null)).ToList();
+            var want = (step == null ? Array.Empty<int>() : GuideRules.With(step.Id, Where, Grown, raising)).ToList();
             // a word from Oda after a rescue, or from Morrow after a death
             if (_aside == null && Where == Place.Nexus && State.Say is { } say && _here > 1.5f && Quests.Book.Data.GuideLine(say) is { } line)
                 _aside = (Array.IndexOf(Company.Names, line.Who), 2.5f);
@@ -147,7 +150,7 @@ namespace WorldServer.core.adventurers
                 else if (c.GoesIn is { } left && left <= 2)
                     c.GoesIn = null;
             // the next come once the last have gone, but to the fight
-            if (_with.Any(c => c.GoesIn > 0) && _aside == null && Raised == null)
+            if (_with.Any(c => c.GoesIn > 0) && _aside == null && !raising)
                 return;
             for (var n = 0; n < want.Count; n++)
                 if (_with.All(c => c.Who != want[n]))

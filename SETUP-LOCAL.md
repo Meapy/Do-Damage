@@ -4272,7 +4272,11 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   Experience is doubled until level 20. The Sprite World and Elder Sprite World are the player's own
   (`World.OwnedBy`): `/visit`, `/summon`, the help calls, `/pinviteworld` and the Scrying Glass say so
   when asked (`VisitRules.Place.Private`), and only admins get in;
-  Elder Limon's remains wait there, and Morrow gives another relic if the first was wasted. State is
+  Elder Limon's remains wait there, and Morrow gives another relic if the first was wasted. Nobody
+  but a Hard Mode character dies in that Elder Sprite World (`GuideRules.Undying`, `Player.Death`: full
+  health and 3 s untouchable, every time). As the relic raises him all eight come, even with the guide
+  sent off (`Guides.Raising`): five go for him and three (`Guards`) for the souls and sprites by the
+  player first, they can finish him themselves (`Enemy.Strike`), and Armored, Berserk and Oda's heals keep up. State is
   `new` in the account's `progress` JSON: the steps done by id, those owed (a guest's, paid as they
   next come in once registered), the current one's progress, the guide sent off, rescues had.
   `/guide talk | go | off | on` is what the client's buttons send. Messages 187 and 188 carry the

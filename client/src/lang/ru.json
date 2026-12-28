@@ -11300,6 +11300,7 @@
 "{0} was consumed: you are level {1}.": "Использовано: {0}. Ваш уровень: {1}.",
 "{0} was consumed: your {1} is {2} of {3} past its maximum.": "Использовано: {0}. {1}: {2} из {3} сверх максимума.",
 "{0} won {1} at auction from {2} for {3} {4}.": "{0} выигрывает {1} на аукционе игрока {2} за {3} {4}.",
+"{0} would have killed you there, but nobody dies in their own Elder Sprite World: you're back at full health. Fight on!": "{0} убил бы вас там, но в собственном Предвечном мире спрайтов никто не умирает: ваше здоровье снова полное. Сражайтесь дальше!",
 "{0} would have killed you there: the Lantern Company carried you out, just this once. Next time go back to the Nexus sooner, as death is for good.": "{0} убил бы вас там: Фонарный отряд вынес вас, но только в этот раз. В следующий раз уходите в Нексус пораньше: смерть — это навсегда.",
 "{0} year ago": "{0} год назад",
 "{0} years ago": "{0} г. назад",

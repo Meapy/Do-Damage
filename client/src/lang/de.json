@@ -11300,6 +11300,7 @@
 "{0} was consumed: you are level {1}.": "{0} wurde verbraucht: Du bist Level {1}.",
 "{0} was consumed: your {1} is {2} of {3} past its maximum.": "{0} wurde verbraucht: {1} liegt {2} von {3} über dem Maximum.",
 "{0} won {1} at auction from {2} for {3} {4}.": "{0} hat {1} in der Auktion von {2} für {3} {4} gewonnen.",
+"{0} would have killed you there, but nobody dies in their own Elder Sprite World: you're back at full health. Fight on!": "{0} hätte dich dort getötet, aber in der eigenen Uralten Sylphenwelt stirbt niemand: Du hast wieder volle Gesundheit. Kämpf weiter!",
 "{0} would have killed you there: the Lantern Company carried you out, just this once. Next time go back to the Nexus sooner, as death is for good.": "{0} hätte dich dort getötet: Die Laternenkompanie hat dich rausgetragen, dieses eine Mal. Geh nächstes Mal früher in den Nexus, denn der Tod ist endgültig.",
 "{0} year ago": "vor {0} Jahr",
 "{0} years ago": "vor {0} Jahren",

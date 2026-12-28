@@ -11300,6 +11300,7 @@
 "{0} was consumed: you are level {1}.": "{0}を使いました。あなたはレベル{1}です。",
 "{0} was consumed: your {1} is {2} of {3} past its maximum.": "{0}を使いました。{1}は最大値を{2}/{3}超えています。",
 "{0} won {1} at auction from {2} for {3} {4}.": "{0}が{2}の{1}を{4}{3}で落札しました。",
+"{0} would have killed you there, but nobody dies in their own Elder Sprite World: you're back at full health. Fight on!": "{0}はあのままあなたを倒すところでしたが、自分だけのエルダースプライトワールドでは誰も死にません。体力は全回復しました。戦いを続けましょう！",
 "{0} would have killed you there: the Lantern Company carried you out, just this once. Next time go back to the Nexus sooner, as death is for good.": "{0}はあのままあなたを倒すところでした。今回だけランタン団が運び出しました。死は永遠です。次はもっと早くネクサスに戻りましょう。",
 "{0} year ago": "{0}年前",
 "{0} years ago": "{0}年前",
