@@ -4,8 +4,10 @@ from Google's Noto Sans to the characters people type.
     python tools/build_fonts.py <folder with the originals>
 
 Writes client/src/com/company/ui/fonts/noto/*.otf|ttf, which tools/gen_rs_manifest.py lists for
-the Rust client (`fonts.others`; app/src/text.rs loads one when it's first needed). The originals,
-Regular and Bold of each, under the SIL Open Font License (kept beside the results as OFL.txt):
+the Rust client (`fonts.others`; app/src/text.rs loads one when it's first needed). Korean,
+Japanese and Chinese are Regular alone, as their size is in their thousands of letters: the client
+thickens those for bold (`THICKEN` in text.rs). The originals, Regular of each and NotoSans' and
+the names' letters' Bold, under the SIL Open Font License (kept beside the results as OFL.txt):
 github.com/notofonts/noto-cjk, Sans/SubsetOTF/{KR,JP,SC,TC}/NotoSans*.otf, and
 github.com/notofonts/notofonts.github.io, fonts/NotoSans/hinted/ttf/NotoSans-*.ttf, with its fonts/LICENSE as LICENSE-noto.
 
@@ -48,8 +50,8 @@ CHARS = {
     "JP": COMMON | KANA | encodable("shift_jis", [*range(0x81, 0xA0), *range(0xE0, 0xF0)], EVERY),
     # GB 2312
     "SC": COMMON | encodable("gb2312", range(0xA1, 0xF8), range(0xA1, 0xFF)),
-    # Big5's two levels
-    "TC": COMMON | encodable("big5", range(0xA1, 0xFA), EVERY),
+    # Big5's first level, the 5,401 common ones (its second, 7,652 rare ones, doubles the file)
+    "TC": COMMON | encodable("big5", range(0xA1, 0xC7), EVERY),
     # Latin with every accent, Vietnamese's among them
     "": set(range(0x20, 0x7F)) | set(range(0xA0, 0x250)) | set(range(0x300, 0x370)) | set(range(0x1E00, 0x1F00))
         | set(range(0x2010, 0x2040)) | {0x20AB, 0x20AC, 0x2122, 0x2212},
@@ -128,7 +130,8 @@ def cut(job):
 def main():
     src = sys.argv[1]
     os.makedirs(OUT, exist_ok=True)
-    jobs = [(src, s, f"NotoSans{s}-{w}.{'otf' if s else 'ttf'}", w) for s in CHARS for w in ("Regular", "Bold")]
+    jobs = [(src, s, f"NotoSans{s}-{w}.{'otf' if s else 'ttf'}", w)
+            for s in CHARS for w in (("Regular",) if s else ("Regular", "Bold"))]
     for name, chars, size in (names(src, w) for w in ("Regular", "Bold")):
         print(f"{name:26} {chars:6} characters {size / 1e6:6.2f} MB")
     with open(os.path.join(OUT, "OFL.txt"), "w", encoding="utf-8", newline="\n") as out:

@@ -5180,23 +5180,19 @@
    },
    {
     "name": "kr",
-    "regular": "com/company/ui/fonts/noto/NotoSansKR-Regular.otf",
-    "bold": "com/company/ui/fonts/noto/NotoSansKR-Bold.otf"
+    "regular": "com/company/ui/fonts/noto/NotoSansKR-Regular.otf"
    },
    {
     "name": "jp",
-    "regular": "com/company/ui/fonts/noto/NotoSansJP-Regular.otf",
-    "bold": "com/company/ui/fonts/noto/NotoSansJP-Bold.otf"
+    "regular": "com/company/ui/fonts/noto/NotoSansJP-Regular.otf"
    },
    {
     "name": "sc",
-    "regular": "com/company/ui/fonts/noto/NotoSansSC-Regular.otf",
-    "bold": "com/company/ui/fonts/noto/NotoSansSC-Bold.otf"
+    "regular": "com/company/ui/fonts/noto/NotoSansSC-Regular.otf"
    },
    {
     "name": "tc",
-    "regular": "com/company/ui/fonts/noto/NotoSansTC-Regular.otf",
-    "bold": "com/company/ui/fonts/noto/NotoSansTC-Bold.otf"
+    "regular": "com/company/ui/fonts/noto/NotoSansTC-Regular.otf"
    },
    {
     "name": "latin",

@@ -1180,11 +1180,17 @@ fn hold_args() -> Vec<(KeyCode, i32)> {
     Vec::new()
 }
 
-/// A font's regular and bold files, or why they didn't load.
-type FontFiles = Result<(Vec<u8>, Vec<u8>), String>;
+/// A font's regular and bold files (some have no bold), or why they didn't load.
+type FontFiles = Result<(Vec<u8>, Option<Vec<u8>>), String>;
 
 async fn load_font(source: &AssetSource, font: &bsk_assets::OtherFont) -> FontFiles {
-    let (regular, bold) = futures::join!(source.load(&font.regular), source.load(&font.bold));
+    let bold = async {
+        match &font.bold {
+            Some(path) => source.load(path).await.map(Some),
+            None => Ok(None),
+        }
+    };
+    let (regular, bold) = futures::join!(source.load(&font.regular), bold);
     Ok((regular.map_err(|e| e.to_string())?, bold.map_err(|e| e.to_string())?))
 }
 

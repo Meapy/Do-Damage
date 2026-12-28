@@ -27,9 +27,11 @@ SRC = os.path.join(ROOT, "client", "src")
 OUT = os.path.join(ROOT, "client-rs", "assets", "manifest.json")
 
 # The fonts for letters Myriad Pro lacks (tools/build_fonts.py): what the client calls each
-# (app/src/text.rs, `covers`), its files' name and kind.
-OTHER_FONTS = [("names", "NotoSansNames", "ttf"), ("kr", "NotoSansKR", "otf"), ("jp", "NotoSansJP", "otf"),
-               ("sc", "NotoSansSC", "otf"), ("tc", "NotoSansTC", "otf"), ("latin", "NotoSans", "ttf")]
+# (app/src/text.rs, `covers`), its files' name and kind, and whether it has a bold one (the client
+# thickens the regular one's letters where not).
+OTHER_FONTS = [("names", "NotoSansNames", "ttf", True), ("kr", "NotoSansKR", "otf", False),
+               ("jp", "NotoSansJP", "otf", False), ("sc", "NotoSansSC", "otf", False),
+               ("tc", "NotoSansTC", "otf", False), ("latin", "NotoSans", "ttf", True)]
 
 ASSET_LOADER = "com/company/assembleegameclient/util/AssetLoader.as"
 EMBEDDED_ASSETS = "kabam/rotmg/assets/EmbeddedAssets.as"
@@ -562,7 +564,8 @@ def main():
         "region_xml": data_files(data_code, data, "regionFiles"),
         "fonts": {"regular": "com/company/ui/fonts/MyriadPro.otf", "bold": "com/company/ui/fonts/MyriadProBold.otf",
                   "others": [{"name": n, "regular": f"com/company/ui/fonts/noto/{f}-Regular.{x}",
-                              "bold": f"com/company/ui/fonts/noto/{f}-Bold.{x}"} for n, f, x in OTHER_FONTS]},
+                              **({"bold": f"com/company/ui/fonts/noto/{f}-Bold.{x}"} if bold else {})}
+                             for n, f, x, bold in OTHER_FONTS]},
         # The game's names, descriptions and server lines in other languages (tools/lang_content.py).
         "texts": {os.path.basename(p)[:-5]: "lang/" + os.path.basename(p) for p in sorted(glob.glob(os.path.join(SRC, "lang", "*.json")))},
         # The title screen's background (TitleView's NewHomeScreen).
@@ -580,7 +583,7 @@ def main():
     for section in ("ground_xml", "object_xml", "region_xml"):
         missing += [p for p in manifest[section] if not os.path.exists(os.path.join(SRC, p))]
     missing += [f[w] for f in manifest["fonts"]["others"] for w in ("regular", "bold")
-                if not os.path.exists(os.path.join(SRC, f[w]))]
+                if w in f and not os.path.exists(os.path.join(SRC, f[w]))]
     missing += [p for p in manifest["screens"].values() if not os.path.exists(os.path.join(SRC, p))]
     if missing:
         sys.exit("missing files:\n  " + "\n  ".join(sorted(set(missing))))

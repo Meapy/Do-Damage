@@ -3638,7 +3638,7 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   Portuguese, Russian, Turkish, Ukrainian, Japanese, Korean, Simplified and Traditional Chinese,
   Vietnamese and Indonesian are tables from each English line to the language's own, built into
   the client. The last six use Noto Sans where Myriad Pro lacks their characters (SIL Open Font
-  License, about 15 MB with the client; a browser loads only the ones it needs). The spam filter
+  License, about 6 MB with the client; a browser loads only the ones it needs). The spam filter
   compares letters of every script (`Player.Chat.cs`, `ForComparing`); before, lines in Cyrillic
   or Korean all looked alike to it and quick ones were dropped. Text the client shows goes through `tr`, `tf!` (named `{values}`,
   so a language can reorder them) and `tn!` (CLDR plural forms: three for Russian, Ukrainian and

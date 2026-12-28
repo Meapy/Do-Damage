@@ -97,7 +97,8 @@ used. For text players see:
   and leaves plain "Gold" for the currency.
 - **Fonts:** Myriad Pro lacks Japanese, Korean, Chinese and part of Vietnamese, so those use Noto
   Sans (`client/src/com/company/ui/fonts/noto/`, cut down by `tools/build_fonts.py`, which keeps
-  the common characters and every one the tables use). When the font test names a missing character,
+  the common characters and every one the tables use). Korean, Japanese and Chinese have no bold
+  file, to keep the download small: `text.rs` (`thickened`) makes it from the regular. When the font test names a missing character,
   run that tool on a folder of the full fonts from github.com/notofonts. A language's font is loaded
   when it's picked; another script in chat loads its font then, blank until it's there
   (`text.rs`, `Fonts`).

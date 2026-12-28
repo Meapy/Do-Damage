@@ -381,7 +381,7 @@ mod tests {
         let myriad = [font(&files.regular), font(&files.bold)];
         let other = |name: &str| {
             let f = files.others.iter().find(|f| f.name == name).unwrap_or_else(|| panic!("no font {name}"));
-            [font(&f.regular), font(&f.bold)]
+            [font(&f.regular), font(f.bold.as_ref().unwrap_or(&f.regular))]
         };
         let list = other("names");
         let has = |f: &[ab_glyph::FontArc; 2], c: char| f.iter().all(|f| ab_glyph::Font::glyph_id(f, c).0 != 0);

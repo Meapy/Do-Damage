@@ -5,9 +5,10 @@
 //! Letters Myriad Pro lacks come from the manifest's other fonts (`fonts.others`: Noto Sans for
 //! Korean, Japanese, Chinese and Vietnamese; tools/build_fonts.py). The language's own is loaded
 //! at the start; another when a letter needs it (a chat line in Korean): `Fonts::wanted`, which
-//! the app loads and hands to `Fonts::add`, the letters left blank meanwhile.
+//! the app loads and hands to `Fonts::add`, the letters left blank meanwhile. The big ones have no
+//! bold file: their bold is the regular one's letters thickened (`thickened`).
 
-use ab_glyph::{Font, FontArc, PxScale, ScaleFont};
+use ab_glyph::{Font, FontArc, GlyphId, PxScale, ScaleFont};
 use bsk_render::{AtlasRect, Filter, Quad, Renderer, Tint};
 use rustc_hash::FxHashMap;
 use std::cell::RefCell;
@@ -15,6 +16,10 @@ use std::collections::HashMap;
 
 /// Room around each glyph for its glow.
 const PAD: i32 = 3;
+
+/// How much a letter grows on each side for bold where its font has no bold file, in ems: what
+/// Noto Sans' own Korean, Japanese and Chinese bold adds to the regular (which is as wide).
+const THICKEN: f32 = 0.0175;
 
 /// The sizes glyphs are made at for smooth text (`draw_smooth`): each at most a quarter bigger
 /// than the one before, so text drawn at any size between is only ever shrunk a little.
@@ -63,8 +68,8 @@ pub struct Fonts {
 struct Other {
     name: String,
     state: std::cell::Cell<State>,
-    /// (regular, bold), once loaded.
-    fonts: Option<(FontArc, FontArc)>,
+    /// (regular, bold if it has one), once loaded.
+    fonts: Option<(FontArc, Option<FontArc>)>,
 }
 
 #[derive(Clone, Copy, PartialEq, Debug)]
@@ -94,10 +99,10 @@ impl Fonts {
     }
 
     /// Another font's files, or why they didn't load (its letters then show as empty boxes).
-    pub fn add(&mut self, name: &str, files: Result<(Vec<u8>, Vec<u8>), String>) {
+    pub fn add(&mut self, name: &str, files: Result<(Vec<u8>, Option<Vec<u8>>), String>) {
         let Some(o) = self.others.iter_mut().find(|o| o.name == name) else { return };
         let load = |b: Vec<u8>| FontArc::try_from_vec(b).map_err(|e| e.to_string());
-        match files.and_then(|(r, b)| Ok((load(r)?, load(b)?))) {
+        match files.and_then(|(r, b)| Ok((load(r)?, b.map(load).transpose()?))) {
             Ok(fonts) => {
                 o.fonts = Some(fonts);
                 o.state.set(State::Ready);
@@ -125,9 +130,14 @@ impl Fonts {
 
     fn font_at(&self, at: u8, bold: bool) -> &FontArc {
         match at.checked_sub(1).and_then(|i| self.others[i as usize].fonts.as_ref()) {
-            Some((regular, b)) => if bold { b } else { regular },
+            Some((regular, b)) => b.as_ref().filter(|_| bold).unwrap_or(regular),
             None => self.font(bold),
         }
+    }
+
+    /// Whether the font at `at` has no bold of its own, so its letters are thickened for it.
+    fn lacks_bold(&self, at: u8) -> bool {
+        at.checked_sub(1).and_then(|i| self.others[i as usize].fonts.as_ref()).is_some_and(|(_, b)| b.is_none())
     }
 
     /// The font `ch` is drawn in, or `None` while the one it needs loads.
@@ -151,7 +161,7 @@ impl Fonts {
 
     fn look_up(&self, ch: char, bold: bool, language: &crate::i18n::Language) -> Option<u8> {
         let has = |f: &FontArc| f.glyph_id(ch).0 != 0;
-        let has_other = |o: &Other| o.fonts.as_ref().is_some_and(|(r, b)| has(if bold { b } else { r }));
+        let has_other = |o: &Other| o.fonts.as_ref().is_some_and(|(r, b)| has(b.as_ref().filter(|_| bold).unwrap_or(r)));
         let own = self.others.iter().position(|o| Some(o.name.as_str()) == language.font);
         // The language's own font: for all of its text, or for the quotes and dots Chinese and
         // Japanese draw a letter wide.
@@ -273,6 +283,63 @@ struct Key {
     ch: char,
 }
 
+/// A letter's pixels, how much of each it covers, with `PAD` around it; `left` and `top` from the
+/// pen position on the baseline.
+struct Shape {
+    left: i32,
+    top: i32,
+    w: i32,
+    h: i32,
+    coverage: Vec<f32>,
+}
+
+fn plain(font: &FontArc, id: GlyphId, scale: PxScale) -> Option<Shape> {
+    let outlined = font.outline_glyph(id.with_scale(scale))?;
+    let bounds = outlined.px_bounds();
+    let (w, h) = (bounds.width() as i32 + 2 * PAD, bounds.height() as i32 + 2 * PAD);
+    let mut coverage = vec![0f32; (w * h) as usize];
+    outlined.draw(|x, y, c| {
+        let i = ((y as i32 + PAD) * w + x as i32 + PAD) as usize;
+        if let Some(v) = coverage.get_mut(i) {
+            *v = c.min(1.0);
+        }
+    });
+    Some(Shape { left: bounds.min.x as i32 - PAD, top: bounds.min.y as i32 - PAD, w, h, coverage })
+}
+
+/// The letter grown by `by` pixels on every side: made a few times bigger, each point spread over
+/// a disc, then shrunk.
+fn thickened(font: &FontArc, id: GlyphId, scale: PxScale, by: f32) -> Option<Shape> {
+    let k = if scale.y <= 48.0 { 4 } else { 2 };
+    let big = plain(font, id, PxScale { x: scale.x * k as f32, y: scale.y * k as f32 })?;
+    let r = by * k as f32;
+    let reach = r.ceil() as i32;
+    // where each point goes, and how much of that place it covers
+    let disc: Vec<(i32, i32, f32)> = (-reach..=reach)
+        .flat_map(|dy| (-reach..=reach).map(move |dx| (dx, dy)))
+        .map(|(dx, dy)| (dx, dy, (r + 1.0 - ((dx * dx + dy * dy) as f32).sqrt()).clamp(0.0, 1.0)))
+        .filter(|d| d.2 > 0.0)
+        .collect();
+    let (left, top) = ((big.left - reach).div_euclid(k) - PAD, (big.top - reach).div_euclid(k) - PAD);
+    let w = (big.left + big.w + reach).div_euclid(k) + 1 + PAD - left;
+    let h = (big.top + big.h + reach).div_euclid(k) + 1 + PAD - top;
+    let (wide, tall) = (w * k, h * k);
+    let mut spread = vec![0f32; (wide * tall) as usize];
+    for (i, &c) in big.coverage.iter().enumerate().filter(|(_, c)| **c > 0.0) {
+        let (x, y) = (i as i32 % big.w + big.left - left * k, i as i32 / big.w + big.top - top * k);
+        for &(dx, dy, part) in &disc {
+            let v = &mut spread[((y + dy) * wide + x + dx) as usize];
+            *v = v.max(c * part);
+        }
+    }
+    let mut coverage = vec![0f32; (w * h) as usize];
+    for (i, c) in spread.iter().enumerate() {
+        let (x, y) = (i as i32 % wide / k, i as i32 / wide / k);
+        coverage[(y * w + x) as usize] += c / (k * k) as f32;
+    }
+    Some(Shape { left, top, w, h, coverage })
+}
+
 /// A letter as kept: the same one may come from another font after the language changes.
 type Kept = (Key, u8);
 
@@ -302,17 +369,12 @@ impl Text {
         let scaled = font.as_scaled(fonts.scale_at(at, font, key.size as f32));
         let id = font.glyph_id(key.ch);
         let advance = scaled.h_advance(id);
-        let glyph = id.with_scale(scaled.scale());
-        let images = font.outline_glyph(glyph).and_then(|outlined| {
-            let bounds = outlined.px_bounds();
-            let (w, h) = (bounds.width() as i32 + 2 * PAD, bounds.height() as i32 + 2 * PAD);
-            let mut coverage = vec![0f32; (w * h) as usize];
-            outlined.draw(|x, y, c| {
-                let i = ((y as i32 + PAD) * w + x as i32 + PAD) as usize;
-                if let Some(v) = coverage.get_mut(i) {
-                    *v = c.min(1.0);
-                }
-            });
+        let shape = if key.bold && fonts.lacks_bold(at) {
+            thickened(font, id, scaled.scale(), key.size as f32 * THICKEN)
+        } else {
+            plain(font, id, scaled.scale())
+        };
+        let images = shape.and_then(|Shape { left, top, w, h, coverage }| {
             let fill = image::RgbaImage::from_fn(w as u32, h as u32, |x, y| {
                 image::Rgba([255, 255, 255, (coverage[(y as i32 * w + x as i32) as usize] * 255.0).round() as u8])
             });
@@ -331,7 +393,7 @@ impl Text {
             });
             let fill_rect = renderer.add_image(&fill)?;
             let glow_rect = renderer.add_image(&glow)?;
-            Some((fill_rect, glow_rect, [bounds.min.x - PAD as f32, bounds.min.y - PAD as f32]))
+            Some((fill_rect, glow_rect, [left as f32, top as f32]))
         });
         let g = Glyph { images, advance };
         self.glyphs.insert((key, at), g);
@@ -479,8 +541,7 @@ impl Text {
 
 #[cfg(test)]
 mod glyph_tests {
-    use super::{pieces, words};
-    use ab_glyph::{Font, FontArc};
+    use super::*;
 
     #[test]
     fn lines_break_where_they_may() {
@@ -494,6 +555,40 @@ mod glyph_tests {
         let put = |t: &str| words(t).fold(String::new(), |l, (gap, w)| l + gap + w);
         for t in ["one  two three", "用 WASD 移動。", "친구 초대", "", "日本語の文、長い"] {
             assert_eq!(put(t), t);
+        }
+    }
+
+    /// Bold made from the regular font is about as heavy as Noto Sans' own bold (how much more ink
+    /// that has for these letters, measured on its outlines), stays where the letter was and inside
+    /// its picture.
+    #[test]
+    fn a_font_without_bold_is_thickened() {
+        let root = concat!(env!("CARGO_MANIFEST_DIR"), "/../../client/src/com/company/ui/fonts/noto/");
+        let ink = |s: &Shape| s.coverage.iter().sum::<f32>();
+        for (file, letters, bold) in [("KR", "전설의검공격력", 1.54), ("JP", "伝説剣攻撃かな", 1.51), ("SC", "传说之剑攻击", 1.55), ("TC", "傳說之劍攻擊", 1.47)] {
+            let font = FontArc::try_from_vec(std::fs::read(format!("{root}NotoSans{file}-Regular.otf")).unwrap()).unwrap();
+            for size in [12.0, 14.0, 18.0, 24.0, 40.0, 80.0] {
+                let (mut thin, mut thick) = (0.0, 0.0);
+                for ch in letters.chars() {
+                    let (id, scale) = (font.glyph_id(ch), scale(&font, size));
+                    let (a, b) = (plain(&font, id, scale).unwrap(), thickened(&font, id, scale, size * THICKEN).unwrap());
+                    thin += ink(&a);
+                    thick += ink(&b);
+                    let middle = |s: &Shape| {
+                        let x = s.coverage.iter().enumerate().map(|(i, c)| (i as i32 % s.w + s.left) as f32 * c).sum::<f32>();
+                        let y = s.coverage.iter().enumerate().map(|(i, c)| (i as i32 / s.w + s.top) as f32 * c).sum::<f32>();
+                        (x / ink(s), y / ink(s))
+                    };
+                    let ((ax, ay), (bx, by)) = (middle(&a), middle(&b));
+                    assert!((ax - bx).abs() < 0.04 * size && (ay - by).abs() < 0.04 * size, "{ch} at {size} moved: {ax},{ay} to {bx},{by}");
+                    let edge = (0..b.w * b.h).filter(|i| i % b.w == 0 || i % b.w == b.w - 1 || i / b.w == 0 || i / b.w == b.h - 1);
+                    assert!(edge.map(|i| b.coverage[i as usize]).all(|c| c == 0.0), "{ch} at {size} is cut off");
+                    assert!(b.coverage.iter().all(|&c| c <= 1.001), "{ch} at {size}: more than full");
+                }
+                let more = thick / thin;
+                println!("{file} at {size}: {more:.2} times the ink, {bold} in Noto Sans' bold");
+                assert!((more - bold).abs() < 0.12, "{file} at {size}: {more} times the ink, not {bold}");
+            }
         }
     }
 

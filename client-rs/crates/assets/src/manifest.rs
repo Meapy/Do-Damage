@@ -99,7 +99,9 @@ pub struct OtherFont {
     /// What the client calls it: `kr`, `jp`, `sc`, `tc`, `latin`, `names`.
     pub name: String,
     pub regular: String,
-    pub bold: String,
+    /// `None`: the client thickens the regular one's letters.
+    #[serde(default)]
+    pub bold: Option<String>,
 }
 
 impl Manifest {
