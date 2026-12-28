@@ -33,6 +33,9 @@ details). Add to a group's line when a change adds to it, rather than adding ano
 ### King
 - **Assist damage for the King:** he now earns assists as other helpers do, for what others deal to the enemies he Condemns and for what players carrying his Tribute deal to anything. They count towards his loot and show on the quest damage list.
 
+### Ninja
+- **No more negative mana:** holding a star as your mana ran out could take it below zero, where you couldn't let go of the star and got no mana back. Now the star stops at zero and your mana comes back as usual.
+
 ### Items
 - **Pet generators fit their slots:** the Kitsune Spirit, Jade Golem, Oni Warlord, Abyssal Krakenling, Ember Matriarch, Ember Wyrmling, Lantern Wisp and Pyramid Artifact Generators no longer spill over the items around them in the vault, your bags and everywhere else.
 - **Tidier pet descriptions:** the line under a pet's name no longer runs through its picture.

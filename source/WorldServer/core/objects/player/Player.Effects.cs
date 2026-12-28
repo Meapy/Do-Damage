@@ -37,6 +37,18 @@ namespace WorldServer.core.objects
         // it, Player.DuatPowers.cs)
         private bool CanRegenerateMana() => !(HasConditionEffect(ConditionEffectIndex.Quiet) || HasConditionEffect(ConditionEffectIndex.NinjaSpeedy) || _ka.Count > 0);
 
+        // a held ninja star drinks 10 mana a second, and stops once there's none. Mana used to go past
+        // 0 here (Quiet had just emptied it, or a slow tick took 2 from the last 1), and below 0 the
+        // star neither stopped nor could be let go: UseItem refused the release for want of mana
+        internal void DrainHeldStar(float seconds)
+        {
+            if (!HasConditionEffect(ConditionEffectIndex.NinjaSpeedy))
+                return;
+            Mana -= (int)(10 * seconds);
+            if (Mana <= 0)
+                RemoveCondition(ConditionEffectIndex.NinjaSpeedy);
+        }
+
         private void HandleEffects(ref TickTime time)
         {
             if (Client == null || Client.Account == null)
@@ -56,12 +68,7 @@ namespace WorldServer.core.objects
                     Health = 1;
             }
 
-            if (HasConditionEffect(ConditionEffectIndex.NinjaSpeedy))
-            {
-                Mana -= (int)(10 * time.DeltaTime);
-                if (Mana == 0)
-                    RemoveCondition(ConditionEffectIndex.NinjaSpeedy);
-            }
+            DrainHeldStar(time.DeltaTime);
 
             // Nocthul's Brush paints where they run (Player.CruciblePowers.cs)
             BrushPaint(ref time);

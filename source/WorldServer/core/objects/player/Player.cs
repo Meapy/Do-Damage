@@ -227,8 +227,9 @@ namespace WorldServer.core.objects
         public int Mana
         {
             get => _mp.GetValue();
-            // the Scroll of the Ka's clones drink it, and nothing raises it while they're out
-			set => _mp.SetValue(KaHoldsMana(value));
+            // never below none: what drains it a tick at a time may ask for more than is left.
+            // The Scroll of the Ka's clones drink it, and nothing raises it while they're out
+			set => _mp.SetValue(KaHoldsMana(Math.Max(0, value)));
         }
 
         private StatTypeValue<bool> _nameChosen;
@@ -338,7 +339,7 @@ namespace WorldServer.core.objects
             _glow = new StatTypeValue<int>(this, StatDataType.Glow, 0);
             _aura = new StatTypeValue<int>(this, StatDataType.Aura, 0);
             _xpBoosted = new StatTypeValue<bool>(this, StatDataType.XPBoost, character.XPBoostTime != 0, true);
-            _mp = new StatTypeValue<int>(this, StatDataType.Mana, character.MP);
+            _mp = new StatTypeValue<int>(this, StatDataType.Mana, Math.Max(0, character.MP));
             _hasBackpack = new StatTypeValue<bool>(this, StatDataType.HasBackpack, character.HasBackpack, true);
             _oxygenBar = new StatTypeValue<int>(this, StatDataType.OxygenBar, -1, true);
             _baseStat = new StatTypeValue<int>(this, StatDataType.BaseStat, account.SetBaseStat, true);
