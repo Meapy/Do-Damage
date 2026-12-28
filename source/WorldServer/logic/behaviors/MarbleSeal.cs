@@ -13,7 +13,7 @@ namespace WorldServer.logic.behaviors
     {
         private readonly int amount;
         private readonly double range;
-        private Cooldown coolDown;
+        private readonly Cooldown coolDown;
 
         public MarbleSeal(double range, int amount, Cooldown coolDown = new Cooldown())
         {

@@ -37,7 +37,11 @@ namespace Tests
         private static IEnumerable<State> AllStates(State state) => new[] { state }.Concat(state.States.SelectMany(AllStates));
 
         private static T Field<T>(object o, string name) =>
-            (T)o.GetType().GetField(name, BindingFlags.Instance | BindingFlags.NonPublic).GetValue(o);
+            (T)FieldOf(o.GetType(), name).GetValue(o);
+
+        // GetField doesn't look at a base class's private fields
+        private static FieldInfo FieldOf(Type t, string name) =>
+            t == null ? null : t.GetField(name, BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.DeclaredOnly) ?? FieldOf(t.BaseType, name);
 
         private IEnumerable<(string Monster, State State)> Monsters()
         {
@@ -162,25 +166,30 @@ namespace Tests
                 Assert.Contains(state, Names(data.IdToObjectType[id]));
         }
 
-        // One Shoot is shared by every monster of a kind, so what changes as it fires (the cooldown,
-        // how far rotateAngle has turned) lives in the monster's state storage. A field that changes
-        // would turn every monster's pattern together and carry it from one phase into the next.
-        // PlayerTextTransition likewise keeps the chat line that matched per monster.
-        [Theory]
-        [InlineData("Shoot")]
-        [InlineData("AllyShoot")]
-        [InlineData("ShootTurning")]
-        [InlineData("ShootFormation")]
-        [InlineData("transitions.PlayerTextTransition")]
-        public void ShootersKeepNothingSharedBetweenMonsters(string name)
+        // One behaviour or transition is shared by every monster of its kind, in worlds that tick on
+        // threads of their own: what it remembers belongs in the monster's state (StateStorage),
+        // so its fields are set once, as it's made. Those below are looked up the first time they're
+        // needed and are the same for every monster, or are set by a With...-like call as it's made.
+        private static readonly HashSet<string> SetOnce = new HashSet<string>
         {
-            var type = typeof(BehaviorDb).Assembly.GetType("WorldServer.logic." + (name.Contains('.') ? name : "behaviors." + name));
-            Assert.NotNull(type);
-            var changing = type.GetFields(BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.DeclaredOnly)
-                .Where(f => !f.IsInitOnly)
-                .Select(f => f.Name)
-                .ToList();
-            Assert.Empty(changing);
+            "Transition.<TargetState>k__BackingField", "OrderBase._targetState", "ColonyPairs._types", "MwClearTiles._types",
+            "DragonFlight.kinds", "OnGroundTransition._groundType", "CrucibleFloor._strikes", "CrucibleFloor._warns",
+        };
+
+        [Fact]
+        public void BehavioursKeepNothingInFieldsOfTheirOwn()
+        {
+            var kinds = typeof(BehaviorDb).Assembly.GetTypes()
+                .Where(t => !t.IsAbstract && (t.IsSubclassOf(typeof(Behavior)) || t.IsSubclassOf(typeof(Transition))));
+            var found = new List<string>();
+            foreach (var kind in kinds)
+                for (var t = kind; t != null && t != typeof(object); t = t.BaseType)
+                    foreach (var f in t.GetFields(BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public | BindingFlags.DeclaredOnly))
+                        if (!f.IsInitOnly && !SetOnce.Contains($"{t.Name}.{f.Name}"))
+                            found.Add($"{t.Name}.{f.Name}");
+            foreach (var line in found.Distinct().OrderBy(l => l))
+                _out.WriteLine(line);
+            Assert.Empty(found);
         }
 
         // DoomedRuntime.Spawn's monsters have no Terrain, so the realm neither counts nor thins them

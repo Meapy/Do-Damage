@@ -23,7 +23,7 @@ namespace WorldServer.logic.behaviors.doomed
         private readonly ConditionEffectIndex? _effect;
         private readonly int _effectMs;
         private readonly uint _color;
-        private Cooldown _coolDown;
+        private readonly Cooldown _coolDown;
 
         public PetNova(int min, int max, Cooldown coolDown, double range = 10, double radius = 2.5,
             ConditionEffectIndex? effect = null, int effectMs = 0, uint color = 0xffff0000)

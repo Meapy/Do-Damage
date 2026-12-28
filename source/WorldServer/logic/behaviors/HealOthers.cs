@@ -15,7 +15,7 @@ namespace WorldServer.logic.behaviors
     {
         private readonly double _range;
         private readonly int _amount, _orAmount;
-        private Cooldown _coolDown;
+        private readonly Cooldown _coolDown;
 
         public HealOthers(double range, int amount, Cooldown coolDown, int orAmount = 0)
         {

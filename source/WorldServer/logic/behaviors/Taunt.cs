@@ -12,9 +12,8 @@ namespace WorldServer.logic.behaviors
     {
         private readonly bool broadcast = false;
         private readonly float probability = 1;
-        private Cooldown cooldown = new Cooldown(0, 0);
-        private int? ordered;
-        private string[] text;
+        private readonly Cooldown cooldown = new Cooldown(0, 0);
+        private readonly string[] text;
 
         // false: the line goes to chat only, without a speech bubble over the speaker (a boss's
         // bubbles hide his attacks)
@@ -95,15 +94,7 @@ namespace WorldServer.logic.behaviors
             if (Random.NextDouble() >= probability)
                 return;
 
-            string taunt;
-
-            if (ordered != null)
-            {
-                taunt = text[ordered.Value];
-                ordered = (ordered.Value + 1) % text.Length;
-            }
-            else
-                taunt = text[Random.Next(text.Length)];
+            var taunt = text[Random.Next(text.Length)];
 
             if (taunt.Contains("{PLAYER}"))
             {

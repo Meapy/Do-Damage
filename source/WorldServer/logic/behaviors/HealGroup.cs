@@ -13,8 +13,8 @@ namespace WorldServer.logic.behaviors
     {
         private readonly string group;
         private readonly double range;
-        private int? amount;
-        private Cooldown coolDown;
+        private readonly int? amount;
+        private readonly Cooldown coolDown;
 
         public HealGroup(double range, string group, Cooldown coolDown = new Cooldown(), int? healAmount = null)
         {

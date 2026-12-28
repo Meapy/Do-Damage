@@ -17,10 +17,9 @@ namespace WorldServer.logic.behaviors
         private readonly double _densityRadius;
         private readonly int _densityMax;
         private readonly ushort? _children;
-        private Cooldown _coolDown;
+        private readonly Cooldown _coolDown;
         private readonly TileRegion _region;
         private readonly double _regionRange;
-        private List<IntPoint> _reproduceRegions;
 
         public Reproduce(string children = null,
             double densityRadius = 10,
@@ -35,30 +34,6 @@ namespace WorldServer.logic.behaviors
             _coolDown = coolDown.Normalize(60000);
             _region = region;
             _regionRange = regionRange;
-        }
-
-        protected override void OnStateEntry(Entity host, TickTime time, ref object state)
-        {
-            base.OnStateEntry(host, time, ref state);
-
-            if (_region == TileRegion.None)
-                return;
-
-            var map = host.World.Map;
-
-            var w = map.Width;
-            var h = map.Height;
-
-            _reproduceRegions = new List<IntPoint>();
-
-            for (var y = 0; y < h; y++)
-                for (var x = 0; x < w; x++)
-                {
-                    if (map[x, y].Region != _region)
-                        continue;
-
-                    _reproduceRegions.Add(new IntPoint(x, y));
-                }
         }
 
         protected override void TickCore(Entity host, TickTime time, ref object state)
@@ -76,14 +51,8 @@ namespace WorldServer.logic.behaviors
                         double targetX = host.X;
                         double targetY = host.Y;
 
-                        if (_reproduceRegions != null && _reproduceRegions.Count > 0)
+                        if (_region != TileRegion.None && RegionTileNear(host, _region, _regionRange) is { } tile)
                         {
-                            var sx = (int)host.X;
-                            var sy = (int)host.Y;
-                            var regions = _reproduceRegions
-                                .Where(p => Math.Abs(sx - p.X) <= _regionRange &&
-                                            Math.Abs(sy - p.Y) <= _regionRange).ToList();
-                            var tile = regions[Random.Next(regions.Count)];
                             targetX = tile.X;
                             targetY = tile.Y;
                         }

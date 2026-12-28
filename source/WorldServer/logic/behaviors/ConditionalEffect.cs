@@ -7,8 +7,8 @@ namespace WorldServer.logic.behaviors
     internal class ConditionEffectBehavior : Behavior
     {
         private readonly bool perm;
-        private int duration;
-        private ConditionEffectIndex effect;
+        private readonly int duration;
+        private readonly ConditionEffectIndex effect;
 
         public ConditionEffectBehavior(ConditionEffectIndex effect, bool perm = false, int duration = -1)
         {

@@ -6,7 +6,7 @@ namespace WorldServer.logic.behaviors
 {
     internal class Decay : Behavior
     {
-        int time;
+        private readonly int time;
         public Decay(int time = 10000)
         {
             this.time = time;

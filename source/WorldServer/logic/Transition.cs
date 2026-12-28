@@ -8,7 +8,11 @@ namespace WorldServer.logic
     public abstract class Transition : IStateChildren
     {
         protected readonly string[] TargetStates;
-        protected int SelectedState;
+        // which of the target states TickCore chose: the thread's, as the monsters that share this
+        // transition may be ticking in other worlds
+        [ThreadStatic]
+        private static int _selected;
+        protected static int SelectedState { get => _selected; set => _selected = value; }
 
         [ThreadStatic]
         private static Random _rand;
@@ -27,6 +31,7 @@ namespace WorldServer.logic
 
             host.StateStorage.TryGetValue(this, out object state);
 
+            SelectedState = 0;
             var ret = TickCore(host, time, ref state);
 
             if (ret)

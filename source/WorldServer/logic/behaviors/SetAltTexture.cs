@@ -8,7 +8,7 @@ namespace WorldServer.logic.behaviors
         private readonly int _indexMax;
         private readonly int _indexMin;
         private readonly bool _loop;
-        private Cooldown _cooldown;
+        private readonly Cooldown _cooldown;
 
         public SetAltTexture(int minValue, int maxValue = -1, Cooldown cooldown = new Cooldown(), bool loop = false)
         {

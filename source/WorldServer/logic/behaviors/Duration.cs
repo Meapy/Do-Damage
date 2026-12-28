@@ -6,7 +6,7 @@ namespace WorldServer.logic.behaviors
 {
     internal class Duration : Behavior
     {
-        Behavior child;
+        private readonly Behavior child;
         private readonly int duration;
 
         public Duration(Behavior child, int duration)

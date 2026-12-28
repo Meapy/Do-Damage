@@ -11,7 +11,7 @@ namespace WorldServer.logic.behaviors
         private readonly float range;
         private readonly float sightRange;
         private readonly float speed;
-        private Cooldown coolDown;
+        private readonly Cooldown coolDown;
 
         public Chase(double speed = 10, double sightRange = 10.5, double range = 1, int duration = 0, Cooldown coolDown = new Cooldown())
         {

@@ -12,9 +12,7 @@ namespace WorldServer.logic.behaviors
         private readonly float acquireRange;
         private readonly float radius;
         private readonly float speed;
-        private bool? orbitClockwise;
-
-        private Position entPos;
+        private readonly bool? orbitClockwise;
 
         public Circle(double speed, double radius, double acquireRange = 10, bool? orbitClockwise = false)
         {
@@ -35,14 +33,15 @@ namespace WorldServer.logic.behaviors
             {
                 Speed = speed * (float)(Random.NextDouble() * 2 - 1),
                 Radius = radius * (float)(Random.NextDouble() * 2 - 1),
-                Direction = orbitDir
+                Direction = orbitDir,
+                Centre = host.Position
             };
-            entPos = host.Position;
         }
 
         protected override void TickCore(Entity host, TickTime time, ref object state)
         {
             var s = (OrbitState)state;
+            var entPos = s.Centre;
             Status = CycleStatus.NotStarted;
             if (host.HasConditionEffect(ConditionEffectIndex.Paralyzed))
                 return;
@@ -70,6 +69,7 @@ namespace WorldServer.logic.behaviors
 
         private class OrbitState
         {
+            public Position Centre;
             public int Direction;
             public float Radius;
             public float Speed;

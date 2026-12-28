@@ -11,7 +11,7 @@ namespace WorldServer.logic.behaviors
     {
         private readonly int? _amount;
         private readonly bool _percentage;
-        private Cooldown _coolDown;
+        private readonly Cooldown _coolDown;
 
         public HealSelf(Cooldown coolDown = new Cooldown(), int? amount = null, bool percentage = false)
         {

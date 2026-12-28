@@ -14,7 +14,7 @@ namespace WorldServer.logic.behaviors
         private readonly int? _amount;
         private readonly string _name;
         private readonly double _range;
-        private Cooldown _coolDown;
+        private readonly Cooldown _coolDown;
 
         public HealEntity(double range, string name = null, int? healAmount = null, Cooldown coolDown = new Cooldown())
         {

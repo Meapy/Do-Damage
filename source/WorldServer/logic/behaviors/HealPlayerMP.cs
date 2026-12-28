@@ -14,7 +14,7 @@ namespace WorldServer.logic.behaviors
     {
         private readonly int _healAmount;
         private readonly double _range;
-        private Cooldown _coolDown;
+        private readonly Cooldown _coolDown;
 
         public HealPlayerMP(double range, Cooldown coolDown = new Cooldown(), int healAmount = 100)
         {

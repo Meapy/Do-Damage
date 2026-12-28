@@ -38,6 +38,9 @@ namespace WorldServer.logic.doomed
         public Definition Definition;
 
         public static DrHost Get(Entity entity) => Hosts.GetValue(entity, e => new DrHost { Self = e });
+
+        // null for a monster that runs none of these behaviours (most of them)
+        public static DrHost Find(Entity entity) => Hosts.TryGetValue(entity, out var host) ? host : null;
     }
 
     internal sealed class Definition
@@ -105,8 +108,8 @@ namespace WorldServer.logic.doomed
         // Entity.OnChatTextReceived calls this for ChatEvent behaviours.
         public static void OnChat(Entity entity, Player player, string text, TickTime time)
         {
-            var h = DrHost.Get(entity);
-            if (h.Definition == null)
+            var h = DrHost.Find(entity);
+            if (h?.Definition == null)
                 return;
             foreach (var c in h.Definition.CondBehaviors)
                 if (c.Condition == BehaviorCondition.OnChat)
@@ -115,8 +118,8 @@ namespace WorldServer.logic.doomed
 
         public static void OnHit(Entity entity, Player player, TickTime time)
         {
-            var h = DrHost.Get(entity);
-            if (h.Definition == null)
+            var h = DrHost.Find(entity);
+            if (h?.Definition == null)
                 return;
             foreach (var c in h.Definition.CondBehaviors)
                 if ((c.Condition & BehaviorCondition.OnHit) != 0)
@@ -194,12 +197,17 @@ namespace WorldServer.logic.doomed
     {
         private static int _nextKey = 1000;
         private static readonly Dictionary<object, object> Cache = new Dictionary<object, object>();
-        internal static readonly Random Rng = new Random();
+        internal static Random Rng => Random.Shared;
 
         protected BehaviorBase() => Key = System.Threading.Interlocked.Increment(ref _nextKey);
 
         public int Key { get; set; }
-        internal DrHost Host { get; set; }
+        // The monster being run: the thread's, not the node's, as every monster with the same
+        // behaviour shares one node and worlds tick on threads of their own. Only for the length
+        // of a tick: what runs later (a timer's callback) keeps the entity it needs.
+        [ThreadStatic]
+        private static DrHost _host;
+        internal static DrHost Host { get => _host; set => _host = value; }
 
         protected static T Cached<T>(object key, Func<T> make) where T : class
         {
@@ -394,7 +402,7 @@ namespace WorldServer.logic.doomed
             }
             finally
             {
-                Host = prev ?? host;
+                Host = prev;
             }
         }
 
@@ -409,6 +417,7 @@ namespace WorldServer.logic.doomed
 
         internal void Behave(BehaviorCondition cond, DrHost host, TickTime time, string msg, Player player)
         {
+            var prev = Host;
             Host = host;
             try
             {
@@ -417,6 +426,10 @@ namespace WorldServer.logic.doomed
             catch (Exception e)
             {
                 WorldServer.utils.StaticLogger.Instance.Error($"[Doomed behaviour] {GetType().Name} on {host.Self.ObjectDesc?.IdName}: {e.Message}");
+            }
+            finally
+            {
+                Host = prev;
             }
         }
 

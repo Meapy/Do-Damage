@@ -14,8 +14,8 @@ namespace WorldServer.logic.behaviors
         private readonly float radiusVariance;
         private readonly float speed;
         private readonly float speedVariance;
-        private bool? orbitClockwise;
-        private ushort? target;
+        private readonly bool? orbitClockwise;
+        private readonly ushort? target;
         // orbited when no `target` is in reach (an Elder Tomb artifact round its god's Empowered form)
         private readonly ushort? alsoTarget;
 

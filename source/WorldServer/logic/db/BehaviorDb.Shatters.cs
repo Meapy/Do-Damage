@@ -2000,7 +2000,7 @@ namespace WorldServer.logic
                     new ConditionEffectBehavior(ConditionEffectIndex.Invincible),
                     new ConditionEffectBehavior(ConditionEffectIndex.Invisible),
                     new ConditionEffectBehavior(ConditionEffectIndex.Stasis),
-                    new MoveTo2(0, -8, 0.5f, once: true),
+                    new MoveTo2(0, -8, 0.5f),
                     new OrderOnce(40, N("shtrs Lava Souls maker"), "Idle"),
                     new OrderOnce(60, N("shtrs king lava1"), "lava"),
                     new OrderOnce(60, N("shtrs king lava2"), "lava"),

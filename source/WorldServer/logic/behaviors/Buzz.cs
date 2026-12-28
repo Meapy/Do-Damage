@@ -10,7 +10,7 @@ namespace WorldServer.logic.behaviors
     {
         private readonly float dist;
         private readonly float speed;
-        private Cooldown coolDown;
+        private readonly Cooldown coolDown;
 
         public Buzz(double speed = 2, double dist = 0.5, Cooldown coolDown = new Cooldown())
         {

@@ -1,7 +1,10 @@
 ﻿using Shared;
 using NLog;
 using System;
+using System.Linq;
+using Shared.resources;
 using WorldServer.core.objects;
+using WorldServer.core.structures;
 using WorldServer.core.worlds;
 
 namespace WorldServer.logic
@@ -24,6 +27,15 @@ namespace WorldServer.logic
                 Log.Warn($"Object type '{id}' not found. Using Pirate ({ret.To4Hex()}).");
             }
             return ret;
+        }
+
+        /// <summary>One of the squares of `region` within `range` of the host in its world, or null if there are none.</summary>
+        protected static IntPoint? RegionTileNear(Entity host, TileRegion region, double range)
+        {
+            var near = host.World.Map.Regions
+                .Where(r => r.Value == region && Math.Abs((int)host.X - r.Key.X) <= range && Math.Abs((int)host.Y - r.Key.Y) <= range)
+                .Select(r => r.Key).ToList();
+            return near.Count > 0 ? near[Random.Next(near.Count)] : null;
         }
 
         public void OnStateEntry(Entity host, TickTime time)

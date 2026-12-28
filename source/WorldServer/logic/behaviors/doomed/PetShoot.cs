@@ -24,7 +24,7 @@ namespace WorldServer.logic.behaviors.doomed
         private readonly float _rotateAngle;
         private readonly int _projectileIndex;
         private readonly double _range;
-        private Cooldown _coolDown;
+        private readonly Cooldown _coolDown;
 
         public PetShoot(double range, int count, double shootAngle, double angleOffset, int projectileIndex, Cooldown coolDown,
             double rotateAngle = 0)

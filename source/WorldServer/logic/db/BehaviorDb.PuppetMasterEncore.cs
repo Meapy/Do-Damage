@@ -15,7 +15,7 @@ namespace WorldServer.logic
                     ),
                 new State("2",
                     new Flash(0xFFFF00, 2, 5),
-                    new MoveTo3(9.5f, 16.5f, 0.1, true, true, false),
+                    new MoveTo3(9.5f, 16.5f, 0.1, isMapPosition: true),
                     new TimedTransition(2000, "3")
                     ),
                 new State("3",
@@ -31,7 +31,7 @@ namespace WorldServer.logic
                     ),
                 new State("2",
                     new Flash(0xFFFF00, 2, 5),
-                    new MoveTo3(16.5f, 16.5f, 0.1, true, true, false),
+                    new MoveTo3(16.5f, 16.5f, 0.1, isMapPosition: true),
                     new TimedTransition(2000, "3")
                     ),
                 new State("3",
@@ -47,7 +47,7 @@ namespace WorldServer.logic
                     ),
                 new State("2",
                     new Flash(0xFFFF00, 2, 5),
-                    new MoveTo3(9.5f, 9.5f, 0.1, true, true, false),
+                    new MoveTo3(9.5f, 9.5f, 0.1, isMapPosition: true),
                     new TimedTransition(2000, "3")
                     ),
                 new State("3",
@@ -63,7 +63,7 @@ namespace WorldServer.logic
                     ),
                 new State("2",
                     new Flash(0xFFFF00, 2, 5),
-                    new MoveTo3(16.5f, 9.5f, 0.1, true, true, false),
+                    new MoveTo3(16.5f, 9.5f, 0.1, isMapPosition: true),
                     new TimedTransition(2000, "3")
                     ),
                 new State("3",
@@ -177,7 +177,7 @@ namespace WorldServer.logic
         .Init("Puppet Master v2",
             new State(
                 new ScaleHP2(20),
-                new MoveTo2(0.5f, 0.5f, 2, true, false, true),
+                new MoveTo2(0.5f, 0.5f, 2, instant: true),
                 new State("1",
                     new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable, true),
                     new PlayerWithinTransition(30, "2")

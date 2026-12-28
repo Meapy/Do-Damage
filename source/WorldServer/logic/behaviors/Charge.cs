@@ -11,7 +11,7 @@ namespace WorldServer.logic.behaviors
 
         private readonly float _speed;
 
-        private Cooldown _coolDown;
+        private readonly Cooldown _coolDown;
 
         public Charge(double speed = 4, float range = 10, Cooldown coolDown = new Cooldown())
         {

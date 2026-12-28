@@ -12,7 +12,7 @@ namespace WorldServer.logic.behaviors
     {
         private readonly ushort _child;
         private readonly int _max;
-        private Cooldown _coolDown;
+        private readonly Cooldown _coolDown;
 
         public KeepMinions(string child, int max, Cooldown coolDown = new Cooldown())
         {

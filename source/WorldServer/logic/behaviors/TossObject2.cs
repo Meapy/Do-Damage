@@ -15,8 +15,8 @@ namespace WorldServer.logic.behaviors
         private readonly int coolDownOffset;
         private readonly bool randomToss;
         private readonly double range;
-        private double? angle;
-        private Cooldown coolDown;
+        private readonly double? angle;
+        private readonly Cooldown coolDown;
 
         public TossObject2(string child, double range = 5, double? angle = null, Cooldown coolDown = new Cooldown(), int coolDownOffset = 0, bool randomToss = false)
         {
