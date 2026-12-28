@@ -145,15 +145,6 @@ namespace App
             }
         }
 
-        public bool IsProduction()
-        {
-#if DEBUG
-            return false;
-#else
-            return true;
-#endif
-        }
-
         public void UpdateServersUsage()
         {
             var servers = ISManager

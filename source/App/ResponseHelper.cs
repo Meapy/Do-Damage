@@ -1,48 +1,44 @@
 ﻿using Microsoft.AspNetCore.Http;
+using System;
 using System.Text;
 
 namespace App
 {
     public static class ResponseHelper
     {
-        public static async void InternalServerError(this HttpResponse httpResponse, string error)
+        public static void InternalServerError(this HttpResponse httpResponse, string error) => Send(httpResponse, null, "<Error>Internal Server Error</Error>", 500);
+
+        public static void CreateError(this HttpResponse httpResponse, string error) => Send(httpResponse, "application/xml", $"<Error>{error}</Error>", 404);
+
+        public static void CreateFatalError(this HttpResponse httpResponse, string error) => Send(httpResponse, "application/xml", $"<FatalError>{error}</FatalError>", 404);
+
+        public static void CreateSuccess(this HttpResponse httpResponse) => Send(httpResponse, "text/plain", "<Success/>");
+
+        public static void CreateText(this HttpResponse httpResponse, string text) => Send(httpResponse, "text/plain", text);
+
+        public static void CreateXml(this HttpResponse httpResponse, string xml) => Send(httpResponse, "application/xml", xml);
+
+        private static void Send(HttpResponse httpResponse, string contentType, string text, int status = 200)
         {
-            httpResponse.StatusCode = 500;
-            await httpResponse.Body.WriteAsync(Encoding.UTF8.GetBytes($"<Error>Internal Server Error</Error>"));
+            httpResponse.StatusCode = status;
+            if (contentType != null)
+                httpResponse.ContentType = contentType;
+            CreateBytes(httpResponse, Encoding.UTF8.GetBytes(text));
         }
 
-        public static async void CreateError(this HttpResponse httpResponse, string error)
+        // Not awaited by the actions (they return void): the bytes are in the response by the time
+        // this comes back, and only sending them on is waited for. Nothing waits for an error either,
+        // and one let out of here would end the whole server.
+        public static async void CreateBytes(this HttpResponse httpResponse, byte[] bytes)
         {
-            httpResponse.StatusCode = 404;
-            httpResponse.ContentType = "application/xml";
-            await httpResponse.Body.WriteAsync(Encoding.UTF8.GetBytes($"<Error>{error}</Error>"));
+            try
+            {
+                await httpResponse.Body.WriteAsync(bytes);
+            }
+            catch (Exception e)
+            {
+                NLog.LogManager.GetCurrentClassLogger().Warn($"A response wasn't sent: {e.Message}");
+            }
         }
-
-        public static async void CreateFatalError(this HttpResponse httpResponse, string error)
-        {
-            httpResponse.StatusCode = 404;
-            httpResponse.ContentType = "application/xml";
-            await httpResponse.Body.WriteAsync(Encoding.UTF8.GetBytes($"<FatalError>{error}</FatalError>"));
-        }
-
-        public static async void CreateSuccess(this HttpResponse httpResponse)
-        {
-            httpResponse.ContentType = "text/plain";
-            await httpResponse.Body.WriteAsync(Encoding.UTF8.GetBytes("<Success/>"));
-        }
-
-        public static async void CreateText(this HttpResponse httpResponse, string text)
-        {
-            httpResponse.ContentType = "text/plain";
-            await httpResponse.Body.WriteAsync(Encoding.UTF8.GetBytes(text));
-        }
-
-        public static async void CreateXml(this HttpResponse httpResponse, string xml)
-        {
-            httpResponse.ContentType = "application/xml";
-            await httpResponse.Body.WriteAsync(Encoding.UTF8.GetBytes(xml));
-        }
-
-        public static async void CreateBytes(this HttpResponse httpResponse, byte[] bytes) => await httpResponse.Body.WriteAsync(bytes);
     }
 }

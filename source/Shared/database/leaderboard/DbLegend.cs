@@ -33,6 +33,9 @@ namespace Shared.database.leaderboard
         // account a legend ("legend") or keep a replay: the time spans above do that.
         public const string Hard = "hard";
 
+        /// <summary>Whether there is such a list: the names come from the client.</summary>
+        public static bool Has(string timeSpan) => timeSpan == Hard || TimeSpans.ContainsKey(timeSpan);
+
         public static void Clean(IDatabase db)
         {
             foreach (var span in TimeSpans)

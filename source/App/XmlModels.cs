@@ -833,7 +833,7 @@ namespace App
     internal class FameList
     {
         private string _timeSpan;
-        private IEnumerable<FameListEntry> _entries;
+        private FameListEntry[] _entries;
         private int _lastUpdate;
 
         private static readonly ConcurrentDictionary<string, FameList> StoredLists =
@@ -843,25 +843,22 @@ namespace App
         {
             var db = core.Database;
 
-            timeSpan = timeSpan.ToLower();
+            // the first list the Legends screen shows, for a name that isn't one
+            timeSpan = timeSpan?.ToLowerInvariant() ?? "";
+            if (!DbLegend.Has(timeSpan))
+                timeSpan = "week";
 
             // check if we already got updated list
             var lastUpdate = db.LastLegendsUpdateTime();
-            if (StoredLists.ContainsKey(timeSpan))
-            {
-                var fl = StoredLists[timeSpan];
-                if (lastUpdate == fl._lastUpdate)
-                {
-                    return fl;
-                }
-            }
+            if (StoredLists.TryGetValue(timeSpan, out var stored) && stored._lastUpdate == lastUpdate)
+                return stored;
 
             // get & store list
             var entries = db.GetLegendsBoard(timeSpan);
             var fameList = new FameList()
             {
                 _timeSpan = timeSpan,
-                _entries = entries.Select(FameListEntry.FromDb),
+                _entries = entries.Where(c => c.Account != null).Select(FameListEntry.FromDb).ToArray(),
                 _lastUpdate = lastUpdate
             };
             StoredLists[timeSpan] = fameList;

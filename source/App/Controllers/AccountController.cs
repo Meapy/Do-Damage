@@ -406,22 +406,6 @@ namespace App.Controllers
             // becomes this one, characters and all.
             var claiming = !string.IsNullOrEmpty(password) && !string.IsNullOrEmpty(guid) && !guid.Equals(newGuid, StringComparison.OrdinalIgnoreCase);
 
-            //if (_core.IsProduction()) // old code
-            //{
-            //    if (_core.Config.serverInfo.requireSecret && secret != "69420")
-            //    {
-            //        _core.Logger.Warn($"{newGuid} Tried to register without secret");
-            //        Response.CreateError("Internal Server Error.");
-            //        return;
-            //    }
-
-            //    if (_core.Resources.Settings.NewAccounts.TestingRegister)
-            //    {
-            //        Response.CreateError("Testers Only");
-            //        return;
-            //    }
-            //}
-
             if (Database.GuestNames.Contains(name, StringComparer.InvariantCultureIgnoreCase) || !IsValidName(name))
             {
                 Response.CreateError("Invalid name");

@@ -50,10 +50,14 @@ namespace App
             service.AddSingleton<CoreService>();
             service.AddControllers();
 
-#if DEBUG
-            service.AddEndpointsApiExplorer();
-            service.AddSwaggerGen();
-#endif
+            // the API's description and errors in full, for a developer's own machine only: this
+            // server is public, and what runs live is a debug build too
+            var describe = builder.Environment.IsDevelopment();
+            if (describe)
+            {
+                service.AddEndpointsApiExplorer();
+                service.AddSwaggerGen();
+            }
 
             var app = builder.Build();
 
@@ -64,7 +68,7 @@ namespace App
 
             app.Urls.Add($"http://{address}:{core.Config.serverInfo.port}");
             
-            if (!core.IsProduction())
+            if (describe)
             {
                 app.UseDeveloperExceptionPage();
                 app.UseSwagger();

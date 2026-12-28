@@ -96,10 +96,9 @@ namespace Shared.database
             DatabaseIndex = config.dbInfo.index;
 
             var conString = config.dbInfo.host + ":" + config.dbInfo.port + ",syncTimeout=120000";
+            Log.Info($"Connecting database to: {conString}"); // before the password goes on it
             if (!string.IsNullOrWhiteSpace(config.dbInfo.auth))
                 conString += ",password=" + config.dbInfo.auth;
-
-            Log.Info($"Connecting database to: {conString}");
 
             _multiplexer = ConnectionMultiplexer.Connect(conString);
             _server = _multiplexer.GetServer(_multiplexer.GetEndPoints(true)[0]);
@@ -766,11 +765,10 @@ namespace Shared.database
         public void LogAccountByIp(string ip, int accountId)
         {
             var abi = new DbIpInfo(_db, ip);
-            if (!abi.IsNull && !abi.Accounts.Contains(accountId))
-                abi.Accounts.Add(accountId);
-            else
-                abi.Accounts = new List<int>() { accountId };
-            abi.Accounts = abi.Accounts.Distinct().ToList();
+            var accounts = abi.IsNull ? null : abi.Accounts;
+            if (accounts?.Contains(accountId) == true)
+                return;
+            abi.Accounts = (accounts ?? new List<int>()).Append(accountId).Distinct().ToList();
             abi.Flush();
         }
 
