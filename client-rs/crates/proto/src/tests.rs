@@ -440,7 +440,7 @@ fn marketplace_messages_match_market_handlers() {
     assert_eq!((h.kind, h.item_type, h.price, h.net, h.other.as_str(), h.time), (2, 0x0a03, 100, 95, "Tester", 400));
     // an older server stops there; a newer one sends the next listing slot's price last
     assert_eq!(m.slot_price, None);
-    let mut newer = body.clone();
+    let mut newer = body;
     newer.extend_from_slice(&1500i32.to_be_bytes());
     let ServerMessage::MarketListings(m) = ServerMessage::decode(122, &newer).unwrap() else { panic!() };
     assert_eq!((m.slot_price, m.gold_tax), (Some(1500), None));
@@ -632,7 +632,7 @@ fn pass_messages_match_pass_tracker() {
     assert_eq!(d.show_title, Some(false));
     assert!(d.pet_effects.is_none());
     // and from 2.6.6 the pet effects and the one worn
-    let body = B(b.0.clone()).u8(1).u8(1).u8(4).utf("Phoenix Wings").i32(0xFF6A2A).u8(1).u8(4).0;
+    let body = B(b.0).u8(1).u8(1).u8(4).utf("Phoenix Wings").i32(0xFF6A2A).u8(1).u8(4).0;
     let ServerMessage::PassData(d) = ServerMessage::decode(172, &body).unwrap() else { panic!() };
     let fx = d.pet_effects.unwrap();
     assert_eq!((fx[0].id, fx[0].name.as_str(), fx[0].owned, d.pet_effect), (4, "Phoenix Wings", true, Some(4)));
@@ -748,7 +748,7 @@ fn rally_and_guide_match_server() {
     assert_eq!((r.key.as_str(), r.ends_at, r.by.as_str(), r.mine, r.count), ("oryx@20261019", 1_800_001_800, "Tester", true, 3));
     // a 2.7.2 server stops there; a newer one says whether the week's rally is spent
     assert_eq!(d.rally_spent, None);
-    let mut spent = body.clone();
+    let mut spent = body;
     spent.push(1);
     let ServerMessage::CommunityData(d) = ServerMessage::decode(129, &spent).unwrap() else { panic!() };
     assert_eq!(d.rally_spent, Some(true));

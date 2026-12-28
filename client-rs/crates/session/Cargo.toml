@@ -7,4 +7,3 @@ license.workspace = true
 
 [dependencies]
 bsk-proto.workspace = true
-log.workspace = true

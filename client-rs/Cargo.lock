@@ -388,10 +388,8 @@ dependencies = [
 name = "bsk-assets"
 version = "2.7.9"
 dependencies = [
- "futures",
  "image",
  "js-sys",
- "log",
  "serde",
  "serde_json",
  "thiserror 2.0.21",
@@ -532,7 +530,6 @@ name = "bsk-session"
 version = "2.7.9"
 dependencies = [
  "bsk-proto",
- "log",
 ]
 
 [[package]]

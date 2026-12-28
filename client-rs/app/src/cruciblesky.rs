@@ -115,7 +115,7 @@ impl CrucibleSky {
         let (cw, ch) = (w as f32 / cell as f32, h as f32 / cell as f32);
         let mut r = Lcg(0xC2_0C1B);
         self.embers = (0..((cw * ch) / 260.0).clamp(30.0, 300.0) as usize)
-            .map(|_| (r.next() * cw, r.next() * ch, 1.0 + (r.next() * 1.6).floor(), 0.6 + r.next() * 1.8, r.next() * 6.28))
+            .map(|_| (r.next() * cw, r.next() * ch, 1.0 + (r.next() * 1.6).floor(), 0.6 + r.next() * 1.8, r.next() * std::f32::consts::TAU))
             .collect();
         self.stars = (0..((cw * ch) / 120.0).clamp(40.0, 600.0) as usize).map(|_| (r.next() * cw, r.next() * ch, r.next())).collect();
         self.clouds = (0..((cw * ch) / 2600.0).clamp(4.0, 16.0) as usize)

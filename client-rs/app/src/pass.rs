@@ -1120,7 +1120,7 @@ impl Pass {
             glow_disc(ui.renderer, fx, line_y, 10.0 * s, accent, 0.5);
         }
 
-        for (c, t) in shown.clone().enumerate() {
+        for (c, t) in shown.enumerate() {
             let x = col_x(c);
             let tinfo = &d.tiers[t];
             let reached = t < tier;

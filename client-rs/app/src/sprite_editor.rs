@@ -810,7 +810,7 @@ impl SpriteEditor {
                         self.original = None;
                     } else {
                         // found by its id at the next frame (it needs the game data)
-                        self.wanted_item = Some(s.item.clone());
+                        self.wanted_item = Some(s.item);
                     }
                     self.tab = Tab::Draw;
                     self.message = None;

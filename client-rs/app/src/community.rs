@@ -1565,7 +1565,7 @@ mod tests {
         assert_eq!(c.rally_left(&d, &g.key), None);
         // our click rallies the goal it was on
         c.hits.push((Hit::Rally(g.key.clone()), [0.0, 0.0, 10.0, 10.0]));
-        assert_eq!(c.click((5.0, 5.0)), Some(Act::Boost(g.key.clone())));
+        assert_eq!(c.click((5.0, 5.0)), Some(Act::Boost(g.key)));
     }
 
     #[test]
