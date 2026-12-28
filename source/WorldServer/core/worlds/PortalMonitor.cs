@@ -51,6 +51,8 @@ namespace WorldServer.core.worlds
 
         private readonly Dictionary<int, Portal> _portals = new Dictionary<int, Portal>();
         private readonly List<string> _actives = new List<string>();
+        // realms that couldn't be built: after three it stops trying, rather than every tick
+        private int _realmFailures;
         private bool _realm2Building;       // the Nexus's Realm 2 is being built
         private int _realm2Failures;
 
@@ -60,15 +62,31 @@ namespace WorldServer.core.worlds
             _world = world;
         }
 
+        // a name no open realm has; with all of them out, any
+        private static string Pick(List<string> names) => names[Random.Shared.Next(names.Count)];
+
+        private string FreeName()
+        {
+            var free = Names.Where(n => !_actives.Contains(n)).ToList();
+            return Pick(free.Count > 0 ? free : Names);
+        }
+
         public void CreateNewRealm()
         {
             lock (_access)
             {
                 // the realms the last world server had come back first, by their names
                 var restore = _gameServer.WorldManager.TakeRestore(false);
-                var name = restore?.Name ?? Names[Random.Shared.Next(Names.Count)];
+                var name = restore?.Name ?? FreeName();
                 _actives.Add(name);
-                _gameServer.WorldManager.CreateNewRealmAsync(name, restore);
+                _gameServer.WorldManager.CreateNewRealmAsync(name, () =>
+                {
+                    lock (_access)
+                    {
+                        _actives.Remove(name);
+                        _realmFailures++;
+                    }
+                }, restore);
             }
         }
 
@@ -192,7 +210,7 @@ namespace WorldServer.core.worlds
 
         private void CreateRealmIfExists()
         {
-            if (Names.Count == 0 || _actives.Count >= _gameServer.Configuration.serverSettings.maxRealms)
+            if (_realmFailures >= 3 || _actives.Count >= _gameServer.Configuration.serverSettings.maxRealms)
                 return;
 
             var totalPlayers = _world.GameServer.ConnectionManager.GetPlayerCount();
@@ -218,7 +236,7 @@ namespace WorldServer.core.worlds
             var taken = _gameServer.WorldManager.GetWorlds().Select(w => w.DisplayName).ToHashSet();
             var free = Realm2Names.Where(n => !taken.Contains(n)).ToList();
             var restore = _gameServer.WorldManager.TakeRestore(true);
-            var name = restore?.Name ?? (free.Count > 0 ? free[Random.Shared.Next(free.Count)] : Realm2Names[Random.Shared.Next(Realm2Names.Count)]);
+            var name = restore?.Name ?? Pick(free.Count > 0 ? free : Realm2Names);
             _realm2Building = true;
             _gameServer.WorldManager.CreateNewRealm2Async(name, _ =>
             {
@@ -248,7 +266,6 @@ namespace WorldServer.core.worlds
             lock (_access)
             {
                 _actives.Remove(realm.DisplayName);
-                Names.Add(realm.DisplayName);
             }
         }
 

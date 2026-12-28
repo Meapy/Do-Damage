@@ -45,7 +45,12 @@ namespace WorldServer.core.net.handlers
 
                 try
                 {
-                    while ((lockToken = client.GameServer.Database.AcquireLock(key)) == null) ;
+                    // another rename holds it for a few ms; this is the world's thread, so not for long
+                    if (!Tries(() => (lockToken = client.GameServer.Database.AcquireLock(key)) != null))
+                    {
+                        Failed(client);
+                        return;
+                    }
 
                     if (client.GameServer.Database.Conn.HashExists("names", name.ToUpperInvariant()))
                     {
@@ -66,12 +71,20 @@ namespace WorldServer.core.net.handlers
                     else
                     {
                         // a name change (not the first name) costs fame
-                        if (client.Account.NameChosen)
+                        var paid = client.Account.NameChosen;
+                        if (paid)
                             client.GameServer.Database.UpdateFame(client.Account, -NAME_CHANGE_FAME, source: "nameChange").Wait();
 
                         // rename
                         var oldName = client.Account.Name;
-                        while (!client.GameServer.Database.RenameIGN(client.Account, name, lockToken)) ;
+                        if (!Tries(() => client.GameServer.Database.RenameIGN(client.Account, name, lockToken)))
+                        {
+                            if (paid)
+                                client.GameServer.Database.UpdateFame(client.Account, NAME_CHANGE_FAME, source: "nameChange").Wait();
+                            client.Player.CurrentFame = client.Account.Fame;
+                            Failed(client);
+                            return;
+                        }
                         NameChangeLog.Info($"{oldName} changed their name to {name}");
 
                         // update player
@@ -90,6 +103,23 @@ namespace WorldServer.core.net.handlers
                 }
             }
         }
+
+        private static bool Tries(Func<bool> what)
+        {
+            for (var i = 0; i < 20; i++)
+            {
+                if (what())
+                    return true;
+                System.Threading.Thread.Sleep(5);
+            }
+            return false;
+        }
+
+        private static void Failed(Client client) => client.SendPacket(new NameResult()
+        {
+            Success = false,
+            ErrorText = "Something went wrong: try again."
+        });
 
         private bool IsValid(string text)
         {

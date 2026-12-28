@@ -75,7 +75,7 @@ namespace WorldServer.core
                 return;
 
             var rInfo = new ReconnectInfo(rcp.GameId, rcp.Key, DateTime.Now.AddSeconds(RECON_TTL));
-            ReconnectInfo.TryAdd(accountId, rInfo);
+            ReconnectInfo[accountId] = rInfo; // the last one is where they were sent
         }
 
         // A ticket for a player coming from another world server (RemoteVisits): their client

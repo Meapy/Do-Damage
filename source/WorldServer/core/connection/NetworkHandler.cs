@@ -463,12 +463,6 @@ namespace WorldServer.core.connection
         // sends what is queued for this client now, without waiting for the end of a batch
         public void Flush() => NetworkSendHandler.Tick();
 
-        public void SendPackets(IEnumerable<OutgoingMessage> pkts)
-        {
-            foreach (var pkt in pkts)
-                SendPacket(pkt);
-        }
-
         public void Reset()
         {
             NetworkSendHandler.Reset();

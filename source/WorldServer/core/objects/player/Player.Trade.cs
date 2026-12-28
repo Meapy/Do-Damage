@@ -93,7 +93,7 @@ namespace WorldServer.core.objects
 
             var target = World.GetUniqueNamedPlayer(name);
 
-            if (target == null || !target.CanBeSeenBy(this))
+            if (target == null || !target.CanBeSeenBy(this) || target.Client?.Account?.Hidden == true)
             {
                 SendError(name + " not found!");
                 return;

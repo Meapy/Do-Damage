@@ -206,12 +206,8 @@ namespace Tests
             Assert.Equal(1, Rate(Drop("A white bag's item", 6), 9));
         }
 
-        private static string SourceDir()
-        {
-            var dir = new DirectoryInfo(AppContext.BaseDirectory);
-            while (dir != null && !File.Exists(Path.Combine(dir.FullName, "betterSkillys.sln")))
-                dir = dir.Parent;
-            return dir.FullName;
-        }
+        // from where this file was built, wherever the build went (--artifacts-path)
+        private static string SourceDir([System.Runtime.CompilerServices.CallerFilePath] string here = "") =>
+            Path.GetDirectoryName(Path.GetDirectoryName(here));
     }
 }

@@ -8,6 +8,7 @@ using WorldServer.core.objects.containers;
 using WorldServer.core.worlds;
 using WorldServer.core.worlds.impl;
 using WorldServer.networking;
+using WorldServer.utils;
 
 namespace WorldServer.core.net.handlers
 {
@@ -69,17 +70,11 @@ namespace WorldServer.core.net.handlers
         {
             Handlers = new Dictionary<MessageId, IMessageHandler>();
 
-            try
+            foreach (var type in Assembly.GetAssembly(typeof(IMessageHandler)).GetTypes().Where(_ => _.IsClass && !_.IsAbstract && _.IsSubclassOf(typeof(IMessageHandler))))
             {
-                foreach (var type in Assembly.GetAssembly(typeof(IMessageHandler)).GetTypes().Where(_ => _.IsClass && !_.IsAbstract && _.IsSubclassOf(typeof(IMessageHandler))))
-                {
-                    var handler = (IMessageHandler)Activator.CreateInstance(type);
-                    Handlers.Add(handler.MessageId, handler);
-                }
-            }
-            catch
-            {
-                Console.WriteLine();
+                var handler = (IMessageHandler)Activator.CreateInstance(type);
+                if (!Handlers.TryAdd(handler.MessageId, handler))
+                    StaticLogger.Instance.Error($"Two handlers for {handler.MessageId}: {type.Name} is left out");
             }
         }
 

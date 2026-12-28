@@ -167,8 +167,11 @@ namespace WorldServer.core.connection
 
         private void HandleBadAccept(SocketAsyncEventArgs acceptEventArgs)
         {
-            acceptEventArgs.AcceptSocket.Close();
+            acceptEventArgs.AcceptSocket?.Close();
+            acceptEventArgs.AcceptSocket = null;
             EventArgsPoolAccept.Push(acceptEventArgs);
+            // no client came of it, so its place is free again
+            MaxConnectionsEnforcer.Release();
         }
 
         public void Disable()
@@ -190,8 +193,8 @@ namespace WorldServer.core.connection
         {
             if (acceptEventArgs.SocketError != SocketError.Success)
             {
-                StartAccept();
                 HandleBadAccept(acceptEventArgs);
+                StartAccept();
                 return;
             }
 
@@ -228,8 +231,13 @@ namespace WorldServer.core.connection
                 if (!willRaiseEvent)
                     ProcessAccept(acceptEventArg);
             }
-            catch
+            catch (ObjectDisposedException)
             {
+                // the server is closing (Disable)
+            }
+            catch (Exception e)
+            {
+                StaticLogger.Instance.Error($"No longer accepting connections: {e}");
             }
         }
 

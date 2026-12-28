@@ -101,8 +101,8 @@ namespace WorldServer.networking
 
         public void SendPackets(IEnumerable<OutgoingMessage> pkts)
         {
-            if (State != ProtocolState.Disconnected)
-                _handler.SendPackets(pkts);
+            foreach (var pkt in pkts)
+                SendPacket(pkt);
         }
 
         private void Save() // only when disconnect

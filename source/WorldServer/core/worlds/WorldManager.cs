@@ -90,31 +90,43 @@ namespace WorldServer.core.worlds
             }
         }
 
-        public void CreateNewRealmAsync(string name, RealmSnapshot restore = null)
+        public void CreateNewRealmAsync(string name, Action failed, RealmSnapshot restore = null)
         {
             var worldResource = GameServer.Resources.GameData.GetWorld("Realm of the Mad God");
             if (worldResource == null)
+            {
+                failed();
                 return;
+            }
 
             var nextId = Interlocked.Increment(ref NextWorldId);
 
-            _ = Task.Factory.StartNew(() =>
+            _ = Task.Run(() =>
             {
-                var world = new RealmWorld(GameServer, nextId, worldResource);
-                world.SetMaxPlayers(RealmPortalMonitor.MAX_PER_REALM);
-                world.DisplayName = name;
-                world.RealmManager.SnapshotKey = SnapshotKey(restore);
-                world.Restoring = restore;
-                var success = world.LoadMapFromData(worldResource);
-                if (!success)
-                    return null;
-                world.Init();
-                _ = Worlds.TryAdd(world.Id, world);
-                lock (Threads)
+                try
                 {
-                    Threads.Add(world.Id, new RootWorldThread(this, world));
+                    var world = new RealmWorld(GameServer, nextId, worldResource);
+                    world.SetMaxPlayers(RealmPortalMonitor.MAX_PER_REALM);
+                    world.DisplayName = name;
+                    world.RealmManager.SnapshotKey = SnapshotKey(restore);
+                    world.Restoring = restore;
+                    if (!world.LoadMapFromData(worldResource))
+                    {
+                        failed();
+                        return;
+                    }
+                    world.Init();
+                    _ = Worlds.TryAdd(world.Id, world);
+                    lock (Threads)
+                    {
+                        Threads.Add(world.Id, new RootWorldThread(this, world));
+                    }
                 }
-                return world;
+                catch (Exception e)
+                {
+                    StaticLogger.Instance.Error($"Building the realm {name}: {e}");
+                    failed();
+                }
             });
         }
 
