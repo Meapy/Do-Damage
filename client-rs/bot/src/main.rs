@@ -327,11 +327,28 @@ fn run(args: Args) -> Result<(), String> {
             next_say = None;
             if let Some(line) = say.next() {
                 log::info!("saying {line}");
-                // the Marketplace's messages, as its window sends them: `!browse`, `!buy <id>`
+                // the Marketplace's messages, as its window sends them: `!browse`, `!buy <id>`,
+                // `!takeback <id>` (our listing), `!collect` (all that fits out of our box),
+                // `!sellvault <chest> <slot> <price>` (for fame, a day)
                 if line == "!browse" {
                     socket.send(&bsk_proto::MarketBrowse { version: -1, gold: Some(1), tax_totals: Some(1), deals: Some(1) }.into());
                 } else if let Some(id) = line.strip_prefix("!buy ").and_then(|v| v.trim().parse().ok()) {
                     socket.send(&bsk_proto::MarketAct { action: 1, id, price: 0 }.into());
+                } else if let Some(id) = line.strip_prefix("!takeback ").and_then(|v| v.trim().parse().ok()) {
+                    socket.send(&bsk_proto::MarketAct { action: 2, id, price: 0 }.into());
+                } else if let Some(v) = line.strip_prefix("!sellvault ") {
+                    let n: Vec<i32> = v.split_whitespace().filter_map(|n| n.parse().ok()).collect();
+                    match n[..] {
+                        [chest, slot, price] => socket.send(
+                            &bsk_proto::MarketSell {
+                                from_vault: true, chest, slot: slot as u8, price, hours: 24, currency: None, auction: None, buyout: None, offers: None,
+                            }
+                            .into(),
+                        ),
+                        _ => log::warn!("!sellvault <chest> <slot> <price>, not {v}"),
+                    }
+                } else if line == "!collect" {
+                    socket.send(&bsk_proto::MarketAct { action: 3, id: 0, price: 0 }.into());
                 } else if let Some(v) = line.strip_prefix("!forge ") {
                     let mut p = v.split_whitespace();
                     let slots = p.clone().nth(1).unwrap_or("").split(',').filter_map(|s| s.parse().ok()).collect::<Vec<u8>>();

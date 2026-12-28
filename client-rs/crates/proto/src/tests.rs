@@ -480,6 +480,12 @@ fn marketplace_messages_match_market_handlers() {
     assert_eq!((mine.id, mine.listing, mine.amount, mine.time), (80, 42, 150, 60));
     let tome = &m.offers_to_me.as_ref().unwrap()[0];
     assert_eq!((tome.id, tome.listing, tome.bidder.as_str(), tome.amount, tome.time), (81, 43, "Offerer", 70, 61));
+    // then the Shiny items' data, and the tax on each of our listings
+    assert_eq!(m.my_taxes, None);
+    newer.extend_from_slice(&B::default().i16(0).i16(0).i16(1).i32(42).u8(50).0);
+    let ServerMessage::MarketListings(m) = ServerMessage::decode(122, &newer).unwrap() else { panic!() };
+    let t = &m.my_taxes.as_ref().unwrap()[0];
+    assert_eq!((t.id, t.tax), (42, 50));
     assert_eq!(ClientMessage::from(MarketAct { action: 4, id: 0, price: 1500 }).to_frame(), B::default().u8(4).i32(0).i32(1500).frame(124));
     let body = B::default().u8(1).utf("Bought").i32(1234).0;
     let ServerMessage::MarketResult(r) = ServerMessage::decode(125, &body).unwrap() else { panic!() };

@@ -1990,7 +1990,7 @@
 "Create Hard Mode {class}": "하드 모드 {class} 생성",
 "Create a Hard Mode {class}?": "하드 모드 캐릭터를 생성할까요? ({class})",
 "Its death is final, and it can never stop being Hard Mode.": "죽으면 끝이며, 하드 모드는 해제할 수 없습니다.",
-"Self-found: no trading, no Marketplace, no shops": "자급자족: 거래, 거래소, 상점 이용 불가",
+"No trading or buying; 50% tax on Marketplace sales": "거래와 구매 불가, 거래소 판매 세금 50%",
 "Only the bags it finds or drops": "직접 찾거나 떨어뜨린 가방만 획득 가능",
 "Takes out of the vault only what it put in": "직접 넣은 아이템만 금고에서 꺼낼 수 있음",
 "What it puts in the vault is sealed until it dies": "금고에 넣은 아이템은 사망할 때까지 봉인됨",

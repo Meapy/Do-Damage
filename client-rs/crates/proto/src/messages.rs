@@ -276,6 +276,9 @@ messages! {
             // the Shiny items' data: the listings' (when they came) and our box's
             shiny: Option<List16<MarketShiny>>,
             shiny_box: Option<List16<MarketShiny>>,
+            // the tax on each of our own listings (a 2.7.9 server sends none): a Hard Mode
+            // character's have one of their own
+            my_taxes: Option<List16<MarketTax>>,
         },
         // An item's last sales, newest first (after MarketDeal 8).
         179 => MarketPrices { item_type: u16, sales: List16<MarketSale> },

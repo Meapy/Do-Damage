@@ -45,7 +45,7 @@ namespace WorldServer.core.market
         // An offer on a listing for less than its price, or a bid on an auction.
         public (bool Ok, string Message) Offer(Player player, int listingId, int amount)
         {
-            var refusal = Refusal(player);
+            var refusal = Refusal(player, buying: true);
             if (refusal != null)
                 return (false, refusal);
             var listing = Listing(listingId);
@@ -149,7 +149,7 @@ namespace WorldServer.core.market
             var name = Name(offer.ItemType);
             AnnounceSale(offer.BidderId, offer.BidderName, HiddenAccount(offer.BidderId), player.Name, name, r.Amount, currency);
             StaticLogger.Instance.Info($"Marketplace: <{player.Name} {player.AccountId}> accepted {offer.BidderName}'s {r.Amount} {Unit(currency)} for {offer.ItemType:x4} ({offer.ListingId})");
-            return (true, $"Sold {name} to {offer.BidderName} for {Amount(r.Amount, currency)}: you got {r.Net:N0} after the {Tax(currency)}% tax.");
+            return (true, $"Sold {name} to {offer.BidderName} for {Amount(r.Amount, currency)}: you got {r.Net:N0} after the {(listing != null ? Tax(listing) : Tax(currency))}% tax.");
         }
 
         // The seller turns an offer down, or the bidder takes theirs back.
@@ -190,7 +190,7 @@ namespace WorldServer.core.market
         public (bool Ok, string Message) PostOrder(Player player, ushort itemType, int price, int qty, int hours, CurrencyType currency)
         {
             currency = Paid(currency);
-            var refusal = Refusal(player) ?? CheckPrice(price, hours, currency);
+            var refusal = Refusal(player, buying: true) ?? CheckPrice(price, hours, currency);
             if (refusal != null)
                 return (false, refusal);
             var item = ItemOf(itemType);
@@ -300,7 +300,7 @@ namespace WorldServer.core.market
             try
             {
                 r = Store.FillOrder(MarketStore.Of(player.Client.Account, player.Client.Character), player.Name, orderId, item.ObjectType, data, expected,
-                    items, datas, TaxPercent, GoldTaxPercent, Now);
+                    items, datas, Tax(player, CurrencyType.Fame), Tax(player, CurrencyType.Gold), Now);
             }
             catch (RedisException e)
             {
@@ -336,7 +336,7 @@ namespace WorldServer.core.market
             try
             {
                 r = Store.FillOrderFromVault(player.AccountId, player.Name, order.Id, v.Item.ObjectType, v.Data, expected,
-                    v.ItemsField, v.DatasField, v.Items, v.Datas, v.NewItems, v.NewDatas, TaxPercent, GoldTaxPercent, Now);
+                    v.ItemsField, v.DatasField, v.Items, v.Datas, v.NewItems, v.NewDatas, Tax(player, CurrencyType.Fame), Tax(player, CurrencyType.Gold), Now);
             }
             catch (RedisException e)
             {
@@ -360,8 +360,8 @@ namespace WorldServer.core.market
             AnnounceSale(order.BuyerId, order.BuyerName, HiddenAccount(order.BuyerId), player.Name, item.DisplayName, order.Price, currency);
             StaticLogger.Instance.Info($"Marketplace: <{player.Name} {player.AccountId}> sold {item.ObjectId}{from} to <{order.BuyerName} {order.BuyerId}>'s order {order.Id} for {order.Price} {Unit(currency)}");
             return (true, from == ""
-                ? $"Sold {item.DisplayName} to {order.BuyerName} for {Amount(order.Price, currency)}: you got {r.Net:N0} after the {Tax(currency)}% tax."
-                : $"Sold {item.DisplayName} from your vault to {order.BuyerName} for {Amount(order.Price, currency)}: you got {r.Net:N0} after the {Tax(currency)}% tax.");
+                ? $"Sold {item.DisplayName} to {order.BuyerName} for {Amount(order.Price, currency)}: you got {r.Net:N0} after the {Tax(player, currency)}% tax."
+                : $"Sold {item.DisplayName} from your vault to {order.BuyerName} for {Amount(order.Price, currency)}: you got {r.Net:N0} after the {Tax(player, currency)}% tax.");
         }
 
         public (bool Ok, string Message) CancelOrder(Player player, int orderId)

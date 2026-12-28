@@ -3014,7 +3014,7 @@ fn hard_rules(ui: &mut Ui, r: [f32; 4], s: f32, best: i32, class: &str) {
     ui.label(tr("Hard Mode"), x, y, (17.0 * s).round(), true, HARD_RED);
     let col = (r[2] - 28.0 * s) / 2.0;
     let gives = [
-        tr("Self-found: no trading, no Marketplace, no shops"),
+        tr("No trading or buying; 50% tax on Marketplace sales"),
         tr("Only the bags it finds or drops"),
         tr("Takes out of the vault only what it put in"),
         tr("What it puts in the vault is sealed until it dies"),

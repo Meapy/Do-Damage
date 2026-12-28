@@ -43,6 +43,8 @@ namespace WorldServer.networking.packets.outgoing.market
         public MarketPrice[] Prices;
         public MarketOffer[] MyOffers;
         public MarketOffer[] OffersToMe;
+        // The tax on each of our own listings, in percent (a Hard Mode character's is its own).
+        public (int Id, byte Tax)[] MyTaxes;
 
         public override void Write(NetworkWriter wtr)
         {
@@ -169,6 +171,14 @@ namespace WorldServer.networking.packets.outgoing.market
             // listings' (when they changed), by listing id, then the box's, by box id
             WriteShiny(wtr, Unchanged ? System.Array.Empty<(int, string)>() : Listings.Select(l => (l.Id, l.ItemData)));
             WriteShiny(wtr, Box.Select(b => (b.BoxId, b.ItemData)));
+            // and, last (2.7.10), the tax on each of our listings, every time
+            var taxes = MyTaxes ?? System.Array.Empty<(int, byte)>();
+            wtr.Write((short)taxes.Length);
+            foreach (var (id, tax) in taxes)
+            {
+                wtr.Write(id);
+                wtr.Write(tax);
+            }
         }
 
         private static void WriteShiny(NetworkWriter wtr, IEnumerable<(int Id, string Data)> items)

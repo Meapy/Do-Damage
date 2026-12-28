@@ -6,6 +6,7 @@ using Shared.database.character;
 using Shared.database.character.inventory;
 using Shared.resources;
 using WorldServer.core;
+using WorldServer.core.market;
 using WorldServer.core.objects;
 using WorldServer.core.objects.inventory;
 using Xunit;
@@ -122,6 +123,18 @@ namespace Tests
             Assert.True(HardModeRules.MayBuyItem("Loot Drop Potion"));
             Assert.False(HardModeRules.MayBuyItem("XP Booster"));
             Assert.False(HardModeRules.MayBuyItem("Health Potion"));
+        }
+
+        // The Broker keeps half of its sales in either currency; everyone else's tax is as it was
+        [Fact]
+        public void ItsSalesAreTaxedAtHalf()
+        {
+            var hard = new Shared.database.market.DbMarketData { Tax = Marketplace.HardModeTaxPercent, HardChar = 7, Currency = CurrencyType.Gold };
+            Assert.Equal(50, Marketplace.Tax(hard));
+            Assert.Equal(5, Marketplace.Tax(new Shared.database.market.DbMarketData { Currency = CurrencyType.Fame }));
+            Assert.Equal(10, Marketplace.Tax(new Shared.database.market.DbMarketData { Currency = CurrencyType.Gold }));
+            Assert.Equal(101, Marketplace.Net(201, 50));
+            Assert.Equal(5_000_000, Marketplace.Net(Marketplace.MaxPrice, 50));
         }
 
         // The potion stacks are slots 254 and 255, past the inventory's 28: a swap with one is

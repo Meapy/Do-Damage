@@ -48,4 +48,7 @@ set a price in fame or gold, choose 1, 3 or 7 days and list it. Or start an **au
 when it sells, even while you're offline, less a {{v:market_tax}}% tax ({{v:market_gold_tax}}% in
 gold). The **price check** shows what the item sold for before.
 
+A [Hard Mode](hard-mode.html) character can sell but not buy, and pays a {{v:market_hard_tax}}% tax in fame
+or gold.
+
 `/sell <slot> <price> [gold] [days]` lists an item from your inventory without opening the window.

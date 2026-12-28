@@ -1,6 +1,6 @@
 # Hard Mode characters: plan and progress
 
-A character chosen as Hard Mode at creation plays self-found: no trading, no Marketplace, nothing
+A character chosen as Hard Mode at creation plays self-found: no trading, no buying, nothing
 out of any vault, no public bags. Death is final. In return its fame counts half again, white
 bags drop twice as often, and it earns **Hard Mode marks** that change how the rank star looks.
 
@@ -22,8 +22,10 @@ Tick a box when it is built and tested.
 - [x] One place for the rules and their texts: `WorldServer/core/HardModeRules.cs` (numbers in `Shared/resources/HardMode.cs`).
 - [x] Trading refused with a Hard Mode character on either side (`RequestTradeHandler`,
       `AcceptTradeMessageHandler`, `ChangeTradeHandler`).
-- [x] Marketplace refused: offers, auctions, buy orders, buying and selling (`handlers/market/*`),
-      market stalls.
+- [x] Marketplace: buying refused (offers, bids, buy orders, market stalls). Selling allowed since
+      2.7.10 (listings, auctions, filling buy orders) at `Marketplace.HardModeTaxPercent`, 50% in
+      either currency; what it lists and doesn't sell stays its own until it dies
+      (`HardModeRules.MarketHolds`).
 - [x] Shops refused: merchants, the Gold Store and anything bought (`BuyMessageHandler`).
 - [x] Bags: a bag can be tied to one character (`Container.BagChar`). A Hard Mode character's
       loot bags and the bags it drops are tied to it; it takes from and puts into those only.

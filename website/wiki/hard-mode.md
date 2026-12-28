@@ -18,7 +18,8 @@ changed. Its card has a red edge, and the **Hard Mode** filter on the character 
 | Rule | What it means |
 |---|---|
 | No trading | It can't trade, and nobody can trade with it |
-| No Marketplace, no shops | It can browse, not buy. Backpacks, Loot Drop Potions, vault chests and guild hall upgrades are the exceptions |
+| No buying | Nothing from the [Marketplace](marketplace.html) or the shops. Backpacks, Loot Drop Potions, vault chests and guild hall upgrades are the exceptions |
+| It sells at a {{v:market_hard_tax}}% tax | It can list items on the [Marketplace](marketplace.html), auction them and fill buy orders, from its inventory or its own Hard Mode chests. The Broker keeps {{v:market_hard_tax}}% of each sale, in fame or gold. What doesn't sell waits in your Marketplace box for that character alone while it lives |
 | One loot boost at a time | A Loot Drop Potion or a Lucky Clover can't be used while another one's boost is running: they don't add up as they do for other characters. The one you tried to use isn't spent |
 | Its own bags only | It takes only from bags its own kills dropped or it dropped itself. What it drops goes into a bag only it can open |
 | Only its own out of storage | It takes back what it put in the [Hard Mode chests](#the-hard-mode-chests) itself, and nothing else comes out of your vault, gift chest, potion storage or the guild vault. Potions can still go **in** to potion storage; the Key & Pet Storage is closed to it both ways |

@@ -1,4 +1,4 @@
-Release 2.7.10: the Elder Ice Tomb, the Elder Mad Lab, White Winter's extra white bags and Necromantic Relics, the Forest Maze remade, the Crucible's leaderboard put right for ten floors, pet generators fit their slots, the Key & Pet Storage takes the Ivory Wyvern Key, the Elder bosses' and monsters' attacks look right, the big 16 by 16 skins are redrawn with small attacks, and the game speaks Korean, Japanese, Chinese, Vietnamese and Indonesian too. Deploys the world server, the account server and the client; nobody is disconnected.
+Release 2.7.10: the Elder Ice Tomb, the Elder Mad Lab, White Winter's extra white bags and Necromantic Relics, the Forest Maze remade, the Crucible's leaderboard put right for ten floors, pet generators fit their slots, the Key & Pet Storage takes the Ivory Wyvern Key, Hard Mode characters sell on the Marketplace at a 50% tax, the Elder bosses' and monsters' attacks look right, the big 16 by 16 skins are redrawn with small attacks, and the game speaks Korean, Japanese, Chinese, Vietnamese and Indonesian too. Deploys the world server, the account server and the client; nobody is disconnected.
 
 ## For players
 
@@ -31,6 +31,9 @@ Release 2.7.10: the Elder Ice Tomb, the Elder Mad Lab, White Winter's extra whit
 
 ### Key & Pet Storage
 - **The Ivory Wyvern Key goes in:** the storage turned it away as if it weren't a key. It now goes in like any other, and so does the Mad God Mayhem Key, which had the same trouble.
+
+### Hard Mode
+- **Hard Mode characters can sell on the Marketplace:** they can list items for fame or gold, auction them and fill buy orders, from the inventory or from what they put in their own Hard Mode chests. The Market Broker keeps 50% of each sale, in fame and gold alike (5% and 10% for everyone else). They still can't buy, bid or post orders. What doesn't sell waits in the Marketplace box for that character alone while it lives, as things in its chests do.
 
 ### Nexus
 - **A full pond for new characters:** new XP ducks only came once every last one of the hundred had been shot, so a new character could find a few stragglers and a long wait. Now, whenever a level 1 character comes to the Nexus, the pond is filled back up to 100 ducks at once. For everyone else they come as before.
@@ -163,6 +166,13 @@ Release 2.7.10: the Elder Ice Tomb, the Elder Mad Lab, White Winter's extra whit
 ### Assist credit for the King
 - What and why: asked for by the owner. The Royal Decree isn't a condition effect, so it never reached the hooks that give assist credit. `Enemy.Condemn` now calls `DamageCounter.DebuffedBy` for the decree's King for as long as it holds (every scepter, and the Edict's spread), and `Player.GainTribute` calls `BuffedBy` (`TributeHoldMs`, 10 s from the last stack). The rates and caps are `AssistCredit`'s, unchanged, and his own hits earn him none.
 - World server only; nobody is disconnected. No Redis data touched, nothing for the owner to do.
+
+### Hard Mode on the Marketplace
+- What and why: asked for by the owner. `Marketplace.HardModeTaxPercent` (50). The tax and the character are written on the listing (`DbMarketData.Tax`, `HardChar`), so it's 50% whichever character is played when it sells; `settle` in `MarketStore.cs` uses a listing's own tax. Buying, offers, bids and buy orders are still refused (`Refusal(buying: true)`).
+- An unsold or taken-back item keeps `hardChar` in the box and goes only to that character while it lives (`HardModeRules.MarketHolds`), and a Hard Mode character can't collect or take back what another listed. Without that, listing and taking back would pass items between characters untaxed.
+- `MarketListings` ends with the tax on each of our listings, for My listings; the window shows only what the character may sell from the vault. New lines in all 17 of both `lang` folders. The wiki's Hard Mode and Marketplace pages.
+- World server, client and website redeploy; nobody is disconnected. Either side works with an older other: an older client sells for a Hard Mode character from its inventory, but doesn't list its own chests' items, and may show the wrong tax on My listings. Redis: two new optional fields on listings, one on box entries and one on history lines; nothing migrated. Nothing for the owner to do.
+- Worth knowing: listings aren't counted in the eight items of vault space, so a Hard Mode character's listed items also outlive it.
 
 ### Negative mana
 - What and why: reported by the owner with a picture (a Ninja at -191). A held star's drain (`Player.Effects.cs`) stopped only at exactly 0, and went past it when Quiet had just emptied the mana, when a slow tick took 2 from the last 1, or when the star was pressed at 0. Below 0, `UseItem` also refused the release (less mana than the star's `MpCost` of 0), and nothing regenerates while a star is held. The drain now stops at 0 or less, and `Player.Mana` never goes below 0, whatever takes it.
@@ -308,6 +318,7 @@ disconnected, and no Redis data changes.
 
 ## Checks
 
+- Hard Mode on the Marketplace: all 1,122 server tests, with new ones for the tax on a sale, an offer taken and an auction won, in fame and gold, and for whose an unsold item is; all client tests, with new ones for My listings' tax and what the window offers from the vault; no line missing in any language; the wiki built and both pages read. On an isolated stack with the bot: a Hard Mode character listed from its inventory and its own chest, was paid 100 of 200 fame and 150 of 300 gold, and was refused buying and selling from the ordinary chests; a normal character of the account paid the usual tax and couldn't collect or sell what the Hard Mode one listed or sealed, nor the other way round. Not tried in the game: filling a buy order, and the window itself on a Hard Mode character. No native speaker has read the translations.
 - The Lil' Bes gift: all 1,115 server tests, with a new one for its first and last day, what it gives and once per account; all 237 client tests; no line missing in any language; the wiki built and its Quests page read. Not claimed in the game: it goes the same way as the two gifts before it. No native speaker has read the translations.
 - Negative mana: all 1,121 server tests, with new ones for a held star running out on an ordinary tick, on a slow one and with none to begin with, for mana never going below 0, and for a held ability's drain ending as it's let go. Not played in the game.
 - The loot calculator: all 1,114 server tests, one of them comparing the calculator's drop tables with the game's. The page's maths against the server's own functions for every drop of every monster in it and four kinds of player: 49,780 chances, all the same. The simulator against the odds for 90 bosses, 40,000 kills each. Links from 1,144 items, bosses and dungeons to it open what they name. Used in a browser on a desktop and at a phone's size: both searches, options, kills so far, bags, wish list, sets, shared links, Back. Not compared with bags dropped in the game.

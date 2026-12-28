@@ -213,6 +213,9 @@ logs the server's ping and the gaps between NewTicks. Its flags:
   (Invincible) lets shots pass through you, so the client sends no PlayerHit: leave it off to
   test what happens when you're hit. From Git Bash, prefix `MSYS_NO_PATHCONV=1`, or `/godlands`
   is said as a Windows path.
+- `--say` also takes the Marketplace window's messages: `!browse` (listings, ids and our tax),
+  `!buy <id>`, `!takeback <id>`, `!collect`, `!sellvault <chest> <slot> <price>`; `/sell` lists from the
+  inventory. `/give` drops a bag the bot doesn't open: write its `items` in Redis instead, offline.
 - `--wander <tiles>`: walk a circle, for load tests (accounts from `/account/register`).
 - `--fight`: play like a player (`bot/src/fight.rs`): circle the nearest enemy at weapon reach,
   shoot at the weapon's rate, use the ability, avoid hurting ground. `--class <name or 0x type>`

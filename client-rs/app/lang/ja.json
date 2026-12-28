@@ -1990,7 +1990,7 @@
 "Create Hard Mode {class}": "ハードモード{class}を作成",
 "Create a Hard Mode {class}?": "ハードモードの{class}を作成しますか？",
 "Its death is final, and it can never stop being Hard Mode.": "死亡すると二度と戻らず、ハードモードを解除することもできません。",
-"Self-found: no trading, no Marketplace, no shops": "自力調達：取引、マーケット、ショップは利用不可",
+"No trading or buying; 50% tax on Marketplace sales": "取引と購入は不可。マーケットの売上に50%の税",
 "Only the bags it finds or drops": "使えるのは自分で見つけた袋と落とした袋だけ",
 "Takes out of the vault only what it put in": "倉庫から取り出せるのは自分で入れたものだけ",
 "What it puts in the vault is sealed until it dies": "倉庫に入れたものは死亡するまで封印",

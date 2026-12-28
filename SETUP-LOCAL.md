@@ -1082,7 +1082,7 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   `WorldServer/core/HardModeRules.cs`, `DbHardModeWeek.cs`, `Command.HardMode.cs`, client-rs
   `stars.rs` and the class page in `screens.rs`):
   - `DbChar.HardMode` (`hard`), set at creation by CREATE's optional flags byte (bit 0). Trading,
-    the Marketplace (`Marketplace.Refusal`) and buying items (`HardModeRules.MayBuy`: but vault chests,
+    buying on the Marketplace (`Marketplace.Refusal`; it sells there at a 50% tax, below) and buying items (`HardModeRules.MayBuy`: but vault chests,
     guild upgrades, the Backpack and, since 2.7.6, the Loot Drop Potion) are refused; it takes only from bags tied to it (`Container.BagChar`: its
     loot, Duat bags and what it drops) and nothing out of storage but what it sealed itself (`CanTakeFrom`, `InvSwapHandler`,
     `InvDropHandler`, `UseItem`, potion storage).
@@ -2198,6 +2198,14 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   after the client said `deals` in `MarketBrowse`; older clients aren't sent auctions. The feed
   gains `auction`, `wanted` and `won` entries for #marketplace. World server, client and the
   Discord bot.
+- **Hard Mode characters sell on the Marketplace** (2026-12-28, 2.7.10; `Marketplace.HardModeTaxPercent`):
+  they list, auction and fill buy orders, from the inventory or what they sealed in their own Hard
+  Mode chests, and still can't buy, bid, offer or post orders. The tax is 50% in fame and gold, kept
+  on the listing (`DbMarketData.Tax`), so it holds whichever character is played when it sells;
+  `HardChar` is who listed it. Unsold or taken back, the box entry keeps `hardChar`, and only that
+  character collects it while it lives (`HardModeRules.MarketHolds`): otherwise listing and taking
+  back would hand its items to the account's others for nothing. `MarketListings` ends with the tax on
+  each of our own listings.
 - **Marketplace tax totals** (2026-11-30; `MarketStore`, `MarketListings`, Rust client `market.rs`): each
   completed sale atomically adds the withheld tax to persistent fame or gold totals. The Browse
   tab shows both totals, counted from when tracking was introduced; earlier sales aren't included.

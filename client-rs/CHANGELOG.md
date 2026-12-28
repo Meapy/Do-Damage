@@ -44,6 +44,9 @@ details). Add to a group's line when a change adds to it, rather than adding ano
 ### Key & Pet Storage
 - **The Ivory Wyvern Key goes in:** the storage now takes it like any other dungeon key, and the Mad God Mayhem Key too.
 
+### Hard Mode
+- **Hard Mode characters can sell on the Marketplace:** list items, auction them or fill buy orders, at a 50% tax. They still can't buy, and what doesn't sell stays theirs alone while they live.
+
 ### Nexus
 - **A full pond for new characters:** whenever a level 1 character comes to the Nexus, the XP ducks on the pond are back up to 100, even if some of the last ones are still swimming.
 

@@ -462,6 +462,50 @@ namespace Tests
             }
         }
 
+        // A Hard Mode character's listing is taxed at its own rate however it sells, in either
+        // currency, and what doesn't sell says in the box whose it is; a buyer's item is anyone's.
+        [Fact]
+        public void AHardModeListingKeepsItsOwnTaxAndWhatItDoesntSellStaysItsOwn()
+        {
+            var seller = Player(1, 0);
+            var buyer = Player(2, 1000);
+            _db.HashSet("account.2", "credits", 1000);
+            DbMarketData Hard(CurrencyType currency, bool auction = false)
+            {
+                var l = MarketStore.NewListing(_store.NextId(), 1, "Seller1", Sword, null, 201, Now, Now + 3600, currency);
+                l.HardChar = 7;
+                l.Tax = 50;
+                l.Auction = auction;
+                Assert.Equal(MarketStore.Result.Ok, _store.ListFromInventory(seller, Inv(), new ItemData[28], l, 10, Now));
+                return l;
+            }
+
+            // bought, for fame and for gold
+            Assert.Equal(101, _store.Buy(buyer, "Buyer", Hard(CurrencyType.Fame).Id, Sword, 201, 5, 10, null, null, Now).Net);
+            Assert.Equal(101, _store.Buy(buyer, "Buyer", Hard(CurrencyType.Gold).Id, Sword, 201, 5, 10, null, null, Now).Net);
+            Assert.Equal((100L, 100L), _store.TaxRemoved());
+            Assert.All(_store.TakeNews(1), n => Assert.Equal(50, n.Tax));
+            Assert.All(_store.Box(2), b => Assert.Equal(0, b.Item.HardChar));
+
+            // an offer taken, and an auction won
+            var l = Hard(CurrencyType.Fame);
+            Assert.Equal(MarketStore.Result.Ok, _store.Offer(2, "Buyer", l.Id, 100, 10, 5, 300, Now).Result);
+            Assert.Equal(50, _store.Accept(1, _store.Offers().Single().Id, 100, 5, 10, Now).Net);
+            var auction = Hard(CurrencyType.Fame, auction: true);
+            Assert.Equal(MarketStore.Result.Ok, _store.Offer(2, "Buyer", auction.Id, 300, 10, 5, 300, Now).Result);
+            Assert.Equal(2, _store.Expire(auction.Id, Now + 3600).WinnerId);
+            Assert.Equal(101 + 50 + 150, Fame(1));
+
+            // unsold and taken back
+            Assert.Equal(MarketStore.Result.Ok, _store.Expire(Hard(CurrencyType.Fame).Id, Now + 3600).Result);
+            Assert.Equal(MarketStore.Result.Ok, _store.Cancel(seller, Hard(CurrencyType.Fame).Id, null, null, Now).Result);
+            Assert.Equal(new[] { 7, 7 }, _store.Box(1).Select(b => b.Item.HardChar));
+
+            // anyone else's listing is as it was
+            var plain = List(seller, Sword, 200);
+            Assert.Equal(190, _store.Buy(buyer, "Buyer", plain.Id, Sword, 200, 5, 10, null, null, Now).Net);
+        }
+
         [Fact]
         public void TakingBackOnlyYourOwnAndExpiryWaitsForTheEnd()
         {
