@@ -20,7 +20,7 @@ namespace WorldServer.core.objects.vendors
 
         private static readonly Logger Log = LogManager.GetCurrentClassLogger();
 
-        // The nexus bazaar's shops (tools/build_nexus_bazaar.py puts their stalls on the map). Prices
+        // The nexus bazaar's shops. Prices
         // are in fame and match the Doomed Realms shop (/shop) where both sell an item, but for
         // the Elder keys and the permanent pets, which are gold.
 

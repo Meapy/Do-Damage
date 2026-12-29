@@ -83,7 +83,15 @@ namespace WorldServer.networking
             if (errorId == FailureMessage.MessageWithDisconnect || errorId == FailureMessage.ForceCloseGame)
             {
                 await Task.Delay(1000);
-                Disconnect($"SendFailure: {text}");
+                // nothing waits for this: an error let out of here would end the whole server
+                try
+                {
+                    Disconnect($"SendFailure: {text}");
+                }
+                catch (Exception e)
+                {
+                    Log.Error(e);
+                }
             }
         }
 

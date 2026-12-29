@@ -21,7 +21,6 @@ namespace WorldServer.logic
 
     public class State : IStateChildren
     {
-        public static readonly State NullState = new State();
 
         public State(params IStateChildren[] children) : this("", children)
         { }

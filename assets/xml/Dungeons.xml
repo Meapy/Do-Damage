@@ -28,7 +28,7 @@
 		<Height>256</Height>
 		<MapJM>Dungeons/Fungal Cavern.jm</MapJM>
 		<!-- the caves joined anew each visit; the drill room and the Mother's chamber behind its wall
-		     stay one room, entered by the drill room's side (tools/dungeon_placements.py) -->
+		     stay one room, entered by the drill room's side -->
 		<RandomLayout passage="6" corridor="4" keep="GC Drill Wall" entrance="GC Drill Dwarf">
 			<Goal>GC Boss</Goal>
 		</RandomLayout>

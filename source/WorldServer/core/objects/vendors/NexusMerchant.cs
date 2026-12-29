@@ -8,6 +8,7 @@ using WorldServer.core.net.stats;
 using WorldServer.core.objects.inventory;
 using WorldServer.core.worlds;
 using WorldServer.core.worlds.impl;
+using WorldServer.utils;
 
 namespace WorldServer.core.objects.vendors
 {
@@ -271,23 +272,34 @@ namespace WorldServer.core.objects.vendors
                 return;
         }
 
+        // Nothing waits for this: an error let out of here would end the whole server.
         private async void PurchaseItem(Player player, Item item)
         {
-            var db = GameServer.Database;
-            var trans = db.Conn.CreateTransaction();
-            var t1 = db.UpdateCurrency(player.Client.Account, -Price, (CurrencyType)Currency, trans, "shop");
-            var invTrans = TransactionItem(player, item);
-            if ((CurrencyType)Currency == CurrencyType.Gold)
-                AdminAnalytics.RecordGoldItemSpend(trans, player.Client.Account.AccountId, (ushort)Type, Price);
-            var t2 = trans.ExecuteAsync();
+            try
+            {
+                var db = GameServer.Database;
+                var trans = db.Conn.CreateTransaction();
+                var t1 = db.UpdateCurrency(player.Client.Account, -Price, (CurrencyType)Currency, trans, "shop");
+                var invTrans = TransactionItem(player, item);
+                if ((CurrencyType)Currency == CurrencyType.Gold)
+                    AdminAnalytics.RecordGoldItemSpend(trans, player.Client.Account.AccountId, (ushort)Type, Price);
+                var t2 = trans.ExecuteAsync();
 
-            await Task.WhenAll(t1, t2);
+                await Task.WhenAll(t1, t2);
 
-            var success = !t2.IsCanceled && t2.Result;
-            TransactionItemComplete(player, invTrans, success);
-            if (success && MerchantData?.Pinned == null)
-                Count--;
-            BeingPurchased = false;
+                var success = !t2.IsCanceled && t2.Result;
+                TransactionItemComplete(player, invTrans, success);
+                if (success && MerchantData?.Pinned == null)
+                    Count--;
+            }
+            catch (Exception e)
+            {
+                StaticLogger.Instance.Error(e);
+            }
+            finally
+            {
+                BeingPurchased = false;
+            }
         }
     }
 
