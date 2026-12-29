@@ -1,4 +1,4 @@
-Release 2.7.11: Log Slog and Sword Shield drop less and sell for less, the staff dashboard lists who gave each answer to "how did you find us", and more hooks for the servers' private part. Deploys the world server, the account server and the website; nobody is disconnected.
+Release 2.7.11: Log Slog and Sword Shield drop less and sell for less, the staff dashboard lists who gave each answer to "how did you find us", and more hooks for the servers' private part. Deploys the world server, the account server and the website, and publishes the client (only its version and changelog change); nobody is disconnected.
 
 ## For players
 
@@ -34,3 +34,4 @@ Release 2.7.11: Log Slog and Sword Shield drop less and sell for less, the staff
 
 - **Who gave each answer:** a new test for the list's order and that admins aren't in it; all 1,163 server tests passed when it was written, on 2.7.10 just before its merge. Clicked through in a browser against an isolated test server with made-up answers: the list, a player's page and back, an answer that doesn't exist, and a phone's width.
 - **The private part's hooks:** all 1,169 server tests pass with the new private part, and both servers build with it, with the one before and with none. Tried with bots on an isolated stack; afterwards one hook was split in two, which the builds and tests cover but the bots weren't run again for. Not tried with the real client.
+- **The release:** all 408 client tests and all 1,163 server tests pass (without the new private part), and the browser client, both servers and the website build. No approved sprites are waiting, and no dated event starts or changes with it.
