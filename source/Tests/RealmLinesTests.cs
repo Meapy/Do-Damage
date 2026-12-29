@@ -21,12 +21,12 @@ namespace Tests
     public class RealmLinesTests
     {
         private static readonly Lazy<XmlData> Data = new Lazy<XmlData>(() =>
-            new Resources(Path.Combine(AppContext.BaseDirectory, "resources"), true).GameData);
+            GameFiles.Resources.GameData);
 
         // every monster's drops, by its id (as ElderDungeonsTests reads them)
         private static readonly Lazy<Dictionary<string, List<LootDef>>> Drops = new Lazy<Dictionary<string, List<LootDef>>>(() =>
         {
-            var res = new Resources(Path.Combine(AppContext.BaseDirectory, "resources"), true);
+            var res = GameFiles.Resources;
             var server = (GameServer)RuntimeHelpers.GetUninitializedObject(typeof(GameServer));
             typeof(GameServer).GetProperty(nameof(GameServer.Resources)).SetValue(server, res);
             var db = new BehaviorDb(server);

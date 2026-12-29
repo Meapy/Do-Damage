@@ -11,7 +11,7 @@ namespace Tests
     public class SharklordTests
     {
         private static readonly Lazy<XmlData> Data = new Lazy<XmlData>(() =>
-            new Resources(Path.Combine(AppContext.BaseDirectory, "resources"), true).GameData);
+            GameFiles.Resources.GameData);
 
         // the Sharklord's class type is the one Player.Maw.cs checks, and they start with an
         // oceanic spell that is a Maw

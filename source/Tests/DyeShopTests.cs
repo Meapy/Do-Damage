@@ -12,7 +12,7 @@ namespace Tests
     public class DyeShopTests
     {
         private static readonly Lazy<Resources> Res = new Lazy<Resources>(() =>
-            new Resources(Path.Combine(AppContext.BaseDirectory, "resources"), true));
+            GameFiles.Resources);
 
         [Fact]
         public void SellsEveryDyeAndCloth()

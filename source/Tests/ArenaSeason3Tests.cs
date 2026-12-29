@@ -23,7 +23,7 @@ namespace Tests
         private const int Draws = 24;
 
         private static readonly Lazy<XmlData> Data = new(() =>
-            new Resources(Path.Combine(AppContext.BaseDirectory, "resources"), true).GameData);
+            GameFiles.Resources.GameData);
 
         // the map's grounds and what stands on them, by offset from its middle (between the Oryx
         // Doors, as DoomedBattleArena.FindGates)

@@ -14,7 +14,7 @@ namespace Tests
     public class CompanyTests
     {
         private static readonly Lazy<Resources> Res = new(() =>
-            new Resources(Path.Combine(AppContext.BaseDirectory, "resources"), true));
+            GameFiles.Resources);
         private static readonly QuestData Quests = QuestData.Load(Path.Combine(AppContext.BaseDirectory, "resources", "data", "quests.json"));
         private static readonly string[] Steps = { "gear", "level10", "level20", "nexus", "vault", "gods", "sprite", "elder", "raise", "lantern" };
 

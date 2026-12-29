@@ -32,7 +32,7 @@ namespace Tests
         [Fact]
         public void EachPotionHasItsOwnStat()
         {
-            var data = new Resources(Path.Combine(AppContext.BaseDirectory, "resources"), true).GameData;
+            var data = GameFiles.Resources.GameData;
             Assert.Equal(6, Loot.MaxPotionStats.Count);
             foreach (var (potion, stat) in Loot.MaxPotionStats)
             {

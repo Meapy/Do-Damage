@@ -13,7 +13,7 @@ namespace Tests
     public class AdeptTests
     {
         private static readonly Lazy<XmlData> Data = new Lazy<XmlData>(() =>
-            new Resources(Path.Combine(AppContext.BaseDirectory, "resources"), true).GameData);
+            GameFiles.Resources.GameData);
 
         private static PlayerDesc Adept => (PlayerDesc)Data.Value.ObjectDescs[Data.Value.IdToObjectType["Adept"]];
 

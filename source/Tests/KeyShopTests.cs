@@ -15,7 +15,7 @@ namespace Tests
     public class KeyShopTests
     {
         private static readonly Lazy<Resources> Res = new Lazy<Resources>(() =>
-            new Resources(Path.Combine(AppContext.BaseDirectory, "resources"), true));
+            GameFiles.Resources);
 
         private static List<(string Key, int Price)> Keys(string list = "KeyShopPrices")
         {

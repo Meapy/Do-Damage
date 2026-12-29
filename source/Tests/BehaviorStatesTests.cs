@@ -25,7 +25,7 @@ namespace Tests
 
         private static BehaviorDb Load()
         {
-            var res = new Resources(Path.Combine(AppContext.BaseDirectory, "resources"), true);
+            var res = GameFiles.Resources;
             // BehaviorDb reads the game data through its GameServer; nothing else is needed
             var server = (GameServer)RuntimeHelpers.GetUninitializedObject(typeof(GameServer));
             typeof(GameServer).GetProperty(nameof(GameServer.Resources)).SetValue(server, res);

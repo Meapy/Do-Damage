@@ -26,7 +26,7 @@ namespace Tests
 
         public MarketRedis()
         {
-            var port = FreePort();
+            var port = 0;
             var exe = "redis-server";
             for (var dir = AppContext.BaseDirectory; dir != null; dir = Path.GetDirectoryName(dir))
             {
@@ -37,6 +37,26 @@ namespace Tests
                     break;
                 }
             }
+            for (var i = 0; ; i++)
+            {
+                // none yet, or its port was taken between finding it free and Redis starting on it
+                if (_process == null || _process.HasExited)
+                {
+                    _process?.Dispose();
+                    port = FreePort();
+                    _process = Start(exe, port);
+                }
+                try
+                {
+                    Conn = ConnectionMultiplexer.Connect($"127.0.0.1:{port},allowAdmin=true,connectTimeout=2000");
+                    break;
+                }
+                catch (RedisConnectionException) when (i < 40) { Thread.Sleep(100); }
+            }
+        }
+
+        private static Process Start(string exe, int port)
+        {
             var info = new ProcessStartInfo(exe, $"--port {port} --save \"\" --appendonly no")
             {
                 UseShellExecute = false,
@@ -44,19 +64,14 @@ namespace Tests
                 CreateNoWindow = true,
                 WorkingDirectory = Path.GetTempPath()
             };
-            try { _process = Process.Start(info); }
-            catch (Exception e) { throw new InvalidOperationException($"The Marketplace tests need a Redis server ({exe}): {e.Message}"); }
-            _process.OutputDataReceived += (_, _) => { };
-            _process.BeginOutputReadLine();
-            for (var i = 0; ; i++)
+            try
             {
-                try
-                {
-                    Conn = ConnectionMultiplexer.Connect($"127.0.0.1:{port},allowAdmin=true,connectTimeout=500");
-                    break;
-                }
-                catch (RedisConnectionException) when (i < 40) { Thread.Sleep(100); }
+                var process = Process.Start(info);
+                process.OutputDataReceived += (_, _) => { };
+                process.BeginOutputReadLine();
+                return process;
             }
+            catch (Exception e) { throw new InvalidOperationException($"The Marketplace tests need a Redis server ({exe}): {e.Message}"); }
         }
 
         private static int FreePort()

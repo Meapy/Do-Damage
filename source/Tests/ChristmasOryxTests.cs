@@ -18,7 +18,7 @@ namespace Tests
     public class ChristmasOryxTests
     {
         private static readonly Lazy<Resources> Res = new Lazy<Resources>(() =>
-            new Resources(Path.Combine(AppContext.BaseDirectory, "resources"), true));
+            GameFiles.Resources);
         private static readonly Lazy<BehaviorDb> Db = new Lazy<BehaviorDb>(() =>
         {
             var server = (GameServer)RuntimeHelpers.GetUninitializedObject(typeof(GameServer));

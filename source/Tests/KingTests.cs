@@ -17,7 +17,7 @@ namespace Tests
     public class KingTests
     {
         private static readonly Lazy<XmlData> Data = new Lazy<XmlData>(() =>
-            new Resources(Path.Combine(AppContext.BaseDirectory, "resources"), true).GameData);
+            GameFiles.Resources.GameData);
 
         // the King's ability slot is the scepters' own (no longer the Priest's tome), and he starts
         // with the lowest

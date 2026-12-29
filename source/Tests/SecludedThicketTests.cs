@@ -15,7 +15,7 @@ namespace Tests
     public class SecludedThicketTests
     {
         private static readonly Lazy<Resources> Res = new Lazy<Resources>(() =>
-            new Resources(Path.Combine(AppContext.BaseDirectory, "resources"), true));
+            GameFiles.Resources);
 
         private sealed class Square
         {

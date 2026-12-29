@@ -16,7 +16,7 @@ namespace Tests
     // objects agree.
     public class TheMachineTests
     {
-        private static readonly Lazy<Resources> Res = new Lazy<Resources>(() => new Resources(Path.Combine(AppContext.BaseDirectory, "resources"), true));
+        private static readonly Lazy<Resources> Res = new Lazy<Resources>(() => GameFiles.Resources);
 
         private static (string Ground, string Object, string Region)[,] Map()
         {

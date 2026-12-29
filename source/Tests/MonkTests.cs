@@ -12,7 +12,7 @@ namespace Tests
     public class MonkTests
     {
         private static readonly Lazy<XmlData> Data = new Lazy<XmlData>(() =>
-            new Resources(Path.Combine(AppContext.BaseDirectory, "resources"), true).GameData);
+            GameFiles.Resources.GameData);
 
         // a strike flows as far as it was aimed, at most its reach, and stops before a wall
         [Fact]

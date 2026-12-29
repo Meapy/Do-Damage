@@ -123,7 +123,7 @@ namespace Tests
         [Fact]
         public void KeysAndPetStonesGoInAndNothingElse()
         {
-            var data = new Resources(Path.Combine(AppContext.BaseDirectory, "resources"), true).GameData;
+            var data = GameFiles.Resources.GameData;
             KeyPetKind? Of(string id) => KeyPetStore.KindOf(data.Items[data.IdToObjectType[id]]);
             foreach (var key in new[] { "Elder Tomb Key", "Elder Lost Halls Key", "Ancient Ruins Key", "Shatters Enchanted Key" })
                 Assert.Equal(KeyPetKind.Key, Of(key));

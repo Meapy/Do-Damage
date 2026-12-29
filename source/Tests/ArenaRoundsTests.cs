@@ -20,7 +20,7 @@ namespace Tests
     {
         private static readonly Lazy<(XmlData Data, HashSet<ushort> Defined)> Game = new Lazy<(XmlData, HashSet<ushort>)>(() =>
         {
-            var res = new Resources(Path.Combine(AppContext.BaseDirectory, "resources"), true);
+            var res = GameFiles.Resources;
             var server = (GameServer)RuntimeHelpers.GetUninitializedObject(typeof(GameServer));
             typeof(GameServer).GetProperty(nameof(GameServer.Resources)).SetValue(server, res);
             var db = new BehaviorDb(server);
