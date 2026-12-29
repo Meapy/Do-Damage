@@ -72,7 +72,8 @@ pub enum Hit {
     /// `stacked`: it flew on top of a shot that just hit us, and `damage` is only what it adds
     /// to that one ([`stacked_on`]).
     Player { bullet_id: i32, owner_id: i32, damage: i32, pierced: bool, stacked: bool },
-    /// Our projectile hit a monster: EnemyHit (`kill` if it should die of it).
+    /// Our projectile hit a monster: EnemyHit (`kill` if it should die of it). `pierced`: the shot
+    /// ignores defense, or the monster has none left ([`armor_broken`]).
     Enemy { time: i32, bullet_id: i32, target_id: i32, kill: bool, damage: i32, pierced: bool },
     /// A monster's projectile hit something else (another player, an obstacle): OtherHit.
     Other { time: i32, bullet_id: i32, owner_id: i32, target_id: i32 },
@@ -177,6 +178,11 @@ pub fn damage_with_defense(damage: i32, defense: i32, armor_piercing: bool, cond
         d = (d as f64 * 1.25) as i32;
     }
     d
+}
+
+/// Whether Armor Broken leaves a target no defense: not while it's Armored, which keeps it.
+pub fn armor_broken(conditions: [u32; 2]) -> bool {
+    has(conditions, condition::ARMOR_BROKEN) && !has(conditions, condition::ARMORED)
 }
 
 /// A hit of `damage` (after defense) taken in an Ascendant's forcefield that takes `percent` off:
@@ -674,7 +680,8 @@ impl World {
                 let dmg = if sharklord && dmg > 0 && bsk_proto::stat::bloodied(hp, max_hp) { dmg * (100 + bsk_proto::stat::BLOODIED_PERCENT) / 100 } else { dmg };
                 let dmg = if dmg > 0 { dmg + tribute * bsk_proto::stat::TRIBUTE_DAMAGE } else { dmg };
                 let dead = target.stat_int(STAT_HP).is_some_and(|hp| hp <= dmg);
-                hits.push(Hit::Enemy { time, bullet_id: p.bullet_id, target_id, kill: dead, damage: dmg, pierced: desc.armor_piercing });
+                let pierced = desc.armor_piercing || armor_broken(target.conditions());
+                hits.push(Hit::Enemy { time, bullet_id: p.bullet_id, target_id, kill: dead, damage: dmg, pierced });
                 if let Some(i) = self.impacts.last_mut() {
                     i.kill = dead;
                 }

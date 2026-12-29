@@ -503,6 +503,39 @@ fn a_condemned_enemy_takes_a_little_more() {
 }
 
 #[test]
+fn hits_on_a_broken_armor_count_as_pierced() {
+    let mut d = data();
+    d.add_objects(
+        r#"<Objects>
+            <Object type="0x30" id="Pirate"><Class>Character</Class><Enemy/><Defense>20</Defense></Object>
+            <Object type="0x40" id="Slasher"><Projectile id="0"><ObjectId>Blade</ObjectId><Speed>100</Speed><LifetimeMS>1000</LifetimeMS><Damage>30</Damage></Projectile></Object>
+        </Objects>"#,
+    )
+    .unwrap();
+    let mut w = world(&d);
+    let mut pirate = obj(3, 0x30, 5.5, 3.5, 0);
+    pirate.status.stats = vec![StatData { id: 1, value: StatValue::Int(1000) }].into();
+    w.apply_update(&Update { new_objs: vec![pirate].into(), ..Default::default() }, &d, 0);
+    let shoot = |w: &mut World, id: i32, at: i32, effects: &[u32]| {
+        let bits = effects.iter().fold(0, |b, e| b | 1i32 << (e - 1));
+        w.objects.get_mut(&3).unwrap().stats.insert(29, StatValue::Int(bits));
+        w.add_projectile(combat::Projectile::new(2, id, 0x40, 0, -std::f64::consts::FRAC_PI_2, at, 5.5, 5.5, 1.0, 30, false));
+        let mut hits = Vec::new();
+        for t in (at..at + 400).step_by(10) {
+            hits.extend(w.update_projectiles(t, &d));
+        }
+        hits
+    };
+    let hits = shoot(&mut w, 1, 0, &[]);
+    assert!(matches!(hits[..], [combat::Hit::Enemy { damage: 10, pierced: false, .. }]), "{hits:?}");
+    let hits = shoot(&mut w, 2, 1000, &[condition::ARMOR_BROKEN]);
+    assert!(matches!(hits[..], [combat::Hit::Enemy { damage: 30, pierced: true, .. }]), "{hits:?}");
+    // Armored too: it keeps its defense, doubled
+    let hits = shoot(&mut w, 3, 2000, &[condition::ARMOR_BROKEN, condition::ARMORED]);
+    assert!(matches!(hits[..], [combat::Hit::Enemy { damage: 3, pierced: false, .. }]), "{hits:?}");
+}
+
+#[test]
 fn a_sharklords_shots_hit_the_bloodied_harder() {
     let mut d = data();
     d.add_objects(

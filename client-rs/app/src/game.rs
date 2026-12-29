@@ -1459,10 +1459,10 @@ impl Game {
                     self.sounds.push((s, 1.0, false));
                 }
                 if d.damage_amount > 0 {
-                    // purple when it ignored defense (an imprint's burst, poison); another player's
+                    // purple when it ignored defense (an imprint's burst, poison, a broken armor); another player's
                     // hit on someone else, marked to hide with Options, Gameplay
                     let others = Some(d.object_id) != world.me && Some(d.target_id) != world.me;
-                    self.floaters.push(crate::view::Floater { others, ..crate::view::Floater::hit(d.target_id, d.damage_amount, d.pierce, now) });
+                    self.floaters.push(crate::view::Floater { others, ..crate::view::Floater::told(d, world, data, now) });
                 }
             }
             _ => {}

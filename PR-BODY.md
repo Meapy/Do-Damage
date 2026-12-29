@@ -10,6 +10,7 @@ Release 2.7.11: Hard Mode characters get twice the vault with a Gilded Realm Pas
 
 ### Game
 - **The browser's loading screen tells the truth:** it said "Downloading" and 68 MB on every visit, though your browser keeps the game and only fetches what changed. Now it says how far it is, and how much it really downloaded, if anything.
+- **Purple damage on broken armor:** every hit on an Armor Broken enemy shows its damage in purple, as armor piercing shots do, so you can see when its defense is gone.
 
 ### Pets
 - **The Lil' Oryxes redrawn:** all six look like the Oryx they come from again: the Celestial, Infernal and Ascended ones are small copies of the new Oryx 3, 4 and 5, and Lil' Oryx, the Wine Cellar one and Christmas Oryx are drawn as finely. Their generators have finer icons, and Christmas Oryx has his own instead of Lil' Oryx's. What they do hasn't changed.
@@ -29,6 +30,12 @@ Release 2.7.11: Hard Mode characters get twice the vault with a Gilded Realm Pas
 - Files: `HardMode.cs`, `HardModeRules.cs`, `Command.HardMode.cs`, client `pass.rs` and `screens.rs`.
 - Redis: nothing new.
 - Redeploys: the world server, the client and the website for the wiki. Older clients work, but don't mention the 16.
+
+### Purple damage numbers on Armor Broken enemies
+- Damage numbers were purple only for hits that ignore defense themselves. Now every hit on an Armor Broken enemy is: shots, abilities, and other players' hits. An enemy that's Armored too keeps its defense, so its numbers stay red.
+- The client works it out from the enemy's conditions, so the shot that breaks the armor is still red. Hits on players are as they were.
+- Files: `combat.rs` (`armor_broken`), `view.rs` (`Floater::told`), `game.rs`, `replay.rs`.
+- Redeploys: the client only. Nothing in Redis; nobody is disconnected.
 
 ### The Lil' Oryxes redrawn
 - Since 2.7.10 redrew Oryx 3, 4 and 5, their pets still had the old pictures. They wear the bosses' now, and a new painter (`tools/oryx_worlds/young.py`) draws the other three at the same detail. Oryx 5's two oldest past selves use its pictures too. Looks only; each pet is as big as it was.
@@ -84,6 +91,7 @@ Release 2.7.11: Hard Mode characters get twice the vault with a Gilded Realm Pas
 
 ## Checks
 
+- **Purple damage numbers:** a new test that a shot on an Armor Broken enemy counts as ignoring defense, and one on an enemy that's Armored too doesn't; all world and client tests pass. Not looked at in the game.
 - **The Cemetery's Werewolves and the Master Rat:** all 1,180 server tests, new ones among them for both Cemeteries' spawners, waves and loot, the Rat's place in 40 layouts and his answers; the wiki built and its pages read. On an isolated stack: the Haunted Cemetery's first area through its four waves, with a Zombie Hulk's loot; the riddle answered (four turtles, their bags) and run out of. The Elder Cemetery wasn't played, and no pet dropped in the runs.
 - **Pet drop rates on the wiki:** the wiki and the website built, every pet's and dungeon's list read, a sample compared with the server's own loot table (`tools/loot_tables.json`), and the pages looked at in a browser, at a phone's width too.
 - **Two vault spaces:** all 1,164 server tests and the client's pass. On an isolated stack a bot was refused a 9th item without the pass, put in a 16th with it and was refused a 17th; with the pass gone and 15 kept, it could take one out and put none in. The perks tab (English, Russian) and the class page (English, German) looked at in the client.

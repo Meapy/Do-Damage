@@ -206,7 +206,8 @@ pub struct Floater {
     pub others: bool,
 }
 
-/// Damage numbers: red, or purple for a hit that ignored defense (an `ArmorPiercing` shot).
+/// Damage numbers: red, or purple for a hit that ignored defense (an `ArmorPiercing` shot, or any
+/// on an Armor Broken enemy).
 pub const DAMAGE_COLOR: u32 = 0xFF0000;
 pub const PIERCED_COLOR: u32 = 0xC060FF;
 /// A hit the Father's ward took whole: grey (`ward.rs`).
@@ -234,6 +235,13 @@ impl Floater {
     pub fn hit(object_id: i32, amount: i32, pierced: bool, at: i32) -> Self {
         let color = if pierced { PIERCED_COLOR } else { DAMAGE_COLOR };
         Floater { object_id, text: format!("-{amount}"), color, at, life: 1000, others: false }
+    }
+
+    /// A hit the server tells of (`Damage`): purple when it ignored defense, or struck an Armor
+    /// Broken enemy.
+    pub fn told(d: &bsk_proto::messages::Damage, world: &World, data: &GameData, at: i32) -> Self {
+        let broken = world.objects.get(&d.target_id).is_some_and(|o| bsk_world::combat::armor_broken(o.conditions()) && data.objects.get(&o.object_type).is_some_and(|t| t.enemy));
+        Floater::hit(d.target_id, d.damage_amount, d.pierce || broken, at)
     }
 
     /// A hit our ward took whole: its number grey.
