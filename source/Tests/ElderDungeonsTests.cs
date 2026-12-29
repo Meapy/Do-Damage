@@ -817,6 +817,86 @@ namespace Tests
             Assert.False(Leads("Elder Ghost of Skuld"), "the Elder Ghost of Skuld leads back into the Elder Cemetery");
         }
 
+        // The first area's Werewolves, Zombie Hulks and ghosts, in both versions: their spawners stand on
+        // the map, its controller sends them out with each wave and waits for them to die, and what has a
+        // pet leaves its loot (a Spawn's monsters do only when told to).
+        [Theory]
+        [InlineData("", "Haunted Cemetery")]
+        [InlineData("Elder ", "Elder Cemetery")]
+        public void TheCemeterysWerewolvesCome(string elder, string world)
+        {
+            var a = Data.Value;
+            var data = a.Data;
+            State Root(string id) => a.States[data.IdToObjectType[elder + id]];
+            var map = Shared.terrain.DungeonGenerator.Import(data.GetWorldData(data.AllWorlds.Single(w => w.IdName == world).MapJM[0]));
+            var placed = map.Cast<Shared.terrain.TerrainTile>().Select(t => t.TileObj).ToHashSet();
+            var controller = All(Root("Area 1 Controller")).ToList();
+            var sent = new HashSet<string>();
+            foreach (var spawner in new[] { "Arena Lf Spawner", "Arena Dn Spawner" })
+            {
+                Assert.Contains(elder + spawner, placed);
+                for (var wave = 1; wave <= 5; wave++)
+                    Assert.Contains(controller.SelectMany(s => s.Behaviors), b => b.GetType().Name == "OrderOnce"
+                        && Field<ushort>(b, "_children") == data.IdToObjectType[elder + spawner] && Field<string>(b, "_targetStateName") == $"Stage {wave}");
+                foreach (var spawn in All(Root(spawner)).Append(Root("Werewolf")).SelectMany(s => s.Behaviors).Where(b => b.GetType().Name == "Spawn"))
+                {
+                    var id = data.ObjectTypeToId[Field<ushort>(spawn, "_children")];
+                    sent.Add(id);
+                    Assert.StartsWith(elder, id);
+                    if (a.Loot.ContainsKey(id))
+                        Assert.False(Field<bool>(spawn, "_spawnedByBehav"), id + " leaves no loot");
+                }
+            }
+            Assert.Equal(new[] { "Classic Ghost", "Mini Werewolf", "Werewolf", "Zombie Hulk" }.Select(m => elder + m), sent.OrderBy(m => m, StringComparer.Ordinal));
+            foreach (var wave in new[] { "Check 1", "Check 2", "Check 3", "Check 4" })
+            {
+                var waits = controller.Single(s => s.Name == wave).Transitions.Single();
+                var foes = (ushort[])waits.GetType().GetField("_targets", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(waits);
+                Assert.All(sent, id => Assert.Contains(data.IdToObjectType[id], foes));
+            }
+        }
+
+        // The Toxic Sewers' Master Rat: in some layouts, never more than one, with floor all round him for
+        // the turtles he throws in; what the wiki says to answer is right, with or without its stops.
+        [Fact]
+        public void TheMasterRatAsksHisRiddles()
+        {
+            var a = Data.Value;
+            var data = a.Data;
+            var world = data.AllWorlds.Single(w => w.IdName == "Toxic Sewers");
+            var with = 0;
+            const int seeds = 40;
+            for (var seed = 0; seed < seeds; seed++)
+            {
+                var tiles = Shared.terrain.DungeonGenerator.Import(Shared.terrain.DungeonGenerator.Generate(data, world.MapJM[0], data.GetWorldData(world.MapJM[0]), world.RandomLayout, new Random(seed)));
+                var rats = (from x in Enumerable.Range(0, tiles.GetLength(0)) from y in Enumerable.Range(0, tiles.GetLength(1))
+                            where tiles[x, y].TileObj == "DS Master Rat" select (x, y)).ToList();
+                Assert.True(rats.Count <= 1);
+                foreach (var (x, y) in rats)
+                {
+                    with++;
+                    for (var angle = 0; angle < 360; angle++)
+                    {
+                        var at = tiles[(int)(x + 0.5 + 3 * Math.Cos(angle * Math.PI / 180)), (int)(y + 0.5 + 3 * Math.Sin(angle * Math.PI / 180))];
+                        Assert.True((data.IdToTileType["DS Floor Tile"] == at.TileId || data.IdToTileType["DS Sludge Tile"] == at.TileId) && !(at.TileObj ?? "").StartsWith("DS Wall") && at.TileObj != "DS Pillar", $"seed {seed}: a turtle lands in {at.TileObj}");
+                    }
+                }
+            }
+            _out.WriteLine($"the Master Rat is in {with} of {seeds} layouts");
+            Assert.InRange(with, seeds / 3, seeds);
+
+            foreach (var (state, answers) in new[] { ("First", "It's pizza time!|its pizza time"), ("Second", "Inside my shell.|inside my shell"),
+                ("Third", "A ninja of course!|a ninja, of course"), ("Four", "Extra cheese, hold the anchovies.|extra cheese hold the anchovies"),
+                ("Five", "Dr. Terrible, the mad scientist.|dr terrible") })
+            {
+                var said = All(a.States[data.IdToObjectType["DS Master Rat"]]).Single(s => s.Name == state).Transitions.Single(t => t.GetType().Name == "PlayerTextTransition");
+                var regex = (System.Text.RegularExpressions.Regex)said.GetType().GetField("_regex", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(said);
+                Assert.All(answers.Split('|'), t => Assert.Matches(regex, t));
+            }
+            Assert.Contains(a.Loot["DS Red Turtle"], d => d.Item == "Skunk Generator");
+            Assert.Contains(a.Loot["DS Blue Turtle"], d => d.Item == "Turtle Generator");
+        }
+
         // Raised by a Necromantic Relic, each of the three drops its Elder loot again and an item
         // of its own, for the classes that had none: the Ascendant's halo, the Father's censer and
         // the Assassin's poison, each with its power.

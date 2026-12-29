@@ -624,6 +624,13 @@ MACHINE_NOTE = ("One round room adrift in falling code, with Null in the middle 
                 "through the four rifts for ten seconds until everything reboots. The way in is The Glitch: when an event falls in a "
                 "realm it sometimes breaks in there, and its death always leaves the portal.")
 
+SEWERS_NOTE = ("Some layouts have the Master Rat, who can't be hurt and asks one of five riddles. Say the answer in the "
+               "chat within ten seconds and he throws in four turtles, which hold the loot. A wrong answer changes "
+               "nothing, so try again, but when the time is up he blinds everyone round him and is gone. What time is "
+               "it? \"It's pizza time!\" Where is the safest place in the world? \"Inside my shell.\" What is "
+               "fast, quiet and hidden by the night? \"A ninja of course!\" How do you like your pizza? \"Extra "
+               "cheese, hold the anchovies.\" Who did this to me? \"Dr. Terrible, the mad scientist.\"")
+
 # what's particular about a dungeon's fight (a row of its card on the Dungeons page)
 DUNGEON_FIGHT_NOTES = {
     "Belladonna's Garden": BELLA_NOTE,
@@ -632,6 +639,7 @@ DUNGEON_FIGHT_NOTES = {
     "The Machine": MACHINE_NOTE,
     "Elder Beach Zone": BEACH_NOTE + " The Elder hosts and god have twice the health, hit harder and attack a third more often.",
     "Forest Maze": MEGAMOTH_NOTE,
+    "Toxic Sewers": SEWERS_NOTE,
     "Pirate Cave": DREADSTUMP_NOTE,
     "Undead Lair": SEPTAVIUS_NOTE,
     "Snake Pit": STHENO_NOTE,

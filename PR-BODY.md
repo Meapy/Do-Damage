@@ -1,4 +1,4 @@
-Release 2.7.11: Hard Mode characters get twice the vault with a Gilded Realm Pass, Log Slog and Sword Shield drop less and sell for less, storage upgrades cost twice the fame, the Lil' Oryx pets are redrawn to match the Oryxes, the staff dashboard lists who gave each answer to "how did you find us", and more hooks for the servers' private part. Deploys the world server, the account server and the website, and publishes the client; nobody is disconnected.
+Release 2.7.11: Hard Mode characters get twice the vault with a Gilded Realm Pass, Log Slog and Sword Shield drop less and sell for less, storage upgrades cost twice the fame, the Lil' Oryx pets are redrawn to match the Oryxes, six pets that never dropped now do (Cemetery and Toxic Sewers), the staff dashboard lists who gave each answer to "how did you find us", and more hooks for the servers' private part. Deploys the world server, the account server and the website, and publishes the client; nobody is disconnected.
 
 ## For players
 
@@ -14,6 +14,7 @@ Release 2.7.11: Hard Mode characters get twice the vault with a Gilded Realm Pas
 ### Pets
 - **The Lil' Oryxes redrawn:** all six look like the Oryx they come from again: the Celestial, Infernal and Ascended ones are small copies of the new Oryx 3, 4 and 5, and Lil' Oryx, the Wine Cellar one and Christmas Oryx are drawn as finely. Their generators have finer icons, and Christmas Oryx has his own instead of Lil' Oryx's. What they do hasn't changed.
 - **Pet drop rates on the wiki:** each dungeon's page lists the pets that drop in it, from which monster and how often, and the Pets page says it for every pet, in the realm and the Crucible too.
+- **Six pets that never dropped now do:** Werewolves, Mini Werewolves and Zombie Hulks in the Haunted and Elder Cemetery's first area (Black Wolf, Lil' Werewolf, Grey Wolf, Kythal the Skull), and the Toxic Sewers' Master Rat with his riddles and turtles (Skunk, Turtle).
 
 ### Key & Pet Storage
 - **Storage upgrades cost twice the fame again:** 50 more of every potion in the Potion Storage costs 2,000 fame instead of 1,000. One more of every key, or of every pet, starts at 2,000 instead of 1,000, and still doubles after every five bought with fame. The price in gold stays at 100, and everything already bought stays.
@@ -70,13 +71,20 @@ Release 2.7.11: Hard Mode characters get twice the vault with a Gilded Realm Pas
 - Now it shows a percentage of what an English player's game reads (44.3 MB unpacked), and "(x MB downloaded)" only for what came over the network (`transferSize`). In another language the bar is full a little early.
 - Files: `client-rs/web/index.html`, `tools/build_client_rs.py`. Redis: nothing. Redeploys: the browser client.
 
+### The Cemetery's Werewolves and the Sewers' Master Rat
+- They were written with pets but never placed. The Cemetery's first area, regular and Elder, now has two of their four spawners, sent out with its four waves; the waves wait for them to die. That area takes noticeably longer: about half as much monster health again.
+- The Master Rat stands in about two Sewers layouts in three. He can't be hurt, so his Skunk moved to the Red Turtle at the same chance. Running out of time cost a maxed character standing on him its life in testing (16 shots of 50), so his shots do 15.
+- Each of his four turtles rolls the Murky Toxin (2.5%) and Void Blade (1%) at Gulpord's own chances, so a solved riddle gives four times the boss's white bags. Left as written: the owner's call.
+- Files: `BehaviorDb.HauntedCemetery.cs`, `BehaviorDb.HauntedCemeteryFinalBattle.cs`, `BehaviorDb.ToxicSewers.cs`, three `.jm` maps, `tools/loot_tables.json`, `tools/build_wiki.py`, `ToxicSewers.xml`. Redis: nothing. Redeploys: the world server and the website, and the client (the Rat's shots).
+
 ### Pet drop rates on the wiki
 - Each dungeon's page has a Pets part: every pet that drops there, its chance and who drops it. The Pets page gives the chance and the place for all of them, where it only named one monster.
-- It leaves out monsters nobody meets or that leave no loot, so eight pets no longer name a monster but say how else to get them. The Haunted Cemetery's Werewolves and Zombie Hulks and the Sewers' Master Rat are written with pets but never placed. Drops are as they were; whether to bring those monsters in is the owner's call.
+- It leaves out monsters nobody meets or that leave no loot, so four pets (Chick, Turkey, Sheepdog, Golden Sheepdog) name no monster but say how else to get them.
 - Files: `tools/wiki_pets.py` (new), `wiki_site.py`, `wiki_loot.py`, `website/wiki/pets.md`, `wiki.css`. Redis: nothing. Redeploys: the website.
 
 ## Checks
 
+- **The Cemetery's Werewolves and the Master Rat:** all 1,180 server tests, new ones among them for both Cemeteries' spawners, waves and loot, the Rat's place in 40 layouts and his answers; the wiki built and its pages read. On an isolated stack: the Haunted Cemetery's first area through its four waves, with a Zombie Hulk's loot; the riddle answered (four turtles, their bags) and run out of. The Elder Cemetery wasn't played, and no pet dropped in the runs.
 - **Pet drop rates on the wiki:** the wiki and the website built, every pet's and dungeon's list read, a sample compared with the server's own loot table (`tools/loot_tables.json`), and the pages looked at in a browser, at a phone's width too.
 - **Two vault spaces:** all 1,164 server tests and the client's pass. On an isolated stack a bot was refused a 9th item without the pass, put in a 16th with it and was refused a 17th; with the pass gone and 15 kept, it could take one out and put none in. The perks tab (English, Russian) and the class page (English, German) looked at in the client.
 - **The Lil' Oryxes:** all 1,164 server tests and all client tests; no line missing in any language; the website built and its Pets page read. On an isolated stack: Lil' Oryx, the Infernal, Ascended and Christmas ones worn with a pet effect and shooting, and the icons in the bag. The Celestial and Wine Cellar ones, and Oryx 5's past selves, were only looked at as pictures.
