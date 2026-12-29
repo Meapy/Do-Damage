@@ -221,14 +221,14 @@ def server_lines():
 
 
 # Arguments that are never shown: states, objects and tiles to find, logs' halves.
-NOT_SHOWN = re.compile(r"(State|\w*Transition|Log|problems\.Add|EntityNotExists\w*|\w+\.(StartsWith|Contains|EndsWith|Split|IndexOf|Equals)|PlaceMap\w*|"
+NOT_SHOWN = re.compile(r"(State|\w*Transition|Log|LogTickError|problems\.Add|EntityNotExists\w*|\w+\.(StartsWith|Contains|EndsWith|Split|IndexOf|Equals)|PlaceMap\w*|"
                        r"Spawn|HealGroup|Order|Ground|GroundTransform|Shield|Pause|Cultist|Tribesman|_tile|Tile|RealmEventGrounds|Client\.Disconnect|client\.Disconnect|E|Elder|"
                        r"Look|_c\.\w+|Wander|Follow|Protect|Reproduce|Swarm|Orbit|ItemLoot|DropPortalOnDeath|TransformOnDeath|ChangeMusic|PlaySound|"
                        r"SweepingArms|GuardianAttacks|\w*Cyclone|LavaRing|LavaVeins|TossObject|SafeIsland|GuestsGone|MwClearTiles|Summit\.Paint|NestFire\.Make|Check|Rewards|"
                        r"\.GetBytes|DebuggerDisplay|IdTo\w+\.TryGetValue|DoomedWorlds\.GiveFame|GenericSpawn|Param|Env\w*)$")
 # Files whose strings are tiles, numbers for the staff or the servers' own plumbing.
 NOT_PLAYERS = re.compile(r"/rooms/|Layout\.cs|/setpieces/|EventPainter|Realm2Themes|TimedProfiler|Realm2Generator|Realm2Canvas|GcPauseLog|TickProfile|NetworkHandler|PayPal|"
-                         r"CourtPlan|VoidArena|SkuldArena|ColossusArena|Program\.cs|CoreService|ExceptionMiddleware|XmlModels|SpritesController|DiscordController|"
+                         r"CourtPlan|VoidArena|SkuldArena|ColossusArena|Program\.cs|CoreService|ExceptionMiddleware|ResponseHelper|XmlModels|SpritesController|DiscordController|"
                          r"Realmforge\.cs|Command\.(Machine|Duat|PassAdmin|Shiny|Gift)|/isc/|Collection\.cs|DuatMap\.cs|Limoz\.cs|/wmap/|ServerConfig|AppSettings")
 ID_LIKE = re.compile(r"\.(jm|png|mp3|json|xml)\b|redis\.call|max-age|charset=|^[a-z0-9{}-]+([.:][a-z0-9{}-]+)+$|^[a-z]+\.[a-z]+|_[a-z]|^\W*$|^(R2|LH|LOD|EH|pD|AN|HN|Duat|Lab|shtrs|DR) |^SELECT|^redis", re.S)
 
@@ -439,9 +439,11 @@ def write(path, table):
 
 
 if __name__ == "__main__":
+    args = sys.argv[1:]
+    if "-h" in args or "--help" in args:
+        sys.exit(__doc__)
     names, lines = content()
     have = {"names": names, "lines": lines}
-    args = sys.argv[1:]
     if "--missing" in args:
         for code, _, table in tables():
             lacks = [t for k in have for t in have[k] if t not in table[k]]

@@ -115,9 +115,9 @@ namespace WorldServer.logic
                            new EntityNotExistsTransition("shtrs eyeswarmer", 10, "stars after eyes")
                            )
                         ),
-                    .. AvatarRound(" after eyes", .4, "blobombs do boom!", "Do not test me whelps!!",
+                    .. AvatarRound(" after eyes", .4, "Blobombs", "Do not test me whelps!!",
                         again: "stars after eyess"),
-                    new State("blobombs do boom!",
+                    new State("Blobombs",
                         new State(
                             new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable),
                             new State("BOOM BOOM BOOM",

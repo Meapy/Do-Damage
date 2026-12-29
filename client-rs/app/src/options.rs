@@ -1077,7 +1077,7 @@ fn set_slider(slider: Slider, track: [f32; 4], x: f64, settings: &mut Settings) 
 /// A phone or tablet, its screen mainly touched (or a --touch test).
 pub fn phone() -> bool {
     static PHONE: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
-    *PHONE.get_or_init(|| crate::touch::page::coarse_pointer() || std::env::args().any(|a| a == "--touch"))
+    *PHONE.get_or_init(|| crate::touch::page::coarse_pointer() || crate::args::flag("--touch"))
 }
 
 /// Whether Options shows the Touch tab: in the browser, or a --touch test.
