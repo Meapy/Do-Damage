@@ -190,10 +190,14 @@ def build_web(release, out, account=None, key=None):
     run(["wasm-bindgen", "--target", "web", "--no-typescript", "--out-dir", out, wasm])
     copy_assets(out)
     manifest_version = version_assets(out)
-    # The page's loading bar: what a first visit downloads (the files, before compression).
+    # The page's loading bar: what the game reads as it starts, unpacked. Not the files no game
+    # loads (the old title screen's art, the regions) or only some players' do (a language's text
+    # and letters: those players' bar is full a little early).
     wasm_bytes = os.path.getsize(os.path.join(out, BIN + "_bg.wasm"))
     with open(MANIFEST, encoding="utf-8") as f:
-        unused = set(json.load(f).get("screens", {}).values())  # the old title screen's art isn't loaded
+        m = json.load(f)
+    unused = {*m.get("screens", {}).values(), *m["region_xml"], *m.get("texts", {}).values()}
+    unused.update(f[w] for f in m["fonts"].get("others", []) if f["name"] != "names" for w in ("regular", "bold") if w in f)
     asset_bytes = os.path.getsize(os.path.join(out, "assets", "manifest.json")) + sum(os.path.getsize(os.path.join(SRC, rel)) for rel in manifest_files() if rel not in unused)
     with open(os.path.join(CRATE, "web", "index.html"), encoding="utf-8") as f:
         page = (f.read().replace("BSK_JS_VERSION", content_hash(os.path.join(out, BIN + ".js")))

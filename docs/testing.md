@@ -303,6 +303,8 @@ joining leaves an empty replay. The amulet is used up each time.
 - **Serve a web build with the gateway**, not `http.server`, which drops some of the hundreds of downloads:
   `cargo run -p bsk-gateway -- --web build/client-rs/web --account http://127.0.0.1:8082 --allow
   127.0.0.1:2053`. `.claude/launch.json` has `client-rs-web`, one on 8095 for slot 1.
+- **Caching** can't be tried in the built-in browser pane on a local address: it keeps nothing there, so a refresh
+  fetches every file again. Use a headless Edge or Chrome with a `--user-data-dir` of its own, or the live site.
 - **The built-in browser pane** draws about two frames a second in the background: wait a second between
   steps. It leaves `code` empty for some keys and can't go fullscreen. Dispatch `KeyboardEvent`s (with
   `code`, Control first) and `ClipboardEvent`s on the canvas.

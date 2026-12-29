@@ -87,8 +87,10 @@
     // same way (their hashes are in the manifest, whose own hash is this).
     import init from "./betterskillys.js?v=BSK_JS_VERSION";
     window.bskManifestVersion = "BSK_MANIFEST_VERSION";
-    // What the first visit downloads (build_client_rs.py fills these in): the game, then its
-    // art and data, which the game reports file by file (window.bskAssetLoaded).
+    // What the game reads as it starts (build_client_rs.py fills these in), unpacked: the game,
+    // then its art and data, which it reports file by file (window.bskAssetLoaded). Most of it
+    // comes from the browser's cache on every visit but the first, so the bar counts what's been
+    // read, and the text names only what really came over the network.
     const WASM_BYTES = Number("BSK_WASM_BYTES") || 0;
     const ASSET_BYTES = Number("BSK_ASSET_BYTES") || 0;
     const total = WASM_BYTES + ASSET_BYTES;
@@ -97,15 +99,27 @@
     const bar = document.getElementById("bar");
     const text = document.getElementById("text");
     let got = 0;
+    let downloaded = 0;
     const mb = (n) => (n / 1e6).toFixed(1);
+    // Every file as it finishes, with what it took from the network: nothing from the cache.
+    // (An observer hears of all of them; the browser's own list stops at 250.) A browser that
+    // doesn't say what a file took shows the percentage alone.
+    try {
+      new PerformanceObserver((list) => {
+        for (const e of list.getEntries()) downloaded += e.transferSize || 0;
+        if (got < total) show();
+      }).observe({ type: "resource", buffered: true });
+    } catch (e) {}
     function show() {
       if (got >= total || !total) {
         track.classList.add("busy");
         text.textContent = "Getting ready…";
         return;
       }
-      bar.style.width = (100 * got / total).toFixed(1) + "%";
-      text.textContent = `Downloading the game… ${mb(got)} of ${mb(total)} MB`;
+      const percent = 100 * got / total;
+      bar.style.width = percent.toFixed(1) + "%";
+      // under 0.1 MB is only the page's small change
+      text.textContent = `Loading the game… ${Math.floor(percent)}%` + (downloaded >= 1e5 ? ` (${mb(downloaded)} MB downloaded)` : "");
     }
     window.bskAssetLoaded = (n) => { got += n; show(); };
 

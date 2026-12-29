@@ -1,9 +1,12 @@
-Release 2.7.11: Log Slog and Sword Shield drop less and sell for less, the staff dashboard lists who gave each answer to "how did you find us", and more hooks for the servers' private part. Deploys the world server, the account server and the website, and publishes the client (only its version and changelog change); nobody is disconnected.
+Release 2.7.11: Log Slog and Sword Shield drop less and sell for less, the staff dashboard lists who gave each answer to "how did you find us", and more hooks for the servers' private part. Deploys the world server, the account server and the website, and publishes the client (its version and changelog, and the browser page's loading screen); nobody is disconnected.
 
 ## For players
 
 ### Items
 - **Log Slog and Sword Shield:** the Elder Spider Queen drops each a fifth as often, and the Divine Forge pays 100 fame for one instead of 500.
+
+### Game
+- **The browser's loading screen tells the truth:** it said "Downloading" and 68 MB on every visit, though your browser keeps the game and only fetches what changed. Now it says how far it is, and how much it really downloaded, if anything.
 
 ## Details
 
@@ -28,6 +31,12 @@ Release 2.7.11: Log Slog and Sword Shield drop less and sell for less, the staff
 - Players notice nothing, so there's no changelog line.
 - Redeploys: the world server, and the account server for the staff dashboard's Watch tab.
 
+### The browser's loading screen counts what's really downloaded
+- It read "Downloading the game… x of 68.0 MB" on every refresh. That counted files read from the browser's cache, unpacked sizes, and the 17 languages and their fonts, which only their players load.
+- Measured on the live 2.7.10: a refresh downloads nothing but the page (all 928 files come from the cache). A first visit is about 18 MB: 3.8 the game, 13.9 the art and data. 2.7.10 moved every asset to a new path, so everyone downloaded those once more.
+- Now it shows a percentage of what an English player's game reads (44.3 MB unpacked), and "(x MB downloaded)" only for what came over the network (`transferSize`). In another language the bar is full a little early.
+- Files: `client-rs/web/index.html`, `tools/build_client_rs.py`. Redis: nothing. Redeploys: the browser client.
+
 ## Checks
 
 - **Log Slog and Sword Shield:** all 1,163 server tests pass, with the loot table written again. The wiki, built from it, gives 10% on the Elder Spider Den's page and 1 in 5 for a player alone in the loot calculator. Not tried in the game.
@@ -35,3 +44,4 @@ Release 2.7.11: Log Slog and Sword Shield drop less and sell for less, the staff
 - **Who gave each answer:** a new test for the list's order and that admins aren't in it; all 1,163 server tests passed when it was written, on 2.7.10 just before its merge. Clicked through in a browser against an isolated test server with made-up answers: the list, a player's page and back, an answer that doesn't exist, and a phone's width.
 - **The private part's hooks:** all 1,169 server tests pass with the new private part, and both servers build with it, with the one before and with none. Tried with bots on an isolated stack; afterwards one hook was split in two, which the builds and tests cover but the bots weren't run again for. Not tried with the real client.
 - **The release:** all 408 client tests and all 1,163 server tests pass (without the new private part), and the browser client, both servers and the website build. No approved sprites are waiting, and no dated event starts or changes with it.
+- **The loading screen:** the page built with 2.7.10's wasm and loaded twice in a fresh headless browser: 934 files and 44.4 MB (served uncompressed) the first time, 4 files and 15 KB the second, where it named no download. Not tried in Firefox or Safari, or in another language.
