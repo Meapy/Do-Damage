@@ -77,6 +77,8 @@ mod update;
 mod vault;
 mod version;
 mod view;
+#[macro_use]
+mod windows;
 mod wager;
 mod ward;
 #[cfg(target_arch = "wasm32")]
@@ -94,6 +96,7 @@ use sprites::Sprites;
 use std::collections::HashSet;
 use std::sync::Arc;
 use web_time::Instant;
+use windows::Win;
 use winit::application::ApplicationHandler;
 use winit::event::{ElementState, WindowEvent};
 use winit::event_loop::{ActiveEventLoop, EventLoop, EventLoopProxy};
@@ -126,29 +129,6 @@ enum UserEvent {
     /// The game's text in a language (`content::wanted`), by code.
     Texts(&'static str, Result<Vec<u8>, String>),
     Failed(String),
-}
-
-/// Whether a window is open over the game (or its menu, or the options): the one list of them,
-/// for the mouse, the wheel, the pings and the crosshair. A macro, as `frame` asks while it holds
-/// other parts of the app.
-macro_rules! window_open {
-    ($app:expr) => {
-        ($app.game_menu
-            || $app.options_ui.open
-            || $app.changelog.open
-            || $app.market.open
-            || $app.forge.open
-            || $app.vault.open
-            || $app.glass.open
-            || $app.quests.open
-            || $app.pass.open
-            || $app.community.open
-            || $app.collection.open
-            || $app.pet_pen.open
-            || $app.key_pets.open
-            || $app.npcs.window.is_some()
-            || $app.replay_over_game)
-    };
 }
 
 /// Where we are: the screens before the game, or in it.
@@ -2561,7 +2541,7 @@ impl App {
 
     /// Something is open over the world (a window, a menu, the chat box being typed in).
     fn over_world(&self) -> bool {
-        window_open!(self) || self.chat_input.is_some() || self.hud.drag.is_some()
+        open_window!(self).is_some() || self.chat_input.is_some() || self.hud.drag.is_some()
     }
 
     /// Touch play this frame: on or off, the controls up or not, and what the fingers did since
@@ -2678,123 +2658,107 @@ impl App {
 
     /// The mouse wheel, or a finger scrolling a list: `lines` notches up (positive) or down.
     fn wheel_lines(&mut self, lines: f32) {
-        match () {
+        if self.changelog.open {
+            self.changelog.wheel(lines.round() as i32);
+            return;
+        }
+        // On the character list it scrolls the characters.
+        if matches!(self.phase, Phase::Menu) {
+            let notches = self.notches(lines);
+            if self.front.screen == screens::Screen::Sprites {
+                self.sprite_editor.wheel(notches);
+            } else if let (screens::Screen::Replay, Some(v)) = (self.front.screen, self.replay.as_mut()) {
+                // up shows earlier hits
+                v.wheel(notches);
+            } else {
+                self.front.wheel(notches);
+            }
+            return;
+        }
+        // The windows' lists scroll a row a notch (the pass's track moves a tier).
+        if let Some(w) = open_window!(self, Win::WHEEL) {
+            let notches = self.notches(lines);
+            match w {
+                Win::Pass => self.pass.scroll(-notches),
+                Win::Quests => self.quests.scroll(-notches),
+                Win::Market => self.market.scroll(-notches),
+                Win::Collection => self.collection.scroll(-notches),
+                Win::KeyPets => self.key_pets.scroll(-notches),
+                Win::Replay => {
+                    if let Some(v) = self.replay.as_mut() {
+                        v.wheel(notches);
+                    }
+                }
+                Win::Glass => self.glass.scroll(notches, self.mouse),
+                Win::Vault => self.vault.scroll(-notches),
+                _ => {}
+            }
+        } else if matches!(&self.phase, Phase::Playing(g) if g.realm_events.is_some()) && self.events_under_mouse() {
+            // the realm's events list
+            let notches = self.notches(lines);
+            if let Phase::Playing(game) = &self.phase {
+                self.events.wheel(game.realm_events.as_ref(), self.mouse, notches);
+            }
+        } else if self.chat_input.is_some() || self.chat_scroll.is_some() {
+            // three rows a notch through the chat's history
+            let at = self.chat_scroll.unwrap_or(0) as i64 + self.notches(lines) as i64 * 3;
+            self.chat_scroll = if at <= 0 && self.chat_input.is_some() { Some(0) } else if at <= 0 { None } else { Some(at as usize) };
+        } else if self.forge.open {
+            let notches = self.notches(lines);
+            self.forge.scroll(-notches);
+        } else if open_window!(self).is_none() {
             // The wheel zooms the minimap, a level a notch, when no window is open.
-            _ if self.changelog.open => {
-                self.changelog.wheel(lines.round() as i32);
+            let notches = self.notches(lines);
+            self.hud.minimap_zoom = self.hud.minimap_zoom.saturating_add_signed(-notches as isize);
+        }
+    }
+
+    /// The whole notches the wheel has turned (up is positive); the rest waits for the next turn.
+    fn notches(&mut self, lines: f32) -> i32 {
+        self.wheel += lines;
+        let notches = self.wheel.trunc();
+        self.wheel -= notches;
+        notches as i32
+    }
+
+    /// A key pressed in a window over the game.
+    fn window_key(&mut self, window: Win, code: KeyCode, text: Option<String>) {
+        let typed = text.as_deref();
+        match (window, &self.loaded) {
+            (Win::Market, Some(l)) => {
+                self.market.key(code, typed, &l.data);
             }
-            // On the character list it scrolls the characters.
-            _ if matches!(self.phase, Phase::Menu) => {
-                self.wheel += lines;
-                let notches = self.wheel.trunc();
-                self.wheel -= notches;
-                if self.front.screen == screens::Screen::Sprites {
-                    self.sprite_editor.wheel(notches as i32);
-                } else if let (screens::Screen::Replay, Some(v)) = (self.front.screen, self.replay.as_mut()) {
-                    // up shows earlier hits
-                    v.wheel(notches as i32);
-                } else {
-                    self.front.wheel(notches as i32);
+            (Win::Forge, Some(l)) => {
+                self.forge.key(code, typed, &l.data);
+            }
+            // Ctrl and the Inventory / backpack key turns the HUD's page (the key alone types into
+            // the search)
+            (Win::Vault, _) if self.ctrl_held && self.settings.bind_of(code) == Some(options::Bind::SwitchTabs) => {
+                self.hud.page = if self.hud.page == hud::Page::Inventory { hud::Page::Backpack } else { hud::Page::Inventory };
+            }
+            (Win::Vault, Some(l)) => {
+                self.vault.key(code, typed, &l.data);
+            }
+            (Win::Community, _) => self.community.key(code),
+            (Win::KeyPets, _) => {
+                self.key_pets.key(code, typed);
+            }
+            // (they share their keys)
+            (Win::Collection | Win::PetPen, _) => {
+                self.collection.key(code);
+                self.pet_pen.key(code);
+            }
+            (Win::Pass, _) if Some(code) == self.settings.key(options::Bind::Pass) => self.pass.close(),
+            (Win::Pass, _) => self.pass.key(code),
+            (Win::Quests, _) if Some(code) == self.settings.key(options::Bind::Quests) => self.quests.close(),
+            (Win::Quests, _) => self.quests.key(code),
+            (Win::Options, _) => {
+                if self.options_ui.key(code, &mut self.settings) {
+                    self.settings.save();
                 }
             }
-            _ if self.pass.open && matches!(self.phase, Phase::Playing(_)) => {
-                // The track moves a tier a notch.
-                self.wheel += lines;
-                let notches = self.wheel.trunc();
-                self.wheel -= notches;
-                self.pass.scroll(-notches as i32);
-            }
-            _ if self.quests.open && matches!(self.phase, Phase::Playing(_)) => {
-                // The achievements scroll a row a notch.
-                self.wheel += lines;
-                let notches = self.wheel.trunc();
-                self.wheel -= notches;
-                self.quests.scroll(-notches as i32);
-            }
-            _ if self.market.open && matches!(self.phase, Phase::Playing(_)) => {
-                // The market's lists scroll a row a notch.
-                self.wheel += lines;
-                let notches = self.wheel.trunc();
-                self.wheel -= notches;
-                self.market.scroll(-notches as i32);
-            }
-            _ if self.collection.open && matches!(self.phase, Phase::Playing(_)) => {
-                // the Collection scrolls a row a notch
-                self.wheel += lines;
-                let notches = self.wheel.trunc();
-                self.wheel -= notches;
-                self.collection.scroll(-notches as i32);
-            }
-            _ if self.key_pets.open && matches!(self.phase, Phase::Playing(_)) => {
-                // the Key & Pet Storage too
-                self.wheel += lines;
-                let notches = self.wheel.trunc();
-                self.wheel -= notches;
-                self.key_pets.scroll(-notches as i32);
-            }
-            _ if self.replay_over_game && matches!(self.phase, Phase::Playing(_)) => {
-                self.wheel += lines;
-                let notches = self.wheel.trunc();
-                self.wheel -= notches;
-                if let Some(v) = self.replay.as_mut() {
-                    v.wheel(notches as i32);
-                }
-            }
-            _ if self.glass.open && matches!(self.phase, Phase::Playing(_)) => {
-                // the watchers' chat scrolls a row a notch
-                self.wheel += lines;
-                let notches = self.wheel.trunc();
-                self.wheel -= notches;
-                self.glass.scroll(notches as i32, self.mouse);
-            }
-            _ if self.vault.open && matches!(self.phase, Phase::Playing(_)) => {
-                // The vault's chests scroll a row a notch.
-                self.wheel += lines;
-                let notches = self.wheel.trunc();
-                self.wheel -= notches;
-                self.vault.scroll(-notches as i32);
-            }
-            _
-                if matches!(&self.phase, Phase::Playing(g) if g.realm_events.is_some()) && self.events_under_mouse() =>
-            {
-                // the realm's events list scrolls a row a notch
-                self.wheel += lines;
-                let notches = self.wheel.trunc();
-                self.wheel -= notches;
-                if let Phase::Playing(game) = &self.phase {
-                    self.events.wheel(game.realm_events.as_ref(), self.mouse, notches as i32);
-                }
-            }
-            _
-                if (self.chat_input.is_some() || self.chat_scroll.is_some()) && matches!(self.phase, Phase::Playing(_)) =>
-            {
-                // three rows a notch through the chat's history
-                self.wheel += lines;
-                let notches = self.wheel.trunc() as i64;
-                self.wheel -= notches as f32;
-                let at = self.chat_scroll.unwrap_or(0) as i64 + notches * 3;
-                self.chat_scroll = if at <= 0 && self.chat_input.is_some() { Some(0) } else if at <= 0 { None } else { Some(at as usize) };
-            }
-            _ if self.forge.open && matches!(self.phase, Phase::Playing(_)) => {
-                // The forge's recipes scroll a row a notch.
-                self.wheel += lines;
-                let notches = self.wheel.trunc();
-                self.wheel -= notches;
-                self.forge.scroll(-notches as i32);
-            }
-            _ => {
-                if matches!(self.phase, Phase::Playing(_)) && !window_open!(self) {
-                    self.wheel += lines;
-                    while self.wheel >= 1.0 {
-                        self.wheel -= 1.0;
-                        self.hud.minimap_zoom = self.hud.minimap_zoom.saturating_sub(1);
-                    }
-                    while self.wheel <= -1.0 {
-                        self.wheel += 1.0;
-                        self.hud.minimap_zoom += 1;
-                    }
-                }
-            }
+            (Win::Npc, _) => self.npc_keys.push((code, text)),
+            _ => {}
         }
     }
 
@@ -2932,93 +2896,12 @@ impl App {
             }
             return;
         }
-        if self.market.open && matches!(self.phase, Phase::Playing(_)) {
+        // A window over the game: keys go to it.
+        if let Some(w) = open_window!(self, Win::KEYS) {
+            self.keys.remove(&code);
             if pressed {
-                if let Some(l) = &self.loaded {
-                    self.market.key(code, text.as_deref(), &l.data);
-                }
+                self.window_key(w, code, text);
             }
-            self.keys.remove(&code);
-            return;
-        }
-        if self.forge.open && matches!(self.phase, Phase::Playing(_)) {
-            if pressed {
-                if let Some(l) = &self.loaded {
-                    self.forge.key(code, text.as_deref(), &l.data);
-                }
-            }
-            self.keys.remove(&code);
-            return;
-        }
-        if self.vault.open && matches!(self.phase, Phase::Playing(_)) {
-            // Ctrl and the Inventory / backpack key turns the HUD's page (the key alone
-            // types into the search)
-            if pressed && self.ctrl_held && self.settings.bind_of(code) == Some(options::Bind::SwitchTabs) {
-                self.hud.page = if self.hud.page == hud::Page::Inventory { hud::Page::Backpack } else { hud::Page::Inventory };
-            } else if pressed {
-                if let Some(l) = &self.loaded {
-                    self.vault.key(code, text.as_deref(), &l.data);
-                }
-            }
-            self.keys.remove(&code);
-            return;
-        }
-        if self.community.open && matches!(self.phase, Phase::Playing(_)) {
-            if pressed {
-                self.community.key(code);
-            }
-            self.keys.remove(&code);
-            return;
-        }
-        if self.key_pets.open && matches!(self.phase, Phase::Playing(_)) {
-            if pressed {
-                self.key_pets.key(code, text.as_deref());
-            }
-            self.keys.remove(&code);
-            return;
-        }
-        if (self.collection.open || self.pet_pen.open) && matches!(self.phase, Phase::Playing(_)) {
-            if pressed {
-                self.collection.key(code);
-                self.pet_pen.key(code);
-            }
-            self.keys.remove(&code);
-            return;
-        }
-        if self.pass.open && matches!(self.phase, Phase::Playing(_)) {
-            if pressed {
-                if Some(code) == self.settings.key(options::Bind::Pass) {
-                    self.pass.close();
-                } else {
-                    self.pass.key(code);
-                }
-            }
-            self.keys.remove(&code);
-            return;
-        }
-        if self.quests.open && matches!(self.phase, Phase::Playing(_)) {
-            if pressed {
-                if Some(code) == self.settings.key(options::Bind::Quests) {
-                    self.quests.close();
-                } else {
-                    self.quests.key(code);
-                }
-            }
-            self.keys.remove(&code);
-            return;
-        }
-        if self.options_ui.open && matches!(self.phase, Phase::Playing(_)) {
-            if pressed && self.options_ui.key(code, &mut self.settings) {
-                self.settings.save();
-            }
-            self.keys.remove(&code);
-            return;
-        }
-        if self.npcs.window.is_some() && matches!(self.phase, Phase::Playing(_)) {
-            if pressed {
-                self.npc_keys.push((code, text.clone()));
-            }
-            self.keys.remove(&code);
             return;
         }
         if pressed && !repeat && code == KeyCode::Escape {
@@ -3105,7 +2988,7 @@ impl App {
         let over_world = matches!(self.phase, Phase::Playing(_))
             && self.settings.bind_of(key).is_some()
             && self.chat_input.is_none()
-            && !window_open!(self)
+            && open_window!(self).is_none()
             && self.loaded.as_ref().is_some_and(|l| {
                 let (w, h) = l.renderer.size();
                 let col = hud::Layout::new(w, h).column();
@@ -3197,12 +3080,9 @@ impl App {
         let (cl_entries, cl_coming) = if self.changelog.open { self.changelog_entries() } else { (Vec::new(), None) };
         // The Changelog window takes the clicks while it's open; the note takes its own.
         if self.changelog.open {
-            for (down, pos) in std::mem::take(&mut self.clicks) {
-                if down {
-                    self.changelog.click(pos);
-                }
+            for pos in windows::take_presses(&mut self.clicks, &mut self.mouse_down) {
+                self.changelog.click(pos);
             }
-            self.mouse_down = false;
         } else {
             let changelog = &mut self.changelog;
             self.clicks.retain(|&(down, pos)| !(down && changelog.click(pos)));
@@ -3510,23 +3390,12 @@ impl App {
                 }
                 self.mouse_down = false;
                 self.autofire = false;
-                self.game_menu = false;
                 self.chat_input = None;
                 self.chat_history.reset_navigation();
                 self.hud.drag = None;
-                if self.npcs.window.is_some() {
-                    self.npcs.close();
+                for w in Win::ALL.into_iter().filter(|w| w.closes_at_death()) {
+                    close_window!(self, w);
                 }
-                self.market.open = false;
-                self.forge.open = false;
-                self.vault.open = false;
-                self.quests.open = false;
-                self.pass.close();
-                self.community.open = false;
-                self.collection.open = false;
-                self.pet_pen.open = false;
-                self.key_pets.open = false;
-                self.options_ui.open = false;
             }
         }
         // A ghost: the banner's buttons take their clicks; it holds nothing, shoots nothing and
@@ -3559,15 +3428,9 @@ impl App {
                 }
                 self.autofire = false;
                 self.hud.drag = None;
-                if self.npcs.window.is_some() {
-                    self.npcs.close();
+                for w in Win::ALL.into_iter().filter(|w| w.closed_to_ghosts()) {
+                    close_window!(self, w);
                 }
-                self.market.open = false;
-                self.forge.open = false;
-                self.vault.open = false;
-                self.collection.open = false;
-                self.pet_pen.open = false;
-                self.key_pets.open = false;
                 if game.grave.as_ref().is_some_and(|g| g.leaving_at.is_some()) {
                     self.game_menu = false;
                     self.chat_input = None;
@@ -3578,12 +3441,9 @@ impl App {
         // The Escape menu takes the clicks while it's open.
         if self.game_menu {
             let mut choice = None;
-            for (down, pos) in std::mem::take(&mut self.clicks) {
-                if down {
-                    choice = choice.or(screens::menu_click(&self.menu_buttons, pos));
-                }
+            for pos in windows::take_presses(&mut self.clicks, &mut self.mouse_down) {
+                choice = choice.or(screens::menu_click(&self.menu_buttons, pos));
             }
-            self.mouse_down = false;
             match choice {
                 Some(screens::MenuChoice::Resume) => self.game_menu = false,
                 Some(screens::MenuChoice::Nexus) => {
@@ -3832,12 +3692,9 @@ impl App {
             // The market window: its clicks, and the server's answers.
             let mut market_acts = Vec::new();
             if self.market.open {
-                for (down, pos) in std::mem::take(&mut self.clicks) {
-                    if down {
-                        market_acts.extend(self.market.click(pos, data));
-                    }
+                for pos in windows::take_presses(&mut self.clicks, &mut self.mouse_down) {
+                    market_acts.extend(self.market.click(pos, data));
                 }
-                self.mouse_down = false;
             }
             for e in std::mem::take(&mut game.market_events) {
                 market_acts.extend(self.market.event(e));
@@ -3860,12 +3717,9 @@ impl App {
             // The forge window: the same.
             let mut forge_acts = std::mem::take(&mut self.forge_acts);
             if self.forge.open {
-                for (down, pos) in std::mem::take(&mut self.clicks) {
-                    if down {
-                        forge_acts.extend(self.forge.click(pos, data));
-                    }
+                for pos in windows::take_presses(&mut self.clicks, &mut self.mouse_down) {
+                    forge_acts.extend(self.forge.click(pos, data));
                 }
-                self.mouse_down = false;
             }
             for e in std::mem::take(&mut game.forge_events) {
                 self.forge.event(e, data);
@@ -3909,7 +3763,7 @@ impl App {
                 }
             }
             // The quest log: a click on a popup opens it; while open it takes the mouse.
-            if !self.quests.open && !self.pass.open && !self.options_ui.open && !self.game_menu {
+            if open_window!(self, Win::OVER_TOASTS).is_none() {
                 let (log, acts) = (&mut self.quests, &mut self.quest_acts);
                 self.clicks.retain(|&(down, pos)| match down.then(|| log.toast_click(pos)).flatten() {
                     Some(act) => {
@@ -3921,12 +3775,9 @@ impl App {
             }
             let mut quest_acts = std::mem::take(&mut self.quest_acts);
             if self.quests.open {
-                for (down, pos) in std::mem::take(&mut self.clicks) {
-                    if down {
-                        quest_acts.extend(self.quests.click(pos));
-                    }
+                for pos in windows::take_presses(&mut self.clicks, &mut self.mouse_down) {
+                    quest_acts.extend(self.quests.click(pos));
                 }
-                self.mouse_down = false;
             }
             for e in std::mem::take(&mut game.quest_events) {
                 self.quests.event(e, now);
@@ -3944,12 +3795,9 @@ impl App {
             let mut pass_acts = std::mem::take(&mut self.pass_acts);
             pass_acts.extend(self.pass.queued());
             if self.pass.open {
-                for (down, pos) in std::mem::take(&mut self.clicks) {
-                    if down {
-                        pass_acts.extend(self.pass.click(pos));
-                    }
+                for pos in windows::take_presses(&mut self.clicks, &mut self.mouse_down) {
+                    pass_acts.extend(self.pass.click(pos));
                 }
-                self.mouse_down = false;
             }
             for e in std::mem::take(&mut game.pass_events) {
                 self.pass.event(e, now);
@@ -3967,7 +3815,7 @@ impl App {
             if let Some(notice) = game.gold_sale.take() {
                 self.gold_sale.show(notice, now);
             }
-            if !self.community.open && !self.quests.open && !self.pass.open && !self.options_ui.open && !self.game_menu {
+            if open_window!(self, Win::OVER_BANNERS).is_none() {
                 let sale = &mut self.gold_sale;
                 let before = self.clicks.len();
                 self.clicks.retain(|&(down, pos)| !(down && sale.click(pos)));
@@ -3992,7 +3840,7 @@ impl App {
                 None => true,
             });
             // The community goals: a click on a banner opens them; while open they take the mouse.
-            if !self.community.open && !self.quests.open && !self.pass.open && !self.options_ui.open && !self.game_menu {
+            if open_window!(self, Win::OVER_BANNERS).is_none() {
                 let (window, acts) = (&mut self.community, &mut self.community_acts);
                 self.clicks.retain(|&(down, pos)| match down.then(|| window.banner_click(pos)).flatten() {
                     Some(act) => {
@@ -4004,20 +3852,14 @@ impl App {
             }
             // the Collection and the Pen Keeper: while open they take the mouse
             if self.collection.open {
-                for (down, pos) in std::mem::take(&mut self.clicks) {
-                    if down {
-                        self.collection.click(pos);
-                    }
+                for pos in windows::take_presses(&mut self.clicks, &mut self.mouse_down) {
+                    self.collection.click(pos);
                 }
-                self.mouse_down = false;
             }
             if self.pet_pen.open {
-                for (down, pos) in std::mem::take(&mut self.clicks) {
-                    // a press only: a release outside the window (after the press that opened it)
-                    // closed it
-                    if !down {
-                        continue;
-                    }
+                // presses only: a release outside the window (after the press that opened it)
+                // closed it
+                for pos in windows::take_presses(&mut self.clicks, &mut self.mouse_down) {
                     match self.pet_pen.click(pos) {
                         Some(petpen::Send::Act(act, slot)) => self.keeper_acts.push(KeeperAct::PetPen(act, slot)),
                         Some(petpen::Send::Feed(slots)) => self.keeper_acts.push(KeeperAct::PetFeed(slots)),
@@ -4031,12 +3873,9 @@ impl App {
                 if let Some(t) = self.type_text.take() {
                     self.key_pets.key(KeyCode::KeyA, Some(&t));
                 }
-                for (down, pos) in std::mem::take(&mut self.clicks) {
-                    if down {
-                        self.keeper_acts.extend(self.key_pets.click(pos).map(KeeperAct::KeyPets));
-                    }
+                for pos in windows::take_presses(&mut self.clicks, &mut self.mouse_down) {
+                    self.keeper_acts.extend(self.key_pets.click(pos).map(KeeperAct::KeyPets));
                 }
-                self.mouse_down = false;
             }
             if let Some(k) = game.key_pets.take() {
                 self.key_pets.answer(k);
@@ -4113,13 +3952,10 @@ impl App {
                 self.mouse_down = false;
             }
             if self.glass.open {
-                for (down, pos) in std::mem::take(&mut self.clicks) {
-                    if down {
-                        self.glass.click(pos);
-                    }
+                for pos in windows::take_presses(&mut self.clicks, &mut self.mouse_down) {
+                    self.glass.click(pos);
                 }
                 self.right_clicks.clear();
-                self.mouse_down = false;
             }
             let (want_feed, watch) = self.glass.take_replay_asks();
             if let Some(endpoint) = &self.endpoint {
@@ -4138,12 +3974,9 @@ impl App {
             self.chat_send.extend(chat_lines);
             let mut community_acts = std::mem::take(&mut self.community_acts);
             if self.community.open {
-                for (down, pos) in std::mem::take(&mut self.clicks) {
-                    if down {
-                        community_acts.extend(self.community.click(pos));
-                    }
+                for pos in windows::take_presses(&mut self.clicks, &mut self.mouse_down) {
+                    community_acts.extend(self.community.click(pos));
                 }
-                self.mouse_down = false;
             }
             for e in std::mem::take(&mut game.community_events) {
                 self.community.event(e, now);
@@ -4186,12 +4019,9 @@ impl App {
             }
             if self.npcs.window.is_some() {
                 let me = game.world.as_ref().and_then(|w| w.player());
-                for (down, pos) in std::mem::take(&mut self.clicks) {
-                    if down {
-                        npc_acts.extend(self.npcs.click(pos, me));
-                    }
+                for pos in windows::take_presses(&mut self.clicks, &mut self.mouse_down) {
+                    npc_acts.extend(self.npcs.click(pos, me));
                 }
-                self.mouse_down = false;
             }
             for act in npc_acts {
                 if let Some(board) = npc_act(act, game, &mut self.npcs, now) {
@@ -4487,7 +4317,7 @@ impl App {
         let mut aim_at = None;
         let mut ping = None;
         // Pings wait while a window has the mouse.
-        let window_over = window_open!(self);
+        let window_over = open_window!(self).is_some();
         let windows_open = window_over || self.hud.drag.is_some();
         if windows_open || !matches!(&self.phase, Phase::Playing(g) if g.world.as_ref().is_some_and(|w| w.player().is_some())) {
             self.pings.cancel();
@@ -4919,7 +4749,7 @@ impl App {
         let crosshair = self.settings.crosshair
             && matches!(&self.phase, Phase::Playing(g) if g.world.is_some() && !g.haunting())
             && !on_hud(mouse)
-            && !window_open!(self)
+            && open_window!(self).is_none()
             && !self.quests.on_toast(mouse)
             && !self.community.on_banner(mouse)
             && !self.gold_sale.on(mouse)
