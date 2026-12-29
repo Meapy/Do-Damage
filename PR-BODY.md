@@ -2,6 +2,9 @@ Release 2.7.11: Hard Mode characters get twice the vault with a Gilded Realm Pas
 
 ## For players
 
+### Dungeons
+- **The Elder Tomb's last god goes to its hall:** a god raised with a Necromantic Relic once all three were dead stayed in the tomb. Now it opens the way to the Hall of Judgement as the others do.
+
 ### Items
 - **Log Slog and Sword Shield:** the Elder Spider Queen drops each a fifth as often, and the Divine Forge pays 100 fame for one instead of 500.
 
@@ -21,6 +24,10 @@ Release 2.7.11: Hard Mode characters get twice the vault with a Gilded Realm Pas
 - **Storage upgrades cost twice the fame again:** 50 more of every potion in the Potion Storage costs 2,000 fame instead of 1,000. One more of every key, or of every pet, starts at 2,000 instead of 1,000, and still doubles after every five bought with fame. The price in gold stays at 100, and everything already bought stays.
 
 ## Details
+
+### The Elder Tomb's last god goes to its hall
+- The Hall of Judgement is laid out from the boss room, found by the tomb's boss anchor. The anchor goes once all three gods are dead (it leaves the exit portal), so a god raised after that found no room and fought where it rose, and so did any raised later in that visit. The room is now found from where the map put the anchor.
+- Files: `TombCourt.cs`, `Wmap.cs` (`PlacesOf`). Redis: nothing. Redeploys: the world server.
 
 ### Two vault spaces for a Hard Mode character with a Gilded pass
 - 16 items sealed at once instead of 8 (one chest's worth), for each Hard Mode character of an account whose pass is Gilded.
@@ -92,6 +99,7 @@ Release 2.7.11: Hard Mode characters get twice the vault with a Gilded Realm Pas
 ## Checks
 
 - **Purple damage numbers:** a new test that a shot on an Armor Broken enemy counts as ignoring defense, and one on an enemy that's Armored too doesn't; all world and client tests pass. Not looked at in the game.
+- **The Elder Tomb's last god:** all 1,180 server tests pass. On an isolated stack, with all three gods dead and the anchor gone, a raised Geb opened the way, walked it and started its fight in the hall. Raised with `/empower`, which takes the relic's path from the rising on; not tried with a relic.
 - **The Cemetery's Werewolves and the Master Rat:** all 1,180 server tests, new ones among them for both Cemeteries' spawners, waves and loot, the Rat's place in 40 layouts and his answers; the wiki built and its pages read. On an isolated stack: the Haunted Cemetery's first area through its four waves, with a Zombie Hulk's loot; the riddle answered (four turtles, their bags) and run out of. The Elder Cemetery wasn't played, and no pet dropped in the runs.
 - **Pet drop rates on the wiki:** the wiki and the website built, every pet's and dungeon's list read, a sample compared with the server's own loot table (`tools/loot_tables.json`), and the pages looked at in a browser, at a phone's width too.
 - **Two vault spaces:** all 1,164 server tests and the client's pass. On an isolated stack a bot was refused a 9th item without the pass, put in a 16th with it and was refused a 17th; with the pass gone and 15 kept, it could take one out and put none in. The perks tab (English, Russian) and the class page (English, German) looked at in the client.

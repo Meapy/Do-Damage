@@ -146,6 +146,15 @@ namespace WorldServer.core.terrain
                     Entities[i] = Tuple.Create(Entities[i].Item1, replacementType, Entities[i].Item3);
         }
 
+        /// <summary>The squares the map puts this object on as it loads, whatever has become of it since
+        /// (the objects that are entities, not those that are part of a tile).</summary>
+        public IEnumerable<IntPoint> PlacesOf(ushort type)
+        {
+            foreach (var e in Entities)
+                if (e.Item2 == type)
+                    yield return e.Item1;
+        }
+
         // typically this method is used with setpieces. It's data is
         // copied to the supplied world at the said position. With keepUnset, the set piece's
         // Empty tiles leave the world's tile as it is, objects and all (Realm 2's event lands,

@@ -222,6 +222,7 @@ most health of anything), and Tester's Mechanic turrets and pet kill what you sp
 | Lair of Draconis | `/dungeon Lair of Draconis`, `/god`, `/lod` twice while the Altar speaks, `/lod pyyr` (counts it slain), `/lod fight limoz`, `/lod go`, `/lod hp 0.9` wakes the dragon. Smite shards and shields with a few thousand: a second big one takes the dragon too |
 | Ice Tomb | In the tomb, `/spawn` the (Elder) Court Heart, which turns the floor, and any of the three. The real way in: `/tq` each seal, `/smite 40 300000` twice 6 s apart, then `/tq Court Gate`; the hall rises only with somebody at the Sealed Door, and `/tq Court Heart` works some 15 s later |
 | Tomb | `/tq Inactive Sarcophagus`, `/smite 15 99999` (its priests), `/smite 6 99999` once it opens, three times. Logs `[Tomb <id>]` |
+| Elder Tomb | `/killall Elder` kills all three gods and their sarcophagi; the anchor goes with them (`/tq Elder Tomb Boss Anchor` finds none). Then `/empower Elder Tomb Attacker`: the hall is up in 8 s, the god there in about 20 |
 | The Nest | `/nest` gives its spots, `/nest lab` opens the laboratory, `/nest seals` breaks the seals. Logs `[Nest <id>]` |
 | Candyland | `/killall Unicorn` and the other kin call bosses quickly. Logs `[Candyland <id>]` |
 | Cursed Library | `/tq Library Corruption Trigger` again and again presses every switch in turn; `/tq Library Avalon the Archivist`. Logs `[Cursed Library <id>]` |
