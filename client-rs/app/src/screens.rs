@@ -955,13 +955,7 @@ impl Front {
     #[allow(clippy::too_many_arguments)]
     fn chip(&mut self, ui: &mut Ui, target: Target, r: [f32; 4], label: &str, on: bool, size: f32, s: f32, mouse: (f64, f64)) {
         let over = inside(r, mouse) && self.confirm.is_none();
-        let (bg, fg) = if on { (color::ACCENT, color::ACCENT_TEXT) } else if over { (color::CHIP_HI, color::TEXT) } else { (color::CHIP, color::TEXT_DIM) };
-        theme::fill(ui.renderer, r, r[3] / 2.0, bg, 0.95);
-        if !on {
-            theme::frame(ui.renderer, r, r[3] / 2.0, s.max(1.0), (color::BORDER, 0.9), ((bg, 0.0), (bg, 0.0)));
-        }
-        let tw = ui.measure(label, size, true);
-        ui.label(label, r[0] + (r[2] - tw) / 2.0, r[1] + (r[3] - size * 1.22) / 2.0, size, true, fg);
+        ui.pill_ringed(r, label, on, over, size, s);
         self.targets.push((target, r));
     }
 

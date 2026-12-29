@@ -2123,8 +2123,7 @@ pub fn draw_panel(ui: &mut Ui, lay: &Layout, world: &World, colors: &mut MapColo
         theme::fill(ui.renderer, *r, 4.0 * s, if over { color::CHIP_HI } else { color::CHIP }, if usable { 0.9 } else { 0.45 });
         let label = if *d < 0 { "+" } else { "-" };
         let size = lay.font(if lay.compact { 20.0 } else { 13.0 });
-        let w = ui.measure(label, size, true);
-        ui.label(label, r[0] + (r[2] - w) / 2.0, r[1] + (r[3] - size * 1.22) / 2.0, size, true, if usable { color::TEXT } else { color::TEXT_MUTED });
+        ui.label_mid(*r, label, size, true, if usable { color::TEXT } else { color::TEXT_MUTED });
     }
 
     // The bars under it, and the character card under them.
@@ -2623,8 +2622,7 @@ pub fn draw_records(ui: &mut Ui, lay: &Layout, fame: &HashMap<u8, i32>, r: [f32;
     if fame.is_empty() {
         let size = lay.font(11.0);
         let t = tr("No records yet");
-        let w = ui.measure(t, size, false);
-        ui.label(t, r[0] + (r[2] - w) / 2.0, r[1] + (r[3] - size * 1.22) / 2.0, size, false, color::TEXT_DIM);
+        ui.label_mid(r, t, size, false, color::TEXT_DIM);
         return;
     }
     let get = |id: u8| fame.get(&id).copied().unwrap_or(0);
@@ -4428,8 +4426,7 @@ fn draw_boss(
     }
     let size = lay.font(11.0);
     let t = format!("{} / {}", group_digits(hp), group_digits(max));
-    let tw = ui.measure(&t, size, true);
-    ui.label(&t, bar[0] + (bar[2] - tw) / 2.0, bar[1] + (bar[3] - size * 1.22) / 2.0, size, true, color::TEXT);
+    ui.label_mid(bar, &t, size, true, color::TEXT);
     let mut bottom = r[1] + r[3];
 
     // Who did the most of it (the server's count, when it sends one), then how much we did

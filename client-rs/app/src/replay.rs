@@ -707,8 +707,7 @@ impl Viewer {
         }
         let line = if dead && saved { tr("Saved!").to_owned() } else { tf!("{hp} / {max} HP", hp, max) };
         let size = 12.0 * s;
-        let lw = ui.measure(&line, size, true);
-        ui.label(&line, b[0] + (b[2] - lw) / 2.0, b[1] + (b[3] - size * 1.22) / 2.0, size, true, if dead && saved { 0x2A1A00 } else { color::TEXT });
+        ui.label_mid(b, &line, size, true, if dead && saved { 0x2A1A00 } else { color::TEXT });
         // the end of a death saved: a holy light, what saved them, and from whom
         if let (true, Some((item_type, item))) = (dead, &self.saved_by) {
             let pulse = 0.5 + 0.5 * (crate::screens::ui_time() as f32 / 420.0).sin();

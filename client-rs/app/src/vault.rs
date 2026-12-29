@@ -743,12 +743,7 @@ impl Vault {
             ui.label(&t, x, (mid - ui.digit_middle(fs, false)).round(), fs, false, color::TEXT_DIM);
         }
         let cb = [r[0] + r[2] - 42.0 * s, (mid - 14.0 * s).round(), 28.0 * s, 28.0 * s];
-        if inside(cb, mouse) {
-            theme::fill(ui.renderer, cb, 6.0 * s, 0xFFFFFF, 0.1);
-        }
-        let xs = font(16.0);
-        let xw = ui.measure("×", xs, true);
-        ui.label("×", cb[0] + (cb[2] - xw) / 2.0, cb[1] + (cb[3] - xs * 1.22) / 2.0, xs, true, color::TEXT_DIM);
+        ui.close_x(cb, inside(cb, mouse), font(16.0), s);
         self.hits.push((Hit::Close, cb));
 
         // The search, with the sorting beside it.
@@ -779,10 +774,7 @@ impl Vault {
             let w = ui.measure(label, cs, true) + 22.0 * s;
             let cr = [x, fr[1] + 4.0 * s, w, fr[3] - 8.0 * s];
             let on = k == self.sort;
-            let fill = if on { color::ACCENT } else if inside(cr, mouse) { color::SECONDARY } else { color::CHIP };
-            theme::fill(ui.renderer, cr, cr[3] / 2.0, fill, 1.0);
-            let lw = ui.measure(label, cs, true);
-            ui.label(label, cr[0] + (cr[2] - lw) / 2.0, cr[1] + (cr[3] - cs * 1.22) / 2.0, cs, true, if on { color::ACCENT_TEXT } else { color::TEXT_DIM });
+            ui.pill(cr, label, on, inside(cr, mouse), cs);
             self.hits.push((Hit::Sort(k), cr));
             x += w + 6.0 * s;
         }

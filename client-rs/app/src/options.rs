@@ -1402,10 +1402,7 @@ impl OptionsUi {
         for ((tab, label), tw) in tabs.into_iter().zip(ws) {
             let tr = [x, tabs_y, tw, 28.0 * s];
             let on = tab == self.tab;
-            let bg = if on { color::ACCENT } else if inside(tr, mouse) { color::SECONDARY } else { color::CHIP };
-            theme::fill(ui.renderer, tr, tr[3] / 2.0, bg, 1.0);
-            let lw = ui.measure(label, ts, true);
-            ui.label(label, tr[0] + (tr[2] - lw) / 2.0, tr[1] + (tr[3] - ts * 1.22) / 2.0, ts, true, if on { color::ACCENT_TEXT } else { color::TEXT_DIM });
+            ui.pill(tr, label, on, inside(tr, mouse), ts);
             self.hits.push((Hit::Tab(tab), tr));
             x += tr[2] + gap;
         }
@@ -1425,8 +1422,7 @@ impl OptionsUi {
                     theme::frame(ui.renderer, kr, 5.0 * s, s.max(1.0), (edge, 1.0), ((color::FIELD, 1.0), (color::FIELD, 1.0)));
                     let text = if listening { tr("Press a key, right click or mouse 4/5…").to_owned() } else { key_label(settings.key(*b)) };
                     let ks = font(12.5);
-                    let kw = ui.measure(&text, ks, true);
-                    ui.label(&text, kr[0] + (kr[2] - kw) / 2.0, kr[1] + (kr[3] - ks * 1.22) / 2.0, ks, true, if listening { color::ACCENT_HI } else { color::TEXT });
+                    ui.label_mid(kr, &text, ks, true, if listening { color::ACCENT_HI } else { color::TEXT });
                     self.hits.push((Hit::Bind(*b), kr));
                 }
             }

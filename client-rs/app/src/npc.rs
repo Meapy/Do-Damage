@@ -637,12 +637,7 @@ impl Npcs {
         ui.label(&title, r[0] + 20.0 * s, r[1] + 16.0 * s, font(19.0), true, title_color);
         // The close button, top right.
         let cb = [r[0] + r[2] - 40.0 * s, r[1] + 12.0 * s, 28.0 * s, 28.0 * s];
-        if inside(cb, mouse) {
-            theme::fill(ui.renderer, cb, 6.0 * s, 0xFFFFFF, 0.1);
-        }
-        let xs = font(16.0);
-        let xw = ui.measure("×", xs, true);
-        ui.label("×", cb[0] + (cb[2] - xw) / 2.0, cb[1] + (cb[3] - xs * 1.22) / 2.0, xs, true, color::TEXT_DIM);
+        ui.close_x(cb, inside(cb, mouse), font(16.0), s);
         self.buttons.push((Hit::Close, cb));
         let body = [r[0] + 20.0 * s, r[1] + 54.0 * s, r[2] - 40.0 * s, r[3] - 74.0 * s];
 

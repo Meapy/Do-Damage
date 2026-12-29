@@ -1131,10 +1131,7 @@ impl Market {
 
     #[allow(clippy::too_many_arguments)]
     fn chip(&mut self, ui: &mut Ui, r: [f32; 4], label: &str, on: bool, mouse: (f64, f64), hit: Hit, size: f32) {
-        let fill = if on { color::ACCENT } else if inside(r, mouse) { color::SECONDARY } else { color::CHIP };
-        theme::fill(ui.renderer, r, r[3] / 2.0, fill, 1.0);
-        let lw = ui.measure(label, size, true);
-        ui.label(label, r[0] + (r[2] - lw) / 2.0, r[1] + (r[3] - size * 1.22) / 2.0, size, true, if on { color::ACCENT_TEXT } else { color::TEXT_DIM });
+        ui.pill(r, label, on, inside(r, mouse), size);
         self.hits.push((hit, r));
     }
 
@@ -1273,12 +1270,7 @@ impl Market {
             ui.label(&gt, r[0] + r[2] - fw - gw - 80.0 * s, r[1] + 19.0 * s, font(15.0), true, color::GOLD);
         }
         let cb = [r[0] + r[2] - 42.0 * s, r[1] + 14.0 * s, 28.0 * s, 28.0 * s];
-        if inside(cb, mouse) {
-            theme::fill(ui.renderer, cb, 6.0 * s, 0xFFFFFF, 0.1);
-        }
-        let xs = font(16.0);
-        let xw = ui.measure("×", xs, true);
-        ui.label("×", cb[0] + (cb[2] - xw) / 2.0, cb[1] + (cb[3] - xs * 1.22) / 2.0, xs, true, color::TEXT_DIM);
+        ui.close_x(cb, inside(cb, mouse), font(16.0), s);
         self.hits.push((Hit::Close, cb));
 
         // The tabs, with counts, on a row of their own.
@@ -1521,8 +1513,7 @@ impl Market {
                     None => {
                         if self.no_offers.contains(&l.id) {
                             let t = tr("No offers");
-                            let w = ui.measure(t, font(11.5), false);
-                            ui.label(t, b1[0] + (b1[2] - w) / 2.0, b1[1] + (b1[3] - font(11.5) * 1.22) / 2.0, font(11.5), false, color::TEXT_MUTED);
+                            ui.label_mid(b1, t, font(11.5), false, color::TEXT_MUTED);
                         } else {
                             ui.button(b1, tr("Offer"), Kind::Secondary, inside(b1, mouse), s * 0.8);
                             self.hits.push((Hit::Offer(l.id), b1));
@@ -1585,11 +1576,7 @@ impl Market {
         let title = tf!("Bids on {item}", item = name_of(ui.data, l.item_type as i32));
         ui.label_fit(&title, x, r[1] + 10.0 * s, w - cw, font(14.0), true, color::TEXT);
         let cb = [r[0] + r[2] - cw - 8.0 * s, r[1] + 6.0 * s, cw, cw];
-        if inside(cb, mouse) {
-            theme::fill(ui.renderer, cb, 6.0 * s, 0xFFFFFF, 0.1);
-        }
-        let xw = ui.measure("×", font(16.0), true);
-        ui.label("×", cb[0] + (cb[2] - xw) / 2.0, cb[1] + (cb[3] - font(16.0) * 1.22) / 2.0, font(16.0), true, color::TEXT_DIM);
+        ui.close_x(cb, inside(cb, mouse), font(16.0), s);
         self.hits.push((Hit::CloseBids, cb));
 
         let mut y = r[1] + 40.0 * s;
@@ -1657,11 +1644,7 @@ impl Market {
         ui.button(sb, if auction { tr("Place bid") } else { tr("Send offer") }, Kind::Primary, inside(sb, mouse), s * 0.8);
         self.hits.push((Hit::SendOffer, sb));
         let cb = [r[0] + r[2] - cw - 8.0 * s, r[1] + (r[3] - cw) / 2.0, cw, cw];
-        if inside(cb, mouse) {
-            theme::fill(ui.renderer, cb, 6.0 * s, 0xFFFFFF, 0.1);
-        }
-        let xw = ui.measure("×", font(16.0), true);
-        ui.label("×", cb[0] + (cb[2] - xw) / 2.0, cb[1] + (cb[3] - font(16.0) * 1.22) / 2.0, font(16.0), true, color::TEXT_DIM);
+        ui.close_x(cb, inside(cb, mouse), font(16.0), s);
         self.hits.push((Hit::CloseOffer, cb));
     }
 

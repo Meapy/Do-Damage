@@ -558,10 +558,7 @@ impl Quests {
             x += w + gap;
         }
         let cb = [r[0] + r[2] - 42.0 * s, (mid - 14.0 * s).round(), 28.0 * s, 28.0 * s];
-        if inside(cb, mouse) {
-            theme::fill(ui.renderer, cb, 6.0 * s, 0xFFFFFF, 0.1);
-        }
-        theme::cross(ui.renderer, cb[0] + cb[2] / 2.0, cb[1] + cb[3] / 2.0, 6.0 * s, (2.0 * s).max(1.0), color::TEXT_DIM);
+        ui.close_cross(cb, inside(cb, mouse), s);
         self.hits.push((Hit::Close, cb));
 
         let body = [r[0] + 22.0 * s, r[1] + 62.0 * s, r[2] - 44.0 * s, r[3] - 104.0 * s];
@@ -1172,10 +1169,7 @@ impl Quests {
         let ts = font(22.0);
         ui.label(tr("Customize"), r[0] + 22.0 * s, (mid - ui.digit_middle(ts, true)).round(), ts, true, color::GOLD);
         let cb = [r[0] + r[2] - 42.0 * s, (mid - 14.0 * s).round(), 28.0 * s, 28.0 * s];
-        if inside(cb, mouse) {
-            theme::fill(ui.renderer, cb, 6.0 * s, 0xFFFFFF, 0.1);
-        }
-        theme::cross(ui.renderer, cb[0] + cb[2] / 2.0, cb[1] + cb[3] / 2.0, 6.0 * s, (2.0 * s).max(1.0), color::TEXT_DIM);
+        ui.close_cross(cb, inside(cb, mouse), s);
         self.hits.push((Hit::Close, cb));
 
         let body = [r[0] + 22.0 * s, r[1] + 62.0 * s, r[2] - 44.0 * s, r[3] - 104.0 * s];
@@ -1330,8 +1324,7 @@ fn swatch(ui: &mut Ui, r: [f32; 4], rgb: Option<u32>, chosen: bool, locked_: boo
         None => {
             theme::fill(ui.renderer, r, r[3] / 2.0, color::CHIP_HI, 1.0);
             let size = (12.0 * s).round().max(9.0);
-            let w = ui.measure("A", size, true);
-            ui.label("A", r[0] + (r[2] - w) / 2.0, r[1] + (r[3] - size * 1.22) / 2.0, size, true, color::TEXT);
+            ui.label_mid(r, "A", size, true, color::TEXT);
         }
     }
     if locked_ {
