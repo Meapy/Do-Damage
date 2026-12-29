@@ -59,30 +59,11 @@ impl Fighter {
         }
     }
 
-    /// The world's part of a server message, as the client's `Game` does it.
+    /// The world's part of a server message, as the client's `Game` does it. Other players' shots
+    /// (only to be seen) and stacked floors are left out: a bot walks the map's ground.
     pub fn handle(&mut self, msg: &ServerMessage, now: i32, data: &GameData) {
-        let Some(world) = &mut self.world else { return };
-        match msg {
-            ServerMessage::Update(u) => world.apply_update(u, data, now),
-            ServerMessage::NewTick(t) => world.apply_new_tick(t, now),
-            ServerMessage::Goto(g) => world.apply_goto(g.object_id, g.pos.x as f64, g.pos.y as f64, now, data),
-            ServerMessage::EnemyShoot(e) => {
-                let Some(owner) = world.objects.get(&e.owner_id).filter(|o| !o.dead) else { return };
-                let container = owner.object_type;
-                let (num, inc) = e.spread.map_or((1, 0.0), |s| (s.num_shots as i32, s.angle_inc as f64));
-                for i in 0..num {
-                    let angle = e.angle as f64 + inc * i as f64;
-                    let (x, y) = (e.starting_pos.x as f64, e.starting_pos.y as f64);
-                    world.add_projectile(Projectile::new(e.owner_id, e.bullet_id + i, container, e.bullet_type as i32, angle, now, x, y, 1.0, e.damage, true));
-                }
-            }
-            ServerMessage::ServerPlayerShoot(s) => {
-                if world.objects.get(&s.owner_id).is_some_and(|o| !o.dead) {
-                    let (x, y) = (s.starting_pos.x as f64, s.starting_pos.y as f64);
-                    world.add_projectile(Projectile::new(s.owner_id, s.bullet_id, s.container_type as u16, s.bullet_type.unwrap_or(0) as i32, s.angle as f64, now, x, y, 1.0, s.damage, false));
-                }
-            }
-            _ => {}
+        if let Some(world) = self.world.as_mut().filter(|_| !matches!(msg, ServerMessage::AllyShoot(_) | ServerMessage::Layers(_) | ServerMessage::FloorTiles(_))) {
+            world.apply(msg, now, data);
         }
     }
 

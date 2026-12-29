@@ -71,17 +71,6 @@ pub(super) struct TurretLook {
     ms_per_hp: Option<f64>,
 }
 
-/// How high a turret's head turns over the ground, tiles: the base's turntable at size 80 (row 8
-/// of its 16, `draw_turrets.py`); its shots fly at this height, out of the barrel.
-pub const HEAD_Z: f64 = 0.64;
-
-/// A turret's shot leaves its barrel, at its head's height; others stay as they are.
-pub fn raise_shot(p: &mut bsk_world::Projectile, data: &bsk_data::GameData) {
-    if data.objects.get(&p.container_type).is_some_and(|d| d.turret_head.is_some()) {
-        p.z = HEAD_Z;
-    }
-}
-
 #[cfg(test)]
 impl TurretLook {
     pub(super) fn linked_for_tests(&self) -> bool {

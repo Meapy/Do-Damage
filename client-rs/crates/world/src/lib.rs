@@ -4,6 +4,7 @@
 //!
 //! Times are milliseconds since the game started (`GameSprite.lastUpdate_`).
 
+mod apply;
 pub mod combat;
 pub mod condition;
 mod movement;
@@ -13,6 +14,7 @@ use bsk_data::GameData;
 use bsk_proto::{stat, LayerTile, NewTick, ObjectData, StatData, StatValue, Update};
 use std::collections::HashMap;
 
+pub use apply::TURRET_HEAD_Z;
 pub use combat::{Hit, Impact, Projectile};
 pub use movement::{move_speed, MoveInput, GHOST_SPEED, SPEED_STAT};
 pub use random::Random;

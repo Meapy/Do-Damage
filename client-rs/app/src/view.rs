@@ -2318,7 +2318,7 @@ fn draw_headed(scene: &Scene, renderer: &mut Renderer, redrawer: &mut Redrawer, 
 
 /// A Mechanic's turret's head (`<TurretHead>`, an index in its texture's sheet): seen from above,
 /// turned the way it aims (particles/turret.rs), kicked back by a shot, on its base's turntable
-/// `turret::HEAD_Z` tiles up, where its shots leave the barrel.
+/// `TURRET_HEAD_Z` tiles up, where its shots leave the barrel.
 fn draw_turret_head(scene: &Scene, renderer: &mut Renderer, redrawer: &mut Redrawer, obj: &GameObj, desc: &ObjectDesc) {
     let Some(index) = desc.turret_head.and_then(|i| u32::try_from(i).ok()) else { return };
     if fade(scene, obj, desc) <= 0.0 {
@@ -2330,7 +2330,7 @@ fn draw_turret_head(scene: &Scene, renderer: &mut Renderer, redrawer: &mut Redra
     let Some(sprite) = redrawer.get_padded(scene.sprites, renderer, src, false, size, None, true) else { return };
     let cam = scene.camera;
     let (aim, kick) = scene.particles.turret_head(obj.id, scene.time).unwrap_or((0.0, 0.0));
-    let z = crate::particles::turret::HEAD_Z + scene.height(obj);
+    let z = bsk_world::TURRET_HEAD_Z + scene.height(obj);
     let [px, py] = cam.to_screen(obj.x - aim.cos() * kick, obj.y - aim.sin() * kick, z);
     let k = (cam.scale / TILE_PX) as f32;
     let quad = Quad::rotated(px, py, sprite.w as f32 * k, sprite.h as f32 * k, (aim - cam.angle) as f32);

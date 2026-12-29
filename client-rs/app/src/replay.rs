@@ -39,7 +39,7 @@ use crate::screens::SAVED_GOLD;
 use crate::textedit::LineEdit;
 use bsk_net::replay::{flag, from, keys, Comment, Hurt, Record, Replay, ReplayId};
 use bsk_proto::{ServerMessage, StatValue};
-use bsk_world::{Impact, MoveInput, Projectile, World};
+use bsk_world::{Impact, MoveInput, World};
 use winit::keyboard::KeyCode;
 
 mod sync;
@@ -1145,36 +1145,6 @@ fn inside(r: [f32; 4], (x, y): (f64, f64)) -> bool {
 /// with damage numbers and words over others.
 fn apply(world: &mut World, particles: &mut crate::particles::Particles, floaters: &mut Vec<Floater>, msg: &ServerMessage, now: i32, data: &GameData, quiet: bool) {
     match msg {
-        ServerMessage::Update(u) => world.apply_update(u, data, now),
-        ServerMessage::NewTick(t) => world.apply_new_tick(t, now),
-        ServerMessage::Layers(l) => world.set_layers(l.height as f64, &l.tiles),
-        ServerMessage::FloorTiles(f) => world.patch_floors(&f.tiles),
-        ServerMessage::Goto(g) => world.apply_goto(g.object_id, g.pos.x as f64, g.pos.y as f64, now, data),
-        ServerMessage::EnemyShoot(e) => {
-            let Some(owner) = world.objects.get(&e.owner_id).filter(|o| !o.dead) else { return };
-            let container = owner.object_type;
-            let (num, inc) = e.spread.map_or((1, 0.0), |s| (s.num_shots as i32, s.angle_inc as f64));
-            for i in 0..num {
-                let angle = e.angle as f64 + inc * i as f64;
-                let (x, y) = (e.starting_pos.x as f64, e.starting_pos.y as f64);
-                world.add_projectile(Projectile::new(e.owner_id, e.bullet_id + i, container, e.bullet_type as i32, angle, now, x, y, 1.0, e.damage, true));
-            }
-            world.enemy_attacked(e.owner_id, now, e.angle as f64 + inc * (num - 1) as f64 / 2.0, data);
-        }
-        ServerMessage::ServerPlayerShoot(s) => {
-            if world.objects.get(&s.owner_id).is_some_and(|o| !o.dead) {
-                let (x, y) = (s.starting_pos.x as f64, s.starting_pos.y as f64);
-                let mut p = Projectile::new(s.owner_id, s.bullet_id, s.container_type as u16, s.bullet_type.unwrap_or(0) as i32, s.angle as f64, now, x, y, 1.0, s.damage, false);
-                crate::particles::turret::raise_shot(&mut p, data);
-                world.add_projectile(p);
-            }
-        }
-        ServerMessage::AllyShoot(a) => {
-            let Some(owner) = world.objects.get_mut(&a.owner_id).filter(|o| !o.dead) else { return };
-            owner.note_attack(now, a.angle as f64);
-            let (x, y) = (owner.x, owner.y);
-            world.add_projectile(Projectile::new(a.owner_id, a.bullet_id, a.container_type as u16, 0, a.angle as f64, now, x, y, 1.0, 0, false));
-        }
         ServerMessage::ShowEffect(e) if !quiet => particles.show_effect(e, world, now),
         ServerMessage::Aoe(a) if !quiet => particles.aoe(a.pos.x as f64, a.pos.y as f64, a.radius as f64, a.color),
         ServerMessage::Damage(d) if !quiet => {
@@ -1187,6 +1157,6 @@ fn apply(world: &mut World, particles: &mut crate::particles::Particles, floater
             let text = if n.text == "Lucky!" { tr("Lucky!").to_owned() } else { crate::particles::cache::callout(&n.text).map_or_else(|| n.text.clone(), str::to_owned) };
             floaters.push(Floater { object_id: n.object_id, text, color: n.color & 0xFF_FFFF, at: now, life: 2000, others: false });
         }
-        _ => {}
+        _ => world.apply(msg, now, data),
     }
 }

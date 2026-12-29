@@ -12,7 +12,7 @@ use bsk_proto::{
     CreateGuild, GuildRemove, Reskin, UseStorage,
 };
 use bsk_session::{Event, HelloParams, Join, Session};
-use bsk_world::{Hit, MoveInput, Projectile, World};
+use bsk_world::{Hit, MoveInput, World};
 
 /// The AIR client's default camera angle (`Parameters`: 7π/4).
 pub const DEFAULT_CAMERA_ANGLE: f64 = 7.0 * std::f64::consts::PI / 4.0;
@@ -1277,46 +1277,24 @@ impl Game {
                     }
                 }
             }
-            ServerMessage::Goto(g) => world.apply_goto(g.object_id, g.pos.x as f64, g.pos.y as f64, now, data),
+            ServerMessage::Goto(_) | ServerMessage::FloorTiles(_) | ServerMessage::EnemyShoot(_) => world.apply(msg, now, data),
             ServerMessage::Layers(l) => {
                 log::info!("floors: {} squares above the map, {} tiles apart", l.tiles.len(), l.height);
-                world.set_layers(l.height as f64, &l.tiles)
-            }
-            ServerMessage::FloorTiles(f) => world.patch_floors(&f.tiles),
-            ServerMessage::EnemyShoot(e) => {
-                let Some(owner) = world.objects.get(&e.owner_id).filter(|o| !o.dead) else { return };
-                let container = owner.object_type;
-                let (num, inc) = e.spread.map_or((1, 0.0), |s| (s.num_shots as i32, s.angle_inc as f64));
-                for i in 0..num {
-                    let angle = e.angle as f64 + inc * i as f64;
-                    let (x, y) = (e.starting_pos.x as f64, e.starting_pos.y as f64);
-                    let p = Projectile::new(e.owner_id, e.bullet_id + i, container, e.bullet_type as i32, angle, now, x, y, 1.0, e.damage, true);
-                    world.add_projectile(p);
-                }
-                world.enemy_attacked(e.owner_id, now, e.angle as f64 + inc * (num - 1) as f64 / 2.0, data);
+                world.apply(msg, now, data);
             }
             ServerMessage::ServerPlayerShoot(s) => {
-                if world.objects.get(&s.owner_id).is_some_and(|o| !o.dead) {
-                    let (x, y) = (s.starting_pos.x as f64, s.starting_pos.y as f64);
-                    let mut p = Projectile::new(s.owner_id, s.bullet_id, s.container_type as u16, s.bullet_type.unwrap_or(0) as i32, s.angle as f64, now, x, y, 1.0, s.damage, false);
-                    crate::particles::turret::raise_shot(&mut p, data);
-                    world.add_projectile(p);
-                    // a Mechanic's turret's shot: a flash at its muzzle (particles/turret.rs), as
-                    // faint as other players' shots
-                    if Some(s.owner_id) == world.me || self.particles.others > 0.0 {
-                        self.particles.turret_shot(x, y, s.angle as f64, now);
-                    }
+                // a Mechanic's turret's shot: a flash at its muzzle (particles/turret.rs), as
+                // faint as other players' shots
+                if world.server_player_shoot(s, now, data) && (Some(s.owner_id) == world.me || self.particles.others > 0.0) {
+                    self.particles.turret_shot(s.starting_pos.x as f64, s.starting_pos.y as f64, s.angle as f64, now);
                 }
             }
             ServerMessage::AllyShoot(a) => {
-                let Some(owner) = world.objects.get_mut(&a.owner_id).filter(|o| !o.dead) else { return };
-                if !self.adventurers && data.objects.get(&owner.object_type).is_some_and(crate::view::is_adventurer) {
-                    return;
+                let hidden = !self.adventurers
+                    && world.objects.get(&a.owner_id).and_then(|o| data.objects.get(&o.object_type)).is_some_and(crate::view::is_adventurer);
+                if !hidden {
+                    world.apply(msg, now, data);
                 }
-                owner.note_attack(now, a.angle as f64);
-                let (x, y) = (owner.x, owner.y);
-                let p = Projectile::new(a.owner_id, a.bullet_id, a.container_type as u16, 0, a.angle as f64, now, x, y, 1.0, 0, false);
-                world.add_projectile(p);
             }
             ServerMessage::Notification(n) => {
                 // CharacterStatusText: two seconds over the object. The Pirate's luck (a shot that
