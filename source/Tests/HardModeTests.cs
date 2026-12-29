@@ -28,6 +28,14 @@ namespace Tests
             Assert.Equal(5, HardMode.MarksFor(1000000));
         }
 
+        // One chest's worth of the vault, two while the pass is Gilded
+        [Fact]
+        public void AGildedPassDoublesTheVaultSpace()
+        {
+            Assert.Equal(HardVault.Slots, HardMode.VaultSpaceFor(false));
+            Assert.Equal(2 * HardVault.Slots, HardMode.VaultSpaceFor(true));
+        }
+
         // What drops more often for it: white bags twice, the Necromantic Relic 1.5 times, nothing else
         [Fact]
         public void WhiteBagsAndRelicsDropMoreOften()

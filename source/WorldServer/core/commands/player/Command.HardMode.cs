@@ -40,7 +40,7 @@ namespace WorldServer.core.commands
                     player.SendInfo(place is { } p
                         ? $"You: place {p.Place}, {p.Fame:N0} fame this week."
                         : "You: no fame earned this week yet.");
-                    player.SendInfo($"Vault space: {HardModeRules.SealedCount(player)} of {Shared.resources.HardMode.VaultSpace} sealed (counted in your vault).");
+                    player.SendInfo($"Vault space: {HardModeRules.SealedCount(player)} of {HardModeRules.VaultSpace(player)} sealed (counted in your vault).");
                 }
                 return true;
             }

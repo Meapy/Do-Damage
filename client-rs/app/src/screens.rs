@@ -3012,7 +3012,7 @@ fn hard_rules(ui: &mut Ui, r: [f32; 4], s: f32, best: i32, class: &str) {
         tr("Only the bags it finds or drops"),
         tr("Takes out of the vault only what it put in"),
         tr("What it puts in the vault is sealed until it dies"),
-        tr("One chest of vault space: 8 items"),
+        tr("Vault space for 8 items, 16 with a Gilded pass"),
         tr("Pets do half as much"),
         tr("Death is final, in the Arena and Crucible too"),
     ];

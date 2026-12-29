@@ -1,14 +1,26 @@
-Release 2.7.11: Log Slog and Sword Shield drop less and sell for less, the staff dashboard lists who gave each answer to "how did you find us", and more hooks for the servers' private part. Deploys the world server, the account server and the website, and publishes the client (its version and changelog, and the browser page's loading screen); nobody is disconnected.
+Release 2.7.11: Hard Mode characters get twice the vault with a Gilded Realm Pass, Log Slog and Sword Shield drop less and sell for less, the staff dashboard lists who gave each answer to "how did you find us", and more hooks for the servers' private part. Deploys the world server, the account server and the website, and publishes the client; nobody is disconnected.
 
 ## For players
 
 ### Items
 - **Log Slog and Sword Shield:** the Elder Spider Queen drops each a fifth as often, and the Divine Forge pays 100 fame for one instead of 500.
 
+### Hard Mode
+- **Twice the vault with a Gilded Realm Pass:** each Hard Mode character can keep 16 items in the vault instead of 8 while the pass is Gilded.
+
 ### Game
 - **The browser's loading screen tells the truth:** it said "Downloading" and 68 MB on every visit, though your browser keeps the game and only fetches what changed. Now it says how far it is, and how much it really downloaded, if anything.
 
 ## Details
+
+### Two vault spaces for a Hard Mode character with a Gilded pass
+- 16 items sealed at once instead of 8 (one chest's worth), for each Hard Mode character of an account whose pass is Gilded.
+- When the season ends nothing is taken out: what's over 8 stays its character's, and nothing more goes in until it's under 8.
+- No chest is given with it. The Hard Mode court still has one free chest, and any empty chest can be moved there.
+- The client says so on the class page and in the pass window's Gilded perks, in every language. The perks' cards are a little lower, so that nine fit.
+- Files: `HardMode.cs`, `HardModeRules.cs`, `Command.HardMode.cs`, client `pass.rs` and `screens.rs`.
+- Redis: nothing new.
+- Redeploys: the world server, the client and the website for the wiki. Older clients work, but don't mention the 16.
 
 ### Log Slog and Sword Shield: 10% drops, 100 fame
 - These two were 96% of the fame paid at the Divine Forge since 20 November (1,555,000 of 1,615,751). A player alone got both from every Elder Spider Queen, 1,000 fame a kill.
@@ -39,6 +51,7 @@ Release 2.7.11: Log Slog and Sword Shield drop less and sell for less, the staff
 
 ## Checks
 
+- **Two vault spaces:** all 1,164 server tests and the client's pass. On an isolated stack a bot was refused a 9th item without the pass, put in a 16th with it and was refused a 17th; with the pass gone and 15 kept, it could take one out and put none in. The perks tab (English, Russian) and the class page (English, German) looked at in the client.
 - **Log Slog and Sword Shield:** all 1,163 server tests pass, with the loot table written again. The wiki, built from it, gives 10% on the Elder Spider Den's page and 1 in 5 for a player alone in the loot calculator. Not tried in the game.
 
 - **Who gave each answer:** a new test for the list's order and that admins aren't in it; all 1,163 server tests passed when it was written, on 2.7.10 just before its merge. Clicked through in a browser against an isolated test server with made-up answers: the list, a player's page and back, an answer that doesn't exist, and a phone's width.

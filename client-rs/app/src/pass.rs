@@ -210,6 +210,11 @@ const SAMPLE_PET: &str = "Black Cat (Doomed)";
 /// `/visit` and `/summon` trips into one instance with the Gilded pass (the server's
 /// `VisitRules.GildedTrips`; without it, `Trips`, one).
 const GILDED_TRIPS: i32 = 2;
+/// The items each Hard Mode character may keep in the vault, without and with the Gilded pass (the
+/// server's `HardMode.VaultSpace` and `GildedVaultSpace`).
+const HARD_VAULT: (i32, i32) = (8, 16);
+/// The vault's Hard Mode chest (the server's `HardVault.ChestType`).
+const HARD_CHEST: u16 = 0x0513;
 
 #[derive(Clone, Copy, Debug, PartialEq)]
 enum Hit {
@@ -1399,7 +1404,8 @@ impl Pass {
         };
         ui.label_fit(&sub, body[0], body[1] + 24.0 * s, body[2], font(12.0), false, color::TEXT_MUTED);
 
-        // (icon, title, text): the trips and /back, the Arena, the community goals, the chat title, the track
+        // (icon, title, text): the trips and /back, the Arena, the community goals, the way, the Hard
+        // Mode vault, the chat title, the track
         let trips = tf!("/visit and /summon take you into each dungeon {gilded} times, and /back once into the last one you left.", gilded = GILDED_TRIPS);
         let mut perks: Vec<(u8, &str, String)> = vec![
             (0, tr("Twice the trips"), trips),
@@ -1411,6 +1417,8 @@ impl Pass {
             perks.push((5, tr("Rally a community goal"), tr("Once a week, make everyone's help with a goal count double until it ends, and share its top prize whatever your place.").to_owned()));
         }
         perks.push((6, tr("The way to the boss"), tr("In a dungeon, a trail of arrows leads you the shortest way to its boss.").to_owned()));
+        let vault = tf!("Each Hard Mode character keeps up to {gilded} items in your vault, instead of {plain}.", gilded = HARD_VAULT.1, plain = HARD_VAULT.0);
+        perks.push((7, tr("Twice the Hard Mode vault"), vault));
         // the title can be hidden (a server from 2.6.3 says whether it is)
         let hidden = d.gilded && d.show_title == Some(false);
         let title_text = if hidden {
@@ -1424,15 +1432,15 @@ impl Pass {
         let cols = if body[2] > 640.0 * s { 2 } else { 1 };
         let gap = 10.0 * s;
         let cw = (body[2] - gap * (cols - 1) as f32) / cols as f32;
-        let ch = 74.0 * s;
         let top = body[1] + 52.0 * s;
+        // every row in the room there is, their text closer to the edges when that makes them low
+        let rows = perks.len().div_ceil(cols) as f32;
+        let ch = ((body[1] + body[3] - top - gap * (rows - 1.0)) / rows).min(74.0 * s);
+        let (title_y, text_y) = if ch < 70.0 * s { (6.0 * s, 24.0 * s) } else { (10.0 * s, 32.0 * s) };
         let lit = d.gilded;
         let edge = if lit { GILD } else { color::BORDER };
         for (i, (icon, title, text)) in perks.iter().enumerate() {
             let r = [body[0] + (i % cols) as f32 * (cw + gap), top + (i / cols) as f32 * (ch + gap), cw, ch];
-            if r[1] + r[3] > body[1] + body[3] {
-                break;
-            }
             let (t, b) = if lit { (0x2C2012, 0x17100A) } else { (color::WARM_TOP, color::WARM_BOTTOM) };
             theme::frame(ui.renderer, r, 8.0 * s, s.max(1.0), (edge, 1.0), ((t, 0.92), (b, 0.92)));
             let (ix, iy) = (r[0] + 28.0 * s, r[1] + ch / 2.0);
@@ -1449,6 +1457,7 @@ impl Pass {
                 3 => ui_icon(ui, crate::hud::ui_icon::BANNER, ix, iy, 26.0 * s),
                 5 => ui_icon(ui, crate::hud::ui_icon::QUEST, ix, iy, 26.0 * s),
                 6 => ui_icon(ui, crate::hud::ui_icon::SKULL, ix, iy, 26.0 * s),
+                7 => object_icon(ui, HARD_CHEST, ix, iy, 30.0 * s),
                 _ => ui_icon(ui, crate::hud::ui_icon::CROWN, ix, iy, 26.0 * s),
             }
             // the state, top right: on, or what turns it on; the chat title's a switch to hide or
@@ -1456,21 +1465,21 @@ impl Pass {
             let sw = if lit && *icon == 3 && d.show_title.is_some() {
                 let label = if hidden { tr("Show") } else { tr("Hide") };
                 let bw = ui.measure(label, font(11.0), true) + 24.0 * s;
-                let b = [r[0] + r[2] - bw - 8.0 * s, r[1] + 6.0 * s, bw, 22.0 * s];
+                let b = [r[0] + r[2] - bw - 8.0 * s, r[1] + title_y - 4.0 * s, bw, 22.0 * s];
                 ui.button(b, label, if hidden { Kind::Primary } else { Kind::Secondary }, inside(b, mouse), s);
                 self.hits.push((Hit::Title, b));
                 bw - 4.0 * s
             } else {
                 let (state, sc) = if lit { (tr("Active"), color::GOOD) } else { (tr("Gilded only"), color::TEXT_MUTED) };
                 let sw = ui.measure(state, font(11.0), true);
-                ui.label(state, r[0] + r[2] - sw - 12.0 * s, r[1] + 10.0 * s, font(11.0), true, sc);
+                ui.label(state, r[0] + r[2] - sw - 12.0 * s, r[1] + title_y, font(11.0), true, sc);
                 sw
             };
             let tx = r[0] + 54.0 * s;
-            ui.label_fit(title, tx, r[1] + 10.0 * s, r[2] - (tx - r[0]) - sw - 24.0 * s, font(14.0), true, if lit { GILD_LIGHT } else { color::TEXT });
+            ui.label_fit(title, tx, r[1] + title_y, r[2] - (tx - r[0]) - sw - 24.0 * s, font(14.0), true, if lit { GILD_LIGHT } else { color::TEXT });
             let lines = crate::npc::wrap(ui, text, font(12.0), r[2] - (tx - r[0]) - 12.0 * s);
             for (k, l) in lines.iter().take(2).enumerate() {
-                ui.label(l, tx, r[1] + 32.0 * s + k as f32 * font(12.0) * 1.25, font(12.0), false, color::TEXT_DIM);
+                ui.label(l, tx, r[1] + text_y + k as f32 * font(12.0) * 1.25, font(12.0), false, color::TEXT_DIM);
             }
         }
     }

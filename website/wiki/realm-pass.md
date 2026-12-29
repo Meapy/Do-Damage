@@ -30,8 +30,9 @@ shorter season asks less of you.
   you've already reached.
 
 The Gilded pass also gives perks while it lasts: extra `/visit` trips and `/back`, a second
-Crucible climb a day, a saved life in each Arena game, better community goal loot, a community
-goal to **rally** each week, and `/glass off` to keep you out of the Scrying Glass.
+Crucible climb a day, a saved life in each Arena game, room for 16 items instead of 8 in the vault
+for each [Hard Mode](hard-mode.html#the-hard-mode-chests) character, better community goal loot, a
+community goal to **rally** each week, and `/glass off` to keep you out of the Scrying Glass.
 
 ## The seasons
 

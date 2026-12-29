@@ -47,7 +47,8 @@ Tick a box when it is built and tested.
       Mode characters put in, and an empty one moves in or out (`HardVault.cs`). Locked items say
       which character locked them.
 - [x] One chest of vault space: at most 8 items sealed to a Hard Mode character at once
-  (`HardMode.VaultSpace`, `HardModeRules.SealedCount`); `/hardmode` shows how many.
+  (`HardMode.VaultSpace`, `HardModeRules.SealedCount`), two chests' (16) while the account's Realm
+  Pass is Gilded (since 2.7.11); `/hardmode` shows how many.
 - [x] The weekly top 10: the Hard Mode characters that earn the most base fame in the champions'
   week (`DbHardModeWeek`, `hardmode:week:<week>`) are paid 100, 75, 75, 50, 50, 40, 30, 20, 10, 10
   gold (10th place given 10 too) by the account server's `ChampionsService`, once

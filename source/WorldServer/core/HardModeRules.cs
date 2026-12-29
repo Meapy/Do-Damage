@@ -59,7 +59,11 @@ namespace WorldServer.core
             : item.ObjectId == resurrection.BossResurrection.RelicId ? Shared.resources.HardMode.RelicMultiplier
             : 1;
 
-        public static readonly string VaultFull = $"Hard Mode: this character's vault space is full ({Shared.resources.HardMode.VaultSpace} items).";
+        // The items this character may have sealed at once: twice as many while its pass is Gilded.
+        // Once that season ends, what's over stays its own, and nothing more goes in until there's room.
+        public static int VaultSpace(Player player) => Shared.resources.HardMode.VaultSpaceFor(player.Pass?.IsGilded == true);
+
+        private static string VaultFull(int space) => $"Hard Mode: this character's vault space is full ({space} items).";
 
         // the items sealed to this character in its vault's chests
         public static int SealedCount(Player player)
@@ -243,10 +247,10 @@ namespace WorldServer.core
                 sealInto = true;
             else if (ownFrom && itemTo != null)
                 sealInto = true;
-            // one chest's worth of the vault: HardMode.VaultSpace items sealed at once (changing one
-            // of its own for another takes no more room)
-            if (sealInto && (itemFrom == null || itemTo == null) && SealedCount(player) >= Shared.resources.HardMode.VaultSpace)
-                return VaultFull;
+            // so many items sealed at once (changing one of its own for another takes no more room)
+            var space = VaultSpace(player);
+            if (sealInto && (itemFrom == null || itemTo == null) && SealedCount(player) >= space)
+                return VaultFull(space);
             return null;
         }
 
