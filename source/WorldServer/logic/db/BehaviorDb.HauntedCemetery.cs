@@ -1,4 +1,6 @@
 ﻿using Shared.resources;
+using System;
+using System.Collections.Generic;
 using WorldServer.logic.behaviors;
 using WorldServer.logic.loot;
 using WorldServer.logic.transitions;
@@ -10,6 +12,65 @@ namespace WorldServer.logic
     {
         private _ HauntedCemetery = () => HauntedCemeteryBehaviours(Behav(), false);
         private _ ElderCemetery = () => HauntedCemeteryBehaviours(Behav(), true);
+
+        // An area's controller: it waits for a player and their "ready", then sends five waves, blinking
+        // for three seconds before each but the first, and opens the next area once the last is dead.
+        // `stage` is the gate spawners' first; a wave has begun when its first monster is there.
+        private static State CemeteryArea(Func<string, string> n, string portal, int stage, int helloMs, string hello, string[] wave, string[] last)
+        {
+            const int blink = 150;
+            PlayerTextTransition Ready() => new("7", "ready");
+            State Blink(string name, int look, string next) => new(name, new SetAltTexture(look), new TimedTransition(blink, next));
+
+            List<IStateChildren> area =
+            [
+                new ConditionEffectBehavior(ConditionEffectIndex.Invincible, perm: true),
+                new TransformOnDeath(n(portal)),
+                new State("Start", new PlayerWithinTransition(4, "2")),
+                new State("2", new SetAltTexture(2), new TimedTransition(100, "3")),
+                new State("3", new SetAltTexture(1), new Taunt(true, hello), new TimedTransition(helloMs, "4")),
+                new State("4",
+                    new Taunt(true, "Say,'READY' when you are ready to face your opponeants.", "Prepare yourself...Say, 'READY' when you wish the battle to begin!"),
+                    new TimedTransition(0, "5")
+                    ),
+            ];
+            string[] waiting = ["5", "6", "6_1", "6_2", "6_3", "6_4"];
+            for (var i = 0; i < 5; i++)
+                area.Add(new State(waiting[i], Ready(), new SetAltTexture(3 + i % 2), new TimedTransition(blink, waiting[i + 1])));
+            area.Add(new State("6_4", new SetAltTexture(1), Ready()));
+
+            for (var i = 0; i < 5; i++)
+            {
+                // wave 1 is states 7 and Check 1, the breath before wave 2 is 8 to 26, and so on
+                var at = 7 + i * 20;
+                var foes = Array.ConvertAll(i < 4 ? wave : last, id => n(id));
+                area.Add(new State($"{at}",
+                    new SetAltTexture(0),
+                    new OrderOnce(100, n("Arena South Gate Spawner"), $"Stage {stage + i}"),
+                    new OrderOnce(100, n("Arena West Gate Spawner"), $"Stage {stage + i}"),
+                    new OrderOnce(100, n("Arena East Gate Spawner"), $"Stage {stage + i}"),
+                    new OrderOnce(100, n("Arena North Gate Spawner"), $"Stage {stage + i}"),
+                    new EntityExistsTransition(foes[0], 999, $"Check {i + 1}")
+                    ));
+                area.Add(new State($"Check {i + 1}", new EntitiesNotExistsTransition(100, $"{at + 1}", foes)));
+                if (i == 4)
+                {
+                    area.Add(new State($"{at + 1}", new Suicide()));
+                    break;
+                }
+                area.Add(new State($"{at + 1}", new SetAltTexture(2), new TimedTransition(0, $"{at + 2}")));
+                area.Add(new State($"{at + 2}", new SetAltTexture(1), new TimedTransition(500, $"{at + 3}")));
+                area.Add(new State($"{at + 3}",
+                    new Taunt(true, "The next wave will appear in 3 seconds. Prepare yourself!", "l hope you're prepared because the next wave is in 3 seconds.", "The next onslaught will begin in 3 seconds!", "You have 3 seconds until your next challenge!", "3 seconds until the next attack!"),
+                    new TimedTransition(0, $"{at + 4}")
+                    ));
+                for (var s = at + 4; s < at + 18; s++)
+                    area.Add(Blink($"{s}", 3 + (s - at) % 2, $"{s + 1}"));
+                area.Add(new State($"{at + 18}", new SetAltTexture(1), new TimedTransition(100, $"{at + 19}")));
+                area.Add(new State($"{at + 19}", new SetAltTexture(2), new TimedTransition(100, $"{at + 20}")));
+            }
+            return new State([.. area]);
+        }
 
         private static Ctor HauntedCemeteryBehaviours(Ctor db, bool elder)
         {
@@ -109,422 +170,9 @@ namespace WorldServer.logic
                     )
                 )
             )
-            .Init(E("Area 1 Controller"),
-                new State(
-                    new ConditionEffectBehavior(ConditionEffectIndex.Invincible, perm: true),
-                    new TransformOnDeath(N("Haunted Cemetery Gates Portal")),
-                    new State("Start",
-                        new PlayerWithinTransition(4, "1")
-                    ),
-                    new State("1",
-                        new TimedTransition(0, "2")
-                    ),
-                    new State("2",
-                        new SetAltTexture(2),
-                        new TimedTransition(100, "3")
-                    ),
-                    new State("3",
-                        new SetAltTexture(1),
-                        new Taunt(true, "Welcome to my domain. l challenge you, warrior, to defeat my undead hordes and claim your prize...."),
-                        new TimedTransition(2000, "4")
-                    ),
-                    new State("4",
-                        new Taunt(true, "Say,'READY' when you are ready to face your opponeants.", "Prepare yourself...Say, 'READY' when you wish the battle to begin!"),
-                        new TimedTransition(0, "5")
-                    ),
-                    new State("5",
-                        new PlayerTextTransition("7", "ready"),
-                        new SetAltTexture(3),
-                        new TimedTransition(150, "6")
-                    ),
-                    new State("6",
-                        new PlayerTextTransition("7", "ready"),
-                        new SetAltTexture(4),
-                        new TimedTransition(150, "6_1")
-                    ),
-                    new State("6_1",
-                        new PlayerTextTransition("7", "ready"),
-                        new SetAltTexture(3),
-                        new TimedTransition(150, "6_2")
-                    ),
-                    new State("6_2",
-                        new PlayerTextTransition("7", "ready"),
-                        new SetAltTexture(4),
-                        new TimedTransition(150, "6_3")
-                    ),
-                    new State("6_3",
-                        new SetAltTexture(3),
-                        new PlayerTextTransition("7", "ready"),
-                        new TimedTransition(150, "6_4")
-                    ),
-                    new State("6_4",
-                        new SetAltTexture(1),
-                        new PlayerTextTransition("7", "ready")
-                    ),
-                    new State("7",
-                        new SetAltTexture(0),
-                        new OrderOnce(100, N("Arena South Gate Spawner"), "Stage 1"),
-                        new OrderOnce(100, N("Arena West Gate Spawner"), "Stage 1"),
-                        new OrderOnce(100, N("Arena East Gate Spawner"), "Stage 1"),
-                        new OrderOnce(100, N("Arena North Gate Spawner"), "Stage 1"),
-                        new EntityExistsTransition(N("Arena Skeleton"), 999, "Check 1")
-                    ),
-                    new State("Check 1",
-                        new EntitiesNotExistsTransition(100, "8", N("Arena Skeleton"), N("Troll 1"), N("Troll 2"))
-                    ),
-                    new State("8",
-                        new SetAltTexture(2),
-                        new TimedTransition(0, "9")
-                    ),
-                    new State("9",
-                        new SetAltTexture(1),
-                        new TimedTransition(500, "10")
-                    ),
-                    new State("10",
-                        new Taunt(true, "The next wave will appear in 3 seconds. Prepare yourself!", "l hope you're prepared because the next wave is in 3 seconds.", "The next onslaught will begin in 3 seconds!", "You have 3 seconds until your next challenge!", "3 seconds until the next attack!"),
-                        new TimedTransition(0, "11")
-                    ),
-                    new State("11",
-                        new SetAltTexture(3),
-                        new TimedTransition(150, "12")
-                    ),
-                    new State("12",
-                        new SetAltTexture(4),
-                        new TimedTransition(150, "13")
-                    ),
-                    new State("13",
-                        new SetAltTexture(3),
-                        new TimedTransition(150, "14")
-                    ),
-                    new State("14",
-                        new SetAltTexture(4),
-                        new TimedTransition(150, "15")
-                    ),
-                    new State("15",
-                        new SetAltTexture(3),
-                        new TimedTransition(150, "16")
-                    ),
-                    new State("16",
-                        new SetAltTexture(4),
-                        new TimedTransition(150, "17")
-                    ),
-                    new State("17",
-                        new SetAltTexture(3),
-                        new TimedTransition(150, "18")
-                    ),
-                    new State("18",
-                        new SetAltTexture(4),
-                        new TimedTransition(150, "19")
-                    ),
-                    new State("19",
-                        new SetAltTexture(3),
-                        new TimedTransition(150, "20")
-                    ),
-                    new State("20",
-                        new SetAltTexture(4),
-                        new TimedTransition(150, "21")
-                    ),
-                    new State("21",
-                        new SetAltTexture(3),
-                        new TimedTransition(150, "22")
-                    ),
-                    new State("22",
-                        new SetAltTexture(4),
-                        new TimedTransition(150, "23")
-                    ),
-                    new State("23",
-                        new SetAltTexture(3),
-                        new TimedTransition(150, "24")
-                    ),
-                    new State("24",
-                        new SetAltTexture(4),
-                        new TimedTransition(150, "25")
-                    ),
-                    new State("25",
-                        new SetAltTexture(1),
-                        new TimedTransition(150, "26")
-                    ),
-                    new State("26",
-                        new SetAltTexture(2),
-                        new TimedTransition(100, "27")
-                    ),
-                    new State("27",
-                        new SetAltTexture(0),
-                        new OrderOnce(100, N("Arena South Gate Spawner"), "Stage 2"),
-                        new OrderOnce(100, N("Arena West Gate Spawner"), "Stage 2"),
-                        new OrderOnce(100, N("Arena East Gate Spawner"), "Stage 2"),
-                        new OrderOnce(100, N("Arena North Gate Spawner"), "Stage 2"),
-                        new EntityExistsTransition(N("Arena Skeleton"), 999, "Check 2")
-                        ),
-                    new State("Check 2",
-                        new EntitiesNotExistsTransition(100, "28", N("Arena Skeleton"), N("Troll 1"), N("Troll 2"))
-                        ),
-                    new State("28",
-                        new SetAltTexture(2),
-                        new TimedTransition(0, "29")
-                        ),
-                    new State("29",
-                        new SetAltTexture(1),
-                        new TimedTransition(150, "30")
-                        ),
-                    new State("30",
-                        new Taunt(true, "The next wave will appear in 3 seconds. Prepare yourself!", "l hope you're prepared because the next wave is in 3 seconds.", "The next onslaught will begin in 3 seconds!", "You have 3 seconds until your next challenge!", "3 seconds until the next attack!"),
-                        new TimedTransition(0, "31")
-                        ),
-                    new State("31",
-                        new SetAltTexture(3),
-                        new TimedTransition(150, "32")
-                        ),
-                    new State("32",
-                        new SetAltTexture(4),
-                        new TimedTransition(150, "33")
-                        ),
-                    new State("33",
-                        new SetAltTexture(3),
-                        new TimedTransition(150, "34")
-                        ),
-                    new State("34",
-                        new SetAltTexture(4),
-                        new TimedTransition(150, "35")
-                        ),
-                    new State("35",
-                        new SetAltTexture(3),
-                        new TimedTransition(150, "36")
-                        ),
-                    new State("36",
-                        new SetAltTexture(4),
-                        new TimedTransition(150, "37")
-                        ),
-                    new State("37",
-                        new SetAltTexture(3),
-                        new TimedTransition(150, "38")
-                        ),
-                    new State("38",
-                        new SetAltTexture(4),
-                        new TimedTransition(150, "39")
-                        ),
-                    new State("39",
-                        new SetAltTexture(3),
-                        new TimedTransition(150, "40")
-                        ),
-                    new State("40",
-                        new SetAltTexture(4),
-                        new TimedTransition(150, "41")
-                        ),
-                    new State("41",
-                        new SetAltTexture(3),
-                        new TimedTransition(150, "42")
-                        ),
-                    new State("42",
-                        new SetAltTexture(4),
-                        new TimedTransition(150, "43")
-                        ),
-                    new State("43",
-                        new SetAltTexture(3),
-                        new TimedTransition(150, "44")
-                        ),
-                    new State("44",
-                        new SetAltTexture(4),
-                        new TimedTransition(150, "45")
-                        ),
-                    new State("45",
-                        new SetAltTexture(1),
-                        new TimedTransition(100, "46")
-                        ),
-                    new State("46",
-                        new SetAltTexture(2),
-                        new TimedTransition(100, "47")
-                        ),
-                    new State("47",
-                        new SetAltTexture(0),
-                        new OrderOnce(100, N("Arena South Gate Spawner"), "Stage 3"),
-                        new OrderOnce(100, N("Arena West Gate Spawner"), "Stage 3"),
-                        new OrderOnce(100, N("Arena East Gate Spawner"), "Stage 3"),
-                        new OrderOnce(100, N("Arena North Gate Spawner"), "Stage 3"),
-                        new EntityExistsTransition(N("Arena Skeleton"), 999, "Check 3")
-                        ),
-                    new State("Check 3",
-                        new EntitiesNotExistsTransition(100, "48", N("Arena Skeleton"), N("Troll 1"), N("Troll 2"))
-                        ),
-                    new State("48",
-                        new SetAltTexture(2),
-                        new TimedTransition(0, "49")
-                        ),
-                    new State("49",
-                        new SetAltTexture(1),
-                        new TimedTransition(500, "50")
-                        ),
-                    new State("50",
-                        new Taunt(true, "The next wave will appear in 3 seconds. Prepare yourself!", "l hope you're prepared because the next wave is in 3 seconds.", "The next onslaught will begin in 3 seconds!", "You have 3 seconds until your next challenge!", "3 seconds until the next attack!"),
-                        new TimedTransition(0, "51")
-                        ),
-                    new State("51",
-                        new SetAltTexture(3),
-                        new TimedTransition(150, "52")
-                        ),
-                    new State("52",
-                        new SetAltTexture(4),
-                        new TimedTransition(150, "53")
-                        ),
-                    new State("53",
-                        new SetAltTexture(3),
-                        new TimedTransition(150, "54")
-                        ),
-                    new State("54",
-                        new SetAltTexture(4),
-                        new TimedTransition(150, "55")
-                        ),
-                    new State("55",
-                        new SetAltTexture(3),
-                        new TimedTransition(150, "56")
-                        ),
-                    new State("56",
-                        new SetAltTexture(4),
-                        new TimedTransition(150, "57")
-                        ),
-                    new State("57",
-                        new SetAltTexture(3),
-                        new TimedTransition(150, "58")
-                        ),
-                    new State("58",
-                        new SetAltTexture(4),
-                        new TimedTransition(150, "59")
-                        ),
-                    new State("59",
-                        new SetAltTexture(3),
-                        new TimedTransition(150, "60")
-                        ),
-                    new State("60",
-                        new SetAltTexture(4),
-                        new TimedTransition(150, "61")
-                        ),
-                    new State("61",
-                        new SetAltTexture(3),
-                        new TimedTransition(150, "62")
-                        ),
-                    new State("62",
-                        new SetAltTexture(4),
-                        new TimedTransition(150, "63")
-                        ),
-                    new State("63",
-                        new SetAltTexture(3),
-                        new TimedTransition(150, "64")
-                        ),
-                    new State("64",
-                        new SetAltTexture(4),
-                        new TimedTransition(150, "65")
-                        ),
-                    new State("65",
-                        new SetAltTexture(1),
-                        new TimedTransition(150, "66")
-                        ),
-                    new State("66",
-                        new SetAltTexture(2),
-                        new TimedTransition(150, "67")
-                        ),
-                    new State("67",
-                        new SetAltTexture(0),
-                        new OrderOnce(100, N("Arena South Gate Spawner"), "Stage 4"),
-                        new OrderOnce(100, N("Arena West Gate Spawner"), "Stage 4"),
-                        new OrderOnce(100, N("Arena East Gate Spawner"), "Stage 4"),
-                        new OrderOnce(100, N("Arena North Gate Spawner"), "Stage 4"),
-                        new EntityExistsTransition(N("Arena Skeleton"), 999, "Check 4")
-                        ),
-                    new State("Check 4",
-                        new EntitiesNotExistsTransition(100, "68", N("Arena Skeleton"), N("Troll 1"), N("Troll 2"))
-                        ),
-                    new State("68",
-                        new SetAltTexture(2),
-                        new TimedTransition(0, "69")
-                        ),
-                    new State("69",
-                        new SetAltTexture(1),
-                        new TimedTransition(500, "70")
-                        ),
-                    new State("70",
-                        new Taunt(true, "The next wave will appear in 3 seconds. Prepare yourself!", "l hope you're prepared because the next wave is in 3 seconds.", "The next onslaught will begin in 3 seconds!", "You have 3 seconds until your next challenge!", "3 seconds until the next attack!"),
-                        new TimedTransition(0, "71")
-                        ),
-                    new State("71",
-                        new SetAltTexture(3),
-                        new TimedTransition(150, "72")
-                        ),
-                    new State("72",
-                        new SetAltTexture(4),
-                        new TimedTransition(150, "73")
-                        ),
-                    new State("73",
-                        new SetAltTexture(3),
-                        new TimedTransition(150, "74")
-                        ),
-                    new State("74",
-                        new SetAltTexture(4),
-                        new TimedTransition(150, "75")
-                        ),
-                    new State("75",
-                        new SetAltTexture(3),
-                        new TimedTransition(150, "76")
-                        ),
-                    new State("76",
-                        new SetAltTexture(4),
-                        new TimedTransition(150, "77")
-                        ),
-                    new State("77",
-                        new SetAltTexture(3),
-                        new TimedTransition(150, "78")
-                        ),
-                    new State("78",
-                        new SetAltTexture(4),
-                        new TimedTransition(150, "79")
-                        ),
-                    new State("79",
-                        new SetAltTexture(3),
-                        new TimedTransition(150, "80")
-                        ),
-                    new State("80",
-                        new SetAltTexture(4),
-                        new TimedTransition(150, "81")
-                        ),
-                    new State("81",
-                        new SetAltTexture(3),
-                        new TimedTransition(150, "82")
-                        ),
-                    new State("82",
-                        new SetAltTexture(4),
-                        new TimedTransition(150, "83")
-                        ),
-                    new State("83",
-                        new SetAltTexture(3),
-                        new TimedTransition(150, "84")
-                        ),
-                    new State("84",
-                        new SetAltTexture(4),
-                        new TimedTransition(150, "85")
-                        ),
-                    new State("85",
-                        new SetAltTexture(1),
-                        new TimedTransition(150, "86")
-                        ),
-                    new State("86",
-                        new SetAltTexture(2),
-                        new TimedTransition(150, "87")
-                        ),
-                    new State("87",
-                        new SetAltTexture(0),
-                        new OrderOnce(100, N("Arena South Gate Spawner"), "Stage 5"),
-                        new OrderOnce(100, N("Arena West Gate Spawner"), "Stage 5"),
-                        new OrderOnce(100, N("Arena East Gate Spawner"), "Stage 5"),
-                        new OrderOnce(100, N("Arena North Gate Spawner"), "Stage 5"),
-                        new EntityExistsTransition(N("Troll 3"), 999, "Check 5")
-                        ),
-                    new State("Check 5",
-                        new EntityNotExistsTransition(N("Troll 3"), 100, "88")
-                        ),
-                    new State("88",
-                        new Suicide()
-                        )
-                    )
-                )
+            .Init(E("Area 1 Controller"), CemeteryArea(N, "Haunted Cemetery Gates Portal", 1, 2000,
+                "Welcome to my domain. l challenge you, warrior, to defeat my undead hordes and claim your prize....",
+                wave: ["Arena Skeleton", "Troll 1", "Troll 2"], last: ["Troll 3"]))
         .Init(E("Arena South Gate Spawner"),
             new State(
                 new ConditionEffectBehavior(ConditionEffectIndex.Invincible),
