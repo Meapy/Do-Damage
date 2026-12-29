@@ -38,7 +38,7 @@ class Calculator:
             self.tables = json.load(f)
         self.gear = {it["id"]: it for it in wiki.equip.items}
         self.item_slug, self.monster_slug = {}, {}
-        self._monsters = self._data = None
+        self._monsters = self._data = self._places = None
 
     # --- what's in it ---------------------------------------------------------------------------
     @staticmethod
@@ -75,6 +75,11 @@ class Calculator:
     def places(self):
         """{monster: (where it's found, its page or None)}: its dungeon, else its part of the realm, else
         the Arena. A monster that's nowhere isn't in it."""
+        if self._places is None:
+            self._places = self._find_places()
+        return self._places
+
+    def _find_places(self):
         w, d = self.w, self.w.d
         out = {}
 

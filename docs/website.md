@@ -31,6 +31,9 @@ and installs it. To look at it here, `.claude/launch.json` has `site`, which ser
   pets, `wiki_quests.py`, `wiki_pass.py`, `wiki_dps.py` and `wiki_loot.py` theirs, and `wiki_site.py`
   lays the pages out. Item and monster sprites are crops of the client's sheets, found through
   `assets/manifest.json`.
+- **Where pets drop** (`tools/wiki_pets.py`, on the dungeon pages and the Pets page) leaves out monsters that leave
+  no loot: a `Spawn`'s own after the first ones, `KeepMinions` and `KeepChildren`. A dungeon whose code brings in a
+  monster with a pet goes in its `CODE_PLACES`.
 - **Fights and ways through** come from the behaviours (`tools/wiki_behave.py`): it parses each
   monster's `.Init` block, groups its states into phases and words what each does. So:
   - a boss whose fight is in its own C# class (`RuthvenFight`, the Duat's keepers) reads as nothing:

@@ -25,6 +25,7 @@ details). Add to a group's line when a change adds to it, rather than adding ano
 
 ### Pets
 - **The Lil' Oryxes redrawn:** all six look like the Oryx they come from again. The Celestial, Infernal and Ascended ones are small copies of the new Oryx 3, 4 and 5; Lil' Oryx, the Wine Cellar one and Christmas Oryx are drawn as finely, and the Wine Cellar one moves now. Their generators have finer icons, and Christmas Oryx has his own. What they do hasn't changed.
+- **Pet drop rates on the wiki:** each dungeon's page lists the pets that drop in it, from which monster and how often, and the Pets page says it for every pet, in the realm and the Crucible too.
 
 ### Key & Pet Storage
 - **Storage upgrades cost twice the fame again:** 2,000 instead of 1,000, for the Potion Storage and for each half of the Key & Pet Storage. The Key & Pet Storage's price in gold is still 100.

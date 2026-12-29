@@ -372,6 +372,9 @@ a.loot:hover { border-color: var(--edge); color: var(--text); }
 .pet > span:not(.pet-tip) { display: grid; min-width: 0; line-height: 1.3; }
 .pet > span > b { font-size: .88rem; font-weight: 600; }
 .pet > span > small { font-size: .76rem; color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pet > span > small.pet-src { white-space: normal; }
+.pet-src b { color: var(--gold); font-weight: 600; font-variant-numeric: tabular-nums; }
+.pet:target { outline: 1px solid var(--ember); }
 .dw-prose h3 { margin: 28px 0 10px; font-size: 1rem; }
 
 /* --- fights: what a monster does, phase by phase, and the way through a dungeon ----------- */

@@ -17,6 +17,7 @@
   (wiki_gear.Gear).
 - The DPS calculator (dps-calculator.md): its form, tables and dps-data.js are tools/wiki_dps.py's.
 - The loot calculator (loot-calculator.md): its form, tables and loot-data.js are tools/wiki_loot.py's.
+- Where pets drop and how often, on the dungeon pages and the Pets page: tools/wiki_pets.py.
 - Sprites are cut from the client's sheets (assets) by CSS: the sheets are copied to
   wiki/sheets/ and wiki/sprites.css names them; each sprite is drawn at a whole multiple of its
   pixels, so it stays sharp.
@@ -38,6 +39,7 @@ import build_wiki as bw  # noqa: E402
 import wiki_data as wd  # noqa: E402
 import wiki_dps  # noqa: E402
 import wiki_loot  # noqa: E402
+import wiki_pets  # noqa: E402
 import wiki_gear  # noqa: E402
 import wiki_behave as wb  # noqa: E402
 
@@ -232,6 +234,7 @@ class Wiki:
         self.index = []
         self.dps = wiki_dps.Calculator(self)
         self.loot = wiki_loot.Calculator(self)
+        self.pets = wiki_pets.Pets(self)
 
     # --- monsters -----------------------------------------------------------------------------
     def mon(self, m):
@@ -735,6 +738,13 @@ class Wiki:
         raised = self.raised_loot(x, up)
         if raised:
             parts.append(raised)
+        pets = self.pets.of_dungeon(x["id"])
+        if pets:
+            parts.append('<h2 id="pets">Pets <span class="count">%d</span></h2><p class="muted">The <a href="%spets.html">pets</a> '
+                         'that drop here, and how often: for each player who did enough damage, before boosts.</p>'
+                         '<div class="pets">%s</div>' % (len(pets), up, "".join(
+                             '<div class="pet">%s<span><b><a href="%spets.html#%s">%s</a></b>%s</span></div>' % (
+                                 self.pet_sprite(p), up, self.pet_anchor(p), esc(p["name"]), self.pets.lines(rows)) for p, rows in pets)))
         # the regular and Elder versions
         twin = ("Elder " + x["id"]) if ("Elder " + x["id"]) in by_id else x["id"][len("Elder "):] if x["id"].startswith("Elder ") else None
         if twin and twin in by_id:
@@ -1087,6 +1097,13 @@ class Wiki:
                          '<span>%s</span></span></a>' % (page, self.sp.html(pic, 56, name), esc(name), esc(what)))
         return '<div class="places">%s</div>' % "".join(cards)
 
+    def pet_sprite(self, p):
+        return self.sp.html(self.d.texture(p["pet"]) or self.d.texture(p["item"]), 40, p["name"])
+
+    @staticmethod
+    def pet_anchor(p):
+        return "pet-" + slugify(p["item"].replace(" Generator", ""))
+
     def pet_tip(self, p):
         """A pet's numbers, shown when the pointer is on its card: its damage from level 1 to its last,
         its healing and what else it does, worked out as the game does (wiki_gear's pet math)."""
@@ -1122,25 +1139,28 @@ class Wiki:
             '<span class="pt-row"><span class="pt-k">%s</span><span class="pt-v">%s</span></span>' % (k, v) for k, v in rows))
 
     def gen_pet_gallery(self, used):
-        """Every pet, by size: its sprite, its name and where its generator comes from."""
-        d, parts = self.d, ['<div class="find"><input type="search" placeholder="Find a pet, or where it drops" '
-                            'data-filter=".pet" aria-label="Find a pet"></div>']
-        pets = [p for p in d.pets() if p["size"] and p["pet"] in d.objects]
+        """Every pet, by size: its sprite, its name, and where its generator comes from and how often."""
+        parts = ['<div class="find"><input type="search" placeholder="Find a pet, or where it drops" '
+                 'data-filter=".pet" aria-label="Find a pet"></div>']
+        pets = list(self.pets.pets.values())
         for size in ("Huge", "Large", "Medium", "Small", "Tiny"):
             group = sorted([p for p in pets if p["size"] == size], key=lambda p: p["name"].lower())
             if not group:
                 continue
             cards = []
             for p in group:
-                drops = bw.unique([(m, c) for m, c in self.gen.idx.get(p["item"], []) if c and not bw.HIDDEN_MONSTER.search(m)], d)
-                where = "Drops from " + bw.who(d, drops[0][0]) if drops else (
-                    "Nexus Bazaar, %d fame" % self.gen.bazaar[p["item"]][0] if p["item"] in self.gen.bazaar
-                    else self.gen.realm_pass.pet_source(p["item"]) or "")
-                if not where:
+                rows = self.pets.sources(p["item"])
+                if rows:
+                    where = self.pets.lines(rows)
+                    words = " ".join(" ".join(names) + " " + place for _, names, place, _ in rows)
+                else:
+                    words = self.pets.otherwise(p["item"])
+                    where = '<small class="pet-src">%s</small>' % words
+                    words = re.sub(r"<[^>]+>|&middot;", "", words)
+                if not words:
                     continue  # nothing gives it now
-                cards.append('<div class="pet" tabindex="0" data-search="%s">%s<span><b>%s</b><small>%s</small></span>%s</div>' % (
-                    esc((p["name"] + " " + where).lower()), self.sp.html(d.texture(p["pet"]) or d.texture(p["item"]), 40, p["name"]),
-                    esc(p["name"]), esc(where), self.pet_tip(p)))
+                cards.append('<div class="pet" id="%s" tabindex="0" data-search="%s">%s<span><b>%s</b>%s</span>%s</div>' % (
+                    self.pet_anchor(p), esc((p["name"] + " " + words).lower()), self.pet_sprite(p), esc(p["name"]), where, self.pet_tip(p)))
             ident = slugify(size + " pets")
             used.add(ident)
             parts.append('<section><h3 id="%s">%s <span class="count">%d</span></h3><div class="pets">%s</div></section>' % (
