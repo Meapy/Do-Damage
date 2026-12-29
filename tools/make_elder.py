@@ -302,9 +302,10 @@ def defined_ids(name):
 
 
 def sheet_sizes():
-    """{sprite sheet: sprite width} from the asset list."""
+    """{sprite sheet: sprite width} of the prod sheets, the ones shade() makes Elder copies from."""
     with open(os.path.join(CLIENT, "manifest.json"), encoding="utf-8") as f:
-        return {s["name"]: s["w"] for s in json.load(f)["image_sets"]}
+        return {s["name"]: s["w"] for s in json.load(f)["image_sets"]
+                if s["file"] == "prod/images/%s.png" % s["name"]}
 
 
 # ------------------------------------------------------------------------------------------------
