@@ -111,7 +111,12 @@ class Parser:
             if self.peek()[0] == "id" and self.peek(1)[1] == ":" and self.peek(1)[0] == "op":
                 name = self.take()[1]
                 self.take()
-            out.append((name, self.expr()))
+            if self.peek()[1] == "." and self.peek(1)[1] == ".":  # [a, .. more, b]
+                self.take(); self.take()
+                more = self.expr()
+                out += [(None, x) for x in more[1]] if isinstance(more, tuple) and more[0] == "list" else [(None, more)]
+            else:
+                out.append((name, self.expr()))
             if self.accept(","):
                 if self.accept(close):  # a trailing comma
                     return out
@@ -344,6 +349,8 @@ class Parser:
                     bound[pname] = Parser(default, self.elder, dict(self.consts), self.depth + 1, file).expr()
             sub = Parser(body, self.elder, bound, self.depth + 1, file)
             got = (sub.run_block() if body.lstrip().startswith("{") else sub.expr()) if body else None
+            if isinstance(got, New) and not got.name:
+                got.name = ret  # `=> new(...)`: the type is the one the helper returns
             if isinstance(got, New) or (isinstance(got, tuple) and got[1]):
                 return got
             # a helper this reader can't follow (it builds its list in a loop): what it was given

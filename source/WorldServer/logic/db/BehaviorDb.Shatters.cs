@@ -1,5 +1,8 @@
 ﻿#region
 
+using System;
+using System.Collections.Generic;
+using System.Linq;
 using Shared.resources;
 using WorldServer.logic.loot;
 using WorldServer.logic.behaviors;
@@ -19,6 +22,73 @@ namespace WorldServer.logic
     {
         private _ Shatters = () => ShattersBehaviours(Behav(), false);
         private _ ElderShatters = () => ShattersBehaviours(Behav(), true);
+
+        // An obelisk guarding the bridge: it shoots when the obelisk controller says, and can only be hurt
+        // in its Pause, which comes once the one `before` it is dead (the first's when it's ordered).
+        private static State BridgeObelisk(Func<string, string> n, string before) => new(
+            [
+                new State("Idle",
+                    new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable),
+                    new EntityNotExistsTransition(n("shtrs Bridge Closer4"), 100, "TALK")
+                    ),
+                new State("TALK",
+                    new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable),
+                    new Taunt("DO NOT WAKE THE BRIDGE GUARDIAN!"),
+                    new TimedTransition(2000, "AFK")
+                    ),
+                new State("AFK",
+                    new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable),
+                    new Flash(0x0000FF0C, 0.5, 4),
+                    new TimedTransition(2500, "activatetimer")
+                    ),
+                new State("activatetimer",
+                    new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable),
+                    new OrderOnce(60, n("shtrs obelisk timer"), "timer1"),
+                    new TimedTransition(1, "stopsettingoffmytimer")
+                    ),
+                new State("stopsettingoffmytimer",
+                    new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable)
+                    ),
+                new State("Shoot", [new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable), .. ObeliskShots()]),
+                .. before == null ? Array.Empty<State>() :
+                    [new State("guardiancheck", new EntitiesNotExistsTransition(30, "Pause", n(before)))],
+                new State("Pause",
+                    new RemoveConditionalEffect(ConditionEffectIndex.Invulnerable),
+                    new Spawn(n("shtrs Stone Knight"), maxChildren: 1, initialSpawn: 1, coolDown: 99999),
+                    new Spawn(n("shtrs Stone Mage"), maxChildren: 1, initialSpawn: 1, coolDown: 99999)
+                    )
+            ]);
+
+        // the yellow ones, which take turns by themselves
+        private static State YellowObelisk(Func<string, string> n) => new(
+            new State("Idle",
+                new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable),
+                new ConditionEffectBehavior(ConditionEffectIndex.Armored),
+                new EntityNotExistsTransition(n("shtrs Bridge Closer4"), 100, "JustKillMe")
+                ),
+            new State("JustKillMe",
+                new ConditionEffectBehavior(ConditionEffectIndex.Armored),
+                new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable),
+                new TimedTransition(2000, "AFK")
+                ),
+            new State("AFK",
+                new ConditionEffectBehavior(ConditionEffectIndex.Armored),
+                new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable),
+                new Flash(0x0000FF0C, 0.5, 4),
+                new TimedTransition(2500, "Shoot")
+                ),
+            new State("Shoot",
+                [new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable), .. ObeliskShots(), new TimedTransition(10000, "Pause")]),
+            new State("Pause",
+                new ConditionEffectBehavior(ConditionEffectIndex.Armored),
+                new Spawn(n("shtrs Stone Paladin"), maxChildren: 1, initialSpawn: 1, coolDown: 99999),
+                new TimedTransition(7000, "Shoot")
+                )
+            );
+
+        // four shots, crosswise, every fifth of a second for ten seconds
+        private static IEnumerable<Shoot> ObeliskShots() => Enumerable.Range(0, 51).Select(i =>
+            new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: i * 200));
 
         // The Shatters and the Elder Shatters (BehaviorDb.Elder.cs), which the Forgotten King's
         // loot leads to half the time. The Elder version uses the Elder monsters, tiles and gates,
@@ -779,515 +849,12 @@ namespace WorldServer.logic
             )
         #endregion birds
         #region BridgeStatues
-        .Init(E("shtrs Bridge Obelisk A"),
-            new State(
-                new State("Idle",
-                    new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable),
-                    new EntityNotExistsTransition(N("shtrs Bridge Closer4"), 100, "TALK")
-                    ),
-                new State("TALK",
-                    new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable),
-                    new Taunt("DO NOT WAKE THE BRIDGE GUARDIAN!"),
-                    new TimedTransition(2000, "AFK")
-                    ),
-                new State("AFK",
-                    new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable),
-                    new Flash(0x0000FF0C, 0.5, 4),
-                    new TimedTransition(2500, "activatetimer")
-                    ),
-                new State("activatetimer",
-                    new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable),
-                    new OrderOnce(60, N("shtrs obelisk timer"), "timer1"),
-                    new TimedTransition(1, "stopsettingoffmytimer")
-                    ),
-                new State("stopsettingoffmytimer",
-                    new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable)
-                    ),
-                new State("Shoot",
-                    new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 200),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 400),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 600),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 800),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 1000),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 1200),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 1400),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 1600),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 1800),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 2000),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 2200),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 2400),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 2600),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 2800),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 3000),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 3200),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 3400),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 3600),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 3800),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 4000),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 4200),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 4400),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 4600),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 4800),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 5000),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 5200),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 5400),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 5600),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 5800),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 6000),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 6200),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 6400),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 6600),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 6800),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 7000),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 7200),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 7400),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 7600),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 7800),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 8000),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 8200),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 8400),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 8600),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 8800),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 9000),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 9200),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 9400),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 9600),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 9800),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 10000)
-                    ),
-                new State("Pause",
-                    new RemoveConditionalEffect(ConditionEffectIndex.Invulnerable),
-                    new Spawn(N("shtrs Stone Knight"), maxChildren: 1, initialSpawn: 1, coolDown: 99999),
-                    new Spawn(N("shtrs Stone Mage"), maxChildren: 1, initialSpawn: 1, coolDown: 99999)
-                    )
-                )
-            )
-        .Init(E("shtrs Bridge Obelisk B"),
-            new State(
-                new State("Idle",
-                    new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable),
-                    new EntityNotExistsTransition(N("shtrs Bridge Closer4"), 100, "TALK")
-                    ),
-                new State("TALK",
-                    new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable),
-                    new Taunt("DO NOT WAKE THE BRIDGE GUARDIAN!"),
-                    new TimedTransition(2000, "AFK")
-                    ),
-                new State("AFK",
-                    new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable),
-                    new Flash(0x0000FF0C, 0.5, 4),
-                    new TimedTransition(2500, "activatetimer")
-                    ),
-                new State("activatetimer",
-                    new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable),
-                    new OrderOnce(60, N("shtrs obelisk timer"), "timer1"),
-                    new TimedTransition(1, "stopsettingoffmytimer")
-                    ),
-                new State("stopsettingoffmytimer",
-                    new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable)
-                    ),
-                new State("Shoot",
-                    new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 200),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 400),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 600),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 800),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 1000),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 1200),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 1400),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 1600),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 1800),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 2000),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 2200),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 2400),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 2600),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 2800),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 3000),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 3200),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 3400),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 3600),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 3800),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 4000),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 4200),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 4400),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 4600),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 4800),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 5000),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 5200),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 5400),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 5600),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 5800),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 6000),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 6200),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 6400),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 6600),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 6800),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 7000),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 7200),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 7400),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 7600),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 7800),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 8000),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 8200),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 8400),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 8600),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 8800),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 9000),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 9200),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 9400),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 9600),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 9800),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 10000)
-                    ),
-                new State("guardiancheck",
-                    new EntitiesNotExistsTransition(30, "Pause", N("shtrs Bridge Obelisk A"))
-                    ),
-                new State("Pause",
-                    new RemoveConditionalEffect(ConditionEffectIndex.Invulnerable),
-                    new Spawn(N("shtrs Stone Knight"), maxChildren: 1, initialSpawn: 1, coolDown: 99999),
-                    new Spawn(N("shtrs Stone Mage"), maxChildren: 1, initialSpawn: 1, coolDown: 99999)
-                    )
-                )
-            )
-        .Init(E("shtrs Bridge Obelisk D"),
-            new State(
-                new State("Idle",
-                    new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable),
-                    new EntityNotExistsTransition(N("shtrs Bridge Closer4"), 100, "TALK")
-                    ),
-                new State("TALK",
-                    new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable),
-                    new Taunt("DO NOT WAKE THE BRIDGE GUARDIAN!"),
-                    new TimedTransition(2000, "AFK")
-                    ),
-                new State("AFK",
-                    new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable),
-                    new Flash(0x0000FF0C, 0.5, 4),
-                    new TimedTransition(2500, "activatetimer")
-                    ),
-                new State("activatetimer",
-                    new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable),
-                    new OrderOnce(60, N("shtrs obelisk timer"), "timer1"),
-                    new TimedTransition(1, "stopsettingoffmytimer")
-                    ),
-                new State("stopsettingoffmytimer",
-                    new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable)
-                    ),
-                new State("Shoot",
-                    new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 200),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 400),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 600),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 800),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 1000),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 1200),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 1400),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 1600),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 1800),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 2000),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 2200),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 2400),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 2600),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 2800),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 3000),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 3200),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 3400),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 3600),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 3800),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 4000),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 4200),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 4400),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 4600),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 4800),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 5000),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 5200),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 5400),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 5600),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 5800),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 6000),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 6200),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 6400),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 6600),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 6800),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 7000),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 7200),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 7400),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 7600),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 7800),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 8000),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 8200),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 8400),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 8600),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 8800),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 9000),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 9200),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 9400),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 9600),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 9800),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 10000)
-                    ),
-                new State("guardiancheck",
-                    new EntitiesNotExistsTransition(30, "Pause", N("shtrs Bridge Obelisk B"))
-                    ),
-                new State("Pause",
-                    new RemoveConditionalEffect(ConditionEffectIndex.Invulnerable),
-                    new Spawn(N("shtrs Stone Knight"), maxChildren: 1, initialSpawn: 1, coolDown: 99999),
-                    new Spawn(N("shtrs Stone Mage"), maxChildren: 1, initialSpawn: 1, coolDown: 99999)
-                    )
-                )
-            )
-        .Init(E("shtrs Bridge Obelisk E"),
-            new State(
-                new State("Idle",
-                    new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable),
-                    new EntityNotExistsTransition(N("shtrs Bridge Closer4"), 100, "TALK")
-                    ),
-                new State("TALK",
-                    new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable),
-                    new Taunt("DO NOT WAKE THE BRIDGE GUARDIAN!"),
-                    new TimedTransition(2000, "AFK")
-                    ),
-                new State("AFK",
-                    new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable),
-                    new Flash(0x0000FF0C, 0.5, 4),
-                    new TimedTransition(2500, "activatetimer")
-                    ),
-                new State("activatetimer",
-                    new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable),
-                    new OrderOnce(60, N("shtrs obelisk timer"), "timer1"),
-                    new TimedTransition(1, "stopsettingoffmytimer")
-                    ),
-                new State("stopsettingoffmytimer",
-                    new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable)
-                    ),
-                new State("Shoot",
-                    new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 200),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 400),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 600),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 800),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 1000),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 1200),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 1400),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 1600),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 1800),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 2000),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 2200),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 2400),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 2600),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 2800),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 3000),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 3200),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 3400),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 3600),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 3800),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 4000),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 4200),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 4400),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 4600),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 4800),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 5000),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 5200),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 5400),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 5600),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 5800),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 6000),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 6200),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 6400),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 6600),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 6800),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 7000),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 7200),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 7400),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 7600),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 7800),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 8000),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 8200),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 8400),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 8600),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 8800),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 9000),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 9200),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 9400),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 9600),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 9800),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 10000)
-                    ),
-                new State("guardiancheck",
-                    new EntitiesNotExistsTransition(30, "Pause", N("shtrs Bridge Obelisk D"))
-                    ),
-                new State("Pause",
-                    new RemoveConditionalEffect(ConditionEffectIndex.Invulnerable),
-                    new Spawn(N("shtrs Stone Knight"), maxChildren: 1, initialSpawn: 1, coolDown: 99999),
-                    new Spawn(N("shtrs Stone Mage"), maxChildren: 1, initialSpawn: 1, coolDown: 99999)
-                    )
-                )
-            )
-        .Init(E("shtrs Bridge Obelisk C"),                                                     //YELLOW TOWERS!
-            new State(
-                new State("Idle",
-                    new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable),
-                    new ConditionEffectBehavior(ConditionEffectIndex.Armored),
-                    new EntityNotExistsTransition(N("shtrs Bridge Closer4"), 100, "JustKillMe")
-                    ),
-                new State("JustKillMe",
-                    new ConditionEffectBehavior(ConditionEffectIndex.Armored),
-                    new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable),
-                    new TimedTransition(2000, "AFK")
-                    ),
-                new State("AFK",
-                    new ConditionEffectBehavior(ConditionEffectIndex.Armored),
-                    new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable),
-                    new Flash(0x0000FF0C, 0.5, 4),
-                    new TimedTransition(2500, "Shoot")
-                    ),
-                new State("Shoot",
-                    new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 200),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 400),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 600),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 800),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 1000),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 1200),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 1400),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 1600),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 1800),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 2000),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 2200),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 2400),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 2600),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 2800),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 3000),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 3200),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 3400),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 3600),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 3800),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 4000),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 4200),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 4400),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 4600),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 4800),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 5000),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 5200),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 5400),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 5600),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 5800),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 6000),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 6200),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 6400),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 6600),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 6800),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 7000),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 7200),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 7400),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 7600),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 7800),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 8000),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 8200),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 8400),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 8600),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 8800),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 9000),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 9200),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 9400),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 9600),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 9800),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 10000),
-                    new TimedTransition(10000, "Pause")
-                    ),
-                new State("Pause",
-                    new ConditionEffectBehavior(ConditionEffectIndex.Armored),
-                    new Spawn(N("shtrs Stone Paladin"), maxChildren: 1, initialSpawn: 1, coolDown: 99999),
-                    new TimedTransition(7000, "Shoot")
-                    )
-                )
-            )
-        .Init(E("shtrs Bridge Obelisk F"),                                                     //YELLOW TOWERS!
-            new State(
-                new State("Idle",
-                    new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable),
-                    new ConditionEffectBehavior(ConditionEffectIndex.Armored),
-                    new EntityNotExistsTransition(N("shtrs Bridge Closer4"), 100, "JustKillMe")
-                    ),
-                new State("JustKillMe",
-                    new ConditionEffectBehavior(ConditionEffectIndex.Armored),
-                    new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable),
-                    new TimedTransition(2000, "AFK")
-                    ),
-                new State("AFK",
-                    new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable),
-                    new ConditionEffectBehavior(ConditionEffectIndex.Armored),
-                    new Flash(0x0000FF0C, 0.5, 4),
-                    new TimedTransition(2500, "Shoot")
-                    ),
-                new State("Shoot",
-                    new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 200),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 400),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 600),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 800),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 1000),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 1200),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 1400),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 1600),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 1800),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 2000),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 2200),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 2400),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 2600),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 2800),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 3000),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 3200),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 3400),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 3600),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 3800),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 4000),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 4200),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 4400),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 4600),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 4800),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 5000),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 5200),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 5400),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 5600),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 5800),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 6000),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 6200),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 6400),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 6600),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 6800),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 7000),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 7200),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 7400),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 7600),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 7800),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 8000),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 8200),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 8400),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 8600),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 8800),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 9000),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 9200),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 9400),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 9600),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 9800),
-                    new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 10000, coolDownOffset: 10000),
-                    new TimedTransition(10000, "Pause")
-                    ),
-                new State("Pause",
-                    new ConditionEffectBehavior(ConditionEffectIndex.Armored),
-                    new Spawn(N("shtrs Stone Paladin"), maxChildren: 1, initialSpawn: 1, coolDown: 99999),
-                    new TimedTransition(7000, "Shoot")
-                    )
-                )
-            )
+        .Init(E("shtrs Bridge Obelisk A"), BridgeObelisk(N, null))
+        .Init(E("shtrs Bridge Obelisk B"), BridgeObelisk(N, "shtrs Bridge Obelisk A"))
+        .Init(E("shtrs Bridge Obelisk D"), BridgeObelisk(N, "shtrs Bridge Obelisk B"))
+        .Init(E("shtrs Bridge Obelisk E"), BridgeObelisk(N, "shtrs Bridge Obelisk D"))
+        .Init(E("shtrs Bridge Obelisk C"), YellowObelisk(N))
+        .Init(E("shtrs Bridge Obelisk F"), YellowObelisk(N))
         #endregion BridgeStatues
         #region SomeMobs
         .Init(E("shtrs obelisk controller"),
