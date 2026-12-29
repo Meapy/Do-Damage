@@ -732,6 +732,9 @@ class Wiki:
             calc = self.loot.link("from", boss)
             parts.append('<h2 id="loot">Loot</h2><p class="muted">What %s drops. The chances are for each player who did enough damage%s</p>%s'
                          % (esc(info["name"]), ', before boosts: <a href="%s%s">work out your own</a>.' % (up, esc(calc)) if calc else ".", "".join(loot)))
+        raised = self.raised_loot(x, up)
+        if raised:
+            parts.append(raised)
         # the regular and Elder versions
         twin = ("Elder " + x["id"]) if ("Elder " + x["id"]) in by_id else x["id"][len("Elder "):] if x["id"].startswith("Elder ") else None
         if twin and twin in by_id:
@@ -752,6 +755,23 @@ class Wiki:
                                    "%s RotMG guide: boss and loot" % x["name"], "%s: RotMG guide" % x["name"]),
                 "summary": self.dungeon_summary(x, info, [d.name(oid) for oid, _ in reversed(items)]),
                 "body": "\n".join(parts), "pager": [], "entries": entries, "art": "", "crumb": ("Dungeons", "../dungeons.html")}
+
+    def raised_bosses(self, x):
+        """The bosses of this dungeon's page a Necromantic Relic raises: resurrection.json names the
+        dungeon as players see it, and its page's own boss may fight in a room of another name (Esben)."""
+        return [b for b in self.d.resurrection()["bosses"]
+                if b.get("item") in self.d.objects and (b["dungeon"] in (x["id"], x["name"]) or b["boss"] == x["boss"])]
+
+    def raised_loot(self, x, up):
+        """What each boss of an Elder dungeon drops of its own once it's raised."""
+        bosses = self.raised_bosses(x)
+        if not bosses:
+            return ""
+        tiles = [self.item_chip(b["item"], up, dict(map(tuple, b["loot"])).get(b["item"])).replace(
+            '<span class="loot-name">', '<span class="loot-name"><small>%s</small>' % esc(b["name"])) for b in bosses]
+        return ('<h3 id="raised">Raised with a Necromantic Relic</h3><p class="muted">Use a relic beside a boss\'s remains '
+                'to <a href="%sendgame.html#raising-an-elder-boss">raise it again, Empowered</a>: a much harder fight, with '
+                'its loot at better chances and an item of its own.</p><div class="loots ri">%s</div>' % (up, "".join(tiles)))
 
     @staticmethod
     def dungeon_summary(x, info, rare):
@@ -1350,6 +1370,10 @@ def build(out_root, values=None):
 
     # a page for every dungeon, every class and every kind of equipment
     sub = [w.dungeon_page(x, w.dungeon_pages) for x in w.dungeon_list()]
+    shown = {b["boss"] for x in w.dungeon_list() for b in w.raised_bosses(x)}
+    for b in w.d.resurrection()["bosses"]:
+        if b["boss"] not in shown:
+            print("wiki: no dungeon page lists what %s drops when raised (%s)" % (b["boss"], b["dungeon"]))
     classes = w.d.classes()
     sub += [w.class_page(c, classes, i) for i, c in enumerate(classes)]
     seq = [t for _, _, slots in w.kinds() for t in slots]

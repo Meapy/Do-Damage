@@ -107,6 +107,7 @@ Release 2.7.10: the Elder Ice Tomb, the Elder Mad Lab, White Winter's extra whit
 ### Website and wiki
 - **A loot calculator:** your chance of any drop, by item or by boss, with your boosts and the running events counted. It also opens bags and keeps a wish list.
 - **A DPS calculator:** your damage a second by class, weapon and target, and every weapon your class can use, best first. A link shares your setup.
+- **Raised bosses' items:** every Elder dungeon's page shows what each of its bosses drops when raised with a Necromantic Relic, and the chance.
 - **Class pages are back**, old wiki links work again, and the home page says you can play on a phone.
 
 ## Details
@@ -339,6 +340,10 @@ Most pieces were asked for or reported by the owner. True of every part unless i
 - **For the owner, once it's live:** in Search Console, submit `https://dodmg.com/sitemap.xml` again, and press Validate fix on "Not found (404)".
 - Redeploys: website and gateway (its page's title); Caddy reloads on the website's machine, keeping open connections.
 
+### Raised bosses' items on the wiki's dungeon pages
+- They were only on the Endgame page and the items' own; a dungeon's page named the relic but not what it's for. `raised_loot` in `tools/wiki_site.py` adds them from `resurrection.json`, and the build names any raised boss no page lists.
+- Redeploys: website.
+
 ### The wiki's DPS calculator
 - Searches for a RotMG DPS calculator had no page to find. `wiki/dps-calculator.html` asks for a class, a weapon and a target and gives the damage a second, counting distance (it starts at 3 tiles).
 - Files: `tools/wiki_dps.py`, `website/wiki/dps-calculator.md` and `dps.js` (new). `dps.js` and `wiki_dps.py` hold the server's damage rules (`StatsManager`) and change with them.
@@ -408,6 +413,7 @@ All 1,162 server tests and all 408 client tests pass on the final state, with ne
 - **The Company against the raised Limon:** with a new account standing still and the guide sent away, the Company beat him 89 s after he rose and the step counted; killing blows healed to full. Hard Mode wasn't played, only its rule tested.
 - **Eighteen languages:** the quest log, Realm Pass, Options, chat, the Nexus, tooltips, a boss fight and the map seen across the new languages. Not tried: typing with an input method, the new languages (Thai too) in a browser, and a rare Traditional Chinese character in chat.
 - **The website and wiki for search engines:** every page audited by a script; on a real Caddy all 56 old addresses redirect and a wrong one gets the 404 page. Not checked: the gateway's page with its new title, as built for the web.
+- **Raised bosses' items:** all 34 are on their 22 dungeons' pages, and the links there all lead somewhere. Looked at on a desktop's and a phone's screen.
 - **The DPS calculator:** agrees with the wiki's own maths on all 268 weapons in six setups each. Not compared with a Training Dummy in the game.
 - **The loot calculator:** 49,780 chances compared with the server's own functions, all the same. Not compared with bags dropped in the game.
 - **Ghosts behind shots:** saved replays of three Elder dungeons played with shots drawn once. The Tomb's boomerangs themselves weren't caught in a picture.
