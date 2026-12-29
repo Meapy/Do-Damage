@@ -445,7 +445,7 @@ def write_xml(path, root_tag, elements, comment):
         f.write(text)
     # items keep the looks players drew for them (tools/community_sprites.py)
     import community_sprites
-    community_sprites.rework_file(p)
+    community_sprites.rework_file(path)
 
 
 def build():

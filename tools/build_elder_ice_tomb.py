@@ -34,7 +34,7 @@ import xml.etree.ElementTree as ET  # noqa: E402
 
 ELDER = "Elder "
 OUT_MAP = os.path.join(tomb.ROOT, "source", "Shared", "resources", "worlds", "Doomed", "Elder Ice Tomb.jm")
-OUT_XML = {k: [os.path.join(tomb.XML_DIR, "custom", "ElderIceTomb%s.xml" % n)]
+OUT_XML = {k: os.path.join(tomb.XML_DIR, "custom", "ElderIceTomb%s.xml" % n)
            for k, n in (("grounds", "Grounds"), ("objects", "Objects"))}
 TYPES = os.path.join(tomb.ROOT, "tools", "ice_tomb", "elder_types.json")
 # the Court raised by a Necromantic Relic (their Empowered forms in Resurrection.xml, by
