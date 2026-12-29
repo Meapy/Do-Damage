@@ -93,7 +93,6 @@ namespace WorldServer.logic.doomed
     {
         private readonly Behavior[] behaves;
         private string[] chat = new string[0];
-        private Behavior[] falseBehaves;
         private bool adminOnly;
 
         public ChatEvent(params Behavior[] behaves) => this.behaves = behaves;
@@ -106,14 +105,8 @@ namespace WorldServer.logic.doomed
             if (msg == null || player == null || adminOnly && player.Client.Account.Rank < 2 && !player.Client.Account.Admin)
                 return;
             if (chat.Any(s => string.Equals(msg, s, StringComparison.OrdinalIgnoreCase)))
-            {
                 foreach (var i in behaves)
                     i.Tick(Host, time);
-                return;
-            }
-            if (falseBehaves != null)
-                foreach (var f in falseBehaves)
-                    f.Tick(Host, time);
         }
     }
 
