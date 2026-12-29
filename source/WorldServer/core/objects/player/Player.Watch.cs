@@ -35,6 +35,9 @@ namespace WorldServer.core.objects
         partial void OnShotHurt(int damage);
         // asked for the Nexus
         partial void OnEscape();
+        // a boss we hurt has fallen; and a white bag's item has dropped for us
+        partial void OnBossFell(Enemy boss);
+        partial void OnWhiteBag(Item item);
 
         internal bool TakesMove(int time, float x, float y)
         {
@@ -51,6 +54,8 @@ namespace WorldServer.core.objects
         }
 
         internal void EscapeAsked() => OnEscape();
+        internal void BossFell(Enemy boss) => OnBossFell(boss);
+        internal void WhiteBagFor(Item item) => OnWhiteBag(item);
         internal void KeysTold(byte keys) => OnKeys(keys);
     }
 }

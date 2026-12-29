@@ -500,6 +500,10 @@ namespace WorldServer.core.objects
                     loot.Item2?.Handle(this, time);
                 if (ObjectDesc.Quest)
                     World?.BossDied(this);
+                if (ObjectDesc.Quest || ObjectDesc.HealthBarBoss)
+                    foreach (var p in DamageCounter.GetHitters().Keys)
+                        if (p != null && p.World == World)
+                            p.BossFell(this);
                 ClearOwnSquare();
                 // an Elder dungeon's boss leaves its remains, for a Necromantic Relic
                 resurrection.BossResurrection.BossDied(this);

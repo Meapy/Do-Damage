@@ -943,7 +943,7 @@
   el("online-query").addEventListener("input", showOnline);
 
   // The Watch tab: what the server's private part has to show, all its words from there
-  var shownWatched = 0;
+  var shownWatched = 0, watchedMark = null;
   var drawWatch = sortable("watch-table", [
     ["Player", "name", function (p) { return link("#watched/" + p.id, p.name); }, null, true],
     ["Noticed", "", function (p) { return p.found.join(", "); }],
@@ -1023,7 +1023,23 @@
     clear(el("watched-log"));
     data.log.forEach(function (n) { row(el("watched-log"), [date(n.time), n.title, n.words, n.world, n.acted ? "Yes" : "No"]); });
     el("watched-clear").hidden = !data.found.length;
+    watchedMark = data.mark || null;
+    el("watched-mark").hidden = !watchedMark;
+    if (watchedMark) {
+      setText("watched-mark-words", watchedMark.words);
+      setText("watched-mark-set", watchedMark.button);
+    }
   }
+  el("watched-mark-set").addEventListener("click", function () {
+    var button = el("watched-mark-set"), id = shownWatched;
+    if (!watchedMark || !window.confirm(watchedMark.button + ": " + el("watched-name").textContent + "?\n\n" + watchedMark.ask)) return;
+    button.disabled = true;
+    request("watchMark", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: new URLSearchParams({ id: String(id), on: String(!watchedMark.on) }) })
+      .then(function () { load("watched?id=" + id, renderWatched); }, function (error) {
+        dataError.textContent = error.message;
+        dataError.hidden = false;
+      }).then(function () { button.disabled = false; });
+  });
   el("watched-clear").addEventListener("click", function () {
     var id = shownWatched;
     if (!window.confirm("Clear everything noticed about " + el("watched-name").textContent + "? It can't be brought back.")) return;
