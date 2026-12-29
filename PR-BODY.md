@@ -120,6 +120,7 @@ Most pieces were asked for or reported by the owner. True of every part unless i
 - `assets/` holds the one copy of the art, fonts, translations and XML; a test finds what its manifest misses. The AIR client (`client/`), its tools and the map editor's autosaves are in the history only. Older desktop clients still connect.
 - Fights copied out several times are written once, and the wiki's reader follows their helpers. The largest files are split by subject (`frame.rs`, `hud/`, `Player.UseItem.*.cs`, the Doomed worlds and behaviours). Every change's notes moved from SETUP-LOCAL.md to `docs/changes/`, a file a month.
 - The guides are half as long and split by subject: `AGENTS.md` says which covers what, with testing, deploying, the website and Discord in `docs/` and the finished plans in `docs/plans/`.
+- The client's log no longer has the servers' lines a language lacks, which can name players: `BSK_UNTRANSLATED=<file>` writes them for whoever translates.
 - **For the owner:** the world proxy's own fix (it carries on through a full disk, and `proxy.log` stays under 5 MB) only starts when `bsk-world` itself is restarted, which kicks everyone. Do it at a quiet time, when it suits.
 - The assets' paths changed, so browsers download them once more, and a browser page open across the deploy may miss a font until it's reloaded.
 - Not done: publishing the client and building the bundle side by side in the deploy, moving the particles into a crate of their own, and `DoomedMonsters.cs`'s three alike wisps.

@@ -10,9 +10,10 @@
 
 use crate::i18n;
 use bsk_proto::{PassCosmetic, PassReward, ServerMessage};
-use rustc_hash::FxHashMap;
+use rustc_hash::{FxHashMap, FxHashSet};
+use std::io::Write;
 use std::sync::atomic::{AtomicBool, AtomicU32, Ordering};
-use std::sync::OnceLock;
+use std::sync::{Mutex, OnceLock};
 
 struct Table {
     names: FxHashMap<&'static str, &'static str>,
@@ -170,7 +171,7 @@ impl Table {
             let (label, rest) = en.split_once(": ")?;
             let label = self.exact(label)?;
             let rest = self.said(rest, depth - 1).unwrap_or_else(|| {
-                log::debug!("not translated after its label: {rest:?}");
+                untranslated(rest);
                 rest.to_owned()
             });
             Some(self.lines.get("{0}: {1}")?.replace("{0}", label).replace("{1}", &rest))
@@ -231,6 +232,22 @@ pub fn line(en: &str) -> &str {
     table().and_then(|t| t.exact(en)).unwrap_or(en)
 }
 
+/// Notes a line the table lacks in the file `BSK_UNTRANSLATED` names (desktop), once a run, to find
+/// what to add. Never in the log: a line can name players, and people share their logs.
+fn untranslated(en: &str) {
+    static FILE: OnceLock<Option<Mutex<(std::fs::File, FxHashSet<String>)>>> = OnceLock::new();
+    let file = FILE.get_or_init(|| {
+        let path = std::env::var_os("BSK_UNTRANSLATED")?;
+        let file = std::fs::File::create(&path).inspect_err(|e| log::warn!("BSK_UNTRANSLATED: {e}")).ok()?;
+        Some(Mutex::new((file, FxHashSet::default())))
+    });
+    if let Some(mut noted) = file.as_ref().and_then(|f| f.lock().ok()) {
+        if noted.1.insert(en.to_owned()) {
+            let _ = writeln!(noted.0, "{en}");
+        }
+    }
+}
+
 /// A line the servers wrote, whatever they filled it in with. Several at once ("One. Two.", or on
 /// lines of their own) are each found.
 pub fn said(en: &str) -> String {
@@ -250,7 +267,7 @@ pub fn said(en: &str) -> String {
             let one = t.said(&rest[..end], 3);
             some |= one.is_some();
             if one.is_none() {
-                log::debug!("not translated: {:?}", &rest[..end]);
+                untranslated(&rest[..end]);
             }
             out += one.as_deref().unwrap_or(&rest[..end]);
             rest = rest[end..].trim_start();
@@ -260,7 +277,7 @@ pub fn said(en: &str) -> String {
     found.unwrap_or_else(|| {
         let own = i18n::tr(en);
         if own == en && en.chars().any(char::is_alphabetic) {
-            log::debug!("not translated: {en:?}"); // to find what the tables lack
+            untranslated(en);
         }
         own.to_owned()
     })

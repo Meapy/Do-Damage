@@ -613,7 +613,7 @@ namespace App.Controllers
 
             PassGifts.Add(db, accountId, tiers, xp);
             _core.ISManager.Publish(Channel.Pass, new PassGiftMsg { AccountId = accountId });
-            _core.Logger.Info($"Realm Pass: <{admin.Name} {admin.AccountId}> gave <{account.Name} {accountId}> {tiers} tiers and {xp} XP on the dashboard");
+            _core.Logger.Info($"Realm Pass: <{admin.Name} {admin.AccountId}> gave <{account.Name} {account.AccountId}> {tiers} tiers and {xp} XP on the dashboard");
             return Ok(new { ok = true });
         }
 

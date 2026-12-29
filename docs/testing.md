@@ -119,7 +119,8 @@ first) and saves its own window at each of those seconds after it joins, for a w
 - **Focus:** only runs with `--shot`, `--hold`, `--mouse-script` or `--fingers` open without taking it: add
   `--hold -:100` to any other, or it takes the owner's keyboard.
 - **Logs:** `RUST_LOG=info,betterskillys=debug` logs every chat line, `sent: {...}` names each message
-  sent, `music:` and `sound:` what played, and "not translated" what a language lacks.
+  sent, and `music:` and `sound:` what played.
+- **What a language lacks:** `BSK_UNTRANSLATED=<file>` with `--lang` writes each line no table has there.
 - **An unknown flag** leaves the run on the main menu, with nothing in the log.
 - **No server is needed** for the menus (`--account http://127.0.0.1:1 --shot ...`) or a replay (start
   `--shot-after` at 20 or later).
