@@ -26,6 +26,9 @@ details). Add to a group's line when a change adds to it, rather than adding ano
 ### Pets
 - **The Lil' Oryxes redrawn:** all six look like the Oryx they come from again. The Celestial, Infernal and Ascended ones are small copies of the new Oryx 3, 4 and 5; Lil' Oryx, the Wine Cellar one and Christmas Oryx are drawn as finely, and the Wine Cellar one moves now. Their generators have finer icons, and Christmas Oryx has his own. What they do hasn't changed.
 
+### Key & Pet Storage
+- **Storage upgrades cost twice the fame again:** 2,000 instead of 1,000, for the Potion Storage and for each half of the Key & Pet Storage. The Key & Pet Storage's price in gold is still 100.
+
 ## 2.7.10 (2026-12-29)
 
 ### Events

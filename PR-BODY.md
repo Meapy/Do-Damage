@@ -1,4 +1,4 @@
-Release 2.7.11: Hard Mode characters get twice the vault with a Gilded Realm Pass, Log Slog and Sword Shield drop less and sell for less, the Lil' Oryx pets are redrawn to match the Oryxes, the staff dashboard lists who gave each answer to "how did you find us", and more hooks for the servers' private part. Deploys the world server, the account server and the website, and publishes the client; nobody is disconnected.
+Release 2.7.11: Hard Mode characters get twice the vault with a Gilded Realm Pass, Log Slog and Sword Shield drop less and sell for less, storage upgrades cost twice the fame, the Lil' Oryx pets are redrawn to match the Oryxes, the staff dashboard lists who gave each answer to "how did you find us", and more hooks for the servers' private part. Deploys the world server, the account server and the website, and publishes the client; nobody is disconnected.
 
 ## For players
 
@@ -13,6 +13,9 @@ Release 2.7.11: Hard Mode characters get twice the vault with a Gilded Realm Pas
 
 ### Pets
 - **The Lil' Oryxes redrawn:** all six look like the Oryx they come from again: the Celestial, Infernal and Ascended ones are small copies of the new Oryx 3, 4 and 5, and Lil' Oryx, the Wine Cellar one and Christmas Oryx are drawn as finely. Their generators have finer icons, and Christmas Oryx has his own instead of Lil' Oryx's. What they do hasn't changed.
+
+### Key & Pet Storage
+- **Storage upgrades cost twice the fame again:** 50 more of every potion in the Potion Storage costs 2,000 fame instead of 1,000. One more of every key, or of every pet, starts at 2,000 instead of 1,000, and still doubles after every five bought with fame. The price in gold stays at 100, and everything already bought stays.
 
 ## Details
 
@@ -39,6 +42,12 @@ Release 2.7.11: Hard Mode characters get twice the vault with a Gilded Realm Pas
 - Redis: nothing. Ones players already hold sell for 100 too; fame already earned stays.
 - Redeploys: the world server, and the website for the wiki.
 
+### Storage upgrades at 2,000 fame
+- Asked for by the owner, after 2.7.10 took them from 500 to 1,000. `DbAccount.PotionStorageUpgradeCost`, `UnlockPrices.StorageFame` and the client's `STORAGE_UPGRADE_PRICE` go to 2000. Somebody who has bought five with fame now pays 4,000 for the next.
+- The potion storage's price is written into the client: one that hasn't updated yet still says 1,000 on the button and is charged 2,000. The Key & Pet Storage shows the server's price.
+- Redis: nothing changes.
+- Redeploys: the world server, the client, and the website for the wiki.
+
 ### Who gave each answer to "how did you find us", on the staff dashboard
 - The owner wants to see who came from where, not only how many. Clicking an answer in the Overview's "How they found us" opens `#found/<id>`: its players, with when they answered, joined and were last on, and their living fame. Each name opens the player's page.
 - Admins are left out, as in the count. An account deleted since is counted but not listed. How many closed the card is still only a number.
@@ -63,6 +72,7 @@ Release 2.7.11: Hard Mode characters get twice the vault with a Gilded Realm Pas
 
 - **Two vault spaces:** all 1,164 server tests and the client's pass. On an isolated stack a bot was refused a 9th item without the pass, put in a 16th with it and was refused a 17th; with the pass gone and 15 kept, it could take one out and put none in. The perks tab (English, Russian) and the class page (English, German) looked at in the client.
 - **The Lil' Oryxes:** all 1,164 server tests and all client tests; no line missing in any language; the website built and its Pets page read. On an isolated stack: Lil' Oryx, the Infernal, Ascended and Christmas ones worn with a pet effect and shooting, and the icons in the bag. The Celestial and Wine Cellar ones, and Oryx 5's past selves, were only looked at as pictures.
+- **Storage upgrades:** all 1,164 server tests, the Key & Pet Storage's upgrade tests at the new prices among them, and all client tests pass; the wiki's vault page says 2000. Not bought in the game.
 - **Log Slog and Sword Shield:** all 1,163 server tests pass, with the loot table written again. The wiki, built from it, gives 10% on the Elder Spider Den's page and 1 in 5 for a player alone in the loot calculator. Not tried in the game.
 
 - **Who gave each answer:** a new test for the list's order and that admins aren't in it; all 1,163 server tests passed when it was written, on 2.7.10 just before its merge. Clicked through in a browser against an isolated test server with made-up answers: the list, a player's page and back, an answer that doesn't exist, and a phone's width.
