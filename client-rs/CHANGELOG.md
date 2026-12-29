@@ -12,10 +12,10 @@ Keep each version short: changes go under `### ` group headings (Oryx 5, Arena, 
 on), one line per change players notice, summed up rather than item by item (the wiki has the
 details). Add to a group's line when a change adds to it, rather than adding another line.
 
-## Unreleased
+## 2.7.10 (2026-12-29)
 
 ### Events
-- **White Winter**, until the end of 10 January (UTC): everything that drops in a white bag drops 1.5 times as often, everywhere, and so do Necromantic Relics from the Elder bosses.
+- **White Winter**, until the end of 12 January (UTC): everything that drops in a white bag drops 1.5 times as often, everywhere, and so do Necromantic Relics from the Elder bosses.
 
 ### Dungeons
 - **The Forest Maze, remade:** 17 to 21 clearings, joined in a new way each visit by dark passages that hide whoever is in them, under a canopy of leaves. Its goblins and squirrels are tougher and have tricks of their own: leaf magic that silences you, acorns that stun you. They drop loot now, and Mama Megamoth has two items of her own, the **Bramble Bow** and the **Cocoon Quiver**. The realms' hobbits, elves, goblins, nymphs, Sandsmen and Dwarf Kings can open the way in.
@@ -35,7 +35,7 @@ details). Add to a group's line when a change adds to it, rather than adding ano
 - **Fights that skipped a part:** the Marble Colossus's outer rocks fly out in every direction, not only to the right; the Ghost Ship, Giant Crabs and Horned Drakes play each of their attacks in full instead of cutting into a later one; and Oryx the Ascended God uses his three opening patterns in the arenas, as he was meant to, rather than those of his last stand.
 
 ### The Crucible
-- **Second Ascent**, until the end of 9 January (UTC): climb the Crucible twice as often, two climbs a day, or four with a Gilded Realm Pass.
+- **Second Ascent**, until the end of 12 January (UTC): climb the Crucible twice as often, two climbs a day, or four with a Gilded Realm Pass.
 - **The leaderboard shows more of you:** each place now brings somebody new, so one player's or one group's repeat climbs no longer fill the top ten; everyone's best climb still counts, old five-floor ones included. The Hall of Champions' Crucible boards go by the same places. The best climb says how high it got ("Floor 5 of 10"), and `/crucible status` tells the best solo and the best group climb.
 - **In the Collection:** the vault's Collection has all ten champions' white bags, the upper five's new to it, together under The Crucible.
 - **Cleared floors are safe at once:** from the fifth floor up, your climb goes on the board as each champion falls, not when everyone has left. When a group splits up, each floor names everyone who cleared it, those who climbed on as well.

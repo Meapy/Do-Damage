@@ -1,9 +1,9 @@
-Release 2.7.10: the Elder Ice Tomb, the Elder Mad Lab, White Winter's extra white bags and Necromantic Relics, the Forest Maze remade, the Crucible's leaderboard put right for ten floors, pet generators fit their slots, the Key & Pet Storage takes the Ivory Wyvern Key, Hard Mode characters sell on the Marketplace at a 50% tax, the Elder bosses' and monsters' attacks look right, the big 16 by 16 skins are redrawn with small attacks, Oryx's Sanctuary, Inferno and Elysium are redrawn, and the game speaks Korean, Japanese, Chinese, Vietnamese and Indonesian too. Deploys the world server, the account server, the client and the website; nobody is disconnected.
+Release 2.7.10: the Elder Ice Tomb, the Elder Mad Lab, White Winter's extra white bags and Necromantic Relics, the Forest Maze remade, the Crucible's leaderboard put right for ten floors, pet generators fit their slots, the Key & Pet Storage takes the Ivory Wyvern Key, Hard Mode characters sell on the Marketplace at a 50% tax, the Elder bosses' and monsters' attacks look right, the big 16 by 16 skins are redrawn with small attacks, Oryx's Sanctuary, Inferno and Elysium are redrawn, and the game speaks Korean, Japanese, Chinese, Vietnamese, Indonesian and Thai too. Deploys the world server, the account server, the gateway, the client, the website and the Discord bot; nobody is disconnected.
 
 ## For players
 
 ### Events
-- **White Winter**, until the end of 10 January (UTC): everything that drops in a white bag drops 1.5 times as often, everywhere, and so do Necromantic Relics from the Elder bosses.
+- **White Winter**, until the end of 12 January (UTC): everything that drops in a white bag drops 1.5 times as often, everywhere, and so do Necromantic Relics from the Elder bosses.
 
 ### Dungeons
 - **The Forest Maze, remade:** 17 to 21 clearings, joined in a new way each visit by dark passages that hide whoever is in them. Its monsters are tougher and drop potions, Speed Sprouts and low-tier gear. Mama Megamoth drops two untiered items for new characters: the **Bramble Bow** and the **Cocoon Quiver**. More of the realms' monsters can leave its portal.
@@ -17,7 +17,7 @@ Release 2.7.10: the Elder Ice Tomb, the Elder Mad Lab, White Winter's extra whit
 - **No more freeze as a big wave begins:** the game stood still for up to 0.4 seconds as several combined waves spawned.
 
 ### The Crucible
-- **Second Ascent**, until the end of 9 January (UTC): two climbs a day, or four with a Gilded Realm Pass.
+- **Second Ascent**, until the end of 12 January (UTC): two climbs a day, or four with a Gilded Realm Pass.
 - **The leaderboard shows more of you:** each place has to bring somebody who isn't on a better one, solo and group, so one player can't fill the board. Your best climb still counts, and says how high it got ("Floor 5 of 10"). `/crucible status` tells the best solo and group climbs. A few more players get the Hall's loot boost.
 - **In the Collection:** the white bags of all ten champions are there, under The Crucible.
 - **Cleared floors are safe at once:** from the fifth floor up, your climb goes on the board as each champion falls.
@@ -191,14 +191,12 @@ Most pieces were asked for or reported by the owner. True of every part unless i
 - Redeploys: world server and website.
 
 ### Second Ascent
-- Two weeks of double Crucible climbs. An event in `wServer.json` (`crucibleClimbs` 2, 2026-12-26 to 2027-01-10 00:00 UTC). It's on from the deploy and ends by itself.
-- **For the owner:** if this ships later than 27 December and should still run two weeks, move its `end` (and the date in the changelog, here and in `ServerEventsTests`).
+- Two weeks of double Crucible climbs. An event in `wServer.json` (`crucibleClimbs` 2, 2026-12-26 to 2027-01-13 00:00 UTC). It's on from the deploy and ends by itself.
 - Redeploys: world server and website.
 
 ### White Winter
-- Two weeks of white bags and Necromantic Relics 1.5 times as often. An event in `wServer.json` (`whiteChance` 1.5, `relicChance` 1.5, 2026-12-27 to 2027-01-11 00:00 UTC). It's on from the deploy and ends by itself.
+- Two weeks of white bags and Necromantic Relics 1.5 times as often. An event in `wServer.json` (`whiteChance` 1.5, `relicChance` 1.5, 2026-12-27 to 2027-01-13 00:00 UTC). It's on from the deploy and ends by itself.
 - `whiteChance` is new (`ServerEvents.cs`, `Loot.EventRate`): every item with a white bag's `BagType`, pets too.
-- **For the owner:** if this ships later than 28 December and should still run two weeks, move its `end` (and the date in the changelog, here, in docs/changes/2026-12.md and in `ServerEventsTests`).
 - Redeploys: world server and website.
 
 ### Item icons of any size
@@ -372,7 +370,7 @@ Most pieces were asked for or reported by the owner. True of every part unless i
 ### The servers' private part
 - Some server code is better not public, so the servers and their tests can take C# from a private repository when they're built. This one only has the hooks: `Player.Watch.cs` and `Watching.cs` (partial methods, empty without that code) and where they're called from.
 - Files: `source/Directory.Build.targets`, `.github/workflows/deploy.yml` (checks it out when set up), the staff dashboard's Watch tab (shown only when the account server has the part) and the Discord bot's private staff channel.
-- **For the owner:** put the private code in a private repository, and set `PRIVATE_REPO` and `PRIVATE_REPO_KEY` (docs/deploying.md, "Deploying from GitHub"). Until then a deploy goes out without it. For the notices, make a private channel and set `DISCORD_STAFF_CHANNEL`.
+- `PRIVATE_REPO` and `PRIVATE_REPO_KEY` are set, so this deploy has it. **For the owner:** for the notices, make a private channel and set `DISCORD_STAFF_CHANNEL`, in the `DISCORD_ENV` secret too.
 - Redeploys: world server, account server, website and Discord bot. Clients don't change.
 
 ## Checks
