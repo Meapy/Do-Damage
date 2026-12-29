@@ -21,6 +21,9 @@ details). Add to a group's line when a change adds to it, rather than adding ano
 - **The Forest Maze, remade:** 17 to 21 clearings, joined in a new way each visit by dark passages that hide whoever is in them, under a canopy of leaves. Its goblins and squirrels are tougher and have tricks of their own: leaf magic that silences you, acorns that stun you. They drop loot now, and Mama Megamoth has two items of her own, the **Bramble Bow** and the **Cocoon Quiver**. The realms' hobbits, elves, goblins, nymphs, Sandsmen and Dwarf Kings can open the way in.
 - **Realm Portals lead to Realm 2:** the portal a dungeon's boss leaves now always takes you to Realm 2, never to one of the old realms: back to the one you came from, or to the Nexus's.
 
+### The realm
+- **Set pieces' chests have loot again:** the chests that stand in some of the realm's ruins and lairs were empty. Now they hold what they were meant to.
+
 ### Realm 2
 - **No more crowds of Metal Golems:** the grey golems made more of themselves wherever players were, each with four satellites, until they filled the forests. Now there are only as many as of any other golem.
 
@@ -105,6 +108,16 @@ details). Add to a group's line when a change adds to it, rather than adding ano
 - **The big Armoire skins redrawn:** the ten sold for 800 gold each have a shape of their own and a clear face.
 - **Old set skins redrawn:** the Rosen Blade, Lost Golem, Horrific Sorcerer, Parasitic Host and Crystal Kunoichi now look like what they're called. The Twilight Archmage, Ghost Archer and Acidified Assassin have clearer shapes and eyes.
 - **Smaller attacks:** all the redrawn skins, the First White Star and the Asura of a Thousand Cuts strike with a weapon that stays in the hand and points where they face, not a huge swing beside them.
+
+### Game
+- **Smoother and lighter:** fights with many monsters and shots run more smoothly, entering a realm takes hundreds of megabytes less memory, and the game opens a little sooner.
+- **Quicker controls with a frame rate limit:** what you press takes effect in the very next frame.
+- **Windows keep to themselves:** the Marketplace and the Forge close when you leave the game or change character, and the mouse wheel, pings and an ability on the right mouse button no longer act on the world behind an open window.
+- **Hidden staff don't get in your way:** `/invite`, `/tp` and `/trade` stopped working for everyone whenever somebody hidden was online.
+- **"Entering..."** on the way into a world is in your language.
+
+### Scrying Glass
+- **A Mechanic's turret** fires from its barrel, as in the game.
 
 ### Graphics
 - **No more ghost shots:** monsters' shots in the Crucible, the Ice Tomb, Realm 2 and the Elder dungeons no longer drag faded copies of themselves behind them, which looked like a double image and like more shots than there were. Their wakes, sparks and glow stay.

@@ -93,6 +93,20 @@ Release 2.7.10: the Elder Ice Tomb, the Elder Mad Lab, White Winter's extra whit
 ### Graphics
 - **No more ghost shots:** 227 of the monsters' shots in the Crucible, the Ice Tomb, Realm 2 and the Elder dungeons were drawn again, faded, up to five times behind themselves. On a big or spinning shot, like the Elder Tomb's boomerangs, that looked like a double image, and like more to dodge than there was. Each shot is now drawn once. Their wakes, sparks and glow stay, and they fly and hit as before.
 
+### Game
+- **Smoother and lighter:** fights with many monsters and shots run more smoothly, going into a realm takes hundreds of megabytes less memory, and the game opens a little sooner.
+- **Quicker controls with a frame rate limit:** what you press takes effect in the very next frame, rather than one frame later.
+- **Windows keep to themselves:** the Marketplace and the Forge close when you leave the game or change character. The mouse wheel, pings and an ability on the right mouse button no longer act on the world behind an open window.
+- **Hidden staff don't get in your way:** `/invite`, `/tp` and `/trade` stopped working for everyone whenever somebody hidden was online.
+- **In your language:** "Entering..." on the way into a world, and in the Scrying Glass a Mechanic's turret fires from its barrel.
+
+### The realm
+- **Set pieces' chests have loot again:** the chests that stand in some of the realm's ruins and lairs were empty. Now they hold the gear and potions they list.
+
+### Bosses and monsters
+- **Fights that skipped a part:** the Marble Colossus's outer rocks fly out in every direction, not only to the right; the Ghost Ship, Giant Crabs and Horned Drakes play each of their attacks in full; and Oryx the Ascended God opens with his own three patterns in the arenas instead of those of his last stand. These fights get somewhat harder.
+- **The Celestial God's Horn** boosts you at 90% health or more, as it says, not only at full health.
+
 ### Phones and tablets
 - **The keyboard stays open on Android:** tapping Name, Email or a password box to register or sign in opened the phone's keyboard and closed it again at once, so new players couldn't make an account there. Now it stays open, the form keeps its size instead of shrinking to half, and the box you're typing in scrolls into what's left of the screen.
 - **Touch controls can't be lost on a phone:** Options' Touch tab let a phone slide Touch controls down to Never, which took away the move stick, the aim, the menu and every other button, and stayed that way after a reload. Phones and tablets now only have When the screen is touched and Always, and one that was left on Never has its controls back by itself. A computer with a touchscreen can still pick Never.
@@ -105,6 +119,17 @@ Release 2.7.10: the Elder Ice Tomb, the Elder Mad Lab, White Winter's extra whit
 - **The home page says you can play on a phone:** it still told phones and tablets that the game needs a keyboard and mouse.
 
 ## Details
+
+### The whole repository tidied up
+- What and why: asked for by the owner, a review of all the code and then its fixes: what was kept twice has one copy, what nothing used is gone (over 500,000 lines, most of them the old AIR client and second copies of the game's data), and the servers and the client do less work.
+- Bugs in the servers: a trade happens as both sides last saw it, whole or not at all; saves write only the fields that changed (each character online was written whole every second) and leave lifetime fame alone; an error in one monster, a purchase or a disconnect no longer stops the world's tick or the server; what a behaviour remembers is each monster's own; `/invite`, `/tp` and `/trade` with somebody hidden online; a realm that fails to build is tried again.
+- **Balance, each in a commit of its own so it can be taken back:** the set pieces' chests ("The realm set pieces' chests..."), the fights' skipped parts ("Fights play the parts they skipped...") and the Celestial God's Horn ("A boost that needs 90% health...").
+- `assets/` holds the one copy of the art, fonts, translations and XML that the servers, the client and the wiki read; `assets/manifest.json` is written by hand and a test finds what it misses. The AIR client (`client/`), its tools and the map editor's autosaves are in the history only. Older desktop clients still connect.
+- Fights copied out several times (the Avatar, the Haunted Cemetery, the Shatters' obelisks, Shaitan, the Tomb, the Colossus's rocks) are written once, and the wiki's reader of them follows helpers: the Undead Lair's ghosts and the elements and moons of Oryx's Chamber are on their pages now. The largest files are split by subject (`frame.rs`, `hud/`, `Player.UseItem.*.cs`, the Doomed worlds and behaviours).
+- The website's pages are checked for a newer copy at each visit. CI doesn't repeat a release's checks on its pull request, and builds the Docker images only when their files changed. Every change's notes moved from SETUP-LOCAL.md to `docs/changes/`, a file a month.
+- **Both sides redeploy** (world and account servers, gateway and web client, desktop client, website); nobody is disconnected. The assets' paths changed, so browsers download them once more, and a browser page open across the deploy may miss a font until it's reloaded. Redis: nothing migrated.
+- **For the owner:** the world proxy's own fix (it carries on through a full disk, and `proxy.log` stays under 5 MB) only starts when `bsk-world` itself is restarted, which kicks everyone: at a quiet time, when it suits.
+- Not done: publishing the client and building the bundle side by side in the deploy, moving the particles into a crate of their own, and `DoomedMonsters.cs`'s three alike wisps.
 
 ### Giant monsters in the Arena
 - What and why: reported by the owner, with a picture. `Enemy.ClasifyEnemyJson` added a flat 0 to 100 (Rare), 100 to 200 (Epic) or 200 to 300 (Legendary) to `Size`, a percentage of the sprite. A Realm 2 boss is 80 pixels at Size 56, so an Epic one stood up to 25 tiles tall instead of 5.6. `Enemy.GradeGrowth` now adds the monster's `RollSize` per rank, at most a quarter of its own size each.
@@ -307,7 +332,7 @@ Release 2.7.10: the Elder Ice Tomb, the Elder Mad Lab, White Winter's extra whit
 
 - What and why: asked for by the owner. A panel on the Overview lists the countries of those who played in the chosen 7, 30 or 90 days, the most first, with how many from each are online now; the first twelve, and the rest at a click. Admins aren't counted, guests are, and those whose country isn't known are given as a number beside the total.
 - `StaffCountry.cs` (new), `overview` in `AdminDashboardController.cs`; `website/admin.js`, `admin.html`, `style.css`. It counts the last sign-in country accounts already have since 2.7.0; no address is read or sent anywhere.
-- Account server and website; nobody is disconnected. Redis: nothing written or migrated. For the owner: it needs `/opt/bsk/GeoLite2-Country.mmdb` on the game's VPS (SETUP-LOCAL.md, "Admin dashboard and weekly pulse"); without it everyone is unknown.
+- Account server and website; nobody is disconnected. Redis: nothing written or migrated. For the owner: it needs `/opt/bsk/GeoLite2-Country.mmdb` on the game's VPS (docs/changes/2026-12.md, "Admin dashboard and weekly pulse"); without it everyone is unknown.
 
 ### Realm Pass on the staff dashboard
 - What and why: asked for by the owner. A player's page shows their Realm Pass: tier, XP, what's unclaimed, whether it's Gilded and which seasons were. Admins can give them tiers or XP there. The player list and a guild's members show the tier and who is Gilded; the list sorts by it and filters to Gilded.
@@ -393,6 +418,7 @@ disconnected, and no Redis data changes.
 
 ## Checks
 
+- The whole repository tidied up: all 1,162 server tests, with new ones for trades, saves, the world proxy, the set pieces' chests, states that share a name or aren't there and files the manifest misses; all 408 client tests; no line missing in any language; the website built. The desktop and browser clients built, and on an isolated stack the bot fought its way through the gateway and a guest went from the browser's menu to the Nexus. The fights written once: every one of the 2,592 monsters' loaded definitions compared with the ones before, the same but for the differences named in their commits. The wiki built before and after and every page compared. The art and XML generators rerun in a scratch copy with the same result. On test servers with the bot and the client: trades, saves, purchases, the main windows and fights, old and new client side by side. Not tried: the Docker images, a real deploy, and touch, death and replays after the client's files were split.
 - The phone keyboard and the touch controls: all 249 client tests, with new ones for following a tapped box the page has moved, the menus' size with the keyboard open, and Never on a phone and on a computer. In the browser as an emulated Android phone, the page shrunk as its keyboard does: on the live 2.7.9 every box of the register form closed the keyboard within half a second; with the fix all four keep it, take text and stay in view, and so does going from one to the next. With Never saved, 2.7.9 shows the small desktop layout and the fixed build the phone's. Not tried on a real phone, and moving in a world after Never was not played.
 - Giant monsters in the Arena: all 1,154 server tests, with a new one that no monster or boss of the Arena grows by more than three quarters at any rank. Seen in the game on a test server, beside the old code with the same rounds.
 - The freeze as combined waves spawn: all 247 client tests, with a new one that the quick filters draw what the old ones did; the browser build checked to compile. On test servers, the same waves 11 to 16 twice with the old code and twice with the new: the slowest frame as they spawned went from 335 and 116 ms to 6 and 8 ms. Not timed in the browser.
