@@ -1,5 +1,5 @@
 //! The Arena's Season 3 pickups and their powers (the server's `ArenaPickups.cs`,
-//! `DoomedBattleArena.Pickups.cs`, `Player.ArenaPowers.cs`; ARENA-SEASON-3-PLAN.md "Pickups").
+//! `DoomedBattleArena.Pickups.cs`, `Player.ArenaPowers.cs`; docs/plans/arena-season-3.md "Pickups").
 //! The server tells of them with `ShowEffect` 41 (relic) looks the particles pass over:
 //!
 //! - `look::PICKUP` (121): a pickup put down (the target object), `object_type` its power,

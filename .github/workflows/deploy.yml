@@ -1,12 +1,12 @@
 # Deploys main to the live VPS (dodmg.com) after each merge: a release's squash merge (AGENTS.md,
 # "Git"). It runs deploy/deploy.py as the main checkout does, so the deploy kicks nobody: a
 # rolling world server deploy, a new gateway slot while the old one hands over, an account server
-# restart only when it changed (SETUP-LOCAL.md, "Deploys that kick nobody").
+# restart only when it changed (docs/deploying.md, "Deploys that kick nobody").
 #
 # It deploys only from main, and only once the repository variable DEPLOY_ENABLED is "true";
 # until then, and on pull requests, it builds the whole bundle as a dry run and touches nothing.
-# The secrets live in the "production" environment, which only main can use. Setting it up:
-# SETUP-LOCAL.md, "Deploying from GitHub". A pull request's world server also goes on Testing,
+# Its secrets and settings: docs/deploying.md, "Deploying from GitHub".
+# A pull request's world server also goes on Testing,
 # the admin-only world server: testing.yml.
 #
 # The desktop client: with the CLIENT_UPDATE_KEY secret, a Windows job publishes it first when it

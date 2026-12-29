@@ -12,7 +12,7 @@ client-rs/target/
 source/Redis/data/
 **/__pycache__
 
-# secrets (AGENTS.md, "Secrets")
+# secrets (AGENTS.md, "Ground rules")
 *.local.txt
 *.local.json
 *.local.env

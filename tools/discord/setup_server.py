@@ -149,7 +149,7 @@ def main():
     try:
         guild = rest("GET", "/guilds/%d" % g)
     except RuntimeError as e:
-        sys.exit("the bot isn't in that server (%s): invite it first (SETUP-LOCAL.md, Discord)" % e)
+        sys.exit("the bot isn't in that server (%s): invite it first (docs/discord.md)" % e)
     print("server: %s; bot: %s%s" % (guild["name"], me["username"], "" if apply else "  (plan only: add --apply)"))
     everyone = str(g)  # the @everyone role has the server's id
     reason = "Do Damage server layout (tools/discord/setup_server.py)"

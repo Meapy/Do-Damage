@@ -1,6 +1,6 @@
 #!/bin/bash
 # Installs or updates the website machine's part, when the game runs on another machine
-# ("website" in deploy/vps.local.json; SETUP-LOCAL.md, "Two machines"), from the bundle
+# ("website" in deploy/vps.local.json; docs/deploying.md, "Two machines"), from the bundle
 # deploy/deploy.py unpacked into /opt/bsk/incoming. Runs as root:
 #
 #     bash /opt/bsk/incoming/deploy/install-site.sh [--retire-game | --testing-only]
@@ -64,7 +64,7 @@ for u in $game_units; do
 done
 if systemctl is-active --quiet bsk-redis; then
     echo "this machine still runs the game's Redis (bsk-redis): run with --retire-game once the" >&2
-    echo "data is on the game machine (SETUP-LOCAL.md, \"Two machines\")" >&2
+    echo "data is on the game machine (docs/deploying.md, \"Two machines\")" >&2
     exit 1
 fi
 
@@ -155,7 +155,7 @@ if [ -d $IN/worldserver ]; then
             systemctl start bsk-world
         fi
     else
-        say "no $ROOT/.ssh/redis_tunnel yet: Testing waits for its tunnel (SETUP-LOCAL.md, \"Two machines\")"
+        say "no $ROOT/.ssh/redis_tunnel yet: Testing waits for its tunnel (docs/deploying.md, \"Two machines\")"
     fi
 fi
 

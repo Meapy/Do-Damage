@@ -11,7 +11,7 @@ using WorldServer.networking.packets.outgoing;
 
 namespace WorldServer.core.objects
 {
-    // The Arena's pickups' powers (ArenaPickups, ARENA-SEASON-3-PLAN.md "Pickups"), given by
+    // The Arena's pickups' powers (ArenaPickups, docs/plans/arena-season-3.md "Pickups"), given by
     // GainArenaPower when a player walks onto one, each for its time, all ended on leaving the
     // Arena. Its hooks: ArenaHit (a weapon shot hit, Player.Projectiles.cs), ArenaTaken (a hit on
     // us), Overcharged (the ability's cost and cooldown), ArenaKillFame and ArenaFullLoot (the

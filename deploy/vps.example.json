@@ -1,5 +1,5 @@
 {
-  "_comment": "Copy to deploy/vps.local.json (not tracked) and fill in. See SETUP-LOCAL.md, Running on a VPS.",
+  "_comment": "Copy to deploy/vps.local.json (not tracked) and fill in. See docs/deploying.md, Setting up a new VPS.",
   "target": "ssh",
   "ssh": "ubuntu@vps-1234abcd.vps.ovh.net",
   "ssh_options": [],

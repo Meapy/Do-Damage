@@ -13,7 +13,7 @@ using Xunit;
 
 namespace Tests
 {
-    // Hard Mode characters (HARD-MODE-PLAN.md): the marks and the star's stages, the fame line, the
+    // Hard Mode characters (docs/plans/hard-mode.md): the marks and the star's stages, the fame line, the
     // seal on vault items and the class stats that keep a class's best Hard Mode fame.
     public class HardModeTests
     {

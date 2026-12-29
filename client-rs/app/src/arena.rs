@@ -1,4 +1,4 @@
-//! The Arena's Season 3 stages (the server's `ArenaStages`, ARENA-SEASON-3-PLAN.md): the ring
+//! The Arena's Season 3 stages (the server's `ArenaStages`, docs/plans/arena-season-3.md): the ring
 //! floats in its own sky (`SKY_ARENA`, drawn by `cruciblesky::CrucibleSky` in this module's
 //! colours) and takes a new shape every tenth wave. The server sends `ArenaRound` kind 5 as a
 //! shift begins and kind 6 (the stage now) to whoever arrives; each carries one round, its title

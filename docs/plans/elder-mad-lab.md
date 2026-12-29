@@ -1,6 +1,6 @@
 # Elder Mad Lab: the plan
 
-Written 2026-12-27 against `release/2.7.10` (9b71ea2c0), and built the same day; SETUP-LOCAL.md says
+Written 2026-12-27 against `release/2.7.10` (9b71ea2c0), and built the same day; docs/changes/2026-12.md says
 how it ended up. The source game
 (RaymondsRealm) has no Elder lab to port, so what's new here is ours.
 

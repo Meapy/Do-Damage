@@ -24,7 +24,7 @@ from the workflow never overlap.
 admin-only world server (install-site.sh --testing-only, a rolling deploy), leaving everything
 else as it is: what .github/workflows/testing.yml does for each pull request. The next full
 deploy (a merge to main) puts main's world server back on Testing. Testing plays on the live
-Redis, so a pull request's code reaches live data there (SETUP-LOCAL.md, "Pull requests on
+Redis, so a pull request's code reaches live data there (docs/deploying.md, "Pull requests on
 Testing").
 
 Client releases (183 MB by 2.3.2) move only as what's new. Each run lists the server's release
@@ -77,7 +77,7 @@ The settings are in deploy/vps.local.json (copy deploy/vps.example.json; --confi
                       game_address      the game machine's IP, which the tunnel goes to and whose
                                         gateway Testing trusts for players' addresses
                     The game's own "site" then only serves the game (/play, /api, /ws) and sends
-                    everything else to the website. See SETUP-LOCAL.md, "Two machines".
+                    everything else to the website. See docs/deploying.md, "Two machines".
 
 What it builds (in build/vps/bundle), then unpacks into /opt/bsk/incoming and installs with
 deploy/remote/install.sh as root:
@@ -454,7 +454,7 @@ def build(cfg, args):
         secret = discord_link_secret()
         if secret:
             d["serverSettings"]["discordSecret"] = secret
-        # the gold store's PayPal keys (SETUP-LOCAL.md, "Gold store"); without
+        # the gold store's PayPal keys (docs/website.md, "Gold store"); without
         # deploy/paypal.local.json, install.sh keeps the ones the server has
         paypal = paypal_settings()
         if paypal:
@@ -701,7 +701,7 @@ def stage_testing(cfg, args):
     write_lf(os.path.join(SITE_STAGE, "deploy", "systemd", "bsk-redis-tunnel.service"),
              "# Written by deploy/deploy.py: Testing reaches the game's Redis through this SSH tunnel\n"
              "# (127.0.0.1:%(local)d here). On the game machine the bsk-tunnel user's key may only\n"
-             "# forward to its 127.0.0.1:%(redis)d (SETUP-LOCAL.md, \"Two machines\").\n"
+             "# forward to its 127.0.0.1:%(redis)d (docs/deploying.md, \"Two machines\").\n"
              "[Unit]\nDescription=betterSkillys Redis tunnel to the game machine\n"
              "After=network-online.target\nWants=network-online.target\nBefore=bsk-world.service\n"
              "ConditionPathExists=%(r)s/.ssh/redis_tunnel\n\n"
@@ -731,8 +731,8 @@ def build_testing(cfg, args):
 
 
 def discord_link_secret():
-    """What the Discord bot and the account server share for linked accounts (SETUP-LOCAL.md,
-    "Discord"): BSK_LINK_SECRET from deploy/discord.local.env, else made from the bot's token
+    """What the Discord bot and the account server share for linked accounts (docs/discord.md,
+    "Linked accounts"): BSK_LINK_SECRET from deploy/discord.local.env, else made from the bot's token
     there, as the bot makes it (tools/discord/dodmg.py). '' without that file."""
     local = os.path.join(HERE, "discord.local.env")
     if not os.path.exists(local):
@@ -754,7 +754,7 @@ def paypal_settings():
         cfg = json.load(f)
     cfg = {k: v for k, v in cfg.items() if not k.startswith("_")}
     if not cfg.get("clientId") or not cfg.get("secret"):
-        sys.exit("deploy/paypal.local.json needs a clientId and a secret (SETUP-LOCAL.md, \"Gold store\")")
+        sys.exit("deploy/paypal.local.json needs a clientId and a secret (docs/website.md, \"Gold store\")")
     if cfg.get("mode", "sandbox") not in ("sandbox", "live"):
         sys.exit("deploy/paypal.local.json: mode is \"sandbox\" or \"live\"")
     # never the keys or the payee's address: GitHub's deploy logs are public
@@ -763,7 +763,7 @@ def paypal_settings():
 
 
 def discord_env(cfg, stage, releases=None):
-    """The Discord bot's settings (SETUP-LOCAL.md, "Discord"): deploy/discord.local.env, with where
+    """The Discord bot's settings (docs/discord.md): deploy/discord.local.env, with where
     the releases and the site are on the server. Without that file there's no discord.env in the
     bundle, and install.sh leaves the bot as it is. releases: the published latest.json's address
     when it's on another machine (the website machine's bot reads the game's over https)."""
@@ -853,11 +853,11 @@ def main():
                     help="with --client-only: upload the releases and the website even if nothing was published")
     ap.add_argument("--testing-only", action="store_true",
                     help="build only the world server and install it as Testing on the website machine"
-                         " (pull requests; SETUP-LOCAL.md, \"Pull requests on Testing\")")
+                         " (pull requests; docs/deploying.md, \"Pull requests on Testing\")")
     ap.add_argument("--dry-run", action="store_true", help="build and pack, but don't touch the server")
     ap.add_argument("--retire-game", action="store_true",
                     help="with a website machine: stop and mask its own Redis, account server, gateways and"
-                         " backups first (the move to two machines, once; SETUP-LOCAL.md, \"Two machines\")")
+                         " backups first (the move to two machines, once; docs/deploying.md, \"Two machines\")")
     args = ap.parse_args()
     if not os.path.exists(args.config):
         sys.exit("no %s: copy deploy/vps.example.json there and fill it in" % args.config)

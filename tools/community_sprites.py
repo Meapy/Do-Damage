@@ -20,7 +20,7 @@ Admins approve or reject them in the editor's Review tab. `apply` fetches what's
   * puts a line in client-rs/CHANGELOG.md (under Unreleased, Items) and its part in PR-BODY.md.
 
 `--commit` then commits exactly those files. Run it in a worktree rebased onto the open release
-branch (AGENTS.md, Git, "Release branches"), and bring the commit in as any other work: the
+branch (AGENTS.md, "Git"), and bring the commit in as any other work: the
 sprites reach players with that release. The catalog ships with the servers, so once the release
 is deployed the account server shows those submissions as in the game, and stops listing them
 as approved.

@@ -1,4 +1,4 @@
-"""Draws the Arena's pickups (Season 3, ARENA-SEASON-3-PLAN.md "Pickups"; the server's
+"""Draws the Arena's pickups (Season 3, docs/plans/arena-season-3.md "Pickups"; the server's
 ArenaPickups.cs, the objects "Arena Pickup <name>" in CustomObjects.xml).
 
     python tools/draw_arena_pickups.py [--preview <png>]

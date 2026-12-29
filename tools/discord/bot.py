@@ -1,6 +1,5 @@
 """The Do Damage Discord bot. On the VPS it runs as bsk-discord (deploy/systemd/bsk-discord.service),
-with its settings in /opt/bsk/discord/discord.env (from deploy/discord.local.env; see SETUP-LOCAL.md,
-"Discord"). It needs discord.py (requirements.txt).
+with its settings in /opt/bsk/discord/discord.env (from deploy/discord.local.env; see docs/discord.md). It needs discord.py (requirements.txt).
 
     python tools/discord/bot.py --env deploy/discord.local.env       # run it
     python tools/discord/bot.py --dry-run                            # print what it would post, no Discord

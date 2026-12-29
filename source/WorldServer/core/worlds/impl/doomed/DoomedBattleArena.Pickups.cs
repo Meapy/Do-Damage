@@ -8,7 +8,7 @@ using WorldServer.networking.packets.outgoing;
 
 namespace WorldServer.core.worlds.impl.doomed
 {
-    // The Arena's pickups (ArenaPickups, ARENA-SEASON-3-PLAN.md "Pickups"): put down on the floor
+    // The Arena's pickups (ArenaPickups, docs/plans/arena-season-3.md "Pickups"): put down on the floor
     // during fights, the first ArenaPickups.FirstMs in and then one every 20 to 30 s, at most
     // ArenaPickups.MaxOnFloor at once, never near a player or on the dais, only on good ground; a
     // boss drops one now and then, an elite more rarely; a Showdown opens with a legendary in the

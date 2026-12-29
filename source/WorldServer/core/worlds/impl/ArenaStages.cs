@@ -5,7 +5,7 @@ using WorldServer.logic.behaviors;
 
 namespace WorldServer.core.worlds.impl
 {
-    // Season 3 of the Arena ("The Shifting Ring", ARENA-SEASON-3-PLAN.md): the ring's floor takes a
+    // Season 3 of the Arena ("The Shifting Ring", docs/plans/arena-season-3.md): the ring's floor takes a
     // new shape every tenth wave, a stage, and holds it still until the next. Waves 1 to 10 are the
     // Proving Ground, the floor as the map has it (Arena Sky.jm, tools/build_arena_sky.py); each
     // ten after is a stage drawn at random from a pool that gets harder as the waves go up

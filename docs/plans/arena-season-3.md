@@ -306,7 +306,7 @@ Numbers are a first guess, to tune in testing.
 - Client and server ship together: the new map needs the client's sky (background 13), and
   pickups need the new objects and `ARENA_POWER`. An older client still plays the Arena, only
   without the sky, the shift's effects and the power icons.
-- A deploy kicks nobody (SETUP-LOCAL.md, "Deploys that kick nobody").
+- A deploy kicks nobody (docs/deploying.md, "Deploys that kick nobody").
 - Redis: the new season's leaderboard key `doomed.arenaLeaderboard.s3`; nothing migrated.
 - Wiki: the Arena page (`website/wiki/`) gets the stages and the pickups.
 - Changelog: one entry under `## Unreleased`, in the Arena's group.

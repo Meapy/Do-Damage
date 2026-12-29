@@ -8,7 +8,7 @@ using WorldServer.core.worlds.impl;
 
 namespace WorldServer.core
 {
-    // What a Hard Mode character may not do, and why (HARD-MODE-PLAN.md; what it gains is
+    // What a Hard Mode character may not do, and why (docs/plans/hard-mode.md; what it gains is
     // Shared.resources.HardMode). Self-found: nothing from another player, nothing out of any vault,
     // no public bag; its own loot bags and the bags it drops are tied to it (Container.BagChar).
     // Anything it puts in its vault is sealed to it (ItemData.Sealed) until it dies: it can take it

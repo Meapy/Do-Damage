@@ -3,7 +3,7 @@ using System.Linq;
 
 namespace Shared.resources
 {
-    // Hard Mode characters (HARD-MODE-PLAN.md): chosen at creation, self-found, death final. What
+    // Hard Mode characters (docs/plans/hard-mode.md): chosen at creation, self-found, death final. What
     // they gain and the marks they earn, in one place for the world server, the account server and
     // the tests. The rules that refuse things are WorldServer/core/HardModeRules.cs.
     public static class HardMode
