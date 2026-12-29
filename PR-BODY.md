@@ -74,7 +74,7 @@ Release 2.7.11: Hard Mode characters get twice the vault with a Gilded Realm Pas
 ### The Cemetery's Werewolves and the Sewers' Master Rat
 - They were written with pets but never placed. The Cemetery's first area, regular and Elder, now has two of their four spawners, sent out with its four waves; the waves wait for them to die. That area takes noticeably longer: about half as much monster health again.
 - The Master Rat stands in about two Sewers layouts in three. He can't be hurt, so his Skunk moved to the Red Turtle at the same chance. Running out of time cost a maxed character standing on him its life in testing (16 shots of 50), so his shots do 15.
-- Each of his four turtles rolls the Murky Toxin (2.5%) and Void Blade (1%) at Gulpord's own chances, so a solved riddle gives four times the boss's white bags. Left as written: the owner's call.
+- Each of his four turtles rolls the Murky Toxin (2.5%) and Void Blade (1%) at Gulpord's own chances, so a solved riddle gives four times the boss's white bags. Kept as written, by the owner's choice.
 - Files: `BehaviorDb.HauntedCemetery.cs`, `BehaviorDb.HauntedCemeteryFinalBattle.cs`, `BehaviorDb.ToxicSewers.cs`, three `.jm` maps, `tools/loot_tables.json`, `tools/build_wiki.py`, `ToxicSewers.xml`. Redis: nothing. Redeploys: the world server and the website, and the client (the Rat's shots).
 
 ### Pet drop rates on the wiki
