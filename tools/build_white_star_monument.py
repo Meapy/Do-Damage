@@ -6,8 +6,7 @@ in raised gold letters, on all four sides.
     python tools/build_white_star_monument.py [--preview <png>]
 
 Writes the model `custom/objects/whiteStarMonument.obj` and its texture
-`custom/images/WhiteStarMonument128x128.png` (one 128 by 128 cell), both registered for the Rust
-client by tools/gen_rs_manifest.py; the object (`White Star Monument`, CustomObjects.xml) draws
+`custom/images/WhiteStarMonument128x128.png` (one 128 by 128 cell), both listed in assets/manifest.json; the object (`White Star Monument`, CustomObjects.xml) draws
 them, and tools/build_nexus_islands.py stands it in the court (`WHITE_STAR`). The Rust client
 draws the white star over the figure's head and the sparkles off the plinth (`monument.rs`, whose
 `PLINTH_TOP` and `FIGURE_TOP` are the heights this prints).
@@ -31,7 +30,7 @@ from nexus_garden.models import Mesh  # noqa: E402
 from nexus_garden.px import dither, hash2, hexc as C, put  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-ASSETS = os.path.join(ROOT, "client", "src", "kabam", "rotmg", "assets")
+ASSETS = os.path.join(ROOT, "assets")
 OBJ_OUT = os.path.join(ASSETS, "custom", "objects", "whiteStarMonument.obj")
 TEX_OUT = os.path.join(ASSETS, "custom", "images", "WhiteStarMonument128x128.png")
 NAME = "White Star Monument"

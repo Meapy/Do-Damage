@@ -1,5 +1,5 @@
-# What docker/Dockerfile's builds never see: build output, secrets, data, the old AIR client's
-# build and SDK, and git's own files.
+# What docker/Dockerfile's builds never see: build output, secrets, data, and git's
+# own files.
 .git
 .claude
 **/.vs
@@ -7,8 +7,6 @@
 **/obj
 build/
 dist/
-client/bin/
-tools/airsdk/
 tools/download/
 client-rs/target/
 source/Redis/data/

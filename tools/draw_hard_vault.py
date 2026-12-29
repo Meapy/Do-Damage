@@ -3,14 +3,13 @@ in iron over blood-red boards.
 
     python tools/draw_hard_vault.py
 
-Writes HardVault8x8.png (`hardVault8x8`, one cell) into the client's custom/images, which
-tools/gen_rs_manifest.py registers for the Rust client. Needs Pillow.
+Writes HardVault8x8.png (`hardVault8x8`, one cell) into the client's custom/images, listed in assets/manifest.json. Needs Pillow.
 """
 import os
 
 from PIL import Image
 
-ASSETS = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "client", "src", "kabam", "rotmg", "assets")
+ASSETS = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "assets")
 VAULT_CHEST = 0x0E          # its cell in lofiObj2
 CELL = 8
 COLOURS = {

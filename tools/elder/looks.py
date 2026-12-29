@@ -26,10 +26,9 @@ sys.path.insert(0, os.path.dirname(HERE))
 from PIL import Image  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(HERE))
-ASSETS = os.path.join(ROOT, "client", "src")
-IMAGES = os.path.join(ASSETS, "kabam", "rotmg", "assets", "custom", "images")
-XML_DIRS = (os.path.join(ROOT, "source", "Shared", "resources", "xml", "custom"),
-            os.path.join(ROOT, "client", "src", "kabam", "rotmg", "assets", "custom", "xmls"))
+ASSETS = os.path.join(ROOT, "assets")
+IMAGES = os.path.join(ASSETS, "custom", "images")
+XML_DIR = os.path.join(ROOT, "assets", "xml", "custom")
 FILES = ("DoomedRealms.xml", "ElderObjects.xml", "Resurrection.xml")
 CELL, COLS, STATE_COLS = 48, 6, 40
 SHEETS = {"living": "elderBosses48x48", "raised": "raisedBosses48x48", "states": "elderStates48x48"}
@@ -143,7 +142,7 @@ def grown(own):
 
 def sheets():
     """Every sheet of pictures by its name: {name: (file, width, height)} of a row or a cell."""
-    with open(os.path.join(ROOT, "client-rs", "assets", "manifest.json"), encoding="utf-8") as f:
+    with open(os.path.join(ROOT, "assets", "manifest.json"), encoding="utf-8") as f:
         m = json.load(f)
     return {**{s["name"]: (s["file"], s["w"], s["h"]) for s in m["image_sets"]},
             **{s["name"]: (s["file"], s["sheet_w"], s["sheet_h"]) for s in m["animated_chars"]}}
@@ -266,29 +265,28 @@ def wanted():
 
 
 def apply(files=FILES):
-    """Points the bosses in these files, in both copies, at the sheets."""
+    """Points the bosses in these files at the sheets."""
     where, _ = cells()
     left = wanted()
-    for d in XML_DIRS:
-        seen = set()
-        for name in files:
-            path = os.path.join(d, name)
-            with open(path, encoding="utf-8", newline="") as f:
-                text = f.read()
+    seen = set()
+    for name in files:
+        path = os.path.join(XML_DIR, name)
+        with open(path, encoding="utf-8", newline="") as f:
+            text = f.read()
 
-            def one(m):
-                spec = left.get(m.group(2))
-                if not spec:
-                    return m.group(0)
-                seen.add(m.group(2))
-                look, alts, dead, restless, steady = spec
-                return patch(m.group(0), look, alts, dead, where, restless, steady)
-            new = re.sub(r'<Object type="(\w+)" id="([^"]+)"[^>]*>.*?</Object>', one, text, flags=re.S)
-            if new != text:
-                with open(path, "w", encoding="utf-8", newline="") as f:
-                    f.write(new)
-        if set(files) == set(FILES) and set(left) - seen:
-            raise SystemExit("no such boss in %s: %s" % (d, sorted(set(left) - seen)))
+        def one(m):
+            spec = left.get(m.group(2))
+            if not spec:
+                return m.group(0)
+            seen.add(m.group(2))
+            look, alts, dead, restless, steady = spec
+            return patch(m.group(0), look, alts, dead, where, restless, steady)
+        new = re.sub(r'<Object type="(\w+)" id="([^"]+)"[^>]*>.*?</Object>', one, text, flags=re.S)
+        if new != text:
+            with open(path, "w", encoding="utf-8", newline="") as f:
+                f.write(new)
+    if set(files) == set(FILES) and set(left) - seen:
+        raise SystemExit("no such boss in %s: %s" % (d, sorted(set(left) - seen)))
     return len(left)
 
 

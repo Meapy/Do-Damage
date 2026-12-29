@@ -1,7 +1,7 @@
 """Marks where lines may break in the Thai translations: Thai has no spaces between words, so a
 zero-width space goes between them, by Windows' own dictionary (icu.dll, Windows 10 and later).
 
-    python tools/thai_breaks.py            after changing client-rs/app/lang/th.json or client/src/lang/th.json
+    python tools/thai_breaks.py            after changing client-rs/app/lang/th.json or assets/lang/th.json
     python tools/thai_breaks.py --check    says what isn't marked, changes nothing
 
 The client breaks lines there and never draws it (`BREAK` in client-rs/app/src/text.rs). Names get
@@ -15,7 +15,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MENU = os.path.join(ROOT, "client-rs", "app", "lang", "th.json")
-GAME = os.path.join(ROOT, "client", "src", "lang", "th.json")
+GAME = os.path.join(ROOT, "assets", "lang", "th.json")
 BREAK = "\u200b"
 # a run shorter than this (a button, a label) stays whole
 SHORT = 14

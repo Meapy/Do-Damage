@@ -1,8 +1,7 @@
 //! The client's asset list and file access.
 //!
-//! The asset list is `client-rs/assets/manifest.json`, generated from the AIR client's sources by
-//! `tools/gen_rs_manifest.py`. Its paths are relative to `client/src`, so the Rust client reads
-//! the same sprite sheets and XML as the AIR client.
+//! The asset list is `assets/manifest.json` at the top of the repository, written by hand: one line
+//! an entry, its paths relative to `assets/`. The server reads the same XML (`assets/xml`).
 
 mod manifest;
 mod source;

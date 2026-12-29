@@ -25,7 +25,7 @@ from great_skins.rose import ROSEN  # noqa: E402
 from great_skins.sets import GOLEM, HOST, KUNOICHI, SORCERER  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SHEET = os.path.join(os.path.dirname(HERE), "client", "src", "kabam", "rotmg", "assets", "prod", "objects", "playersSkins16")
+SHEET = os.path.join(os.path.dirname(HERE), "assets", "prod", "objects", "playersSkins16")
 KEPT = os.path.join(HERE, "great_skins", "set_skins")
 W, H, CELL = 112, 48, 16
 

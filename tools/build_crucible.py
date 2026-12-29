@@ -43,10 +43,8 @@ ascents between floors) is CrucibleWorld.cs, which reads each floor's centre fro
 
 Outputs (generated, don't edit):
 - the map, source/Shared/resources/worlds/Dungeons/The Crucible/The Crucible.jm;
-- CrucibleGrounds.xml and CrucibleObjects.xml, in source/Shared/resources/xml/custom and the
-  client's custom/xmls;
-- the sheets Crucible*.png in the client's custom/images (registered for the Rust client by
-  tools/gen_rs_manifest.py).
+- CrucibleGrounds.xml and CrucibleObjects.xml, in assets/xml/custom;
+- the sheets Crucible*.png in the client's custom/images (listed in assets/manifest.json).
 The art is drawn by tools/crucible/first.py and upper.py (the champions, 80x80, and the first five's
 shots), a file a floor for the upper floors' (UPPER) and small.py (everything else). Each champion drops a little copy of itself as a pet (PETS, tools/boss_pets.py). Type
 codes are kept stable in tools/crucible/types.json (0xC600-0xC7FF). Needs Pillow.
@@ -67,15 +65,13 @@ from crucible import coil, first, gallery, small, stormspire, summit, table, upp
 import boss_pets  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-XML_DIR = os.path.join(ROOT, "source", "Shared", "resources", "xml")
-CLIENT = os.path.join(ROOT, "client", "src", "kabam", "rotmg", "assets")
+XML_DIR = os.path.join(ROOT, "assets", "xml")
+CLIENT = os.path.join(ROOT, "assets")
 IMAGES = os.path.join(CLIENT, "custom", "images")
 OUT_MAP = os.path.join(ROOT, "source", "Shared", "resources", "worlds", "Dungeons", "The Crucible", "The Crucible.jm")
 OUT_XML = {
-    "grounds": [os.path.join(XML_DIR, "custom", "CrucibleGrounds.xml"),
-                os.path.join(CLIENT, "custom", "xmls", "CrucibleGrounds.xml")],
-    "objects": [os.path.join(XML_DIR, "custom", "CrucibleObjects.xml"),
-                os.path.join(CLIENT, "custom", "xmls", "CrucibleObjects.xml")],
+    "grounds": os.path.join(XML_DIR, "custom", "CrucibleGrounds.xml"),
+    "objects": os.path.join(XML_DIR, "custom", "CrucibleObjects.xml"),
 }
 TYPES = os.path.join(ROOT, "tools", "crucible", "types.json")
 GROUND_TYPES = (0xC600, 0xC640)
@@ -1847,16 +1843,15 @@ def save_map(m):
         json.dump(jm, f, separators=(",", ":"))
 
 
-def write_xml(paths, root_tag, elements, comment):
+def write_xml(path, root_tag, elements, comment):
     root = ET.Element(root_tag)
     for e in elements:
         root.append(e)
     ET.indent(root, "\t")
     text = "<!-- %s -->\n%s\n" % (comment, ET.tostring(root, encoding="unicode"))
-    for path in paths:
-        os.makedirs(os.path.dirname(path), exist_ok=True)
-        with open(path, "w", encoding="utf-8", newline="\n") as f:
-            f.write(text)
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
+        f.write(text)
 
 
 def preview(m, out):

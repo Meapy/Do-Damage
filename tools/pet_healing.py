@@ -13,7 +13,7 @@ Before, every pet of a size healed the same, as much MP as HP. Now each pet heal
   more than 65%;
 - how often it heals: every 1.5 to 3 s for HP, 2 to 4 s for MP (its own roll too).
 
-It rewrites the stones in place, in both copies of DoomedRealms.xml and Permapets (and keeps every
+It rewrites the stones in place, in DoomedRealms.xml and Permapets.xml (and keeps every
 other attribute and the files' line endings); the boss pets' stones are generated
 (tools/boss_pets.py uses `healing`). --check only says what would change. Unsized pets (test pets,
 the snowballs) are left alone.
@@ -26,10 +26,8 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FILES = [
-    "source/Shared/resources/xml/custom/DoomedRealms.xml",
-    "client/src/kabam/rotmg/assets/custom/xmls/DoomedRealms.xml",
-    "source/Shared/resources/xml/prod/EmbeddedData_PermapetsCXML.xml",
-    "client/src/kabam/rotmg/assets/prod/xmls/Permapets.xml",
+    "assets/xml/custom/DoomedRealms.xml",
+    "assets/xml/prod/Permapets.xml",
 ]
 
 SIZES = ["Tiny", "Small", "Medium", "Large", "Huge"]

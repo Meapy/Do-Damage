@@ -2,7 +2,7 @@
 
     python tools/draw_champions.py [--preview <png>]
 
-Writes `Champions32x32.png` (client/src/kabam/rotmg/assets/custom/images), 32 by 32 pixels a cell:
+Writes `Champions32x32.png` (assets/custom/images), 32 by 32 pixels a cell:
 cells 0-1 the monument (a stele of violet stone edged in gold, a crown above its tablet and an
 ember gem that glows brighter in the second frame), cell 2 a champion's plinth. The objects
 (`Champions Monument`, `Champion Statue`, CustomObjects.xml) draw them at Size 100, where a pixel is
@@ -17,7 +17,7 @@ import sys
 from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT = os.path.join(ROOT, "client", "src", "kabam", "rotmg", "assets", "custom", "images", "Champions32x32.png")
+OUT = os.path.join(ROOT, "assets", "custom", "images", "Champions32x32.png")
 CELL = 32
 
 # the website's palette where it fits: violet stone, gold, ember

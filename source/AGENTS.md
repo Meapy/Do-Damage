@@ -297,7 +297,7 @@ dotnet test source\Tests                                                        
   only on one of them, but once sent it stays while within the radius (`StaysInSight`).
 - **Worlds:** `core/worlds/WorldManager.cs` creates them (its default case asks
   `impl/doomed/DoomedWorlds.Create` first, for the minigames). Definitions are in
-  `Shared/resources/xml` (`Worlds.xml`, `Dungeons.xml`, `custom/DoomedRealmsWorlds.xml`); maps are
+  `../assets/xml` (`Worlds.xml`, `Dungeons.xml`, `custom/DoomedRealmsWorlds.xml`); maps are
   `.jm` files in `Shared/resources/worlds/`.
 - **Removing entities:** `World.RemoveFromWorld` removes any `entity is Enemy` from the enemy list,
   as `AddToWorld` adds them; don't check `ObjectDesc.Enemy` (monsters without `<Enemy/>`, like the
@@ -310,8 +310,9 @@ dotnet test source\Tests                                                        
 
 ## Content
 
-- **Items, objects, grounds:** XML in `Shared/resources/xml`; most files have a client copy under
-  `client/src/kabam/rotmg/assets/` (what the Rust client reads): edit both. Characters store items
+- **Items, objects, grounds:** XML in `../assets/xml`, which the build copies beside the servers as
+  `resources/xml` and the client reads too; a new file of objects or grounds is also listed in
+  `../assets/manifest.json`. Characters store items
   by type code, so never renumber an object. New object ids must not repeat any id in any XML (a
   shot named `Snowflake` clashed with a Permapets object): no test catches that. Two objects
   sharing a type code (two branches each taking the next free one) fail `TypeCodeTests`. Some

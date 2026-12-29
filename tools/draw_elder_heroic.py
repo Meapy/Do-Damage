@@ -8,7 +8,7 @@ and redraws them as ours are: each material (steel, bone, plume, flame...) in at
 tones, brighter and more saturated, without dithering or stray pixels, in our colours. The Red
 Demon has no sprite there; it is our own Red Demon (lofiChar 16x16 0x41) in the abyss's colours.
 
-Writes, in client/src/kabam/rotmg/assets/custom/images:
+Writes, in assets/custom/images:
 - ElderHeroicChars16x16.png: animated characters, a row each, facing right (stand, walk, walk,
   -, attack, attack): `ROWS_16` gives the order. The statues, bone heaps and their rising frames are
   rows of their own, used as alt textures.
@@ -23,8 +23,8 @@ import os
 from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-IMAGES = os.path.join(ROOT, "client", "src", "kabam", "rotmg", "assets", "custom", "images")
-OUR_CHARS = os.path.join(ROOT, "client", "src", "kabam", "rotmg", "assets", "prod", "images", "lofiChar.png")
+IMAGES = os.path.join(ROOT, "assets", "custom", "images")
+OUR_CHARS = os.path.join(ROOT, "assets", "prod", "images", "lofiChar.png")
 
 # (name, source sheet, kind, where, palette) - kind "char" takes a row of a character sheet
 # (frames 0, 1, 2, 4, 5), "cell" one 16x16 object cell put in frame 0

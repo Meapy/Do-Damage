@@ -34,7 +34,8 @@
     <None Update="resources\worlds\**\*">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
-    <None Update="resources\xml\**\*">
+    <!-- the game's data, which the client reads from the same files -->
+    <None Include="..\..\assets\xml\**\*.xml" LinkBase="resources\xml">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
   </ItemGroup>

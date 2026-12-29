@@ -375,8 +375,8 @@ mod tests {
     fn tables_are_complete() {
         let wanted = lines_in_code();
         assert!(wanted.len() > 100, "found only {} lines", wanted.len());
-        let root = concat!(env!("CARGO_MANIFEST_DIR"), "/../../client/src/");
-        let manifest = std::fs::read(concat!(env!("CARGO_MANIFEST_DIR"), "/../assets/manifest.json")).unwrap();
+        let root = concat!(env!("CARGO_MANIFEST_DIR"), "/../../assets/");
+        let manifest = std::fs::read(concat!(env!("CARGO_MANIFEST_DIR"), "/../../assets/manifest.json")).unwrap();
         let files = bsk_assets::Manifest::parse(&manifest).unwrap().fonts;
         let font = |f: &str| ab_glyph::FontArc::try_from_vec(std::fs::read(format!("{root}{f}")).unwrap()).unwrap();
         let myriad = [font(&files.regular), font(&files.bold)];
@@ -435,7 +435,7 @@ mod tests {
     /// Thai has no spaces between words: its long lines have their breaks marked.
     #[test]
     fn thai_breaks_are_marked() {
-        let game = concat!(env!("CARGO_MANIFEST_DIR"), "/../../client/src/lang/th.json");
+        let game = concat!(env!("CARGO_MANIFEST_DIR"), "/../../assets/lang/th.json");
         let game: serde_json::Value = serde_json::from_slice(&std::fs::read(game).unwrap()).unwrap();
         let game = game["lines"].as_object().unwrap().values().map(|v| v.as_str().unwrap());
         let long = |l: &&str| l.split(|c: char| !('\u{E01}'..='\u{E5B}').contains(&c)).any(|run| run.chars().count() > 30);

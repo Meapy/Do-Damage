@@ -3,7 +3,7 @@
 //! send is put into the language in use once, as it arrives (`localise`), and the names in the game
 //! data once, when the language's table is there (`GameData::rename`), so drawing costs nothing.
 //!
-//! A language's table is a file of its own (`client/src/lang/<code>.json`, the manifest's `texts`), loaded
+//! A language's table is a file of its own (`assets/lang/<code>.json`, the manifest's `texts`), loaded
 //! when the language is picked: `names` and `lines`, English to the language's own. A line the
 //! servers fill in has numbered holes ("{0} has joined."); `said` finds which line a finished one
 //! was made from. What a table lacks stays in English. tools/lang_content.py lists what there is.
@@ -407,9 +407,9 @@ mod tests {
     /// Every language's file reads, has the same holes in each line and only letters its fonts have.
     #[test]
     fn files_are_sound() {
-        let root = concat!(env!("CARGO_MANIFEST_DIR"), "/../../client/src/");
-        let manifest: serde_json::Value = serde_json::from_str(include_str!("../../assets/manifest.json")).unwrap();
-        let fonts = bsk_assets::Manifest::parse(include_bytes!("../../assets/manifest.json")).unwrap().fonts;
+        let root = concat!(env!("CARGO_MANIFEST_DIR"), "/../../assets/");
+        let manifest: serde_json::Value = serde_json::from_str(include_str!("../../../assets/manifest.json")).unwrap();
+        let fonts = bsk_assets::Manifest::parse(include_bytes!("../../../assets/manifest.json")).unwrap().fonts;
         let font = |f: &str| ab_glyph::FontArc::try_from_vec(std::fs::read(format!("{root}{f}")).unwrap()).unwrap();
         let has = |f: &ab_glyph::FontArc, c: char| ab_glyph::Font::glyph_id(f, c).0 != 0;
         let myriad = font(&fonts.regular);

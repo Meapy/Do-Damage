@@ -1417,7 +1417,7 @@ def _sprite(d, sets, name, out_root):
     if not tex or tex[0] not in sets:
         raise SystemExit("site: no sprite for %s" % name)
     path, tw, th, bw, bh = sets[tex[0]]
-    full = os.path.join(ROOT, "client", "src", path.replace("/", os.sep))
+    full = os.path.join(ROOT, "assets", path.replace("/", os.sep))
     sw, _ = wiki_gear.png_size(full)
     with open(full, "rb") as f:
         stamp = hashlib.sha1(f.read()).hexdigest()[:8]

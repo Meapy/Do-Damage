@@ -419,7 +419,7 @@ def dress(objects, entries, sheet, sheet_name, folder, script):
     """Gives each of `entries` its models in its object's XML (`objects`), beside its sprite, which
     stays its picture elsewhere (the wiki): `<Model>`s, `<ModelTexture>`s on `sheet`, how it's
     turned and lit (the client's `ModelLook`). Writes the OBJ files to `folder` and lists them for
-    gen_rs_manifest.py. Whatever models an object came with (a copy of the garden's) go first."""
+    assets/manifest.json. Whatever models an object came with (a copy of the garden's) go first."""
     import json
     import xml.etree.ElementTree as ET
 

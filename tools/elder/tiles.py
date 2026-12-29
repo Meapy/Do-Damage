@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """The Elder dungeons' floors and walls: draws tools/elder/drawn/floors.py and walls.py into ElderTiles16x16.png
-and points ElderGrounds.xml and ElderObjects.xml at it, in both copies of each.
+and points ElderGrounds.xml and ElderObjects.xml at it.
 
     python tools/elder/tiles.py
 
@@ -19,7 +19,7 @@ sys.path.insert(0, os.path.dirname(HERE))
 
 from PIL import Image  # noqa: E402
 
-from elder.looks import IMAGES, XML_DIRS  # noqa: E402
+from elder.looks import IMAGES, XML_DIR  # noqa: E402
 
 SHEET, COLS = "elderTiles16x16", 64
 LIT = re.compile(r"^(.*) Lit (\d)$")
@@ -185,21 +185,20 @@ def way(sheet, name, body):
 def build():
     sheet = Sheet()
     seen, grounds = set(), 0
-    for d in XML_DIRS:
-        for name, what, pattern in (("ElderGrounds.xml", ground, r'(<Ground type="\w+" id="Elder ([^"]+)">)(.*?)(</Ground>)'),
-                                    ("ElderObjects.xml", side, r'(<Object type="\w+" id="Elder ([^"]+)">)((?:(?!</Object>).)*?<Class>(?:Wall|ConnectedWall|CaveWall)</Class>.*?)(</Object>)'),
-                                    ("ElderObjects.xml", way, r'(<Object type="\w+" id="Elder ([^"]+)">)((?:(?!</Object>).)*?<DrawOnGround ?/>.*?)(</Object>)')):
-            path = os.path.join(d, name)
-            with open(path, encoding="utf-8", newline="") as f:
-                text = f.read()
+    for name, what, pattern in (("ElderGrounds.xml", ground, r'(<Ground type="\w+" id="Elder ([^"]+)">)(.*?)(</Ground>)'),
+                                ("ElderObjects.xml", side, r'(<Object type="\w+" id="Elder ([^"]+)">)((?:(?!</Object>).)*?<Class>(?:Wall|ConnectedWall|CaveWall)</Class>.*?)(</Object>)'),
+                                ("ElderObjects.xml", way, r'(<Object type="\w+" id="Elder ([^"]+)">)((?:(?!</Object>).)*?<DrawOnGround ?/>.*?)(</Object>)')):
+        path = os.path.join(XML_DIR, name)
+        with open(path, encoding="utf-8", newline="") as f:
+            text = f.read()
 
-            def one(m):
-                seen.add(m.group(2))
-                return m.group(1) + what(sheet, m.group(2), m.group(3)) + m.group(4)
-            new = re.sub(pattern, one, text, flags=re.S)
-            if new != text:
-                with open(path, "w", encoding="utf-8", newline="") as f:
-                    f.write(new)
+        def one(m):
+            seen.add(m.group(2))
+            return m.group(1) + what(sheet, m.group(2), m.group(3)) + m.group(4)
+        new = re.sub(pattern, one, text, flags=re.S)
+        if new != text:
+            with open(path, "w", encoding="utf-8", newline="") as f:
+                f.write(new)
     from elder.drawn import edges, floors, walls
     unknown = (set(floors.FLOORS) | set(floors.TOPS) | set(walls.WALLS) | set(edges.EDGES) | set(floors.PATHS)) - seen
     if unknown:

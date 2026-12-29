@@ -768,7 +768,7 @@ class Gear:
             s = self.sheets.get(sheet)
             if s is None and sheet in self._image_sets:
                 path, tw, th, bw, bh = self._image_sets[sheet]
-                full = os.path.join(wd.ROOT, "client", "src", path.replace("/", os.sep))
+                full = os.path.join(wd.ROOT, "assets", path.replace("/", os.sep))
                 if os.path.isfile(full):
                     sw, sh = png_size(full)
                     s = self.sheets[sheet] = ("s%d" % len(self.sheets), full, tw, th, sw, sh, bw, bh)

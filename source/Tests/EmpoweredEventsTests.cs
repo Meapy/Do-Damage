@@ -81,44 +81,6 @@ namespace Tests
             }
         }
 
-        // the server's and the client's copies of the hearts' XML hold the same shots (Realm 2's
-        // come from build_realm2.py, which writes both)
-        [Fact]
-        public void TheClientHasTheSameShots()
-        {
-            var root = AppContext.BaseDirectory;
-            while (root != null && !Directory.Exists(Path.Combine(root, "client", "src")))
-                root = Path.GetDirectoryName(root);
-            Assert.NotNull(root);
-            var pairs = new[]
-            {
-                ("prod/EmbeddedData_EncountersCXML.xml", "prod/xmls/Encounters.xml"),
-                ("prod/EmbeddedData_mountainTempleObjectCXML.xml", "prod/xmls/mountainTempleObject.xml"),
-                ("prod/EmbeddedData_epicHiveObjectsCXML.xml", "prod/xmls/epicHiveObjects.xml"),
-            };
-            const string begin = "<!-- Empowered realm event";
-            foreach (var (server, client) in pairs)
-            {
-                var s = Blocks(File.ReadAllText(Path.Combine(root, "source", "Shared", "resources", "xml", server)), begin);
-                var c = Blocks(File.ReadAllText(Path.Combine(root, "client", "src", "kabam", "rotmg", "assets", client)), begin);
-                Assert.NotEmpty(s);
-                Assert.Equal(s, c);
-            }
-        }
-
-        // each marked block's shots, the whitespace left out
-        private static List<string> Blocks(string text, string begin)
-        {
-            var list = new List<string>();
-            for (var at = text.IndexOf(begin, StringComparison.Ordinal); at >= 0; at = text.IndexOf(begin, at + 1, StringComparison.Ordinal))
-            {
-                var end = text.IndexOf("<!-- end of the Empowered realm event's shots -->", at, StringComparison.Ordinal);
-                Assert.True(end > at);
-                list.Add(string.Concat(text[at..end].Where(c => !char.IsWhiteSpace(c))));
-            }
-            return list;
-        }
-
         // one in twenty comes Empowered, more with a crowd, at most one in eight or so
         [Fact]
         public void HowOftenOneComesEmpowered()

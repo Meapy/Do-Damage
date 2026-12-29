@@ -72,13 +72,10 @@ namespace Tests
         public void PassagesAreCovered()
         {
             var data = Res.Value.GameData;
-            foreach (var root in new[] { "source/Shared/resources/xml/prod/EmbeddedData_GroundCXML.xml", "client/src/kabam/rotmg/assets/prod/xmls/Ground.xml" })
-            {
-                var grounds = System.Xml.Linq.XElement.Load(Path.Combine(Root(), root)).Elements("Ground")
-                    .Where(g => ((string)g.Attribute("id")).StartsWith("Forrest Floor") && g.Element("Top") != null).ToList();
-                Assert.Equal(14, grounds.Count);
-                Assert.All(grounds, g => Assert.NotNull(g.Element("Roof")));
-            }
+            var grounds = System.Xml.Linq.XElement.Load(Path.Combine(Root(), "assets/xml/prod/Ground.xml")).Elements("Ground")
+                .Where(g => ((string)g.Attribute("id")).StartsWith("Forrest Floor") && g.Element("Top") != null).ToList();
+            Assert.Equal(14, grounds.Count);
+            Assert.All(grounds, g => Assert.NotNull(g.Element("Roof")));
             Assert.True(data.IdToObjectType.ContainsKey("Bramble Bow") && data.IdToObjectType.ContainsKey("Cocoon Quiver"));
         }
 

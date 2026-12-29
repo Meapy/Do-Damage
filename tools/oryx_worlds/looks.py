@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """The looks of Oryx's Sanctuary, Inferno and Elysium: draws floors.py, walls.py, things.py and actors.py onto the
-OryxWorlds sheets and points the three worlds' XML at them, in both copies of each file.
+OryxWorlds sheets and points the three worlds' XML at them.
 
     python tools/oryx_worlds/looks.py            draw, and point the XML at them
     python tools/oryx_worlds/looks.py --xml      only point the XML at them
@@ -26,18 +26,16 @@ from PIL import Image  # noqa: E402
 from elder.looks import ASSETS, IMAGES, ROOT, sheets as manifest  # noqa: E402
 
 STOCK = os.path.join(HERE, "stock.json")
-SERVER = os.path.join(ROOT, "source", "Shared", "resources", "xml")
-CLIENT = os.path.join(ASSETS, "kabam", "rotmg", "assets")
-FILES = [(os.path.join(SERVER, a), os.path.join(CLIENT, b)) for a, b in (
-    ("prod/EmbeddedData_oryxSanctuaryGroundCXML.xml", "prod/xmls/oryxSanctuaryGround.xml"),
-    ("prod/EmbeddedData_oryxSanctuaryObjectsCXML.xml", "prod/xmls/oryxSanctuaryObjects.xml"),
-    ("prod/EmbeddedData_oryxSanctuaryUObjectsCXML.xml", "prod/xmls/oryxSanctuaryUObjects.xml"),
-    ("prod/EmbeddedData_ProjectilesCXML.xml", "prod/xmls/Projectiles.xml"),
-    ("custom/DoomedRealms.xml", "custom/xmls/DoomedRealms.xml"),
-    ("custom/HashCellarGrounds.xml", "custom/xmls/HashCellarGrounds.xml"),
-    ("custom/HashCellarObjects.xml", "custom/xmls/HashCellarObjects.xml"),
-    ("custom/ElysiumGrounds.xml", "custom/xmls/ElysiumGrounds.xml"),
-    ("custom/ElysiumObjects.xml", "custom/xmls/ElysiumObjects.xml"))]
+FILES = [os.path.join(ROOT, "assets", "xml", *n.split("/")) for n in (
+    "prod/oryxSanctuaryGround.xml",
+    "prod/oryxSanctuaryObjects.xml",
+    "prod/oryxSanctuaryUObjects.xml",
+    "prod/Projectiles.xml",
+    "custom/DoomedRealms.xml",
+    "custom/HashCellarGrounds.xml",
+    "custom/HashCellarObjects.xml",
+    "custom/ElysiumGrounds.xml",
+    "custom/ElysiumObjects.xml")]
 OURS = "oryxWorlds"
 # how many of their pixels go to one of what they were, where it isn't two
 FINER = {"Oryx the Mad God 4": 4, "Knight of Doom": 4, "Tree of Doom": 4, "Oryx the Ascended God": 4}
@@ -313,13 +311,12 @@ def build(draw=True):
                          thing(s, body, name, old) if name in things.THINGS else actor(s, body, name) if name in actors.ACTORS else shot(s, body, name, old))
         return done[key]
     changed = []
-    for pair in FILES:
-        for path in pair:
-            with open(path, encoding="utf-8", newline="") as f:
-                text = f.read()
-            new = re.sub(r'<(Object|Ground) type="\w+" id="([^"]+)"[^>]*>.*?</\1>', one, text, flags=re.S)
-            if new != text:
-                changed.append((path, new))
+    for path in FILES:
+        with open(path, encoding="utf-8", newline="") as f:
+            text = f.read()
+        new = re.sub(r'<(Object|Ground) type="\w+" id="([^"]+)"[^>]*>.*?</\1>', one, text, flags=re.S)
+        if new != text:
+            changed.append((path, new))
     left = (set(floors.FLOORS) | set(walls.WALLS) | set(things.THINGS) | set(actors.ACTORS) | {VOID}) - seen
     if left:
         raise SystemExit("no such thing: %s" % sorted(left))

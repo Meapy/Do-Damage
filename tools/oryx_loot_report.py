@@ -65,7 +65,7 @@ def read(rel):
 def bag_types():
     """{item id: <BagType>} from the server's XML."""
     out = {}
-    for f in glob.glob(os.path.join(ROOT, "source", "Shared", "resources", "xml", "**", "*.xml"), recursive=True):
+    for f in glob.glob(os.path.join(ROOT, "assets", "xml", "**", "*.xml"), recursive=True):
         try:
             tree = ET.parse(f)
         except ET.ParseError:

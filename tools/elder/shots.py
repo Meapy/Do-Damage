@@ -22,7 +22,7 @@ sys.path.insert(0, os.path.dirname(HERE))
 
 from PIL import Image  # noqa: E402
 
-from elder.looks import IMAGES, XML_DIRS  # noqa: E402
+from elder.looks import IMAGES, XML_DIR  # noqa: E402
 
 FILES = ("DoomedRealms.xml", "ElderObjects.xml", "Resurrection.xml", "ElderHeroic.xml", "ManorVault.xml")
 SHEET, CELL, OUT = "elderShots48x48", 48, "ElderShots.xml"
@@ -95,22 +95,21 @@ def patch(block, monster, theme):
 def apply(files=FILES):
     of = dungeons()
     n = 0
-    for d in XML_DIRS:
-        for name in files:
-            path = os.path.join(d, name)
-            text, found = objects_of(path)
-            out, at = [], 0
-            for m in found:
-                monster = m.group(2)
-                theme = of.get(re.sub("^Empowered ", "", monster))
-                if theme and "<Projectile" in m.group(0):
-                    out += [text[at:m.start()], patch(m.group(0), monster, theme)]
-                    at = m.end()
-                    n += 1
-            new = soul_bolt("".join(out) + text[at:])
-            if new != text:
-                with open(path, "w", encoding="utf-8", newline="") as f:
-                    f.write(new)
+    for name in files:
+        path = os.path.join(XML_DIR, name)
+        text, found = objects_of(path)
+        out, at = [], 0
+        for m in found:
+            monster = m.group(2)
+            theme = of.get(re.sub("^Empowered ", "", monster))
+            if theme and "<Projectile" in m.group(0):
+                out += [text[at:m.start()], patch(m.group(0), monster, theme)]
+                at = m.end()
+                n += 1
+        new = soul_bolt("".join(out) + text[at:])
+        if new != text:
+            with open(path, "w", encoding="utf-8", newline="") as f:
+                f.write(new)
     return n // 2
 
 
@@ -118,7 +117,7 @@ def fired():
     """Every shot the dungeons' monsters fire: {(theme, stock or given name, raised)}."""
     of, out = dungeons(), set()
     for name in FILES:
-        for m in objects_of(os.path.join(XML_DIRS[0], name))[1]:
+        for m in objects_of(os.path.join(XML_DIR, name))[1]:
             theme = of.get(re.sub("^Empowered ", "", m.group(2)))
             if theme:
                 for now in re.findall(r"<Projectile\b.*?<ObjectId>([^<]*)</ObjectId>", m.group(0), re.S):
@@ -199,9 +198,8 @@ def build():
     with open(TYPES, "w", encoding="utf-8", newline="\n") as f:
         json.dump(types, f, indent=1, sort_keys=True)
         f.write("\n")
-    for d in XML_DIRS:
-        with open(os.path.join(d, OUT), "w", encoding="utf-8", newline="\n") as f:
-            f.write("\n".join(lines + ["</Objects>", ""]))
+    with open(os.path.join(XML_DIR, OUT), "w", encoding="utf-8", newline="\n") as f:
+        f.write("\n".join(lines + ["</Objects>", ""]))
     return len(names)
 
 

@@ -3,7 +3,7 @@ Sanctum's (AGPL-3.0, as this repository).
 
     python tools/draw_forest_maze.py --from <exalted-sanctum>/client/Assets/StreamingAssets/Sheets
 
-Writes client/src/kabam/rotmg/assets/custom/images/ForestMazeObjects8x8.png: 0 the Bramble Bow, 1
+Writes assets/custom/images/ForestMazeObjects8x8.png: 0 the Bramble Bow, 1
 the Cocoon Quiver, 2 the bow's thorn, 3 the quiver's arrow, redrawn as tools/draw_docks.py does.
 Their objects are in xml/custom/ForestMazeItems.xml. It needs Pillow.
 """

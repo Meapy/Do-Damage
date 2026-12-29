@@ -8,7 +8,7 @@ as they are: from exaltChars8x8rEncountersEmbed_.png, whose cells are 8x8 with a
 right and below (9 apart), rows 161 (Summoner), 217 (Druid) and 218 (its beast form), each a row of
 seven frames.
 
-Writes client/src/kabam/rotmg/assets/custom/images/TheatreChars8x8.png (56x24: row 0 the Summoner
+Writes assets/custom/images/TheatreChars8x8.png (56x24: row 0 the Summoner
 Puppet, row 1 the Druid Puppet, row 2 its beast). Their objects are in xml/custom/PuppetTheatre.xml.
 It needs Pillow.
 """
@@ -18,7 +18,7 @@ import os
 from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT = os.path.join(ROOT, "client", "src", "kabam", "rotmg", "assets", "custom", "images", "TheatreChars8x8.png")
+OUT = os.path.join(ROOT, "assets", "custom", "images", "TheatreChars8x8.png")
 ROWS = [161, 217, 218]
 
 

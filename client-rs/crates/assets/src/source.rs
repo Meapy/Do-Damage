@@ -1,8 +1,8 @@
 //! Where asset files come from: the disk on desktop, HTTP in a browser.
 //!
 //! Layouts:
-//! - **Development:** the manifest is `client-rs/assets/manifest.json` and the files are under
-//!   `client/src`, found by walking up from the working directory or the executable.
+//! - **Development:** the manifest is `assets/manifest.json` of the repository, with the files
+//!   beside it, found by walking up from the working directory or the executable.
 //! - **Packaged (desktop and web):** `assets/manifest.json` and the files under `assets/`, beside
 //!   the executable or the web page.
 
@@ -34,7 +34,7 @@ impl AssetSource {
         Ok(manifest)
     }
 
-    /// A file named by the manifest (a path relative to `client/src`).
+    /// A file named by the manifest (a path relative to `assets`).
     pub async fn load(&self, path: &str) -> Result<Vec<u8>> {
         fetch(&format!("{}{}{}", self.files, path, self.query_for(path))).await
     }
@@ -64,17 +64,16 @@ mod imp {
                 if let Some(dir) = exe.parent() {
                     let packaged = dir.join("assets");
                     if packaged.join("manifest.json").is_file() {
-                        return Ok(Self::from_paths(&packaged.join("manifest.json"), &packaged));
+                        return Ok(Self::from_dir(&packaged));
                     }
                 }
             }
             let starts = [std::env::current_dir().ok(), std::env::current_exe().ok()];
             for start in starts.into_iter().flatten() {
                 for dir in start.ancestors() {
-                    let manifest = dir.join("client-rs").join("assets").join("manifest.json");
-                    let src = dir.join("client").join("src");
-                    if manifest.is_file() && src.is_dir() {
-                        return Ok(Self::from_paths(&manifest, &src));
+                    let assets = dir.join("assets");
+                    if dir.join("client-rs").is_dir() && assets.join("manifest.json").is_file() {
+                        return Ok(Self::from_dir(&assets));
                     }
                 }
             }
@@ -83,9 +82,9 @@ mod imp {
             ))
         }
 
-        fn from_paths(manifest: &Path, files: &Path) -> Self {
-            let slash = |p: &Path| p.to_string_lossy().replace('\\', "/");
-            Self::new(slash(manifest), slash(files))
+        fn from_dir(assets: &Path) -> Self {
+            let dir = assets.to_string_lossy().replace('\\', "/");
+            Self::new(format!("{dir}/manifest.json"), dir)
         }
     }
 

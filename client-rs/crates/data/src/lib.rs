@@ -172,7 +172,7 @@ mod tests {
     }
 
     /// Every monster's and player's picture is on its sheet. One past the end draws nothing: a
-    /// sheet registered in tools/gen_rs_manifest.py with the whole sheet's size, not one
+    /// sheet registered in assets/manifest.json with the whole sheet's size, not one
     /// character's block, holds one character, and the rest are invisible.
     #[test]
     fn animated_pictures_are_on_their_sheets() {

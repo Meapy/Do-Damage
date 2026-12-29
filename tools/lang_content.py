@@ -6,7 +6,7 @@ client-rs/app/lang/<code>.json instead, with `tr`.)
     python tools/lang_content.py --missing  # what each language still lacks
     python tools/lang_content.py --prune    # drop lines the game no longer has
 
-The tables are client/src/lang/<code>.json, {"names": {...}, "lines": {...}}: English to
+The tables are assets/lang/<code>.json, {"names": {...}, "lines": {...}}: English to
 the language's own. A line the servers put together has its holes numbered: `$"{name} joined."` is
 "{0} joined.", and the client finds which line a finished one was made from (content.rs, `said`). A line a
 table lacks is shown in English, so add content first and its translations in the same commit.
@@ -22,7 +22,7 @@ import wiki_data as wd  # noqa: E402
 
 ROOT = wd.ROOT
 MENUS = os.path.join(ROOT, "client-rs", "app", "lang")
-OUT = os.path.join(ROOT, "client", "src", "lang")
+OUT = os.path.join(ROOT, "assets", "lang")
 DATA = os.path.join(ROOT, "source", "Shared", "resources", "data")
 
 # --- C# -------------------------------------------------------------------------------------------

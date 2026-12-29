@@ -35,7 +35,7 @@ since) first fetches the files it lacks (sync_releases), so it never puts an old
 
 Before building, it publishes the desktop client (tools/build_client_rs.py --package --publish,
 with --account https://<site>/api, or http://<public_address>:<account port> without a site) when the
-client changed since the newest release in dist/client: anything under client-rs/ or client/src/
+client changed since the newest release in dist/client: anything under client-rs/ or assets/
 (its assets) since that release's commit. That needs the main checkout on main with those folders
 committed (the release is signed with build/client-update.key, which only the main checkout has),
 and a version in client-rs/Cargo.toml above the release's, with its changelog section named.
@@ -237,7 +237,7 @@ def player_account(cfg):
     return "http://%s:%d" % (cfg["public_address"], cfg["ports"]["account"])
 
 
-CLIENT_PATHS = ["client-rs", "client/src"]
+CLIENT_PATHS = ["client-rs", "assets"]
 
 
 def client_change():
@@ -274,7 +274,7 @@ def publish_client(cfg):
         sys.exit(why + ", but this checkout isn't on main: releases are published from main, after the"
                  " release's pull request is merged." + stop)
     if git("status", "--porcelain", "--", *CLIENT_PATHS)[1]:
-        sys.exit(why + ", but client-rs/ or client/src/ has uncommitted changes." + stop)
+        sys.exit(why + ", but client-rs/ or assets/ has uncommitted changes." + stop)
     if published and version_key(current) <= version_key(published):
         sys.exit(why + ", but client-rs/Cargo.toml still says %s: raise the version and name its"
                  " changelog section." % current + stop)

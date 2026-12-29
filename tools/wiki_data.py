@@ -15,7 +15,7 @@ import xml.etree.ElementTree as ET
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, "source")
-XML = os.path.join(SRC, "Shared", "resources", "xml")
+XML = os.path.join(ROOT, "assets", "xml")
 WORLDS = os.path.join(SRC, "Shared", "resources", "worlds")
 LOGIC = os.path.join(SRC, "WorldServer", "logic")
 COMMANDS = os.path.join(SRC, "WorldServer", "core", "commands")
@@ -1329,10 +1329,10 @@ def shop_items():
 
 
 def image_sets():
-    """The client's sprite sheets: {name: (path under client/src, tile width, tile height, block
+    """The client's sprite sheets: {name: (path under assets, tile width, tile height, block
     width, block height)}, from the Rust client's asset manifest. Index n is the nth block; a block
     is one tile, or an animated character's frames."""
-    with open(os.path.join(ROOT, "client-rs", "assets", "manifest.json"), encoding="utf-8") as f:
+    with open(os.path.join(ROOT, "assets", "manifest.json"), encoding="utf-8") as f:
         manifest = json.load(f)
     out = {s["name"]: (s["file"], s["w"], s["h"], s["w"], s["h"]) for s in manifest["image_sets"] if s.get("file")}
     # animated characters: each is a block of frames; its first frame is the block's top left tile

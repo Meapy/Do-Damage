@@ -1,8 +1,7 @@
 # Parity with the AIR client
 
-Everything the AIR client (`client/src`) lets a player do, and where the Rust client stands. The
-Rust client replaces the AIR one only when nothing here is left at "To do" (or knowingly dropped).
-Update the status when a feature lands.
+Everything the original AIR client let a player do, and what the Rust client that replaced it does
+instead. The AIR client's code was removed on 2026-12-29; it's in the history before then.
 
 Sources: the screens (`com/company/assembleegameclient/screens`, `kabam/rotmg/ui/view`), the
 server messages it handles (`GameServerConnection.mapMessages`), the account server calls it makes

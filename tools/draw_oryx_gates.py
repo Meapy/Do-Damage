@@ -11,7 +11,7 @@
   (a radiant star on white and gold, with wings). They're 16x16 for the detail; the client draws
   16-pixel items at the size of the 8-pixel ones (hud.rs, item_icon).
 
-Both go in the client's custom/images (registered for the Rust client by tools/gen_rs_manifest.py).
+Both go in the client's custom/images (listed in assets/manifest.json).
 The cells are at fixed places (below), which tools/build_hash_cellar.py, tools/build_elysium.py and
 the incantations' XML point at (DoomedRealms.xml; the Sanctuary's in the prod XML).
 """
@@ -24,7 +24,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from make_elder import write_png  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-IMAGES = os.path.join(ROOT, "client", "src", "kabam", "rotmg", "assets", "custom", "images")
+IMAGES = os.path.join(ROOT, "assets", "custom", "images")
 GATES = ("oryxGates32x32", "OryxGates32x32.png")
 INCANTATIONS = ("oryxIncantations16x16", "OryxIncantations16x16.png")
 

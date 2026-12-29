@@ -9,7 +9,7 @@ and redraws each as ours are drawn: in each cell (or each character's row of fra
 every hue family's shades fall into at most three flat tones, a little brighter and more
 saturated; near-black is our outline black; lone pixels take their neighbours' tone (no dithering).
 
-Writes, in client/src/kabam/rotmg/assets/custom/images: DocksObjects8x8.png,
+Writes, in assets/custom/images: DocksObjects8x8.png,
 DocksObjects16x16.png, DocksChars8x8.png, DocksChars16x16.png. Their objects are in
 xml/custom/DeadwaterDocks.xml. It needs Pillow.
 """
@@ -20,7 +20,7 @@ import os
 from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-IMAGES = os.path.join(ROOT, "client", "src", "kabam", "rotmg", "assets", "custom", "images")
+IMAGES = os.path.join(ROOT, "assets", "custom", "images")
 # (theirs, ours, cell size, a character sheet: rows of frames restyled together)
 SHEETS = [
     ("deadwaterDocksObjects8x8Embed_.png", "DocksObjects8x8.png", 8, False),

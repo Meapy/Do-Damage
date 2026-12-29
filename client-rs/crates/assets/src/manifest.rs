@@ -1,12 +1,12 @@
 use serde::Deserialize;
 
-/// The registrations of the AIR client's `AssetLoader`, in the same order.
+/// `assets/manifest.json`: everything the client loads.
 #[derive(Debug, Clone, Deserialize)]
 pub struct Manifest {
-    /// `AssetLibrary.addImageSet`: a sheet cut into `w`×`h` tiles, numbered left to right, top to
+    /// A sheet cut into `w`×`h` tiles, numbered left to right, top to
     /// bottom. A later set with the same name replaces an earlier one.
     pub image_sets: Vec<ImageSetDef>,
-    /// `AnimatedChars.add`: character sheets, one `sheet_w`×`sheet_h` block per character.
+    /// Character sheets, one `sheet_w`×`sheet_h` block per character.
     pub animated_chars: Vec<AnimatedCharDef>,
     pub models: Vec<ModelDef>,
     pub particles: String,
@@ -25,7 +25,7 @@ pub struct Manifest {
     /// across builds until it changes.
     #[serde(default)]
     pub versions: std::collections::HashMap<String, String>,
-    /// `Emotes`: words drawn as pictures in chat and speech balloons.
+    /// Words drawn as pictures in chat and speech balloons.
     #[serde(default)]
     pub emotes: Vec<EmoteDef>,
 }
@@ -119,5 +119,53 @@ impl Manifest {
             .iter()
             .flat_map(|c| std::iter::once(c.file.as_str()).chain(c.mask.as_deref()));
         sets.chain(chars).filter(|f| seen.insert(*f)).collect()
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::Manifest;
+    use std::collections::BTreeSet;
+    use std::path::{Path, PathBuf};
+
+    /// What only the servers (the worlds) and the wiki (the sets) read.
+    const OTHERS: [&str; 4] =
+        ["xml/Dungeons.xml", "xml/Worlds.xml", "xml/custom/DoomedRealmsWorlds.xml", "xml/prod/EquipmentSets.xml"];
+
+    fn files(dir: &Path, root: &Path, out: &mut BTreeSet<String>) {
+        for entry in std::fs::read_dir(dir).unwrap() {
+            let path: PathBuf = entry.unwrap().path();
+            if path.is_dir() {
+                files(&path, root, out);
+            } else {
+                out.insert(path.strip_prefix(root).unwrap().to_string_lossy().replace('\\', "/"));
+            }
+        }
+    }
+
+    /// The manifest is written by hand: every file it names is there (in that very case, which
+    /// Windows wouldn't mind but the Linux servers do), and every file in `assets/` is named.
+    #[test]
+    fn lists_every_asset() {
+        let root = Path::new(concat!(env!("CARGO_MANIFEST_DIR"), "/../../../assets"));
+        let m = Manifest::parse(&std::fs::read(root.join("manifest.json")).unwrap()).unwrap();
+        let mut named: BTreeSet<String> = m.sheet_files().into_iter().map(String::from).collect();
+        named.extend(m.models.iter().map(|x| x.file.clone()));
+        named.extend(m.ground_xml.iter().chain(&m.object_xml).chain(&m.region_xml).cloned());
+        named.extend([m.particles.clone(), m.fonts.regular.clone(), m.fonts.bold.clone()]);
+        for font in &m.fonts.others {
+            named.insert(font.regular.clone());
+            named.extend(font.bold.clone());
+        }
+        named.extend(m.texts.values().cloned());
+        named.extend(m.screens.title.clone());
+
+        let mut there = BTreeSet::new();
+        files(root, root, &mut there);
+        there.retain(|f| f != "manifest.json" && !f.ends_with("OFL.txt") && !f.ends_with("desktop.ini"));
+        let missing: Vec<_> = named.difference(&there).collect();
+        assert!(missing.is_empty(), "the manifest names files that aren't there: {missing:?}");
+        let unnamed: Vec<_> = there.difference(&named).filter(|f| !OTHERS.contains(&f.as_str())).collect();
+        assert!(unnamed.is_empty(), "list these in assets/manifest.json: {unnamed:?}");
     }
 }

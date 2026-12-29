@@ -1,15 +1,13 @@
 # Rust client
 
-The game's client, "Do Damage" to players: a Rust rewrite of the AIR client for Windows, Linux,
-macOS and the browser, with the same art and server protocol. Browsers (and desktop clients built
+The game's client, "Do Damage" to players: in Rust, for Windows, Linux, macOS and the browser. It
+replaced the original Adobe AIR client, with its art and server protocol. Browsers (and desktop clients built
 for `https://dodmg.com/api`) reach the servers through the WebSocket bridge in `gateway`. Read
-[../AGENTS.md](../AGENTS.md) first; [PARITY.md](PARITY.md) lists what the AIR client did and
-what's still to port.
+[../AGENTS.md](../AGENTS.md) first; [PARITY.md](PARITY.md) lists what the AIR client did.
 
 ## Build and run
 
 ```
-python tools\gen_rs_manifest.py              # after the asset lists change
 cd client-rs; cargo run -p bsk-client        # desktop, development layout (a bare `cargo run` can't pick a binary)
 cargo test -p bsk-client                     # includes the translation checks
 python tools\build_client_rs.py              # build\client-rs\native: exe + assets\
@@ -22,7 +20,7 @@ fresh worktree's first release build takes about 5 minutes.
 - **Releasing to players** (ask the owner first; ../AGENTS.md, Git, "Releasing"): on the release
   branch raise the version and name the changelog section, then squash-merge its pull request. The
   merge deploys it: GitHub's `client` job runs `deploy.py --publish-only`, which, when
-  `client-rs/` or `client/src/` changed since the server's newest release, builds with
+  `client-rs/` or `assets/` changed since the server's newest release, builds with
   `--account https://<site>/api --package --publish` and stops the deploy if the version wasn't
   raised. It writes `dist\Do-Damage-windows.zip` (the website's download) and the release's files
   (only the blobs the server lacks, `bsk-publish --known`), and the `deploy` job puts them on the
@@ -78,7 +76,7 @@ fresh worktree's first release build takes about 5 minutes.
   (type with `Input.insertText`). Wait for `window.bskReady` and for `#loader` to go before the
   first tap, and serve the build with the gateway: Python's `http.server` drops some of the
   hundreds of downloads. With builds running beside it the headless page can stop drawing.
-- **Window title** is "Do Damage", never "betterSkillys" (the AIR client's). Settings and the
+- **Window title** is "Do Damage", never "betterSkillys". Settings and the
   saved login stay in `betterSkillys-rs` folders.
 
 ## Languages
@@ -102,7 +100,7 @@ used. For text players see:
 - One English word with two meanings needs two keys: `tr("metal::Gold")` shows as "Gold" in English
   and leaves plain "Gold" for the currency.
 - **Fonts:** Myriad Pro lacks Japanese, Korean, Chinese, Thai and part of Vietnamese, so those use Noto
-  Sans (`client/src/com/company/ui/fonts/noto/`, cut down by `tools/build_fonts.py`, which keeps
+  Sans (`assets/fonts/noto/`, cut down by `tools/build_fonts.py`, which keeps
   the common characters and every one the tables use). Korean, Japanese and Chinese have no bold
   file, to keep the download small: `text.rs` (`thickened`) makes it from the regular. When the font test names a missing character,
   run that tool on a folder of the full fonts from github.com/notofonts. A language's font is loaded
@@ -121,7 +119,7 @@ used. For text players see:
   new windows with `--lang de` and `--lang ru` in a `--shot`, and wrapped text with `--lang ja`.
 - **The game's data and what the servers send** (`app/src/content.rs`): item, monster and place
   names, descriptions, quests, speech, messages. The servers and the XML stay English; tables of
-  their own, `client/src/lang/<code>.json` (`names` and `lines`, English to the language's own; the
+  their own, `assets/lang/<code>.json` (`names` and `lines`, English to the language's own; the
   manifest's `texts`), are loaded for the language in use.
   - Names: `GameData::rename` puts them in every `display_id`, so draw that. `desc.english` is the
     name as the data has it: compare with that or `desc.id`, never `display_id`, and search with
@@ -136,8 +134,9 @@ used. For text players see:
     server lines as one whole interpolated string, not joined pieces (a choice in a hole, `(n == 1 ?
     "item waits" : "items wait")`, becomes a line for each answer; what can't be read out of the code
     goes in the tool's `JOINED`). To find what a screen still shows in English, play it with
-    `RUST_LOG=debug` and look for "not translated" in the log. Then run `tools/build_fonts.py` and
-    `tools/gen_rs_manifest.py` (a new language) and the client's `content` tests (holes, fonts).
+    `RUST_LOG=debug` and look for "not translated" in the log. Then run `tools/build_fonts.py`,
+    list a new language's file under `texts` in `assets/manifest.json`, and run the client's
+    `content` tests (holes, fonts).
 - Not translated: player names, the What's New window and the logs. A goal's tier and Overdrive
   names are the client's own (`community::SERVER_NAMES`).
 
@@ -320,10 +319,10 @@ Example, the Arena (portal in the shrine's floor north-west of the spawn; monste
   `--shot`: a `/c/Users/...` path stays on the sign-in screen or saves nothing.
 - **A monster that isn't drawn** shows only its shadow and health bar, with nothing in the log (its
   picture is past the end of its sheet, or the sheet isn't in the manifest): after new art, look for
-  the monsters themselves in a `--shot`. In `tools/gen_rs_manifest.py` an animated sheet's last two
-  sizes are one character's block (56x8 for a row of 8x8), not the whole sheet's.
+  the monsters themselves in a `--shot`. In `assets/manifest.json` an animated sheet's `sheet_w`
+  and `sheet_h` are one character's block (56x8 for a row of 8x8), not the whole sheet's.
 - **Comparing frame rates:** give the old client the old assets: it reads the checkout it's started
-  in, so unpack `git archive HEAD client/src client-rs/assets` somewhere and start it from there.
+  in, so unpack `git archive HEAD assets client-rs/Cargo.toml` somewhere and start it from there.
   Compare `v.objects` (or the section you changed) and `tri verts`, not only fps, which swings by a
   third with what else the PC is doing, and run old and new in turn. After a `pointer shown` in the
   log, drop the rest: someone's mouse came into the window, and a click walks the character off.
@@ -533,7 +532,7 @@ slot after it (check with `--no-raw`). The old Redis takes one field per `hset`.
 
 | Part | What |
 |---|---|
-| `assets/manifest.json` | Generated by `tools/gen_rs_manifest.py`; paths relative to `client/src` |
+| `../assets/manifest.json` | What the client loads: every sheet, character, model, XML, font and translation, paths relative to `assets/` |
 | `crates/assets` | Manifest types; loads from disk, or over HTTP in a browser |
 | `crates/render` | wgpu renderer: instanced quads from shelf-packed atlas pages |
 | `crates/proto` | All messages and framing, no I/O; golden byte tests from the server's C# layouts |
@@ -546,8 +545,8 @@ slot after it (check with `--no-raw`). The old Redis takes one field per `hset`.
 | `gateway` | Web server and WebSocket bridge |
 | `publish` | `bsk-publish`, the release tool |
 
-- **Assets:** development reads `client/src` directly; packaged builds carry
-  `assets/manifest.json` and `assets/`. Atlas pages are 4096² or the GPU's limit (WebGL2 may be
+- **Assets:** development reads the repository's `assets/`; packaged builds carry
+  the files its manifest lists. Atlas pages are 4096² or the GPU's limit (WebGL2 may be
   2048); bigger sheets are cut on tile boundaries (`Sheet::rect`). The surface is non-sRGB and the
   atlas premultiplied, so blending matches Flash.
 - **Signing in:** the client opens on its main menu (`Screen::Home`). The account server is

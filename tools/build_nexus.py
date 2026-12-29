@@ -754,7 +754,7 @@ def preview(g, path, floor_portals=True):
     from PIL import Image
     from nexus_garden import render
     textures, _ = cm.game_data()
-    manifest = __import__("json").load(open(os.path.join(ROOT, "client-rs", "assets", "manifest.json"), encoding="utf-8"))
+    manifest = __import__("json").load(open(os.path.join(ROOT, "assets", "manifest.json"), encoding="utf-8"))
     sheets = {s["name"]: s for s in manifest["image_sets"]}
     cache, meshes = {}, {}
 
@@ -764,7 +764,7 @@ def preview(g, path, floor_portals=True):
             if name in textures and textures[name][0] in sheets:
                 sheet, index = textures[name]
                 s = sheets[sheet]
-                img = Image.open(os.path.join(ROOT, "client", "src", s["file"])).convert("RGBA")
+                img = Image.open(os.path.join(ROOT, "assets", s["file"])).convert("RGBA")
                 cols = img.width // s["w"]
                 box = ((index % cols) * s["w"], (index // cols) * s["h"])
                 cache[name] = img.crop(box + (box[0] + s["w"], box[1] + s["h"]))

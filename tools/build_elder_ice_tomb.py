@@ -15,11 +15,9 @@ Both tombs' behaviours are one builder's (BehaviorDb.IceTomb.cs), so an id here 
 the regular one's.
 
 Outputs (generated, don't edit): the map, source/Shared/resources/worlds/Doomed/Elder Ice Tomb.jm;
-ElderIceTombGrounds.xml and ElderIceTombObjects.xml in source/Shared/resources/xml/custom and the
-client's custom/xmls; the sheets ElderIceTomb8x8.png, 48x48, ElderIceTombShots32x32.png and
+ElderIceTombGrounds.xml and ElderIceTombObjects.xml in assets/xml/custom; the sheets ElderIceTomb8x8.png, 48x48, ElderIceTombShots32x32.png and
 ElderIceTombChars48x48.png and 80x80, ElderIceTomb16x16.png (its floors and walls, tools/ice_tomb/elder_tiles.py)
-and ElderIceTombRaised80x80.png (the Court raised) in the client's custom/images (registered for the Rust client by
-tools/gen_rs_manifest.py). Type codes stay in tools/ice_tomb/elder_types.json. Needs Pillow.
+and ElderIceTombRaised80x80.png (the Court raised) in the client's custom/images (listed in assets/manifest.json). Type codes stay in tools/ice_tomb/elder_types.json. Needs Pillow.
 """
 import math
 import os
@@ -36,8 +34,7 @@ import xml.etree.ElementTree as ET  # noqa: E402
 
 ELDER = "Elder "
 OUT_MAP = os.path.join(tomb.ROOT, "source", "Shared", "resources", "worlds", "Doomed", "Elder Ice Tomb.jm")
-OUT_XML = {k: [os.path.join(tomb.XML_DIR, "custom", "ElderIceTomb%s.xml" % n),
-               os.path.join(tomb.CLIENT, "custom", "xmls", "ElderIceTomb%s.xml" % n)]
+OUT_XML = {k: [os.path.join(tomb.XML_DIR, "custom", "ElderIceTomb%s.xml" % n)]
            for k, n in (("grounds", "Grounds"), ("objects", "Objects"))}
 TYPES = os.path.join(tomb.ROOT, "tools", "ice_tomb", "elder_types.json")
 # the Court raised by a Necromantic Relic (their Empowered forms in Resurrection.xml, by

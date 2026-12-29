@@ -38,7 +38,7 @@ namespace WorldServer.core.market
     //   to the Nexus (OnEnterNexus).
     public sealed partial class Marketplace
     {
-        // the Market Broker's class (Shared/resources/xml/custom/CustomObjects.xml): walking up
+        // the Market Broker's class (assets/xml/custom/CustomObjects.xml): walking up
         // to it opens the window in the Rust client
         public const string BrokerClass = "MarketNPC";
         public const int TaxPercent = 5;

@@ -11,7 +11,7 @@ Admins approve or reject them in the editor's Review tab. `apply` fetches what's
 (`<server>/sprites/approved`, public) and, for each one not in the catalog yet:
 
   * draws it into the next free cell of the community sheet of its size,
-    client/src/kabam/rotmg/assets/custom/images/CommunitySprites8x8.png or 16x16 (a row of 16
+    assets/custom/images/CommunitySprites8x8.png or 16x16 (a row of 16
     cells is added when the sheet is full; cells are never reused);
   * adds it to the catalog, source/Shared/resources/data/community_sprites.json (who drew it,
     which cell, what for);
@@ -51,17 +51,14 @@ import urllib.request
 import xml.etree.ElementTree as ET
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-IMAGES = os.path.join(ROOT, "client", "src", "kabam", "rotmg", "assets", "custom", "images")
+IMAGES = os.path.join(ROOT, "assets", "custom", "images")
 CATALOG = os.path.join(ROOT, "source", "Shared", "resources", "data", "community_sprites.json")
 CHANGELOG = os.path.join(ROOT, "client-rs", "CHANGELOG.md")
 PR_BODY = os.path.join(ROOT, "PR-BODY.md")
-XML_GLOBS = [
-    os.path.join(ROOT, "client", "src", "kabam", "rotmg", "assets", "**", "xmls", "*.xml"),
-    os.path.join(ROOT, "source", "Shared", "resources", "xml", "**", "*.xml"),
-]
+XML_GLOB = os.path.join(ROOT, "assets", "xml", "**", "*.xml")
 DEFAULT_SERVER = "https://dodmg.com/api"
 
-# by size: the sheet's name in the manifest (tools/gen_rs_manifest.py) and its file
+# by size: the sheet's name in the manifest (assets/manifest.json) and its file
 SHEETS = {
     8: ("communitySprites8x8", os.path.join(IMAGES, "CommunitySprites8x8.png")),
     16: ("communitySprites16x16", os.path.join(IMAGES, "CommunitySprites16x16.png")),
@@ -190,10 +187,7 @@ def next_index(cat, sheet):
 # ---- the XML ------------------------------------------------------------------------------------
 
 def xml_files():
-    files = []
-    for g in XML_GLOBS:
-        files += glob.glob(g, recursive=True)
-    return sorted(set(files))
+    return sorted(glob.glob(XML_GLOB, recursive=True))
 
 
 def item_ids():
@@ -205,7 +199,7 @@ def item_ids():
     return ids
 
 
-MANIFEST = os.path.join(ROOT, "client-rs", "assets", "manifest.json")
+MANIFEST = os.path.join(ROOT, "assets", "manifest.json")
 
 
 def current_pixels(item, size):
@@ -225,7 +219,7 @@ def current_pixels(item, size):
                 index = int(re.search(r"<Index>([^<]*)</Index>", t.group(1)).group(1).strip(), 0)
                 with open(MANIFEST, encoding="utf-8") as mf:
                     entry = next(e for e in json.load(mf)["image_sets"] if e["name"] == sheet)
-                img = Image.open(os.path.join(ROOT, "client", "src", entry["file"])).convert("RGBA")
+                img = Image.open(os.path.join(ROOT, "assets", entry["file"])).convert("RGBA")
                 w, h = entry["w"], entry["h"]
                 cols = img.width // w
                 x0, y0 = (index % cols) * w, (index // cols) * w

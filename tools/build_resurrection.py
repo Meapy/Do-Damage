@@ -10,10 +10,10 @@ the boss again in its Empowered form: the same fight, bigger, harder, faster, wi
 attacks on top and better loot.
 
 Writes, from the game's data:
-- `Resurrection8x8.png` and `Resurrection16x16.png` (client/src/kabam/rotmg/assets/custom/images,
-  `resurrection8x8` and `resurrection16x16`, which tools/gen_rs_manifest.py registers): the relic,
+- `Resurrection8x8.png` and `Resurrection16x16.png` (assets/custom/images,
+  `resurrection8x8` and `resurrection16x16`, listed in assets/manifest.json): the relic,
   the soul bolt, a wisp, the ritual's soul and the Wailing Soul.
-- `Resurrection.xml`, in source/Shared/resources/xml/custom and the client's custom/xmls: the relic,
+- `Resurrection.xml`, in assets/xml/custom: the relic,
   the soul bolt, the ritual's soul, the Wailing Soul, and for each boss in BOSSES its remains (its
   own art, lying down, `<Corpse/>`, with the `Souls` effect) and its Empowered form (a copy of the
   boss, a fifth bigger, with the soul bolt as projectile SOUL_BOLT and the souls around it).
@@ -51,11 +51,11 @@ sys.path.insert(0, os.path.join(ROOT, "tools"))
 import rework_buff_auras  # noqa: E402
 import wiki_data  # noqa: E402
 
-XML_DIR = os.path.join(ROOT, "source", "Shared", "resources", "xml")
-ASSETS = os.path.join(ROOT, "client", "src", "kabam", "rotmg", "assets", "custom")
+XML_DIR = os.path.join(ROOT, "assets", "xml")
+ASSETS = os.path.join(ROOT, "assets", "custom")
 SHEET8 = os.path.join(ASSETS, "images", "Resurrection8x8.png")
 SHEET16 = os.path.join(ASSETS, "images", "Resurrection16x16.png")
-OUTPUTS = [os.path.join(XML_DIR, "custom", "Resurrection.xml"), os.path.join(ASSETS, "xmls", "Resurrection.xml")]
+OUTPUTS = os.path.join(XML_DIR, "custom", "Resurrection.xml")
 CONFIG = os.path.join(ROOT, "source", "Shared", "resources", "data", "resurrection.json")
 SFX = os.path.join(ROOT, "source", "Shared", "resources", "web", "sfx", "monster")
 TYPES = os.path.join(ROOT, "tools", "resurrection", "types.json")
@@ -545,7 +545,7 @@ DROP_TAGS = ("Tier", "DisplayId", "Description", "Soulbound", "BagType", "FameBo
 
 
 def manifest_sets():
-    m = json.load(open(os.path.join(ROOT, "client-rs", "assets", "manifest.json")))
+    m = json.load(open(os.path.join(ROOT, "assets", "manifest.json")))
     return {s["name"]: s for s in m["image_sets"]}
 
 
@@ -616,7 +616,7 @@ def build_uts(objects, types, root, first_cell):
         tex = objects[SPRITE_FROM.get(name, base_id)].find("Texture")
         s = sets[tex.findtext("File")]
         index = int(tex.findtext("Index"), 0)
-        img = Image.open(os.path.join(ROOT, "client", "src", s["file"])).convert("RGBA")
+        img = Image.open(os.path.join(ROOT, "assets", s["file"])).convert("RGBA")
         cols = img.width // s["w"]
         x0, y0 = (index % cols) * s["w"], (index // cols) * s["h"]
         cell = img.crop((x0, y0, x0 + s["w"], y0 + s["h"]))
@@ -1015,7 +1015,7 @@ def write_sound(samples, path):
 # of its own look rather than its base's: an 8x8 sprite drawn here from shapes, pointing up and
 # to the right as RotMG's shots do (<AngleCorrection>1</AngleCorrection>), in cells SHOT_FIRST on
 # of Resurrection8x8.png, and a Projectile object for it. `--shots` writes only these, into the
-# sheet and both copies of Resurrection.xml as they are (the items there were tuned by hand
+# sheet and Resurrection.xml as they are (the items there were tuned by hand
 # since a full run); a full run adds them too.
 
 SHOT_FIRST = 64
@@ -1187,23 +1187,23 @@ def apply_shots(types):
         s8.paste(shot_cell(art), ((SHOT_FIRST + n) * 8, 0))
         objects.append((name, shot, shot_xml(types, name, shot, n, extra)))
     s8.save(SHEET8)
-    for path in OUTPUTS:
-        raw = open(path, "rb").read()
-        bom = raw.startswith(b"\xef\xbb\xbf")
-        text = raw.decode("utf-8-sig")
-        nl = "\r\n" if "\r\n" in text else "\n"
-        for name, shot, obj in objects:
-            # the shot's own object (again), just before the item's
-            text = re.sub(r'[ \t]*<Object type="0x[0-9A-Fa-f]+" id="%s">.*?</Object>\r?\n' % re.escape(shot), "", text, flags=re.S)
-            ET.indent(obj, space="\t", level=1)
-            block = ("\t" + ET.tostring(obj, encoding="unicode")).replace("\n", nl) + nl
-            m = re.search(r'[ \t]*<Object type="0x[0-9A-Fa-f]+" id="%s">(.*?)</Object>' % re.escape(name), text, re.S)
-            if m is None:
-                sys.exit("%s: no %s" % (path, name))
-            body = re.sub(r"<ObjectId>[^<]*</ObjectId>", "<ObjectId>%s</ObjectId>" % shot, m.group(1))
-            text = text[:m.start()] + block + text[m.start():m.start(1)] + body + text[m.end(1):]
-        with open(path, "wb") as f:
-            f.write((b"\xef\xbb\xbf" if bom else b"") + text.encode("utf-8"))
+    path = OUTPUTS
+    raw = open(path, "rb").read()
+    bom = raw.startswith(b"\xef\xbb\xbf")
+    text = raw.decode("utf-8-sig")
+    nl = "\r\n" if "\r\n" in text else "\n"
+    for name, shot, obj in objects:
+        # the shot's own object (again), just before the item's
+        text = re.sub(r'[ \t]*<Object type="0x[0-9A-Fa-f]+" id="%s">.*?</Object>\r?\n' % re.escape(shot), "", text, flags=re.S)
+        ET.indent(obj, space="\t", level=1)
+        block = ("\t" + ET.tostring(obj, encoding="unicode")).replace("\n", nl) + nl
+        m = re.search(r'[ \t]*<Object type="0x[0-9A-Fa-f]+" id="%s">(.*?)</Object>' % re.escape(name), text, re.S)
+        if m is None:
+            sys.exit("%s: no %s" % (path, name))
+        body = re.sub(r"<ObjectId>[^<]*</ObjectId>", "<ObjectId>%s</ObjectId>" % shot, m.group(1))
+        text = text[:m.start()] + block + text[m.start():m.start(1)] + body + text[m.end(1):]
+    with open(path, "wb") as f:
+        f.write((b"\xef\xbb\xbf" if bom else b"") + text.encode("utf-8"))
     types.save()
 
 
@@ -1212,14 +1212,14 @@ def add_new(xml, cfg, s8, s16):
     (items there were tuned by hand since a full run)."""
     fresh = {m.group(1): m.group(0) for m in re.finditer(r'\t<Object type="\w+" id="([^"]+)".*?\n\t</Object>\n', xml, re.S)}
     added = []
-    for path in OUTPUTS:
-        with open(path, encoding="utf-8", newline="") as f:
-            text = f.read()
-        added = [i for i in fresh if ' id="%s"' % i not in text]
-        end = text.rindex("</Objects>")
-        text = text[:end] + "".join(fresh[i] for i in added).replace("\n", "\r\n") + text[end:]
-        with open(path, "w", encoding="utf-8", newline="") as f:
-            f.write(text)
+    path = OUTPUTS
+    with open(path, encoding="utf-8", newline="") as f:
+        text = f.read()
+    added = [i for i in fresh if ' id="%s"' % i not in text]
+    end = text.rindex("</Objects>")
+    text = text[:end] + "".join(fresh[i] for i in added).replace("\n", "\r\n") + text[end:]
+    with open(path, "w", encoding="utf-8", newline="") as f:
+        f.write(text)
     # the cells the sheets have already stay as they are
     for path, new in ((SHEET8, s8), (SHEET16, s16)):
         old = Image.open(path).convert("RGBA")
@@ -1270,11 +1270,11 @@ def main():
         prev.alpha_composite(s16.resize((s16.width * 8, 128), Image.NEAREST), (0, 72))
         prev.save(args.preview)
 
-    for path in OUTPUTS:
-        with open(path, "w", encoding="utf-8", newline="\n") as f:
-            f.write(xml)
-        # the party buffs reach further (tools/rework_buff_auras.py)
-        rework_buff_auras.rework_file(path)
+    path = OUTPUTS
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
+        f.write(xml)
+    # the party buffs reach further (tools/rework_buff_auras.py)
+    rework_buff_auras.rework_file(path)
     # the raised bosses' own looks and shots (tools/elder)
     from elder import looks, shots
     looks.apply(("Resurrection.xml",))

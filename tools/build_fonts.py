@@ -3,7 +3,7 @@ from Google's Noto Sans to the characters people type.
 
     python tools/build_fonts.py <folder with the originals>
 
-Writes client/src/com/company/ui/fonts/noto/*.otf|ttf, which tools/gen_rs_manifest.py lists for
+Writes assets/fonts/noto/*.otf|ttf, which assets/manifest.json lists for
 the Rust client (`fonts.others`; app/src/text.rs loads one when it's first needed). Korean,
 Japanese and Chinese are Regular alone, as their size is in their thousands of letters: the client
 thickens those for bold (`THICKEN` in text.rs). The originals, Regular of each and NotoSans' and
@@ -20,7 +20,7 @@ import sys
 from concurrent.futures import ProcessPoolExecutor
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT = os.path.join(ROOT, "client", "src", "com", "company", "ui", "fonts", "noto")
+OUT = os.path.join(ROOT, "assets", "fonts", "noto")
 
 
 def encodable(codec, rows, cells):
@@ -173,7 +173,7 @@ def cut(job):
     code = LANG[script] + ".json"
     with open(os.path.join(ROOT, "client-rs", "app", "lang", code), encoding="utf-8") as f:
         said = {ord(c) for line in json.load(f).values() for c in line}
-    with open(os.path.join(ROOT, "client", "src", "lang", code), encoding="utf-8") as f:
+    with open(os.path.join(ROOT, "assets", "lang", code), encoding="utf-8") as f:
         said |= {ord(c) for part in json.load(f).values() for line in part.values() for c in line}
     cutter.populate(unicodes=CHARS[script] | said)
     cutter.subset(font)

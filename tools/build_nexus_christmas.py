@@ -9,8 +9,7 @@ floors above it), which the world server plays instead of the islands while the 
 event is on (World.LoadMapFromData, MapEvents: all December, UTC), and the art:
 NexusChristmasGrounds.xml and NexusChristmasObjects.xml (server and client copies), the sheets
 NexusChristmas8x8.png to NexusChristmas48x48.png and NexusChristmasModels128x128.png, and the
-Great Christmas Tree's model (custom/objects/nexusChristmasGreatTree.obj), registered for the
-Rust client by tools/gen_rs_manifest.py. Type codes are kept stable in tools/nexus_garden/christmas_types.json
+Great Christmas Tree's model (custom/objects/nexusChristmasGreatTree.obj), listed in assets/manifest.json. Type codes are kept stable in tools/nexus_garden/christmas_types.json
 (grounds from 0xD400, objects from 0xD500).
 
 Everything the islands have stays where it is, the people, portals, shops and regions with it;
@@ -52,8 +51,8 @@ from nexus_garden import scenery3d  # noqa: E402
 ROOT = cm.ROOT
 EVENT = "Christmas"
 ART_XML = {
-    "grounds": [os.path.join(garden.XML_DIR, "NexusChristmasGrounds.xml"), os.path.join(garden.CLIENT, "xmls", "NexusChristmasGrounds.xml")],
-    "objects": [os.path.join(garden.XML_DIR, "NexusChristmasObjects.xml"), os.path.join(garden.CLIENT, "xmls", "NexusChristmasObjects.xml")],
+    "grounds": os.path.join(garden.XML_DIR, "NexusChristmasGrounds.xml"),
+    "objects": os.path.join(garden.XML_DIR, "NexusChristmasObjects.xml"),
 }
 ART_TYPES = os.path.join(ROOT, "tools", "nexus_garden", "christmas_types.json")
 SHEETS = {size: ("nexusChristmas%dx%d" % (size, size), "NexusChristmas%dx%d.png" % (size, size)) for size in (8, 16, 32, 48)}

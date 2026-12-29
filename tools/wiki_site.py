@@ -17,7 +17,7 @@
   (wiki_gear.Gear).
 - The DPS calculator (dps-calculator.md): its form, tables and dps-data.js are tools/wiki_dps.py's.
 - The loot calculator (loot-calculator.md): its form, tables and loot-data.js are tools/wiki_loot.py's.
-- Sprites are cut from the client's sheets (client/src) by CSS: the sheets are copied to
+- Sprites are cut from the client's sheets (assets) by CSS: the sheets are copied to
   wiki/sheets/ and wiki/sprites.css names them; each sprite is drawn at a whole multiple of its
   pixels, so it stays sharp.
 - wiki.css and wiki.js in website/wiki/ are the wiki's look and its live parts (search, filters,
@@ -168,7 +168,7 @@ class Sprites:
         path, tw, th, bw_, bh = self.sets[name]
         s = self.sheets.get(name)
         if s is None:
-            full = os.path.join(ROOT, "client", "src", path.replace("/", os.sep))
+            full = os.path.join(ROOT, "assets", path.replace("/", os.sep))
             if not os.path.isfile(full):
                 return None
             sw, _ = wiki_gear.png_size(full)

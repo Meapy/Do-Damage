@@ -2,19 +2,18 @@
 """Bring the chat emoji up to date: redraw every emoji on the sheet in Google's Noto Emoji art and
 add the ones Unicode has added since the sheet was made (salute, melting face, shaking face...).
 
-The sheet is client/src/kabam/rotmg/assets/custom/images/Emotes.png, 16 x 16 cells in rows of
-16; client/src/kabam/rotmg/emotes/Emotes.as says which `:code:` shows which cell. This keeps
+The sheet is assets/custom/images/Emotes.png, 16 x 16 cells in rows of
+16; assets/manifest.json (`emotes`) says which `:code:` shows which cell. This keeps
 every cell number as it is (so every existing code still works), puts the new art in the cells,
-and adds a cell and `addEmote` line per new emoji at the end. Emotes that aren't plain emoji (the
+and adds a cell and a line in the list per new emoji at the end. Emotes that aren't plain emoji (the
 bags, :rip:, :kappa:, the :bocchi: animation) are left alone, as is any cell that has no emoji.
-Run tools/gen_rs_manifest.py afterwards: the Rust client reads the codes from its manifest.
 
     python tools/update_emotes.py --cache <folder>          # downloads what it needs into <folder>
     python tools/update_emotes.py --cache <folder> --dry-run
 
 Inputs (downloaded into --cache): GitHub's gemoji list (the `:code:` of every emoji, MIT) and the
 Noto Emoji 72 px PNGs (Apache 2.0, https://github.com/googlefonts/noto-emoji; credited in
-website/wiki/credits.md). Safe to run again: codes already in Emotes.as keep their cell.
+website/wiki/credits.md). Safe to run again: codes already in the list keep their cell.
 """
 import argparse
 import json
@@ -28,8 +27,8 @@ from concurrent.futures import ThreadPoolExecutor
 from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SHEET = os.path.join(ROOT, "client", "src", "kabam", "rotmg", "assets", "custom", "images", "Emotes.png")
-EMOTES_AS = os.path.join(ROOT, "client", "src", "kabam", "rotmg", "emotes", "Emotes.as")
+SHEET = os.path.join(ROOT, "assets", "custom", "images", "Emotes.png")
+MANIFEST = os.path.join(ROOT, "assets", "manifest.json")
 GEMOJI_URL = "https://raw.githubusercontent.com/github/gemoji/master/db/emoji.json"
 NOTO_URL = "https://raw.githubusercontent.com/googlefonts/noto-emoji/main/2D/png/72/{}"
 # Country and region flags aren't in Noto's emoji PNGs; its region-flags folder has them by ISO code.
@@ -38,8 +37,6 @@ CELL = 16
 COLUMNS = 16
 # Extra codes players may type for an emoji, besides gemoji's names.
 EXTRA_ALIASES = {"\U0001fae1": ["salute"]}
-
-ADD = re.compile(r'^\s*addEmote\("((?:[^"\\]|\\.)*)",AssetLibrary\.getImageFromSet\("emotes",(\d+)\)(?:,[^)]*)?\);\s*$')
 
 
 def noto_name(emoji):
@@ -116,22 +113,17 @@ def main():
         gemoji = json.load(f)
     by_alias = {a: e["emoji"] for e in gemoji for a in e["aliases"]}
 
-    with open(EMOTES_AS, encoding="utf-8", newline="") as f:
+    with open(MANIFEST, encoding="utf-8") as f:
         source = f.read()
-    eol = "\r\n" if "\r\n" in source else "\n"
-    lines = source.split(eol)
 
     # What the sheet has: code -> cell, and which emoji each cell shows (from its `:alias:`).
     codes = {}
     cell_emoji = {}
-    last_add = -1
-    for i, line in enumerate(lines):
-        m = ADD.match(line)
-        if not m:
+    for e in json.loads(source)["emotes"]:
+        if len(e["frames"]) != 1 or e["frames"][0][0] != "emotes":
             continue
-        code, idx = m.group(1).replace("\\'", "'"), int(m.group(2))
+        code, idx = e["code"], e["frames"][0][1]
         codes[code] = idx
-        last_add = i
         mm = re.fullmatch(r":([^:]+):", code)
         if mm and mm.group(1) in by_alias:
             cell_emoji.setdefault(idx, by_alias[mm.group(1)])
@@ -215,10 +207,12 @@ def main():
         sheet.paste(im, ((idx % COLUMNS) * CELL, (idx // COLUMNS) * CELL))
     sheet.save(SHEET, optimize=True)
 
-    add_lines = [f'        addEmote("{n}",AssetLibrary.getImageFromSet("emotes",{i}));' for n, i in adds]
-    lines[last_add + 1:last_add + 1] = add_lines
-    with open(EMOTES_AS, "w", encoding="utf-8", newline="") as f:
-        f.write(eol.join(lines))
+    # one line an entry, after the last of the list
+    start = source.index(' "emotes": [')
+    end = source.index("\n ]", start)
+    lines = "".join(',\n  ' + json.dumps({"code": n, "frames": [["emotes", i]], "scale": 1.0}, ensure_ascii=False) for n, i in adds)
+    with open(MANIFEST, "w", encoding="utf-8", newline="\n") as f:
+        f.write(source[:end] + lines + source[end:])
     if missing_dl:
         print("no Noto picture for:", " ".join(missing_dl[:40]), "..." if len(missing_dl) > 40 else "")
 

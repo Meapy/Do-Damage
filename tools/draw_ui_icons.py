@@ -3,8 +3,7 @@ week, DbWeeklyStats) for each of the week's counts.
 
     python tools/draw_ui_icons.py [--preview <png>]
 
-Writes `UiIcons16x16.png` (client/src/kabam/rotmg/assets/custom/images, `uiIcons16x16`, which
-tools/gen_rs_manifest.py registers for the Rust client), 16 by 16 pixels a cell in the order of
+Writes `UiIcons16x16.png` (assets/custom/images, `uiIcons16x16`, listed in assets/manifest.json), 16 by 16 pixels a cell in the order of
 ICONS; client-rs/app/src/hud.rs names the cells (`ui_icon`). Drawn in the game's palette (violet
 stone, ember, gold) with the dark outline the items have. The art is drawn here rather than in an
 editor so it can be changed and redrawn; it needs Pillow.
@@ -15,7 +14,7 @@ import sys
 from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT = os.path.join(ROOT, "client", "src", "kabam", "rotmg", "assets", "custom", "images", "UiIcons16x16.png")
+OUT = os.path.join(ROOT, "assets", "custom", "images", "UiIcons16x16.png")
 CELL = 16
 
 PALETTE = {

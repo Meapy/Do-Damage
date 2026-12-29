@@ -20,11 +20,9 @@ armour (`hashCellarOryx16x16`, which his <Texture> in DoomedRealms.xml points at
 
 Outputs (generated, don't edit):
 - the map, source/Shared/resources/worlds/Dungeons/Oryx's Inferno/Oryx's Inferno.jm;
-- HashCellarGrounds.xml and HashCellarObjects.xml, in source/Shared/resources/xml/custom and the
-  client's custom/xmls;
+- HashCellarGrounds.xml and HashCellarObjects.xml, in assets/xml/custom;
 - the sheets HashCellar8x8.png, HashCellar16x16.png, HashCellar32x32.png, HashCellarChars16x16.png,
-  HashCellarCharsDown16x16.png and HashCellarOryx16x16.png in the client's custom/images (registered for the Rust client by
-  tools/gen_rs_manifest.py).
+  HashCellarCharsDown16x16.png and HashCellarOryx16x16.png in the client's custom/images (listed in assets/manifest.json).
 Type codes are kept stable in tools/hash_cellar/types.json.
 
 How it all looks is then drawn by tools/oryx_worlds/looks.py, on sheets of its own (OryxWorlds*.png),
@@ -45,19 +43,17 @@ import draw_oryx_gates as gates  # noqa: E402
 from oryx_worlds import looks  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-XML_DIR = os.path.join(ROOT, "source", "Shared", "resources", "xml")
+XML_DIR = os.path.join(ROOT, "assets", "xml")
 PROD_XML = os.path.join(XML_DIR, "prod")
-CLIENT = os.path.join(ROOT, "client", "src", "kabam", "rotmg", "assets")
-MANIFEST = os.path.join(ROOT, "client-rs", "assets", "manifest.json")
+CLIENT = os.path.join(ROOT, "assets")
+MANIFEST = os.path.join(ROOT, "assets", "manifest.json")
 COURT_CHARS = os.path.join(CLIENT, "prod", "objects", "oryxSanctuaryChars16x16.png")
 ORYX_SPRITE = os.path.join(CLIENT, "doomed", "images", "drRemote_draw_935820711.png")
 IMAGES = os.path.join(CLIENT, "custom", "images")
 OUT_MAP = os.path.join(ROOT, "source", "Shared", "resources", "worlds", "Dungeons", "Oryx's Inferno", "Oryx's Inferno.jm")
 OUT_XML = {
-    "grounds": [os.path.join(XML_DIR, "custom", "HashCellarGrounds.xml"),
-                os.path.join(CLIENT, "custom", "xmls", "HashCellarGrounds.xml")],
-    "objects": [os.path.join(XML_DIR, "custom", "HashCellarObjects.xml"),
-                os.path.join(CLIENT, "custom", "xmls", "HashCellarObjects.xml")],
+    "grounds": os.path.join(XML_DIR, "custom", "HashCellarGrounds.xml"),
+    "objects": os.path.join(XML_DIR, "custom", "HashCellarObjects.xml"),
 }
 TYPES = os.path.join(ROOT, "tools", "hash_cellar", "types.json")
 GROUND_TYPES = (0x5900, 0x5980)
@@ -150,7 +146,7 @@ def source_sheets():
     out = {}
     for e in json.load(open(MANIFEST, encoding="utf-8"))["image_sets"]:
         if e["file"] and e["w"] == e["h"] and e["w"] in SHEETS and not e["name"].startswith("hashCellar"):
-            out[e["name"]] = (os.path.join(ROOT, "client", "src", e["file"]), e["w"])
+            out[e["name"]] = (os.path.join(ROOT, "assets", e["file"]), e["w"])
     return out
 
 
@@ -236,15 +232,14 @@ def load(tag, *files):
     return looks.stock(out)
 
 
-def write_xml(paths, root_tag, elements, comment):
+def write_xml(path, root_tag, elements, comment):
     root = ET.Element(root_tag)
     for e in elements:
         root.append(e)
     ET.indent(root, "\t")
     text = "<!-- %s -->\n%s\n" % (comment, ET.tostring(root, encoding="unicode"))
-    for p in paths:
-        with open(p, "w", encoding="utf-8", newline="\r\n") as f:
-            f.write(text)
+    with open(path, "w", encoding="utf-8", newline="\r\n") as f:
+        f.write(text)
 
 
 def o4(name):
@@ -376,7 +371,7 @@ def anim_chars():
     out = {}
     for e in json.load(open(MANIFEST, encoding="utf-8"))["animated_chars"]:
         if e["w"] == e["h"] == 16 and e["sheet_w"] == 112 and not e["name"].startswith("hashCellar"):
-            out[e["name"]] = (os.path.join(ROOT, "client", "src", e["file"]), e["dir"])
+            out[e["name"]] = (os.path.join(ROOT, "assets", e["file"]), e["dir"])
     return out
 
 
@@ -740,8 +735,8 @@ def main():
     g = build_map()
 
     # every O3 tile and furnishing the map uses, burnt
-    o3_grounds = load("Ground", "EmbeddedData_oryxSanctuaryGroundCXML.xml")
-    o3_objects = load("Object", "EmbeddedData_oryxSanctuaryObjectsCXML.xml", "EmbeddedData_oryxSanctuaryUObjectsCXML.xml")
+    o3_grounds = load("Ground", "oryxSanctuaryGround.xml")
+    o3_objects = load("Object", "oryxSanctuaryObjects.xml", "oryxSanctuaryUObjects.xml")
     used_grounds = sorted({t for row in g.ground for t in row if t and t.startswith("O4") and t not in (MOLTEN, LAVA_TILE)})
     used_objects = sorted({t for row in g.obj for t in row if t and t.startswith("O4")})
     grounds, objects = [], []
@@ -762,16 +757,16 @@ def main():
         objects.append(e)
 
     # the Infernal Court
-    cellar = load("Object", "EmbeddedData_OryxWineCellarCXML.xml")
+    cellar = load("Object", "OryxWineCellar.xml")
     rows = []
     objects += court(types, rows, o3_objects, cellar)
     # the moons and hellfire, and the dark beyond the walls
-    everything = load("Object", "EmbeddedData_OryxChamberCXML.xml", "EmbeddedData_ProjectilesCXML.xml",
-                      "EmbeddedData_oryxSanctuaryObjectsCXML.xml")
+    everything = load("Object", "OryxChamber.xml", "Projectiles.xml",
+                      "oryxSanctuaryObjects.xml")
     rows_down = []
     objects += burnt_objects(types, sheets, everything, rows, rows_down)
     objects += locked_portals(types, sheets)
-    blend = load("Ground", "EmbeddedData_GroundCXML.xml")[LAVA_BASE]
+    blend = load("Ground", "Ground.xml")[LAVA_BASE]
     grounds.append(molten(types, sheets, blend))
     grounds.append(lava(types, blend))
 

@@ -3,7 +3,7 @@ and bolt.
 
     python tools/draw_forge_sprite.py [--preview <png>]
 
-Writes `CustomAssets32x32.png` (client/src/kabam/rotmg/assets/custom/images), 32 by 32 pixels a
+Writes `CustomAssets32x32.png` (assets/custom/images), 32 by 32 pixels a
 cell: cells 0-5 are the Divine Forge, a stone hearth and a steel anvil in the Enchanter's stone and
 dull gold, its fire flickering; cell 6 the flash of a finished forging; cells 7-12 the Enchanter, an altar in the forge's
 stone and gold with a crystal over it and a red, a green and a purple rune circling it, the
@@ -23,7 +23,7 @@ import sys
 from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-IMAGES = os.path.join(ROOT, "client", "src", "kabam", "rotmg", "assets", "custom", "images")
+IMAGES = os.path.join(ROOT, "assets", "custom", "images")
 OUT = os.path.join(IMAGES, "CustomAssets32x32.png")
 OUT_FX = os.path.join(IMAGES, "ImprintFx8x8.png")
 CELL = 32

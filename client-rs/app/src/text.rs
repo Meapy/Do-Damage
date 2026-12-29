@@ -635,7 +635,7 @@ mod glyph_tests {
         // a player's chat, unmarked: never inside a syllable
         assert_eq!(pieces("ผมกำลังจะไปที่ดันเจี้ยนเดี๋ยวนี้").concat(), "ผมกำลังจะไปที่ดันเจี้ยนเดี๋ยวนี้");
         assert_eq!(pieces("ผมกำลังจะไปที่ดันเจี้ยนเดี๋ยวนี้").len(), 2);
-        let root = concat!(env!("CARGO_MANIFEST_DIR"), "/../../client/src/com/company/ui/fonts/noto/");
+        let root = concat!(env!("CARGO_MANIFEST_DIR"), "/../../assets/fonts/noto/");
         for file in ["Regular", "Bold"] {
             let font = FontArc::try_from_vec(std::fs::read(format!("{root}NotoSansThai-{file}.ttf")).unwrap()).unwrap();
             let shapes = (0xF700..0xF705).chain(0xF710..0xF71C).chain(0xF720..0xF725).chain(0xF728..0xF72D).chain(0xF730..0xF734);
@@ -650,7 +650,7 @@ mod glyph_tests {
     /// its picture.
     #[test]
     fn a_font_without_bold_is_thickened() {
-        let root = concat!(env!("CARGO_MANIFEST_DIR"), "/../../client/src/com/company/ui/fonts/noto/");
+        let root = concat!(env!("CARGO_MANIFEST_DIR"), "/../../assets/fonts/noto/");
         let ink = |s: &Shape| s.coverage.iter().sum::<f32>();
         for (file, letters, bold) in [("KR", "전설의검공격력", 1.54), ("JP", "伝説剣攻撃かな", 1.51), ("SC", "传说之剑攻击", 1.55), ("TC", "傳說之劍攻擊", 1.47)] {
             let font = FontArc::try_from_vec(std::fs::read(format!("{root}NotoSans{file}-Regular.otf")).unwrap()).unwrap();
@@ -684,7 +684,7 @@ mod glyph_tests {
     /// shapes (`theme::cross`, `theme::star`).
     #[test]
     fn interface_characters_exist() {
-        let root = concat!(env!("CARGO_MANIFEST_DIR"), "/../../client/src/com/company/ui/fonts/");
+        let root = concat!(env!("CARGO_MANIFEST_DIR"), "/../../assets/fonts/");
         for file in ["MyriadPro.otf", "MyriadProBold.otf"] {
             let font = FontArc::try_from_vec(std::fs::read(format!("{root}{file}")).unwrap()).unwrap();
             let missing: Vec<char> = "\u{b7}\u{2026}\u{2014}\u{2013}\u{2019}\u{d7}".chars().filter(|&c| font.glyph_id(c).0 == 0).collect();

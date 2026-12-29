@@ -4,7 +4,7 @@ Warcaller (community goals) and the Pen Keeper (pet upgrades), two frames each.
 
     python tools/draw_quest_npcs.py [--preview <png>]
 
-Writes `QuestNpcs16x16.png` (client/src/kabam/rotmg/assets/custom/images), 16 by 16 pixels a
+Writes `QuestNpcs16x16.png` (assets/custom/images), 16 by 16 pixels a
 cell: cells 0-1 the Tinkerer, 2-3 the Chronicler, 4-5 the Market Broker, 6-7 the Herald, 8-9 the
 Warcaller, 10-11 the Pen Keeper (the pet pen by the Arena court), 12-13 the Wayfarer (the Realm Pass),
 14 the Key & Pet Storage (a cabinet in the vault's court, one frame). The objects (`The Tinkerer`, `The Chronicler`, `Market Broker`, `The Herald`,
@@ -18,7 +18,7 @@ import sys
 from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT = os.path.join(ROOT, "client", "src", "kabam", "rotmg", "assets", "custom", "images", "QuestNpcs16x16.png")
+OUT = os.path.join(ROOT, "assets", "custom", "images", "QuestNpcs16x16.png")
 CELL = 16
 
 # the website's palette where it fits: violets, ember and gold

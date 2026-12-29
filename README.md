@@ -2,8 +2,7 @@
 
 A Realm of the Mad God private server (C#, .NET 8) with a client written in Rust that runs on the
 desktop and in the browser, for a small group of players. Play at [dodmg.com](https://dodmg.com).
-The code keeps its old name, betterSkillys; the original Adobe AIR client (ActionScript 3) is
-still here but no longer used.
+The code keeps its old name, betterSkillys.
 
 This repository stands on its own, with its history condensed to one commit per milestone
 ([SETUP-LOCAL.md](SETUP-LOCAL.md), "Code history"). It started from [runes02/betterSkillys](https://github.com/runes02/betterSkillys) (a better
@@ -18,8 +17,8 @@ NR-CORE/Skilly's 7.0, built on TK-Reborn, with the XMLs of RotMG 1.0.4.0). On to
 - Its own endgame: Realm 2, the Oryx chain up to Oryx 5, the Lost Halls with the Cultist Hideout
   and the Void, the Divine Forge and Workbench with imprints, quests and achievements, and the
   Arena.
-- Server networking and AIR client rendering made much faster.
-- The Rust client.
+- Much faster server networking.
+- The Rust client, in place of the original Adobe AIR one.
 
 [SETUP-LOCAL.md](SETUP-LOCAL.md) lists every change in detail.
 
@@ -74,15 +73,15 @@ Double-click it for a menu of the four, or give one from a terminal:
   game's XML, behaviours and maps by `tools\build_wiki.py`) into `build\site`, which is then
   served on port 8000. Run it again after a change to see it; Ctrl+C stops the server.
 
-It needs the [prerequisites](#prerequisites) below (not the AIR SDK). Admin commands on your
+It needs the [prerequisites](#prerequisites) below. Admin commands on your
 test account: set `admin` on its `account.<id>` in the stack's Redis
 (`source\Redis\redis-cli.exe -p 6381`), as in [source/AGENTS.md](source/AGENTS.md).
 
 ## The Rust client
 
-`client-rs/` is a complete rewrite of the AIR client. It uses the same art and the same server
-protocol, so it works with these servers unchanged. It does everything the AIR client does
-([client-rs/PARITY.md](client-rs/PARITY.md) lists each feature) and adds:
+`client-rs/` is a complete rewrite of the original Adobe AIR client, with the same art and server
+protocol. It does everything that client did ([client-rs/PARITY.md](client-rs/PARITY.md) lists
+each feature) and adds:
 
 - **Any window size:** the HUD lays itself out, with crisp text, a zoomable minimap with
   player menus, and nearby players' health, magic and gear on hover.
@@ -90,7 +89,7 @@ protocol, so it works with these servers unchanged. It does everything the AIR c
   the browser to the servers.
 - **Speed:** over 1,000 frames a second at 2560×1440 (wgpu: DirectX 12, Vulkan, Metal, WebGPU or
   WebGL2).
-- **Condition effects as the AIR client shows them:** icons and rising names over players and
+- **Condition effects:** icons and rising names over players and
   monsters, blurred, dark or grey views while drunk, blind or paused, and so on.
 - **Options:**
   - key bindings;
@@ -119,18 +118,17 @@ See [client-rs/AGENTS.md](client-rs/AGENTS.md) for the gateway, testing and layo
 
 | Path | What |
 |---|---|
-| `source/` | The servers: `App` (account server), `WorldServer`, `Shared` (game data, XMLs, maps in `resources/worlds`), `Redis` |
-| `client/` | The AIR client (`src/`, ActionScript 3) |
+| `source/` | The servers: `App` (account server), `WorldServer`, `Shared` (game data, maps in `resources/worlds`), `Redis` |
+| `assets/` | The game's art, fonts, translations and XML, read by the servers and the client; `manifest.json` lists what the client loads |
 | `client-rs/` | The Rust client: `app` (the game), `crates/` (renderer, protocol, session, data, world, net, assets), `gateway`, `bot` |
-| `tools/` | Build scripts, the Elder dungeon generator, the Nexus Bazaar builder, and `testclient/` (isolated test servers and a test client) |
+| `tools/` | Build scripts, the Elder dungeon generator, the Nexus Bazaar builder, and `testclient/` (isolated test servers) |
 
-The working notes for each part are [AGENTS.md](AGENTS.md), [source/AGENTS.md](source/AGENTS.md),
-[client/AGENTS.md](client/AGENTS.md) and [client-rs/AGENTS.md](client-rs/AGENTS.md).
+The working notes for each part are [AGENTS.md](AGENTS.md), [source/AGENTS.md](source/AGENTS.md)
+and [client-rs/AGENTS.md](client-rs/AGENTS.md).
 
 ## Prerequisites
 
 - .NET 8 SDK (the servers)
-- AIR SDK 32, unzipped into `tools/airsdk/` (the AIR client)
 - Rust stable, with the `wasm32-unknown-unknown` target and `wasm-bindgen-cli` for the browser
   build (the Rust client)
 - Python 3 (the scripts in `tools/`)
@@ -195,14 +193,7 @@ The highlights; [SETUP-LOCAL.md](SETUP-LOCAL.md) has the rest.
   - a tick's messages leave together;
   - world threads sleep instead of spinning;
   - a stream corruption bug in large sends is fixed.
-- **AIR client:**
-  - rendering rebuilt: ground chunks, tile culling, batching and a texture atlas;
-  - fullscreen sees the whole screen;
-  - almost no garbage per frame.
-
-  In the nexus it went from 110 to 191 fps, and to about 78 fps at 4K with the whole view in
-  sight.
-- **Rust client:** about 1,100 fps at 2560×1440.
+- **Client:** about 1,100 fps at 2560×1440.
 
 ## Content status
 
@@ -213,8 +204,7 @@ What's finished and what's still to do, upstream's work and this repository's to
 - [x] From upstream: TK-Reborn cleaned up, XMLs up to date with RotMG 1.0.4.0, the damage
   counter, Potion Storage, the Marketplace, seasonal drop tables, animated emotes, Samurai and
   Bard.
-- [x] The Rust client, on the desktop and in the browser, in place of the AIR client (and with
-  it the AIR client's memory leak).
+- [x] The Rust client, on the desktop and in the browser, in place of the original AIR client.
 - [x] The live game at dodmg.com, with the website and its wiki; updates and deploys kick nobody.
 - [x] Random dungeon layouts, each run small, medium or large; rebuilt Elder dungeons.
 - [x] The Nexus rebuilt as a castle courtyard, with the Nexus Bazaar.

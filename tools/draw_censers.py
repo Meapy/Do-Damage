@@ -2,8 +2,8 @@
 
     python tools/draw_censers.py [--preview <png>]
 
-Writes `FatherCensers16x16.png` (client/src/kabam/rotmg/assets/custom/images,
-`fatherCensers16x16`, which tools/gen_rs_manifest.py registers for the Rust client), cell N being
+Writes `FatherCensers16x16.png` (assets/custom/images,
+`fatherCensers16x16`, listed in assets/manifest.json), cell N being
 the tier N censer. A censer swung raises a grey ward over the Father and his allies (the server's
 Player.Ward.cs); its smoke takes the colour of the glints its ward throws off (Ward.ACCENTS):
 
@@ -27,7 +27,7 @@ import sys
 from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT = os.path.join(ROOT, "client", "src", "kabam", "rotmg", "assets", "custom", "images", "FatherCensers16x16.png")
+OUT = os.path.join(ROOT, "assets", "custom", "images", "FatherCensers16x16.png")
 CELL = 16
 TIERS = 9
 

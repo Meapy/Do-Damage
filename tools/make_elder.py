@@ -21,7 +21,7 @@ Each Elder dungeon in DUNGEONS is built from the game's own map of the regular d
 The bosses, the shots and the floors and walls then get their own looks (tools/elder/looks.py, shots.py,
 tiles.py); what those don't name stays the darker copy.
 
-Outputs: source/Shared/resources/xml/custom/ElderGrounds.xml and ElderObjects.xml, their client
+Outputs: assets/xml/custom/ElderGrounds.xml and ElderObjects.xml, their client
 copies, and the sheet. Type codes are kept stable in tools/elder/types.json.
 """
 
@@ -37,18 +37,16 @@ import xml.etree.ElementTree as ET
 import zlib
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-XML_DIR = os.path.join(ROOT, "source", "Shared", "resources", "xml")
+XML_DIR = os.path.join(ROOT, "assets", "xml")
 MAPS = os.path.join(ROOT, "source", "Shared", "resources", "worlds")
 BEHAVIOURS = os.path.join(ROOT, "source", "WorldServer", "logic", "db")
-CLIENT = os.path.join(ROOT, "client", "src")
-IMAGES = os.path.join(CLIENT, "kabam", "rotmg", "assets", "prod", "images")
-SHEET = os.path.join(CLIENT, "kabam", "rotmg", "assets", "custom", "images", "ElderAssets8x8.png")
+CLIENT = os.path.join(ROOT, "assets")
+IMAGES = os.path.join(CLIENT, "prod", "images")
+SHEET = os.path.join(CLIENT, "custom", "images", "ElderAssets8x8.png")
 SHEET_NAME = "elderAssets8x8"
 OUTPUTS = {
-    "grounds": [os.path.join(XML_DIR, "custom", "ElderGrounds.xml"),
-                os.path.join(CLIENT, "kabam", "rotmg", "assets", "custom", "xmls", "ElderGrounds.xml")],
-    "objects": [os.path.join(XML_DIR, "custom", "ElderObjects.xml"),
-                os.path.join(CLIENT, "kabam", "rotmg", "assets", "custom", "xmls", "ElderObjects.xml")],
+    "grounds": os.path.join(XML_DIR, "custom", "ElderGrounds.xml"),
+    "objects": os.path.join(XML_DIR, "custom", "ElderObjects.xml"),
 }
 TYPES = os.path.join(ROOT, "tools", "elder", "types.json")
 GROUND_TYPES = (0xE800, 0xF000)
@@ -262,7 +260,7 @@ def load(files):
 def xml_files(include_elder=False):
     out = []
     for f in glob.glob(os.path.join(XML_DIR, "**", "*.xml"), recursive=True):
-        if not include_elder and os.path.abspath(f) in {os.path.abspath(p) for ps in OUTPUTS.values() for p in ps}:
+        if not include_elder and os.path.abspath(f) in {os.path.abspath(p) for p in OUTPUTS.values()}:
             continue
         out.append(f)
     return out
@@ -304,9 +302,9 @@ def defined_ids(name):
 
 
 def sheet_sizes():
-    """{sprite sheet: sprite width} from the client's AssetLoader."""
-    text = open(os.path.join(CLIENT, "com", "company", "assembleegameclient", "util", "AssetLoader.as"), encoding="utf-8").read()
-    return {m.group(1): int(m.group(2)) for m in re.finditer(r'addImageSet\("([^"]+)",[^;]*?,\s*(\d+)\s*,\s*\d+\s*\)', text)}
+    """{sprite sheet: sprite width} from the asset list."""
+    with open(os.path.join(CLIENT, "manifest.json"), encoding="utf-8") as f:
+        return {s["name"]: s["w"] for s in json.load(f)["image_sets"]}
 
 
 # ------------------------------------------------------------------------------------------------
@@ -437,19 +435,17 @@ class Types:
             json.dump(self.types, f, indent=1, sort_keys=True)
 
 
-def write_xml(paths, root_tag, elements, comment):
+def write_xml(path, root_tag, elements, comment):
     root = ET.Element(root_tag)
     for e in elements:
         root.append(e)
     ET.indent(root, "\t")
     text = "<!-- %s -->\n%s\n" % (comment, ET.tostring(root, encoding="unicode"))
-    for p in paths:
-        with open(p, "w", encoding="utf-8", newline="\r\n") as f:
-            f.write(text)
+    with open(path, "w", encoding="utf-8", newline="\r\n") as f:
+        f.write(text)
     # items keep the looks players drew for them (tools/community_sprites.py)
     import community_sprites
-    for p in paths:
-        community_sprites.rework_file(p)
+    community_sprites.rework_file(p)
 
 
 def build():
@@ -586,7 +582,7 @@ def random_layout(path, known):
 
 def lit_grounds():
     """The Elder grounds that have lit versions."""
-    _, grounds = load(OUTPUTS["grounds"][:1])
+    _, grounds = load([OUTPUTS["grounds"]])
     return {gid for gid in grounds if gid.startswith("Elder ") and gid + " Lit 1" in grounds}
 
 

@@ -16,9 +16,8 @@ Writes:
   numbers start from its class's T8 (or T14 weapon) and are set in LINES below.
 - the lines' own shots (tools/realm_line_art.py, SHOTS) as projectile objects after the turrets,
   and each item's projectiles their trails.
-- `RealmLines8x8.png` and `RealmLines16x16.png` (client/src/kabam/rotmg/assets/custom/images,
-  `realmLines8x8` and `realmLines16x16`, which tools/gen_rs_manifest.py registers for the Rust
-  client): the materials drawn here (MATERIALS), then the UTs, the Realmforged items and the shots
+- `RealmLines8x8.png` and `RealmLines16x16.png` (assets/custom/images,
+  `realmLines8x8` and `realmLines16x16`, listed in assets/manifest.json): the materials drawn here (MATERIALS), then the UTs, the Realmforged items and the shots
   drawn by hand in tools/realm_line_art.py.
 
 Type codes 0x8E00 to 0x8E5F are kept (the materials past the sixteenth from 0x8E50): characters store
@@ -38,15 +37,12 @@ import realm_line_art as art  # noqa: E402
 import rework_buff_auras  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SRC = os.path.join(ROOT, "client", "src")
-SERVER_XML = os.path.join(ROOT, "source", "Shared", "resources", "xml")
-IMAGES = os.path.join(SRC, "kabam", "rotmg", "assets", "custom", "images")
+SRC = os.path.join(ROOT, "assets")
+SERVER_XML = os.path.join(ROOT, "assets", "xml")
+IMAGES = os.path.join(SRC, "custom", "images")
 OUT8 = os.path.join(IMAGES, "RealmLines8x8.png")
 OUT16 = os.path.join(IMAGES, "RealmLines16x16.png")
-ITEM_XMLS = [
-    os.path.join(SERVER_XML, "custom", "CustomItems.xml"),
-    os.path.join(SRC, "kabam", "rotmg", "assets", "custom", "xmls", "CustomItems.xml"),
-]
+ITEMS_XML = os.path.join(SERVER_XML, "custom", "CustomItems.xml")
 SHEET8, SHEET16 = "realmLines8x8", "realmLines16x16"
 COLS = 8
 BEGIN = "<!-- BEGIN the realm's signature lines (tools/build_realm_lines.py) -->"
@@ -672,9 +668,9 @@ def main():
         prev.alpha_composite(big, (0, img8.height * 12 + 12))
         prev.save(out)
     lines = block(items, at)
-    for path in ITEM_XMLS:
-        write_xml(path, lines)
-        rework_buff_auras.rework_file(path)
+    path = ITEMS_XML
+    write_xml(path, lines)
+    rework_buff_auras.rework_file(path)
     ut = sum(1 for l in LINES if l["ut"])
     print(f"{len(MATERIALS)} materials, {ut} UTs, {len(LINES)} Realmforged items, "
           f"{len(SUMMONS) + len(SENTRIES)} summons and turrets, {len(art.SHOTS)} shots")

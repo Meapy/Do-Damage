@@ -11,7 +11,7 @@ above it, `FLOOR` tiles apart: the world's `<Levels height="3"/>`), all `SIZE`, 
 art: NexusIslandsGrounds.xml and NexusIslandsObjects.xml (server and client copies), the sheets
 NexusIslands8x8.png, NexusIslands16x16.png, NexusIslandsChars16x16.png and
 NexusIslandsModels128x128.png, and the bar's model (custom/objects/nexusIslandsBar.obj), all
-registered for the Rust client by tools/gen_rs_manifest.py. Type codes are kept stable in
+listed in assets/manifest.json. Type codes are kept stable in
 tools/nexus_garden/islands_types.json (grounds from 0x9D00, objects from 0x9D80).
 
 The garden's theme and art (tools/build_nexus_garden.py), rebuilt as four islands at two
@@ -988,8 +988,8 @@ def check(levels):
 XML_DIR = garden.XML_DIR
 CLIENT = garden.CLIENT
 ART_XML = {
-    "grounds": [os.path.join(XML_DIR, "NexusIslandsGrounds.xml"), os.path.join(CLIENT, "xmls", "NexusIslandsGrounds.xml")],
-    "objects": [os.path.join(XML_DIR, "NexusIslandsObjects.xml"), os.path.join(CLIENT, "xmls", "NexusIslandsObjects.xml")],
+    "grounds": os.path.join(XML_DIR, "NexusIslandsGrounds.xml"),
+    "objects": os.path.join(XML_DIR, "NexusIslandsObjects.xml"),
 }
 ART_TYPES = os.path.join(ROOT, "tools", "nexus_garden", "islands_types.json")
 SHEET8 = ("nexusIslands8x8", "NexusIslands8x8.png")
@@ -1081,7 +1081,7 @@ def build_art():
     # the realms' caverns north of the vortex turned round, their steps to the north, so each
     # faces away from the shrine's middle (no realm opens one now: only Realm 2 has a portal):
     # the garden's, a half turn
-    garden_objects = ET.parse(os.path.join(ROOT, "source", "Shared", "resources", "xml", "custom", "NexusGardenObjects.xml")).getroot()
+    garden_objects = ET.parse(os.path.join(ROOT, "assets", "xml", "custom", "NexusGardenObjects.xml")).getroot()
     cavern = next(o for o in garden_objects.iter("Object") if o.get("id") == garden.REALM_PORTAL)
     o = ET.Element("Object", {"type": types.get("objects", "NI Realm Cavern"), "id": "NI Realm Cavern"})
     for child in cavern:

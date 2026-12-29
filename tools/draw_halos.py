@@ -2,8 +2,8 @@
 
     python tools/draw_halos.py [--preview <png>]
 
-Writes `AscendantHalos16x16.png` (client/src/kabam/rotmg/assets/custom/images,
-`ascendantHalos16x16`, which tools/gen_rs_manifest.py registers for the Rust client), cell N being
+Writes `AscendantHalos16x16.png` (assets/custom/images,
+`ascendantHalos16x16`, listed in assets/manifest.json), cell N being
 the tier N halo, each in the colour its forcefield is raised in (Forcefield.COLORS):
 
   0 Worn Halo               dull iron, dented and cracked through at the back
@@ -28,7 +28,7 @@ import sys
 from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT = os.path.join(ROOT, "client", "src", "kabam", "rotmg", "assets", "custom", "images", "AscendantHalos16x16.png")
+OUT = os.path.join(ROOT, "assets", "custom", "images", "AscendantHalos16x16.png")
 CELL = 16
 TIERS = 9
 

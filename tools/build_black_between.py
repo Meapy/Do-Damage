@@ -25,11 +25,10 @@ through the floor, which can be walked on but burns.
 
 Outputs (generated, don't edit):
 - the map, source/Shared/resources/worlds/Dungeons/The Black Between/The Black Between.jm;
-- BlackBetweenGrounds.xml and BlackBetweenObjects.xml, in source/Shared/resources/xml/custom and
-  the client's custom/xmls;
+- BlackBetweenGrounds.xml and BlackBetweenObjects.xml, in assets/xml/custom;
 - the sheets BlackBetween8x8.png, BlackBetween16x16.png, BlackBetween32x32.png,
   BlackBetweenChars8x8.png and BlackBetweenChars32x32.png in the client's custom/images
-  (registered for the Rust client by tools/gen_rs_manifest.py).
+  (listed in assets/manifest.json).
 The art is drawn by tools/black_between/bosses.py (the three bosses and their forms, 32x32) and
 small.py (everything else). Each boss drops a little copy of itself as a pet (PETS,
 tools/boss_pets.py). Type codes are kept stable in tools/black_between/types.json.
@@ -51,16 +50,14 @@ from black_between import bosses, items16, small  # noqa: E402
 import boss_pets  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-XML_DIR = os.path.join(ROOT, "source", "Shared", "resources", "xml")
-CLIENT = os.path.join(ROOT, "client", "src", "kabam", "rotmg", "assets")
+XML_DIR = os.path.join(ROOT, "assets", "xml")
+CLIENT = os.path.join(ROOT, "assets")
 IMAGES = os.path.join(CLIENT, "custom", "images")
 OUT_MAP = os.path.join(ROOT, "source", "Shared", "resources", "worlds", "Dungeons", "The Black Between",
                        "The Black Between.jm")
 OUT_XML = {
-    "grounds": [os.path.join(XML_DIR, "custom", "BlackBetweenGrounds.xml"),
-                os.path.join(CLIENT, "custom", "xmls", "BlackBetweenGrounds.xml")],
-    "objects": [os.path.join(XML_DIR, "custom", "BlackBetweenObjects.xml"),
-                os.path.join(CLIENT, "custom", "xmls", "BlackBetweenObjects.xml")],
+    "grounds": os.path.join(XML_DIR, "custom", "BlackBetweenGrounds.xml"),
+    "objects": os.path.join(XML_DIR, "custom", "BlackBetweenObjects.xml"),
 }
 TYPES = os.path.join(ROOT, "tools", "black_between", "types.json")
 GROUND_TYPES = (0x8D00, 0x8D20)
@@ -830,16 +827,15 @@ def save_map(m):
         json.dump(jm, f, separators=(",", ":"))
 
 
-def write_xml(paths, root_tag, elements, comment):
+def write_xml(path, root_tag, elements, comment):
     root = ET.Element(root_tag)
     for e in elements:
         root.append(e)
     ET.indent(root, "\t")
     text = "<!-- %s -->\n%s\n" % (comment, ET.tostring(root, encoding="unicode"))
-    for path in paths:
-        os.makedirs(os.path.dirname(path), exist_ok=True)
-        with open(path, "w", encoding="utf-8", newline="\n") as f:
-            f.write(text)
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
+        f.write(text)
 
 
 def preview(m, out, s8, s16, c8, c32):

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """What the Elder Mad Lab has that's no redrawn sprite: the textures of its 3D models (Tesla Coils, gas
 emitters, turrets), its work lamps, its portal and key, and the gas that floods Dr Terrible's room. Draws ElderLab8x8.png and ElderLab16x16.png and
-points the models in ElderObjects.xml at them, in both copies.
+points the models in ElderObjects.xml at them.
 
     python tools/elder/lab.py
 
@@ -244,18 +244,17 @@ def draw():
 
 
 def apply():
-    """Points the lab's models at their textures, in both copies of ElderObjects.xml."""
-    for d in looks.XML_DIRS:
-        path = os.path.join(d, "ElderObjects.xml")
-        with open(path, encoding="utf-8", newline="") as f:
-            text = f.read()
-        for name, (sheet, cell) in MODELS.items():
-            text, n = re.subn(r'(<Object type="\w+" id="%s">.*?<Texture>\s*<File>)\w+(</File>\s*<Index>)\w+' % re.escape(name),
-                              r"\g<1>%s\g<2>0x%02x" % (sheet, cell), text, count=1, flags=re.S)
-            if not n:
-                raise SystemExit("no such model: " + name)
-        with open(path, "w", encoding="utf-8", newline="") as f:
-            f.write(text)
+    """Points the lab's models at their textures (ElderObjects.xml)."""
+    path = os.path.join(looks.XML_DIR, "ElderObjects.xml")
+    with open(path, encoding="utf-8", newline="") as f:
+        text = f.read()
+    for name, (sheet, cell) in MODELS.items():
+        text, n = re.subn(r'(<Object type="\w+" id="%s">.*?<Texture>\s*<File>)\w+(</File>\s*<Index>)\w+' % re.escape(name),
+                          r"\g<1>%s\g<2>0x%02x" % (sheet, cell), text, count=1, flags=re.S)
+        if not n:
+            raise SystemExit("no such model: " + name)
+    with open(path, "w", encoding="utf-8", newline="") as f:
+        f.write(text)
 
 
 if __name__ == "__main__":

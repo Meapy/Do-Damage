@@ -15,8 +15,8 @@ import xml.etree.ElementTree as ET
 from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-IMG = os.path.join(ROOT, "client", "src", "kabam", "rotmg", "assets", "custom", "images")
-XML = os.path.join(ROOT, "source", "Shared", "resources", "xml", "custom")
+IMG = os.path.join(ROOT, "assets", "custom", "images")
+XML = os.path.join(ROOT, "assets", "xml", "custom")
 S = 4
 SHEETS = {"iceTomb8x8": ("IceTomb8x8.png", 8), "iceTomb16x16": ("IceTomb16x16.png", 16),
           "iceTomb48x48": ("IceTomb48x48.png", 48), "iceTombChars48x48": ("IceTombChars48x48.png", 48),
