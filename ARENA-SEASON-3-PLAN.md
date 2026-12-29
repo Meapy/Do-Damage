@@ -28,7 +28,7 @@ Decisions taken (the owner can still change them):
    is turned, mirrored, sized and counted afresh from a seed of its own.
 
 Since 2.7.4 the season also has a roster, bosses (the Ringborn) and a difficulty curve of its own,
-which this plan didn't have: SETUP-LOCAL.md, "Arena Season 3's own bosses and a steeper climb".
+which this plan didn't have: docs/changes/2026-12.md, "Arena Season 3's own bosses and a steeper climb".
 
 Tick a box when it's built and tested.
 

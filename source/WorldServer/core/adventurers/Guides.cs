@@ -15,7 +15,7 @@ namespace WorldServer.core.adventurers
 {
     /// <summary>
     /// A new player's guides through their First Steps (QuestTracker.TickNewcomer counts and pays
-    /// them; SETUP-LOCAL.md, "The Lantern Company"): who of the Company is with them at each step,
+    /// them; docs/changes/2026-12.md, "The Lantern Company"): who of the Company is with them at each step,
     /// how they walk and what they say. The steps count without them too: with the Company turned
     /// off, or sent away with "I know my way", what's left here is the doors to steps 7 to 9, which
     /// /guide go opens (Guides.Doors.cs, with the help they give in those worlds). The rules are

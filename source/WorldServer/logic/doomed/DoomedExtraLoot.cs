@@ -41,13 +41,13 @@ namespace WorldServer.logic.doomed
             ["Ent Sapling"] = () => Minion(4),
             ["Vampire Bat"] = () => Pots(), ["Vampire Bat Swarmer 1"] = () => Pots(),
 
-            // pets, each from the monster it belongs with (SETUP-LOCAL.md, "Pets: single use, drops and attacks")
+            // pets, each from the monster it belongs with (docs/changes/2026-11.md, "Pets: single use, drops and attacks")
             ["Herding Sheep"] = () => Pet("Sheepdog Generator", 0.005),
             ["Mega Sheep"] = () => Pet("Golden Sheepdog Generator", 0.01),
             ["Evil Chicken"] = () => Pet("Chick Generator", 0.005),
             ["Turkey God"] = () => Pet("Turkey Generator", 0.01),
 
-            // untiered rings given a source (SETUP-LOCAL.md, "Untiered rings"), as rare as each boss's own
+            // untiered rings given a source (docs/changes/2026-11.md, "Untiered rings"), as rare as each boss's own
             ["Christmas Oryx"] = () => new BL.MobDrops[]
             {
                 new BL.ItemLoot("Oryxmas Ornament: Energized", 0.005, threshold: .01),

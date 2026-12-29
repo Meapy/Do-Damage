@@ -1,4 +1,4 @@
-"""Draws the Lantern Company, the NPC adventurers of the Nexus and Realm 2 (SETUP-LOCAL.md, "The
+"""Draws the Lantern Company, the NPC adventurers of the Nexus and Realm 2 (docs/changes/2026-12.md, "The
 Lantern Company"), the lantern pet a new player gets from them, and writes their objects.
 
     python tools/draw_company.py [--preview <png>]

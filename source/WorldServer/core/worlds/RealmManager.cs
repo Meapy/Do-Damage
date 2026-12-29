@@ -283,7 +283,7 @@ namespace WorldServer.core.worlds
             { "shtrs Defense System", 5 },
         };
 
-        // ---- How a realm scales with its players (SETUP-LOCAL.md, "Realms for small groups") ----
+        // ---- How a realm scales with its players (docs/changes/2026-10.md, "Realms for small groups") ----
 
         /// <summary>Events to defeat before the realm closes: 8 for 1-3 players, one more per player after, 25 from 20.</summary>
         public static int EventsToClose(int players) => Math.Clamp(players + 5, 8, 25);

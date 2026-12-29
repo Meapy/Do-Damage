@@ -20,6 +20,9 @@ dotnet test source\Tests                                                        
 ```
 
 - `Optimize` is on for `WorldServer` and `Shared` in Debug too.
+- **A test that needs the game's files** takes `GameFiles.Resources`, read once for all of them (one that
+  changes them reads its own). Half a minute: with builds running beside it, a test's own Redis may
+  not start in time and a dozen fail together; run it again alone before believing them.
 - **The private part** (`Directory.Build.targets`): C# from a private repository, compiled in when
   `do-damage-private` is beside the main checkout (worktrees find it too), in `private/`, or where
   `BSK_PRIVATE` says; `BSK_PRIVATE=none` builds without it, as pull requests' checks do. Changing a
@@ -353,6 +356,10 @@ dotnet test source\Tests                                                        
   `InitDoomed`, which steps aside for an `Init` of the same monster: write a regular behaviour to
   replace one (as `BehaviorDb.Tomb.cs` does for the Tomb and the Elder Tomb). Elder monsters
   without a behaviour share their regular one's (`DoomedAliases`, in `BehaviorDb.Initialize`).
+- **A fight that repeats itself is written once:** a phase or monster used several times is a helper
+  that returns `State` or `State[]` (`BridgeObelisk`, `ShaitanSweep`), used as `.. Helper(n)` in a
+  `[...]`. The wiki reads the C# (`tools/wiki_behave.py`), so build it before and after and compare the
+  boss's page: a shape its reader doesn't know leaves attacks or summoned monsters out.
 - **Classes, pets, minigames, the forge and the Elder dungeons:** SETUP-LOCAL.md, "Classes,
   minigames and the economy". `tools/make_elder.py` builds the Elder tiles, monsters and maps.
 - **Never spawn hostile monsters in the Nexus**: they kill low-level characters there.

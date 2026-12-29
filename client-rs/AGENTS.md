@@ -541,6 +541,10 @@ slot after it (check with `--no-raw`). The old Redis takes one field per `hset`.
 | `crates/data` | Ground and object XML, 3D models |
 | `crates/world` | Map, objects, walking, projectiles and hits, the seeded `Random` |
 | `app` | The winit app (`betterskillys` binary, also the wasm module) |
+| `app/src/frame.rs` | A frame, part by part, in the order `App::frame` runs them |
+| `app/src/hud/` | The HUD's parts |
+| `app/src/windows.rs` | The windows over the game: a new one goes in its list, which says what stops behind it and what closes on leaving |
+| `crates/world/src/apply.rs` | What a server message does to the world, for the game, replays, the Scrying Glass and the bot |
 | `bot` | Headless client for tests |
 | `gateway` | Web server and WebSocket bridge |
 | `publish` | `bsk-publish`, the release tool |

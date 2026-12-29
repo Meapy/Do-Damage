@@ -20,7 +20,7 @@ NR-CORE/Skilly's 7.0, built on TK-Reborn, with the XMLs of RotMG 1.0.4.0). On to
 - Much faster server networking.
 - The Rust client, in place of the original Adobe AIR one.
 
-[SETUP-LOCAL.md](SETUP-LOCAL.md) lists every change in detail.
+[docs/changes/](docs/changes/) lists every change in detail.
 
 ## Play and run
 
@@ -136,7 +136,7 @@ and [client-rs/AGENTS.md](client-rs/AGENTS.md).
 
 ## What changed here
 
-The highlights; [SETUP-LOCAL.md](SETUP-LOCAL.md) has the rest.
+The highlights; [docs/changes/](docs/changes/) has the rest.
 
 ### Gameplay and content
 

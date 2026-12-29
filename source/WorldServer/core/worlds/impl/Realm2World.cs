@@ -8,7 +8,7 @@ using WorldServer.utils;
 namespace WorldServer.core.worlds.impl
 {
     /// <summary>
-    /// Realm 2 (SETUP-LOCAL.md, "Realm 2"): a realm made afresh each time its key opens one, with
+    /// Realm 2 (docs/changes/2026-12.md, "Realm 2"): a realm made afresh each time its key opens one, with
     /// the Godlands, and a land for each realm event drawn into it when the event comes
     /// (Realm2Generator, Realm2EventPainter). It closes as a realm does, once its events are
     /// defeated (RealmManager with a layout). The Nexus keeps one open behind its one realm portal

@@ -7,7 +7,7 @@ place feels lived in, and never to compete with players or be mistaken for them.
 
 They also lead new players through their first evening, into an Elder dungeon and to a pet of their own: **Part 2**, from section 9.
 
-**Built 2026-12-21** (SETUP-LOCAL.md, "The Lantern Company" and "First Steps"), with every decision below
+**Built 2026-12-21** (docs/changes/2026-12.md, "The Lantern Company" and "First Steps"), with every decision below
 at its recommendation. One thing changed as it was built: the owner wanted them to act as players do, so
 in Realm 2 they are one party that goes from event to event and fights there (section 3). Since
 2026-12-22 the minimap shows them, to teleport to. Since 2026-12-23 they play with people rather than

@@ -7,9 +7,11 @@ Players know it as **Do Damage** (the client, the website, anything players read
 - [source/AGENTS.md](source/AGENTS.md): the servers (account, world, behaviours, worlds, Redis).
 - [client-rs/AGENTS.md](client-rs/AGENTS.md): the Rust client players use (desktop and browser)
   and the gateway for browser play.
-- [SETUP-LOCAL.md](SETUP-LOCAL.md): running, deploying ("Running on a VPS") and sharing the game,
-  and every change made here. Add to its "Changes from upstream" when you change behaviour or add
-  content; "Classes, minigames and the economy" says where those live.
+- [SETUP-LOCAL.md](SETUP-LOCAL.md): running, deploying ("Running on a VPS") and sharing the game;
+  "Classes, minigames and the economy" says where those live.
+- [docs/changes/](docs/changes/): what each change did, why and where it lives, a file a month. Add an
+  entry at the top of this month's when you change behaviour or add content (never to SETUP-LOCAL.md,
+  which only says how things are now), and search it by name before you change something old.
 - `assets/` holds the game's art, fonts, translations and XML, one copy that the servers, the client
   and the wiki all read. A new file is listed in `assets/manifest.json` by hand, a line an entry
   (a test finds what's missing).
