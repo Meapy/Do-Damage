@@ -19,6 +19,7 @@ namespace WorldServer.core.net.handlers
             var player = client.Player;
             if (player?.World == null)
                 return;
+            player.KeysTold(keys);
             if (keys == 255)
             {
                 if (ReplayRecorder.Records(player.World))

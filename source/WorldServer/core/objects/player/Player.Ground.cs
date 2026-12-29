@@ -39,6 +39,7 @@ namespace WorldServer.core.objects
         {
             if (World == null || World.Map == null)
                 return;
+            OnGroundTold();
 
             var tile = World.Map[(int)pos.X, (int)pos.Y];
             if (!tile.Exists)

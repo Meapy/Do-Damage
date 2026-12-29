@@ -112,6 +112,7 @@ namespace WorldServer.core.objects
         public void ShootAck(int time)
         {
             var topLevelShootAck = PendingShootAcknowlegements.Dequeue();
+            OnShotsTold(topLevelShootAck, ref time);
             OnShotsSeen(topLevelShootAck, time);
 
             // -1 means that it was dead or null on client so we need to validate if this is the case

@@ -284,6 +284,8 @@ joining leaves an empty replay. The amulet is used up each time.
   scripted mouse: check its clicks in `market.rs`'s tests.
 - **The "how did you find us" card** comes once an account: `HDEL poll.foundUs <account>`,
   `DEL poll.foundUs.asked.<account>`, then enter the Nexus.
+- **Bots logging in at the same moment:** now and then one joins but never gets a tick (its log says
+  `0 ticks`): run it again.
 - **Two players** (a card, the Scrying Glass): register a second account for the bot. The glass's big view
   takes clicks about 5 s after joining.
 - **The XP ducks:** `/smite 13 999999` from the spawn kills the nearer ones, `/smite 60 1` counts those alive.

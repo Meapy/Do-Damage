@@ -16,8 +16,17 @@ namespace WorldServer.core.objects
         partial void OnGotoAck();
         // a shot of ours, before it's taken; refused, it still uses up its roll
         partial void OnShot(int time, Item item, int slot, Position from, float angle, ref bool take);
-        // monsters' shots the client has taken in (time -1: it says it has no such shooter)
+        // monsters' shots the client has taken in, and when by its clock (-1: it says it has no such
+        // shooter): first with the time open to be put right, then as it stands
+        partial void OnShotsTold(List<ValidatedProjectile> shots, ref int time);
         partial void OnShotsSeen(List<ValidatedProjectile> shots, int time);
+        // a tick sent, after every shot sent before it; and answered, before its time is noted
+        partial void OnTickSent(int tickId);
+        partial void OnTickAnswered(int tickId);
+        // the client says ground hurt us
+        partial void OnGroundTold();
+        // the keys the client says are held (ReplayRecorder.Key* bits; 255: it can tell them)
+        partial void OnKeys(byte keys);
         // what the client says of one of them: that it hit us, or something else
         partial void OnShotAnswered(ValidatedProjectile shot, bool hitUs);
         // our shot said to have hit something, before it does
@@ -42,5 +51,6 @@ namespace WorldServer.core.objects
         }
 
         internal void EscapeAsked() => OnEscape();
+        internal void KeysTold(byte keys) => OnKeys(keys);
     }
 }
