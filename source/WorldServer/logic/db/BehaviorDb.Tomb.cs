@@ -34,6 +34,54 @@ namespace WorldServer.logic
                 ? new State(name, new TossObject(N(jar), 5, angle: angle, coolDown: 5000000))
                 : new State(name, new TossObject(N(jar), 5, angle: angle, coolDown: 5000000), new TimedTransition(1000, next));
             State TombJarState() => new State(new TransformOnDeath(N("Scarab"), 1, 1, 1));
+            // a god's artifact circles it, goes after players near it, and is gone with it
+            State TombArtifact(string god, double speed, double reach) => new(
+                new Prioritize(
+                    new Orbit(3, 2, target: N(god), radiusVariance: 0.5, alsoTarget: Risen(god))
+                    ),
+                new Follow(speed, range: 1, duration: 5000, coolDown: Cd(0)),
+                new Shoot(reach, 3, 120, coolDown: Cd(2500)),
+                new EntitiesNotExistsTransition(50, "die", Gods(god)),
+                new State("alive"),
+                new State("die",
+                    new Suicide()
+                    )
+                );
+            // the statues wake once every sarcophagus in the tomb has been destroyed
+            State TombStatue(string god) => new(
+                new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable, true),
+                new State("Init",
+                    new TimedTransition(2000, "Dormant")
+                    ),
+                new State("Dormant",
+                    new EntitiesNotExistsTransition(1000, "ItsGoTime", N("Inactive Sarcophagus"), N("Active Sarcophagus"))
+                    ),
+                new State("ItsGoTime",
+                    new Transform(N(god))
+                    )
+                );
+            // a turret's shots turn an eighth of the way at a time for two seconds, then rest for five
+            State TurretTurn(int n, int angle, int next) => new("Quadforce" + n,
+                new ConditionEffectBehavior(ConditionEffectIndex.Invincible),
+                new Shoot(0, projectileIndex: 0, count: 5, shootAngle: 60, fixedAngle: angle, coolDown: Cd(300)),
+                new TimedTransition(150, "Quadforce" + next)
+                );
+            State TombTurret() => new(
+                new State("Idle",
+                    new ConditionEffectBehavior(ConditionEffectIndex.Invincible),
+                    new TimedTransition(2500, "Spin")
+                    ),
+                new State("Spin",
+                    new ConditionEffectBehavior(ConditionEffectIndex.Invincible),
+                    new TimedTransition(2000, "Pause"),
+                    TurretTurn(1, 0, 2), TurretTurn(2, 15, 3), TurretTurn(3, 30, 4), TurretTurn(4, 45, 5),
+                    TurretTurn(5, 60, 6), TurretTurn(6, 75, 7), TurretTurn(7, 90, 8), TurretTurn(8, 105, 1)
+                    ),
+                new State("Pause",
+                    new ConditionEffectBehavior(ConditionEffectIndex.Invincible),
+                    new TimedTransition(5000, "Spin")
+                    )
+                );
 
             return db
             .Init(E("Tomb Defender"),
@@ -530,174 +578,18 @@ namespace WorldServer.logic
                     )
                 )
             //Minions
-            .Init(E("Pyramid Artifact 1"),
-                new State(
-                    new Prioritize(
-                        new Orbit(3, 2, target: N("Tomb Defender"), radiusVariance: 0.5, alsoTarget: Risen("Tomb Defender"))
-                        ),
-                    new Follow(0.85, range: 1, duration: 5000, coolDown: Cd(0)),
-                    new Shoot(3, 3, 120, coolDown: Cd(2500)),
-                    new EntitiesNotExistsTransition(50, "die", Gods("Tomb Defender")),
-                    new State("alive"),
-                    new State("die",
-                        new Suicide()
-                        )
-                    )
-                )
-            .Init(E("Pyramid Artifact 2"),
-                new State(
-                    new Prioritize(
-                        new Orbit(3, 2, target: N("Tomb Defender"), radiusVariance: 0.5, alsoTarget: Risen("Tomb Defender"))
-                        ),
-                    new Follow(2, range: 1, duration: 5000, coolDown: Cd(0)),
-                    new Shoot(3, 3, 120, coolDown: Cd(2500)),
-                    new EntitiesNotExistsTransition(50, "die", Gods("Tomb Defender")),
-                    new State("alive"),
-                    new State("die",
-                        new Suicide()
-                        )
-                    )
-                )
-            .Init(E("Pyramid Artifact 3"),
-                new State(
-                    new Prioritize(
-                        new Orbit(3, 2, target: N("Tomb Defender"), radiusVariance: 0.5, alsoTarget: Risen("Tomb Defender"))
-                        ),
-                    new Follow(0.85, range: 1, duration: 5000, coolDown: Cd(0)),
-                    new Shoot(3, 3, 120, coolDown: Cd(2500)),
-                    new EntitiesNotExistsTransition(50, "die", Gods("Tomb Defender")),
-                    new State("alive"),
-                    new State("die",
-                        new Suicide()
-                        )
-                    )
-                )
-            .Init(E("Sphinx Artifact 1"),
-                new State(
-                    new Prioritize(
-                        new Orbit(3, 2, target: N("Tomb Support"), radiusVariance: 0.5, alsoTarget: Risen("Tomb Support"))
-                        ),
-                    new Follow(2, range: 1, duration: 5000, coolDown: Cd(0)),
-                    new Shoot(12, 3, 120, coolDown: Cd(2500)),
-                    new EntitiesNotExistsTransition(50, "die", Gods("Tomb Support")),
-                    new State("alive"),
-                    new State("die",
-                        new Suicide()
-                        )
-                    )
-                )
-            .Init(E("Sphinx Artifact 2"),
-                new State(
-                    new Prioritize(
-                        new Orbit(3, 2, target: N("Tomb Support"), radiusVariance: 0.5, alsoTarget: Risen("Tomb Support"))
-                        ),
-                    new Follow(2, range: 1, duration: 5000, coolDown: Cd(0)),
-                    new Shoot(12, 3, 120, coolDown: Cd(2500)),
-                    new EntitiesNotExistsTransition(50, "die", Gods("Tomb Support")),
-                    new State("alive"),
-                    new State("die",
-                        new Suicide()
-                        )
-                    )
-                )
-            .Init(E("Sphinx Artifact 3"),
-                new State(
-                    new Prioritize(
-                        new Orbit(3, 2, target: N("Tomb Support"), radiusVariance: 0.5, alsoTarget: Risen("Tomb Support"))
-                        ),
-                    new Follow(2, range: 1, duration: 5000, coolDown: Cd(0)),
-                    new Shoot(12, 3, 120, coolDown: Cd(2500)),
-                    new EntitiesNotExistsTransition(50, "die", Gods("Tomb Support")),
-                    new State("alive"),
-                    new State("die",
-                        new Suicide()
-                        )
-                    )
-                )
-            .Init(E("Nile Artifact 1"),
-                new State(
-                    new Prioritize(
-                        new Orbit(3, 2, target: N("Tomb Attacker"), radiusVariance: 0.5, alsoTarget: Risen("Tomb Attacker"))
-                        ),
-                    new Follow(2, range: 1, duration: 5000, coolDown: Cd(0)),
-                    new Shoot(12, 3, 120, coolDown: Cd(2500)),
-                    new EntitiesNotExistsTransition(50, "die", Gods("Tomb Attacker")),
-                    new State("alive"),
-                    new State("die",
-                        new Suicide()
-                        )
-                    )
-                )
-            .Init(E("Nile Artifact 2"),
-                new State(
-                    new Prioritize(
-                        new Orbit(3, 2, target: N("Tomb Attacker"), radiusVariance: 0.5, alsoTarget: Risen("Tomb Attacker"))
-                        ),
-                    new Follow(2, range: 1, duration: 5000, coolDown: Cd(0)),
-                    new Shoot(12, 3, 120, coolDown: Cd(2500)),
-                    new EntitiesNotExistsTransition(50, "die", Gods("Tomb Attacker")),
-                    new State("alive"),
-                    new State("die",
-                        new Suicide()
-                        )
-                    )
-                )
-            .Init(E("Nile Artifact 3"),
-                new State(
-                    new Prioritize(
-                        new Orbit(3, 2, target: N("Tomb Attacker"), radiusVariance: 0.5, alsoTarget: Risen("Tomb Attacker"))
-                        ),
-                    new Follow(2, range: 1, duration: 5000, coolDown: Cd(0)),
-                    new Shoot(12, 3, 120, coolDown: Cd(2500)),
-                    new EntitiesNotExistsTransition(50, "die", Gods("Tomb Attacker")),
-                    new State("alive"),
-                    new State("die",
-                        new Suicide()
-                        )
-                    )
-                )
-            // the statues wake once every sarcophagus in the tomb has been destroyed
-            .Init(E("Tomb Defender Statue"),
-                new State(
-                    new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable, true),
-                    new State("Init",
-                        new TimedTransition(2000, "Dormant")
-                        ),
-                    new State("Dormant",
-                        new EntitiesNotExistsTransition(1000, "ItsGoTime", N("Inactive Sarcophagus"), N("Active Sarcophagus"))
-                        ),
-                    new State("ItsGoTime",
-                        new Transform(N("Tomb Defender"))
-                        )
-                    ))
-            // the statues wake once every sarcophagus in the tomb has been destroyed
-            .Init(E("Tomb Support Statue"),
-                new State(
-                    new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable, true),
-                    new State("Init",
-                        new TimedTransition(2000, "Dormant")
-                        ),
-                    new State("Dormant",
-                        new EntitiesNotExistsTransition(1000, "ItsGoTime", N("Inactive Sarcophagus"), N("Active Sarcophagus"))
-                        ),
-                    new State("ItsGoTime",
-                        new Transform(N("Tomb Support"))
-                        )
-                    ))
-            // the statues wake once every sarcophagus in the tomb has been destroyed
-            .Init(E("Tomb Attacker Statue"),
-                new State(
-                    new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable, true),
-                    new State("Init",
-                        new TimedTransition(2000, "Dormant")
-                        ),
-                    new State("Dormant",
-                        new EntitiesNotExistsTransition(1000, "ItsGoTime", N("Inactive Sarcophagus"), N("Active Sarcophagus"))
-                        ),
-                    new State("ItsGoTime",
-                        new Transform(N("Tomb Attacker"))
-                        )
-                    ))
+            .Init(E("Pyramid Artifact 1"), TombArtifact("Tomb Defender", 0.85, 3))
+            .Init(E("Pyramid Artifact 2"), TombArtifact("Tomb Defender", 2, 3))
+            .Init(E("Pyramid Artifact 3"), TombArtifact("Tomb Defender", 0.85, 3))
+            .Init(E("Sphinx Artifact 1"), TombArtifact("Tomb Support", 2, 12))
+            .Init(E("Sphinx Artifact 2"), TombArtifact("Tomb Support", 2, 12))
+            .Init(E("Sphinx Artifact 3"), TombArtifact("Tomb Support", 2, 12))
+            .Init(E("Nile Artifact 1"), TombArtifact("Tomb Attacker", 2, 12))
+            .Init(E("Nile Artifact 2"), TombArtifact("Tomb Attacker", 2, 12))
+            .Init(E("Nile Artifact 3"), TombArtifact("Tomb Attacker", 2, 12))
+            .Init(E("Tomb Defender Statue"), TombStatue("Tomb Defender"))
+            .Init(E("Tomb Support Statue"), TombStatue("Tomb Support"))
+            .Init(E("Tomb Attacker Statue"), TombStatue("Tomb Attacker"))
             // each sarcophagus opens once its own priests (within 15 tiles; the nearest other
             // sarcophagus is over 28 tiles away) are dead. The treasure room's (TombWorld) can be
             // hurt at once: hurt, it throws out eight canopic jars, a scarab in each, and it drops
@@ -993,176 +885,9 @@ namespace WorldServer.logic
                         )
                     )
                 )
-            .Init(E("Tomb Thunder Turret"),
-                new State(
-                    new State("Idle",
-                        new ConditionEffectBehavior(ConditionEffectIndex.Invincible),
-                        new TimedTransition(2500, "Spin")
-                        ),
-                    new State("Spin",
-                        new ConditionEffectBehavior(ConditionEffectIndex.Invincible),
-                        new TimedTransition(2000, "Pause"),
-                        new State("Quadforce1",
-                            new ConditionEffectBehavior(ConditionEffectIndex.Invincible),
-                            new Shoot(0, projectileIndex: 0, count: 5, shootAngle: 60, fixedAngle: 0, coolDown: Cd(300)),
-                            new TimedTransition(150, "Quadforce2")
-                            ),
-                        new State("Quadforce2",
-                            new ConditionEffectBehavior(ConditionEffectIndex.Invincible),
-                            new Shoot(0, projectileIndex: 0, count: 5, shootAngle: 60, fixedAngle: 15, coolDown: Cd(300)),
-                            new TimedTransition(150, "Quadforce3")
-                            ),
-                        new State("Quadforce3",
-                            new ConditionEffectBehavior(ConditionEffectIndex.Invincible),
-                            new Shoot(0, projectileIndex: 0, count: 5, shootAngle: 60, fixedAngle: 30, coolDown: Cd(300)),
-                            new TimedTransition(150, "Quadforce4")
-                            ),
-                        new State("Quadforce4",
-                            new ConditionEffectBehavior(ConditionEffectIndex.Invincible),
-                            new Shoot(0, projectileIndex: 0, count: 5, shootAngle: 60, fixedAngle: 45, coolDown: Cd(300)),
-                            new TimedTransition(150, "Quadforce5")
-                            ),
-                        new State("Quadforce5",
-                            new ConditionEffectBehavior(ConditionEffectIndex.Invincible),
-                            new Shoot(0, projectileIndex: 0, count: 5, shootAngle: 60, fixedAngle: 60, coolDown: Cd(300)),
-                            new TimedTransition(150, "Quadforce6")
-                            ),
-                        new State("Quadforce6",
-                            new ConditionEffectBehavior(ConditionEffectIndex.Invincible),
-                            new Shoot(0, projectileIndex: 0, count: 5, shootAngle: 60, fixedAngle: 75, coolDown: Cd(300)),
-                            new TimedTransition(150, "Quadforce7")
-                            ),
-                        new State("Quadforce7",
-                            new ConditionEffectBehavior(ConditionEffectIndex.Invincible),
-                            new Shoot(0, projectileIndex: 0, count: 5, shootAngle: 60, fixedAngle: 90, coolDown: Cd(300)),
-                            new TimedTransition(150, "Quadforce8")
-                            ),
-                        new State("Quadforce8",
-                            new ConditionEffectBehavior(ConditionEffectIndex.Invincible),
-                            new Shoot(0, projectileIndex: 0, count: 5, shootAngle: 60, fixedAngle: 105, coolDown: Cd(300)),
-                            new TimedTransition(150, "Quadforce1")
-                            )
-                        ),
-                    new State("Pause",
-                        new ConditionEffectBehavior(ConditionEffectIndex.Invincible),
-                        new TimedTransition(5000, "Spin")
-                        )
-                    )
-                )
-
-            .Init(E("Tomb Fire Turret"),
-                new State(
-                    new State("Idle",
-                        new ConditionEffectBehavior(ConditionEffectIndex.Invincible),
-                        new TimedTransition(2500, "Spin")
-                        ),
-                    new State("Spin",
-                        new ConditionEffectBehavior(ConditionEffectIndex.Invincible),
-                        new TimedTransition(2000, "Pause"),
-                        new State("Quadforce1",
-                            new ConditionEffectBehavior(ConditionEffectIndex.Invincible),
-                            new Shoot(0, projectileIndex: 0, count: 5, shootAngle: 60, fixedAngle: 0, coolDown: Cd(300)),
-                            new TimedTransition(150, "Quadforce2")
-                            ),
-                        new State("Quadforce2",
-                            new ConditionEffectBehavior(ConditionEffectIndex.Invincible),
-                            new Shoot(0, projectileIndex: 0, count: 5, shootAngle: 60, fixedAngle: 15, coolDown: Cd(300)),
-                            new TimedTransition(150, "Quadforce3")
-                            ),
-                        new State("Quadforce3",
-                            new ConditionEffectBehavior(ConditionEffectIndex.Invincible),
-                            new Shoot(0, projectileIndex: 0, count: 5, shootAngle: 60, fixedAngle: 30, coolDown: Cd(300)),
-                            new TimedTransition(150, "Quadforce4")
-                            ),
-                        new State("Quadforce4",
-                            new ConditionEffectBehavior(ConditionEffectIndex.Invincible),
-                            new Shoot(0, projectileIndex: 0, count: 5, shootAngle: 60, fixedAngle: 45, coolDown: Cd(300)),
-                            new TimedTransition(150, "Quadforce5")
-                            ),
-                        new State("Quadforce5",
-                            new ConditionEffectBehavior(ConditionEffectIndex.Invincible),
-                            new Shoot(0, projectileIndex: 0, count: 5, shootAngle: 60, fixedAngle: 60, coolDown: Cd(300)),
-                            new TimedTransition(150, "Quadforce6")
-                            ),
-                        new State("Quadforce6",
-                            new ConditionEffectBehavior(ConditionEffectIndex.Invincible),
-                            new Shoot(0, projectileIndex: 0, count: 5, shootAngle: 60, fixedAngle: 75, coolDown: Cd(300)),
-                            new TimedTransition(150, "Quadforce7")
-                            ),
-                        new State("Quadforce7",
-                            new ConditionEffectBehavior(ConditionEffectIndex.Invincible),
-                            new Shoot(0, projectileIndex: 0, count: 5, shootAngle: 60, fixedAngle: 90, coolDown: Cd(300)),
-                            new TimedTransition(150, "Quadforce8")
-                            ),
-                        new State("Quadforce8",
-                            new ConditionEffectBehavior(ConditionEffectIndex.Invincible),
-                            new Shoot(0, projectileIndex: 0, count: 5, shootAngle: 60, fixedAngle: 105, coolDown: Cd(300)),
-                            new TimedTransition(150, "Quadforce1")
-                            )
-                        ),
-                    new State("Pause",
-                        new ConditionEffectBehavior(ConditionEffectIndex.Invincible),
-                        new TimedTransition(5000, "Spin")
-                        )
-                    )
-                )
-
-            .Init(E("Tomb Frost Turret"),
-                new State(
-                    new State("Idle",
-                        new ConditionEffectBehavior(ConditionEffectIndex.Invincible),
-                        new TimedTransition(2500, "Spin")
-                        ),
-                    new State("Spin",
-                        new ConditionEffectBehavior(ConditionEffectIndex.Invincible),
-                        new TimedTransition(2000, "Pause"),
-                        new State("Quadforce1",
-                            new ConditionEffectBehavior(ConditionEffectIndex.Invincible),
-                            new Shoot(0, projectileIndex: 0, count: 5, shootAngle: 60, fixedAngle: 0, coolDown: Cd(300)),
-                            new TimedTransition(150, "Quadforce2")
-                            ),
-                        new State("Quadforce2",
-                            new ConditionEffectBehavior(ConditionEffectIndex.Invincible),
-                            new Shoot(0, projectileIndex: 0, count: 5, shootAngle: 60, fixedAngle: 15, coolDown: Cd(300)),
-                            new TimedTransition(150, "Quadforce3")
-                            ),
-                        new State("Quadforce3",
-                            new ConditionEffectBehavior(ConditionEffectIndex.Invincible),
-                            new Shoot(0, projectileIndex: 0, count: 5, shootAngle: 60, fixedAngle: 30, coolDown: Cd(300)),
-                            new TimedTransition(150, "Quadforce4")
-                            ),
-                        new State("Quadforce4",
-                            new ConditionEffectBehavior(ConditionEffectIndex.Invincible),
-                            new Shoot(0, projectileIndex: 0, count: 5, shootAngle: 60, fixedAngle: 45, coolDown: Cd(300)),
-                            new TimedTransition(150, "Quadforce5")
-                            ),
-                        new State("Quadforce5",
-                            new ConditionEffectBehavior(ConditionEffectIndex.Invincible),
-                            new Shoot(0, projectileIndex: 0, count: 5, shootAngle: 60, fixedAngle: 60, coolDown: Cd(300)),
-                            new TimedTransition(150, "Quadforce6")
-                            ),
-                        new State("Quadforce6",
-                            new ConditionEffectBehavior(ConditionEffectIndex.Invincible),
-                            new Shoot(0, projectileIndex: 0, count: 5, shootAngle: 60, fixedAngle: 75, coolDown: Cd(300)),
-                            new TimedTransition(150, "Quadforce7")
-                            ),
-                        new State("Quadforce7",
-                            new ConditionEffectBehavior(ConditionEffectIndex.Invincible),
-                            new Shoot(0, projectileIndex: 0, count: 5, shootAngle: 60, fixedAngle: 90, coolDown: Cd(300)),
-                            new TimedTransition(150, "Quadforce8")
-                            ),
-                        new State("Quadforce8",
-                            new ConditionEffectBehavior(ConditionEffectIndex.Invincible),
-                            new Shoot(0, projectileIndex: 0, count: 5, shootAngle: 60, fixedAngle: 105, coolDown: Cd(300)),
-                            new TimedTransition(150, "Quadforce1")
-                            )
-                        ),
-                    new State("Pause",
-                        new ConditionEffectBehavior(ConditionEffectIndex.Invincible),
-                        new TimedTransition(5000, "Spin")
-                        )
-                    )
-                )
+            .Init(E("Tomb Thunder Turret"), TombTurret())
+            .Init(E("Tomb Fire Turret"), TombTurret())
+            .Init(E("Tomb Frost Turret"), TombTurret())
 
             .Init(E("Beam Priestess"),
                 new State(

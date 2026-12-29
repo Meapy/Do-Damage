@@ -281,7 +281,7 @@ class Wiki:
                 continue
             if depth[m] < 2:
                 for b in d.inits.get(m, []) + [d.doomed.get(m) or ""]:
-                    for s in SPAWNS.findall(b):
+                    for s in SPAWNS.findall(b) + SPAWNS.findall(wb.helpers_of(b)):
                         if s not in depth:
                             depth[s] = depth[m] + 1
                             todo.append(s)
