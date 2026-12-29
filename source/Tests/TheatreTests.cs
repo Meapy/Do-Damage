@@ -18,7 +18,7 @@ namespace Tests
     public class TheatreTests
     {
         private static readonly Lazy<Resources> Res = new Lazy<Resources>(() =>
-            new Resources(Path.Combine(AppContext.BaseDirectory, "resources"), true, false));
+            GameFiles.Resources);
 
         private readonly ITestOutputHelper _out;
 

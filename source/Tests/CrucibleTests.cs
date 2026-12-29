@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Runtime.CompilerServices;
+using Newtonsoft.Json.Linq;
 using Shared.crucible;
 using Shared.database.leaderboard;
 using Shared.resources;
@@ -26,7 +27,7 @@ namespace Tests
 
         private static readonly Lazy<(XmlData Data, BehaviorDb Db)> Game = new Lazy<(XmlData, BehaviorDb)>(() =>
         {
-            var res = new Resources(Path.Combine(AppContext.BaseDirectory, "resources"), true, false);
+            var res = GameFiles.Resources;
             var server = (GameServer)RuntimeHelpers.GetUninitializedObject(typeof(GameServer));
             typeof(GameServer).GetProperty(nameof(GameServer.Resources)).SetValue(server, res);
             var db = new BehaviorDb(server);
@@ -85,7 +86,8 @@ namespace Tests
         }
 
         // a climb's entries on the board: those there for its last floor who never fell share one;
-        // from the fifth floor up, whoever left by the portal or fell higher keeps the floor they cleared
+        // from the fifth floor up, whoever left by the portal or fell higher keeps the floor they
+        // cleared, beside everyone who cleared it with them
         [Fact]
         public void ClearedFloorsAreKeptFromTheFifth()
         {
@@ -96,8 +98,27 @@ namespace Tests
             Assert.Equal("4 400 A", Show(CrucibleRules.Standings(new Dictionary<string, (int, int)> { ["A"] = (4, 400), ["B"] = (2, 200) }, 4, new HashSet<string> { "B" })));
             Assert.Equal("", Show(CrucibleRules.Standings(new Dictionary<string, (int, int)> { ["A"] = (4, 400) }, 4, new HashSet<string> { "A" })));
             // left at the fifth, fell on the seventh, and climbed on
-            Assert.Equal("7 900 A; 6 700 C; 5 500 B", Show(CrucibleRules.Standings(
+            Assert.Equal("7 900 A; 6 700 A,C; 5 500 A,B,C", Show(CrucibleRules.Standings(
                 new Dictionary<string, (int, int)> { ["A"] = (7, 900), ["B"] = (5, 500), ["C"] = (6, 700) }, 7, new HashSet<string> { "C" })));
+        }
+
+        // a place on the board needs a player no better one has: repeats go, and everyone's best stays
+        [Fact]
+        public void EveryPlaceOnTheBoardBringsSomebodyNew()
+        {
+            static string Show(params string[] climbs) => string.Join(" ", CrucibleRules.Places(climbs, c => c.Split(','), StringComparer.OrdinalIgnoreCase));
+            Assert.Equal("Ann Bo Cy", Show("Ann", "Ann", "Bo", "ann", "Bo", "Cy"));
+            // a pair of the best three has no place of its own; one with somebody new does
+            Assert.Equal("Ann,Bo,Cy Ann,Di", Show("Ann,Bo,Cy", "Bo,Ann", "Cy,Bo,Ann", "Ann,Di", "Di"));
+            // a climb that split up: the conquerors, then the floors others left at
+            Assert.Equal("Ann,Bo Ann,Bo,Cy", Show("Ann,Bo", "Ann,Bo,Cy", "Ann,Bo"));
+        }
+
+        [Fact]
+        public void AClimbIsToldWithTheTowersHeight()
+        {
+            Assert.Equal("floor 5 of 10", CrucibleRules.Reached(5));
+            Assert.Equal("conquered", CrucibleRules.Reached(10));
         }
 
         // the Blackout: every kind of sweep leaves at least two fifths of the floor safe, and no
@@ -675,6 +696,19 @@ namespace Tests
             // the rules know it as its champion's (an event's crucibleWhiteChance covers it)
             Assert.Equal(item, CrucibleRules.Floors.Single(f => f.Champion == champion).WhiteBag);
             Assert.True(CrucibleRules.IsWhiteBag(item));
+        }
+
+        // the vault's Collection has them all, under the Crucible, bottom floor to top; if not, run
+        // python tools/build_collection.py
+        [Fact]
+        public void TheCollectionHasEveryWhiteBag()
+        {
+            var json = JObject.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "resources", "data", "collection.json")));
+            var whites = CrucibleRules.Floors.Select(f => f.WhiteBag).ToList();
+            Assert.Empty(whites.Except(json["all"].Select(i => (string)i)));
+            var group = json["groups"].Single(g => (string)g["name"] == CrucibleRules.WorldName);
+            Assert.Equal(whites, group["items"].Select(i => (string)i));
+            Assert.True(Game.Value.Data.IdToObjectType.ContainsKey((string)group["icon"]));
         }
 
         // every champion drops the little copy of itself: 1 in 200 (Loot.PetDropRate halves a pet's chance)

@@ -28,7 +28,7 @@ pub struct GameData {
     pub object_ids: rustc_hash::FxHashMap<String, u16>,
     pub ground_ids: HashMap<String, u16>,
     /// 3D models by name (`<Model>` in object XML).
-    pub models: HashMap<String, Model>,
+    pub models: rustc_hash::FxHashMap<String, Model>,
     /// Particles by id (particles.xml), for objects' `XMLEffect`s.
     pub particles: HashMap<String, ParticleDesc>,
     /// The classes players can pick (`<Player/>` objects, not `<AdminOnly/>`), by type: the item
@@ -37,6 +37,13 @@ pub struct GameData {
 }
 
 impl GameData {
+    /// Give every object the name `name` makes of its English one.
+    pub fn rename(&mut self, name: impl Fn(&str) -> &str) {
+        for d in self.objects.values_mut() {
+            d.display_id = name(&d.english).to_owned();
+        }
+    }
+
     /// Read every ground and object file of the manifest.
     pub async fn load(source: &AssetSource, manifest: &Manifest) -> Result<Self, String> {
         // All at once: in a browser each is a download.
@@ -165,7 +172,7 @@ mod tests {
     }
 
     /// Every monster's and player's picture is on its sheet. One past the end draws nothing: a
-    /// sheet registered in tools/gen_rs_manifest.py with the whole sheet's size, not one
+    /// sheet registered in assets/manifest.json with the whole sheet's size, not one
     /// character's block, holds one character, and the rest are invisible.
     #[test]
     fn animated_pictures_are_on_their_sheets() {

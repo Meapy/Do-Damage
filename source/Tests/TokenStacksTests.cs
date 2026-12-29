@@ -12,7 +12,7 @@ namespace Tests
     public class TokenStacksTests
     {
         private static readonly Lazy<Resources> Res = new Lazy<Resources>(() =>
-            new Resources(Path.Combine(AppContext.BaseDirectory, "resources"), true, false));
+            GameFiles.Resources);
 
         private static XmlData Data => Res.Value.GameData;
         private static Item Get(string id) => Data.Items[Data.IdToObjectType[id]];

@@ -7,13 +7,11 @@ The map is laid out by tools/build_nexus.py from what this makes. The villagers 
 by the world server (NexusVillagers); the portals are placed by RealmPortalMonitor.
 
 Outputs (generated, don't edit):
-- NexusGardenGrounds.xml and NexusGardenObjects.xml, in source/Shared/resources/xml/custom and
-  the client's custom/xmls;
+- NexusGardenGrounds.xml and NexusGardenObjects.xml, in assets/xml/custom;
 - the sheets NexusGarden8x8.png, NexusGarden16x16.png, NexusGarden32x32.png, NexusGarden48x48.png
   (grounds and scenery, the cavern and the vortex), NexusGardenModels64x64.png (the models'
   textures) and NexusGardenChars8x8.png (villagers and bees) in the client's custom/images, and
-  the models' OBJ files in its custom/objects, all registered for the Rust client by
-  tools/gen_rs_manifest.py.
+  the models' OBJ files in its custom/objects, all listed in assets/manifest.json.
 Type codes are kept stable in tools/nexus_garden/types.json. Needs Pillow.
 """
 import json
@@ -29,13 +27,13 @@ from realm2 import art as realm2_art  # noqa: E402
 from nexus_garden.px import hexc as C  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-XML_DIR = os.path.join(ROOT, "source", "Shared", "resources", "xml", "custom")
-CLIENT = os.path.join(ROOT, "client", "src", "kabam", "rotmg", "assets", "custom")
+XML_DIR = os.path.join(ROOT, "assets", "xml", "custom")
+CLIENT = os.path.join(ROOT, "assets", "custom")
 IMAGES = os.path.join(CLIENT, "images")
 MODELS_DIR = os.path.join(CLIENT, "objects")
 OUT_XML = {
-    "grounds": [os.path.join(XML_DIR, "NexusGardenGrounds.xml"), os.path.join(CLIENT, "xmls", "NexusGardenGrounds.xml")],
-    "objects": [os.path.join(XML_DIR, "NexusGardenObjects.xml"), os.path.join(CLIENT, "xmls", "NexusGardenObjects.xml")],
+    "grounds": os.path.join(XML_DIR, "NexusGardenGrounds.xml"),
+    "objects": os.path.join(XML_DIR, "NexusGardenObjects.xml"),
 }
 TYPES = os.path.join(ROOT, "tools", "nexus_garden", "types.json")
 GROUND_TYPES = (0x9B00, 0x9C00)
@@ -429,7 +427,7 @@ def build(preview=None):
 
 
 def model_file(name):
-    """The OBJ file a model is written to (tools/gen_rs_manifest.py RS_ONLY_MODELS lists them)."""
+    """The OBJ file a model is written to (listed in assets/manifest.json)."""
     return "nexusGarden" + name[3:].replace(" ", "") + ".obj"
 
 
@@ -454,15 +452,14 @@ def character(types, name, shown, index, size, flying):
     return o
 
 
-def write_xml(paths, root_tag, elements, comment):
+def write_xml(path, root_tag, elements, comment):
     root = ET.Element(root_tag)
     for e in elements:
         root.append(e)
     ET.indent(root, "\t")
     text = "<!-- %s -->\n%s\n" % (comment, ET.tostring(root, encoding="unicode"))
-    for p in paths:
-        with open(p, "w", encoding="utf-8", newline="\r\n") as f:
-            f.write(text)
+    with open(path, "w", encoding="utf-8", newline="\r\n") as f:
+        f.write(text)
 
 
 def save_preview(sheets, path):

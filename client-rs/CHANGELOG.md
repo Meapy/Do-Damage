@@ -12,6 +12,127 @@ Keep each version short: changes go under `### ` group headings (Oryx 5, Arena, 
 on), one line per change players notice, summed up rather than item by item (the wiki has the
 details). Add to a group's line when a change adds to it, rather than adding another line.
 
+## 2.7.10 (2026-12-29)
+
+### Events
+- **White Winter**, until the end of 12 January (UTC): everything that drops in a white bag drops 1.5 times as often, everywhere, and so do Necromantic Relics from the Elder bosses.
+
+### Dungeons
+- **The Forest Maze, remade:** 17 to 21 clearings, joined in a new way each visit by dark passages that hide whoever is in them, under a canopy of leaves. Its goblins and squirrels are tougher and have tricks of their own: leaf magic that silences you, acorns that stun you. They drop loot now, and Mama Megamoth has two items of her own, the **Bramble Bow** and the **Cocoon Quiver**. The realms' hobbits, elves, goblins, nymphs, Sandsmen and Dwarf Kings can open the way in.
+- **Realm Portals lead to Realm 2:** the portal a dungeon's boss leaves now always takes you to Realm 2, never to one of the old realms: back to the one you came from, or to the Nexus's.
+
+### The realm
+- **Set pieces' chests have loot again:** the chests that stand in some of the realm's ruins and lairs were empty. Now they hold what they were meant to.
+
+### Realm 2
+- **No more crowds of Metal Golems:** the grey golems made more of themselves wherever players were, each with four satellites, until they filled the forests. Now there are only as many as of any other golem.
+
+### Arena
+- **No more giants filling the ring:** Rare, Epic and Legendary monsters could come several times their proper size. Now they're only somewhat bigger than the ordinary ones: a quarter at most for Rare, half for Epic, three quarters for Legendary.
+- **No more freeze as a big wave begins:** the game stood still for a moment when several waves of monsters came at once.
+
+### Bosses and monsters
+- **Fights that skipped a part:** the Marble Colossus's outer rocks fly out in every direction, not only to the right; the Ghost Ship, Giant Crabs and Horned Drakes play each of their attacks in full instead of cutting into a later one; and Oryx the Ascended God uses his three opening patterns in the arenas, as he was meant to, rather than those of his last stand.
+
+### The Crucible
+- **Second Ascent**, until the end of 12 January (UTC): climb the Crucible twice as often, two climbs a day, or four with a Gilded Realm Pass.
+- **The leaderboard shows more of you:** each place now brings somebody new, so one player's or one group's repeat climbs no longer fill the top ten; everyone's best climb still counts, old five-floor ones included. The Hall of Champions' Crucible boards go by the same places. The best climb says how high it got ("Floor 5 of 10"), and `/crucible status` tells the best solo and the best group climb.
+- **In the Collection:** the vault's Collection has all ten champions' white bags, the upper five's new to it, together under The Crucible.
+- **Cleared floors are safe at once:** from the fifth floor up, your climb goes on the board as each champion falls, not when everyone has left. When a group splits up, each floor names everyone who cleared it, those who climbed on as well.
+
+### King
+- **Assist damage for the King:** he now earns assists as other helpers do, for what others deal to the enemies he Condemns and for what players carrying his Tribute deal to anything. They count towards his loot and show on the quest damage list.
+
+### Ninja
+- **No more negative mana:** holding a star as your mana ran out could take it below zero, where you couldn't let go of the star and got no mana back. Now the star stops at zero and your mana comes back as usual.
+- **Let go and the drain stops:** the Daybreak Chakram, and the Knight's Crystal Shield, kept draining your mana after you let go, until it was nearly gone.
+
+### Items
+- **Celestial God's Horn:** its boost comes at 90% health or more, as its description says, not only at full health.
+- **Pet generators fit their slots:** the Kitsune Spirit, Jade Golem, Oni Warlord, Abyssal Krakenling, Ember Matriarch, Ember Wyrmling, Lantern Wisp and Pyramid Artifact Generators no longer spill over the items around them in the vault, your bags and everywhere else.
+- **Tidier pet descriptions:** the line under a pet's name no longer runs through its picture.
+
+### Key & Pet Storage
+- **The Ivory Wyvern Key goes in:** the storage now takes it like any other dungeon key, and the Mad God Mayhem Key too.
+- **Storage upgrades cost twice the fame:** 1,000 instead of 500, for the Potion Storage and for each half of the Key & Pet Storage. The Key & Pet Storage's price in gold is still 100.
+
+### Hard Mode
+- **Hard Mode characters can sell on the Marketplace:** list items, auction them or fill buy orders, at a 50% tax. They still can't buy, and what doesn't sell stays theirs alone while they live.
+
+### Nexus
+- **A full pond for new characters:** whenever a level 1 character comes to the Nexus, the XP ducks on the pond are back up to 100, even if some of the last ones are still swimming.
+- **How did you find us?** A small card in the corner of the Nexus asks, once. Pick an answer or close it, and it doesn't come back.
+
+### Languages
+- **Seven new languages:** Korean, Japanese, Chinese (Simplified and Traditional), Thai, Vietnamese and Indonesian, eighteen in all. The game starts in your computer's language; change it in Options, under Language.
+- **The whole game, not just the menus:** items, monsters, dungeons, pets and skins, item descriptions, quests and achievements, what the bosses and villagers say, and the server's messages are now in your language too. An item's tooltip has its English name under its own, and searching in the Marketplace, the vault and the forge finds either. Prefer the English names? Options, Language has a switch.
+- **Every translation gone over:** the ten there were have had thousands of lines corrected: words that said the wrong thing, the same thing called by two names, and stiff or broken sentences.
+- **Chat in your own script:** everyone now sees Korean, Japanese and Chinese in chat, whatever language they play in, and you can type them in the desktop game with your keyboard's usual input. Quick lines in any alphabet but the Latin one are no longer dropped as spam.
+
+### Chat
+- **Click away without losing your message:** a click outside the chat box still closes it, but what you were typing is there when you open chat again. Escape throws it away.
+
+### First Steps
+- **Everyone can beat the raised Elder Limon:** the whole Lantern Company comes running as you use Morrow's Relic, even if you sent your guide away. They fight him to the end now, instead of stopping at a third of his health, and hunt the souls and sprites that chase you, while Bram's shield, Dorrin's shout and Sister Oda's bigger heals keep you going. Land some hits of your own for his loot.
+- **You can't die in your own Elder Sprite World:** a blow that would kill you puts you back at full health where you stand, every time. Not in Hard Mode.
+
+### Joining other players
+- **No more "Invalid Access Permissions":** trying to join a new player in the Sprite World or Elder Sprite World of their First Steps threw you out of the game. Those are theirs alone, and now you're told so when you ask, as they are when they call for help or invite their party. Any other place that can't take you, such as a realm just closing, leaves you where you are or in the Nexus and says why.
+
+### Legends
+- **Revived characters leave the Legends:** when staff bring a character back, its death goes from every Legends board, Recent Deaths and the Scrying Glass's replays, as it does from your graveyard. Characters revived before now are taken off too.
+
+### Quests and goals
+- **This month's gift is a Lil' Bes:** until the end of 25 January (UTC), every account can claim a free Bes pet on the quest log's Daily Rewards tab (from 5 stars). His generator comes to your vault's gift chest: use it to make him your pet.
+- **Half the fame:** quests, their bonuses, achievements and the Warcaller's goals now pay about half the fame they did, in round numbers. Their items and loot rolls are the same, and so are the daily login rewards and First Steps. A reward you've earned but not claimed yet pays the new amount.
+
+### Elder dungeons
+- **The Elder Ice Tomb:** the Frozen Court returns in a darker tomb, redrawn, lit by cold braziers, its dead overgrown with old ice, with twice the health, harder hits and better gear to drop. The three seals' keepers each make a last stand, each of the Court has a new phase, and the last one standing calls the Long Night, fighting with the fallen two's attacks as well as its own. The last of the regular Court to fall leaves the portal half the time, an Empowered Rime Herald opens it, and its key is 50 gold in the Bazaar.
+- **Raise the Frozen Court:** Kaldrun, Ysolde and Hrimgar can each be raised with a Necromantic Relic, dead bodies full of soul-fire, with attacks of their own and one new white bag each: a Ninja's star that brings down an avalanche, an Adept's quill that steals light and looses it, and a Bard's lute that sets the hounds on the strongest enemy near.
+- **The Elder Mad Lab:** Dr Terrible's lab after dark, redrawn, lit by work lamps and laid out anew each visit, with twice the health, harder hits and better gear to drop. Near death Dr Terrible floods all but a quarter of his room with gas, and the Horrific Creation overcharges itself, so that only water can stop it. The regular Dr Terrible leaves the portal half the time, and its key is 30 gold in the Bazaar.
+- **Raise the mad doctor and his Creation:** each comes back for a Necromantic Relic with attacks of its own and one new white bag: a Mechanic's turret whose coils burn whatever stands between them, and a Monk's fists that throw lightning from enemy to enemy after a full Flowing Strike.
+- **Attacks that look right:** the Elder and Necromantic bosses and their dungeons' monsters no longer throw a big painted cannonball, breath or slash out to one side whichever way they shoot. Now a small flash goes off at the hand, mouth or weapon, and the shots coming at you are the only ones there are. Their glowing eyes are smooth instead of chequered.
+- **The Elder Ivory Wyvern cleaned up:** the four dragons' powers and its own are now five round orbs held over its back, its flash is in its jaws, its eye is clear and its horns burn properly. The altar's blue light no longer shows through it, in the regular fight too.
+- **Elder Thessal cleaned up:** low waves lap at her feet instead of a solid blue tail, her whirling hair is no longer hidden behind blue bands, and her eyes stay lit. Her crown and bubbles look like what they are, and the neon edges on her skin are gone.
+- **Elder Limon cleaned up:** the two faces are clear and stay on their own sides instead of swapping with every shot, and the two gems below swell and flash as the fireballs leave. The fire keeps to the shoulders, off the crown. The Necromantic Limon's gems flash violet, like its fireballs.
+- **The Ghost of Skuld stays in sight:** after the last of each round of hops he fought on unseen for eight seconds, the regular, Elder and Necromantic one alike. Now he's back in view as soon as he starts to shoot.
+- **Elder Skuld cleaned up:** his eyes are dark sockets with an ember in them again, his green fire burns round the hem of his robe instead of over his hair, and a ball of ghost fire goes off over his hand as the crosses leave (violet on the Necromantic one).
+- **Speech above their heads:** what an Elder or Necromantic boss says shows over it, not across its face.
+- **A clear way over the lava:** in the Elder Abyss, the path that keeps you out of the lava was red squares on red lava. Now it's pale stone slabs, so you can see at a glance where it's safe to walk.
+
+### Oryx 3, 4 and 5
+- **His three worlds redrawn:** Oryx's Sanctuary, Inferno and Elysium look as good as the Elder dungeons now, each in its own colours: floors, walls, rugs, banners and torches, the Inferno's lava, the Elysium's sea and island, all three Oryxes and their courts, and their shots. Oryx is drawn at four times the detail in the Inferno and the Elysium, the Inferno's banners hang in burning tatters, the Elysium's court wears halos, and the Inferno's monsters throw fire of their own instead of everyone's bolts. The floors are calmer, so shots are easier to see. The fights haven't changed.
+
+### Skins
+- **The Realm Pass's skins redrawn:** each has something nobody else has, from the Archmage's crown of ice and the Stargazer's telescope to the heart burning on Pyreheart's chest, and most have eyes that glow in the dark of a hood or helm.
+- **The big Armoire skins redrawn:** the ten sold for 800 gold each have a shape of their own and a clear face.
+- **Old set skins redrawn:** the Rosen Blade, Lost Golem, Horrific Sorcerer, Parasitic Host and Crystal Kunoichi now look like what they're called. The Twilight Archmage, Ghost Archer and Acidified Assassin have clearer shapes and eyes.
+- **Smaller attacks:** all the redrawn skins, the First White Star and the Asura of a Thousand Cuts strike with a weapon that stays in the hand and points where they face, not a huge swing beside them.
+
+### Game
+- **Smoother and lighter:** fights with many monsters and shots run more smoothly, entering a realm takes hundreds of megabytes less memory, and the game opens a little sooner.
+- **Quicker controls with a frame rate limit:** what you press takes effect in the very next frame.
+- **Windows keep to themselves:** the Marketplace and the Forge close when you leave the game or change character, and the mouse wheel, pings and an ability on the right mouse button no longer act on the world behind an open window.
+- **Hidden staff don't get in your way:** `/invite`, `/tp` and `/trade` stopped working for everyone whenever somebody hidden was online.
+- **"Entering..."** on the way into a world is in your language.
+
+### Scrying Glass
+- **A Mechanic's turret** fires from its barrel, as in the game.
+
+### Graphics
+- **No more ghost shots:** monsters' shots in the Crucible, the Ice Tomb, Realm 2 and the Elder dungeons no longer drag faded copies of themselves behind them, which looked like a double image and like more shots than there were. Their wakes, sparks and glow stay.
+
+### Phones and tablets
+- **The keyboard stays open on Android:** tapping a box to register or sign in opened the keyboard and closed it again at once. Now it stays, the form keeps its size, and the box you're typing in scrolls into view.
+- **Touch controls can't be lost on a phone:** Touch controls in Options could be slid down to Never, which left a phone with no way to move, aim or open the menu. Phones and tablets no longer have that choice, and if you had picked it, your controls are back.
+
+### Website and wiki
+- **A DPS calculator:** in the wiki, pick your class, weapon and what you're fighting to see your damage a second, how long a boss would take you, and which of your weapons does the most. You can share your setup with a link.
+- **A loot calculator:** in the wiki, look up any item or boss to see your chance of each drop and how many kills it takes, with your share of the damage and your boosts. Open bags to see how lucky you'd be, and keep a wish list that tells you which bosses to go to.
+- **What a raised Elder boss drops:** every Elder dungeon's wiki page now shows the item each of its bosses drops when you raise it with a Necromantic Relic, and the chance.
+- **Class pages are back:** every class has its own wiki page with its stats, its ability and damage a second (DPS) tier by tier, and the special gear it can use. The Classes page compares every class's DPS.
+- **Old wiki links work again:** links and bookmarks from before the wiki was remade now go to the right page. The home page also says you can play on a phone.
+
 ## 2.7.9 (2026-12-26)
 
 ### The Crucible

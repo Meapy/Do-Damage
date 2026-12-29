@@ -25,18 +25,8 @@ import os
 import re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SERVER = os.path.join(ROOT, "source", "Shared", "resources", "xml")
-CLIENT = os.path.join(ROOT, "client", "src", "kabam", "rotmg", "assets")
-FILES = [
-    os.path.join(SERVER, "prod", "EmbeddedData_EquipCXML.xml"),
-    os.path.join(CLIENT, "prod", "xmls", "Equip.xml"),
-    os.path.join(SERVER, "custom", "CustomItems.xml"),
-    os.path.join(CLIENT, "custom", "xmls", "CustomItems.xml"),
-    os.path.join(SERVER, "custom", "DoomedRealms.xml"),
-    os.path.join(CLIENT, "custom", "xmls", "DoomedRealms.xml"),
-    os.path.join(SERVER, "custom", "Resurrection.xml"),
-    os.path.join(CLIENT, "custom", "xmls", "Resurrection.xml"),
-]
+FILES = [os.path.join(ROOT, "assets", "xml", *n) for n in (
+    ("prod", "Equip.xml"), ("custom", "CustomItems.xml"), ("custom", "DoomedRealms.xml"), ("custom", "Resurrection.xml"))]
 
 # the abilities that buff the party: Warrior helm, Paladin seal, Priest tome, Bard lute,
 # Blademaster jacket, Monk fountain (not the Ascendant's halos: their forcefields are kept smaller on

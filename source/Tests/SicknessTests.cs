@@ -13,7 +13,7 @@ namespace Tests
     public class SicknessTests
     {
         private static readonly Lazy<Resources> Res = new Lazy<Resources>(() =>
-            new Resources(Path.Combine(AppContext.BaseDirectory, "resources"), true, false));
+            GameFiles.Resources);
 
         private static Item Item(string id)
         {

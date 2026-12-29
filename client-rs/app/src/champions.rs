@@ -95,10 +95,14 @@ impl View {
         View { want: board.map(str::to_owned), ..View::default() }
     }
 
-    pub fn set(&mut self, data: Champions, now: i32) {
+    pub fn set(&mut self, mut data: Champions, now: i32) {
         if let Some(i) = self.want.as_deref().and_then(|w| data.boards.iter().position(|b| b.id.eq_ignore_ascii_case(w) || b.name.eq_ignore_ascii_case(w))) {
             self.tab = i;
             self.want = None;
+        }
+        for b in &mut data.boards {
+            b.name = crate::content::said(&b.name);
+            b.description = crate::content::said(&b.description);
         }
         self.tab = self.tab.min(data.boards.len().saturating_sub(1));
         (self.data, self.error, self.received) = (Some(data), None, now);
@@ -132,8 +136,7 @@ pub fn chip(ui: &mut Ui, r: [f32; 4], label: &str, on: bool, hover: bool, size: 
     if let (Some(b), Some(m)) = (badge, mine) {
         let br = [x + lw + 4.0 * s, r[1] + (r[3] - 16.0 * s) / 2.0, bw - 4.0 * s, 16.0 * s];
         theme::fill(ui.renderer, br, br[3] / 2.0, tier_color(m), 1.0);
-        let tw = ui.measure(&b, bs, true);
-        ui.label(&b, br[0] + (br[2] - tw) / 2.0, br[1] + (br[3] - bs * 1.22) / 2.0, bs, true, color::ACCENT_TEXT);
+        ui.label_mid(br, &b, bs, true, color::ACCENT_TEXT);
     }
 }
 
@@ -220,8 +223,7 @@ pub fn draw(ui: &mut Ui, view: &View, r: [f32; 4], s: f32, me: &str, guild: &str
         let medal = [tile[0] + 10.0 * s, tile[1] + 9.0 * s, 46.0 * s, 28.0 * s];
         theme::rounded(ui.renderer, medal, medal[3] / 2.0, (theme::shade(edge, 0.2), 1.0), (theme::shade(edge, -0.25), 1.0));
         let ms = font(12.0);
-        let mw = ui.measure(places, ms, true);
-        ui.label(places, medal[0] + (medal[2] - mw) / 2.0, medal[1] + (medal[3] - ms * 1.22) / 2.0, ms, true, color::ACCENT_TEXT);
+        ui.label_mid(medal, places, ms, true, color::ACCENT_TEXT);
         let text_c = if *rgb != 0 { *rgb } else { color::TEXT };
         let ts = font(13.0);
         let tx = medal[0] + medal[2] + 10.0 * s;
@@ -391,8 +393,7 @@ fn podium(ui: &mut Ui, board: &ChampionBoard, e: Option<&ChampionEntry>, rank: i
     theme::rounded(ui.renderer, badge, badge[3] / 2.0, (theme::shade(edge, 0.2), 1.0), (theme::shade(edge, -0.25), 1.0));
     let t = format!("#{rank}");
     let bs = font(12.5);
-    let bw = ui.measure(&t, bs, true);
-    ui.label(&t, badge[0] + (badge[2] - bw) / 2.0, badge[1] + (badge[3] - bs * 1.22) / 2.0, bs, true, color::ACCENT_TEXT);
+    ui.label_mid(badge, &t, bs, true, color::ACCENT_TEXT);
     let mid = cr[0] + cr[2] / 2.0;
     let Some(e) = e else {
         let t = tr("Unclaimed");

@@ -208,7 +208,7 @@ mod tests {
         assert_eq!(first_len(&msg), Ok(Some(msg.len())));
         assert_eq!(hello_game_id(&msg), Some(1_000_007));
         assert_eq!(first_len(&[0, 0, 0, 1, 16]), Err(()));
-        let mut other = msg.clone();
+        let mut other = msg;
         other[4] = 1;
         assert_eq!(hello_game_id(&other), None);
     }

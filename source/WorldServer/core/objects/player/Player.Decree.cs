@@ -30,6 +30,9 @@ namespace WorldServer.core.objects
     // Tribute is a stat (StatDataType.Tribute), sent to everyone: the Rust client adds the same to
     // the hits it works out for its own shots (combat.rs) and draws the coins (decree.rs).
     //
+    // Both earn the King assist credit: Condemning as a debuff on the enemy (Enemy.Condemn), Tribute
+    // as a buff on whoever else carries it (GainTribute).
+    //
     // A newer decree over an enemy replaces the one on it. Its looks are the Rust client's
     // (particles/decree.rs): a ShowEffect Relic with the look in pos2.y, the decree's tier in
     // ObjectType, its colour (DecreeColors) and its King in SourceId.
@@ -158,10 +161,13 @@ namespace WorldServer.core.objects
         // How much more each of a player's shots does on an enemy with `stacks` of Tribute.
         public static int TributeBonus(int stacks) => TributeDamage * Math.Clamp(stacks, 0, TributeMax);
 
-        private void GainTribute()
+        // king: whose decree paid it. It is his buff, so he earns assist credit on what they hit
+        // while it holds (AssistCredit)
+        internal void GainTribute(Player king)
         {
             Tribute++;
             _tributeGained = Now;
+            BuffedBy(king, TributeHoldMs);
         }
 
         private void TributeTick()
@@ -192,7 +198,7 @@ namespace WorldServer.core.objects
                     paid.Add(p);
             foreach (var p in paid)
             {
-                p.GainTribute();
+                p.GainTribute(this);
                 world.BroadcastIfVisible(new ShowEffect
                 {
                     EffectType = EffectType.Relic,

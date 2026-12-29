@@ -3,7 +3,9 @@ title: How to play
 nav: 2
 section: Start here
 icon: Potion of Attack
-summary: How Do Damage works: the controls, your stats, levels and fame, loot bags, stat potions, the realm and what happens when you die.
+summary: How to play Do Damage, a RotMG private server, on a computer or phone: controls, stats, levels and fame, loot bags, stat potions, the realm and dying.
+head: How to play RotMG: controls, stats and loot
+shot: controls
 blurb: The controls, your stats, loot, potions, and what's at stake.
 ---
 ## Controls
@@ -19,7 +21,7 @@ blurb: The controls, your stats, loot, potions, and what's at stake.
 | <kbd>0</kbd> | Enter a portal, or talk to who's beside you |
 | <kbd>R</kbd> | Back to the Nexus |
 | Middle mouse | Ping a spot for your party and guild |
-| <kbd>Enter</kbd> | Chat. <kbd>Tab</kbd> whispers, <kbd>G</kbd> guild chat, <kbd>P</kbd> party chat; the menu by the chat box picks what it shows |
+| <kbd>Enter</kbd> | Chat. <kbd>Tab</kbd> whispers, <kbd>G</kbd> guild chat, <kbd>P</kbd> party chat; the menu by the chat box picks what it shows. Click away and your unsent line is kept for the next <kbd>Enter</kbd>; <kbd>Escape</kbd> drops it |
 
 Every key can be changed in Options (<kbd>O</kbd>). Its **Graphics** tab has **World brightness**, if
 the world is too bright or too dark for you, and switches for the glow, vivid colours and HDR.
@@ -82,6 +84,8 @@ Monsters drop loot in bags. The rarer the bag, the better what's inside:
 
 {{gen:bags}}
 
+{{gen:white-event}}
+
 Good loot is **soulbound**: the bag is yours alone, and only shows if you did enough of the damage.
 Doing more damage also raises your chances. Healing and buffing other players counts too.
 
@@ -104,7 +108,8 @@ A stat potion raises one stat for good:
 
 Each class has a highest value for each stat. All eight at their highest is called **maxed**. A
 potion drunk on a maxed stat is wasted, so keep spares in the **potion storage** in your vault.
-Bosses are where potions come from: the Godlands' gods and the harder dungeons drop the most.
+Bosses are where potions come from: the harder dungeons drop the most, realm events and the
+Godlands' gods one now and then.
 
 ## The realm
 
@@ -161,4 +166,5 @@ time, and the latest deaths. A player with a character in a top 20 is a legend: 
 glow red and get a 1% loot boost while they stay there. Every death has a **replay**: the last 20
 seconds as the player saw them, with every hit marked on its timeline and the killing blow
 outlined, and a **Comments** tab for what others made of it. Deaths that an amulet or Guardian
-Angel undid are kept too, under **Deaths Saved**.
+Angel undid are kept too, under **Deaths Saved**. A character that staff revive comes off the
+Legends and out of your graveyard.

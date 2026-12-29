@@ -13,8 +13,8 @@
   // --- Search ---------------------------------------------------------------------------------
   var index = window.WIKI_INDEX || null;
   var waiting = [];
-  // the index's links are from the wiki's root; pages in dungeons/ and equipment/ are a folder down
-  var root = /\/wiki\/(?:dungeons|equipment)\//.test(location.pathname) ? "../" : "";
+  // the index's links are from the wiki's root; pages in dungeons/, classes/ and equipment/ are a folder down
+  var root = /\/wiki\/(?:dungeons|classes|equipment)\//.test(location.pathname) ? "../" : "";
   function need() {
     if (index) return;
     var got = function (all) { index = all; waiting.forEach(function (f) { f(); }); waiting = []; };

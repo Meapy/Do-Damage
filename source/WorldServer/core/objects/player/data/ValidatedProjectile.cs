@@ -13,7 +13,7 @@ namespace WorldServer.core.objects
             Player,
         }
 
-        public sealed class ValidatedProjectile
+        public sealed partial class ValidatedProjectile
         {
             public int Time { get; set; }
 

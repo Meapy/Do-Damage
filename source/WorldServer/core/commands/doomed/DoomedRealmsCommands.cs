@@ -275,9 +275,14 @@ namespace WorldServer.core.commands.doomed
                 player.SendError($"{target.Name} can't be summoned here. {adminsOnly}");
                 return false;
             }
-            target.SendInfo($"You are being summoned by {player.Name}.");
             // even into an arena game that has started, or a Crucible whose climbs they've used up (free)
             player.World.Invite(target.Client.Account.AccountId, free: true);
+            if (!player.World.CanEnter(target.Client))
+            {
+                player.SendError($"{target.Name} can't be summoned here. {player.World.WhyNoEntry()}");
+                return false;
+            }
+            target.SendInfo($"You are being summoned by {player.Name}.");
             Player.ShieldArrival(target.Client.Account.AccountId);
             target.Client.Reconnect(new Reconnect()
             {

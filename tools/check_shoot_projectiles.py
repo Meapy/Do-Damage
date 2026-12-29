@@ -16,7 +16,7 @@ import sys
 import xml.etree.ElementTree as ET
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-XML_DIR = os.path.join(ROOT, "source", "Shared", "resources", "xml")
+XML_DIR = os.path.join(ROOT, "assets", "xml")
 DB_DIR = os.path.join(ROOT, "source", "WorldServer", "logic", "db")
 SHOOT_PARAMS = ["radius", "count", "shootAngle", "projectileIndex"]
 

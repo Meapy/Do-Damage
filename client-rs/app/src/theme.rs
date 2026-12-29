@@ -300,6 +300,45 @@ impl Ui<'_> {
         self.label(key, cap[0] + pad, cap[1] + 2.0 * s, ks, true, if kind == Kind::Primary { 0xFFF3D6 } else { color::GOLD });
     }
 
+    /// A line in the middle of a box, across and down.
+    pub fn label_mid(&mut self, r: [f32; 4], text: &str, size: f32, bold: bool, rgb: u32) {
+        let w = self.measure(text, size, bold);
+        self.label(text, r[0] + (r[2] - w) / 2.0, r[1] + (r[3] - size * 1.22) / 2.0, size, bold, rgb);
+    }
+
+    /// A window's tab or filter: ember when it's the one picked.
+    pub fn pill(&mut self, r: [f32; 4], label: &str, on: bool, hover: bool, size: f32) {
+        let bg = if on { color::ACCENT } else if hover { color::SECONDARY } else { color::CHIP };
+        fill(self.renderer, r, r[3] / 2.0, bg, 1.0);
+        self.label_mid(r, label, size, true, if on { color::ACCENT_TEXT } else { color::TEXT_DIM });
+    }
+
+    /// The same on the screens outside the game, with a thin edge when it isn't picked.
+    pub fn pill_ringed(&mut self, r: [f32; 4], label: &str, on: bool, hover: bool, size: f32, s: f32) {
+        let (bg, fg) = if on { (color::ACCENT, color::ACCENT_TEXT) } else if hover { (color::CHIP_HI, color::TEXT) } else { (color::CHIP, color::TEXT_DIM) };
+        fill(self.renderer, r, r[3] / 2.0, bg, 0.95);
+        if !on {
+            frame(self.renderer, r, r[3] / 2.0, s.max(1.0), (color::BORDER, 0.9), ((bg, 0.0), (bg, 0.0)));
+        }
+        self.label_mid(r, label, size, true, fg);
+    }
+
+    /// A window's close button: the font's × of this `size`, lit behind under the mouse.
+    pub fn close_x(&mut self, r: [f32; 4], hover: bool, size: f32, s: f32) {
+        if hover {
+            fill(self.renderer, r, 6.0 * s, 0xFFFFFF, 0.1);
+        }
+        self.label_mid(r, "×", size, true, color::TEXT_DIM);
+    }
+
+    /// The same with a drawn cross, a little larger.
+    pub fn close_cross(&mut self, r: [f32; 4], hover: bool, s: f32) {
+        if hover {
+            fill(self.renderer, r, 6.0 * s, 0xFFFFFF, 0.1);
+        }
+        cross(self.renderer, r[0] + r[2] / 2.0, r[1] + r[3] / 2.0, 6.0 * s, (2.0 * s).max(1.0), color::TEXT_DIM);
+    }
+
     /// A text field's box; the caller draws the text.
     pub fn field_box(&mut self, r: [f32; 4], focused: bool, s: f32) {
         let radius = 5.0 * s;

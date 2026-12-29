@@ -5,7 +5,7 @@ namespace WorldServer.logic.behaviors
 {
     internal class Prioritize : Behavior
     {
-        private CycleBehavior[] children;
+        private readonly CycleBehavior[] children;
 
         public Prioritize(params CycleBehavior[] children) => this.children = children;
 
@@ -27,9 +27,7 @@ namespace WorldServer.logic.behaviors
 
                 for (var i = 0; i < children.Length; i++)
                 {
-                    children[i].Tick(host, time);
-
-                    if (children[i].Status == CycleStatus.InProgress)
+                    if (children[i].Run(host, time) == CycleStatus.InProgress)
                     {
                         index = i;
                         break;
@@ -38,9 +36,7 @@ namespace WorldServer.logic.behaviors
             }
             else                //run a cycle
             {
-                children[index].Tick(host, time);
-
-                if (children[index].Status == CycleStatus.Completed || children[index].Status == CycleStatus.NotStarted)
+                if (children[index].Run(host, time) != CycleStatus.InProgress)
                     index = -1;
             }
 

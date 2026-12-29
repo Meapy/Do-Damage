@@ -1732,6 +1732,407 @@
    "item": "Scroll of the Unwilling",
    "itemBase": "Scroll of the Mad God",
    "itemStrength": 1.2
+  },
+  {
+   "boss": "Elder Kaldrun, the Rime Warden",
+   "dungeon": "Elder Ice Tomb",
+   "name": "Kaldrun, the Rime Warden",
+   "corpse": "Elder Kaldrun, the Rime Warden Remains",
+   "empowered": "Empowered Elder Kaldrun, the Rime Warden",
+   "soulDamage": 210,
+   "loot": [
+    [
+     "Potion of Max Life",
+     0.05
+    ],
+    [
+     "Elder Ice Tomb Key",
+     0.01
+    ],
+    [
+     "Potion of Defense",
+     1.0
+    ],
+    [
+     "Potion of Vitality",
+     0.6
+    ],
+    [
+     "Potion of Wisdom",
+     0.6
+    ],
+    [
+     "Lil' Kaldrun Generator",
+     0.02
+    ],
+    [
+     "Ring of the Northern Light",
+     0.009
+    ],
+    [
+     "Enchanted Ice Shard",
+     0.009
+    ],
+    [
+     "Frimarra",
+     0.009
+    ],
+    [
+     "Freezing Quiver",
+     0.0075
+    ],
+    [
+     "Arctic Bow",
+     0.0075
+    ],
+    [
+     "Bow of Eternal Frost",
+     0.0075
+    ],
+    [
+     "Frosty's Walking Stick",
+     0.0075
+    ],
+    [
+     "Staff of Iceblast",
+     0.0075
+    ],
+    [
+     "Eternal Snowflake Wand",
+     0.0075
+    ],
+    [
+     "Frozen Wand",
+     0.0075
+    ],
+    [
+     "Platinum Sword",
+     0.0075
+    ],
+    [
+     "Snowblind Wand",
+     0.0075
+    ],
+    [
+     "Tome of Frigid Protection",
+     0.0075
+    ],
+    [
+     "Edict of the Frozen Court",
+     0.009
+    ],
+    [
+     "Rimejaw",
+     0.009
+    ],
+    [
+     "Potion of Life",
+     0.4
+    ],
+    [
+     "Potion of Mana",
+     0.55
+    ],
+    [
+     "Star of the Rime Warden",
+     0.015
+    ]
+   ],
+   "item": "Star of the Rime Warden",
+   "itemBase": "Circle of Unity",
+   "itemStrength": 1.15
+  },
+  {
+   "boss": "Elder Ysolde, the Aurora Oracle",
+   "dungeon": "Elder Ice Tomb",
+   "name": "Ysolde, the Aurora Oracle",
+   "corpse": "Elder Ysolde, the Aurora Oracle Remains",
+   "empowered": "Empowered Elder Ysolde, the Aurora Oracle",
+   "soulDamage": 187,
+   "loot": [
+    [
+     "Potion of Max Life",
+     0.05
+    ],
+    [
+     "Potion of Defense",
+     1.0
+    ],
+    [
+     "Potion of Vitality",
+     0.6
+    ],
+    [
+     "Potion of Wisdom",
+     0.6
+    ],
+    [
+     "Lil' Ysolde Generator",
+     0.02
+    ],
+    [
+     "Ring of the Northern Light",
+     0.009
+    ],
+    [
+     "Enchanted Ice Shard",
+     0.009
+    ],
+    [
+     "Frimarra",
+     0.009
+    ],
+    [
+     "Freezing Quiver",
+     0.0075
+    ],
+    [
+     "Arctic Bow",
+     0.0075
+    ],
+    [
+     "Bow of Eternal Frost",
+     0.0075
+    ],
+    [
+     "Frosty's Walking Stick",
+     0.0075
+    ],
+    [
+     "Staff of Iceblast",
+     0.0075
+    ],
+    [
+     "Eternal Snowflake Wand",
+     0.0075
+    ],
+    [
+     "Frozen Wand",
+     0.0075
+    ],
+    [
+     "Platinum Sword",
+     0.0075
+    ],
+    [
+     "Snowblind Wand",
+     0.0075
+    ],
+    [
+     "Tome of Frigid Protection",
+     0.0075
+    ],
+    [
+     "Edict of the Frozen Court",
+     0.009
+    ],
+    [
+     "Rimejaw",
+     0.009
+    ],
+    [
+     "Potion of Life",
+     0.4
+    ],
+    [
+     "Potion of Mana",
+     0.55
+    ],
+    [
+     "Quill of the Stolen Dawn",
+     0.015
+    ]
+   ],
+   "item": "Quill of the Stolen Dawn",
+   "itemBase": "Quill of the First Word",
+   "itemStrength": 1.15
+  },
+  {
+   "boss": "Elder Hrimgar, the Frost Reaver",
+   "dungeon": "Elder Ice Tomb",
+   "name": "Hrimgar, the Frost Reaver",
+   "corpse": "Elder Hrimgar, the Frost Reaver Remains",
+   "empowered": "Empowered Elder Hrimgar, the Frost Reaver",
+   "soulDamage": 198,
+   "loot": [
+    [
+     "Potion of Max Life",
+     0.05
+    ],
+    [
+     "Potion of Defense",
+     1.0
+    ],
+    [
+     "Potion of Vitality",
+     0.6
+    ],
+    [
+     "Potion of Wisdom",
+     0.6
+    ],
+    [
+     "Lil' Hrimgar Generator",
+     0.02
+    ],
+    [
+     "Ring of the Northern Light",
+     0.009
+    ],
+    [
+     "Enchanted Ice Shard",
+     0.009
+    ],
+    [
+     "Frimarra",
+     0.009
+    ],
+    [
+     "Freezing Quiver",
+     0.0075
+    ],
+    [
+     "Arctic Bow",
+     0.0075
+    ],
+    [
+     "Bow of Eternal Frost",
+     0.0075
+    ],
+    [
+     "Frosty's Walking Stick",
+     0.0075
+    ],
+    [
+     "Staff of Iceblast",
+     0.0075
+    ],
+    [
+     "Eternal Snowflake Wand",
+     0.0075
+    ],
+    [
+     "Frozen Wand",
+     0.0075
+    ],
+    [
+     "Platinum Sword",
+     0.0075
+    ],
+    [
+     "Snowblind Wand",
+     0.0075
+    ],
+    [
+     "Tome of Frigid Protection",
+     0.0075
+    ],
+    [
+     "Edict of the Frozen Court",
+     0.009
+    ],
+    [
+     "Rimejaw",
+     0.009
+    ],
+    [
+     "Potion of Life",
+     0.4
+    ],
+    [
+     "Potion of Mana",
+     0.55
+    ],
+    [
+     "Lute of the Great Hunt",
+     0.015
+    ]
+   ],
+   "item": "Lute of the Great Hunt",
+   "itemBase": "Nether Lute",
+   "itemStrength": 1.15
+  },
+  {
+   "boss": "Elder Dr Terrible",
+   "dungeon": "Elder Mad Lab",
+   "name": "Dr Terrible",
+   "corpse": "Elder Dr Terrible Remains",
+   "empowered": "Empowered Elder Dr Terrible",
+   "soulDamage": 175,
+   "loot": [
+    [
+     "Support Bot Generator",
+     0.015
+    ],
+    [
+     "Potion of Wisdom",
+     1.0
+    ],
+    [
+     "Potion of Max Wisdom",
+     0.1
+    ],
+    [
+     "Elder Lab Key",
+     0.01
+    ],
+    [
+     "Conducting Wand",
+     0.075
+    ],
+    [
+     "Scepter of Fulmination",
+     0.03
+    ],
+    [
+     "Robe of the Mad Scientist",
+     0.03
+    ],
+    [
+     "Experimental Ring",
+     0.03
+    ],
+    [
+     "The Terrible Coil",
+     0.015
+    ]
+   ],
+   "item": "The Terrible Coil",
+   "itemBase": "Skystorm Turret",
+   "itemStrength": 1.1
+  },
+  {
+   "boss": "Elder Horrific Creation",
+   "dungeon": "Elder Mad Lab",
+   "name": "Horrific Creation",
+   "corpse": "Elder Horrific Creation Remains",
+   "empowered": "Empowered Elder Horrific Creation",
+   "soulDamage": 175,
+   "loot": [
+    [
+     "Horrific Creation Generator",
+     0.01
+    ],
+    [
+     "Potion of Wisdom",
+     1.0
+    ],
+    [
+     "Potion of Max Wisdom",
+     0.1
+    ],
+    [
+     "Elder Lab Key",
+     0.01
+    ],
+    [
+     "Hands of the Horrific Creation",
+     0.015
+    ]
+   ],
+   "item": "Hands of the Horrific Creation",
+   "itemBase": "Fists of the Eternal Master",
+   "itemStrength": 1.1
   }
  ]
 }

@@ -23,24 +23,24 @@
   "adapt": {"enabled": true, "target": 1.2, "damping": 0.5, "minStep": 0.75, "maxStep": 1.35, "minScale": 0.25, "maxScale": 4},
   "early": {"enabled": true, "minHours": 6, "maxStep": 2},
   "defaultTiers": [
-    [{"fame": 150}],
-    [{"fame": 250}, {"item": "Loot Drop Potion"}],
-    [{"fame": 400}, {"item": "Lucky Clover"}],
-    [{"fame": 750}, {"item": "Potion of Life"}]
+    [{"fame": 75}],
+    [{"fame": 125}, {"item": "Loot Drop Potion"}],
+    [{"fame": 200}, {"item": "Lucky Clover"}],
+    [{"fame": 375}, {"item": "Potion of Life"}]
   ],
-  "defaultBonus": [ {"fame": 150}, {"roll": 1} ],
-  "defaultTop": [ {"fame": 1000}, {"item": "Greater Potion of Life"} ],
+  "defaultBonus": [ {"fame": 75}, {"roll": 1} ],
+  "defaultTop": [ {"fame": 500}, {"item": "Greater Potion of Life"} ],
   "goals": [
     { "id": "oryx", "group": "oryx", "title": "Down with the Mad God", "text": "Defeat Oryx the Mad God {n} times as a realm, in any of his forms.", "icon": "Oryx the Mad God 2",
       "event": "kill", "filter": {"oryx": true}, "goal": 250,
       "tiers": [
-        [{"fame": 200}, {"item": "Shard of the Mad God x5"}],
-        [{"fame": 300}, {"item": "Wine Cellar Incantation"}, {"roll": 1}],
-        [{"fame": 450}, {"item": "Potion of Oryx"}],
-        [{"fame": 800}, {"item": "Hash Cellar Incantation"}, {"roll": 2}]
+        [{"fame": 100}, {"item": "Shard of the Mad God x5"}],
+        [{"fame": 150}, {"item": "Wine Cellar Incantation"}, {"roll": 1}],
+        [{"fame": 225}, {"item": "Potion of Oryx"}],
+        [{"fame": 400}, {"item": "Hash Cellar Incantation"}, {"roll": 2}]
       ],
-      "bonus": [{"fame": 200}, {"roll": 1}],
-      "top": [{"fame": 1500}, {"item": "Lil' Wine Cellar Oryx Generator"}, {"roll": 3}],
+      "bonus": [{"fame": 100}, {"roll": 1}],
+      "top": [{"fame": 750}, {"item": "Lil' Wine Cellar Oryx Generator"}, {"roll": 3}],
       "loot": [
         {"item": "Shard of the Mad God x10", "weight": 30, "rarity": "common"},
         {"item": "Wine Cellar Incantation", "weight": 22, "rarity": "common"},
@@ -58,13 +58,13 @@
     { "id": "gods", "group": "gods", "title": "Twilight of the Gods", "text": "Defeat {n} gods in the Godlands together.", "icon": "Medusa",
       "event": "kill", "filter": {"god": true}, "goal": 45000, "minimum": 150,
       "tiers": [
-        [{"fame": 150}, {"item": "Potion of Defense"}],
-        [{"fame": 250}, {"item": "Potion of Attack"}, {"roll": 1}],
-        [{"fame": 400}, {"item": "Greater Potion of Defense"}],
-        [{"fame": 700}, {"item": "Greater Potion of Attack"}, {"roll": 2}]
+        [{"fame": 75}, {"item": "Potion of Defense"}],
+        [{"fame": 125}, {"item": "Potion of Attack"}, {"roll": 1}],
+        [{"fame": 200}, {"item": "Greater Potion of Defense"}],
+        [{"fame": 350}, {"item": "Greater Potion of Attack"}, {"roll": 2}]
       ],
-      "bonus": [{"fame": 150}, {"roll": 1}],
-      "top": [{"fame": 1200}, {"item": "Stheno Generator"}, {"roll": 3}],
+      "bonus": [{"fame": 75}, {"roll": 1}],
+      "top": [{"fame": 600}, {"item": "Stheno Generator"}, {"roll": 3}],
       "loot": [
         {"item": "Potion of Attack", "weight": 14, "rarity": "common"},
         {"item": "Potion of Defense", "weight": 14, "rarity": "common"},
@@ -83,13 +83,13 @@
     { "id": "events", "group": "events", "title": "Defenders of the Realm", "text": "Defeat {n} realm event bosses together.", "icon": "Lord of the Lost Lands",
       "event": "kill", "filter": {"realmEvent": true}, "goal": 4000, "minimum": 10,
       "tiers": [
-        [{"fame": 150}, {"item": "Lucky Clover"}],
-        [{"fame": 250}, {"item": "Superburger"}, {"roll": 1}],
-        [{"fame": 400}, {"item": "Golden Lucky Clover"}],
-        [{"fame": 750}, {"item": "Mystery ST Chest"}, {"roll": 2}]
+        [{"fame": 75}, {"item": "Lucky Clover"}],
+        [{"fame": 125}, {"item": "Superburger"}, {"roll": 1}],
+        [{"fame": 200}, {"item": "Golden Lucky Clover"}],
+        [{"fame": 375}, {"item": "Mystery ST Chest"}, {"roll": 2}]
       ],
-      "bonus": [{"fame": 175}, {"roll": 1}],
-      "top": [{"fame": 1300}, {"item": "Skull Shrine Generator"}, {"roll": 3}],
+      "bonus": [{"fame": 90}, {"roll": 1}],
+      "top": [{"fame": 650}, {"item": "Skull Shrine Generator"}, {"roll": 3}],
       "loot": [
         {"item": "Lucky Clover", "weight": 20, "rarity": "common"},
         {"item": "Loot Tier Potion", "weight": 16, "rarity": "common"},
@@ -107,13 +107,13 @@
     { "id": "realms", "group": "realms", "title": "The Realm Breakers", "text": "Close {n} realms, driving Oryx to his castle each time.", "icon": "Wine Cellar Portal",
       "event": "realmClosed", "goal": 75,
       "tiers": [
-        [{"fame": 200}, {"item": "Lucky Clover"}],
-        [{"fame": 300}, {"item": "Loot Drop Potion"}, {"roll": 1}],
-        [{"fame": 450}, {"item": "Ambrosia"}],
-        [{"fame": 800}, {"item": "Backpack"}, {"roll": 2}]
+        [{"fame": 100}, {"item": "Lucky Clover"}],
+        [{"fame": 150}, {"item": "Loot Drop Potion"}, {"roll": 1}],
+        [{"fame": 225}, {"item": "Ambrosia"}],
+        [{"fame": 400}, {"item": "Backpack"}, {"roll": 2}]
       ],
-      "bonus": [{"fame": 200}, {"roll": 1}],
-      "top": [{"fame": 1500}, {"item": "Char Slot Unlocker"}, {"roll": 3}],
+      "bonus": [{"fame": 100}, {"roll": 1}],
+      "top": [{"fame": 750}, {"item": "Char Slot Unlocker"}, {"roll": 3}],
       "loot": [
         {"item": "Potion of Life", "weight": 18, "rarity": "common"},
         {"item": "Potion of Mana", "weight": 18, "rarity": "common"},
@@ -131,13 +131,13 @@
     { "id": "dungeons", "group": "dungeons", "title": "Delve Together", "text": "Clear {n} dungeons together.", "icon": "Tomb of the Ancients Portal",
       "event": "dungeon", "goal": 1200, "minimum": 3,
       "tiers": [
-        [{"fame": 150}, {"item": "Snake Pit Key"}],
-        [{"fame": 250}, {"item": "Davy's Key"}, {"roll": 1}],
-        [{"fame": 400}, {"item": "Tomb of the Ancients Key"}],
-        [{"fame": 750}, {"item": "Lost Halls Key"}, {"roll": 2}]
+        [{"fame": 75}, {"item": "Snake Pit Key"}],
+        [{"fame": 125}, {"item": "Davy's Key"}, {"roll": 1}],
+        [{"fame": 200}, {"item": "Tomb of the Ancients Key"}],
+        [{"fame": 375}, {"item": "Lost Halls Key"}, {"roll": 2}]
       ],
-      "bonus": [{"fame": 150}, {"roll": 1}],
-      "top": [{"fame": 1200}, {"item": "Septavius Generator"}, {"roll": 3}],
+      "bonus": [{"fame": 75}, {"roll": 1}],
+      "top": [{"fame": 600}, {"item": "Septavius Generator"}, {"roll": 3}],
       "loot": [
         {"item": "Snake Pit Key", "weight": 14, "rarity": "common"},
         {"item": "Sprite World Key", "weight": 14, "rarity": "common"},
@@ -157,13 +157,13 @@
     { "id": "hard_dungeons", "group": "dungeons", "weight": 0.7, "title": "No Easy Way Out", "text": "Clear {n} Hard or harder dungeons together.", "icon": "Malphas Protector",
       "event": "dungeon", "filter": {"minDifficulty": 3}, "goal": 600, "minimum": 2,
       "tiers": [
-        [{"fame": 200}, {"item": "Abyss of Demons Key"}],
-        [{"fame": 300}, {"item": "Greater Potion of Vitality"}, {"roll": 1}],
-        [{"fame": 450}, {"item": "Heroic Undead Lair Key"}],
-        [{"fame": 800}, {"item": "Shatters Key"}, {"roll": 2}]
+        [{"fame": 100}, {"item": "Abyss of Demons Key"}],
+        [{"fame": 150}, {"item": "Greater Potion of Vitality"}, {"roll": 1}],
+        [{"fame": 225}, {"item": "Heroic Undead Lair Key"}],
+        [{"fame": 400}, {"item": "Shatters Key"}, {"roll": 2}]
       ],
-      "bonus": [{"fame": 200}, {"roll": 1}],
-      "top": [{"fame": 1500}, {"item": "Malphas Generator"}, {"roll": 3}],
+      "bonus": [{"fame": 100}, {"roll": 1}],
+      "top": [{"fame": 750}, {"item": "Malphas Generator"}, {"roll": 3}],
       "loot": [
         {"item": "Abyss of Demons Key", "weight": 16, "rarity": "common"},
         {"item": "Greater Potion of Vitality", "weight": 14, "rarity": "common"},
@@ -181,13 +181,13 @@
     { "id": "elder", "group": "elder", "title": "Elder Blood", "text": "Clear {n} Elder dungeons together.", "icon": "Elder Tomb Key",
       "event": "dungeon", "filter": {"elder": true}, "goal": 300,
       "tiers": [
-        [{"fame": 200}, {"item": "Elder Snake Pit Key"}],
-        [{"fame": 300}, {"item": "Loot Tier Potion"}, {"roll": 1}],
-        [{"fame": 450}, {"item": "Elder Tomb Key"}],
-        [{"fame": 800}, {"item": "Ascended Weapon Shard"}, {"roll": 2}]
+        [{"fame": 100}, {"item": "Elder Snake Pit Key"}],
+        [{"fame": 150}, {"item": "Loot Tier Potion"}, {"roll": 1}],
+        [{"fame": 225}, {"item": "Elder Tomb Key"}],
+        [{"fame": 400}, {"item": "Ascended Weapon Shard"}, {"roll": 2}]
       ],
-      "bonus": [{"fame": 200}, {"roll": 1}],
-      "top": [{"fame": 1500}, {"item": "Lil' Ascended Oryx Generator"}, {"roll": 3}],
+      "bonus": [{"fame": 100}, {"roll": 1}],
+      "top": [{"fame": 750}, {"item": "Lil' Ascended Oryx Generator"}, {"roll": 3}],
       "loot": [
         {"item": "Elder Snake Pit Key", "weight": 14, "rarity": "common"},
         {"item": "Elder Sprite World Key", "weight": 14, "rarity": "common"},
@@ -196,9 +196,11 @@
         {"item": "Elder Undead Lair Key", "weight": 9, "rarity": "uncommon"},
         {"item": "Elder Ocean Trench Key", "weight": 8, "rarity": "uncommon"},
         {"item": "Elder Ice Cave Key", "weight": 7, "rarity": "uncommon"},
+        {"item": "Elder Lab Key", "weight": 7, "rarity": "uncommon"},
         {"item": "Elder Tomb Key", "weight": 6, "rarity": "rare"},
         {"item": "Elder Abyss Key", "weight": 6, "rarity": "rare"},
         {"item": "Elder Draconis Key", "weight": 3, "rarity": "epic"},
+        {"item": "Elder Ice Tomb Key", "weight": 3, "rarity": "epic"},
         {"item": "Elder Ivory Wyvern Key", "weight": 2, "rarity": "epic"},
         {"item": "Ascended Weapon Shard", "weight": 2, "rarity": "epic"},
         {"item": "Ascended Armor Shard", "weight": 2, "rarity": "epic"},
@@ -208,13 +210,13 @@
     { "id": "monsters", "group": "kill", "title": "Legion's End", "text": "Defeat {n} monsters in realms and dungeons.", "icon": "Skull Shrine",
       "event": "kill", "goal": 200000, "minimum": 800,
       "tiers": [
-        [{"fame": 150}, {"item": "Potion of Vitality"}],
-        [{"fame": 250}, {"item": "Lucky Clover"}, {"roll": 1}],
-        [{"fame": 400}, {"item": "Superburger"}],
-        [{"fame": 700}, {"item": "Mystery Pet Stone (Silver)"}, {"roll": 2}]
+        [{"fame": 75}, {"item": "Potion of Vitality"}],
+        [{"fame": 125}, {"item": "Lucky Clover"}, {"roll": 1}],
+        [{"fame": 200}, {"item": "Superburger"}],
+        [{"fame": 350}, {"item": "Mystery Pet Stone (Silver)"}, {"roll": 2}]
       ],
-      "bonus": [{"fame": 150}, {"roll": 1}],
-      "top": [{"fame": 1200}, {"item": "Cookie Generator"}, {"roll": 3}],
+      "bonus": [{"fame": 75}, {"roll": 1}],
+      "top": [{"fame": 600}, {"item": "Cookie Generator"}, {"roll": 3}],
       "loot": [
         {"item": "Potion of Vitality", "weight": 12, "rarity": "common"},
         {"item": "Potion of Wisdom", "weight": 12, "rarity": "common"},
@@ -233,13 +235,13 @@
     { "id": "bosses", "group": "kill", "title": "Trophy Hunters", "text": "Help defeat {n} bosses.", "icon": "Grand Sphinx",
       "event": "kill", "filter": {"boss": true}, "goal": 6000, "minimum": 10,
       "tiers": [
-        [{"fame": 175}, {"item": "Greater Potion of Dexterity"}],
-        [{"fame": 275}, {"item": "Great Coil Snake Generator"}, {"roll": 1}],
-        [{"fame": 425}, {"item": "Loot Tier Potion", "count": 2}],
-        [{"fame": 750}, {"item": "Nightmare Generator"}, {"roll": 2}]
+        [{"fame": 90}, {"item": "Greater Potion of Dexterity"}],
+        [{"fame": 150}, {"item": "Great Coil Snake Generator"}, {"roll": 1}],
+        [{"fame": 225}, {"item": "Loot Tier Potion", "count": 2}],
+        [{"fame": 375}, {"item": "Nightmare Generator"}, {"roll": 2}]
       ],
-      "bonus": [{"fame": 175}, {"roll": 1}],
-      "top": [{"fame": 1400}, {"item": "Lil' Thessal Generator"}, {"roll": 3}],
+      "bonus": [{"fame": 90}, {"roll": 1}],
+      "top": [{"fame": 700}, {"item": "Lil' Thessal Generator"}, {"roll": 3}],
       "loot": [
         {"item": "Greater Potion of Dexterity", "weight": 16, "rarity": "common"},
         {"item": "Loot Tier Potion", "weight": 14, "rarity": "common"},
@@ -258,13 +260,13 @@
     { "id": "cubes", "group": "kill", "weight": 0.6, "title": "Cube Crushers", "text": "Defeat {n} cube monsters.", "icon": "Cube God",
       "event": "kill", "filter": {"cube": true}, "goal": 5000, "minimum": 20,
       "tiers": [
-        [{"fame": 150}, {"item": "Potion of Wisdom"}],
-        [{"fame": 250}, {"item": "Candy of Extreme Wisdom"}, {"roll": 1}],
-        [{"fame": 400}, {"item": "Greater Potion of Wisdom"}],
-        [{"fame": 700}, {"item": "Potion of Max Wisdom"}, {"roll": 2}]
+        [{"fame": 75}, {"item": "Potion of Wisdom"}],
+        [{"fame": 125}, {"item": "Candy of Extreme Wisdom"}, {"roll": 1}],
+        [{"fame": 200}, {"item": "Greater Potion of Wisdom"}],
+        [{"fame": 350}, {"item": "Potion of Max Wisdom"}, {"roll": 2}]
       ],
-      "bonus": [{"fame": 150}, {"roll": 1}],
-      "top": [{"fame": 1200}, {"item": "Cube Generator"}, {"roll": 3}],
+      "bonus": [{"fame": 75}, {"roll": 1}],
+      "top": [{"fame": 600}, {"item": "Cube Generator"}, {"roll": 3}],
       "loot": [
         {"item": "Potion of Wisdom", "weight": 18, "rarity": "common"},
         {"item": "Potion of Mana", "weight": 16, "rarity": "common"},
@@ -282,13 +284,13 @@
     { "id": "fame", "group": "fame", "title": "Legends of the Realm", "text": "Earn {n} fame on your characters, all of you together.", "icon": "Champions Monument",
       "event": "fame", "goal": 30000, "minimum": 300,
       "tiers": [
-        [{"fame": 300}],
-        [{"fame": 450}, {"item": "Golden Lucky Clover"}, {"roll": 1}],
-        [{"fame": 650}, {"item": "Golden Lucky Clover"}],
-        [{"fame": 1100}, {"item": "Vault Chest Unlocker"}, {"roll": 2}]
+        [{"fame": 150}],
+        [{"fame": 225}, {"item": "Golden Lucky Clover"}, {"roll": 1}],
+        [{"fame": 325}, {"item": "Golden Lucky Clover"}],
+        [{"fame": 550}, {"item": "Vault Chest Unlocker"}, {"roll": 2}]
       ],
-      "bonus": [{"fame": 300}, {"roll": 1}],
-      "top": [{"fame": 2500}, {"item": "Lil' Celestial Oryx Generator"}, {"roll": 3}],
+      "bonus": [{"fame": 150}, {"roll": 1}],
+      "top": [{"fame": 1250}, {"item": "Lil' Celestial Oryx Generator"}, {"roll": 3}],
       "loot": [
         {"item": "Golden Lucky Clover", "weight": 16, "rarity": "common"},
         {"item": "Lucky Clover", "weight": 14, "rarity": "common"},
@@ -306,13 +308,13 @@
     { "id": "potions", "group": "potions", "title": "Strength in Numbers", "text": "Drink {n} stat potions on stats that aren't maxed yet, from your inventory or your potion storage.", "icon": "Potion of Life",
       "event": "potion", "goal": 35000, "minimum": 20,
       "tiers": [
-        [{"fame": 150}, {"item": "Potion of Life"}],
-        [{"fame": 250}, {"item": "Greater Potion of Speed"}, {"roll": 1}],
-        [{"fame": 400}, {"item": "Greater Potion of Life"}],
-        [{"fame": 750}, {"item": "Potion of Max Life"}, {"roll": 2}]
+        [{"fame": 75}, {"item": "Potion of Life"}],
+        [{"fame": 125}, {"item": "Greater Potion of Speed"}, {"roll": 1}],
+        [{"fame": 200}, {"item": "Greater Potion of Life"}],
+        [{"fame": 375}, {"item": "Potion of Max Life"}, {"roll": 2}]
       ],
-      "bonus": [{"fame": 150}, {"roll": 1}],
-      "top": [{"fame": 1300}, {"item": "Potion of Maxy"}, {"roll": 3}],
+      "bonus": [{"fame": 75}, {"roll": 1}],
+      "top": [{"fame": 650}, {"item": "Potion of Maxy"}, {"roll": 3}],
       "loot": [
         {"item": "Potion of Life", "weight": 12, "rarity": "common"},
         {"item": "Potion of Mana", "weight": 12, "rarity": "common"},
@@ -332,13 +334,13 @@
     { "id": "arena", "group": "arena", "title": "Roar of the Crowd", "text": "Clear {n} Arena waves.", "icon": "Arena Leaderboard",
       "event": "arenaWave", "goal": 1200, "minimum": 10,
       "tiers": [
-        [{"fame": 150}, {"item": "Tincture of Courage"}],
-        [{"fame": 250}, {"item": "Effusion of Attack"}, {"roll": 1}],
-        [{"fame": 400}, {"item": "Super Elixir"}, {"item": "Super Elixir of Health"}],
-        [{"fame": 750}, {"item": "Red Demon Generator"}, {"roll": 2}]
+        [{"fame": 75}, {"item": "Tincture of Courage"}],
+        [{"fame": 125}, {"item": "Effusion of Attack"}, {"roll": 1}],
+        [{"fame": 200}, {"item": "Super Elixir"}, {"item": "Super Elixir of Health"}],
+        [{"fame": 375}, {"item": "Red Demon Generator"}, {"roll": 2}]
       ],
-      "bonus": [{"fame": 175}, {"roll": 1}],
-      "top": [{"fame": 1300}, {"item": "Horrific Creation Generator"}, {"roll": 3}],
+      "bonus": [{"fame": 90}, {"roll": 1}],
+      "top": [{"fame": 650}, {"item": "Horrific Creation Generator"}, {"roll": 3}],
       "loot": [
         {"item": "Tincture of Courage", "weight": 14, "rarity": "common"},
         {"item": "Tincture of Fear", "weight": 12, "rarity": "common"},
@@ -358,13 +360,13 @@
     { "id": "forge", "group": "forge", "weight": 0.8, "title": "Fires of the Forge", "text": "Forge {n} items at the Divine Forge.", "icon": "Divine Forge",
       "event": "forge", "goal": 350, "minimum": 2,
       "tiers": [
-        [{"fame": 175}, {"item": "Shard of the Mad God x10"}],
-        [{"fame": 275}, {"item": "Infernal Weapon Shard"}, {"roll": 1}],
-        [{"fame": 425}, {"item": "Infernal Armor Shard"}],
-        [{"fame": 750}, {"item": "Ascended Ability Shard"}, {"roll": 2}]
+        [{"fame": 90}, {"item": "Shard of the Mad God x10"}],
+        [{"fame": 150}, {"item": "Infernal Weapon Shard"}, {"roll": 1}],
+        [{"fame": 225}, {"item": "Infernal Armor Shard"}],
+        [{"fame": 375}, {"item": "Ascended Ability Shard"}, {"roll": 2}]
       ],
-      "bonus": [{"fame": 175}, {"roll": 1}],
-      "top": [{"fame": 1300}, {"item": "Ascended Accessory Shard", "count": 2}, {"roll": 3}],
+      "bonus": [{"fame": 90}, {"roll": 1}],
+      "top": [{"fame": 650}, {"item": "Ascended Accessory Shard", "count": 2}, {"roll": 3}],
       "loot": [
         {"item": "Shard of the Mad God x10", "weight": 18, "rarity": "common"},
         {"item": "Shard of the Mad God x15", "weight": 12, "rarity": "common"},
@@ -382,13 +384,13 @@
     { "id": "levels", "group": "levels", "weight": 0.6, "title": "Fresh Blood", "text": "Gain {n} character levels.", "icon": "XP Booster 1 hr",
       "event": "level", "goal": 3000, "minimum": 10,
       "tiers": [
-        [{"fame": 125}, {"item": "Lucky Clover"}],
-        [{"fame": 200}, {"item": "Potion of Max Level 1"}, {"roll": 1}],
-        [{"fame": 325}, {"item": "Golden Lucky Clover"}],
-        [{"fame": 600}, {"item": "Potion of Max Level 3"}, {"roll": 2}]
+        [{"fame": 60}, {"item": "Lucky Clover"}],
+        [{"fame": 100}, {"item": "Potion of Max Level 1"}, {"roll": 1}],
+        [{"fame": 175}, {"item": "Golden Lucky Clover"}],
+        [{"fame": 300}, {"item": "Potion of Max Level 3"}, {"roll": 2}]
       ],
-      "bonus": [{"fame": 125}, {"roll": 1}],
-      "top": [{"fame": 1000}, {"item": "Potion of Max Level 5"}, {"roll": 3}],
+      "bonus": [{"fame": 60}, {"roll": 1}],
+      "top": [{"fame": 500}, {"item": "Potion of Max Level 5"}, {"roll": 3}],
       "loot": [
         {"item": "Lucky Clover", "weight": 18, "rarity": "common"},
         {"item": "Potion of Max Level 1", "weight": 14, "rarity": "common"},
@@ -406,13 +408,13 @@
     { "id": "party", "group": "dungeons", "weight": 0.8, "title": "Stronger Together", "text": "Clear {n} dungeons in a party of two or more.", "icon": "Undead Lair Portal",
       "event": "dungeon", "filter": {"group": true}, "goal": 500, "minimum": 3,
       "tiers": [
-        [{"fame": 150}, {"item": "Sprite World Key"}],
-        [{"fame": 250}, {"item": "Ocean Trench Key"}, {"roll": 1}],
-        [{"fame": 400}, {"item": "Mystery Key (Gold)"}],
-        [{"fame": 750}, {"item": "Lost Halls Key"}, {"roll": 2}]
+        [{"fame": 75}, {"item": "Sprite World Key"}],
+        [{"fame": 125}, {"item": "Ocean Trench Key"}, {"roll": 1}],
+        [{"fame": 200}, {"item": "Mystery Key (Gold)"}],
+        [{"fame": 375}, {"item": "Lost Halls Key"}, {"roll": 2}]
       ],
-      "bonus": [{"fame": 150}, {"roll": 1}],
-      "top": [{"fame": 1200}, {"item": "Shatters Key"}, {"roll": 3}],
+      "bonus": [{"fame": 75}, {"roll": 1}],
+      "top": [{"fame": 600}, {"item": "Shatters Key"}, {"roll": 3}],
       "loot": [
         {"item": "Snake Pit Key", "weight": 14, "rarity": "common"},
         {"item": "Sprite World Key", "weight": 14, "rarity": "common"},
@@ -431,13 +433,13 @@
     { "id": "whitebags", "group": "loot", "weight": 0.8, "title": "Spoils of the Realm", "text": "Win {n} white bag items, all of you together.", "icon": "Loot Bag 6",
       "event": "whiteBag", "goal": 300,
       "tiers": [
-        [{"fame": 175}, {"item": "Loot Drop Potion"}],
-        [{"fame": 275}, {"item": "Loot Tier Potion"}, {"roll": 1}],
-        [{"fame": 425}, {"item": "Golden Lucky Clover"}],
-        [{"fame": 750}, {"item": "Loot Tier Potion", "count": 2}, {"roll": 2}]
+        [{"fame": 90}, {"item": "Loot Drop Potion"}],
+        [{"fame": 150}, {"item": "Loot Tier Potion"}, {"roll": 1}],
+        [{"fame": 225}, {"item": "Golden Lucky Clover"}],
+        [{"fame": 375}, {"item": "Loot Tier Potion", "count": 2}, {"roll": 2}]
       ],
-      "bonus": [{"fame": 175}, {"roll": 1}],
-      "top": [{"fame": 1300}, {"item": "Mystery ST Chest"}, {"roll": 3}],
+      "bonus": [{"fame": 90}, {"roll": 1}],
+      "top": [{"fame": 650}, {"item": "Mystery ST Chest"}, {"roll": 3}],
       "loot": [
         {"item": "Loot Drop Potion", "weight": 18, "rarity": "common"},
         {"item": "Lucky Clover", "weight": 16, "rarity": "common"},
@@ -455,13 +457,13 @@
     { "id": "questers", "group": "quests", "weight": 0.7, "title": "Many Hands", "text": "Claim {n} quests from your quest logs.", "icon": "The Herald",
       "event": "quest", "goal": 300, "minimum": 3,
       "tiers": [
-        [{"fame": 150}, {"item": "Lucky Clover"}],
-        [{"fame": 250}, {"item": "Superburger"}, {"roll": 1}],
-        [{"fame": 400}, {"item": "Golden Lucky Clover"}],
-        [{"fame": 700}, {"item": "Mystery Pet Stone (Silver)"}, {"roll": 2}]
+        [{"fame": 75}, {"item": "Lucky Clover"}],
+        [{"fame": 125}, {"item": "Superburger"}, {"roll": 1}],
+        [{"fame": 200}, {"item": "Golden Lucky Clover"}],
+        [{"fame": 350}, {"item": "Mystery Pet Stone (Silver)"}, {"roll": 2}]
       ],
-      "bonus": [{"fame": 150}, {"roll": 1}],
-      "top": [{"fame": 1200}, {"item": "Mystery Pet Stone (Gold)"}, {"roll": 3}],
+      "bonus": [{"fame": 75}, {"roll": 1}],
+      "top": [{"fame": 600}, {"item": "Mystery Pet Stone (Gold)"}, {"roll": 3}],
       "loot": [
         {"item": "Lucky Clover", "weight": 16, "rarity": "common"},
         {"item": "Superburger", "weight": 14, "rarity": "common"},
@@ -479,13 +481,13 @@
     { "id": "logins", "group": "logins", "weight": 0.5, "title": "Roll Call", "text": "Collect {n} daily rewards, all of you together.", "icon": "Gift Chest",
       "event": "login", "goal": 150, "minimum": 3,
       "tiers": [
-        [{"fame": 100}],
-        [{"fame": 175}, {"item": "Lucky Clover"}],
-        [{"fame": 275}, {"item": "Loot Drop Potion"}],
-        [{"fame": 450}, {"item": "Golden Lucky Clover"}, {"roll": 1}]
+        [{"fame": 50}],
+        [{"fame": 90}, {"item": "Lucky Clover"}],
+        [{"fame": 150}, {"item": "Loot Drop Potion"}],
+        [{"fame": 225}, {"item": "Golden Lucky Clover"}, {"roll": 1}]
       ],
-      "bonus": [{"fame": 100}, {"roll": 1}],
-      "top": [{"fame": 600}, {"item": "Mystery Pet Stone (Silver)"}, {"roll": 2}],
+      "bonus": [{"fame": 50}, {"roll": 1}],
+      "top": [{"fame": 300}, {"item": "Mystery Pet Stone (Silver)"}, {"roll": 2}],
       "loot": [
         {"item": "Lucky Clover", "weight": 18, "rarity": "common"},
         {"item": "Loot Drop Potion", "weight": 16, "rarity": "common"},
@@ -498,15 +500,15 @@
         {"item": "Potion of Maxy", "weight": 0.4, "rarity": "legendary"}
       ] },
     { "id": "raids", "group": "raids", "title": "Raid Night", "text": "Clear {n} raids together: the Lost Halls, the Shatters, the Tombs of the Ancients, the dragons' lairs, Shaitan's lair, the Ice Tomb or the Encore.", "icon": "Lair of Draconis Portal",
-      "event": "dungeon", "filter": {"names": ["Lost Halls", "The Shatters", "The Elder Shatters", "The Void", "Lair of Draconis", "Lair of Elder Draconis", "The Ivory Wyvern", "The Elder Ivory Wyvern", "Lair of Shaitan", "Tomb of the Ancients", "Elder Tomb of the Ancients", "Ice Tomb", "Puppet Master's Encore"]}, "goal": 80, "minimum": 1,
+      "event": "dungeon", "filter": {"names": ["Lost Halls", "The Shatters", "The Elder Shatters", "The Void", "Lair of Draconis", "Lair of Elder Draconis", "The Ivory Wyvern", "The Elder Ivory Wyvern", "Lair of Shaitan", "Tomb of the Ancients", "Elder Tomb of the Ancients", "Ice Tomb", "Elder Ice Tomb", "Puppet Master's Encore"]}, "goal": 80, "minimum": 1,
       "tiers": [
-        [{"fame": 225}, {"item": "Draconis Key"}],
-        [{"fame": 325}, {"item": "Shaitan's Key"}, {"roll": 1}],
-        [{"fame": 500}, {"item": "Ivory Wyvern Key"}],
-        [{"fame": 900}, {"item": "Shatters Key"}, {"roll": 2}]
+        [{"fame": 125}, {"item": "Draconis Key"}],
+        [{"fame": 175}, {"item": "Shaitan's Key"}, {"roll": 1}],
+        [{"fame": 250}, {"item": "Ivory Wyvern Key"}],
+        [{"fame": 450}, {"item": "Shatters Key"}, {"roll": 2}]
       ],
-      "bonus": [{"fame": 225}, {"roll": 1}],
-      "top": [{"fame": 1700}, {"item": "Lil' Forgotten King Generator"}, {"roll": 3}],
+      "bonus": [{"fame": 125}, {"roll": 1}],
+      "top": [{"fame": 850}, {"item": "Lil' Forgotten King Generator"}, {"roll": 3}],
       "loot": [
         {"item": "Draconis Key", "weight": 14, "rarity": "common"},
         {"item": "Shaitan's Key", "weight": 14, "rarity": "common"},
@@ -524,13 +526,13 @@
     { "id": "seas", "group": "themed", "title": "Under the Waves", "text": "Clear {n} dungeons of the sea together, from the Pirate Cave to Davy Jones' Locker.", "icon": "Davy Jones' Locker Portal",
       "event": "dungeon", "filter": {"names": ["Pirate Cave", "Elder Pirate Cave", "Davy Jones' Locker", "Elder Davy Jones' Locker", "Ocean Trench", "Elder Ocean Trench", "Deadwater Docks", "Bilgewater's Grotto", "Cnidarian Reef", "Beachzone", "Elder Beach Zone"]}, "goal": 150, "minimum": 2,
       "tiers": [
-        [{"fame": 150}, {"item": "Pirate Cave Key"}],
-        [{"fame": 250}, {"item": "Davy's Key"}, {"roll": 1}],
-        [{"fame": 400}, {"item": "Ocean Trench Key"}],
-        [{"fame": 750}, {"item": "Elder Davy Key"}, {"roll": 2}]
+        [{"fame": 75}, {"item": "Pirate Cave Key"}],
+        [{"fame": 125}, {"item": "Davy's Key"}, {"roll": 1}],
+        [{"fame": 200}, {"item": "Ocean Trench Key"}],
+        [{"fame": 375}, {"item": "Elder Davy Key"}, {"roll": 2}]
       ],
-      "bonus": [{"fame": 150}, {"roll": 1}],
-      "top": [{"fame": 1300}, {"item": "Lil' Davy Jones Generator"}, {"roll": 3}],
+      "bonus": [{"fame": 75}, {"roll": 1}],
+      "top": [{"fame": 650}, {"item": "Lil' Davy Jones Generator"}, {"roll": 3}],
       "loot": [
         {"item": "Pirate Cave Key", "weight": 16, "rarity": "common"},
         {"item": "Beachzone Key", "weight": 12, "rarity": "common"},
@@ -549,13 +551,13 @@
     { "id": "undead", "group": "themed", "title": "Lay Them to Rest", "text": "Clear {n} Undead Lairs, Manors, Haunted Cemeteries or Tombs of the Ancients together.", "icon": "Undead Lair Portal",
       "event": "dungeon", "filter": {"names": ["Undead Lair", "Elder Undead Lair", "Manor of the Immortals", "Elder Manor", "Haunted Cemetery", "Haunted Cemetery Final Battle", "Elder Cemetery", "Elder Cemetery Final Battle", "Tomb of the Ancients", "Elder Tomb of the Ancients"]}, "goal": 150, "minimum": 2,
       "tiers": [
-        [{"fame": 150}, {"item": "Undead Lair Key"}],
-        [{"fame": 250}, {"item": "Cemetery Key"}, {"roll": 1}],
-        [{"fame": 400}, {"item": "Elder Undead Lair Key"}],
-        [{"fame": 750}, {"item": "Elder Manor Key"}, {"roll": 2}]
+        [{"fame": 75}, {"item": "Undead Lair Key"}],
+        [{"fame": 125}, {"item": "Cemetery Key"}, {"roll": 1}],
+        [{"fame": 200}, {"item": "Elder Undead Lair Key"}],
+        [{"fame": 375}, {"item": "Elder Manor Key"}, {"roll": 2}]
       ],
-      "bonus": [{"fame": 150}, {"roll": 1}],
-      "top": [{"fame": 1300}, {"item": "Lil' Ghost Generator"}, {"roll": 3}],
+      "bonus": [{"fame": 75}, {"roll": 1}],
+      "top": [{"fame": 650}, {"item": "Lil' Ghost Generator"}, {"roll": 3}],
       "loot": [
         {"item": "Undead Lair Key", "weight": 16, "rarity": "common"},
         {"item": "Manor Key", "weight": 14, "rarity": "common"},
@@ -573,13 +575,13 @@
     { "id": "wilds", "group": "themed", "title": "Into the Wilds", "text": "Clear {n} forest and jungle dungeons together, from the Forest Maze to the Woodland Labyrinth.", "icon": "Forest Maze Portal",
       "event": "dungeon", "filter": {"names": ["Forest Maze", "Spider Den", "Elder Spider Den", "Snake Pit", "Elder Snake Pit", "Sprite World", "Elder Sprite World", "Forbidden Jungle", "Elder Jungle", "The Hive", "Fungal Cavern", "Magic Woods", "Woodland Labyrinth", "Secluded Thicket", "Belladonna's Garden"]}, "goal": 250, "minimum": 2,
       "tiers": [
-        [{"fame": 125}, {"item": "Forest Maze Key"}],
-        [{"fame": 225}, {"item": "Totem Key"}, {"roll": 1}],
-        [{"fame": 375}, {"item": "Woodland Labyrinth Key"}],
-        [{"fame": 700}, {"item": "Elder Jungle Key"}, {"roll": 2}]
+        [{"fame": 60}, {"item": "Forest Maze Key"}],
+        [{"fame": 125}, {"item": "Totem Key"}, {"roll": 1}],
+        [{"fame": 200}, {"item": "Woodland Labyrinth Key"}],
+        [{"fame": 350}, {"item": "Elder Jungle Key"}, {"roll": 2}]
       ],
-      "bonus": [{"fame": 150}, {"roll": 1}],
-      "top": [{"fame": 1200}, {"item": "Lil' Ent Generator"}, {"roll": 3}],
+      "bonus": [{"fame": 75}, {"roll": 1}],
+      "top": [{"fame": 600}, {"item": "Lil' Ent Generator"}, {"roll": 3}],
       "loot": [
         {"item": "Forest Maze Key", "weight": 14, "rarity": "common"},
         {"item": "Spider Den Key", "weight": 14, "rarity": "common"},
@@ -596,15 +598,15 @@
         {"item": "Kitsune Spirit Generator", "weight": 0.25, "rarity": "divine"}
       ] },
     { "id": "strange", "group": "themed", "weight": 0.8, "title": "Strange Places", "text": "Clear {n} of the realm's stranger dungeons together, from the Mad Lab to the Crawling Depths.", "icon": "Mad Lab Portal",
-      "event": "dungeon", "filter": {"names": ["Mad Lab", "Cursed Library", "Puppet Master's Theatre", "Candyland Hunting Grounds", "Toxic Sewers", "Ancient Ruins", "Ice Cave", "Cultist Hideout", "Parasite Chambers", "The Crawling Depths"]}, "goal": 100, "minimum": 2,
+      "event": "dungeon", "filter": {"names": ["Mad Lab", "Elder Mad Lab", "Cursed Library", "Puppet Master's Theatre", "Candyland Hunting Grounds", "Toxic Sewers", "Ancient Ruins", "Ice Cave", "Cultist Hideout", "Parasite Chambers", "The Crawling Depths"]}, "goal": 100, "minimum": 2,
       "tiers": [
-        [{"fame": 150}, {"item": "Candy Key"}],
-        [{"fame": 250}, {"item": "Lab Key"}, {"roll": 1}],
-        [{"fame": 400}, {"item": "Cursed Library Key"}],
-        [{"fame": 750}, {"item": "The Crawling Depths Key"}, {"roll": 2}]
+        [{"fame": 75}, {"item": "Candy Key"}],
+        [{"fame": 125}, {"item": "Lab Key"}, {"roll": 1}],
+        [{"fame": 200}, {"item": "Cursed Library Key"}],
+        [{"fame": 375}, {"item": "The Crawling Depths Key"}, {"roll": 2}]
       ],
-      "bonus": [{"fame": 150}, {"roll": 1}],
-      "top": [{"fame": 1300}, {"item": "Lil' Flying Brain Generator"}, {"roll": 3}],
+      "bonus": [{"fame": 75}, {"roll": 1}],
+      "top": [{"fame": 650}, {"item": "Lil' Flying Brain Generator"}, {"roll": 3}],
       "loot": [
         {"item": "Candy Key", "weight": 14, "rarity": "common"},
         {"item": "Toxic Sewers Key", "weight": 14, "rarity": "common"},
@@ -623,13 +625,13 @@
     { "id": "battle_pots", "group": "potions", "weight": 0.7, "title": "Sharp and Swift", "text": "Drink {n} Attack, Dexterity or Speed potions on stats that aren't maxed yet.", "icon": "Potion of Attack",
       "event": "potion", "filter": {"names": ["Potion of Attack", "Potion of Dexterity", "Potion of Speed", "Greater Potion of Attack", "Greater Potion of Dexterity", "Greater Potion of Speed"]}, "goal": 12000, "minimum": 8,
       "tiers": [
-        [{"fame": 150}, {"item": "Potion of Attack"}],
-        [{"fame": 250}, {"item": "Tincture of Dexterity"}, {"roll": 1}],
-        [{"fame": 400}, {"item": "Greater Potion of Attack"}, {"item": "Greater Potion of Speed"}],
-        [{"fame": 750}, {"item": "Potion of Max Speed"}, {"roll": 2}]
+        [{"fame": 75}, {"item": "Potion of Attack"}],
+        [{"fame": 125}, {"item": "Tincture of Dexterity"}, {"roll": 1}],
+        [{"fame": 200}, {"item": "Greater Potion of Attack"}, {"item": "Greater Potion of Speed"}],
+        [{"fame": 375}, {"item": "Potion of Max Speed"}, {"roll": 2}]
       ],
-      "bonus": [{"fame": 150}, {"roll": 1}],
-      "top": [{"fame": 1300}, {"item": "Infernal Potion of Speed"}, {"roll": 3}],
+      "bonus": [{"fame": 75}, {"roll": 1}],
+      "top": [{"fame": 650}, {"item": "Infernal Potion of Speed"}, {"roll": 3}],
       "loot": [
         {"item": "Potion of Attack", "weight": 14, "rarity": "common"},
         {"item": "Potion of Dexterity", "weight": 14, "rarity": "common"},

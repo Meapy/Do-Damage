@@ -14,12 +14,11 @@
                          light, a quill that glows green
   Moonlit Scribe         long silver hair with a crescent clip, a lavender robe with a white sash, a
                          quill of moonlight
-  Star Cartographer      (16 by 16) a wide, tall midnight hat strewn with gold stars, its brim over
-                         two bright eyes, a robe that is a map of the night hemmed in gold, and a
-                         quill as tall as they are, starlight at its nib
+  Star Cartographer      (16 by 16) all hat and quill: a wide-brimmed midnight hat with one great
+                         gold star, a star chart held open, a white plume taller than they are
 
 They're drawn in the classes' own layout, as the Monk's are (tools/draw_monk.py, whose `figure`
-and `big_block` draw these too): five-wide faces with black eyes, the classes' skin colour, two
+draws these too; the 16 by 16 is in tools/great_skins/sky.py): five-wide faces with black eyes, the classes' skin colour, two
 tones a material, the weapon down column 7 (column 0 from behind).
 
 The quills' icons: a feather lying from the upper right to its nib at the lower left, in the colour
@@ -29,10 +28,9 @@ silver ferrule (T3-T5), then gold with light at the nib (T6-T8).
 Outputs (generated, don't edit):
 - the Adept's block (index 29) in the client's doomed/images/players.png and playersMask.png;
 - AdeptSkins8x8.png, AdeptSkins16x16.png and their masks, and AdeptQuills16x16.png, in the client's
-  custom/images, registered for the Rust client by tools/gen_rs_manifest.py ("adeptSkins8",
+  custom/images, listed in assets/manifest.json ("adeptSkins8",
   "adeptSkins16", "adeptQuills16x16");
-- AdeptSkins.xml in source/Shared/resources/xml/custom and the client's custom/xmls (the Rust
-  client's RS_ONLY_OBJECT_XML).
+- AdeptSkins.xml in assets/xml/custom (listed in assets/manifest.json).
 Type codes 0xE205 on, fixed here (characters keep their skin by type: never renumber one). Needs
 Pillow. `--preview` also saves the sheets as the game draws them, each dyed red and blue, and the
 icons large.
@@ -47,6 +45,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import draw_druid as druid  # noqa: E402
 import draw_monk as monk  # noqa: E402
 import draw_pass_skins as passkins  # noqa: E402
+from great_skins import pose  # noqa: E402
+from great_skins.sky import CARTOGRAPHER  # noqa: E402
 
 ROOT, ASSETS, IMAGES = monk.ROOT, monk.ASSETS, monk.IMAGES
 ADEPT_INDEX = 29
@@ -55,8 +55,7 @@ OUT_8_MASK = os.path.join(IMAGES, "AdeptSkinsMask8x8.png")
 OUT_16 = os.path.join(IMAGES, "AdeptSkins16x16.png")
 OUT_16_MASK = os.path.join(IMAGES, "AdeptSkinsMask16x16.png")
 OUT_ICONS = os.path.join(IMAGES, "AdeptQuills16x16.png")
-OUT_XML = [os.path.join(ROOT, "source", "Shared", "resources", "xml", "custom", "AdeptSkins.xml"),
-           os.path.join(ASSETS, "custom", "xmls", "AdeptSkins.xml")]
+OUT_XML = os.path.join(ROOT, "assets", "xml", "custom", "AdeptSkins.xml")
 ADEPT = 0xD251
 FIRST_TYPE = 0xE205
 
@@ -224,125 +223,6 @@ MOONLIT = figure(
      "..cCcCc."])
 
 SMALL = [SCHOLAR, ARCHIVIST, WANDERER, MOONLIT]
-
-# --- the Star Cartographer, 16 by 16 --------------------------------------------------------------
-
-STAR_MATERIALS = {
-    # the midnight hat and robe (the main dye)
-    "n": [(104, 122, 214), (58, 70, 156), (36, 42, 104), (20, 22, 60)],
-    # gold: the stars, the hems and the hat's band (the accent)
-    "g": [(255, 246, 176), (250, 206, 84), (190, 138, 42), (116, 82, 22)],
-    # skin
-    "k": [(255, 226, 172), (255, 201, 122), (206, 150, 86), (140, 96, 52)],
-    # the quill's white feather
-    "f": [(255, 255, 255), (232, 238, 252), (176, 190, 224), (112, 126, 166)],
-    # the boots and the quill's shaft
-    "d": [(118, 92, 72), (80, 60, 48), (52, 38, 32), (28, 20, 18)],
-}
-STAR_GLOWS = {"e": (0, 0, 0), "x": (255, 255, 255), "c": (120, 240, 255), "q": (206, 250, 255), "o": (255, 220, 110)}
-STAR_MASK = {"n": "main", "g": "accent"}
-
-
-def tall_quill(x, hand):
-    """The great quill standing at column x: its feather above, the hand, the nib's starlight below."""
-    return [(x, 1, "f"), (x - 1, 2, "ff"), (x - 1, 3, "ff"), (x - 1, 4, "ff"), (x - 1, 5, "ff"), (x, 6, "f"), (x, 7, "f"),
-            (x, 8, "d"), (x, 9, "d"), (x, hand, "k"), (x, 11, "d"), (x, 12, "d"), (x, 13, "c"), (x, 14, "x")]
-
-
-CARTOGRAPHER = {
-    "right": {
-        "stand": [
-            "...nnn..........",
-            "..nnnnnn........",
-            "..nn.nnnnn......",
-            ".....nnongn.....",
-            "....nnnnnnnn....",
-            "....gggggggg....",
-            "..nnnnnnnnnnnn..",
-            ".....kkekkek....",
-            ".....kkekkek....",
-            ".....kkkkkkk....",
-            "....ggggggggg...",
-            "...nnnnnnnnnnn..",
-            "...nnonnnnnnnk..",
-            "....nnnnnonnn...",
-            "...nnnonnnnnnn..",
-            "...ggggggggggg..",
-        ],
-        "hold": tall_quill(14, 10),
-        "raise": [(13, 0, "ff"), (13, 1, "ff"), (13, 2, "ff"), (13, 3, "ff"), (14, 4, "f"), (14, 5, "d"), (14, 6, "d"),
-                  (14, 7, "k"), (14, 8, "k"), (14, 9, "d"), (14, 10, "c"), (14, 11, "x")],
-        "strike": [(13, 11, "nnk"), (14, 6, "ff"), (14, 7, "ff"), (15, 8, "ff"), (15, 9, "ff"), (16, 10, "d"), (17, 12, "d"),
-                   (18, 13, "x"), (19, 13, "c"), (20, 12, "q"), (21, 11, "c"), (22, 9, "q"), (22, 7, "c"), (21, 5, "c"),
-                   (19, 4, "c")],
-        "steps": [
-            ["...nnnonnnnnnn..", "....dd.....dd..."],
-            ["...nnnonnnnnnn..", "......dddd......"],
-        ],
-    },
-    "down": {
-        "stand": [
-            "......nnn.......",
-            ".....nnnnnn.....",
-            ".....nnnonnn....",
-            "....nnnnnnnn....",
-            "....nnognnnn....",
-            "....gggggggg....",
-            ".nnnnnnnnnnnnnn.",
-            "....kekkkkek....",
-            "....kekkkkek....",
-            "....kkkkkkkk....",
-            "...gggggggggg...",
-            "..nnnnnnnnnnnn..",
-            "..knnonnnnnnnk..",
-            "...nnnnnnonnn...",
-            "..nnnonnnnnnnn..",
-            "..gggggggggggg..",
-        ],
-        "hold": tall_quill(14, 10),
-        "raise": [(13, 0, "ff"), (13, 1, "ff"), (13, 2, "ff"), (14, 3, "f"), (14, 4, "d"), (14, 5, "d"), (14, 7, "d"),
-                  (14, 8, "k"), (14, 9, "d"), (14, 10, "c"), (14, 11, "x")],
-        "strike": [(13, 6, "ff"), (13, 7, "ff"), (12, 8, "ff"), (12, 9, "ff"), (11, 10, "d"), (10, 11, "k"), (9, 12, "d"),
-                   (8, 13, "c"), (7, 14, "xc"), (5, 14, "qc"), (4, 13, "c")],
-        "steps": [
-            ["..nnnonnnnnnnn..", "...dd......dd..."],
-            ["..nnnonnnnnnnn..", "....dd....dd...."],
-        ],
-    },
-    "up": {
-        "stand": [
-            ".......nnn......",
-            ".....nnnnnn.....",
-            "....nnnonnn.....",
-            "....nnnnnnnn....",
-            "....nnnngonn....",
-            "....gggggggg....",
-            ".nnnnnnnnnnnnnn.",
-            "....dddddddd....",
-            "....dddddddd....",
-            ".....dddddd.....",
-            "...gggggggggg...",
-            "..nnnnnnnnnnnn..",
-            "..knnnonnnnonk..",
-            "...nnnnnnonnn...",
-            "..nnonnnnnnnnn..",
-            "..gggggggggggg..",
-        ],
-        "hold": [(1, 1, "f"), (1, 2, "ff"), (1, 3, "ff"), (1, 4, "ff"), (1, 5, "ff"), (1, 7, "f"), (1, 8, "d"), (1, 9, "d"),
-                 (1, 10, "k"), (1, 11, "d"), (1, 12, "d"), (1, 13, "c"), (1, 14, "x")],
-        "raise": [(1, 0, "ff"), (1, 1, "ff"), (1, 2, "ff"), (1, 3, "f"), (1, 4, "d"), (1, 5, "d"), (1, 7, "d"), (1, 8, "k"),
-                  (1, 9, "d"), (1, 10, "c"), (1, 11, "x")],
-        "strike": [(1, 7, "f"), (1, 8, "ff"), (1, 9, "ff"), (1, 10, "k"), (1, 5, "d"), (1, 4, "d"), (2, 3, "c"), (2, 2, "x"),
-                   (3, 1, "q"), (4, 0, "c"), (11, 0, "c")],
-        "steps": [
-            ["..nnonnnnnnnnn..", "...dd......dd..."],
-            ["..nnonnnnnnnnn..", "....dd....dd...."],
-        ],
-    },
-}
-for _way, _d in CARTOGRAPHER.items():
-    assert len(_d["stand"]) == 16 and all(len(_r) == 16 for _r in _d["stand"]), _way
-    assert all(len(_r) == 16 for _s in _d["steps"] for _r in _s), _way
 
 # name, gold, sheet, index, size
 SKINS = [(s["name"], 200, "adeptSkins8", i, None) for i, s in enumerate(SMALL)] + [
@@ -522,8 +402,8 @@ def main():
         small_mask.paste(druid.paint(skin, mask=True), (0, i * 24))
     small.save(OUT_8)
     small_mask.save(OUT_8_MASK)
-    big = monk.big_block(CARTOGRAPHER, STAR_MATERIALS, STAR_GLOWS, STAR_MASK)
-    big_mask = monk.big_block(CARTOGRAPHER, STAR_MATERIALS, STAR_GLOWS, STAR_MASK, mask=True)
+    big = pose.sheet([CARTOGRAPHER])
+    big_mask = pose.sheet([CARTOGRAPHER], druid.mask_color)
     big.save(OUT_16)
     big_mask.save(OUT_16_MASK)
     icons = Image.new("RGBA", (ICON * (9 + len(UNTIERED)), ICON), (0, 0, 0, 0))
@@ -549,9 +429,9 @@ def main():
     ET.indent(root, "\t")
     text = ("<!-- The Adept's skins sold at the Armoire: generated by tools/draw_adept.py, don't edit -->\n"
             + ET.tostring(root, encoding="unicode") + "\n")
-    for path in OUT_XML:
-        with open(path, "w", encoding="utf-8", newline="\n") as f:
-            f.write(text)
+    path = OUT_XML
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
+        f.write(text)
     print(f"Adept, {len(SKINS)} skins and {9 + len(UNTIERED)} quills")
     if "--preview" in sys.argv:
         root_, ext = os.path.splitext(sys.argv[sys.argv.index("--preview") + 1])

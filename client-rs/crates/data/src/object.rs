@@ -284,7 +284,10 @@ impl ModelLook {
 pub struct ObjectDesc {
     pub object_type: u16,
     pub id: String,
+    /// The name players see, in their language (`GameData::rename`).
     pub display_id: String,
+    /// That name as the data has it.
+    pub english: String,
     pub class: ObjectClass,
     pub texture: TextureData,
     /// `<Top>`: a wall's top face.
@@ -328,8 +331,6 @@ pub struct ObjectDesc {
     /// little off the ground (Ouroveth, the Crucible's serpent, and every length of him): for its
     /// looks up to this `AltTexture`; past it, it stands as others do.
     pub heading: Option<i32>,
-    /// `<Afterimage>`: a shot's look leaves this many copies of itself fading behind it in flight.
-    pub afterimages: i32,
     /// A shot's look, besides its picture.
     pub shot: ShotLook,
     pub dont_face_movement: bool,
@@ -339,13 +340,25 @@ pub struct ObjectDesc {
     pub angle_correction: f64,
     pub rotation: f64,
     pub shadow_color: u32,
-    pub projectiles: std::collections::HashMap<i32, ProjectileDesc>,
+    pub projectiles: rustc_hash::FxHashMap<i32, ProjectileDesc>,
     /// `<Animation>`s, played now and then over the texture.
     pub animations: Vec<crate::animation::AnimationData>,
     /// `<Effect>`: particles the object gives off (a fountain's spray, a torch's sparks).
     pub effect: Option<EffectProps>,
     /// `<Corpse/>` (ours): a fallen boss's remains, drawn lying on the ground, grey.
     pub corpse: bool,
+    /// `<TurretHead>`: a Mechanic's turret, and its head's index in its texture's sheet.
+    pub turret_head: Option<i32>,
+    /// `<Loot/>` on a container: a loot bag.
+    pub loot: bool,
+    /// `<NexusPortal/>`: a portal to a realm or the Nexus.
+    pub nexus_portal: bool,
+    /// `<Company/>`: one of the Lantern Company.
+    pub company: bool,
+    /// `<Reflection/>`: water shows it upside down, as it does players.
+    pub reflection: bool,
+    /// `<KaClone/>`: one of the Scroll of the Ka's clones, a pale violet ghost of its player.
+    pub ka_clone: bool,
     pub xml: Element,
 }
 
@@ -455,6 +468,11 @@ const OP_ITEMS: [&str; 36] = [
 ];
 
 impl ObjectDesc {
+    /// Whether its name has `query` (in lower case) in it, in the player's language or English.
+    pub fn called(&self, query: &str) -> bool {
+        self.display_id.to_lowercase().contains(query) || self.english.to_lowercase().contains(query)
+    }
+
     /// Whether the server refuses to let this item be traded, sold on the market or dropped for
     /// others: admin items and the OP ones around them, the Realmforged items, and what's marked
     /// `<Untradeable/>` (the Lantern Company's gifts). Everything else can, Soulbound or not.
@@ -498,6 +516,7 @@ impl ObjectDesc {
             object_type: xml.attr_int("type", 0) as u16,
             id: xml.attr("id").unwrap_or("").to_owned(),
             display_id: display_name(xml.text_of("DisplayId"), xml.attr("id")),
+            english: display_name(xml.text_of("DisplayId"), xml.attr("id")),
             class: ObjectClass::parse(xml.text_of("Class").unwrap_or("")),
             texture: TextureData::from_xml(xml),
             top: xml.child("Top").map(TextureData::from_xml),
@@ -524,7 +543,6 @@ impl ObjectDesc {
             restless: xml.has("Restless"),
             detail: xml.number("Detail", 1.0).max(0.1) as f32,
             heading: xml.child("Heading").map(|h| crate::xml::as3_int(&h.text)),
-            afterimages: xml.int("Afterimage", 0).clamp(0, 6),
             shot: ShotLook::of(xml),
             dont_face_movement: xml.has("DontFaceMovement"),
             min_size,
@@ -543,6 +561,12 @@ impl ObjectDesc {
             animations: xml.children_named("Animation").map(crate::animation::AnimationData::from_xml).collect(),
             effect: xml.child("Effect").map(EffectProps::from_xml),
             corpse: xml.has("Corpse"),
+            turret_head: xml.has("TurretHead").then(|| xml.int("TurretHead", -1)),
+            loot: xml.has("Loot"),
+            nexus_portal: xml.has("NexusPortal"),
+            company: xml.has("Company"),
+            reflection: xml.has("Reflection"),
+            ka_clone: xml.has("KaClone"),
             xml: xml.clone(),
         }
     }

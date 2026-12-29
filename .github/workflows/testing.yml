@@ -11,9 +11,8 @@
 # - Each deploy also builds that commit's desktop client, as the run's artifact (the client job).
 #
 # Testing plays on the live Redis (through its tunnel to the game machine), so a pull request's
-# code reaches live data there: SETUP-LOCAL.md, "Pull requests on Testing", says what to keep off
-# it. It's off until the repository variable TESTING_DEPLOY_ENABLED is "true"; the secrets live in
-# the "testing" environment.
+# code reaches live data there: docs/deploying.md, "Pull requests on Testing", says what to keep off
+# it. It's off until the repository variable TESTING_DEPLOY_ENABLED is "true".
 name: Testing
 
 on:

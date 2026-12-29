@@ -274,9 +274,8 @@ fn capital(s: &str) -> String {
 fn note(ui: &mut Ui, r: [f32; 4], text: &str, rgb: u32, s: f32) {
     let size = (11.0 * s).round().max(9.0);
     let text = crate::npc::fit(ui, text, size, r[2] - 10.0 * s);
-    let w = ui.measure(&text, size, true);
     theme::fill(ui.renderer, r, r[3] / 2.0, color::CHIP, 0.6);
-    ui.label(&text, r[0] + (r[2] - w) / 2.0, r[1] + (r[3] - size * 1.22) / 2.0, size, true, rgb);
+    ui.label_mid(r, &text, size, true, rgb);
 }
 
 /// The community goals window, and its banners.
@@ -751,10 +750,7 @@ impl Community {
         let about = crate::npc::fit(ui, about, font(12.0), r[2] - 56.0 * s - 60.0 * s);
         ui.label(&about, r[0] + 56.0 * s, r[1] + 46.0 * s, font(12.0), false, color::TEXT_DIM);
         let cb = [r[0] + r[2] - 44.0 * s, r[1] + 20.0 * s, 28.0 * s, 28.0 * s];
-        if inside(cb, mouse) {
-            theme::fill(ui.renderer, cb, 6.0 * s, 0xFFFFFF, 0.1);
-        }
-        theme::cross(ui.renderer, cb[0] + cb[2] / 2.0, cb[1] + cb[3] / 2.0, 6.0 * s, (2.0 * s).max(1.0), color::TEXT_DIM);
+        ui.close_cross(cb, inside(cb, mouse), s);
         self.hits.push((Hit::Close, cb));
         if let Some(d) = &self.data {
             let t = tf!("New goals in {time}", time = countdown(d.week_ends_at as i64 - self.server_now()));
@@ -1565,7 +1561,7 @@ mod tests {
         assert_eq!(c.rally_left(&d, &g.key), None);
         // our click rallies the goal it was on
         c.hits.push((Hit::Rally(g.key.clone()), [0.0, 0.0, 10.0, 10.0]));
-        assert_eq!(c.click((5.0, 5.0)), Some(Act::Boost(g.key.clone())));
+        assert_eq!(c.click((5.0, 5.0)), Some(Act::Boost(g.key)));
     }
 
     #[test]

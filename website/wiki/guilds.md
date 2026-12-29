@@ -3,7 +3,8 @@ title: Guilds
 nav: 38
 section: The Nexus
 icon: NG Guild Register
-summary: Guilds in Do Damage: making and joining one, ranks, the guild hall and its buffs, guild fame and the guild vault.
+summary: Guilds in Do Damage, a RotMG private server: making and joining one, ranks, the guild hall and its buffs, guild fame and the guild vault.
+head: RotMG guilds: ranks, guild hall and vault
 blurb: Play with friends, share a hall and a vault, and get more loot.
 ---
 ## Making or joining one

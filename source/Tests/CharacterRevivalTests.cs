@@ -1,7 +1,10 @@
 using System;
+using System.Linq;
+using System.Threading;
 using System.Threading.Tasks;
 using Shared.database.character;
 using Shared.database.account;
+using Shared.database.leaderboard;
 using StackExchange.Redis;
 using Xunit;
 
@@ -42,6 +45,67 @@ namespace Tests
             Assert.Equal(420, revived.MP);
             Assert.True(_db.SetContains("alive.17", charId));
             Assert.Empty(_db.ListRange("dead.17", 0, -1));
+        }
+
+        private static readonly string[] Boards = { "week", "month", "all", DbLegend.Hard };
+
+        private void Die(int accId, int charId)
+        {
+            _db.ListLeftPush("dead." + accId, BitConverter.GetBytes(charId));
+            DbLegend.Insert(_db, accId, charId, 5000, hard: true);
+            DbRecentDeaths.Insert(_db, new DbRecentDeath { AccountId = accId, CharId = charId, Name = "Player" });
+            // the inserts don't wait for Redis
+            Assert.True(SpinWait.SpinUntil(() => Boards.All(b => DbLegend.Get(_db, b).Any(e => e.AccId == accId && e.ChrId == charId)) &&
+                DbRecentDeaths.Get(_db, DbRecentDeaths.Max).Any(d => d.AccountId == accId && d.CharId == charId), 5000));
+        }
+
+        private void AssertListed(params (int, int)[] expected)
+        {
+            foreach (var board in Boards)
+                Assert.Equal(expected, DbLegend.Get(_db, board).Select(e => (e.AccId, e.ChrId)).OrderBy(e => e).ToArray());
+            foreach (var span in new[] { "week", "month" })
+                Assert.Equal(expected.Length, _db.SortedSetLength($"legends:{span}:byTimeOfDeath"));
+            Assert.Equal(expected, DbRecentDeaths.Get(_db, DbRecentDeaths.Max).Select(d => (d.AccountId, d.CharId)).OrderBy(e => e).ToArray());
+        }
+
+        [Fact]
+        public async Task RevivalTakesTheCharacterOffTheLegendsAndRecentDeaths()
+        {
+            var account = new DbAccount(_db, 17) { Name = "Player" };
+            await account.FlushAsync();
+            var character = new DbChar(account, 4) { Dead = true, Stats = new[] { 850, 420 } };
+            await character.FlushAsync();
+            Die(17, 4);
+            Die(17, 5);
+            Die(18, 4);
+            AssertListed((17, 4), (17, 5), (18, 4));
+
+            // refused: everything stays
+            _db.StringSet("lock:17", "different-lock");
+            Assert.False(CharacterRevival.TryRevive(_db, account, new DbChar(account, 4), "admin-revival"));
+            AssertListed((17, 4), (17, 5), (18, 4));
+
+            _db.StringSet("lock:17", "admin-revival");
+            Assert.True(CharacterRevival.TryRevive(_db, account, new DbChar(account, 4), "admin-revival"));
+            AssertListed((17, 5), (18, 4));
+            Assert.Equal(BitConverter.GetBytes(5), (byte[])Assert.Single(_db.ListRange("dead.17")));
+
+            // it dies again: listed again
+            _db.SetRemove("alive.17", BitConverter.GetBytes(4));
+            Die(17, 4);
+            AssertListed((17, 4), (17, 5), (18, 4));
+        }
+
+        [Fact]
+        public void CharactersRevivedBeforeAreTakenOffTheLegends()
+        {
+            Die(17, 4);
+            Die(17, 5);
+            _db.SetAdd("alive.17", BitConverter.GetBytes(4));
+
+            Assert.Equal(1, CharacterRevival.ForgetRevived(_db));
+            AssertListed((17, 5));
+            Assert.Equal(0, CharacterRevival.ForgetRevived(_db));
         }
 
         [Fact]

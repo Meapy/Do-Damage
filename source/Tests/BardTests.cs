@@ -11,7 +11,7 @@ namespace Tests
     public class BardTests
     {
         private static readonly Lazy<XmlData> Data = new Lazy<XmlData>(() =>
-            new Resources(Path.Combine(AppContext.BaseDirectory, "resources"), true, false).GameData);
+            GameFiles.Resources.GameData);
 
         // nine lutes, T0 to T8, each a Ballad stronger than the one below, and every song a whole
         // number of beats

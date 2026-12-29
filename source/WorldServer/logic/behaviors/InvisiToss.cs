@@ -11,8 +11,8 @@ namespace WorldServer.logic.behaviors
         private readonly ushort child;
         private readonly int coolDownOffset;
         private readonly double range;
-        private double? angle;
-        private Cooldown coolDown;
+        private readonly double? angle;
+        private readonly Cooldown coolDown;
 
         public InvisiToss(string child, double range = 5, double? angle = null, Cooldown coolDown = new Cooldown(), int coolDownOffset = 0)
         {

@@ -44,18 +44,6 @@ namespace Shared
             Write((short)bytes.Length);
             Write(bytes);
         }
-        public void WriteUTF32(string str)
-        {
-            if (str == null)
-            {
-                Write((short)0); // no length
-                return;
-            }
-
-            var bytes = Encoding.UTF8.GetBytes(str);
-            Write(bytes.Length);
-            Write(bytes);
-        }
         public void WriteNullTerminatedString(string str)
         {
             if (str == null)

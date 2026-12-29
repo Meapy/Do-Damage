@@ -1,11 +1,10 @@
 """Frostfall's skins (the Realm Pass, December 2026), drawn by tools/draw_pass_skins.py and posed by
 rig.py, at the First White Star's proportions: the Frostcrown Archmage, the Winterguard and the
-Aurora Ranger. Each is its class at a glance (the Wizard's blue hood, belt and staff; the
-Warrior's steel, open face and raised sword; the Archer's green hood and bow) with an outline no
-other has (a crown of shards, horns of ice, a fox's ears and tail) and a blow of its own."""
+Aurora Ranger. Each has one great thing nobody else has (a crown of ice, horns
+of ice, a fox's ears and tail), a face lost in shadow but for its eyes, and a blow of its own."""
 import math
 
-from pass_skins.rig import CELL, SOLID, Frame, Skin, cloth, moved
+from pass_skins.rig import CELL, SOLID, Frame, Skin, cloth
 
 GOLD = [(255, 246, 170), (255, 206, 74), (204, 138, 40), (132, 82, 24)]
 SILVER = [(255, 255, 255), (208, 218, 238), (142, 156, 192), (90, 100, 140)]
@@ -40,13 +39,12 @@ def snowflake(f, cx, cy, r, colors, thick=0.75):
 
 
 class Snowstaff:
-    """The Archmage's: one great snowflake on a staff of silver. It grows over his head, and goes
-    out as wide as he is tall."""
-    flake = ["x.c.x", ".cxc.", "cxxxC", ".cxC.", "x.C.x"]
+    """The Archmage's: one great snowflake on a staff of silver. It grows over his head as he winds up."""
+    flake = [".x.", "xcc", "xcC", "ccC", ".C."]
 
     def hold(self, way):
-        x = {"right": 13, "down": 13, "up": 2}[way]
-        return [(x - 2, i, row) for i, row in enumerate(self.flake)] + [(x, y, "l") for y in range(5, 15)] + \
+        x = {"right": 14, "down": 14, "up": 1}[way]
+        return [(x - 1, i, row) for i, row in enumerate(self.flake)] + [(x, y, "l") for y in range(5, 15)] + \
             [(x, 5, "g"), (x - (-1 if way == "up" else 1), 10, "k")]
 
     def wind(self, skin, way):
@@ -57,18 +55,13 @@ class Snowstaff:
         return snowflake(f, x, 3, 3.6, skin.light, 0.7)
 
     def blow(self, skin, way):
-        f = Frame(skin, wide=True)
-        snowflake(f, 24, 8, 8, skin.light, 1.15)
-        f.draw([(22, 7, "cxxxc"), (22, 8, "xxxxx"), (22, 9, "cxxxc")])
-        # the air it leaves, streaked with frost
-        f.draw([(15, 4, "zz"), (14, 6, "zzz"), (14, 11, "zz"), (16, 13, "z"), (17, 2, "z"), (31, 1, "x"), (30, 14, "x")])
-        skin.braced(f, way, "cut", 2, dx=1, dy=1)
-        return f.draw([(11, 8, "rR"), (11, 9, "rrlL"), (15, 9, "kk"), (8, 11, "ll"), (10, 11, "ll"), (12, 10, "lll"), (15, 8, "lll"), (18, 8, "g")])
+        # the staff put forth, its snowflake alight
+        return skin.strike(way, ["..x.c.x", "...cxc.", "llcxxxc", "...cxc.", "..x.c.x"],
+                           {"l": SILVER[1], "c": (90, 190, 250), "x": (255, 255, 255)})
 
 
 class Icebrand:
-    """The Winterguard's: a sword hewn out of a glacier, its edges left rough. Dragged behind him, then up through everything, and the cut it leaves freezes into
-    spikes."""
+    """The Winterguard's: a sword hewn out of a glacier, its edges left rough. Dragged behind him, then out level."""
 
     def hold(self, way):
         x = {"right": 13, "down": 14, "up": 0}[way]
@@ -99,23 +92,9 @@ class Icebrand:
         return f.draw([(9, 11, "ssS"), (7, 12, "kkK"), (6, 10, "g"), (6, 11, "g"), (6, 12, "g"), (6, 13, "g"), (6, 14, "G")])
 
     def blow(self, skin, way):
-        f = Frame(skin, wide=True)
-        # the spikes standing out from the cut's edge, longest at its middle
-        c = skin.materials["c"]
-        for deg, long in ((-62, 3), (-44, 5), (-27, 7), (-9, 6.5), (9, 5), (25, 3.5)):
-            a = math.radians(deg)
-            ux, uy = math.cos(a), math.sin(a)
-            x0, y0 = 11 + 13.5 * ux, 10 + 9.5 * uy
-            for y in range(CELL):
-                for x in range(CELL * 2):
-                    u, v = (x - x0) * ux + (y - y0) * uy, (y - y0) * ux - (x - x0) * uy
-                    if -1 <= u <= long and abs(v) <= 1.5 * (1 - u / long) + 0.2:
-                        f.dot(x, y, c[0 if v < 0 else 1 if v < 0.8 else 2])
-        f.cut(11, 10, 14.5, 10.5, 40, -74, thick=0.42)
-        skin.braced(f, way, "cut", 2, dx=1, dy=1)
-        f.draw([(11, 8, "sS"), (12, 7, "ssS")])
-        self.edge(f, 16, 5, 19, -2, 1.5)
-        return f.draw([(14, 6, "kK"), (13, 7, "u"), (12, 8, "g"), (14, 4, "gg"), (16, 5, "gg"), (18, 6, "G")])
+        # the glacier sword out level, ice standing off its edges
+        return skin.strike(way, ["..c....", "g...c..", "gcxxxxx", "gCCcccc", "..C..C."],
+                           {"g": GOLD[1], "x": (255, 255, 255), "c": ICE[1], "C": ICE[2]})
 
 
 class Aurorabow:
@@ -139,171 +118,159 @@ class Aurorabow:
         # the lights gathering along the arrow
         return f.draw([(9, 6, "j"), (11, 7, "j"), (10, 10, "v"), (12, 9, "v"), (13, 2, "j"), (10, 3, "v")])
 
-    # what she looses: the fox itself, running on the lights
-    fox = ["...........a..a.", ".www.......aabaa", "wwwww.....aaaa4a", "wwaaa....eaaaaax", "waaaeeeeeeaaaa..", ".aaeeeeeeeeea...",
-           "..eefffffffee...", "...ffii..iiff...", "..fji......iff..", ".jj..........ji.", "jk............kk"]
-
     def blow(self, skin, way):
-        f = Frame(skin, wide=True)
-        for j, row in enumerate(self.fox):
-            for i, ch in enumerate(row):
-                if ch != ".":
-                    f.dot(16 + i, 3 + j, skin.glows[ch] if ch in "x4" else skin.colors[ch])
-        f.draw([(x, y, t) for x, y, t in ((17, 1, "j"), (21, 2, "z"), (26, 1, "v"), (19, 14, "v"), (24, 14, "j"), (30, 12, "z"))])
-        skin.braced(f, way, "cut", 2, dy=1)
-        return f.draw(self.stave(13, 4)).draw([(9, 8, "qqqQ"), (9, 9, "qQ"), (13, 8, "k"), (15, 8, "k")])
+        # the bow level, an arrow of the northern lights leaving it
+        return skin.strike(way, ["ll.....", "..l....", "..l.v..", "zzzzjjx", "..l.v..", "..l....", "ll....."],
+                           {"l": SILVER[1], "z": (190, 255, 232), "j": (90, 236, 172), "v": (190, 140, 255), "x": (255, 255, 255)})
 
 
 # --- The Frostcrown Archmage (Wizard) ------------------------------------------------------------
-# The Wizard in midnight blue, gone up in the world: a peaked hood standing through a crown of ice
-# shards, a white beard turning to icicles at its end, robes hemmed in frost with a snowflake across
-# the back, and the great snowflake on his staff.
+# A king of winter: a great crown of ice over a face lost in its shadow but for two pale eyes, a white
+# beard to the belt, blue robes hemmed in frost with a snowflake across the back, and a staff of ice.
 ROBE = [(92, 112, 220), (50, 62, 160), (32, 40, 112), (18, 22, 68)]
 FLAKE = dict(SOLID, back=(2, 8, [".pppqqqqqrr.", ".pqaqxxqarr.", ".pqraxxarrs.", "ppqxxxxxxqrs", "pqqqaxxarqrs", "pqqaqxxqarrs", "YGGOYGGOrGOB"]))
 ARCHMAGE = Skin(0x030e, {
     "right": [
-        "......rR........",
-        "...x.rrrR.x.....",
-        "...ccrrrRcC.....",
-        "...lllllgxL.....",
-        "...rrrR2222.....",
-        "...rrrR24522....",
-        "...rrrwww2w.....",
-        "....rrwwwwwW....",
-        "....rrrrwwwW....",
-        "....rrrrwwcW....",
-        "....rrrrRwcC....",
-        "....RrrrrRc.....",
-        "....uuuulgU.....",
-        "....rrrrmrR.....",
-        "...rrrrrmrRR....",
-        "...iiiiiiiiI....",
+        "....c..cc..c....",
+        "....cc.cc.cc....",
+        "....cccccccc....",
+        "....gggggggg....",
+        "....www77777....",
+        "....www77577....",
+        "....www77755....",
+        "....wwwwwwwww...",
+        "....rrrwwwwww...",
+        "....rrrrwwwww...",
+        "....rrrrwwww....",
+        "....rrrrrwwr....",
+        "....gggggggg....",
+        "....rrrrrrrr....",
+        "...rrrrrrrrrr...",
+        "...iiiiiiiiii...",
     ],
     "down": [
-        ".......rR.......",
-        "...x..rrrR.x....",
-        "...cc.rrrR.cC...",
-        "...lllgxxgLLL...",
-        "...rr222222RR...",
-        "...r24522542R...",
-        "...rwwwwwwwWR...",
-        "..lLwwwwwwwWlL..",
-        ".lrrwwwwwwWRrRl.",
-        ".rrrrwwcwWRRrRR.",
-        ".kK.rrwccRRR.kK.",
-        "....rrrcCrRR....",
-        "....uulggLUU....",
-        "....rrrrmrRR....",
-        "...rrrrmmrrRR...",
-        "...iiiiiiiiII...",
+        "...c...cc...c...",
+        "...cc..cc..cc...",
+        "...cccccccccc...",
+        "...gggggggggg...",
+        "...ww777777ww...",
+        "...ww577775ww...",
+        "...ww757757ww...",
+        "...wwwwwwwwww...",
+        ".rrrwwwwwwwwrrr.",
+        ".rrrrwwwwwwrrrr.",
+        ".kk.rrwwwwrr.kk.",
+        "....rrrwwrrr....",
+        "....gggggggg....",
+        "....rrrrrrrr....",
+        "...rrrrrrrrrr...",
+        "...iiiiiiiiii...",
     ],
     "up": [
-        ".......rR.......",
-        "...x..rrrR.x....",
-        "...cc.rrrR.cC...",
-        "...llllllllLL...",
-        "...rrrrrrrrRR...",
-        "...rrRrrrRrRR...",
-        "....rrRrrRRR....",
-        "..llrrrRrrRRlL..",
-        ".lrrlrrrrrlrrRl.",
-        ".rrrrrrrrRrrRRR.",
-        ".kK.rrrrrrRR.kK.",
-        "....rrrrrrRR....",
-        "....uuuuuuUU....",
-        "....rrrrrrRR....",
-        "...rrrrrrrrRR...",
-        "...iiiiiiiiII...",
+        "...c...cc...c...",
+        "...cc..cc..cc...",
+        "...cccccccccc...",
+        "...gggggggggg...",
+        "...wwwwwwwwww...",
+        "...wwwwwwwwww...",
+        "...wwwwwwwwww...",
+        "...wwwwwwwwww...",
+        ".rrrrrrrrrrrrrr.",
+        ".rrrrrrrrrrrrrr.",
+        ".kk.rrrrrrrr.kk.",
+        "....rrrrrrrr....",
+        "....gggggggg....",
+        "....rrrrrrrr....",
+        "...rrrrrrrrrr...",
+        "...iiiiiiiiii...",
     ],
 }, Snowstaff(), ("r", "l", "k"), {
     "c": ICE, "i": FROST, "l": SILVER, "g": GOLD, "r": ROBE, "b": BOOTS,
     "k": SKIN, "w": FUR, "u": LEATHER,
     "m": [(172, 206, 255), (118, 156, 240), (78, 110, 200), (48, 70, 146)],
-}, {"x": (255, 255, 255), "z": (190, 240, 255), "2": (248, 204, 168), "4": (18, 26, 82), "5": (84, 226, 255)},
+}, {"x": (255, 255, 255), "z": (190, 240, 255), "2": (248, 204, 168), "7": (20, 28, 78), "5": (84, 226, 255)},
     [(255, 255, 255), (150, 224, 255), (58, 144, 232)],
     cloths=FLAKE, colors=cloth([(80, 98, 204), (46, 58, 148), (30, 38, 104), (18, 22, 64)], FROST, x=(236, 250, 255), a=(140, 196, 246)),
     crowns={
-        # the light running from shard to shard
-        "right": [["......rR........", "...c.rrrR.x.....", "...xcrrrRcC....."], ["......rR........", "...x.rrrR.c.....", "...ccrrrRxC....."]],
-        "down": [[".......rR.......", "...c..rrrR.x....", "...xc.rrrR.cC..."], [".......rR.......", "...x..rrrR.c....", "...cc.rrrR.xC..."]],
-        "up": [[".......rR.......", "...c..rrrR.x....", "...xc.rrrR.cC..."], [".......rR.......", "...x..rrrR.c....", "...cc.rrrR.xC..."]],
-    })
+        "right": [["....c..cc..c....", "....cc.xc.cc...."], ["....c..cc..c....", "....xc.cc.cx...."]],
+        "down": [["...c...cc...c...", "...cc..xc..cc..."], ["...c...cc...c...", "...xc..cc..cx..."]],
+        "up": [["...c...cc...c...", "...cc..xc..cc..."], ["...c...cc...c...", "...xc..cc..cx..."]],
+    }, head=8)
 
 # --- The Winterguard (Warrior) -------------------------------------------------------------------
-# The Warrior of the far north: the steel helm grown horns of ice, a white beard under it, a wolf's
-# pelt over his plate with ice set in it, a navy cape, and a sword hewn out of a glacier.
+# A warrior of the far north: two great horns of ice on a dark steel helm, eyes burning blue inside it,
+# a white beard, a wolf's pelt over his plate, a navy cape, and a sword hewn out of a glacier.
 PELT = dict(SOLID, back=(2, 7, ["ffffffffffFF", "ffFffFffFfFF", ".FfFfffFfFF.", ".pqFpfqFqrs.", "ppqrppqrqqrs", "pqqspqqrsqrs", "pqqOpqqsOqrO",
                                  "YGGOYGGOrGOB"]))
 WINTERGUARD = Skin(0x031d, {
     "right": [
-        "..x.............",
-        "..cc.hhH........",
-        "...cchhhhH......",
-        "....chhhhhH.....",
-        "....hhhhhihH....",
-        "....hhh24522....",
-        "....hhhH2ww.....",
-        "...fffffwwwF....",
-        "...ffFffFwwF....",
-        "....FsssicS.....",
-        "....sssscsS.....",
-        "....SsssicS.....",
-        "....uuuuggU.....",
-        "....nssssnN.....",
-        "....sssSssSS....",
-        ".....bbB..bbB...",
+        "......cc........",
+        ".....cc.........",
+        ".....cchhhh.....",
+        "....hccchhhh....",
+        "....hhcchhhh....",
+        "....hhhh7577....",
+        "....hhhh7755....",
+        "....hhwwwwwww...",
+        "...ffffwwwwww...",
+        "...ffssswwww....",
+        "....ssssswww....",
+        "....sssssss.....",
+        "....uuuuggu.....",
+        "....nnnnnnn.....",
+        "....sss.sss.....",
+        "....bbb.bbb.....",
     ],
     "down": [
-        ".x...........x..",
-        ".cc...hhH...cC..",
-        "..cchhhihHHcC...",
-        "...chhhihHHC....",
-        "...hhhhiihHHH...",
-        "...h24522542H...",
-        "...hH2wwww2HH...",
-        ".fffffwwwWfffFF.",
-        "ffFfFfwwWfFfFfFF",
-        ".ssSssicisSSssS.",
-        ".kK.ssicisSS.kK.",
-        "....sssisSSS....",
-        "....uuuggUUU....",
-        "....nssnnsSN....",
-        "....ssS..sSS....",
-        "...bbB....bbB...",
+        "cc............cc",
+        "cc............cc",
+        "ccc..hhhhhh..ccc",
+        ".ccchhhhhhhhccc.",
+        "...hhhhhhhhhh...",
+        "...hh577775hh...",
+        "...hh757757hh...",
+        "...hwwwwwwwwh...",
+        ".ffffwwwwwwffff.",
+        ".ssssswwwwsssss.",
+        ".kk.ssswwsss.kk.",
+        "....ssssssss....",
+        "....uuugguuu....",
+        "....nnnnnnnn....",
+        "....sss..sss....",
+        "...bbb....bbb...",
     ],
     "up": [
-        ".x...........x..",
-        ".cc...hhH...cC..",
-        "..cchhhihHHcC...",
-        "...chhhihHHC....",
-        "...hhhhiihHHH...",
-        "...hhhhhhhHHH...",
-        "...hHhhhhhHHH...",
-        ".ffffffffffffFF.",
-        "ffFfFffFffFfFfFF",
-        ".ssSssssssSSssS.",
-        ".kK.ssssssSS.kK.",
-        "....ssssssSS....",
-        "....uuuuuuUU....",
-        "....nssnnsSN....",
-        "....ssS..sSS....",
-        "...bbB....bbB...",
+        "cc............cc",
+        "cc............cc",
+        "ccc..hhhhhh..ccc",
+        ".ccchhhhhhhhccc.",
+        "...hhhhhhhhhh...",
+        "...hhhhhhhhhh...",
+        "...hhhhhhhhhh...",
+        "...hhhhhhhhhh...",
+        ".ffffffffffffff.",
+        ".ssssssssssssss.",
+        ".kk.ssssssss.kk.",
+        "....ssssssss....",
+        "....uuuuuuuu....",
+        "....nnnnnnnn....",
+        "....sss..sss....",
+        "...bbb....bbb...",
     ],
 }, Icebrand(), ("s", "f", "k"), {
     "c": ICE, "i": FROST, "g": GOLD, "f": FUR, "b": BOOTS,
-    "h": [(226, 236, 252), (154, 170, 206), (102, 118, 162), (58, 70, 110)],
-    "s": [(206, 220, 244), (134, 152, 192), (90, 106, 150), (54, 66, 106)],
+    "h": [(150, 170, 214), (84, 104, 152), (54, 68, 110), (32, 42, 74)],
+    "s": [(136, 156, 204), (78, 96, 146), (52, 66, 108), (32, 42, 74)],
     "n": [(84, 114, 206), (48, 70, 150), (30, 44, 106), (16, 24, 64)],
     "k": SKIN, "w": FUR, "u": LEATHER,
-}, {"x": (255, 255, 255), "z": (190, 240, 255), "2": (248, 204, 168), "4": (16, 24, 66), "5": (84, 226, 255)},
-    [(255, 255, 255), (156, 228, 255), (66, 150, 232)], legs=("s", "b"),
+}, {"x": (255, 255, 255), "z": (190, 240, 255), "2": (248, 204, 168), "7": (16, 22, 52), "5": (84, 226, 255)},
+    [(255, 255, 255), (156, 228, 255), (66, 150, 232)], legs=("s", "b"), head=8,
     cloths=PELT, colors=cloth([(76, 104, 194), (44, 62, 140), (28, 40, 98), (16, 24, 62)], FROST, f=(250, 252, 255), F=(178, 190, 218)))
 
 # --- The Aurora Ranger (Archer) ------------------------------------------------------------------
-# The Archer in her green hood, after revontulet: in Finland the northern lights are a fox running
-# over the snow, its tail throwing sparks into the sky. The hood has a fox's ears and is trimmed in
-# its fur, and the tail behind her is the lights themselves, white at its tip, then green, blue and
-# violet, up as she stands and streaming as she runs.
+# After revontulet: in Finland the northern lights are a fox running over the snow, its tail throwing
+# sparks into the sky. A green hood with a fox's tall ears, eyes lit in its dark, a violet mask, and the
+# tail behind her is the lights themselves, white at its tip, then green, blue and violet.
 TAIL = {
     "hang": (0, 2, [".ww.....", "wwww....", "waaaw...", "aaabb...", "aabbf...", "eabffg..", "eeffgg..", ".effggk.", ".iffgjk.", "..ijjkkl", "...ijkl.",
                     "....kl.."]),
@@ -320,66 +287,66 @@ TAIL = {
 }
 AURORA = Skin(0x0307, {
     "right": [
-        "....f...f.......",
-        "....qfF.qfF.....",
-        "...qqqqqqqqQ....",
-        "...qqqqf222.....",
-        "...qqqf22452....",
-        "...qqqf2622.....",
-        "....qqqffFF.....",
-        "....nnnnnNN.....",
-        "....qqqqquQ.....",
-        "....qqqquqQ.....",
-        "....Qqquqqq.....",
-        "....qquqqqQ.....",
-        "....uuuuulU.....",
-        "....qqqqqQQ.....",
-        "....qqQ.qqQ.....",
-        "....uuU.uuU.....",
+        "...q...q........",
+        "...qq..qq.......",
+        "...qvqqqvq......",
+        "...qqqqqqqqq....",
+        "...qqqqfffff....",
+        "...qqqf77577....",
+        "...qqqf77755....",
+        "...qqqfnnnnn....",
+        "....nnnnnnn.....",
+        "....qqqqnnq.....",
+        "....qqqqqqq.....",
+        "....qqqqqqq.....",
+        "....uuuuugu.....",
+        "....qqqqqqq.....",
+        "....uuu.uuu.....",
+        "....uuu.uuu.....",
     ],
     "down": [
-        "...f........F...",
-        "...qff....ffQ...",
-        "...qqqqqqqqQQ...",
-        "...qff2222fFQ...",
-        "...qf452254FQ...",
-        "...qf622226FQ...",
-        "....Qff33fFQ....",
-        "..qqqnnnnNQQqQ..",
-        ".qqqqqnuqQQqqqQ.",
-        ".qqqqquuqQQQqqQ.",
-        ".kK.qqquuqQQ.kK.",
-        "....qqqquQQQ....",
-        "....uuullUUU....",
-        "....qqqqqQQQ....",
-        "....qqQ..qqQ....",
-        "....uuU..uuU....",
+        "..q..........q..",
+        "..qq........qq..",
+        "..qvq.qqqq.qvq..",
+        "..qqqqqqqqqqqq..",
+        "...qqffffffqq...",
+        "...qf577775fq...",
+        "...qf757757fq...",
+        "...qfnnnnnnfq...",
+        ".qqqnnnnnnnnqqq.",
+        ".qqqqqqnnqqqqqq.",
+        ".kk.qqqqqqqq.kk.",
+        "....qqqqqqqq....",
+        "....uuugguuu....",
+        "....qqqqqqqq....",
+        "....uuu..uuu....",
+        "....uuu..uuu....",
     ],
     "up": [
-        "...f........F...",
-        "...qff....ffQ...",
-        "...qqqqqqqqQQ...",
-        "...qqqqqqqqQQ...",
-        "...qqQqqqQqQQ...",
-        "...qqqqqqqqQQ...",
-        "....QqqQqqQQ....",
-        "..qqqnnnnNQQqQ..",
-        ".qqqqqqqqQQqqqQ.",
-        ".qqqqqqqqQQQqqQ.",
-        ".kK.qqqqqqQQ.kK.",
-        "....qqqqqqQQ....",
-        "....uuuuuuUU....",
-        "....qqqqqQQQ....",
-        "....qqQ..qqQ....",
-        "....uuU..uuU....",
+        "..q..........q..",
+        "..qq........qq..",
+        "..qqq.qqqq.qqq..",
+        "..qqqqqqqqqqqq..",
+        "...qqqqqqqqqq...",
+        "...qqqqqqqqqq...",
+        "...qqqqqqqqqq...",
+        "...qqqqqqqqqq...",
+        ".qqqnnnnnnnnqqq.",
+        ".qqqqqqqqqqqqqq.",
+        ".kk.qqqqqqqq.kk.",
+        "....qqqqqqqq....",
+        "....uuuuuuuu....",
+        "....qqqqqqqq....",
+        "....uuu..uuu....",
+        "....uuu..uuu....",
     ],
 }, Aurorabow(), ("q", "q", "k"), {
     "f": FUR, "l": SILVER, "g": GOLD, "k": SKIN,
     "n": [(214, 176, 255), (160, 116, 240), (112, 76, 190), (70, 46, 132)], "u": LEATHER,
     "q": [(132, 204, 86), (70, 146, 54), (44, 102, 48), (24, 64, 38)],
 }, {"x": (255, 255, 255), "z": (120, 255, 200), "j": (90, 236, 172), "v": (190, 140, 255), "2": (250, 208, 176), "3": (208, 146, 126),
-    "4": (16, 62, 70), "5": (60, 240, 160), "6": (250, 172, 156)},
-    [(255, 255, 255), (150, 255, 210), (150, 120, 240)], legs=("q", "u"),
+    "7": (14, 44, 46), "5": (96, 255, 190), "6": (250, 172, 156)},
+    [(255, 255, 255), (150, 255, 210), (150, 120, 240)], legs=("q", "u"), head=8,
     cloths=TAIL, colors={**dict(zip("abcd", [(190, 255, 232), (104, 246, 204), (54, 196, 178), (28, 128, 134)])),
                          **dict(zip("efgh", [(112, 214, 250), (62, 158, 238), (48, 112, 200), (32, 74, 150)])),
                          **dict(zip("ijkl", [(210, 164, 255), (164, 116, 244), (118, 78, 204), (74, 46, 146)])), "w": (255, 255, 255)})

@@ -12,7 +12,7 @@ namespace Tests
     public class ArenaPickupsTests
     {
         private static readonly Lazy<XmlData> Data = new(() =>
-            new Resources(Path.Combine(AppContext.BaseDirectory, "resources"), true, false).GameData);
+            GameFiles.Resources.GameData);
 
         [Fact]
         public void EveryPickupHasItsObject()

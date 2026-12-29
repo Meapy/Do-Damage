@@ -64,7 +64,12 @@ pub fn draw(ui: &mut Ui, sign: &Sign, px: f32, py: f32, size_pct: f32, k: f32) {
     // Wrap every line first: the card is as wide as its widest line.
     let mut rows: Vec<(String, f32, bool, u32)> = Vec::new();
     for line in &sign.lines {
-        let size = (line.size * k).round().max(8.0);
+        let mut size = (line.size * k).round().max(8.0);
+        // a one-line text too long for the card (some languages') is drawn smaller before it's cut
+        let least = (size * 0.7).max(8.0);
+        while line.max_lines == 1 && size - 1.0 >= least && ui.measure(&line.text, size, line.bold) > max_w {
+            size -= 1.0;
+        }
         let mut wrapped = wrap(ui, &line.text, size, line.bold, max_w);
         if wrapped.len() > line.max_lines {
             wrapped.truncate(line.max_lines);
@@ -108,9 +113,9 @@ pub fn draw(ui: &mut Ui, sign: &Sign, px: f32, py: f32, size_pct: f32, k: f32) {
 
 fn wrap(ui: &mut Ui, text: &str, size: f32, bold: bool, width: f32) -> Vec<String> {
     let mut lines = vec![String::new()];
-    for word in text.split(' ') {
+    for (gap, word) in crate::text::words(text) {
         let line = lines.last_mut().unwrap();
-        let candidate = if line.is_empty() { word.to_owned() } else { format!("{line} {word}") };
+        let candidate = if line.is_empty() { word.to_owned() } else { format!("{line}{gap}{word}") };
         if !line.is_empty() && ui.measure(&candidate, size, bold) > width {
             lines.push(word.to_owned());
         } else {
@@ -167,7 +172,7 @@ pub fn crucible_sign(solo: Option<&ArenaRun>, group: Option<&ArenaRun>, floors: 
     }
     for (is_group, run) in [(false, solo), (true, group)] {
         let Some(run) = run else { continue };
-        let reached = crate::npc::run_reached(run.wave, Some(floors));
+        let reached = crate::npc::best_reached(run.wave, Some(floors));
         let time = crate::npc::run_time(run.seconds);
         let line = if is_group { tf!("Group: {reached}  ·  {time}", reached, time) } else { tf!("Solo: {reached}  ·  {time}", reached, time) };
         lines.push(Line::new(line, 15.0, true, color::TEXT));

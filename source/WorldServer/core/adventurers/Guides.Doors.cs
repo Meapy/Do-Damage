@@ -5,6 +5,7 @@ using Shared.quests;
 using Shared.resources;
 using WorldServer.core.objects;
 using WorldServer.core.objects.inventory;
+using WorldServer.core.quests;
 using WorldServer.core.resurrection;
 using WorldServer.core.worlds;
 using WorldServer.core.worlds.impl;
@@ -15,8 +16,8 @@ namespace WorldServer.core.adventurers
 {
     // Steps 7 to 9: a Sprite World and an Elder Sprite World of the player's own (World.OwnedBy:
     // nobody else gets in, so none of this help reaches another's fight or loot), Morrow's relic and
-    // Dorrin's potion, and there Oda's mending and the Company beside them against the raised Limon.
-    // And what they ask of a guide (/guide), and the rescues.
+    // Dorrin's potion, and there Oda's mending, no dying, and the Company beside them against the
+    // raised Limon. And what they ask of a guide (/guide), and the rescues.
     public sealed partial class Guides
     {
         public const string Relic = "Morrow's Relic", Potion = "Dorrin's Potion of Max Defense";
@@ -24,11 +25,17 @@ namespace WorldServer.core.adventurers
         private const string Limon = "Limon the Sprite God", ElderLimon = "Elder Limon the Sprite God";
 
         private float _healIn;
+        private readonly float[] _shoutIn = new float[2];       // Bram's shield, Dorrin's shout
         private bool _laidOut;
-        private int _taken;         // of the raised Limon's health, by the Company
+        private bool _undied;       // told they can't die here
 
         // the raised Limon, in the player's own dungeon
         private Enemy Raised => Where == Place.Elder ? World.EmpoweredBosses.FirstOrDefault(b => !b.Dead && b.World == World) : null;
+
+        // he's up, or the relic is raising him: the whole Company is there for it, even for someone who
+        // sent their guide away
+        private bool Raising => Where == Place.Elder && _player.GameServer.Company.On && Step?.Id == "raise"
+            && (Raised != null || World.StaticObjects.Values.Any(o => o is BossRemains { Rising: true }));
 
         private static bool Alive(World w, string boss) => w.Enemies.Values.Any(e => !e.Dead && e.ObjectDesc.IdName == boss);
 
@@ -44,12 +51,17 @@ namespace WorldServer.core.adventurers
         private void TickElderWorld(float dt, QuestDef step)
         {
             _healIn -= dt;
+            var raised = Raised != null;
+            if (raised)
+                Shout(dt);
             if (_healIn <= 0 && !_player.IsHardMode && !_player.Dead && _player.Health < _player.Stats[0]
                 && !_player.HasConditionEffect(ConditionEffectIndex.Sick)
-                && _with.FirstOrDefault(c => c.Who == Company.Oda && c.World == World) is { } oda && oda.DistTo(_player) < GuideRules.HealReach)
+                && _with.FirstOrDefault(c => c.Who == Company.Oda && c.World == World) is { } oda && oda.DistTo(_player) < GuideRules.HealReach(raised))
             {
-                _healIn = GuideRules.HealEveryS;
-                Player.ActivateHealHp(_player, GuideRules.Heals(_player.Stats[0]));
+                _healIn = GuideRules.HealEveryS(raised);
+                Player.ActivateHealHp(_player, GuideRules.Heals(_player.Stats[0], raised));
+                if (raised)
+                    oda.Ring(0xFFFFFFFF, 4);
             }
             if (step?.Id != "raise" || _here < 1 || _laidOut)
                 return;
@@ -61,9 +73,59 @@ namespace WorldServer.core.adventurers
             }
         }
 
+        // against the raised Limon Bram's shield and Dorrin's shout never run out
+        private void Shout(float dt)
+        {
+            for (var i = 0; i < _shoutIn.Length; i++)
+            {
+                _shoutIn[i] -= dt;
+                var who = i == 0 ? Company.Bram : Company.Dorrin;
+                if (_shoutIn[i] > 0 || _player.IsHardMode || _player.Dead || _with.FirstOrDefault(c => c.Who == who && c.World == World) is not { } c)
+                    continue;
+                _shoutIn[i] = GuideRules.ShoutEveryS;
+                c.Ring(i == 0 ? 0xFF6FA8FF : 0xFFFF5030, 4);
+                _player.ApplyConditionEffect(i == 0 ? ConditionEffectIndex.Armored : ConditionEffectIndex.Berserk, GuideRules.ShoutMs);
+            }
+        }
+
+        // the soul or sprite nearest the player
+        private Enemy Threat(Enemy boss)
+        {
+            Enemy best = null;
+            var reach = GuideRules.GuardReach;
+            foreach (var e in World.EnemiesCollision.HitTest(_player.X, _player.Y, reach))
+                if (e is Enemy foe && foe != boss && !foe.Dead && foe.ObjectDesc.Enemy && !foe.ObjectDesc.Invincible && !foe.ObjectDesc.Quest
+                    && !foe.HasConditionEffect(ConditionEffectIndex.Invincible) && !foe.HasConditionEffect(ConditionEffectIndex.Invulnerable)
+                    && GuideRules.Guarded(foe.MaxHealth, boss.MaxHealth) && (float)foe.DistTo(_player) is var d && d < reach)
+                    (best, reach) = (foe, d);
+            return best;
+        }
+
         private void Fight(Companion c, Enemy boss, float dt)
         {
             c.Path.Clear();
+            if (GuideRules.Guards(c.Who) && Threat(boss) is { } threat)
+            {
+                Engage(c, threat, dt);
+                if (c.HitIn > 0 || c.DistTo(threat) > 11)
+                    return;
+                c.HitIn = GuideRules.RaisedEveryS;
+                if (!_player.IsHardMode)
+                    threat.Strike(ref _time, GuideRules.GuardHit(threat.MaxHealth));
+                return;
+            }
+            Engage(c, boss, dt);
+            if (c.HitIn > 0 || c.DistTo(boss) > 11)
+                return;
+            c.HitIn = GuideRules.RaisedEveryS;
+            // (a kill no player had a hand in counts for nobody, but this one is the player's step)
+            if (!_player.IsHardMode && boss.Strike(ref _time, GuideRules.RaisedHit(boss.MaxHealth)) && boss.GivesNoXp)
+                Quests.Event(QuestTracker.KillEvent(boss));
+        }
+
+        // round it at its weapon's reach, shooting
+        private void Engage(Companion c, Enemy boss, float dt)
+        {
             if (!c.Circle(_paths, boss, Company.Range(c.Who) + 1.5f, Company.Speed(c.Who) * 2 * dt, ref c.Turn) && c.DistTo(boss) > 14)
                 Rejoin(c, GuideRules.Beside);
             c.ShotIn -= dt;
@@ -75,14 +137,6 @@ namespace WorldServer.core.adventurers
                 c.ShotIn = Company.Cadence(c.Who);
                 c.Shoot(MathF.Atan2(boss.Y - c.Y, boss.X - c.X));
             }
-            if (c.HitIn > 0)
-                return;
-            c.HitIn = 1.5f;
-            var hit = _player.IsHardMode ? 0 : GuideRules.RaisedHit(boss.MaxHealth, _taken);
-            var before = boss.Health;
-            if (hit > 0)
-                boss.Wear(hit, GuideRules.RaisedFloor(boss.MaxHealth));
-            _taken += Math.Max(0, before - boss.Health);
         }
 
         // ---- what the player asks of them (/guide)
@@ -258,8 +312,23 @@ namespace WorldServer.core.adventurers
         // ---- death
 
         /// <summary>
+        /// Whether a blow that would kill them leaves them at full health instead (Player.Death): in
+        /// the Elder Sprite World of their own, as often as it takes, guide or no guide.
+        /// </summary>
+        public bool Undying(string killer)
+        {
+            if (!GuideRules.Undying(Where, _player.IsHardMode))
+                return false;
+            if (!_undied)
+                _player.SendInfo($"{killer} would have killed you there, but nobody dies in their own Elder Sprite World: you're back at full health. Fight on!");
+            _undied = true;
+            StaticLogger.Instance.Info($"First Steps: {_player.Name} was healed instead of killed by {killer} in {World.IdName}");
+            return true;
+        }
+
+        /// <summary>
         /// Whether the Company saves them from a blow that would kill them (Player.Death, ahead of
-        /// anything they carry that would): once in the realm, once in the Sprite Worlds. Written
+        /// anything they carry that would): once in the realm, once from the Sprite World on. Written
         /// down first, so it's never had twice.
         /// </summary>
         public bool Rescue(string killer)

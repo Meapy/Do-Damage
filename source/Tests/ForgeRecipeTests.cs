@@ -18,7 +18,7 @@ namespace Tests
         private static readonly Lazy<(Resources Res, (string Result, int Fame, bool Advanced, string[] Items)[] All)> Data =
             new Lazy<(Resources, (string, int, bool, string[])[])>(() =>
             {
-                var res = new Resources(Path.Combine(AppContext.BaseDirectory, "resources"), true, false);
+                var res = GameFiles.Resources;
                 var server = (GameServer)RuntimeHelpers.GetUninitializedObject(typeof(GameServer));
                 typeof(GameServer).GetProperty(nameof(GameServer.Resources)).SetValue(server, res);
                 var db = new BehaviorDb(server);

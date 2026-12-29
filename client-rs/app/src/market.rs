@@ -256,6 +256,11 @@ pub struct Market {
     tax: u8,
     /// The tax on a sale for gold; 0 from a server that has only fame.
     gold_tax: u8,
+    /// The tax on each of our own listings, where the server says (a Hard Mode character's is its
+    /// own, whoever we play now).
+    taxes: HashMap<i32, i32>,
+    /// Whether the character we play is Hard Mode: it sells only what it sealed itself out of the vault.
+    hard: bool,
     /// Cumulative taxes withheld by the Marketplace, if the server supports them.
     fame_tax_removed: Option<i64>,
     gold_tax_removed: Option<i64>,
@@ -588,8 +593,12 @@ impl Market {
 
     pub fn vault_contents(&mut self, v: VaultContents) {
         self.vault_asked = false;
-        // what a living Hard Mode character sealed can't be sold
-        let locked = |chest: u16, slot: u8| v.seals.iter().flat_map(|s| s.iter()).any(|s| s.alive && s.chest == chest && s.slot == slot);
+        // what a living Hard Mode character sealed is its own to sell, and all it may sell from there
+        let own: Vec<(u16, u8)> =
+            v.seals.iter().flat_map(|s| s.iter()).zip(v.own.iter().flat_map(|o| o.iter())).filter(|(_, &own)| own).map(|(s, _)| (s.chest, s.slot)).collect();
+        let sealed = |chest: u16, slot: u8| v.seals.iter().flat_map(|s| s.iter()).any(|s| s.alive && s.chest == chest && s.slot == slot);
+        let hard = self.hard;
+        let locked = |chest: u16, slot: u8| if hard { !own.contains(&(chest, slot)) } else { sealed(chest, slot) };
         self.shiny_vault = v.shiny.iter().flat_map(|s| s.iter()).map(|s| ((s.chest as i32, s.slot), s.data.clone())).collect();
         self.vault = v
             .items
@@ -658,6 +667,7 @@ impl Market {
                 self.history = m.history.0;
                 self.my_offers = m.my_offers.map(|o| o.0).unwrap_or_default();
                 self.offers_in = m.offers_to_me.map(|o| o.0).unwrap_or_default();
+                self.taxes = m.my_taxes.map(|t| t.0).unwrap_or_default().into_iter().map(|t| (t.id, t.tax as i32)).collect();
                 Vec::new()
             }
             Event::Prices(p) => {
@@ -699,6 +709,11 @@ impl Market {
         if gold { self.gold_tax as i32 } else { self.tax as i32 }
     }
 
+    /// The tax on one of our listings: its own, else its currency's.
+    fn tax_on(&self, listing: i32) -> i32 {
+        self.taxes.get(&listing).copied().unwrap_or_else(|| self.tax_of(self.gold.contains(&listing)))
+    }
+
     fn server_now(&self) -> i64 {
         unix_now() + self.offset
     }
@@ -732,6 +747,11 @@ impl Market {
     }
 
     /// Every tradeable item, by name, for a buy order's search (once).
+    /// Items have new names (`content`): search by those.
+    pub fn renamed(&mut self) {
+        self.catalog.clear();
+    }
+
     fn catalog(&mut self, data: &GameData) -> &[(u16, String)] {
         if self.catalog.is_empty() {
             let mut all: Vec<(u16, String)> = data
@@ -784,7 +804,7 @@ impl Market {
                     return false;
                 }
                 let Some(d) = data.objects.get(&l.item_type) else { return false };
-                if !q.is_empty() && !d.display_id.to_lowercase().contains(&q) && !l.seller.to_lowercase().contains(&q) {
+                if !q.is_empty() && !d.called(&q) && !l.seller.to_lowercase().contains(&q) {
                     return false;
                 }
                 let slot = d.xml.int("SlotType", 0);
@@ -1111,10 +1131,7 @@ impl Market {
 
     #[allow(clippy::too_many_arguments)]
     fn chip(&mut self, ui: &mut Ui, r: [f32; 4], label: &str, on: bool, mouse: (f64, f64), hit: Hit, size: f32) {
-        let fill = if on { color::ACCENT } else if inside(r, mouse) { color::SECONDARY } else { color::CHIP };
-        theme::fill(ui.renderer, r, r[3] / 2.0, fill, 1.0);
-        let lw = ui.measure(label, size, true);
-        ui.label(label, r[0] + (r[2] - lw) / 2.0, r[1] + (r[3] - size * 1.22) / 2.0, size, true, if on { color::ACCENT_TEXT } else { color::TEXT_DIM });
+        ui.pill(r, label, on, inside(r, mouse), size);
         self.hits.push((hit, r));
     }
 
@@ -1222,6 +1239,7 @@ impl Market {
         }
         // the equipable filter follows the character we play
         if let Some(m) = me {
+            self.hard = crate::stars::hard_parts(m.stat_int(bsk_proto::stat::HARD_MODE).unwrap_or(0)).0;
             let slots: Vec<i32> = crate::hud::class_slot_types(ui.data.objects.get(&m.object_type)).into_iter().take(4).collect();
             if slots != self.equip_slots {
                 self.equip_slots = slots;
@@ -1252,12 +1270,7 @@ impl Market {
             ui.label(&gt, r[0] + r[2] - fw - gw - 80.0 * s, r[1] + 19.0 * s, font(15.0), true, color::GOLD);
         }
         let cb = [r[0] + r[2] - 42.0 * s, r[1] + 14.0 * s, 28.0 * s, 28.0 * s];
-        if inside(cb, mouse) {
-            theme::fill(ui.renderer, cb, 6.0 * s, 0xFFFFFF, 0.1);
-        }
-        let xs = font(16.0);
-        let xw = ui.measure("×", xs, true);
-        ui.label("×", cb[0] + (cb[2] - xw) / 2.0, cb[1] + (cb[3] - xs * 1.22) / 2.0, xs, true, color::TEXT_DIM);
+        ui.close_x(cb, inside(cb, mouse), font(16.0), s);
         self.hits.push((Hit::Close, cb));
 
         // The tabs, with counts, on a row of their own.
@@ -1500,8 +1513,7 @@ impl Market {
                     None => {
                         if self.no_offers.contains(&l.id) {
                             let t = tr("No offers");
-                            let w = ui.measure(t, font(11.5), false);
-                            ui.label(t, b1[0] + (b1[2] - w) / 2.0, b1[1] + (b1[3] - font(11.5) * 1.22) / 2.0, font(11.5), false, color::TEXT_MUTED);
+                            ui.label_mid(b1, t, font(11.5), false, color::TEXT_MUTED);
                         } else {
                             ui.button(b1, tr("Offer"), Kind::Secondary, inside(b1, mouse), s * 0.8);
                             self.hits.push((Hit::Offer(l.id), b1));
@@ -1564,11 +1576,7 @@ impl Market {
         let title = tf!("Bids on {item}", item = name_of(ui.data, l.item_type as i32));
         ui.label_fit(&title, x, r[1] + 10.0 * s, w - cw, font(14.0), true, color::TEXT);
         let cb = [r[0] + r[2] - cw - 8.0 * s, r[1] + 6.0 * s, cw, cw];
-        if inside(cb, mouse) {
-            theme::fill(ui.renderer, cb, 6.0 * s, 0xFFFFFF, 0.1);
-        }
-        let xw = ui.measure("×", font(16.0), true);
-        ui.label("×", cb[0] + (cb[2] - xw) / 2.0, cb[1] + (cb[3] - font(16.0) * 1.22) / 2.0, font(16.0), true, color::TEXT_DIM);
+        ui.close_x(cb, inside(cb, mouse), font(16.0), s);
         self.hits.push((Hit::CloseBids, cb));
 
         let mut y = r[1] + 40.0 * s;
@@ -1636,11 +1644,7 @@ impl Market {
         ui.button(sb, if auction { tr("Place bid") } else { tr("Send offer") }, Kind::Primary, inside(sb, mouse), s * 0.8);
         self.hits.push((Hit::SendOffer, sb));
         let cb = [r[0] + r[2] - cw - 8.0 * s, r[1] + (r[3] - cw) / 2.0, cw, cw];
-        if inside(cb, mouse) {
-            theme::fill(ui.renderer, cb, 6.0 * s, 0xFFFFFF, 0.1);
-        }
-        let xw = ui.measure("×", font(16.0), true);
-        ui.label("×", cb[0] + (cb[2] - xw) / 2.0, cb[1] + (cb[3] - font(16.0) * 1.22) / 2.0, font(16.0), true, color::TEXT_DIM);
+        ui.close_x(cb, inside(cb, mouse), font(16.0), s);
         self.hits.push((Hit::CloseOffer, cb));
     }
 
@@ -2029,7 +2033,7 @@ impl Market {
                 ui.label_fit(&t, ix, y, iw, font(12.5), false, color::TEXT_DIM);
             }
         } else if p > 0 {
-            let net = p - p * tax / 100;
+            let net = p - (p as i64 * tax as i64 / 100) as i32;
             let (pays, gets) = if gold {
                 (tf!("Buyers pay {price} gold", price = fame(p)), tf!("You get {net} gold ({tax}% tax)", net = fame(net), tax))
             } else {
@@ -2089,7 +2093,7 @@ impl Market {
                 Some(a) if a.top_bid > 0 => (tf!("Top bid {amount} by {bidder} · {time} left", amount = amount(a.top_bid, gold), bidder = a.top_bidder, time), color::GOOD),
                 Some(_) => (tf!("Auction from {amount} · no bids yet · {time} left", amount = amount(l.price, gold), time), color::TEXT_MUTED),
                 None => {
-                    let net = l.price - l.price * self.tax_of(gold) / 100;
+                    let net = l.price - (l.price as i64 * self.tax_on(l.id) as i64 / 100) as i32;
                     let (price, net) = (fame(l.price), fame(net));
                     let mut line = if gold { tf!("{price} gold · you get {net} · {time} left", price, net, time) } else { tf!("{price} fame · you get {net} · {time} left", price, net, time) };
                     let offers = self.offers_in.iter().filter(|o| o.listing == l.id).count();
@@ -2332,6 +2336,7 @@ mod tests {
             offers_to_me: None,
             shiny: None,
             shiny_box: None,
+            my_taxes: None,
         })
     }
 
@@ -2382,6 +2387,39 @@ mod tests {
         assert!(!m.sell_gold && m.gold.is_empty());
         m.click((5.0, 5.0), &data);
         assert!(!m.sell_gold);
+    }
+
+    #[test]
+    fn a_hard_mode_characters_listing_keeps_its_own_tax() {
+        let mut m = Market { open: true, ..Default::default() };
+        let Event::Listings(mut a) = answer(vec![listing(1, 50, 1, 9, "Me"), listing(2, 10, 3, 5, "Me")], 2, false) else { unreachable!() };
+        a.my_taxes = Some(List16(vec![bsk_proto::MarketTax { id: 1, tax: 50 }]));
+        m.event(Event::Listings(a));
+        assert_eq!((m.tax_on(1), m.tax_on(2)), (50, 5));
+    }
+
+    #[test]
+    fn a_hard_mode_character_sells_only_what_it_sealed_out_of_the_vault() {
+        let gear = |slot| bsk_proto::VaultGear { chest: 0, slot, item: 9, offensive: 0, defensive: 0, misc: 0 };
+        let seal = |slot| bsk_proto::VaultSeal { chest: 0, slot, class: 0, level: 20, fame: 0, alive: true };
+        let contents = || VaultContents {
+            chests: List16(vec![bsk_proto::VaultChest { id: -1, x: -1.0, y: -1.0, gift: false }]),
+            // a plain item, its own, and another living character's
+            items: List16(vec![gear(0), gear(1), gear(2)]),
+            hard: None,
+            seals: Some(List16(vec![seal(1), seal(2)])),
+            own: Some(List16(vec![true, false])),
+            shiny: None,
+        };
+        let slots = |m: &Market| m.vault.iter().map(|v| v.1).collect::<Vec<_>>();
+        let mut m = Market { hard: true, ..Default::default() };
+        m.vault_contents(contents());
+        assert_eq!(slots(&m), [1]);
+        let mut m = Market::default();
+        let mut c = contents();
+        c.own = Some(List16(vec![false, false]));
+        m.vault_contents(c);
+        assert_eq!(slots(&m), [0]);
     }
 
     #[test]

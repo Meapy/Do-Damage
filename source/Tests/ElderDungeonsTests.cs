@@ -7,6 +7,7 @@ using System.Runtime.CompilerServices;
 using Shared.resources;
 using WorldServer.core;
 using WorldServer.logic;
+using WorldServer.logic.behaviors;
 using WorldServer.logic.loot;
 using Xunit;
 using Xunit.Abstractions;
@@ -61,6 +62,11 @@ namespace Tests
             { "Elder Arena Grave Caretaker", "Potion of Max Wisdom" },
             { "Elder Ghost of Skuld", "Potion of Max Vitality" },
             { "Elder ic Esben the Unwilling", "Potion of Max Mana" },
+            { "Elder Dr Terrible", "Potion of Max Wisdom" },
+            { "Elder Horrific Creation", "Potion of Max Wisdom" },
+            { "Elder Kaldrun, the Rime Warden", "Potion of Max Life" },
+            { "Elder Ysolde, the Aurora Oracle", "Potion of Max Life" },
+            { "Elder Hrimgar, the Frost Reaver", "Potion of Max Life" },
         };
 
         public static readonly TheoryData<string, string, double> DungeonKeys = new TheoryData<string, string, double>
@@ -89,6 +95,9 @@ namespace Tests
             { "Elder Arena Grave Caretaker", "Elder Cemetery Key", 0.01 },
             { "Elder Ghost of Skuld", "Elder Cemetery Key", 0.02 },
             { "Elder ic Esben the Unwilling", "Elder Ice Cave Key", 0.01 },
+            { "Elder Dr Terrible", "Elder Lab Key", 0.01 },
+            { "Elder Horrific Creation", "Elder Lab Key", 0.01 },
+            { "Elder Kaldrun, the Rime Warden", "Elder Ice Tomb Key", 0.01 },
         };
 
         // A rare drop: there, but not most kills (Doomed Realms gave some bosses one nearly every kill)
@@ -316,7 +325,7 @@ namespace Tests
 
             // the Elder controller raises the Elder Colossus or opens the Elder hideout, and leaves
             // the Elder Void's mark, which the Vial of Pure Darkness turns into the Elder Void's
-            // portal (Player.UseItem.cs, ChangeObjectTarget)
+            // portal (Player.UseItem.Items.cs, ChangeObjectTarget)
             var spawns = All(a.States[data.IdToObjectType["Elder LH Monster Spawner"]]).SelectMany(s => s.Behaviors)
                 .Where(b => b.GetType().Name == "Spawn").Select(b => data.ObjectTypeToId[Field<ushort>(b, "_children")]).ToList();
             Assert.Equal(new[] { "Elder LH Cult Portal", "Elder LH Marble Colossus", "Elder LH Vial Effect" }, spawns.OrderBy(s => s));
@@ -380,6 +389,106 @@ namespace Tests
             Assert.Contains(a.Loot["Empowered Elder ic Esben the Unwilling"], d => d.Item == "Scroll of the Unwilling" && d.Probabilty >= 0.015);
         }
 
+        // The Elder Ice Tomb: the way in (from the last of the regular Court to fall, so once a run),
+        // each of the three's own phase and the Long Night, which the regular Court never enters, and
+        // what each leaves when raised: an item for a class of its own.
+        [Fact]
+        public void TheElderIceTombHasItsOwnCourt()
+        {
+            var a = Data.Value;
+            var data = a.Data;
+            var portal = data.IdToObjectType["Elder Ice Tomb Portal"];
+            Assert.Equal("Elder Ice Tomb", data.Portals[portal].DungeonName);
+            Assert.Contains(data.AllWorlds, w => w.IdName == "Elder Ice Tomb");
+            Assert.Contains(data.Items.Values.Single(i => i.ObjectId == "Elder Ice Tomb Key").ActivateEffects, e => e.Id == "Elder Ice Tomb Portal");
+
+            static IEnumerable<string> Targets(State s) => s.Transitions.SelectMany(t => t.TargetState).Select(t => t.Name);
+            var court = new[]
+            {
+                ("Kaldrun, the Rime Warden", "Siege", "Star of the Rime Warden", 25, "Avalanche"),
+                ("Ysolde, the Aurora Oracle", "Dawn", "Quill of the Stolen Dawn", 138, "StolenLight"),
+                ("Hrimgar, the Frost Reaver", "Great Hunt", "Lute of the Great Hunt", 28, "GreatHunt"),
+            };
+            var three = court.Select(c => data.IdToObjectType[c.Item1]).OrderBy(t => t).ToArray();
+            foreach (var (boss, phase, item, slot, power) in court)
+            {
+                var regular = All(a.States[data.IdToObjectType[boss]]).ToList();
+                var elder = All(a.States[data.IdToObjectType["Elder " + boss]]).ToList();
+                var way = regular.SelectMany(s => s.Behaviors).Single(b => b.GetType().Name == "DropPortalOnDeath" && Field<ushort>(b, "_target") == portal);
+                Assert.Equal(0.5f, Field<float>(way, "_probability"));
+                Assert.Equal(three, Field<ushort[]>(way, "_lastOf").OrderBy(t => t));
+                Assert.DoesNotContain(elder.SelectMany(s => s.Behaviors), b => b.GetType().Name == "DropPortalOnDeath"
+                    && Field<ushort>(b, "_target") == portal && Field<float>(b, "_probability") > 0);
+
+                Assert.DoesNotContain(phase, regular.SelectMany(Targets));
+                Assert.Contains(phase, elder.SelectMany(Targets));
+                // every state it can be sent to is one of its own
+                var names = elder.Select(s => s.Name).ToHashSet();
+                Assert.All(elder.SelectMany(Targets), t => Assert.Contains(t, names));
+
+                var it = data.Items.Values.Single(i => i.ObjectId == item);
+                Assert.Equal((slot, power, 6), (it.SlotType, it.RelicPower, it.BagType));
+                Assert.Contains(a.Loot["Empowered Elder " + boss], d => d.Item == item && d.Probabilty >= 0.015);
+                Assert.DoesNotContain(a.Loot["Elder " + boss], d => d.Item == item);
+                Assert.Contains("Elder " + boss, WorldServer.core.resurrection.EmpoweredSignatures.Bosses);
+            }
+        }
+
+        // Its keepers make a last stand the regular ones don't, and its braziers light the floor.
+        [Fact]
+        public void TheElderIceTombsKeepersAndBraziers()
+        {
+            var a = Data.Value;
+            var data = a.Data;
+            foreach (var (keeper, stand) in new[] { ("Rime Colossus", "Landslide"), ("Aurora Matron", "Last Light"), ("Frostfang Alpha", "Last Howl") })
+            {
+                Assert.DoesNotContain(All(a.States[data.IdToObjectType[keeper]]), s => s.Name == stand);
+                var elder = All(a.States[data.IdToObjectType["Elder " + keeper]]).ToList();
+                Assert.Contains(elder, s => s.Name == stand);
+                Assert.Contains(elder.SelectMany(s => s.Transitions).SelectMany(t => t.TargetState), t => t.Name == stand);
+            }
+            // a shade with nobody left to mourn goes without a shot
+            foreach (var boss in new[] { "Kaldrun", "Ysolde", "Hrimgar" })
+            {
+                var wake = a.States[data.IdToObjectType[$"Elder {boss}'s Shade"]].States[0];
+                Assert.Equal("Wake", wake.Name);
+                Assert.Equal(new[] { "Gone", "Rise" }, wake.Transitions.SelectMany(t => t.TargetState).Select(t => t.Name));
+                Assert.DoesNotContain(wake.Behaviors, b => b is Shoot);
+            }
+            var map = data.GetWorldData(data.GetWorld("Elder Ice Tomb").MapJM[0]);
+            Assert.NotNull(map);
+            foreach (var floor in new[] { "Elder Ice Tomb Floor", "Elder Glacier Floor", "Elder Tomb Mosaic", "Elder Bone Floor" })
+                for (var n = 1; n <= 3; n++)
+                    Assert.False(data.Tiles[data.IdToTileType[$"{floor} Lit {n}"]].NoWalk);
+        }
+
+        // The raised Court fires shots drawn for it, not the living one's; and what an Elder dungeon's
+        // floors are drawn as (tools/elder/drawn/floors.py, tools/ice_tomb/elder_tiles.py) is a picture
+        // laid over many squares, which a floor dropped from those lists quietly loses.
+        [Fact]
+        public void TheRaisedCourtsShotsAndTheElderFloorsPictures()
+        {
+            var data = Data.Value.Data;
+            foreach (var boss in new[] { "Kaldrun, the Rime Warden", "Ysolde, the Aurora Oracle", "Hrimgar, the Frost Reaver" })
+            {
+                var living = data.ObjectDescs[data.IdToObjectType["Elder " + boss]].Projectiles.Values.Select(p => p.ObjectId).ToHashSet();
+                var raised = data.ObjectDescs[data.IdToObjectType["Empowered Elder " + boss]].Projectiles.Values.Select(p => p.ObjectId).ToList();
+                Assert.DoesNotContain(raised, living.Contains);
+                Assert.Contains(raised, id => id.StartsWith("Raised "));
+                Assert.All(raised, id => Assert.True(data.IdToObjectType.ContainsKey(id), id));
+            }
+            foreach (var (file, floors) in new[]
+                     {
+                         ("ElderGrounds.xml", new[] { "Lab Floor", "Lab Broken Floor", "Lab Grate Floor", "Lab Floor Power", "Lab Floor Lit 1" }),
+                         ("ElderIceTombGrounds.xml", new[] { "Ice Tomb Floor", "Glacier Floor", "Tomb Mosaic", "Bone Floor", "Lake Ice", "Court Marble", "Ice Tomb Floor Lit 1" }),
+                     })
+            {
+                var grounds = System.Xml.Linq.XElement.Load(Path.Combine(AppContext.BaseDirectory, "resources", "xml", "custom", file)).Elements("Ground")
+                    .ToDictionary(g => (string)g.Attribute("id"));
+                Assert.All(floors, f => Assert.NotNull(grounds["Elder " + f].Element("Mosaic")));
+            }
+        }
+
         // The Snow Bat's sonar spinners fly out and vanish (they stood still for 5 s, a carpet of
         // them round every bat)
         [Fact]
@@ -405,6 +514,54 @@ namespace Tests
                     return (T)Convert.ChangeType(f.GetValue(o), typeof(T));
             }
             throw new MissingFieldException(o.GetType().Name, name);
+        }
+
+        // The Elder Mad Lab: the way in, every one of the lab's monsters and hidden helpers in its Elder
+        // copy with a behaviour, and the Tesla Coils no tougher (some ninety of them hold a door shut).
+        [Fact]
+        public void TheElderMadLabIsWhole()
+        {
+            var a = Data.Value;
+            var data = a.Data;
+            Assert.Equal("Elder Mad Lab", data.Portals.Values.Single(p => p.IdName == "Elder Mad Lab Portal").DungeonName);
+            Assert.Contains(data.AllWorlds, w => w.IdName == "Elder Mad Lab");
+            Assert.Contains(data.Items.Values.Single(i => i.ObjectId == "Elder Lab Key").ActivateEffects, e => e.Id == "Elder Mad Lab Portal");
+            foreach (var (id, chance) in new[] { ("Dr Terrible", 0.5f), ("Elder Dr Terrible", 0f) })
+            {
+                var drop = All(a.States[data.IdToObjectType[id]]).SelectMany(s => s.Behaviors)
+                    .Single(b => b.GetType().Name == "DropPortalOnDeath" && Field<ushort>(b, "_target") == data.IdToObjectType["Elder Mad Lab Portal"]);
+                Assert.Equal(chance, Field<float>(drop, "_probability"));
+            }
+            foreach (var id in new[] { "Dr Terrible", "Horrific Creation", "Tesla Coil", "Hexxer", "DeHexxer", "Red Gas Spawner UL", "Red Gas Spawner UR",
+                "Red Gas Spawner LL", "Red Gas Spawner LR", "Monster Cage", "Dr Terrible Bubble", "Green Potion", "Turret Attack", "Mini Bot",
+                "Dr Terrible Mini Bot", "Rampage Cyborg", "Dr Terrible Rampage Cyborg", "Escaped Experiment", "Dr Terrible Escaped Experiment",
+                "Enforcer Bot 3000", "Crusher Abomination" })
+            {
+                Assert.True(data.IdToObjectType.TryGetValue("Elder " + id, out var elder), $"{id} has no Elder version");
+                Assert.True(a.Defined.Contains(elder), $"Elder {id} has no behaviour");
+            }
+            // the Meltdown is the Elder Dr Terrible's alone, and floods with grounds the game has
+            Assert.Contains(All(a.States[data.IdToObjectType["Elder Dr Terrible"]]), s => s.Name == "meltdown" && s.Behaviors.Any(b => b.GetType().Name == "GasFlood"));
+            Assert.DoesNotContain(All(a.States[data.IdToObjectType["Dr Terrible"]]), s => s.Name == "meltdown");
+            Assert.True(data.Tiles[data.IdToTileType["Lab Gas Flood"]].Damaging);
+            Assert.False(data.Tiles[data.IdToTileType["Lab Gas Warning"]].Damaging);
+            Assert.Contains("Elder Mad Lab", Shared.FameStats.ElderConquerorDungeons);
+            // both can be raised, for an item of their own the Elder bosses don't drop
+            foreach (var (boss, item, slot, power) in new[] { ("Elder Dr Terrible", "The Terrible Coil", 32, "LiveWire"),
+                ("Elder Horrific Creation", "Hands of the Horrific Creation", 200, "Overcharged") })
+            {
+                var it = data.Items.Values.Single(i => i.ObjectId == item);
+                Assert.Equal((slot, power, 6), (it.SlotType, it.RelicPower, it.BagType));
+                Assert.Contains(a.Loot["Empowered " + boss], d => d.Item == item && d.Probabilty >= 0.015);
+                Assert.DoesNotContain(a.Loot[boss], d => d.Item == item);
+                Assert.Contains(boss, WorldServer.core.resurrection.EmpoweredSignatures.Bosses);
+            }
+            var coil = data.Items.Values.Single(i => i.ObjectId == "The Terrible Coil").ActivateEffects.Single();
+            Assert.Equal("Terrible Coil Turret", coil.ObjectId);
+            Assert.True(data.IdToObjectType.ContainsKey(coil.ObjectId));
+            Assert.Equal("Elder Mad Lab", Shared.FameStats.TrackedDungeons[56]);
+            Assert.Equal(data.ObjectDescs[data.IdToObjectType["Tesla Coil"]].MaxHP, data.ObjectDescs[data.IdToObjectType["Elder Tesla Coil"]].MaxHP);
+            Assert.Equal(2 * data.ObjectDescs[data.IdToObjectType["Dr Terrible"]].MaxHP, data.ObjectDescs[data.IdToObjectType["Elder Dr Terrible"]].MaxHP);
         }
 
         // The Elder Lost Halls is laid out anew each visit, as the regular one: every layout builds
@@ -701,6 +858,22 @@ namespace Tests
             Assert.Same(elder, a.States[a.Data.IdToObjectType["Empowered Elder " + boss]]);
         }
 
+        // Skuld hops about unseen (AltTexture 11): whatever comes after a hop and shoots has to show him
+        // again. The volley that ends each round of hops didn't, and he fought eight seconds of it invisible.
+        [Theory]
+        [InlineData("Ghost of Skuld")]
+        [InlineData("Elder Ghost of Skuld")]
+        public void SkuldIsSeenWheneverHeShoots(string boss)
+        {
+            var a = Data.Value;
+            int? Look(State s) => s.Behaviors.OfType<SetAltTexture>().Select(b => (int?)Field<int>(b, "_indexMin")).FirstOrDefault();
+            var states = All(a.States[a.Data.IdToObjectType[boss]]).Where(s => s.Name != null).ToDictionary(s => s.Name);
+            var after = states.Values.Where(s => Look(s) == 11)
+                .SelectMany(s => s.Transitions.SelectMany(t => t.TargetState)).Select(t => t.Name).Distinct().ToList();
+            Assert.Contains("gotem", after);
+            Assert.All(after.Where(n => states[n].Behaviors.Any(b => b is Shoot or RingAttack)), n => Assert.Equal(1, Look(states[n])));
+        }
+
         // Not a check: every Elder monster's drops, for reading over (dotnet test --filter
         // ListElderLoot --logger "console;verbosity=detailed").
         [Fact]
@@ -760,7 +933,7 @@ namespace Tests
             public Audit()
             {
                 var resources = Path.Combine(AppContext.BaseDirectory, "resources");
-                var res = new Resources(resources, true, false);
+                var res = new Resources(resources, true);
                 var server = (GameServer)RuntimeHelpers.GetUninitializedObject(typeof(GameServer));
                 typeof(GameServer).GetProperty(nameof(GameServer.Resources)).SetValue(server, res);
                 var db = new BehaviorDb(server);

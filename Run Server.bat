@@ -1,6 +1,6 @@
 @ECHO OFF
 REM The live game runs on the VPS (dodmg.com) since 2026-10-16; deploy it with deploy\deploy.py
-REM (SETUP-LOCAL.md, Running on a VPS). This script runs a separate copy on this PC, on this PC's
+REM (docs/deploying.md, Two machines). This script runs a separate copy on this PC, on this PC's
 REM own (old) data, so it asks first.
 ECHO The live game runs on the VPS (dodmg.com): update it with "python deploy\deploy.py".
 ECHO This starts a separate copy on this PC, with this PC's old data.

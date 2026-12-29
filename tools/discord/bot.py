@@ -1,6 +1,5 @@
 """The Do Damage Discord bot. On the VPS it runs as bsk-discord (deploy/systemd/bsk-discord.service),
-with its settings in /opt/bsk/discord/discord.env (from deploy/discord.local.env; see SETUP-LOCAL.md,
-"Discord"). It needs discord.py (requirements.txt).
+with its settings in /opt/bsk/discord/discord.env (from deploy/discord.local.env; see docs/discord.md). It needs discord.py (requirements.txt).
 
     python tools/discord/bot.py --env deploy/discord.local.env       # run it
     python tools/discord/bot.py --dry-run                            # print what it would post, no Discord
@@ -29,6 +28,9 @@ What it does:
   hardmode.deaths); on its first start it only notes the newest. The channel is
   DISCORD_HARDMODE_CHANNEL, or else the server's channel named hall-of-iron (setup_server.py
   makes it).
+- A private staff channel: notices from the server for the people running it (discord/staffNotices),
+  only when DISCORD_STAFF_CHANNEL names one, and never in a channel @everyone can see. A server
+  without the notices (source/Directory.Build.targets) has none to post.
 - Slash commands: /status, /online, /wiki <term>, /play, and /updates (the Updates role on or off).
 - Linked game accounts: /link <code> (the code from the game's main menu, Link Discord), then
   /account, /resetpassword (a new password, shown to that member only) and /unlink. All answered
@@ -55,6 +57,7 @@ Settings (KEY=value lines in the --env file, or the environment):
                              if there is one
     DISCORD_HARDMODE_CHANNEL #hall-of-iron's id (Hard Mode deaths); empty: the channel named
                              hall-of-iron, if there is one
+    DISCORD_STAFF_CHANNEL    a private channel's id (notices for staff); empty: none
     DISCORD_UPDATES_ROLE     the Updates role's id (pinged on releases, and /updates); empty: none
     DISCORD_VERIFIED_ROLE    the Verified role's id (members with a linked game account); empty: none,
                              and nicknames are left alone
@@ -101,6 +104,7 @@ def settings(path):
         "status": num("DISCORD_STATUS_CHANNEL"),
         "market": num("DISCORD_MARKET_CHANNEL"),
         "hardmode": num("DISCORD_HARDMODE_CHANNEL"),
+        "staff": num("DISCORD_STAFF_CHANNEL"),
         "role": num("DISCORD_UPDATES_ROLE"),
         "verified": num("DISCORD_VERIFIED_ROLE"),
         "gilded": num("DISCORD_GILDED_ROLE"),
@@ -637,6 +641,37 @@ def run(cfg):
                 print("hall of iron: %r" % e, flush=True)
             await asyncio.sleep(HARDMODE_CHECK)
 
+    async def staff_loop():
+        """The server's notices into the private staff channel, each once (state: staff_after). A
+        channel @everyone can see gets nothing, and they wait."""
+        channel = None
+        while True:
+            try:
+                channel = channel or client.get_channel(cfg["staff"]) or await client.fetch_channel(cfg["staff"])
+                if channel.permissions_for(channel.guild.default_role).view_channel:
+                    print("staff notices: that channel isn't private, so nothing is posted there", flush=True)
+                    channel = None
+                    await asyncio.sleep(600)
+                    continue
+                after = state.data.get("staff_after")
+                answer, error = await asyncio.to_thread(accounts, "staffNotices", 0, after=-1 if after is None else after)
+                if error:
+                    if error != "unreachable":
+                        print("staff notices: %s" % error, flush=True)
+                else:
+                    notices, last = dodmg.staff_notices(answer)
+                    for n in notices if after is not None else []:
+                        await channel.send(embed=discord.Embed.from_dict(dodmg.staff_notice_message(n)["embeds"][0]),
+                                           allowed_mentions=discord.AllowedMentions.none())
+                        state.data["staff_after"] = int(n.get("id") or last)
+                        state.save()
+                    if last != state.data.get("staff_after"):
+                        state.data["staff_after"] = last
+                        state.save()
+            except Exception as e:
+                print("staff notices: %r" % e, flush=True)
+            await asyncio.sleep(HARDMODE_CHECK)
+
     started = {"done": False}
 
     @client.event
@@ -658,6 +693,8 @@ def run(cfg):
             asyncio.create_task(gilded_loop())
         if (cfg["hardmode"] or cfg["guild"]) and cfg["link_secret"]:
             asyncio.create_task(hardmode_loop())
+        if cfg["staff"] and cfg["link_secret"]:
+            asyncio.create_task(staff_loop())
 
     client.run(cfg["token"], log_handler=None)
 

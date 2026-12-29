@@ -17,17 +17,15 @@ Every figure is its own drawing, not a recolour:
                          fists burning
   Jade Wanderer          a wide straw hat shading the eyes, a jade-green robe, a string of jade
                          beads, a gourd at the hip
-  Celestial Grandmaster  (16 by 16) a small old master: a bald dome, long white brows over eyes
-                         glowing sky blue, a white beard to the belt, wide sleeves, a robe of
-                         twilight violet scattered with gold stars, a sky sash
-  Thousand-Palm Avatar   (16 by 16) a Monk become more, broad and bare-chested: burnished bronze
-                         skin, a gold diadem round the topknot, a third eye open on the brow, a
-                         second pair of arms raised with palms burning gold, a golden collar, a
-                         crimson shawl, gold armlets, a saffron sash over crimson trousers
+  Celestial Grandmaster  (16 by 16) a small bald old master who sits cross-legged on a cloud that
+                         carries him, his white beard down to his lap, a violet robe
+  Thousand-Palm Avatar   (16 by 16) a Monk become more, bronze-skinned and bare-chested: four arms
+                         of gold light besides the two, a third eye open on the brow, a gold diadem and
+                         collar, a crimson shawl and trousers
 
 The Monk and its skins are drawn in the classes' own layout (players.png, as the King's are in
 tools/draw_king.py): five-wide faces with black eyes, the classes' skin colour, two tones a
-material; the 16 by 16 at the Eclipse King's proportions, a head half the figure's width.
+material.
 
 The skins' effects (the Rust client's auras.rs, by their `<SkinLook>`): the Lotus's petals
 drifting and a lotus under its feet, the Stormfist's sparks jumping between its hands, the Ember
@@ -35,8 +33,8 @@ Fist's flames at its fists and rising embers, the Wanderer's mist and falling ba
 Grandmaster's bead halo turning, its eyes' glow and golden lotuses in its steps, the Avatar's
 wheel of golden palms turning behind it, its third eye's light and the chi rising off its hands.
 
-The 8 by 8 figures are painted as the Druid's are (tools/draw_druid.py `paint`), the 16 by 16 as
-the Realm Pass's skins are (tools/draw_pass_skins.py `block`). Dyes: a figure's `mask` says which
+The 8 by 8 figures are painted as the Druid's are (tools/draw_druid.py `paint`), the 16 by 16
+are in tools/great_skins (sky.py, wild.py). Dyes: a figure's `mask` says which
 letters (8 by 8) or materials (16 by 16) are cloth: red the main dye, green the accent.
 
 The fountains' icons: a ring of prayer beads round an open palm of water, the water in the colour
@@ -46,10 +44,9 @@ and gold (T6-T8), more ornament with each tier.
 Outputs (generated, don't edit):
 - the Monk's block (index 30) in the client's doomed/images/players.png and playersMask.png;
 - MonkSkins8x8.png, MonkSkins16x16.png and their masks, and MonkFountains16x16.png, in the
-  client's custom/images, registered for the Rust client by tools/gen_rs_manifest.py
+  client's custom/images, listed in assets/manifest.json
   ("monkSkins8", "monkSkins16", "monkFountains16x16");
-- MonkSkins.xml in source/Shared/resources/xml/custom and the client's custom/xmls (the Rust
-  client's RS_ONLY_OBJECT_XML);
+- MonkSkins.xml in assets/xml/custom (listed in assets/manifest.json);
 - MonkStrikes8x8.png ("monkStrikes8x8") and MonkStrikes.xml (both places, types 0xE228-0xE237):
   the chi strikes, the projectiles the fists fire.
 Type codes 0xE220 on, fixed here (characters keep their skin by type: never renumber one). Needs
@@ -66,9 +63,12 @@ from PIL import Image
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import draw_druid as druid  # noqa: E402
 import draw_pass_skins as passkins  # noqa: E402
+from great_skins import pose  # noqa: E402
+from great_skins.sky import GRANDMASTER  # noqa: E402
+from great_skins.wild import AVATAR  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-ASSETS = os.path.join(ROOT, "client", "src", "kabam", "rotmg", "assets")
+ASSETS = os.path.join(ROOT, "assets")
 IMAGES = os.path.join(ASSETS, "custom", "images")
 PLAYERS = os.path.join(ASSETS, "doomed", "images", "players.png")
 PLAYERS_MASK = os.path.join(ASSETS, "doomed", "images", "playersMask.png")
@@ -78,8 +78,7 @@ OUT_8_MASK = os.path.join(IMAGES, "MonkSkinsMask8x8.png")
 OUT_16 = os.path.join(IMAGES, "MonkSkins16x16.png")
 OUT_16_MASK = os.path.join(IMAGES, "MonkSkinsMask16x16.png")
 OUT_ICONS = os.path.join(IMAGES, "MonkFountains16x16.png")
-OUT_XML = [os.path.join(ROOT, "source", "Shared", "resources", "xml", "custom", "MonkSkins.xml"),
-           os.path.join(ASSETS, "custom", "xmls", "MonkSkins.xml")]
+OUT_XML = os.path.join(ROOT, "assets", "xml", "custom", "MonkSkins.xml")
 MONK = 0xD252
 FIRST_TYPE = 0xE220
 
@@ -292,278 +291,8 @@ JADE = figure(
 SMALL = [LOTUS, STORM, EMBER, JADE]
 
 
-# --- the Celestial Grandmaster, 16 by 16 ---------------------------------------------------
-# Drawn at the classes' proportions, as the Eclipse King is (tools/draw_king.py): an old master,
-# small and stooped where the other great skins stand tall, a bald dome of a head, long white brows
-# hanging past the eyes, a white beard to the belt, wide sleeves he keeps his hands in, a robe of
-# twilight violet scattered with gold stars over a sky-blue sash, a gold hem. His aura (auras.rs) is the
-# ring of golden beads turning behind his head and his eyes' glow.
-
-GRAND_MATERIALS = {
-    # skin
-    "k": [(255, 230, 180), (255, 201, 122), (206, 150, 86), (140, 96, 52)],
-    # the twilight-violet robe (the main dye)
-    "w": [(184, 128, 236), (128, 72, 192), (84, 42, 136), (46, 22, 80)],
-    # gold: the stars, the hem and the cuffs
-    "g": [(255, 244, 170), (244, 200, 76), (186, 136, 40), (112, 80, 22)],
-    # the sky sash (the accent)
-    "s": [(170, 232, 255), (84, 182, 244), (40, 120, 200), (20, 70, 132)],
-    # white hair, brows and beard
-    "h": [(255, 255, 255), (232, 234, 244), (184, 188, 208), (120, 124, 148)],
-    # sandals
-    "d": [(96, 86, 76), (64, 54, 48), (42, 36, 32), (24, 20, 18)],
-}
-GRAND_GLOWS = {
-    "e": (150, 236, 255),
-    "x": (255, 255, 255),
-    "c": (255, 220, 120),
-    "q": (255, 250, 220),
-}
-GRAND_MASK = {"w": "main", "s": "accent"}
-
-GRANDMASTER = {
-    "right": {
-        "stand": [
-            "................",
-            "......kkkkk.....",
-            ".....kkkkkkk....",
-            ".....kkkkkkkk...",
-            ".....kkkkhhhh...",
-            ".....hkkkkehk...",
-            ".....hkkkkkkk...",
-            "......hhhhhhhh..",
-            ".....wwhhhhhhh..",
-            "....wwwwhhhhhg..",
-            "....wgwwwhhhwg..",
-            "....wwwwwshhww..",
-            "....wwwwwwswww..",
-            "....wwwgwwwsww..",
-            "...wwwwwwwwwww..",
-            "...ggggggggggg..",
-        ],
-        "hold": [(13, 10, "gk")],
-        "raise": [(13, 9, "g"), (13, 8, "kc"), (14, 7, "c")],
-        "strike": [(13, 10, "wwg"), (16, 10, "k"), (17, 9, "c"), (17, 10, "q"), (17, 11, "c"), (18, 10, "qx"),
-                   (19, 9, "c"), (19, 11, "c"), (20, 10, "x")],
-        "steps": [
-            ["...wwwwwwwwwww..", "....dd.....dd..."],
-            ["...wwwwwwwwwww..", "......dddd......"],
-        ],
-    },
-    "down": {
-        "stand": [
-            "................",
-            "......kkkk......",
-            ".....kkkkkk.....",
-            "....kkkkkkkk....",
-            "....hhhkkhhh....",
-            "...hkekkkkekh...",
-            "...h.kkkkkk.h...",
-            ".....hhhhhh.....",
-            "...wwhhhhhhww...",
-            "..wwwhhhhhhwww..",
-            "..gwwwhhhhwwwg..",
-            "..wkwsshhsswkw..",
-            "...wwwwhhwwww...",
-            "...wgwwwwwwgw...",
-            "..wwwwwwwwwwww..",
-            "..gggggggggggg..",
-        ],
-        "hold": [],
-        "raise": [(2, 9, "c"), (13, 9, "c")],
-        "strike": [(6, 11, "kqqk"), (7, 12, "cc"), (6, 13, "c..c"), (7, 14, "xx")],
-        "steps": [
-            ["..wwwwwwwwwwww..", "...dd......dd..."],
-            ["..wwwwwwwwwwww..", "....dd....dd...."],
-        ],
-    },
-    "up": {
-        "stand": [
-            "................",
-            "......kkkk......",
-            ".....kkkkkk.....",
-            "....kkkkkkkk....",
-            "....kkkkkkkk....",
-            "...hkkkkkkkkh...",
-            "...hhkkkkkkhh...",
-            ".....hkkkkh.....",
-            "...wwwwwwwwww...",
-            "..wwwwwwwwwwww..",
-            "..gwwwwgwwwwwg..",
-            "..wkwsssssswkw..",
-            "...wwwwwwwwww...",
-            "...wwwwwgwwww...",
-            "..wwwwwwwwwwww..",
-            "..gggggggggggg..",
-        ],
-        "hold": [],
-        "raise": [(2, 9, "c"), (13, 9, "c")],
-        "strike": [(3, 10, "k"), (3, 9, "c"), (12, 10, "k"), (12, 9, "c"), (6, 0, "cqqc")],
-        "steps": [
-            ["..wwwwwwwwwwww..", "...dd......dd..."],
-            ["..wwwwwwwwwwww..", "....dd....dd...."],
-        ],
-    },
-}
-
-
-# --- the Thousand-Palm Avatar, 16 by 16 ----------------------------------------------------
-# A Monk become something more, broad and bare-chested: skin of burnished bronze, a gold diadem
-# round a topknot, a third eye open on the brow, a second pair of arms raised over the head with
-# palms open and burning gold, a golden collar, a crimson shawl over the shoulders, gold armlets,
-# a saffron sash over crimson trousers and a gold hem. Its aura (auras.rs) is the wheel of a thousand palms behind it.
-
-AVATAR_MATERIALS = {
-    # bronze skin
-    "k": [(240, 176, 112), (196, 124, 64), (140, 84, 40), (86, 48, 22)],
-    # the crimson trousers (the main dye)
-    "r": [(250, 110, 96), (204, 52, 48), (140, 28, 34), (84, 14, 22)],
-    # the saffron sash (the accent)
-    "s": [(255, 214, 120), (244, 156, 40), (184, 100, 20), (112, 58, 12)],
-    # gold: the diadem, the collar, the armlets and the hem
-    "g": [(255, 248, 180), (246, 206, 80), (190, 140, 40), (116, 80, 20)],
-    # the topknot, the eyes and the sandals
-    "d": [(90, 66, 56), (54, 38, 32), (36, 24, 20), (20, 12, 10)],
-}
-AVATAR_GLOWS = {
-    "t": (130, 244, 255),
-    "x": (255, 255, 255),
-    "c": (255, 222, 110),
-    "q": (255, 250, 220),
-}
-AVATAR_MASK = {"r": "main", "s": "accent"}
-
-AVATAR = {
-    "right": {
-        "stand": [
-            "..c....dd...c...",
-            ".ckc..gggg.ckc..",
-            "..k..kkkkkk.k...",
-            "..k..kkkkkkkk...",
-            "..k..kkkkktkk...",
-            "..kk.kkkkkkdk...",
-            "...k.kkkkkkkk...",
-            "...kk.kkkkkk....",
-            "....kggggggk....",
-            "....rrrrrgkkk...",
-            "....rrrrrkkkk...",
-            "....grrrrkkkk...",
-            "....sssssssss...",
-            "....rrrrsrrrrr..",
-            "...rrrrrrsrrrr..",
-            "...gggggggggggg.",
-        ],
-        "hold": [(11, 10, "gk"), (12, 11, "k")],
-        "raise": [(11, 9, "gk"), (12, 8, "c")],
-        "strike": [(11, 10, "kkkk"), (15, 10, "k"), (16, 9, "c"), (16, 10, "q"), (16, 11, "c"), (17, 10, "qx"),
-                   (18, 9, "c"), (18, 11, "c"), (19, 10, "x")],
-        "steps": [
-            ["...rrrrrrsrrrr..", "...dd......dd..."],
-            ["...rrrrrrsrrrr..", ".....dddd......."],
-        ],
-    },
-    "down": {
-        "stand": [
-            "..c....dd....c..",
-            ".ckc..gggg..ckc.",
-            "..k..kkkkkk..k..",
-            "..k.kkkkkkkk.k..",
-            "..k.kkkttkkk.k..",
-            "..kk.dkkkkd.kk..",
-            "...k.kkkkkk.k...",
-            "...kk.kkkk.kk...",
-            "....gggggggg....",
-            "..rrrrgkkgrrrr..",
-            "..grrrkkkkrrrg..",
-            "..k.rrkkkkrr.k..",
-            "..k.ssssssss.k..",
-            "...rrrrssrrrr...",
-            "..rrrrrrrrrrrr..",
-            "..gggggggggggg..",
-        ],
-        "hold": [],
-        "raise": [(2, 10, "c"), (13, 10, "c")],
-        "strike": [(6, 11, "kqqk"), (7, 12, "cc"), (6, 13, "c..c"), (7, 14, "xx")],
-        "steps": [
-            ["..rrrrr..rrrrr..", "...dd......dd..."],
-            ["..rrrrr..rrrrr..", "....dd....dd...."],
-        ],
-    },
-    "up": {
-        "stand": [
-            "..c....dd....c..",
-            ".ckc..dddd..ckc.",
-            "..k..kkkkkk..k..",
-            "..k.kkkkkkkk.k..",
-            "..k.kkkkkkkk.k..",
-            "..kk.gkkkkg.kk..",
-            "...k.kkkkkk.k...",
-            "...kk.kkkk.kk...",
-            "....gggggggg....",
-            "..rrrrrrrrrrrr..",
-            "..grrrrrrrrrrg..",
-            "..k.rrrrrrrr.k..",
-            "..k.ssssssss.k..",
-            "...rrrrrrrrrr...",
-            "..rrrrrrrrrrrr..",
-            "..gggggggggggg..",
-        ],
-        "hold": [],
-        "raise": [(2, 10, "c"), (13, 10, "c")],
-        "strike": [(2, 12, "k"), (13, 12, "k"), (6, 0, "cqqc")],
-        "steps": [
-            ["..rrrrr..rrrrr..", "...dd......dd..."],
-            ["..rrrrr..rrrrr..", "....dd....dd...."],
-        ],
-    },
-}
-
-for _look in (GRANDMASTER, AVATAR):
-    for _way, _d in _look.items():
-        assert len(_d["stand"]) == 16 and all(len(r) == 16 for r in _d["stand"]), _way
-        assert all(len(r) == 16 for s in _d["steps"] for r in s), _way
-
-
-def big_block(look, materials, glows, dyes, mask=False):
-    """A 16 by 16 figure's block, drawn by passkins.block; for the mask, its shading turned into
-    the dyes' amounts (`dyes`: material -> "main" or "accent")."""
-    passkins.MATERIALS = materials
-    passkins.GLOWS = glows
-    if not mask:
-        return passkins.block(look)
-    shade = passkins.shade
-
-    def mask_shade(g):
-        img = shade(g)
-        out = Image.new("RGBA", img.size, (0, 0, 0, 0))
-        for y in range(len(g)):
-            for x in range(len(g[0])):
-                ch = g[y][x]
-                which = dyes.get(ch.lower()) if ch != "." and ch not in glows else None
-                if not which:
-                    continue
-                idx = materials[ch.lower()].index(img.getpixel((x, y))[:3])
-                out.putpixel((x, y), druid.mask_color(which, idx) + (255,))
-        return out
-    passkins.shade = mask_shade
-    try:
-        return passkins.block(look)
-    finally:
-        passkins.shade = shade
-
-
-# the 16 by 16 figures, a row each on the sheet in this order
-BIG = [
-    (GRANDMASTER, GRAND_MATERIALS, GRAND_GLOWS, GRAND_MASK),
-    (AVATAR, AVATAR_MATERIALS, AVATAR_GLOWS, AVATAR_MASK),
-]
-
-
-def big_sheet(mask=False):
-    out = Image.new("RGBA", (passkins.CELL * 7, passkins.CELL * 3 * len(BIG)), (0, 0, 0, 0))
-    for i, (look, materials, glows, dyes) in enumerate(BIG):
-        out.paste(big_block(look, materials, glows, dyes, mask), (0, i * passkins.CELL * 3))
-    return out
+# the 16 by 16 figures (tools/great_skins/), a row each on the sheet in this order
+BIG = [GRANDMASTER, AVATAR]
 
 
 # --- the fountains' icons ------------------------------------------------------------------------
@@ -693,8 +422,7 @@ STRIKE_COLORS = [
 ]
 STRIKE_FIRST_TYPE = 0xE228
 OUT_STRIKES = os.path.join(IMAGES, "MonkStrikes8x8.png")
-OUT_STRIKES_XML = [os.path.join(ROOT, "source", "Shared", "resources", "xml", "custom", "MonkStrikes.xml"),
-                   os.path.join(ASSETS, "custom", "xmls", "MonkStrikes.xml")]
+OUT_STRIKES_XML = os.path.join(ROOT, "assets", "xml", "custom", "MonkStrikes.xml")
 
 
 def strike_id(tier):
@@ -757,7 +485,7 @@ def main():
         small_mask.paste(druid.paint(skin, mask=True), (0, i * 24))
     small.save(OUT_8)
     small_mask.save(OUT_8_MASK)
-    big, big_mask = big_sheet(), big_sheet(mask=True)
+    big, big_mask = pose.sheet(BIG), pose.sheet(BIG, druid.mask_color)
     big.save(OUT_16)
     big_mask.save(OUT_16_MASK)
     icons = Image.new("RGBA", (ICON * 9, ICON), (0, 0, 0, 0))
@@ -782,17 +510,17 @@ def main():
     ET.indent(root, "\t")
     text = ("<!-- The Monk's skins sold at the Armoire: generated by tools/draw_monk.py, don't edit -->\n"
             + ET.tostring(root, encoding="unicode") + "\n")
-    for path in OUT_XML:
-        with open(path, "w", encoding="utf-8", newline="\n") as f:
-            f.write(text)
+    path = OUT_XML
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
+        f.write(text)
     strikes = Image.new("RGBA", (8 * len(STRIKE_COLORS), 8), (0, 0, 0, 0))
     for t in range(len(STRIKE_COLORS)):
         strikes.paste(strike(t), (t * 8, 0))
     strikes.save(OUT_STRIKES)
     text = strikes_xml()
-    for path in OUT_STRIKES_XML:
-        with open(path, "w", encoding="utf-8", newline="\n") as f:
-            f.write(text)
+    path = OUT_STRIKES_XML
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
+        f.write(text)
     print(f"Monk, {len(SKINS)} skins, 9 fountains and {len(STRIKE_COLORS)} chi strikes")
     if "--preview" in sys.argv:
         path = sys.argv[sys.argv.index("--preview") + 1]

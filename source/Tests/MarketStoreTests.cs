@@ -26,7 +26,7 @@ namespace Tests
 
         public MarketRedis()
         {
-            var port = FreePort();
+            var port = 0;
             var exe = "redis-server";
             for (var dir = AppContext.BaseDirectory; dir != null; dir = Path.GetDirectoryName(dir))
             {
@@ -37,6 +37,26 @@ namespace Tests
                     break;
                 }
             }
+            for (var i = 0; ; i++)
+            {
+                // none yet, or its port was taken between finding it free and Redis starting on it
+                if (_process == null || _process.HasExited)
+                {
+                    _process?.Dispose();
+                    port = FreePort();
+                    _process = Start(exe, port);
+                }
+                try
+                {
+                    Conn = ConnectionMultiplexer.Connect($"127.0.0.1:{port},allowAdmin=true,connectTimeout=2000");
+                    break;
+                }
+                catch (RedisConnectionException) when (i < 40) { Thread.Sleep(100); }
+            }
+        }
+
+        private static Process Start(string exe, int port)
+        {
             var info = new ProcessStartInfo(exe, $"--port {port} --save \"\" --appendonly no")
             {
                 UseShellExecute = false,
@@ -44,19 +64,14 @@ namespace Tests
                 CreateNoWindow = true,
                 WorkingDirectory = Path.GetTempPath()
             };
-            try { _process = Process.Start(info); }
-            catch (Exception e) { throw new InvalidOperationException($"The Marketplace tests need a Redis server ({exe}): {e.Message}"); }
-            _process.OutputDataReceived += (_, _) => { };
-            _process.BeginOutputReadLine();
-            for (var i = 0; ; i++)
+            try
             {
-                try
-                {
-                    Conn = ConnectionMultiplexer.Connect($"127.0.0.1:{port},allowAdmin=true,connectTimeout=500");
-                    break;
-                }
-                catch (RedisConnectionException) when (i < 40) { Thread.Sleep(100); }
+                var process = Process.Start(info);
+                process.OutputDataReceived += (_, _) => { };
+                process.BeginOutputReadLine();
+                return process;
             }
+            catch (Exception e) { throw new InvalidOperationException($"The Marketplace tests need a Redis server ({exe}): {e.Message}"); }
         }
 
         private static int FreePort()
@@ -460,6 +475,50 @@ namespace Tests
                 Assert.Empty(_store.All());
                 Assert.Equal(0, _store.ListingCount(1));
             }
+        }
+
+        // A Hard Mode character's listing is taxed at its own rate however it sells, in either
+        // currency, and what doesn't sell says in the box whose it is; a buyer's item is anyone's.
+        [Fact]
+        public void AHardModeListingKeepsItsOwnTaxAndWhatItDoesntSellStaysItsOwn()
+        {
+            var seller = Player(1, 0);
+            var buyer = Player(2, 1000);
+            _db.HashSet("account.2", "credits", 1000);
+            DbMarketData Hard(CurrencyType currency, bool auction = false)
+            {
+                var l = MarketStore.NewListing(_store.NextId(), 1, "Seller1", Sword, null, 201, Now, Now + 3600, currency);
+                l.HardChar = 7;
+                l.Tax = 50;
+                l.Auction = auction;
+                Assert.Equal(MarketStore.Result.Ok, _store.ListFromInventory(seller, Inv(), new ItemData[28], l, 10, Now));
+                return l;
+            }
+
+            // bought, for fame and for gold
+            Assert.Equal(101, _store.Buy(buyer, "Buyer", Hard(CurrencyType.Fame).Id, Sword, 201, 5, 10, null, null, Now).Net);
+            Assert.Equal(101, _store.Buy(buyer, "Buyer", Hard(CurrencyType.Gold).Id, Sword, 201, 5, 10, null, null, Now).Net);
+            Assert.Equal((100L, 100L), _store.TaxRemoved());
+            Assert.All(_store.TakeNews(1), n => Assert.Equal(50, n.Tax));
+            Assert.All(_store.Box(2), b => Assert.Equal(0, b.Item.HardChar));
+
+            // an offer taken, and an auction won
+            var l = Hard(CurrencyType.Fame);
+            Assert.Equal(MarketStore.Result.Ok, _store.Offer(2, "Buyer", l.Id, 100, 10, 5, 300, Now).Result);
+            Assert.Equal(50, _store.Accept(1, _store.Offers().Single().Id, 100, 5, 10, Now).Net);
+            var auction = Hard(CurrencyType.Fame, auction: true);
+            Assert.Equal(MarketStore.Result.Ok, _store.Offer(2, "Buyer", auction.Id, 300, 10, 5, 300, Now).Result);
+            Assert.Equal(2, _store.Expire(auction.Id, Now + 3600).WinnerId);
+            Assert.Equal(101 + 50 + 150, Fame(1));
+
+            // unsold and taken back
+            Assert.Equal(MarketStore.Result.Ok, _store.Expire(Hard(CurrencyType.Fame).Id, Now + 3600).Result);
+            Assert.Equal(MarketStore.Result.Ok, _store.Cancel(seller, Hard(CurrencyType.Fame).Id, null, null, Now).Result);
+            Assert.Equal(new[] { 7, 7 }, _store.Box(1).Select(b => b.Item.HardChar));
+
+            // anyone else's listing is as it was
+            var plain = List(seller, Sword, 200);
+            Assert.Equal(190, _store.Buy(buyer, "Buyer", plain.Id, Sword, 200, 5, 10, null, null, Now).Net);
         }
 
         [Fact]

@@ -111,8 +111,8 @@ namespace WorldServer.logic
                 new ItemLoot("Pickpocket's Twinblades", 0.005),
                 new ItemLoot("Realmforged Pickpocket's Twinblades", 0.0005)
                 ),
-            new Threshold(0.005, LootTemplates.BasicDrop()),
-            new Threshold(0.005, LootTemplates.BasicPots()),
+            new Threshold(0.005, LootTemplates.EventDrop()),
+            new Threshold(0.005, LootTemplates.EventPots()),
             new Threshold(0.01,
                 new ItemLoot("Heart of Gold Prism", 0.006),
                 new ItemLoot("Keychain Cutlass", 0.006),
@@ -162,10 +162,10 @@ namespace WorldServer.logic
                     new Vanish()
                     )
                 ),
-            new Threshold(0.01, LootTemplates.StrongerPots()),
+            new Threshold(0.01, LootTemplates.EventPartPots()),
             new Threshold(0.01,
-                new TierLoot(5, ItemType.Ring, 0.15),
-                new TierLoot(6, ItemType.Ring, 0.05))
+                new TierLoot(5, ItemType.Ring, 0.075),
+                new TierLoot(6, ItemType.Ring, 0.025))
             )
         .Init("Gilded Mimic",
             new State(
@@ -174,8 +174,8 @@ namespace WorldServer.logic
                 new Shoot(10, 8, shootAngle: 45, projectileIndex: 1, coolDown: 1600),
                 new Taunt(0.3, new Cooldown(8000, 3000), "Chomp chomp!", "Who's the treasure now?", "Gold teeth, gold bite!")
                 ),
-            new Threshold(0.01, LootTemplates.StrongerPots()),
-            new Threshold(0.01, LootTemplates.BasicDrop()))
+            new Threshold(0.01, LootTemplates.EventPartPots()),
+            new Threshold(0.01, LootTemplates.EventPartDrop()))
 
         // ================================================================ the Starborn Colossus
         .Init("Starborn Colossus",
@@ -273,14 +273,14 @@ namespace WorldServer.logic
                 new ItemLoot("Starfallen Wings", 0.005),
                 new ItemLoot("Realmforged Starfallen Wings", 0.0005)
                 ),
-            new Threshold(0.005, LootTemplates.BasicDrop()),
-            new Threshold(0.005, LootTemplates.BasicPots()),
+            new Threshold(0.005, LootTemplates.EventDrop()),
+            new Threshold(0.005, LootTemplates.EventPots()),
             new Threshold(0.01,
                 new ItemLoot("Comet of Calamity", 0.006),
                 new ItemLoot("Starlight Recurve", 0.006),
                 new ItemLoot("Moonbeam Blade", 0.006),
-                new ItemLoot("Potion of Wisdom", 0.5),
-                new ItemLoot("Potion of Attack", 0.5)
+                new ItemLoot("Potion of Wisdom", 0.2),
+                new ItemLoot("Potion of Attack", 0.2)
                 )
             )
         .Init("Star Satellite",
@@ -367,14 +367,14 @@ namespace WorldServer.logic
                 new ItemLoot("Scroll of the Blight Mother", 0.005),
                 new ItemLoot("Realmforged Scroll of the Blight Mother", 0.0005)
                 ),
-            new Threshold(0.005, LootTemplates.BasicDrop()),
-            new Threshold(0.005, LootTemplates.BasicPots()),
+            new Threshold(0.005, LootTemplates.EventDrop()),
+            new Threshold(0.005, LootTemplates.EventPots()),
             new Threshold(0.01,
                 new ItemLoot("Gaseous Glaive", 0.006),
                 new ItemLoot("Corrosion Cutter", 0.006),
                 new ItemLoot("Sewer Cocktail", 0.006),
-                new ItemLoot("Potion of Vitality", 0.5),
-                new ItemLoot("Potion of Defense", 0.5)
+                new ItemLoot("Potion of Vitality", 0.2),
+                new ItemLoot("Potion of Defense", 0.2)
                 )
             )
         // her pods heal her while they stand, swell, and burst into sporelings when ripe
@@ -495,14 +495,14 @@ namespace WorldServer.logic
                 new ItemLoot("Rimesong Lute", 0.005),
                 new ItemLoot("Realmforged Rimesong Lute", 0.0005)
                 ),
-            new Threshold(0.005, LootTemplates.BasicDrop()),
-            new Threshold(0.005, LootTemplates.BasicPots()),
+            new Threshold(0.005, LootTemplates.EventDrop()),
+            new Threshold(0.005, LootTemplates.EventPots()),
             new Threshold(0.01,
                 new ItemLoot("Frozen Wand", 0.004),
                 new ItemLoot("Arctic Bow", 0.004),
                 new ItemLoot("Tome of Frigid Protection", 0.004),
-                new ItemLoot("Potion of Defense", 0.5),
-                new ItemLoot("Potion of Wisdom", 0.5)
+                new ItemLoot("Potion of Defense", 0.2),
+                new ItemLoot("Potion of Wisdom", 0.2)
                 )
             )
         // a sarcophagus of its dead: breathes out rime while it stands; broken, its dead walk

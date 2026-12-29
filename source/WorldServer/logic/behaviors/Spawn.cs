@@ -11,7 +11,7 @@ namespace WorldServer.logic.behaviors
         private readonly int _initialSpawn;
         private readonly int _maxChildren;
         private readonly bool _spawnedByBehav;
-        private Cooldown _coolDown;
+        private readonly Cooldown _coolDown;
 
         public Spawn(string children, int maxChildren = 5, double initialSpawn = 0.5, Cooldown coolDown = new Cooldown(), bool givesNoXp = true, bool spawnedByBehav = true)
         {

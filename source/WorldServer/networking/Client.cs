@@ -83,7 +83,15 @@ namespace WorldServer.networking
             if (errorId == FailureMessage.MessageWithDisconnect || errorId == FailureMessage.ForceCloseGame)
             {
                 await Task.Delay(1000);
-                Disconnect($"SendFailure: {text}");
+                // nothing waits for this: an error let out of here would end the whole server
+                try
+                {
+                    Disconnect($"SendFailure: {text}");
+                }
+                catch (Exception e)
+                {
+                    Log.Error(e);
+                }
             }
         }
 
@@ -101,8 +109,8 @@ namespace WorldServer.networking
 
         public void SendPackets(IEnumerable<OutgoingMessage> pkts)
         {
-            if (State != ProtocolState.Disconnected)
-                _handler.SendPackets(pkts);
+            foreach (var pkt in pkts)
+                SendPacket(pkt);
         }
 
         private void Save() // only when disconnect
@@ -155,12 +163,12 @@ namespace WorldServer.networking
                 return;
             }
 
-            // an Arena game or minigame that has already started turns latecomers away here, with a
-            // message, rather than disconnecting them at the Hello
+            // a world that won't have them (an Arena game under way, a realm closing, a new player's
+            // own dungeon) turns them away here, with a message, and they stay where they are
             var target = GameServer.WorldManager.GetWorld(pkt.GameId);
-            if (target is DoomedMinigame && !target.CanEnter(this))
+            if (target != null && !target.CanEnter(this))
             {
-                Player?.SendError("That game has already started. Wait for the next one.");
+                Player?.SendError(target.WhyNoEntry());
                 return;
             }
 

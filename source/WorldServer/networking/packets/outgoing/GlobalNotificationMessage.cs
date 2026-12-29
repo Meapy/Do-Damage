@@ -12,10 +12,16 @@ namespace WorldServer.networking.packets.outgoing
         // older clients take only key colours from this message, so they ignore it.
         public const int GoldSale = 1;
 
+        // Type 2, no text: ask how they found the game (Shared/database/FoundUsPoll.cs). The Rust
+        // client shows a small card (foundus.rs) and answers with /foundus; older ones ignore it.
+        public const int FoundUs = 2;
+
         public override MessageId MessageId => MessageId.GLOBAL_NOTIFICATION;
 
         public static GlobalNotificationMessage GoldSaleBanner(int percentOff, System.TimeSpan left, string name) =>
             new GlobalNotificationMessage(GoldSale, $"{percentOff}|{(int)left.TotalSeconds}|{name}");
+
+        public static GlobalNotificationMessage AskFoundUs() => new GlobalNotificationMessage(FoundUs, "");
 
         public GlobalNotificationMessage(int type, string text)
         {

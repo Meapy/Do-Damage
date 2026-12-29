@@ -131,7 +131,7 @@ namespace WorldServer.logic
                     ), Elder("Stheno Swarm"))
             .Init(E("Stheno Pet"),
                 new State(
-                    new State("Protect",
+                    new State("Alive",
                         new Shoot(25, coolDown: Cd(1000)),
                         new State("Protect",
                             new EntityNotExistsTransition(N("Stheno the Snake Queen"), 100, "Wander")

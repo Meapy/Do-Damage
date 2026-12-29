@@ -41,13 +41,13 @@ namespace WorldServer.logic
                 new ItemLoot("Dirk of Cronus", 0.003)
                 ),
             new Threshold(.005,
-                LootTemplates.BasicDrop()
+                LootTemplates.EventDrop()
                 ),
             new Threshold(.005,
                 new ItemLoot("Cube Generator", 0.0075)
                 ),
             new Threshold(.005,
-                LootTemplates.BasicPots()
+                LootTemplates.EventPots()
                 )
             )
         .Init("Cube Overseer",

@@ -4,6 +4,7 @@
 //!
 //! Times are milliseconds since the game started (`GameSprite.lastUpdate_`).
 
+mod apply;
 pub mod combat;
 pub mod condition;
 mod movement;
@@ -13,6 +14,7 @@ use bsk_data::GameData;
 use bsk_proto::{stat, LayerTile, NewTick, ObjectData, StatData, StatValue, Update};
 use std::collections::HashMap;
 
+pub use apply::TURRET_HEAD_Z;
 pub use combat::{Hit, Impact, Projectile};
 pub use movement::{move_speed, MoveInput, GHOST_SPEED, SPEED_STAT};
 pub use random::Random;
@@ -86,8 +88,8 @@ pub struct GameObj {
     /// How long the glide to the tick position takes, ms.
     glide_ms: f64,
     /// Every stat the server has sent, latest value.
-    pub stats: HashMap<u8, StatValue>,
-    stat_updated_at: HashMap<u8, i32>,
+    pub stats: rustc_hash::FxHashMap<u8, StatValue>,
+    stat_updated_at: rustc_hash::FxHashMap<u8, i32>,
     /// Whether it shows its walk frames: we hold a direction, or it glides (or just did) to a
     /// tick that moved it.
     pub moving: bool,
@@ -636,8 +638,8 @@ impl World {
             move_y: 0.0,
             last_tick_update_time: time,
             glide_ms: 0.0,
-            stats: HashMap::new(),
-            stat_updated_at: HashMap::new(),
+            stats: Default::default(),
+            stat_updated_at: Default::default(),
             moving: false,
             walk_until: i32::MIN / 2,
             walk_speed: 0.0,
@@ -821,6 +823,17 @@ impl World {
 }
 
 impl World {
+    /// An enemy shot toward `angle`: it turns to it, unless it's one that goes on facing the way it
+    /// moves (`<DontFaceAttacks/>`).
+    pub fn enemy_attacked(&mut self, id: i32, time: i32, angle: f64, data: &GameData) {
+        let Some(o) = self.objects.get_mut(&id) else { return };
+        let was = o.facing;
+        o.note_attack(time, angle);
+        if data.objects.get(&o.object_type).is_some_and(|d| d.dont_face_attacks) {
+            o.facing = was;
+        }
+    }
+
     /// Steps `<Animation>`s (`Animations.getTexture`); characters with walk frames have none.
     fn animate(&mut self, time: i32, data: &GameData) {
         let seed = &mut self.anim_seed;

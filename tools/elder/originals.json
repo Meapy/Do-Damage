@@ -69,5 +69,7 @@
  "Elder shtrs The Cursed Crown": {"look": ["walk", "chars16x16dEncounters2", 82], "alts": {"1": ["walk", "chars16x16dEncounters2", 83], "2": ["still", "d1lofiObjBig", 24], "3": ["walk", "chars16x16dEncounters2", 85], "4": ["walk", "chars16x16dEncounters2", 86], "5": ["walk", "chars16x16dEncounters2", 87], "6": ["walk", "chars16x16dEncounters2", 81], "7": ["still", "d1lofiObjBig", 25]}},
  "Elder Tomb Defender Statue": {"look": ["walk", "drRemote_draw_1004113964", 0], "alts": {}},
  "Elder Tomb Support Statue": {"look": ["walk", "drRemote_draw_1004202760", 0], "alts": {}},
- "Elder Tomb Attacker Statue": {"look": ["walk", "drRemote_draw_1099199083", 0], "alts": {}}
+ "Elder Tomb Attacker Statue": {"look": ["walk", "drRemote_draw_1099199083", 0], "alts": {}},
+ "Elder Dr Terrible": {"look": ["walk", "chars16x16rEncounters", 40], "alts": {"1": null}},
+ "Elder Horrific Creation": {"look": ["walk", "chars16x16rEncounters", 44], "alts": {"1": ["walk", "chars16x16rEncounters", 45], "2": ["walk", "chars8x8rPets1", 0], "3": ["walk", "chars8x8rPets1", 2], "4": ["walk", "chars8x8rPets1", 4], "5": ["walk", "chars8x8rPets1", 9], "6": ["walk", "chars8x8rPets1", 3], "7": ["walk", "chars8x8rPets1", 8], "8": ["walk", "chars16x16rEncounters", 44]}}
 }

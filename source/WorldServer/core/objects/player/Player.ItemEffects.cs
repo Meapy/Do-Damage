@@ -136,7 +136,7 @@ namespace WorldServer.core.objects
                 if (Health < eff.HealthRequired)
                     return false;
             if (eff.HealthRequiredRelative != 0)
-                if (Health / MaxHealth < eff.HealthRequiredRelative)
+                if ((float)Health / MaxHealth < eff.HealthRequiredRelative)
                     return false;
             if (eff.ManaCost != 0)
                 if (Mana < eff.ManaCost)

@@ -74,7 +74,7 @@ impl Updater {
             log::info!("updates: off (not a published build)");
             return None;
         };
-        if std::env::args().any(|a| a == "--no-update") {
+        if crate::args::flag("--no-update") {
             log::info!("updates: off (--no-update)");
             return None;
         }
@@ -321,9 +321,8 @@ impl Updater {
     pub fn hand_over(&self, resume: &Resume) -> Result<Handover, String> {
         let mut args = vec!["--resume".to_owned()];
         // The account server it was told to use, if not the built-in one.
-        let given: Vec<String> = std::env::args().collect();
-        if let Some(i) = given.iter().position(|a| a == "--account") {
-            args.extend(given.get(i..i + 2).unwrap_or_default().iter().cloned());
+        if let Some(account) = crate::args::value("--account") {
+            args.extend(["--account".to_owned(), account.to_owned()]);
         }
         let mut child = std::process::Command::new(&self.exe)
             .args(&args)
@@ -375,7 +374,7 @@ impl Handover {
 
 /// `--resume`: what the old version handed over (one line on stdin).
 pub fn read_resume() -> Option<Resume> {
-    if !std::env::args().any(|a| a == "--resume") {
+    if !crate::args::flag("--resume") {
         return None;
     }
     let mut line = String::new();

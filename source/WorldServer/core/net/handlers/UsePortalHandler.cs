@@ -94,9 +94,10 @@ namespace WorldServer.core.net.handlers
                     case TOMB_PORTAL_OF_COWARDICE:
                     case PORTAL_OF_COWARDICE:
                     case GLOWING_PORTAL_OF_COWARDICE:
-                        // back the way you came: to the realm a dungeon was opened in (a Realm 2 too),
-                        // else (opened in the Nexus, or in another dungeon) to the Nexus
-                        world = player.World.ParentWorld is RealmWorld ? ReturnRealm(player) : null;
+                        // back the way you came: to the realm a dungeon was opened in (Realm 2 once
+                        // that has closed or filled up), else (opened in the Nexus, or in another
+                        // dungeon) to the Nexus
+                        world = player.World.ParentWorld is RealmWorld from ? (HasRoom(from) ? from : ToRealm2(player)) : null;
                         if (world == null)
                             world = player.GameServer.WorldManager.Nexus;
                         player.Reconnect(world);
@@ -104,7 +105,7 @@ namespace WorldServer.core.net.handlers
                     case RANDOM_REALM_PORTAL:
                     case REALM_PORTAL:
                     case GLOWING_REALM_PORTAL:
-                        world = ReturnRealm(player);
+                        world = ToRealm2(player);
                         if (world == null)
                             world = player.GameServer.WorldManager.Nexus;
                         player.Reconnect(world);
@@ -170,14 +171,17 @@ namespace WorldServer.core.net.handlers
             });
         }
 
-        /// <summary>The realm a dungeon's way out leads to: the one it was opened in while that's still
-        /// open and has room (a Realm 2 as well, which the Nexus doesn't list), else a random realm.</summary>
-        private static World ReturnRealm(Player player)
+        /// <summary>Where every Realm Portal leads: the Realm 2 the dungeon was opened in (a key's too)
+        /// while that's open and has room, else the Nexus's; null while there's none to go to.</summary>
+        private static World ToRealm2(Player player)
         {
-            if (player.World.ParentWorld is RealmWorld realm && !realm.Closed && !realm.Deleted && !realm.IsPlayersMax())
-                return realm;
-            return player.GameServer.WorldManager.GetRandomRealm();
+            if (player.World.ParentWorld is Realm2World opened && HasRoom(opened))
+                return opened;
+            var open = player.GameServer.WorldManager.Nexus.PortalMonitor.Realm2();
+            return open != null && HasRoom(open) ? open : null;
         }
+
+        private static bool HasRoom(RealmWorld realm) => !realm.Closed && !realm.Deleted && !realm.IsPlayersMax();
 
         /// <summary>Into a world just built for this portal, if the player is still beside it.</summary>
         private static void Enter(Player player, World world, Portal portal)

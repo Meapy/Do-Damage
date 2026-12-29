@@ -1,10 +1,10 @@
-"""Draws the Arena's pickups (Season 3, ARENA-SEASON-3-PLAN.md "Pickups"; the server's
+"""Draws the Arena's pickups (Season 3, docs/plans/arena-season-3.md "Pickups"; the server's
 ArenaPickups.cs, the objects "Arena Pickup <name>" in CustomObjects.xml).
 
     python tools/draw_arena_pickups.py [--preview <png>]
 
-Writes `ArenaPickups8x8.png` (client/src/kabam/rotmg/assets/custom/images, `arenaPickups8x8`,
-which tools/gen_rs_manifest.py registers for the Rust client), 8 by 8 pixels a cell in the order
+Writes `ArenaPickups8x8.png` (assets/custom/images, `arenaPickups8x8`,
+listed in assets/manifest.json), 8 by 8 pixels a cell in the order
 of PICKUPS, which is the powers' order (ArenaPower 1 to 14); each object's <Index> is its cell.
 Drawn without an outline: the client gives objects theirs. It needs Pillow.
 """
@@ -14,7 +14,7 @@ import sys
 from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT = os.path.join(ROOT, "client", "src", "kabam", "rotmg", "assets", "custom", "images", "ArenaPickups8x8.png")
+OUT = os.path.join(ROOT, "assets", "custom", "images", "ArenaPickups8x8.png")
 CELL = 8
 
 PALETTE = {

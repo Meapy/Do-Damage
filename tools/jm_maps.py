@@ -33,7 +33,7 @@ def game_data():
     global _game_data
     if _game_data is None:
         textures, ids = {}, set()
-        for f in glob.glob(os.path.join(ROOT, "source", "Shared", "resources", "xml", "**", "*.xml"), recursive=True):
+        for f in glob.glob(os.path.join(ROOT, "assets", "xml", "**", "*.xml"), recursive=True):
             text = open(f, encoding="utf-8", errors="ignore").read()
             for m in re.finditer(r'<(Ground|Object) type="[^"]+" id="([^"]+)">(.*?)</\1>', text, re.S):
                 ids.add(m.group(2))

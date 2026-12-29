@@ -230,6 +230,7 @@ pub enum Toggle {
     OthersDamage,
     Linger,
     DungeonGuide,
+    EnglishNames,
     Adventurers,
     AimStick,
     AimAssist,
@@ -339,6 +340,26 @@ pub enum TouchMode {
 impl TouchMode {
     /// In the slider's order, left to right.
     const ALL: [TouchMode; 3] = [TouchMode::Off, TouchMode::Auto, TouchMode::On];
+
+    /// The ones there are to pick: a phone or tablet (`phone`) can't be played with the touch
+    /// controls off, nor Options found again to turn them back on.
+    fn choices(phone: bool) -> &'static [TouchMode] {
+        if phone { &TouchMode::ALL[1..] } else { &TouchMode::ALL }
+    }
+
+    /// Its place among them: a Never saved on a phone counts as Automatic.
+    fn place(self, phone: bool) -> usize {
+        TouchMode::choices(phone).iter().position(|&m| m == self).unwrap_or(0)
+    }
+
+    /// Whether touch play is on; `seen`: the screen was touched since a mouse last moved.
+    pub fn touch_on(self, seen: bool, phone: bool) -> bool {
+        match TouchMode::choices(phone)[self.place(phone)] {
+            TouchMode::Off => false,
+            TouchMode::Auto => seen,
+            TouchMode::On => true,
+        }
+    }
 
     fn name(self) -> &'static str {
         match self {
@@ -478,6 +499,8 @@ pub struct Settings {
     /// A Gilded Realm Pass shows the shortest way to a dungeon's boss as a trail of arrows
     /// (guide.rs); off, the server isn't asked for it.
     pub dungeon_guide: bool,
+    /// Items, monsters and places keep their English names whatever the language.
+    pub english_names: bool,
     /// The Lantern Company, the NPC adventurers of the Nexus and Realm 2 (a new player's guide
     /// shows either way).
     pub adventurers: bool,
@@ -580,6 +603,7 @@ impl Default for Settings {
             auto_realm: false,
             linger: true,
             dungeon_guide: true,
+            english_names: false,
             adventurers: true,
             crosshair: true,
             crosshair_look: Look::default(),
@@ -686,6 +710,7 @@ impl Settings {
             Toggle::AutoRealm => &mut self.auto_realm,
             Toggle::Linger => &mut self.linger,
             Toggle::DungeonGuide => &mut self.dungeon_guide,
+            Toggle::EnglishNames => &mut self.english_names,
             Toggle::Adventurers => &mut self.adventurers,
             Toggle::OthersDamage => &mut self.others_damage,
             Toggle::AimStick => &mut self.aim_stick,
@@ -734,6 +759,7 @@ impl Settings {
         flag("autoUseRealmMaterials", self.auto_realm);
         flag("lingerAtGrave", self.linger);
         flag("dungeonGuide", self.dungeon_guide);
+        flag("englishNames", self.english_names);
         flag("npcAdventurers", self.adventurers);
         flag("othersDamageNumbers", self.others_damage);
         flag("touchAimStick", self.aim_stick);
@@ -836,6 +862,7 @@ impl Settings {
                 "autoUseRealmMaterials" => s.auto_realm = on,
                 "lingerAtGrave" => s.linger = on,
                 "dungeonGuide" => s.dungeon_guide = on,
+                "englishNames" => s.english_names = on,
                 "npcAdventurers" => s.adventurers = on,
                 "pingsFrom" => s.pings_from = PingsFrom::from_name(value).unwrap_or_default(),
                 "touchControls" => s.touch_mode = TouchMode::from_name(value).unwrap_or_default(),
@@ -877,6 +904,7 @@ impl Settings {
         let s = crate::login::store::load("settings").map_or_else(Settings::default, |t| Settings::from_text(&t));
         s.note_keys();
         crate::i18n::apply(Some(&s.language).filter(|l| !l.is_empty()).map(|l| l.as_str()));
+        crate::content::set_english_names(s.english_names);
         s
     }
 
@@ -884,6 +912,7 @@ impl Settings {
         crate::login::store::save("settings", Some(&self.to_text()));
         self.note_keys();
         crate::i18n::apply(Some(&self.language).filter(|l| !l.is_empty()).map(|l| l.as_str()));
+        crate::content::set_english_names(self.english_names);
     }
 
     /// In the browser, the keys the controls use stay the game's (web.rs).
@@ -987,7 +1016,7 @@ pub struct OptionsUi {
     bubble_menu: bool,
     rect: Option<[f32; 4]>,
     hits: Vec<(Hit, [f32; 4])>,
-    /// "Return home" was pressed: back to the Nexus.
+    /// "Return home" was pressed: out of the game, to the main menu.
     pub go_home: bool,
     /// Opened in the game (not the main menu), where "Return home" means something.
     pub in_game: bool,
@@ -1035,16 +1064,25 @@ fn set_slider(slider: Slider, track: [f32; 4], x: f64, settings: &mut Settings) 
         Slider::ChatSize => settings.chat_size = CHAT_MIN + v * (CHAT_MAX - CHAT_MIN),
         Slider::ChatAlpha => settings.chat_alpha = v,
         Slider::Pings => settings.pings_from = PingsFrom::ALL[(f * (PingsFrom::ALL.len() - 1) as f32).round() as usize],
-        Slider::TouchMode => settings.touch_mode = TouchMode::ALL[(f * (TouchMode::ALL.len() - 1) as f32).round() as usize],
+        Slider::TouchMode => {
+            let modes = TouchMode::choices(phone());
+            settings.touch_mode = modes[(f * (modes.len() - 1) as f32).round() as usize];
+        }
         Slider::TouchSize => settings.touch_size = TOUCH_SIZE_MIN + v * (TOUCH_SIZE_MAX - TOUCH_SIZE_MIN),
         Slider::TouchAlpha => settings.touch_alpha = TOUCH_ALPHA_MIN + v * (1.0 - TOUCH_ALPHA_MIN),
         Slider::CrosshairSize => settings.crosshair_look.size = crosshair::SIZE_MIN + v * (crosshair::SIZE_MAX - crosshair::SIZE_MIN),
     }
 }
 
+/// A phone or tablet, its screen mainly touched (or a --touch test).
+pub fn phone() -> bool {
+    static PHONE: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
+    *PHONE.get_or_init(|| crate::touch::page::coarse_pointer() || crate::args::flag("--touch"))
+}
+
 /// Whether Options shows the Touch tab: in the browser, or a --touch test.
 fn touch_tab() -> bool {
-    cfg!(target_arch = "wasm32") || std::env::args().any(|a| a == "--touch")
+    cfg!(target_arch = "wasm32") || crate::args::flag("--touch")
 }
 
 /// A round colour swatch (`pair`: its colour and its middle's), ringed when picked.
@@ -1250,7 +1288,10 @@ impl OptionsUi {
                     }
                     // The player's own drawing stays.
                     Tab::Crosshair => settings.crosshair_look = Look { custom: settings.crosshair_look.custom, ..d.crosshair_look },
-                    Tab::Language => settings.language.clear(),
+                    Tab::Language => {
+                        settings.language.clear();
+                        settings.english_names = false;
+                    }
                 }
                 return true;
             }
@@ -1361,10 +1402,7 @@ impl OptionsUi {
         for ((tab, label), tw) in tabs.into_iter().zip(ws) {
             let tr = [x, tabs_y, tw, 28.0 * s];
             let on = tab == self.tab;
-            let bg = if on { color::ACCENT } else if inside(tr, mouse) { color::SECONDARY } else { color::CHIP };
-            theme::fill(ui.renderer, tr, tr[3] / 2.0, bg, 1.0);
-            let lw = ui.measure(label, ts, true);
-            ui.label(label, tr[0] + (tr[2] - lw) / 2.0, tr[1] + (tr[3] - ts * 1.22) / 2.0, ts, true, if on { color::ACCENT_TEXT } else { color::TEXT_DIM });
+            ui.pill(tr, label, on, inside(tr, mouse), ts);
             self.hits.push((Hit::Tab(tab), tr));
             x += tr[2] + gap;
         }
@@ -1384,8 +1422,7 @@ impl OptionsUi {
                     theme::frame(ui.renderer, kr, 5.0 * s, s.max(1.0), (edge, 1.0), ((color::FIELD, 1.0), (color::FIELD, 1.0)));
                     let text = if listening { tr("Press a key, right click or mouse 4/5…").to_owned() } else { key_label(settings.key(*b)) };
                     let ks = font(12.5);
-                    let kw = ui.measure(&text, ks, true);
-                    ui.label(&text, kr[0] + (kr[2] - kw) / 2.0, kr[1] + (kr[3] - ks * 1.22) / 2.0, ks, true, if listening { color::ACCENT_HI } else { color::TEXT });
+                    ui.label_mid(kr, &text, ks, true, if listening { color::ACCENT_HI } else { color::TEXT });
                     self.hits.push((Hit::Bind(*b), kr));
                 }
             }
@@ -1408,13 +1445,21 @@ impl OptionsUi {
                     let edge = if on { color::ACCENT } else if inside(row, mouse) { color::BORDER_HI } else { color::BORDER };
                     let bg = if on { color::CHIP } else { color::FIELD };
                     theme::frame(ui.renderer, row, 7.0 * s, s.max(1.0), (edge, 1.0), ((bg, 1.0), (bg, 1.0)));
-                    let (ns, a) = (font(15.0), font(12.0));
+                    // Short of room, the name beside it gives way, not the language's own.
+                    let ns = font(15.0);
+                    let room = row[2] - 40.0 * s - ui.measure(name, ns, true);
+                    let full = if aside.is_empty() { 0.0 } else { ui.measure(&aside, font(12.0), false) };
+                    let a = font(12.0) * (room / full.max(1.0)).clamp(0.6, 1.0);
                     let aw = if aside.is_empty() { 0.0 } else { ui.measure(&aside, a, false) };
                     ui.label_fit(name, row[0] + 14.0 * s, row[1] + (row[3] - ns * 1.22) / 2.0, row[2] - 40.0 * s - aw, ns, true, if on { color::ACCENT_HI } else { color::TEXT });
                     if !aside.is_empty() {
                         ui.label(&aside, row[0] + row[2] - 14.0 * s - aw, row[1] + (row[3] - a * 1.22) / 2.0, a, false, color::TEXT_MUTED);
                     }
                     self.hits.push((Hit::Language(lang), row));
+                }
+                if i18n::index() != 0 {
+                    let y = body[1] + per_col as f32 * 46.0 * s + 2.0 * s;
+                    self.switches(ui, [body[0], y, body[2]], s, 1, &[(Toggle::EnglishNames, mark("Keep the English names of items, monsters and places"))], settings, mouse);
                 }
             }
             Tab::Crosshair => self.draw_crosshair_tab(ui, lay, body, s, settings, mouse),
@@ -1454,12 +1499,13 @@ impl OptionsUi {
                         ]
                     }
                     Tab::Touch => {
-                        let i = TouchMode::ALL.iter().position(|&m| m == settings.touch_mode).unwrap_or(1);
-                        let mv = i as f32 / (TouchMode::ALL.len() - 1) as f32;
+                        let modes = TouchMode::choices(phone());
+                        let i = settings.touch_mode.place(phone());
+                        let mv = i as f32 / (modes.len() - 1) as f32;
                         let sv = (settings.touch_size - TOUCH_SIZE_MIN) / (TOUCH_SIZE_MAX - TOUCH_SIZE_MIN);
                         let av = (settings.touch_alpha - TOUCH_ALPHA_MIN) / (1.0 - TOUCH_ALPHA_MIN);
                         vec![
-                            (Slider::TouchMode, tr("Touch controls"), mv, settings.touch_mode.label().to_owned()),
+                            (Slider::TouchMode, tr("Touch controls"), mv, modes[i].label().to_owned()),
                             (Slider::TouchSize, tr("Button size"), sv, pct(settings.touch_size)),
                             (Slider::TouchAlpha, tr("Button opacity"), av, pct(settings.touch_alpha)),
                         ]
@@ -1490,7 +1536,7 @@ impl OptionsUi {
         let reset = [done[0] - 10.0 * s - 150.0 * s, done[1], 150.0 * s, 38.0 * s];
         ui.button(reset, tr("Defaults"), Kind::Secondary, inside(reset, mouse), s);
         self.hits.push((Hit::Defaults, reset));
-        // Home: back to the Nexus.
+        // Home: out of the game, to the main menu.
         if self.in_game {
             let home = [r[0] + 22.0 * s, done[1], 150.0 * s, 38.0 * s];
             ui.button(home, tr("Return home"), Kind::Secondary, inside(home, mouse), s);
@@ -1762,6 +1808,21 @@ impl OptionsUi {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_phone_keeps_its_touch_controls() {
+        // a laptop with a touchscreen may turn them off
+        assert!(!TouchMode::Off.touch_on(true, false));
+        assert_eq!(TouchMode::choices(false)[0], TouchMode::Off);
+        // a phone can't, and one that had is played by touch again
+        assert!(!TouchMode::choices(true).contains(&TouchMode::Off));
+        assert!(TouchMode::Off.touch_on(true, true));
+        assert_eq!(TouchMode::Off.place(true), TouchMode::Auto.place(true));
+        for phone in [false, true] {
+            assert!(TouchMode::Auto.touch_on(true, phone) && !TouchMode::Auto.touch_on(false, phone));
+            assert!(TouchMode::On.touch_on(false, phone));
+        }
+    }
 
     #[test]
     fn sliders_drag() {

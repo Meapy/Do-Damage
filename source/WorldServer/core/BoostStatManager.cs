@@ -171,19 +171,6 @@ namespace WorldServer.core
                 _boost[4] += Player.OutOfCombatSpeed;
         }
 
-        private void FixedStat(StatDataType stat, int value)
-        {
-            var i = StatsManager.GetStatIndex(stat);
-            _boost[i] = value - _parent.Base[i];
-        }
-
-        private int IncreasePercentage(int percentageToIncrease, int stat)
-        {
-            int percentage = percentageToIncrease;
-            var result = percentage * _parent.Base[stat] / 100;
-            return result;
-        }
-
         public void IncrementBoost(StatDataType stat, int amount)
         {
             var i = StatsManager.GetStatIndex(stat);

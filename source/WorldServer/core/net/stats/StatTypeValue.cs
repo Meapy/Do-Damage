@@ -26,24 +26,29 @@ namespace WorldServer.core.net.stats
 
         public T GetValue() => _value;
 
-        public void SetValue(T value)
+        /// <summary>Sets the value without telling anyone; whether what they see of it changed.</summary>
+        public bool Change(T value)
         {
             // EqualityComparer, not _value.Equals(value): for a T like int that is object.Equals,
             // which boxed the value on every call (half of all the server's allocations)
             if (EqualityComparer<T>.Default.Equals(_value, value))
-                return;
+                return false;
 
             _value = value;
 
             var tVal = Transform(value);
 
             if (EqualityComparer<T>.Default.Equals(_transformValue, tVal))
-                return;
+                return false;
 
             _transformValue = tVal;
+            return true;
+        }
 
+        public void SetValue(T value)
+        {
             // nobody sees the owner: nothing to tell (and no boxing of the value for nobody)
-            if (!_owner.HasStatListeners)
+            if (!Change(value) || !_owner.HasStatListeners)
                 return;
             if (_type == StatDataType.None)
             {
@@ -54,9 +59,9 @@ namespace WorldServer.core.net.stats
 
             // hacky fix to xp
             if (_owner is Player && _type == StatDataType.Experience)
-                _owner.InvokeStatChange(_type, (int)(object)tVal - Player.GetLevelExp((_owner as Player).Level), _updateSelfOnly);
+                _owner.InvokeStatChange(_type, (int)(object)_transformValue - Player.GetLevelExp((_owner as Player).Level), _updateSelfOnly);
             else
-                _owner.InvokeStatChange(_type, tVal, _updateSelfOnly);
+                _owner.InvokeStatChange(_type, _transformValue, _updateSelfOnly);
         }
 
         public override string ToString() => _value.ToString();

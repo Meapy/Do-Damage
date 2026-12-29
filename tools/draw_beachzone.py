@@ -5,7 +5,7 @@
 Everything is drawn here by hand but Captain Pinch, who is the Giant Crab (chars16x16dEncounters,
 row 7) with a blue shell and a captain's hat.
 
-Writes, in client/src/kabam/rotmg/assets/custom/images: BeachzoneChars8x8.png (a row of 56x8 each),
+Writes, in assets/custom/images: BeachzoneChars8x8.png (a row of 56x8 each),
 BeachzoneChars16x16.png (a row of 112x16 each), BeachzoneObjects8x8.png (16 a row) and
 BeachzoneObjects16x16.png (8 a row). Their objects are in xml/custom/Beachzone.xml. It needs Pillow.
 """
@@ -16,7 +16,7 @@ import os
 from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-ASSETS = os.path.join(ROOT, "client", "src", "kabam", "rotmg", "assets")
+ASSETS = os.path.join(ROOT, "assets")
 IMAGES = os.path.join(ASSETS, "custom", "images")
 
 C = {k: tuple(int(v[i:i + 2], 16) for i in (0, 2, 4)) + (255,) for k, v in {

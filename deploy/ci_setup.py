@@ -5,7 +5,7 @@ checkout.
     python deploy/ci_setup.py            # ssh key, known hosts, deploy/vps.local.json
     python deploy/ci_setup.py --signing  # also build/client-update.key (the Windows publish job)
 
-From the environment (SETUP-LOCAL.md, "Deploying from GitHub"):
+From the environment (docs/deploying.md, "Deploying from GitHub"):
     VPS_SSH_KEY          the private key that signs in to the VPS (OpenSSH format)
     VPS_KNOWN_HOSTS      the VPS's line(s) from known_hosts: ssh refuses any other host key
     VPS_CONFIG           deploy/vps.local.json's contents; its ssh_options lose any -i (the key
@@ -27,7 +27,7 @@ ROOT = os.path.dirname(HERE)
 def need(name):
     value = os.environ.get(name, "").strip()
     if not value:
-        sys.exit("the %s secret is missing or empty (SETUP-LOCAL.md, \"Deploying from GitHub\")" % name)
+        sys.exit("the %s secret is missing or empty (docs/deploying.md, \"Deploying from GitHub\")" % name)
     return value
 
 

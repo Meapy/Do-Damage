@@ -20,7 +20,7 @@ namespace WorldServer.core.objects.vendors
 
         private static readonly Logger Log = LogManager.GetCurrentClassLogger();
 
-        // The nexus bazaar's shops (tools/build_nexus_bazaar.py puts their stalls on the map). Prices
+        // The nexus bazaar's shops. Prices
         // are in fame and match the Doomed Realms shop (/shop) where both sell an item, but for
         // the Elder keys and the permanent pets, which are gold.
 
@@ -104,8 +104,10 @@ namespace WorldServer.core.objects.vendors
             ("Elder Pirate Cave Key", 10), ("Elder Spider Den Key", 10), ("Elder Snake Pit Key", 15),
             ("Elder Sprite World Key", 15), ("Elder Manor Key", 15), ("Elder Beach Key", 20),
             ("Elder Jungle Key", 20), ("Elder Undead Lair Key", 25), ("Elder Davy Key", 25),
-            ("Elder Ocean Trench Key", 25), ("Elder Abyss Key", 30), ("Elder Ice Cave Key", 30), ("Elder Cemetery Key", 35),
+            ("Elder Ocean Trench Key", 25), ("Elder Abyss Key", 30), ("Elder Ice Cave Key", 30), ("Elder Lab Key", 30),
+            ("Elder Cemetery Key", 35),
             ("Elder Draconis Key", 40), ("Elder Ivory Wyvern Key", 40), ("Elder Tomb Key", 50),
+            ("Elder Ice Tomb Key", 50),
             ("Elder Shatters Key", 75), ("Elder Lost Halls Key", 100)
         };
 
@@ -172,7 +174,7 @@ namespace WorldServer.core.objects.vendors
             { TileRegion.Store_2, new Tuple<List<ISellableItem>, CurrencyType, int>(Consumables, CurrencyType.Fame, 0) },
             { TileRegion.Store_3, new Tuple<List<ISellableItem>, CurrencyType, int>(Specials, CurrencyType.Fame, 0) },
             // Store_4 sold the Enchanted Keys, which also gave a Mystery ST Crate: set (ST) gear has no
-            // source for now (SETUP-LOCAL.md, "Untiered rings"), and its empty pavilion made way for
+            // source for now (docs/changes/2026-11.md, "Untiered rings"), and its empty pavilion made way for
             // the Hall of Champions
             { TileRegion.Store_11, new Tuple<List<ISellableItem>, CurrencyType, int>(DungeonKeys, CurrencyType.Fame, 0) },
             { TileRegion.Store_12, new Tuple<List<ISellableItem>, CurrencyType, int>(ElderKeys, CurrencyType.Gold, 0) }
@@ -193,7 +195,7 @@ namespace WorldServer.core.objects.vendors
                 if (i.InvUse && i.ObjectId.Contains("Generator"))
                 {
                     // only the Tiny pets' generators are sold: every pet drops, each where its
-                    // pet belongs (SETUP-LOCAL.md, "Pets: single use, drops and attacks")
+                    // pet belongs (docs/changes/2026-11.md, "Pets: single use, drops and attacks")
                     if (Array.Exists(i.ActivateEffects, e => e.Effect == ActivateEffects.PermaPet && e.PetSize == "Tiny"))
                     {
                         permaPetGenerators.Add(new ShopItem(i.ObjectId, 1000));

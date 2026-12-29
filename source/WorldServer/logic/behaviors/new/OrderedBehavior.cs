@@ -5,7 +5,7 @@ namespace WorldServer.logic.behaviors.@new
 {
     internal class OrderedBehavior : Behavior
     {
-        private Behavior[] Children;
+        private readonly Behavior[] Children;
 
         public OrderedBehavior(params Behavior[] children) => Children = children;
 

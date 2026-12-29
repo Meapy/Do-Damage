@@ -12,7 +12,7 @@ namespace Tests
     public class MysteryBoxTests
     {
         private static readonly Lazy<Resources> Res = new Lazy<Resources>(() =>
-            new Resources(Path.Combine(AppContext.BaseDirectory, "resources"), true, false));
+            GameFiles.Resources);
 
         // any of the four pieces of the Valentine's Day Archer Set, as its description lists them
         [Fact]

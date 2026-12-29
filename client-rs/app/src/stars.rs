@@ -160,7 +160,7 @@ pub fn metal_name(metal: u8) -> &'static str {
         1 => tr("Iron"),
         2 => tr("Bronze"),
         3 => tr("Silver"),
-        4 => tr("Gold"),
+        4 => tr("metal::Gold"),
         5 => tr("Platinum"),
         _ => "",
     }

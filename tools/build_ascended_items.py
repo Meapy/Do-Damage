@@ -26,9 +26,9 @@ own sprite holds, gold with a crystal head, sideways as items lie (STAFF_HALF), 
 the bottom, light blue up the sides and purple at the top, under a gem in its setting (ring), and
 the shots pointing up and right as projectiles lie (draw_shot).
 
-Writes `AscendedItems8x8.png` (client/src/kabam/rotmg/assets/custom/images, `ascendedItems8x8`,
-which tools/gen_rs_manifest.py registers for the Rust client), 8 by 8 pixels a cell in the order
-of SPRITES, and the items and the shots' projectile objects into both copies of CustomItems.xml,
+Writes `AscendedItems8x8.png` (assets/custom/images, `ascendedItems8x8`,
+listed in assets/manifest.json), 8 by 8 pixels a cell in the order
+of SPRITES, and the items and the shots' projectile objects into CustomItems.xml,
 between the BEGIN and END marks (replacing what's there). Type codes 0x5840 on are kept:
 characters store items by type code, so never renumber them. Needs Pillow.
 """
@@ -46,14 +46,11 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import rework_buff_auras  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SRC = os.path.join(ROOT, "client", "src")
-SERVER_XML = os.path.join(ROOT, "source", "Shared", "resources", "xml")
-OUT = os.path.join(SRC, "kabam", "rotmg", "assets", "custom", "images", "AscendedItems8x8.png")
-OUT16 = os.path.join(SRC, "kabam", "rotmg", "assets", "custom", "images", "AscendedItems16x16.png")
-ITEM_XMLS = [
-    os.path.join(SERVER_XML, "custom", "CustomItems.xml"),
-    os.path.join(SRC, "kabam", "rotmg", "assets", "custom", "xmls", "CustomItems.xml"),
-]
+SRC = os.path.join(ROOT, "assets")
+SERVER_XML = os.path.join(ROOT, "assets", "xml")
+OUT = os.path.join(SRC, "custom", "images", "AscendedItems8x8.png")
+OUT16 = os.path.join(SRC, "custom", "images", "AscendedItems16x16.png")
+ITEMS_XML = os.path.join(SERVER_XML, "custom", "CustomItems.xml")
 SHEET = "ascendedItems8x8"
 SHEET16 = "ascendedItems16x16"
 # the Enthroned rings, hand-drawn by the owner (EnthronedRings8x8.png: Wrath, then Grace); their
@@ -213,9 +210,9 @@ SPRITES16 = ["staff", "ring wrath", "ring grace", "shot radiance", "shot rift", 
 
 # The sheets the Ascended weapons and armours copy their sprites from
 SOURCE_SHEETS = {
-    "t15Weapons8x8": os.path.join(SRC, "kabam", "rotmg", "assets", "custom", "images", "T15Weapons8x8.png"),
-    "t16Armors8x8": os.path.join(SRC, "kabam", "rotmg", "assets", "custom", "images", "T16Armors8x8.png"),
-    "fistsItems8x8": os.path.join(SRC, "kabam", "rotmg", "assets", "custom", "images", "FistsItems8x8.png"),
+    "t15Weapons8x8": os.path.join(SRC, "custom", "images", "T15Weapons8x8.png"),
+    "t16Armors8x8": os.path.join(SRC, "custom", "images", "T16Armors8x8.png"),
+    "fistsItems8x8": os.path.join(SRC, "custom", "images", "FistsItems8x8.png"),
 }
 # the sparkles added round a copied sprite: in the empty pixels touching it nearest these corners
 SPARKLE = [((7, 0), (214, 160, 255)), ((0, 7), PURPLE[2]), ((7, 7), (214, 160, 255)), ((0, 0), PURPLE[2])]
@@ -674,10 +671,10 @@ def main():
     if "--preview" in sys.argv:
         img.resize((img.width * 12, img.height * 12), Image.NEAREST).save(sys.argv[sys.argv.index("--preview") + 1])
     lines = block(items)
-    for path in ITEM_XMLS:
-        write_xml(path, lines)
-        # the party buffs reach further (tools/rework_buff_auras.py)
-        rework_buff_auras.rework_file(path)
+    path = ITEMS_XML
+    write_xml(path, lines)
+    # the party buffs reach further (tools/rework_buff_auras.py)
+    rework_buff_auras.rework_file(path)
     print(f"{len(SPRITES)} sprites, {len(SHARDS)} shards and {len(ASCENDED)} Ascended items")
 
 

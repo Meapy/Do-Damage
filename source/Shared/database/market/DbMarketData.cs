@@ -32,6 +32,12 @@ namespace Shared.database.market
         // A fixed price its seller takes no offers on (2.6.12; every older listing takes them).
         [JsonProperty("noOffers", DefaultValueHandling = DefaultValueHandling.Ignore)] public bool NoOffers;
 
+        // Listed by a Hard Mode character (2.7.10): its id, 0 for any other. Unsold, the item is
+        // that character's alone while it lives. Tax: what the Broker keeps of the sale in percent,
+        // whichever currency it's in (0: the currency's own tax).
+        [JsonProperty("hardChar", DefaultValueHandling = DefaultValueHandling.Ignore)] public int HardChar;
+        [JsonProperty("tax", DefaultValueHandling = DefaultValueHandling.Ignore)] public int Tax;
+
         // What buying it outright costs: the price, or an auction's buy-now price (0: it can't be).
         [JsonIgnore] public int BuyNow => Auction ? Buyout : Price;
     }

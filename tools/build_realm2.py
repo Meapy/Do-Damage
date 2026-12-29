@@ -15,15 +15,14 @@ Outputs (generated, don't edit):
   Encounters;
 - the picture and size of each pet and ally that looks like a realm monster (LOOKALIKES), in the
   Permapets and CustomItems XML;
-- Realm2Grounds.xml and Realm2Objects.xml, in source/Shared/resources/xml/custom and the client's
-  custom/xmls (the realm event bosses with their Empowered shots, tools/realm_empowered.py);
+- Realm2Grounds.xml and Realm2Objects.xml, in assets/xml/custom (the realm event bosses with their Empowered shots, tools/realm_empowered.py);
 - Realm2Chars48x48.png and Realm2Chars80x80.png (the small monsters; the bosses and the gods:
   realm2/drawn), Realm2Floors128x128.png (the pictures painted across floors), Realm2Models128x128.png and custom/objects/realm2*.obj (solid
   scenery, realm2/solid.py);
 - the sheets Realm2Env8x8.png (the key), Realm2Env16x16.png (floors and walls, realm2/drawn/floors.py;
   the portal), Realm2Env32x32.png (the waystones), Realm2Scenery48x48.png (realm2/drawn/props.py) and
   Realm2Shots32x32.png (the monsters' shots, realm2/drawn/shots.py), in the client's custom/images,
-  all of them registered for the Rust client by tools/gen_rs_manifest.py.
+  all of them listed in assets/manifest.json.
 Type codes are kept stable in tools/realm2/types.json. Needs Pillow.
 """
 import glob
@@ -43,14 +42,12 @@ from realm2.drawn.floors import (p_carpet, p_comb, p_cracks, p_dunes, p_flagston
 import realm_empowered  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-XML_DIR = os.path.join(ROOT, "source", "Shared", "resources", "xml")
-CLIENT = os.path.join(ROOT, "client", "src", "kabam", "rotmg", "assets")
+XML_DIR = os.path.join(ROOT, "assets", "xml")
+CLIENT = os.path.join(ROOT, "assets")
 IMAGES = os.path.join(CLIENT, "custom", "images")
 OUT_XML = {
-    "grounds": [os.path.join(XML_DIR, "custom", "Realm2Grounds.xml"),
-                os.path.join(CLIENT, "custom", "xmls", "Realm2Grounds.xml")],
-    "objects": [os.path.join(XML_DIR, "custom", "Realm2Objects.xml"),
-                os.path.join(CLIENT, "custom", "xmls", "Realm2Objects.xml")],
+    "grounds": os.path.join(XML_DIR, "custom", "Realm2Grounds.xml"),
+    "objects": os.path.join(XML_DIR, "custom", "Realm2Objects.xml"),
 }
 TYPES = os.path.join(ROOT, "tools", "realm2", "types.json")
 GROUND_TYPES = (0x7800, 0x7900)
@@ -775,14 +772,11 @@ SOUNDS = {
 
 PORTAL_ID = "Realm2"            # /spawn realm2 finds it by name
 BEACON_ID = "R2 Waystone Beacon"
-TOWER_XML = [os.path.join(XML_DIR, "prod", "EmbeddedData_EncountersCXML.xml"),
-             os.path.join(CLIENT, "prod", "xmls", "Encounters.xml")]
+TOWER_XML = os.path.join(XML_DIR, "prod", "Encounters.xml")
 # pets and an ally drawn as a realm monster, in XML of their own: each points at that monster's picture,
 # at a size of its own
-PERMAPETS_XML = [os.path.join(XML_DIR, "prod", "EmbeddedData_PermapetsCXML.xml"),
-                 os.path.join(CLIENT, "prod", "xmls", "Permapets.xml")]
-ITEMS_XML = [os.path.join(XML_DIR, "custom", "CustomItems.xml"),
-             os.path.join(CLIENT, "custom", "xmls", "CustomItems.xml")]
+PERMAPETS_XML = os.path.join(XML_DIR, "prod", "Permapets.xml")
+ITEMS_XML = os.path.join(XML_DIR, "custom", "CustomItems.xml")
 LOOKALIKES = [(PERMAPETS_XML, oid + suffix, like, size, shot) for oid, like, size, shot in (
                   ("Abyssal Krakenling", "R2 Abyssal Kraken", 14, 70), ("Ember Matriarch", "R2 Wyrm Matriarch", 14, 70),
                   ("Kitsune Spirit", "R2 Kitsune Spirit", 20, 55), ("Jade Golem", "R2 Jade Golem", 11, 50),
@@ -862,7 +856,7 @@ def shot_size(size, cell):
 
 
 def model_file(name):
-    """The OBJ file a model is written to (tools/gen_rs_manifest.py lists them)."""
+    """The OBJ file a model is written to (listed in assets/manifest.json)."""
     return "realm2" + re.sub(r"\W", "", name[3:]) + ".obj"
 
 
@@ -985,7 +979,7 @@ def build(preview=None):
     parts = (camp_scenery, waystone, land_scenery, land_scenery2)
     for part in parts:
         objects += solid_scenery(types, (models128, floors128), part.MODELS, part.FLOORS)
-    # an OBJ no model writes any more would still be listed and loaded (gen_rs_manifest.py)
+    # an OBJ no model writes any more would still be listed and loaded (assets/manifest.json)
     files = [model_file(name) for part in parts for name in part.MODELS]
     assert len(set(files)) == len(files), "two models write the same OBJ file"
     for old in glob.glob(os.path.join(MODELS_DIR, "realm2*.obj")):
@@ -1076,7 +1070,7 @@ def build(preview=None):
     # the monsters' shots, three frames each (realm2/drawn/shots.py)
     shots32 = Sheet(32, cols=24)
     fired = {p.findtext("ObjectId") for o in objects for p in o.findall("Projectile")}
-    for name, (draw, time, ghosts, spin) in shots2.SHOTS.items():
+    for name, (draw, time, spin) in shots2.SHOTS.items():
         if name not in fired:
             raise SystemExit("nothing fires %s" % name)
         frames = [shots32.add(draw(f)) for f in range(3)]
@@ -1088,8 +1082,6 @@ def build(preview=None):
             texture(sub(anim, "Frame", time=str(time)), SHOTS32[0], i)
         if spin:
             sub(o, "Rotation", spin)
-        if ghosts:
-            sub(o, "Afterimage", ghosts)
         objects.append(o)
 
     # the portal: a gateway like the realm's, a gem for each land round its arch and a vortex
@@ -1133,8 +1125,8 @@ def build(preview=None):
     retexture_tower(tower, corpse)
 
     # the pets and the ally that look like a small monster
-    for paths, oid, like, size, small in LOOKALIKES:
-        point_at(paths, oid, chars[pictures[like][0]][1][0], cells[like], size, small)
+    for path, oid, like, size, small in LOOKALIKES:
+        point_at(path, oid, chars[pictures[like][0]][1][0], cells[like], size, small)
 
     # the key
     o = ET.Element("Object", {"type": types.get("objects", KEY_ID), "id": KEY_ID})
@@ -1152,8 +1144,6 @@ def build(preview=None):
     sub(o, "Soulbound")
     objects.append(o)
 
-    for path in OUT_XML["grounds"]:
-        os.makedirs(os.path.dirname(path), exist_ok=True)
     write_xml(OUT_XML["grounds"], "GroundTypes", grounds, "Realm 2's grounds: generated by tools/build_realm2.py, don't edit")
     write_xml(OUT_XML["objects"], "Objects", objects, "Realm 2's scenery, walls, monsters, portal and key: generated by tools/build_realm2.py, don't edit")
 
@@ -1169,7 +1159,7 @@ def build(preview=None):
 
 def retexture_tower(frames, corpse):
     """The Pentaract Tower's texture and animation, and its corpse's texture, in the realm's
-    Encounters XML (server and client), pointed at these cells of the 16x16 sheet. The frames play as
+    Encounters XML, pointed at these cells of the 16x16 sheet. The frames play as
     the old tower's did: dim, lit, dim, a blaze, the veins, lit, the veins, a blaze."""
     dim, lit, blaze, veins = frames
     order = [(dim, 0.2), (lit, 0.4), (dim, 0.2), (blaze, 0.1), (veins, 0.2), (lit, 0.4), (veins, 0.2), (blaze, 0.1)]
@@ -1183,49 +1173,46 @@ def retexture_tower(frames, corpse):
     for index, time in order:
         tower += ['         <Frame time="%s">' % time] + tex(12, index) + ["         </Frame>"]
     tower += ["      </Animation>"]
-    for path in TOWER_XML:
-        with open(path, encoding="iso-8859-1", newline="") as f:
-            text = f.read()
-        nl = "\r\n" if "\r\n" in text else "\n"
-        for oid, lines in (("Pentaract Tower", tower), ("Pentaract Tower Corpse", tex(6, corpse))):
-            m = re.search(r'(<Object type="[^"]+" id="%s">)(.*?)(\s*</Object>)' % re.escape(oid), text, re.S)
-            if not m:
-                raise SystemExit("%s: no %s" % (path, oid))
-            body = re.sub(r'\s*<Animation\b.*?</Animation>', "", m.group(2), flags=re.S)
-            t = re.search(r'\s*<Texture>.*?</Texture>', body, re.S)
-            body = body[:t.start()] + nl + nl.join(lines) + body[t.end():]
-            text = text[:m.start(2)] + body + text[m.end(2):]
-        with open(path, "w", encoding="iso-8859-1", newline="") as f:
-            f.write(text)
+    with open(TOWER_XML, encoding="iso-8859-1", newline="") as f:
+        text = f.read()
+    nl = "\r\n" if "\r\n" in text else "\n"
+    for oid, lines in (("Pentaract Tower", tower), ("Pentaract Tower Corpse", tex(6, corpse))):
+        m = re.search(r'(<Object type="[^"]+" id="%s">)(.*?)(\s*</Object>)' % re.escape(oid), text, re.S)
+        if not m:
+            raise SystemExit("%s: no %s" % (TOWER_XML, oid))
+        body = re.sub(r'\s*<Animation\b.*?</Animation>', "", m.group(2), flags=re.S)
+        t = re.search(r'\s*<Texture>.*?</Texture>', body, re.S)
+        body = body[:t.start()] + nl + nl.join(lines) + body[t.end():]
+        text = text[:m.start(2)] + body + text[m.end(2):]
+    with open(TOWER_XML, "w", encoding="iso-8859-1", newline="") as f:
+        f.write(text)
 
 
-def point_at(paths, oid, sheet, index, size, shot):
-    """An object's animated picture in another XML (server's and client's), pointed at this cell, and
+def point_at(path, oid, sheet, index, size, shot):
+    """An object's animated picture in another XML, pointed at this cell, and
     its size (an item has none)."""
-    for path in paths:
-        with open(path, encoding="iso-8859-1", newline="") as f:
-            text = f.read()
-        at = re.search(r'<Object type="[^"]+" id="%s">.*?</Object>' % re.escape(oid), text, re.S)
-        block, n = re.subn(r"(<AnimatedTexture>\s*<File>)[^<]*(</File>\s*<Index>)[^<]*", lambda m: "%s%s%s%d" % (m.group(1), sheet, m.group(2), index), at.group(0))
-        if n != 1:
-            raise SystemExit("%s: no animated picture for %s" % (path, oid))
-        # its shots keep a size of their own: without one they'd be drawn at the creature's
-        block = re.sub(r"<Projectile\b[^>]*>(?:(?!</Projectile>).)*</Projectile>",
-                       lambda m: m.group(0) if "<Size>" in m.group(0) else re.sub(r"(\s*)(<Speed>)", r"\1<Size>%d</Size>\1\2" % shot, m.group(0), count=1), block, flags=re.S)
-        block = re.sub(r"(<Size>)\d+(</Size>\s*(?:<ShadowSize>|<Projectile))", lambda m: m.group(1) + str(size) + m.group(2), block)
-        with open(path, "w", encoding="iso-8859-1", newline="") as f:
-            f.write(text[:at.start()] + block + text[at.end():])
+    with open(path, encoding="iso-8859-1", newline="") as f:
+        text = f.read()
+    at = re.search(r'<Object type="[^"]+" id="%s">.*?</Object>' % re.escape(oid), text, re.S)
+    block, n = re.subn(r"(<AnimatedTexture>\s*<File>)[^<]*(</File>\s*<Index>)[^<]*", lambda m: "%s%s%s%d" % (m.group(1), sheet, m.group(2), index), at.group(0))
+    if n != 1:
+        raise SystemExit("%s: no animated picture for %s" % (path, oid))
+    # its shots keep a size of their own: without one they'd be drawn at the creature's
+    block = re.sub(r"<Projectile\b[^>]*>(?:(?!</Projectile>).)*</Projectile>",
+                   lambda m: m.group(0) if "<Size>" in m.group(0) else re.sub(r"(\s*)(<Speed>)", r"\1<Size>%d</Size>\1\2" % shot, m.group(0), count=1), block, flags=re.S)
+    block = re.sub(r"(<Size>)\d+(</Size>\s*(?:<ShadowSize>|<Projectile))", lambda m: m.group(1) + str(size) + m.group(2), block)
+    with open(path, "w", encoding="iso-8859-1", newline="") as f:
+        f.write(text[:at.start()] + block + text[at.end():])
 
 
-def write_xml(paths, root_tag, elements, comment):
+def write_xml(path, root_tag, elements, comment):
     root = ET.Element(root_tag)
     for e in elements:
         root.append(e)
     ET.indent(root, "\t")
     text = "<!-- %s -->\n%s\n" % (comment, ET.tostring(root, encoding="unicode"))
-    for p in paths:
-        with open(p, "w", encoding="utf-8", newline="\r\n") as f:
-            f.write(text)
+    with open(path, "w", encoding="utf-8", newline="\r\n") as f:
+        f.write(text)
 
 
 def save_preview(sheets, path):

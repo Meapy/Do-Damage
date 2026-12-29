@@ -44,7 +44,7 @@ namespace WorldServer.logic.behaviors
     {
         private readonly int _directions, _index;
         private readonly double _sight;
-        private Cooldown _coolDown;
+        private readonly Cooldown _coolDown;
 
         public ShootRandomDirection(int directions, int index, Cooldown coolDown, double sight = 20)
         {

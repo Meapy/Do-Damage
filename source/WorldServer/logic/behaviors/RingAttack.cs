@@ -14,11 +14,11 @@ namespace WorldServer.logic.behaviors
         private readonly int _projectileIndex;
         private readonly bool _seeInvis;
         private readonly bool _useSavedAngle;
-        private float? _angleToIncrement;
-        private Cooldown _coolDown;
-        private float? _fixedAngle;
-        private float? _offset;
-        private float? _radius;
+        private readonly float? _angleToIncrement;
+        private readonly Cooldown _coolDown;
+        private readonly float? _fixedAngle;
+        private readonly float? _offset;
+        private readonly float? _radius;
 
         public RingAttack(double radius, int count, double offset, int projectileIndex, double angleToIncrement, double? fixedAngle = null, Cooldown coolDown = new Cooldown(), bool seeInvis = false, bool useSavedAngle = false)
         {

@@ -29,18 +29,23 @@ namespace WorldServer.core.market
     //   while away) or the gold (less GoldTaxPercent) and puts the item in the buyer's inventory,
     //   or their Marketplace box when it's full. Taking a listing back works the same way for the
     //   seller.
+    // - A Hard Mode character sells (listings, auctions, buy orders) but never buys, and the Broker
+    //   keeps HardModeTaxPercent of its sales in either currency (DbMarketData.Tax). What it lists
+    //   and doesn't sell is its own until it dies (HardModeRules.MarketHolds).
     // - Listings end after their time (1, 3 or 7 days): the sweeper puts the item in the seller's
     //   box. Items wait in the box, imprints and all, until collected from the window.
     // - Sellers hear of sales and expiries at once if they're playing, else when they next come
     //   to the Nexus (OnEnterNexus).
     public sealed partial class Marketplace
     {
-        // the Market Broker's class (Shared/resources/xml/custom/CustomObjects.xml): walking up
+        // the Market Broker's class (assets/xml/custom/CustomObjects.xml): walking up
         // to it opens the window in the Rust client
         public const string BrokerClass = "MarketNPC";
         public const int TaxPercent = 5;
         // the tax on a sale for gold
         public const int GoldTaxPercent = 10;
+        // the tax on what a Hard Mode character sells, in either currency
+        public const int HardModeTaxPercent = 50;
         public const int MaxListings = 10;
         // Listing slots players can buy on top of MaxListings, for fame: the first SlotPriceStep,
         // each one after SlotPriceStep more than the last.
@@ -183,8 +188,9 @@ namespace WorldServer.core.market
         // Whether the window may refresh now: a few a second at most.
         public bool MayView(Player player) => Take(_views, player.AccountId, 4, 2);
 
-        // Why this player can't use the Marketplace now, or null. rate: count it as an action.
-        public string Refusal(Player player, bool rate = true)
+        // Why this player can't use the Marketplace now, or null. rate: count it as an action;
+        // buying: a purchase, offer, bid or buy order, which a Hard Mode character can't make.
+        public string Refusal(Player player, bool rate = true, bool buying = false)
         {
             var acc = player.Client?.Account;
             if (acc == null)
@@ -195,7 +201,7 @@ namespace WorldServer.core.market
                 return "The Marketplace is in the Nexus: /market takes you to it.";
             if (acc.Guest)
                 return "Register an account to trade on the Marketplace.";
-            if (player.IsHardMode)
+            if (buying && player.IsHardMode)
                 return HardModeRules.NoMarket;
             if (!acc.NameChosen)
                 return "Choose a name before trading on the Marketplace.";
@@ -237,6 +243,11 @@ namespace WorldServer.core.market
             listing.Auction = auction;
             listing.Buyout = auction ? buyout : 0;
             listing.NoOffers = !auction && noOffers;
+            if (player.IsHardMode)
+            {
+                listing.HardChar = player.Client.Character.CharId;
+                listing.Tax = HardModeTaxPercent;
+            }
             return listing;
         }
 
@@ -245,7 +256,7 @@ namespace WorldServer.core.market
         {
             var unit = Unit(l.Currency);
             if (!l.Auction)
-                return $"Listed {name}{where} for {l.Price:N0} {unit}. You'll get {Net(l.Price, l.Currency):N0} when it sells.";
+                return $"Listed {name}{where} for {l.Price:N0} {unit}. You'll get {Net(l.Price, Tax(l)):N0} when it sells.";
             return l.Buyout > 0
                 ? $"Put {name}{where} up for auction from {l.Price:N0} {unit}, or {l.Buyout:N0} to buy it now. The highest bid wins when it ends."
                 : $"Put {name}{where} up for auction from {l.Price:N0} {unit}. The highest bid wins when it ends.";
@@ -261,8 +272,14 @@ namespace WorldServer.core.market
         // The tax on a sale in this currency, in percent.
         public static int Tax(CurrencyType currency) => currency == CurrencyType.Gold ? GoldTaxPercent : TaxPercent;
 
-        // The seller's share of a price.
-        public static int Net(int price, CurrencyType currency = CurrencyType.Fame) => price - price * Tax(currency) / 100;
+        // The tax on what this player sells now.
+        public static int Tax(Player player, CurrencyType currency) => player.IsHardMode ? HardModeTaxPercent : Tax(currency);
+
+        // The tax on this listing's sale: its own, or its currency's.
+        public static int Tax(DbMarketData listing) => listing.Tax > 0 ? listing.Tax : Tax(Paid(listing.Currency));
+
+        // The seller's share of a price at this tax.
+        public static int Net(int price, int tax) => (int)(price - (long)price * tax / 100);
 
         // "fame" or "gold", as the messages name a price's currency.
         public static string Unit(CurrencyType currency) => currency == CurrencyType.Gold ? "gold" : "fame";
@@ -447,7 +464,10 @@ namespace WorldServer.core.market
             var datas = raw[1].IsNull ? null : Newtonsoft.Json.JsonConvert.DeserializeObject<ItemData[]>((string)raw[1]);
             var item = ItemOf(types[slot]);
             var data = datas != null && slot < datas.Length ? datas[slot] : null;
-            if (HardModeRules.SealHolds(player, data))
+            // a Hard Mode character sells what it put in itself, others what no living one sealed
+            if (player.IsHardMode && !HardModeRules.Own(player, data))
+                return (null, HardModeRules.NoTake);
+            if (!player.IsHardMode && HardModeRules.SealHolds(player, data))
                 return (null, HardModeRules.Sealed);
             data = HardModeRules.Unseal(data);
 
@@ -588,7 +608,7 @@ namespace WorldServer.core.market
         // inventory, or the box when it's full.
         public (bool Ok, string Message) Buy(Player player, int id, int expectedPrice)
         {
-            var refusal = Refusal(player);
+            var refusal = Refusal(player, buying: true);
             if (refusal != null)
                 return (false, refusal);
             var listing = Listing(id);
@@ -673,7 +693,9 @@ namespace WorldServer.core.market
                 return (false, Describe(MarketStore.Result.NotYours));
             var item = ItemOf(listing.ItemType);
             var data = DataOf(listing.ItemData);
-            var slot = item != null ? FreeSlot(player) : -1;
+            // one another character listed waits in the box for it (HardModeRules.MarketHolds)
+            var held = HardModeRules.MarketHolds(player, listing.HardChar) != null;
+            var slot = item != null && !held ? FreeSlot(player) : -1;
             var (items, datas) = slot >= 0 ? WithSlot(player, slot, item, data) : (null, null);
             (MarketStore.Result Result, bool InInventory, int[] Touched) r;
             try
@@ -692,6 +714,8 @@ namespace WorldServer.core.market
                 SetSlot(player, slot, item, data);
             NotifyAll(r.Touched);
             StaticLogger.Instance.Info($"Marketplace: <{player.Name} {acc.AccountId}> took back {listing.ItemType:x4} ({id})");
+            if (held)
+                return (true, $"Took back {Name(listing)}: it's in your Marketplace box, for {(listing.HardChar != 0 ? "the Hard Mode character that listed it" : "a character that isn't Hard Mode")}.");
             return (true, r.InInventory ? $"Took back {Name(listing)}." : $"Took back {Name(listing)}: your inventory is full, so it's in your Marketplace box.");
         }
 
@@ -714,6 +738,12 @@ namespace WorldServer.core.market
             var box = Store.Box(acc.AccountId).Where(e => boxId == 0 || e.Item.BoxId == boxId).ToList();
             if (box.Count == 0)
                 return (false, boxId == 0 ? "Your Marketplace box is empty." : "That item has already been collected.");
+            // what's another character's to collect stays
+            var holds = box.Select(e => HardModeRules.MarketHolds(player, e.Item.HardChar)).ToList();
+            var why = holds.FirstOrDefault(h => h != null);
+            box = box.Where((_, i) => holds[i] == null).ToList();
+            if (box.Count == 0)
+                return (false, why);
             var took = new List<string>();
             foreach (var (entry, raw) in box)
             {
@@ -810,7 +840,7 @@ namespace WorldServer.core.market
             var price = $"{n.Price:N0} {Unit(Paid(n.Currency))}";
             return n.Kind switch
             {
-                "sold" => $"{n.Other} bought your {item} for {price}: you got {n.Net:N0} after the {Tax(Paid(n.Currency))}% tax.",
+                "sold" => $"{n.Other} bought your {item} for {price}: you got {n.Net:N0} after the {(n.Tax > 0 ? n.Tax : Tax(Paid(n.Currency)))}% tax.",
                 "expired" => $"Your {item} didn't sell in time: it's waiting in your Marketplace box.",
                 "bought" => $"You bought {item} from {n.Other} for {price}: it's waiting in your Marketplace box.",
                 "offer_in" => $"{n.Other} offered {price} for your {item}: accept or decline it on the Marketplace's Offers tab.",

@@ -3,7 +3,9 @@ title: Quests and rewards
 nav: 34
 section: The Nexus
 icon: The Tinkerer
-summary: Quests in Do Damage: daily, weekly and monthly quests, the daily login reward, achievements and ranks, and the server's community goals.
+summary: Quests in Do Damage, a RotMG private server: daily, weekly and monthly quests, the daily login reward, achievements and ranks, and community goals.
+head: RotMG quests, daily login and achievements
+shot: quest-log
 blurb: Daily, weekly and monthly quests, the login reward, achievements and community goals.
 ---
 Press <kbd>J</kbd> for the **quest log**. Everything in it is for your whole account: progress on
@@ -56,6 +58,9 @@ Log in and collect a reward from the Chronicler once a day. The track has
 {{v:quests_login_days}} days, with bigger rewards at the end of each week, and starts again after.
 Missing a day never loses your place: the track only moves on when you collect. You need 5 rank
 stars to collect it.
+
+Most months there's a gift on the same tab too, such as a pet or a character slot: one per account,
+claimed once before its last day, also from 5 rank stars. It goes to your vault's gift chest.
 
 ## Achievements
 

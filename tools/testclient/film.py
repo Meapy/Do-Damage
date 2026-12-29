@@ -4,7 +4,7 @@
 
 Runs client-rs/target/debug/betterskillys.exe from here with those flags, saves its own window (found by its process id)
 as <prefix>_<seconds>.png at each time, counted from its first chat line in a world, then closes
-it. Its log goes to <prefix>.log. The client uses this PC's own options (Music off there means none
+it. The window goes behind the others at the first picture, out of the way. Its log goes to <prefix>.log. The client uses this PC's own options (Music off there means none
 here): set CLIENT_APPDATA to a folder with its own betterSkillys-rs/settings.txt to test with others."""
 import ctypes, subprocess, sys, time, os
 from ctypes import wintypes
@@ -25,7 +25,10 @@ def window(pid):
         p=wintypes.DWORD(); u.GetWindowThreadProcessId(h,ctypes.byref(p))
         if p.value==pid and u.IsWindowVisible(h): found.append(h)
         return True
-    u.EnumWindows(cb,0); return found[0] if found else None
+    u.EnumWindows(cb,0)
+    def area(h):        # the client has an empty helper window too
+        r=wintypes.RECT(); u.GetClientRect(h,ctypes.byref(r)); return r.right*r.bottom
+    return max(found,key=lambda h:(area(h),u.GetWindowTextLengthW(h))) if found else None
 def grab(h,out):
     r=wintypes.RECT(); u.GetClientRect(h,ctypes.byref(r)); w,hh=r.right,r.bottom
     dc=u.GetDC(h); m=g.CreateCompatibleDC(dc); b=g.CreateCompatibleBitmap(dc,w,hh); g.SelectObject(m,b)
@@ -42,11 +45,15 @@ p=subprocess.Popen([os.path.abspath('client-rs/target/debug/betterskillys.exe')]
 try:
     t0=time.time()
     while time.time()-t0<60 and 'game] chat' not in open(out+'.log',errors='ignore').read(): time.sleep(.3)
-    print('joined after %.1f'%(time.time()-t0)); t0=time.time()
+    if 'game] chat' not in open(out+'.log',errors='ignore').read(): sys.exit('never joined a world: is the world server up?')
+    print('joined after %.1f'%(time.time()-t0)); t0=time.time(); behind=False
     for t in times:
         while time.time()-t0<t: time.sleep(.02)
         if p.poll() is not None: print('client ended'); break
         h=window(p.pid)
-        if h: grab(h,'%s_%05.1f.png'%(out,t))
+        if h:
+            if u.IsIconic(h): u.ShowWindow(h,4); behind=False; time.sleep(.2)       # shown again, without the focus
+            if not behind: u.SetWindowPos(ctypes.c_void_p(h),ctypes.c_void_p(1),0,0,0,0,0x13); behind=True
+            grab(h,'%s_%06.2f.png'%(out,t))
 finally:
     if p.poll() is None: p.terminate()

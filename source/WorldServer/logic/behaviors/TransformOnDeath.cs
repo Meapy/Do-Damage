@@ -7,8 +7,8 @@ namespace WorldServer.logic.behaviors
 {
     internal class TransformOnDeath : Behavior
     {
-        private int max;
-        private int min;
+        private readonly int max;
+        private readonly int min;
         private readonly float probability;
         private readonly ushort target;
 
@@ -27,10 +27,7 @@ namespace WorldServer.logic.behaviors
                 if (Entity.Resolve(host.GameServer, target) is Portal && host.World.IdName.Contains("Arena"))
                     return;
 
-                if (min > max)
-                    max = min;//exception error
-
-                var count = Random.Next(min, max + 1);
+                var count = Random.Next(min, Math.Max(min, max) + 1);
 
                 for (var i = 0; i < count; i++)
                 {

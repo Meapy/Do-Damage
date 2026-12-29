@@ -25,7 +25,7 @@ namespace Tests
 
         private static BehaviorDb Load()
         {
-            var res = new Resources(Path.Combine(AppContext.BaseDirectory, "resources"), true, false);
+            var res = GameFiles.Resources;
             // BehaviorDb reads the game data through its GameServer; nothing else is needed
             var server = (GameServer)RuntimeHelpers.GetUninitializedObject(typeof(GameServer));
             typeof(GameServer).GetProperty(nameof(GameServer.Resources)).SetValue(server, res);
@@ -37,7 +37,11 @@ namespace Tests
         private static IEnumerable<State> AllStates(State state) => new[] { state }.Concat(state.States.SelectMany(AllStates));
 
         private static T Field<T>(object o, string name) =>
-            (T)o.GetType().GetField(name, BindingFlags.Instance | BindingFlags.NonPublic).GetValue(o);
+            (T)FieldOf(o.GetType(), name).GetValue(o);
+
+        // GetField doesn't look at a base class's private fields
+        private static FieldInfo FieldOf(Type t, string name) =>
+            t == null ? null : t.GetField(name, BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.DeclaredOnly) ?? FieldOf(t.BaseType, name);
 
         private IEnumerable<(string Monster, State State)> Monsters()
         {
@@ -124,7 +128,8 @@ namespace Tests
         [Fact]
         public void FrozenCourtStatesAreTheirOwn()
         {
-            foreach (var boss in new[] { "Kaldrun, the Rime Warden", "Ysolde, the Aurora Oracle", "Hrimgar, the Frost Reaver" })
+            foreach (var boss in new[] { "Kaldrun, the Rime Warden", "Ysolde, the Aurora Oracle", "Hrimgar, the Frost Reaver",
+                "Elder Kaldrun, the Rime Warden", "Elder Ysolde, the Aurora Oracle", "Elder Hrimgar, the Frost Reaver" })
             {
                 var names = Monsters().Where(m => m.Monster == boss && m.State.Name != "").Select(m => m.State.Name).ToList();
                 var twice = names.GroupBy(n => n).Where(g => g.Count() > 1).Select(g => g.Key).ToList();
@@ -161,25 +166,95 @@ namespace Tests
                 Assert.Contains(state, Names(data.IdToObjectType[id]));
         }
 
-        // One Shoot is shared by every monster of a kind, so what changes as it fires (the cooldown,
-        // how far rotateAngle has turned) lives in the monster's state storage. A field that changes
-        // would turn every monster's pattern together and carry it from one phase into the next.
-        // PlayerTextTransition likewise keeps the chat line that matched per monster.
-        [Theory]
-        [InlineData("Shoot")]
-        [InlineData("AllyShoot")]
-        [InlineData("ShootTurning")]
-        [InlineData("ShootFormation")]
-        [InlineData("transitions.PlayerTextTransition")]
-        public void ShootersKeepNothingSharedBetweenMonsters(string name)
+        // A monster ordered into a state it hasn't got just carries on (OrderBase.Send), so part of the
+        // fight never comes: the Marble Colossus's rocks were told R-9-L and named theirs R-8-L.
+        [Fact]
+        public void EveryOrderNamesAStateThatIsThere()
         {
-            var type = typeof(BehaviorDb).Assembly.GetType("WorldServer.logic." + (name.Contains('.') ? name : "behaviors." + name));
-            Assert.NotNull(type);
-            var changing = type.GetFields(BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.DeclaredOnly)
-                .Where(f => !f.IsInitOnly)
-                .Select(f => f.Name)
-                .ToList();
-            Assert.Empty(changing);
+            var data = Db.Value.GameServer.Resources.GameData;
+            var found = new List<string>();
+            foreach (var (monster, state) in Monsters())
+                foreach (var o in state.Behaviors.Where(b => b.GetType().BaseType?.Name == "OrderBase"))
+                {
+                    var type = Field<ushort>(o, "_children");
+                    var name = Field<string>(o, "_targetStateName");
+                    if (Db.Value.Definitions.TryGetValue(type, out var def) && AllStates(def.Item1).All(s => s.Name != name))
+                        found.Add($"{monster}, {state.Name}: orders {data.ObjectTypeToId[type]} into {name}");
+                }
+            Assert.True(found.Count == 0, string.Join("\n", found));
+        }
+
+        // Of two states of one monster with the same name, transitions and orders reach only one.
+        [Fact]
+        public void NoMonsterHasTwoStatesOfOneName()
+        {
+            var data = Db.Value.GameServer.Resources.GameData;
+            var found = new List<string>();
+            foreach (var (type, def) in Db.Value.Definitions)
+                foreach (var twice in AllStates(def.Item1).Where(s => s.Name != "").GroupBy(s => s.Name).Where(g => g.Count() > 1))
+                    found.Add($"{(data.ObjectTypeToId.TryGetValue(type, out var id) ? id : type.ToString("x4"))}: {twice.Key}");
+            Assert.True(found.Count == 0, string.Join("\n", found));
+        }
+
+        // One behaviour or transition is shared by every monster of its kind, in worlds that tick on
+        // threads of their own: what it remembers belongs in the monster's state (StateStorage),
+        // so its fields are set once, as it's made. Those below are looked up the first time they're
+        // needed and are the same for every monster, or are set by a With...-like call as it's made.
+        private static readonly HashSet<string> SetOnce = new HashSet<string>
+        {
+            "Transition.<TargetState>k__BackingField", "OrderBase._targetState", "ColonyPairs._types", "MwClearTiles._types",
+            "DragonFlight.kinds", "OnGroundTransition._groundType", "CrucibleFloor._strikes", "CrucibleFloor._warns",
+        };
+
+        [Fact]
+        public void BehavioursKeepNothingInFieldsOfTheirOwn()
+        {
+            var kinds = typeof(BehaviorDb).Assembly.GetTypes()
+                .Where(t => !t.IsAbstract && (t.IsSubclassOf(typeof(Behavior)) || t.IsSubclassOf(typeof(Transition))));
+            var found = new List<string>();
+            foreach (var kind in kinds)
+                for (var t = kind; t != null && t != typeof(object); t = t.BaseType)
+                    foreach (var f in t.GetFields(BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public | BindingFlags.DeclaredOnly))
+                        if (!f.IsInitOnly && !SetOnce.Contains($"{t.Name}.{f.Name}"))
+                            found.Add($"{t.Name}.{f.Name}");
+            foreach (var line in found.Distinct().OrderBy(l => l))
+                _out.WriteLine(line);
+            Assert.Empty(found);
+        }
+
+        // DoomedRuntime.Spawn's monsters have no Terrain, so the realm neither counts nor thins them
+        // out (RealmManager.EnsurePopulation), and the limit in Reproduce is only for those standing
+        // close by: a monster that wanders off and makes more of itself fills the realm. The Metal
+        // Golems did, with four satellites each.
+        [Fact]
+        public void NoDoomedMonsterMakesMoreOfItself()
+        {
+            const BindingFlags fields = BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic;
+            var runtime = typeof(BehaviorDb).Assembly.GetType("WorldServer.logic.doomed.Behavior", true);
+
+            IEnumerable<object> Nodes(object node) => new[] { node }.Concat(node.GetType().GetFields(fields)
+                .Select(f => f.GetValue(node))
+                .SelectMany(v => v is Array many ? many.Cast<object>() : new[] { v })
+                .Where(runtime.IsInstanceOfType)
+                .SelectMany(Nodes));
+
+            var reproducing = 0;
+            var found = new List<string>();
+            var data = Db.Value.GameServer.Resources.GameData;
+            foreach (var (monster, state) in Monsters())
+                foreach (var b in state.Behaviors.Where(b => b.GetType().Name == "DoomedBehaves"))
+                {
+                    var def = b.GetType().GetField("_def", fields).GetValue(b);
+                    var roots = (Array)def.GetType().GetField("Behaviors", fields).GetValue(def);
+                    foreach (var node in roots.Cast<object>().SelectMany(Nodes).Where(n => n.GetType().Name == "Reproduce"))
+                    {
+                        reproducing++;
+                        if (Field<ushort?>(node, "objType") == data.IdToObjectType[monster])
+                            found.Add(monster);
+                    }
+                }
+            Assert.True(reproducing > 0, "no Reproduce found: the walk through the behaviours is broken");
+            Assert.True(found.Count == 0, string.Join(", ", found));
         }
 
         // a shot of a kind the monster hasn't got is never fired, and nobody is told

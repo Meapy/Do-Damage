@@ -196,19 +196,19 @@ namespace WorldServer.logic.doomed
             null,
             new LootBehavior(
                         new LootDef(0, 6, 0, 8,
-                            Tuple.Create(0.1, (ILoot) new TierLoot(1, ItemType.Ability)),
-                            Tuple.Create(0.1, (ILoot) new TierLoot(2, ItemType.Ability)),
+                            Tuple.Create(0.05, (ILoot) new TierLoot(1, ItemType.Ability)),
+                            Tuple.Create(0.05, (ILoot) new TierLoot(2, ItemType.Ability)),
                             Tuple.Create(0.5, (ILoot) PotionLoot.Instance)
                             ),
                         Tuple.Create(100, new LootDef(0, 3, 0, 8,
-                            Tuple.Create(0.20, (ILoot) new TierLoot(6, ItemType.Weapon)),
-                            Tuple.Create(0.12, (ILoot) new TierLoot(7, ItemType.Weapon)),
-                            Tuple.Create(0.20, (ILoot) new TierLoot(6, ItemType.Armor)),
-                            Tuple.Create(0.12, (ILoot) new TierLoot(7, ItemType.Armor)),
-                            Tuple.Create(0.80, (ILoot) new TierLoot(2, ItemType.Ring)),
-                            Tuple.Create(0.20, (ILoot) new TierLoot(3, ItemType.Ring)),
+                            Tuple.Create(0.1, (ILoot) new TierLoot(6, ItemType.Weapon)),
+                            Tuple.Create(0.06, (ILoot) new TierLoot(7, ItemType.Weapon)),
+                            Tuple.Create(0.1, (ILoot) new TierLoot(6, ItemType.Armor)),
+                            Tuple.Create(0.06, (ILoot) new TierLoot(7, ItemType.Armor)),
+                            Tuple.Create(0.4, (ILoot) new TierLoot(2, ItemType.Ring)),
+                            Tuple.Create(0.1, (ILoot) new TierLoot(3, ItemType.Ring)),
                             Tuple.Create(0.008, (ILoot)new ItemLoot("Ent Ancient Sword")),
-                            Tuple.Create(0.05, (ILoot) new TierLoot(3, ItemType.Ability))
+                            Tuple.Create(0.025, (ILoot) new TierLoot(3, ItemType.Ability))
                             ))
                         ));
 
@@ -294,8 +294,8 @@ namespace WorldServer.logic.doomed
                         Tuple.Create(0.06, (ILoot) new ItemLoot("Tincture of Dexterity")),
                         Tuple.Create(0.06, (ILoot) new ItemLoot("Tincture of Life")),
                         Tuple.Create(0.08, (ILoot) new ItemLoot("Green Drake Egg")),
-                        Tuple.Create(0.01, (ILoot) new StatPotionLoot(StatPotion.Att)),
-                        Tuple.Create(0.03, (ILoot) new TierLoot(7, ItemType.Armor))
+                        Tuple.Create(0.005, (ILoot) new StatPotionLoot(StatPotion.Att)),
+                        Tuple.Create(0.015, (ILoot) new TierLoot(7, ItemType.Armor))
                         ))
                     ));
 
@@ -322,20 +322,20 @@ namespace WorldServer.logic.doomed
             null,
             new LootBehavior(
                         new LootDef(0, 4, 0, 8,
-                            Tuple.Create(0.01, (ILoot) new TierLoot(1, ItemType.Ability)),
-                            Tuple.Create(0.01, (ILoot) new TierLoot(2, ItemType.Ability)),
-                            Tuple.Create(0.01, (ILoot) new TierLoot(5, ItemType.Weapon)),
-                            Tuple.Create(0.01, (ILoot) new TierLoot(5, ItemType.Armor)),
+                            Tuple.Create(0.005, (ILoot) new TierLoot(1, ItemType.Ability)),
+                            Tuple.Create(0.005, (ILoot) new TierLoot(2, ItemType.Ability)),
+                            Tuple.Create(0.005, (ILoot) new TierLoot(5, ItemType.Weapon)),
+                            Tuple.Create(0.005, (ILoot) new TierLoot(5, ItemType.Armor)),
                             Tuple.Create(0.5, (ILoot) PotionLoot.Instance)
                             ),
                         Tuple.Create(100, new LootDef(0, 2, 0, 8,
-                            Tuple.Create(0.10, (ILoot) new TierLoot(6, ItemType.Weapon)),
-                            Tuple.Create(0.06, (ILoot) new TierLoot(7, ItemType.Weapon)),
-                            Tuple.Create(0.10, (ILoot) new TierLoot(6, ItemType.Armor)),
-                            Tuple.Create(0.06, (ILoot) new TierLoot(7, ItemType.Armor)),
-                            Tuple.Create(0.20, (ILoot) new TierLoot(2, ItemType.Ring)),
-                            Tuple.Create(0.10, (ILoot) new TierLoot(3, ItemType.Ring)),
-                            Tuple.Create(0.01, (ILoot) new TierLoot(3, ItemType.Ability))
+                            Tuple.Create(0.05, (ILoot) new TierLoot(6, ItemType.Weapon)),
+                            Tuple.Create(0.03, (ILoot) new TierLoot(7, ItemType.Weapon)),
+                            Tuple.Create(0.05, (ILoot) new TierLoot(6, ItemType.Armor)),
+                            Tuple.Create(0.03, (ILoot) new TierLoot(7, ItemType.Armor)),
+                            Tuple.Create(0.1, (ILoot) new TierLoot(2, ItemType.Ring)),
+                            Tuple.Create(0.05, (ILoot) new TierLoot(3, ItemType.Ring)),
+                            Tuple.Create(0.005, (ILoot) new TierLoot(3, ItemType.Ability))
                             ))
                         ));
 
@@ -755,42 +755,6 @@ namespace WorldServer.logic.doomed
                         )
                     ));
 
-        // Christmas Oryx
-        public static readonly Definition M_Christmas_Oryx = new Definition(
-            new Behavior[] {
-                new RunBehaviors(
-                         SimpleWandering.Instance(1, 2f),
-                         OrderAllEntity.Instance(20, T("April Fools Egg"), Despawn.Instance),
-                         Cooldown.Instance(400, (MultiAttack.Instance(5, 0, 2, projectileIndex: 1))),
-                         Cooldown.Instance(4000, (RingAttack.Instance(4, 0, 2, projectileIndex: 2))),
-                         Cooldown.Instance(1000, (PredictiveMultiAttack.Instance(15, 15 * (float)Math.PI / 180, 2, 1, projectileIndex: 3))),
-                         Cooldown.Instance(750, PredictiveRingAttack.Instance(5, .5f, 12, 4)),
-                         Cooldown.Instance(1250, PredictiveMultiAttack.Instance(12, 10 * (float)Math.PI / 180, 5, 8))
-                         )
-            },
-            new ConditionalBehavior[] {
-                    new DeathPortal( T("Wine Cellar Portal"), 100, 100)
-                                                                   },
-            new LootBehavior(LootDef.Empty,
-                        Tuple.Create(100, new LootDef(10, 15, 12, 18,
-                            Tuple.Create(0.025, (ILoot)new ItemLoot("Doom Bow")),
-                            Tuple.Create(0.2, (ILoot)new TierLoot(8, ItemType.Ability)),
-                            Tuple.Create(0.2, (ILoot)new TierLoot(15, ItemType.Armor)),
-                            Tuple.Create(0.2, (ILoot)new TierLoot(14, ItemType.Weapon)),
-                            Tuple.Create(0.1, (ILoot)new ItemLoot("Doom Dirk")),
-                            Tuple.Create(0.9, (ILoot)new ItemLoot("Potion of Oryx")),
-                            Tuple.Create(0.1, (ILoot)new ItemLoot("Oceanic Nova")),
-                            Tuple.Create(0.025, (ILoot)new ItemLoot("Great Coil Snake Generator")),
-                            Tuple.Create(0.05, (ILoot)new ItemLoot("Lil' Oryx 3 Generator")),
-            
-            
-                            Tuple.Create(0.05, (ILoot)new ItemLoot("Flying Doom Daggers")),
-                           Tuple.Create(0.3, (ILoot)new ItemLoot("Candy Cane Sword")),
-                           Tuple.Create(0.3, (ILoot)new ItemLoot("The Snowball")),
-                           Tuple.Create(0.05, (ILoot)new ItemLoot("Santa's Hat")),
-                            Tuple.Create(0.3, (ILoot)new ItemLoot("The Agressive Caroller"))
-                    ))));
-
         // Christmas Present
         public static readonly Definition M_Christmas_Present = new Definition(
             new Behavior[] {
@@ -920,7 +884,7 @@ namespace WorldServer.logic.doomed
             null,
             new LootBehavior(
                     new LootDef(0, 2, 0, 8,
-                        Tuple.Create(0.03, (ILoot) new TierLoot(5, ItemType.Armor)),
+                        Tuple.Create(0.015, (ILoot) new TierLoot(5, ItemType.Armor)),
                         Tuple.Create(0.03, (ILoot) HpPotionLoot.Instance)
                         )
                     ));
@@ -961,7 +925,7 @@ namespace WorldServer.logic.doomed
                         Tuple.Create(0.03, (ILoot) MpPotionLoot.Instance)
                         ),
                     Tuple.Create(1, new LootDef(0, 1, 0, 8,
-                        Tuple.Create(0.05, (ILoot) new TierLoot(4, ItemType.Armor))
+                        Tuple.Create(0.025, (ILoot) new TierLoot(4, ItemType.Armor))
                         ))
                     ));
 
@@ -1039,7 +1003,7 @@ namespace WorldServer.logic.doomed
                         Tuple.Create(0.03, (ILoot) HpPotionLoot.Instance)
                         ),
                     Tuple.Create(1, new LootDef(0, 1, 0, 8,
-                        Tuple.Create(0.01, (ILoot) new TierLoot(2, ItemType.Ring))
+                        Tuple.Create(0.005, (ILoot) new TierLoot(2, ItemType.Ring))
                         ))
                     ));
 
@@ -1052,18 +1016,7 @@ namespace WorldServer.logic.doomed
             null);
 
         // Elder Abyss Idol
-        public static readonly Definition M_Elder_Abyss_Idol = new Definition(
-            new Behavior[] {
-                HpLesserPercent.Instance(0.999f,
-                new RunBehaviors(
-                    Cooldown.Instance(500, RingAttack.Instance(8, 0, 0, 0)),
-                    Cooldown.Instance(1000, RingAttack.Instance(4, 0, 45*(float) Math.PI/180, 1)),
-                    Cooldown.Instance(1000, MultiAttack.Instance(12, 10*(float) Math.PI/180, 3, 0, 2)),
-                    Cooldown.Instance(2500,
-                        If.Instance(EntityLesserThan.Instance(20, 4, T("AbyssTreasureLavaBomb")), TossEnemyAtPlayer.Instance(8, T("AbyssTreasureLavaBomb"))))
-                    ))
-            },
-            null,
+        public static readonly Definition M_Elder_Abyss_Idol = new Definition(null, null,
             new LootBehavior(LootDef.Empty,
                 Tuple.Create(100, new LootDef(0, 5, 0, 10,
                     Tuple.Create(0.5, (ILoot) new ItemLoot("Potion of Defense")),
@@ -1082,178 +1035,8 @@ namespace WorldServer.logic.doomed
                         Tuple.Create(0.03, (ILoot)new ItemLoot("Demon Blood"))
                     ))));
 
-        // Elder Active Sarcophagus
-        public static readonly Definition M_Elder_Active_Sarcophagus = new Definition(
-            new Behavior[] {
-                new RunBehaviors(
-                    Cooldown.Instance(2800, MultiAttack.Instance(966, 30 * (float)Math.PI / 360, 26, 0, projectileIndex: 0))
-                    )
-            },
-            null,
-            new LootBehavior(LootDef.Empty,
-                    Tuple.Create(100, new LootDef(0, 3, 0, 8,
-                        Tuple.Create(0.15, (ILoot)new ItemLoot("Health Potion")),
-                        Tuple.Create(0.15, (ILoot)new ItemLoot("Magic Potion")),
-                        Tuple.Create(0.09, (ILoot)new ItemLoot("Elder Tomb Key")),
-                        Tuple.Create(0.15, (ILoot)new ItemLoot("Tincture of Mana")),
-                        Tuple.Create(0.15, (ILoot)new ItemLoot("Tincture of Life")),
-                        Tuple.Create(0.15, (ILoot)new ItemLoot("Tincture of Dexterity"))
-                        ))));
-
-        // Elder Arachna Web Spoke 1
-        public static readonly Definition M_Elder_Arachna_Web_Spoke_1 = new Definition(
-            new Behavior[] {
-                new RunBehaviors(
-                    Once.Instance(SetConditionEffect.Instance(ConditionEffectIndex.Invulnerable)),
-                                Cooldown.Instance(150, AngleAttack.Instance(180 * (float)Math.PI / 180, projectileIndex: 0)),
-                                Cooldown.Instance(150, AngleAttack.Instance(120 * (float)Math.PI / 180, projectileIndex: 0)),
-                                Cooldown.Instance(150, AngleAttack.Instance(240 * (float)Math.PI / 180, projectileIndex: 0))
-                                )
-            },
-            null,
-            null);
-
-        // Elder Arachna Web Spoke 2
-        public static readonly Definition M_Elder_Arachna_Web_Spoke_2 = new Definition(
-            new Behavior[] {
-                new RunBehaviors(
-                    Once.Instance(SetConditionEffect.Instance(ConditionEffectIndex.Invulnerable)),
-                                Cooldown.Instance(150, AngleAttack.Instance(240 * (float)Math.PI / 180, projectileIndex: 0)),
-                                Cooldown.Instance(150, AngleAttack.Instance(180 * (float)Math.PI / 180, projectileIndex: 0)),
-                                Cooldown.Instance(150, AngleAttack.Instance(300 * (float)Math.PI / 180, projectileIndex: 0))
-                                )
-            },
-            null,
-            null);
-
-        // Elder Arachna Web Spoke 3
-        public static readonly Definition M_Elder_Arachna_Web_Spoke_3 = new Definition(
-            new Behavior[] {
-                new RunBehaviors(
-                    Once.Instance(SetConditionEffect.Instance(ConditionEffectIndex.Invulnerable)),
-                                Cooldown.Instance(150, AngleAttack.Instance(300 * (float)Math.PI / 180, projectileIndex: 0)),
-                                Cooldown.Instance(150, AngleAttack.Instance(240 * (float)Math.PI / 180, projectileIndex: 0)),
-                                Cooldown.Instance(150, AngleAttack.Instance(0 * (float)Math.PI / 180, projectileIndex: 0))
-                                )
-            },
-            null,
-            null);
-
-        // Elder Arachna Web Spoke 4
-        public static readonly Definition M_Elder_Arachna_Web_Spoke_4 = new Definition(
-            new Behavior[] {
-                new RunBehaviors(
-                    Once.Instance(SetConditionEffect.Instance(ConditionEffectIndex.Invulnerable)),
-                                Cooldown.Instance(150, AngleAttack.Instance(0 * (float)Math.PI / 180, projectileIndex: 0)),
-                                Cooldown.Instance(150, AngleAttack.Instance(60 * (float)Math.PI / 180, projectileIndex: 0)),
-                                Cooldown.Instance(150, AngleAttack.Instance(300 * (float)Math.PI / 180, projectileIndex: 0))
-                                )
-            },
-            null,
-            null);
-
-        // Elder Arachna Web Spoke 5
-        public static readonly Definition M_Elder_Arachna_Web_Spoke_5 = new Definition(
-            new Behavior[] {
-                new RunBehaviors(
-                    Once.Instance(SetConditionEffect.Instance(ConditionEffectIndex.Invulnerable)),
-                                Cooldown.Instance(150, AngleAttack.Instance(60 * (float)Math.PI / 180, projectileIndex: 0)),
-                                Cooldown.Instance(150, AngleAttack.Instance(0 * (float)Math.PI / 180, projectileIndex: 0)),
-                                Cooldown.Instance(150, AngleAttack.Instance(120 * (float)Math.PI / 180, projectileIndex: 0))
-                                )
-            },
-            null,
-            null);
-
-        // Elder Arachna Web Spoke 6
-        public static readonly Definition M_Elder_Arachna_Web_Spoke_6 = new Definition(
-            new Behavior[] {
-                new RunBehaviors(
-                    Once.Instance(SetConditionEffect.Instance(ConditionEffectIndex.Invulnerable)),
-                                Cooldown.Instance(150, AngleAttack.Instance(120 * (float)Math.PI / 180, projectileIndex: 0)),
-                                Cooldown.Instance(150, AngleAttack.Instance(60 * (float)Math.PI / 180, projectileIndex: 0)),
-                                Cooldown.Instance(150, AngleAttack.Instance(180 * (float)Math.PI / 180, projectileIndex: 0))
-                                )
-            },
-            null,
-            null);
-
-        // Elder Arachna Web Spoke 7
-        public static readonly Definition M_Elder_Arachna_Web_Spoke_7 = new Definition(
-            new Behavior[] {
-                new RunBehaviors(
-                    Once.Instance(SetConditionEffect.Instance(ConditionEffectIndex.Invulnerable)),
-                                Cooldown.Instance(150, AngleAttack.Instance(180 * (float)Math.PI / 180, projectileIndex: 0)),
-                                Cooldown.Instance(150, AngleAttack.Instance(120 * (float)Math.PI / 180, projectileIndex: 0)),
-                                Cooldown.Instance(150, AngleAttack.Instance(240 * (float)Math.PI / 180, projectileIndex: 0))
-                                )
-            },
-            null,
-            null);
-
-        // Elder Arachna Web Spoke 8
-        public static readonly Definition M_Elder_Arachna_Web_Spoke_8 = new Definition(
-            new Behavior[] {
-                new RunBehaviors(
-                    Once.Instance(SetConditionEffect.Instance(ConditionEffectIndex.Invulnerable)),
-                                Cooldown.Instance(150, AngleAttack.Instance(360 * (float)Math.PI / 180, projectileIndex: 0)),
-                                Cooldown.Instance(150, AngleAttack.Instance(240 * (float)Math.PI / 180, projectileIndex: 0)),
-                                Cooldown.Instance(150, AngleAttack.Instance(300 * (float)Math.PI / 180, projectileIndex: 0))
-                                )
-            },
-            null,
-            null);
-
-        // Elder Arachna Web Spoke 9
-        public static readonly Definition M_Elder_Arachna_Web_Spoke_9 = new Definition(
-            new Behavior[] {
-                new RunBehaviors(
-                    Once.Instance(SetConditionEffect.Instance(ConditionEffectIndex.Invulnerable)),
-                                Cooldown.Instance(150, AngleAttack.Instance(0 * (float)Math.PI / 180, projectileIndex: 0)),
-                                Cooldown.Instance(150, AngleAttack.Instance(60 * (float)Math.PI / 180, projectileIndex: 0)),
-                                Cooldown.Instance(150, AngleAttack.Instance(120 * (float)Math.PI / 180, projectileIndex: 0))
-                                )
-            },
-            null,
-            null);
-
         // Elder Arachna the Spider Queen
-        public static readonly Definition M_Elder_Arachna_the_Spider_Queen = new Definition(
-            new Behavior[] {
-                new RunBehaviors(
-                Cooldown.Instance(5000, ReturnSpawn.Instance(3)),
-               If.Instance(IsEntityPresent.Instance(10, null), Once.Instance(new SetKey(-1, 1))),
-                IfEqual.Instance(-1, 1,
-                new QueuedBehavior(
-                    Once.Instance(SetConditionEffect.Instance(ConditionEffectIndex.Invulnerable)),
-                    Once.Instance(TossEnemy.Instance(0 * (float)Math.PI / 180, 6, T("Elder Arachna Web Spoke 7"))),
-                    Once.Instance(TossEnemy.Instance(120 * (float)Math.PI / 180, 6, T("Elder Arachna Web Spoke 8"))),
-                    Once.Instance(TossEnemy.Instance(240 * (float)Math.PI / 180, 6, T("Elder Arachna Web Spoke 9"))),
-                    Once.Instance(TossEnemy.Instance(0 * (float)Math.PI / 180, 10, T("Elder Arachna Web Spoke 1"))),
-                    Once.Instance(TossEnemy.Instance(60 * (float)Math.PI / 180, 10, T("Elder Arachna Web Spoke 2"))),
-                    Once.Instance(TossEnemy.Instance(120 * (float)Math.PI / 180, 10, T("Elder Arachna Web Spoke 3"))),
-                    Once.Instance(TossEnemy.Instance(180 * (float)Math.PI / 180, 10, T("Elder Arachna Web Spoke 4"))),
-                    Once.Instance(TossEnemy.Instance(240 * (float)Math.PI / 180, 10, T("Elder Arachna Web Spoke 5"))),
-                    Once.Instance(TossEnemy.Instance(300 * (float)Math.PI / 180, 10, T("Elder Arachna Web Spoke 6"))),
-                    Cooldown.Instance(3000),
-                    Once.Instance(UnsetConditionEffect.Instance(ConditionEffectIndex.Invulnerable)),
-                    new SetKey(-1, 2),
-                    Cooldown.Instance(5000)
-                    )
-                ),
-                IfEqual.Instance(-1, 2,
-                new RunBehaviors(
-                    SimpleWandering.Instance(4, 3f),
-                    Cooldown.Instance(3000, RingAttack.Instance(12, 0, 0, projectileIndex: 0)),
-                    Cooldown.Instance(1000, SimpleAttack.Instance(10, projectileIndex: 0)),
-                    Cooldown.Instance(2000, SimpleAttack.Instance(10, projectileIndex: 1))
-                    )
-                    )
-                )
-            },
-            new ConditionalBehavior[] {
-                        new DeathPortal( T("Elder Snake Pit Portal"), 100, 100)
-                    },
+        public static readonly Definition M_Elder_Arachna_the_Spider_Queen = new Definition(null, null,
             new LootBehavior(LootDef.Empty,
                         Tuple.Create(100, new LootDef(0, 5, 0, 10,
                         Tuple.Create(0.5, (ILoot)new ItemLoot("Sword Shield")),
@@ -1261,175 +1044,7 @@ namespace WorldServer.logic.doomed
                             ))));
 
         // Elder Archdemon Malphas
-        public static readonly Definition M_Elder_Archdemon_Malphas = new Definition(
-            new Behavior[] {
-                new RunBehaviors(
-                    SimpleWandering.Instance(1, .5f), 
-                    If.Instance(IsEntityPresent.Instance(12, null), 
-                        Once.Instance(new SetKey(-1, 1))
-                        ),
-
-
-                    IfEqual.Instance(-1, 1,
-                        new RunBehaviors(
-                            Cooldown.Instance(2500, SpawnMinionImmediate.Instance( T("Elder Malphas Missile"), 1, 1, 1)),
-                            
-                            Cooldown.Instance(3000, SimpleAttack.Instance(12, 0)),
-                            
-                            Cooldown.Instance(1000,
-                                If.Instance(EntityLesserThan.Instance(30, 4, T("Elder Malphas Protector")),
-                                    
-                                    SpawnMinionImmediate.Instance( T("Elder Malphas Protector"), 1, 1, 1))),
-                            new QueuedBehavior( 
-                                SetConditionEffect.Instance(ConditionEffectIndex.Invulnerable),
-                                
-                                Cooldown.Instance(5000), 
-                                UnsetConditionEffect.Instance(ConditionEffectIndex.Invulnerable),
-                                
-                                Cooldown.Instance(5000)), 
-
-
-                            new QueuedBehavior(
-                                CooldownExact.Instance(15000), 
-                                SetSize.Instance(90),
-                                Cooldown.Instance(200),
-                                SetSize.Instance(80),
-                                Cooldown.Instance(200),
-                                SetSize.Instance(70),
-                                Cooldown.Instance(200),
-                                SetSize.Instance(60),
-                                Cooldown.Instance(200),
-                                SetSize.Instance(50),
-                                Cooldown.Instance(200),
-                                SetSize.Instance(40),
-                                new SetKey(-1, 2)
-                                )
-                            )),
-
-
-                    IfEqual.Instance(-1, 2,
-                        new RunBehaviors(
-                            UnsetConditionEffect.Instance(ConditionEffectIndex.Invulnerable), 
-                            SimpleWandering.Instance(8, .5f), 
-                            Cooldown.Instance(1000,
-                                If.Instance(EntityLesserThan.Instance(30, 4, T("Elder Malphas Protector")),
-                                    
-                                    SpawnMinionImmediate.Instance( T("Elder Malphas Protector"), 1, 1, 1))),
-                            Cooldown.Instance(1000, RingAttack.Instance(6, 0, 0, 1)),
-                            
-                            Cooldown.Instance(1000, PredictiveAttack.Instance(15, 8, 0)),
-                            
-
-                            new QueuedBehavior(
-                                CooldownExact.Instance(10000), 
-                                SetSize.Instance(60),
-                                Cooldown.Instance(200),
-                                SetSize.Instance(80),
-                                Cooldown.Instance(200),
-                                SetSize.Instance(100),
-                                Cooldown.Instance(200),
-                                SetSize.Instance(120),
-                                Cooldown.Instance(200),
-                                SetSize.Instance(140),
-                                Cooldown.Instance(200),
-                                SetSize.Instance(160),
-                                Cooldown.Instance(200),
-                                SetSize.Instance(170),
-                                new SetKey(-1, 3)
-                                ))),
-
-
-                    IfEqual.Instance(-1, 3,
-                        new RunBehaviors(
-                            Cooldown.Instance(1000,
-                                If.Instance(EntityLesserThan.Instance(30, 4, T("Elder Malphas Protector")),
-                                    
-                                    SpawnMinionImmediate.Instance( T("Elder Malphas Protector"), 1, 1, 1))),
-                            Cooldown.Instance(1000, RingAttack.Instance(3, 0, 90*(float) Math.PI/180, 3)),
-                            
-
-                            new QueuedBehavior(
-                                SimpleAttack.Instance(12, 2), 
-                                Cooldown.Instance(500), 
-                                SimpleAttack.Instance(12, 2), 
-                                Cooldown.Instance(1000)), 
-
-                            new QueuedBehavior( 
-                                SetConditionEffect.Instance(ConditionEffectIndex.Invulnerable),
-                                
-                                Cooldown.Instance(5000), 
-                                UnsetConditionEffect.Instance(ConditionEffectIndex.Invulnerable),
-                                
-                                Cooldown.Instance(5000) 
-                                ),
-                            new QueuedBehavior( 
-                                CooldownExact.Instance(10000),
-                                SetSize.Instance(160),
-                                Cooldown.Instance(200),
-                                SetSize.Instance(150),
-                                Cooldown.Instance(200),
-                                SetSize.Instance(140),
-                                Cooldown.Instance(200),
-                                SetSize.Instance(130),
-                                Cooldown.Instance(200),
-                                SetSize.Instance(120),
-                                Cooldown.Instance(200),
-                                SetSize.Instance(110),
-                                Cooldown.Instance(200),
-                                SetSize.Instance(100),
-                                new SetKey(-1, 4)
-                                ))),
-
-
-
-                    IfEqual.Instance(-1, 4,
-                        new QueuedBehavior(
-                            SpawnMinionImmediate.Instance( T("Elder Malphas Flamer"), 2, 6, 8), 
-                            new SetKey(-1, 5),
-                            
-                            Cooldown.Instance(5000))),
-                    
-
-                    IfEqual.Instance(-1, 5,
-                        new RunBehaviors(
-                            Cooldown.Instance(1000,
-                                If.Instance(EntityLesserThan.Instance(30, 4, T("Elder Malphas Protector")),
-                                    
-                                    SpawnMinionImmediate.Instance( T("Elder Malphas Protector"), 1, 1, 1))),
-                            Cooldown.Instance(1000, SimpleAttack.Instance(12, 0)),
-                            
-
-                            new QueuedBehavior( 
-                                SetConditionEffect.Instance(ConditionEffectIndex.Invulnerable),
-                                
-                                Cooldown.Instance(5000), 
-                                UnsetConditionEffect.Instance(ConditionEffectIndex.Invulnerable),
-                                
-                                Cooldown.Instance(5000)), 
-
-                            new QueuedBehavior(
-                                Cooldown.Instance(1000),
-                                
-                                If.Instance(
-                                    EntityLesserThan.Instance(30, 1, T("Elder Malphas Flamer")),
-                                    new SetKey(-1, 6))))),
-
-
-
-                    IfEqual.Instance(-1, 6,
-                        new RunBehaviors(
-                            UnsetConditionEffect.Instance(ConditionEffectIndex.Invulnerable),
-                            
-                            Flashing.Instance(500, 000000), 
-
-                            new QueuedBehavior(
-                                CooldownExact.Instance(5000), 
-                                new SetKey(-1, 1)
-                                ))))
-            },
-            new ConditionalBehavior[] {
-                        new DeathPortal( T("Realm Portal"), 100, -1)
-                    },
+        public static readonly Definition M_Elder_Archdemon_Malphas = new Definition(null, null,
             new LootBehavior(LootDef.Empty,
                     Tuple.Create(100, new LootDef(2, 5, 3, 8,
                         Tuple.Create(0.025, (ILoot)new ItemLoot("Potion of Max Defense")),
@@ -1448,103 +1063,22 @@ namespace WorldServer.logic.doomed
                         Tuple.Create(0.6, (ILoot) new TierLoot(3, ItemType.Ring))
                         ))));
 
-        // Elder Beam Priest
-        public static readonly Definition M_Elder_Beam_Priest = new Definition(
-            new Behavior[] {
-                new RunBehaviors(
-                    SmoothWandering.Instance(2f, 2f),
-                    Chasing.Instance(8, 4, 1, null),
-                    Chasing.Instance(8, 11, 1, null),
-                    Cooldown.Instance(860, MultiAttack.Instance(966, 15 * (float)Math.PI / 360, 1, 0, projectileIndex: 0)),
-                    Cooldown.Instance(1100, MultiAttack.Instance(942, 20 * (float)Math.PI / 360, 3, 0, 1))
-                    )
-            },
-            null,
-            new LootBehavior(LootDef.Empty,
-                    Tuple.Create(100, new LootDef(0, 3, 0, 8,
-                        Tuple.Create(0.01, (ILoot)new ItemLoot("Health Potion"))
-                        ))));
-
-        // Elder Beam Priestess
-        public static readonly Definition M_Elder_Beam_Priestess = new Definition(
-            new Behavior[] {
-                new RunBehaviors(
-                    SmoothWandering.Instance(2f, 2f),
-                    Chasing.Instance(8, 4, 1, null),
-                    Circling.Instance(7, 9, 8, T("Elder Inactive Sarcophagus")),
-                    Cooldown.Instance(860, MultiAttack.Instance(900, 15 * (float)Math.PI / 360, 3, 0, projectileIndex: 0)),
-                    Cooldown.Instance(1100, MultiAttack.Instance(900, 20 * (float)Math.PI / 360, 1, 0, 1))
-                    )
-            },
-            null,
-            new LootBehavior(LootDef.Empty,
-                    Tuple.Create(100, new LootDef(0, 3, 0, 8,
-                        Tuple.Create(0.01, (ILoot)new ItemLoot("Health Potion"))
-                        ))));
-
-        // Elder Black Den Spider
-        public static readonly Definition M_Elder_Black_Den_Spider = new Definition(
-            new Behavior[] {
-                new RunBehaviors(
-                SimpleWandering.Instance(4, 3f),
-                Cooldown.Instance(1000, SimpleAttack.Instance(10, projectileIndex: 0))
-                )
-            },
-            null,
-            null);
-
         // Elder Black Spotted Den Spider
-        public static readonly Definition M_Elder_Black_Spotted_Den_Spider = new Definition(
-            new Behavior[] {
-                new RunBehaviors(
-                 SimpleWandering.Instance(4, 2f),
-                 Cooldown.Instance(1000, SimpleAttack.Instance(10, projectileIndex: 0))
-                 )
-            },
-            null,
+        public static readonly Definition M_Elder_Black_Spotted_Den_Spider = new Definition(null, null,
             new LootBehavior(LootDef.Empty,
                      Tuple.Create(100, new LootDef(0, 5, 0, 10,
                          Tuple.Create(0.2, (ILoot)new ItemLoot("Healing Ichor"))
                          ))));
 
-        // Elder Bloated Mummy
-        public static readonly Definition M_Elder_Bloated_Mummy = new Definition(
-            new Behavior[] {
-                new RunBehaviors(
-                    SmoothWandering.Instance(2f, 2f),
-                    Chasing.Instance(8, 11, 1, null),
-                    Cooldown.Instance(1860, MultiAttack.Instance(500, 30 * (float)Math.PI / 360, 25, 0, projectileIndex: 0)),
-                    Cooldown.Instance(1100, MultiAttack.Instance(600, 60 * (float)Math.PI / 360, 4, 0, 1))
-                    )
-            },
-            null,
-            new LootBehavior(LootDef.Empty,
-                    Tuple.Create(100, new LootDef(0, 3, 0, 8,
-                        Tuple.Create(0.01, (ILoot)new ItemLoot("Health Potion"))
-                        ))));
-
         // Elder Brown Den Spider
-        public static readonly Definition M_Elder_Brown_Den_Spider = new Definition(
-            new Behavior[] {
-                new RunBehaviors(
-                 SimpleWandering.Instance(4, 3f),
-                 Cooldown.Instance(1000, MultiAttack.Instance(10, 0, 3, 0, projectileIndex: 0))
-                 )
-            },
-            null,
+        public static readonly Definition M_Elder_Brown_Den_Spider = new Definition(null, null,
             new LootBehavior(LootDef.Empty,
                      Tuple.Create(100, new LootDef(0, 5, 0, 10,
                          Tuple.Create(0.6, (ILoot)new ItemLoot("Healing Ichor"))
                          ))));
 
         // Elder Brown Python
-        public static readonly Definition M_Elder_Brown_Python = new Definition(
-            new Behavior[] {
-                SimpleWandering.Instance(5),
-                Cooldown.Instance(1000, SimpleAttack.Instance(10, projectileIndex: 0)
-                    )
-            },
-            null,
+        public static readonly Definition M_Elder_Brown_Python = new Definition(null, null,
             new LootBehavior(
                     new LootDef(0, 1, 0, 8,
                         Tuple.Create(0.1, (ILoot) new ItemLoot("Snake Oil")),
@@ -1553,16 +1087,7 @@ namespace WorldServer.logic.doomed
                         )));
 
         // Elder Brute Warrior of the Abyss
-        public static readonly Definition M_Elder_Brute_Warrior_of_the_Abyss = new Definition(
-            new Behavior[] {
-                IfNot.Instance(
-                  Chasing.Instance(12, 11, 1, null),
-                  SimpleWandering.Instance(4)
-                  ),
-                Cooldown.Instance(500, MultiAttack.Instance(100, 1*(float) Math.PI/30, 3, 0, projectileIndex: 0)
-                  )
-            },
-            null,
+        public static readonly Definition M_Elder_Brute_Warrior_of_the_Abyss = new Definition(null, null,
             new LootBehavior(LootDef.Empty,
                   Tuple.Create(100, new LootDef(0, 5, 0, 10,
                       Tuple.Create(0.01, (ILoot) new ItemLoot("Glass Sword")),
@@ -1572,16 +1097,7 @@ namespace WorldServer.logic.doomed
                       ))));
 
         // Elder Brute of the Abyss
-        public static readonly Definition M_Elder_Brute_of_the_Abyss = new Definition(
-            new Behavior[] {
-                IfNot.Instance(
-                    Chasing.Instance(12, 11, 1, null),
-                    SimpleWandering.Instance(4)
-                    ),
-                Cooldown.Instance(500, MultiAttack.Instance(100, 1*(float) Math.PI/30, 3, 0, projectileIndex: 0)
-                    )
-            },
-            null,
+        public static readonly Definition M_Elder_Brute_of_the_Abyss = new Definition(null, null,
             new LootBehavior(LootDef.Empty,
                     Tuple.Create(100, new LootDef(0, 5, 0, 10,
                         Tuple.Create(0.01, (ILoot) new ItemLoot("Obsidian Dagger")),
@@ -1590,81 +1106,42 @@ namespace WorldServer.logic.doomed
                         ))));
 
         // Elder Cave Pirate Brawler
-        public static readonly Definition M_Elder_Cave_Pirate_Brawler = new Definition(
-            new Behavior[] {
-                IfNot.Instance(
-                    Chasing.Instance(8, 11, 1, null),
-                    SimpleWandering.Instance(2)
-                    ),
-                Cooldown.Instance(500, MultiAttack.Instance(100, 1 * (float)Math.PI / 30, 1, 0, projectileIndex: 0)
-                    )
-            },
-            null,
+        public static readonly Definition M_Elder_Cave_Pirate_Brawler = new Definition(null, null,
             new LootBehavior(
                             new LootDef(0, 1, 0, 8,
                             Tuple.Create(0.01, (ILoot)HpPotionLoot.Instance)
                             )));
 
         // Elder Cave Pirate Cabin Boy
-        public static readonly Definition M_Elder_Cave_Pirate_Cabin_Boy = new Definition(
-            new Behavior[] {
-                new RunBehaviors(
-                    SmoothWandering.Instance(2f, 2f)
-                    )
-            },
-            null,
+        public static readonly Definition M_Elder_Cave_Pirate_Cabin_Boy = new Definition(null, null,
             new LootBehavior(
                             new LootDef(0, 1, 0, 8,
                             Tuple.Create(0.1, (ILoot)new TierLoot(1, ItemType.Weapon))
                             )));
 
         // Elder Cave Pirate Hunchback
-        public static readonly Definition M_Elder_Cave_Pirate_Hunchback = new Definition(
-            new Behavior[] {
-                new RunBehaviors(
-                    SmoothWandering.Instance(2f, 2f)
-                    )
-            },
-            null,
+        public static readonly Definition M_Elder_Cave_Pirate_Hunchback = new Definition(null, null,
             new LootBehavior(
                             new LootDef(0, 1, 0, 8,
                             Tuple.Create(0.1, (ILoot)new TierLoot(1, ItemType.Ability))
                             )));
 
         // Elder Cave Pirate Macaw
-        public static readonly Definition M_Elder_Cave_Pirate_Macaw = new Definition(
-            new Behavior[] {
-                new RunBehaviors(
-                    SmoothWandering.Instance(2f, 2f)
-                    )
-            },
-            null,
+        public static readonly Definition M_Elder_Cave_Pirate_Macaw = new Definition(null, null,
             new LootBehavior(
                             new LootDef(0, 1, 0, 8,
                             Tuple.Create(0.1, (ILoot)new TierLoot(1, ItemType.Ability))
                             )));
 
         // Elder Cave Pirate Moll
-        public static readonly Definition M_Elder_Cave_Pirate_Moll = new Definition(
-            new Behavior[] {
-                new RunBehaviors(
-                    SmoothWandering.Instance(2f, 2f)
-                    )
-            },
-            null,
+        public static readonly Definition M_Elder_Cave_Pirate_Moll = new Definition(null, null,
             new LootBehavior(
                             new LootDef(0, 1, 0, 8,
                             Tuple.Create(0.1, (ILoot)new TierLoot(1, ItemType.Ability))
                             )));
 
         // Elder Cave Pirate Monkey
-        public static readonly Definition M_Elder_Cave_Pirate_Monkey = new Definition(
-            new Behavior[] {
-                new RunBehaviors(
-                    SmoothWandering.Instance(2f, 2f)
-                    )
-            },
-            null,
+        public static readonly Definition M_Elder_Cave_Pirate_Monkey = new Definition(null, null,
             new LootBehavior(
                             new LootDef(0, 1, 0, 8,
                             Tuple.Create(0.01, (ILoot)new ItemLoot("Monkey Generator")),
@@ -1672,59 +1149,28 @@ namespace WorldServer.logic.doomed
                             )));
 
         // Elder Cave Pirate Parrot
-        public static readonly Definition M_Elder_Cave_Pirate_Parrot = new Definition(
-            new Behavior[] {
-                new RunBehaviors(
-                    SmoothWandering.Instance(2f, 2f)
-                    )
-            },
-            null,
+        public static readonly Definition M_Elder_Cave_Pirate_Parrot = new Definition(null, null,
             new LootBehavior(
                             new LootDef(0, 1, 0, 8,
                             Tuple.Create(0.1, (ILoot)new TierLoot(1, ItemType.Ability))
                             )));
 
         // Elder Cave Pirate Sailor
-        public static readonly Definition M_Elder_Cave_Pirate_Sailor = new Definition(
-            new Behavior[] {
-                IfNot.Instance(
-                    Chasing.Instance(8, 11, 1, null),
-                    SimpleWandering.Instance(2)
-                    ),
-                Cooldown.Instance(500, MultiAttack.Instance(100, 1 * (float)Math.PI / 30, 1, 0, projectileIndex: 0)
-                    )
-            },
-            null,
+        public static readonly Definition M_Elder_Cave_Pirate_Sailor = new Definition(null, null,
             new LootBehavior(
                             new LootDef(0, 1, 0, 8,
                             Tuple.Create(0.01, (ILoot)HpPotionLoot.Instance)
                             )));
 
         // Elder Cave Pirate Veteran
-        public static readonly Definition M_Elder_Cave_Pirate_Veteran = new Definition(
-            new Behavior[] {
-                IfNot.Instance(
-                    Chasing.Instance(8, 11, 1, null),
-                    SimpleWandering.Instance(2)
-                    ),
-                Cooldown.Instance(500, MultiAttack.Instance(100, 1 * (float)Math.PI / 30, 1, 0, projectileIndex: 0)
-                    )
-            },
-            null,
+        public static readonly Definition M_Elder_Cave_Pirate_Veteran = new Definition(null, null,
             new LootBehavior(
                             new LootDef(0, 1, 0, 8,
                             Tuple.Create(0.01, (ILoot)HpPotionLoot.Instance)
                             )));
 
         // Elder Coffin
-        public static readonly Definition M_Elder_Coffin = new Definition(
-            new Behavior[] {
-                
-            },
-            new ConditionalBehavior[]
-                {
-                    new DeathTransmute( T("Elder Vampire Bat Swarmer"))
-                },
+        public static readonly Definition M_Elder_Coffin = new Definition(null, null,
             new LootBehavior(LootDef.Empty,
                     Tuple.Create(800, new LootDef(0, 5, 0, 2,
                         Tuple.Create(0.009, (ILoot) new ItemLoot("St. Abraham's Wand")),
@@ -1742,58 +1188,8 @@ namespace WorldServer.logic.doomed
                         Tuple.Create(0.03, (ILoot) new TierLoot(4, ItemType.Ring))
                         ))));
 
-        // Elder Coral Bomb Big
-        public static readonly Definition M_Elder_Coral_Bomb_Big = new Definition(
-            new Behavior[] {
-                new RunBehaviors(
-                    new QueuedBehavior(
-                        CooldownExact.Instance(500),
-                        new RunBehaviors(
-                            TossEnemy.Instance(30*(float) Math.PI/180, 1.5f, T("Elder Coral Bomb Small")),
-                            TossEnemy.Instance(90*(float) Math.PI/180, 1.5f, T("Elder Coral Bomb Small")),
-                            TossEnemy.Instance(150*(float) Math.PI/180, 1.5f, T("Elder Coral Bomb Small")),
-                            TossEnemy.Instance(210*(float) Math.PI/180, 1.5f, T("Elder Coral Bomb Small")),
-                            TossEnemy.Instance(270*(float) Math.PI/180, 1.5f, T("Elder Coral Bomb Small")),
-                            TossEnemy.Instance(330*(float) Math.PI/180, 1.5f, T("Elder Coral Bomb Small"))
-                            ),
-                        RingAttack.Instance(5, 0, 30*(float) Math.PI/180, 0),
-                        CooldownExact.Instance(500),
-                        Despawn.Instance,
-                        CooldownExact.Instance(1000)
-                        ))
-            },
-            null,
-            null);
-
-        // Elder Coral Bomb Small
-        public static readonly Definition M_Elder_Coral_Bomb_Small = new Definition(
-            new Behavior[] {
-                new RunBehaviors(
-                    new QueuedBehavior(
-                        CooldownExact.Instance(500),
-                        RingAttack.Instance(5, 0, 30*(float) Math.PI/180, 0),
-                        CooldownExact.Instance(500),
-                        Despawn.Instance,
-                        CooldownExact.Instance(1000)
-                        ))
-            },
-            null,
-            null);
-
         // Elder Coral Gift
-        public static readonly Definition M_Elder_Coral_Gift = new Definition(
-            new Behavior[] {
-                NullBehavior.Instance,
-                new QueuedBehavior(
-                    SetAltTexture.Instance(1),
-                    CooldownExact.Instance(500),
-                    SetAltTexture.Instance(2),
-                    CooldownExact.Instance(500),
-                    SetAltTexture.Instance(0),
-                    CooldownExact.Instance(500)
-                    )
-            },
-            null,
+        public static readonly Definition M_Elder_Coral_Gift = new Definition(null, null,
             new LootBehavior(LootDef.Empty,
                     Tuple.Create(360, new LootDef(0, 3, 0, 8,
                         Tuple.Create(0.05, (ILoot)new ItemLoot("Potion of Max Mana")),
@@ -1805,39 +1201,7 @@ namespace WorldServer.logic.doomed
                         ))));
 
         // Elder Davy Jones
-        public static readonly Definition M_Elder_Davy_Jones = new Definition(
-            new Behavior[] {
-                new RunBehaviors(
-                    Once.Instance(SetSize.Instance(0)),
-                    If.Instance(IsEntityPresent.Instance(6, null), Once.Instance(new SetKey(-1, 1))),
-                    IfEqual.Instance(-1, 1,
-                        new RunBehaviors(
-                            new QueuedBehavior(
-                                SetAltTexture.Instance(4),
-                                CooldownExact.Instance(125),
-                                SetSize.Instance(25),
-                                CooldownExact.Instance(125),
-                                SetSize.Instance(50),
-                                CooldownExact.Instance(125),
-                                SetSize.Instance(75),
-                                CooldownExact.Instance(125),
-                                SetSize.Instance(100),
-                                new SetKey(-1, 2)
-                                ))),
-                    IfEqual.Instance(-1, 2,
-                        new RunBehaviors(
-                            If.Instance(IsEntityNotPresent.Instance(100, T("Ghost Lanturn Off")),
-                                new SetKey(-1, 3)
-                                ),
-                            If.Instance(IsEntityPresent.Instance(100, T("Ghost Lanturn Off")),
-                                new SetKey(-1, 4)
-                                )
-                            )))
-            },
-            new ConditionalBehavior[]
-                {
-                    new DeathPortal( T("Realm Portal"), 100, -1)
-                },
+        public static readonly Definition M_Elder_Davy_Jones = new Definition(null, null,
             new LootBehavior(LootDef.Empty,
                     Tuple.Create(100, new LootDef(0, 5, 0, 10,
                         Tuple.Create(0.005, (ILoot) new ItemLoot("Spirit Dagger")),
@@ -1852,32 +1216,8 @@ namespace WorldServer.logic.doomed
                         ))
                     ));
 
-        // Elder Deep Sea Beast
-        public static readonly Definition M_Elder_Deep_Sea_Beast = new Definition(
-            new Behavior[] {
-                SetSize.Instance(100),
-                new QueuedBehavior(
-                    Cooldown.Instance(50, SimpleAttack.Instance(3, projectileIndex: 0)),
-                    Cooldown.Instance(100, SimpleAttack.Instance(3, 1)),
-                    Cooldown.Instance(150, SimpleAttack.Instance(3, 2)),
-                    Cooldown.Instance(200, SimpleAttack.Instance(3, 3)),
-                    CooldownExact.Instance(300)
-                    )
-            },
-            null,
-            null);
-
         // Elder Demon Mage of the Abyss
-        public static readonly Definition M_Elder_Demon_Mage_of_the_Abyss = new Definition(
-            new Behavior[] {
-                IfNot.Instance(
-                  Chasing.Instance(8, 11, 5, null),
-                  SimpleWandering.Instance(4)
-                  ),
-                Cooldown.Instance(1000, MultiAttack.Instance(100, 1*(float) Math.PI/20, 3, 0, projectileIndex: 0)
-                  )
-            },
-            null,
+        public static readonly Definition M_Elder_Demon_Mage_of_the_Abyss = new Definition(null, null,
             new LootBehavior(LootDef.Empty,
                   Tuple.Create(100, new LootDef(0, 5, 0, 10,
                       Tuple.Create(0.01, (ILoot) new ItemLoot("Fire Nova Spell")),
@@ -1889,16 +1229,7 @@ namespace WorldServer.logic.doomed
                       ))));
 
         // Elder Demon Warrior of the Abyss
-        public static readonly Definition M_Elder_Demon_Warrior_of_the_Abyss = new Definition(
-            new Behavior[] {
-                IfNot.Instance(
-                  Chasing.Instance(8, 11, 5, null),
-                  SimpleWandering.Instance(4)
-                  ),
-                Cooldown.Instance(1000, MultiAttack.Instance(100, 1*(float) Math.PI/20, 3, 0, projectileIndex: 0)
-                  )
-            },
-            null,
+        public static readonly Definition M_Elder_Demon_Warrior_of_the_Abyss = new Definition(null, null,
             new LootBehavior(LootDef.Empty,
                   Tuple.Create(100, new LootDef(0, 5, 0, 10,
                       Tuple.Create(0.01, (ILoot) new ItemLoot("Fire Sword")),
@@ -1906,17 +1237,7 @@ namespace WorldServer.logic.doomed
                       ))));
 
         // Elder Demon of the Abyss
-        public static readonly Definition M_Elder_Demon_of_the_Abyss = new Definition(
-            new Behavior[] {
-                IfNot.Instance(
-                  Chasing.Instance(8, 11, 5, null),
-                  SimpleWandering.Instance(4)
-                  ),
-                Cooldown.Instance(1000,
-                  PredictiveMultiAttack.Instance(100, 1*(float) Math.PI/25, 3, 0, projectileIndex: 0)
-                  )
-            },
-            null,
+        public static readonly Definition M_Elder_Demon_of_the_Abyss = new Definition(null, null,
             new LootBehavior(LootDef.Empty,
                   Tuple.Create(100, new LootDef(0, 5, 0, 10,
                       Tuple.Create(0.01, (ILoot) new ItemLoot("Fire Bow")),
@@ -1924,24 +1245,7 @@ namespace WorldServer.logic.doomed
                       ))));
 
         // Elder Dreadstump the Pirate King
-        public static readonly Definition M_Elder_Dreadstump_the_Pirate_King = new Definition(
-            new Behavior[] {
-                SmoothWandering.Instance(2f, 2f),
-                HpGreaterEqual.Instance(640, NullBehavior.Instance),
-                HpLesserPercent.Instance(0.8f,
-                        new RunBehaviors(
-                            Cooldown.Instance(5000, new SimpleTaunt("arrr...")),
-                            Cooldown.Instance(10000, new SimpleTaunt("eat cannonballs!")),
-                            Cooldown.Instance(15000, new SimpleTaunt(" I will drink my rum out of your skull!")),
-                        Cooldown.Instance(500, MultiAttack.Instance(25, 10 * (float)Math.PI / 180, 4, 0, projectileIndex: 0)),
-
-                            Cooldown.Instance(500, SimpleAttack.Instance(10, projectileIndex: 1))
-                        )
-                    )
-            },
-            new ConditionalBehavior[] {
-                        new DeathPortal( T("Elder Spider Den Portal"), 100, 100)
-                    },
+        public static readonly Definition M_Elder_Dreadstump_the_Pirate_King = new Definition(null, null,
             new LootBehavior(
                         new LootDef(0, 1, 0, 8,
 
@@ -1962,34 +1266,8 @@ namespace WorldServer.logic.doomed
                             Tuple.Create(0.01, (ILoot)new ItemLoot("Pirate Rum"))
                             ))));
 
-        // Elder Eagle Sentry
-        public static readonly Definition M_Elder_Eagle_Sentry = new Definition(
-            new Behavior[] {
-                new RunBehaviors(
-                    SmoothWandering.Instance(2f, 2f),
-                    Chasing.Instance(8, 11, 1, null),
-                    Cooldown.Instance(960, MultiAttack.Instance(900, 15 * (float)Math.PI / 360, 3, 0, projectileIndex: 0)),
-                    Cooldown.Instance(1160, MultiAttack.Instance(900, 15 * (float)Math.PI / 360, 3, 0, 1)),
-                    Cooldown.Instance(1360, MultiAttack.Instance(900, 15 * (float)Math.PI / 360, 3, 0, 2))
-                    )
-            },
-            null,
-            new LootBehavior(LootDef.Empty,
-                    Tuple.Create(100, new LootDef(0, 3, 0, 8,
-                        Tuple.Create(0.01, (ILoot)new ItemLoot("Health Potion"))
-                        ))));
-
         // Elder Fire Python
-        public static readonly Definition M_Elder_Fire_Python = new Definition(
-            new Behavior[] {
-                IfNot.Instance(
-                    Cooldown.Instance(2000, Charge.Instance(10, 10 , null)),
-                    SimpleWandering.Instance(8)
-                    ),
-                Cooldown.Instance(1000, MultiAttack.Instance(100, 1*(float) Math.PI/30, 3, 0, projectileIndex: 0)
-                    )
-            },
-            null,
+        public static readonly Definition M_Elder_Fire_Python = new Definition(null, null,
             new LootBehavior(
                     new LootDef(0, 1, 0, 8,
                         Tuple.Create(0.1, (ILoot) new ItemLoot("Snake Oil")),
@@ -1997,157 +1275,29 @@ namespace WorldServer.logic.doomed
                         Tuple.Create(0.1, (ILoot) new ItemLoot("Fire Nova Spell"))
                         )));
 
-        // Elder Fishman Warrior
-        public static readonly Definition M_Elder_Fishman_Warrior = new Definition(
-            new Behavior[] {
-                IfNot.Instance(
-                    Chasing.Instance(12, 9, 3, null),
-                    IfNot.Instance(
-                        Circling.Instance(3, 10, 6, null),
-                        SimpleWandering.Instance(4)
-                        )
-                    ),
-                new RunBehaviors(
-                    Cooldown.Instance(800, MultiAttack.Instance(100, 1*(float) Math.PI/30, 3, 0, projectileIndex: 0)),
-                    Cooldown.Instance(1000, SimpleAttack.Instance(3, 1)),
-                    Cooldown.Instance(2000, RingAttack.Instance(5, 10, 0, 2))
-                    )
-            },
-            null,
-            null);
-
         // Elder Ghost Mage of Septavius
-        public static readonly Definition M_Elder_Ghost_Mage_of_Septavius = new Definition(
-            new Behavior[] {
-                IfNot.Instance(
-                    Chasing.Instance(12, 7, 1, null),
-                    IfNot.Instance(
-                        Chasing.Instance(10, 7, 1, T("Elder Septavius the Ghost God")),
-                        SimpleWandering.Instance(4f)
-                        )
-                    ),
-                Cooldown.Instance(1000, SimpleAttack.Instance(10, projectileIndex: 0)
-                    )
-            },
-            null,
+        public static readonly Definition M_Elder_Ghost_Mage_of_Septavius = new Definition(null, null,
             new LootBehavior(
                     new LootDef(0, 1, 0, 8,
                         Tuple.Create(0.6, (ILoot) PotionLoot.Instance)
                         )));
 
         // Elder Ghost Rogue of Septavius
-        public static readonly Definition M_Elder_Ghost_Rogue_of_Septavius = new Definition(
-            new Behavior[] {
-                IfNot.Instance(
-                    Chasing.Instance(12, 7, 1, null),
-                    IfNot.Instance(
-                        Chasing.Instance(10, 7, 1, T("Elder Septavius the Ghost God")),
-                        SimpleWandering.Instance(4f)
-                        )
-                    ),
-                Cooldown.Instance(1000, SimpleAttack.Instance(10, projectileIndex: 0)
-                    )
-            },
-            null,
+        public static readonly Definition M_Elder_Ghost_Rogue_of_Septavius = new Definition(null, null,
             new LootBehavior(
                     new LootDef(0, 1, 0, 8,
                         Tuple.Create(0.6, (ILoot) PotionLoot.Instance)
                         )));
 
         // Elder Ghost Warrior of Septavius
-        public static readonly Definition M_Elder_Ghost_Warrior_of_Septavius = new Definition(
-            new Behavior[] {
-                IfNot.Instance(
-                    Chasing.Instance(12, 7, 1, null),
-                    IfNot.Instance(
-                        Chasing.Instance(10, 7, 1, T("Elder Septavius the Ghost God")),
-                        SimpleWandering.Instance(4f)
-                        )
-                    ),
-                Cooldown.Instance(1000, SimpleAttack.Instance(10, projectileIndex: 0)
-                    )
-            },
-            null,
+        public static readonly Definition M_Elder_Ghost_Warrior_of_Septavius = new Definition(null, null,
             new LootBehavior(
                     new LootDef(0, 1, 0, 8,
                         Tuple.Create(0.6, (ILoot) PotionLoot.Instance)
                         )));
 
-        // Elder Giant Squid
-        public static readonly Definition M_Elder_Giant_Squid = new Definition(
-            new Behavior[] {
-                IfNot.Instance(
-                    Chasing.Instance(12, 9, 6, null),
-                    SimpleWandering.Instance(4)
-                    ),
-                Cooldown.Instance(100, SimpleAttack.Instance(10, projectileIndex: 0)),
-                Cooldown.Instance(500, MultiAttack.Instance(25, 10*(float) Math.PI/180, 5, 0, 1))
-            },
-            null,
-            null);
-
-        // Elder Great Coil Snake
-        public static readonly Definition M_Elder_Great_Coil_Snake = new Definition(
-            new Behavior[] {
-                new QueuedBehavior(
-                        Timed.Instance(5000, False.Instance(SimpleWandering.Instance(2))),
-                        Timed.Instance(1500, Not.Instance(ReturnSpawn.Instance(2)))
-                    ),
-                new QueuedBehavior(
-                        Cooldown.Instance(1000, PredictiveAttack.Instance(10, 1, projectileIndex: 0)),
-                        Cooldown.Instance(1000, RingAttack.Instance(10, 10, projectileIndex: 1)),
-                        Cooldown.Instance(1000, Rand.Instance(
-                            TossEnemy.Instance(0 * (float)Math.PI / 180, 4, T("Elder Great Snake Egg")),
-                            TossEnemy.Instance(90 * (float)Math.PI / 180, 4, T("Elder Great Snake Egg")),
-                            TossEnemy.Instance(180 * (float)Math.PI / 180, 4, T("Elder Great Snake Egg")),
-                            TossEnemy.Instance(270 * (float)Math.PI / 180, 4, T("Elder Great Snake Egg"))
-                        )),
-                        Cooldown.Instance(1000, Rand.Instance(
-                            TossEnemy.Instance(0 * (float)Math.PI / 180, 4, T("Elder Great Snake Egg")),
-                            TossEnemy.Instance(90 * (float)Math.PI / 180, 4, T("Elder Great Snake Egg")),
-                            TossEnemy.Instance(180 * (float)Math.PI / 180, 4, T("Elder Great Snake Egg")),
-                            TossEnemy.Instance(270 * (float)Math.PI / 180, 4, T("Elder Great Snake Egg"))
-                        )))
-            },
-            new ConditionalBehavior[] {
-                        new DeathPortal( T("Forbidden Jungle Portal"), 80, 80)
-                    },
-            null);
-
-        // Elder Great Snake Egg
-        public static readonly Definition M_Elder_Great_Snake_Egg = new Definition(
-            new Behavior[] {
-                new QueuedBehavior(
-                        Cooldown.Instance(5000),
-                        new Transmute( T("Elder Great Temple Snake"), 1, 2)
-                    )
-            },
-            null,
-            null);
-
-        // Elder Great Temple Snake
-        public static readonly Definition M_Elder_Great_Temple_Snake = new Definition(
-            new Behavior[] {
-                False.Instance(SimpleWandering.Instance(3)),
-                new QueuedBehavior(
-                        Cooldown.Instance(1000, MultiAttack.Instance(4, 7 * (float)Math.PI / 180, 2, projectileIndex: 0)),
-                        Cooldown.Instance(1000, RingAttack.Instance(6, 4, projectileIndex: 1))
-                )
-            },
-            null,
-            null);
-
         // Elder Greater Pit Snake
-        public static readonly Definition M_Elder_Greater_Pit_Snake = new Definition(
-            new Behavior[] {
-                IfNot.Instance(
-                    Chasing.Instance(10, 10, 5, null),
-                    SimpleWandering.Instance(8)
-                    ),
-                Cooldown.Instance(1000, MultiAttack.Instance(100, 1*(float) Math.PI/30, 3, 0, projectileIndex: 0)
-                    )
-            },
-            null,
+        public static readonly Definition M_Elder_Greater_Pit_Snake = new Definition(null, null,
             new LootBehavior(LootDef.Empty,
                     Tuple.Create(100, new LootDef(0, 1, 0, 8,
                         Tuple.Create(0.1, (ILoot) new ItemLoot("Snake Oil")),
@@ -2157,33 +1307,13 @@ namespace WorldServer.logic.doomed
                         ))));
 
         // Elder Greater Pit Viper
-        public static readonly Definition M_Elder_Greater_Pit_Viper = new Definition(
-            new Behavior[] {
-                IfNot.Instance(
-                    Chasing.Instance(10, 10, 5, null),
-                    SimpleWandering.Instance(8)
-                    ),
-                Cooldown.Instance(300, SimpleAttack.Instance(10, projectileIndex: 0)
-                    )
-            },
-            null,
+        public static readonly Definition M_Elder_Greater_Pit_Viper = new Definition(null, null,
             new LootBehavior(LootDef.Empty,
                     Tuple.Create(100, new LootDef(0, 1, 0, 8,
                         Tuple.Create(0.1, (ILoot) new ItemLoot("Snake Oil")),
                         Tuple.Create(0.1, (ILoot) new ItemLoot("Ring of Greater Attack")),
                         Tuple.Create(0.1, (ILoot) new ItemLoot("Ring of Greater Health"))
                         ))));
-
-        // Elder Green Den Spider Hatchling
-        public static readonly Definition M_Elder_Green_Den_Spider_Hatchling = new Definition(
-            new Behavior[] {
-                new RunBehaviors(
-                SimpleWandering.Instance(2, 2f),
-                Cooldown.Instance(1000, SimpleAttack.Instance(10, projectileIndex: 0))
-                )
-            },
-            null,
-            null);
 
         // Elder Green Dragon God
         public static readonly Definition M_Elder_Green_Dragon_God = new Definition(
@@ -2235,28 +1365,8 @@ namespace WorldServer.logic.doomed
                             Tuple.Create(0.03, (ILoot)new ItemLoot("Potion of Max Speed"))
                         ))));
 
-        // Elder Grey Sea Slurp
-        public static readonly Definition M_Elder_Grey_Sea_Slurp = new Definition(
-            new Behavior[] {
-                IfNot.Instance(
-                    Chasing.Instance(12, 9, 2, T("Elder Sea Slurp Home")),
-                    SimpleWandering.Instance(4)
-                    ),
-                Cooldown.Instance(500, SimpleAttack.Instance(8, projectileIndex: 0)),
-                Cooldown.Instance(500, RingAttack.Instance(8, 4, 0, 1))
-            },
-            null,
-            null);
-
         // Elder Imp of the Abyss
-        public static readonly Definition M_Elder_Imp_of_the_Abyss = new Definition(
-            new Behavior[] {
-                new RunBehaviors(
-                  SimpleWandering.Instance(8f),
-                  Cooldown.Instance(1000, MultiAttack.Instance(100, 1*(float) Math.PI/20, 5, 0, projectileIndex: 0))
-                  )
-            },
-            null,
+        public static readonly Definition M_Elder_Imp_of_the_Abyss = new Definition(null, null,
             new LootBehavior(LootDef.Empty,
                   Tuple.Create(100, new LootDef(0, 5, 0, 10,
                       Tuple.Create(0.01, (ILoot) new ItemLoot("Cloak of the Red Agent")),
@@ -2264,195 +1374,22 @@ namespace WorldServer.logic.doomed
                       Tuple.Create(0.01, (ILoot) PotionLoot.Instance)
                       ))));
 
-        // Elder Inactive Sarcophagus
-        public static readonly Definition M_Elder_Inactive_Sarcophagus = new Definition(
-            new Behavior[] {
-                SetConditionEffect.Instance(ConditionEffectIndex.Invulnerable),
-                If.Instance(
-                    IsEntityPresent.Instance(12, T("Elder Beam Priestess")),
-                    IsEntityPresent.Instance(12, T("Elder Beam Priest")),
-                    new Transmute( T("Elder Active Sarcophagus"))
-                    )
-            },
-            null,
-            null);
-
-        // Elder Ink Bubble
-        public static readonly Definition M_Elder_Ink_Bubble = new Definition(
-            new Behavior[] {
-                Cooldown.Instance(100, RingAttack.Instance(1, 1, 0, projectileIndex: 0))
-            },
-            null,
-            null);
-
-        // Elder Jackal Assassin
-        public static readonly Definition M_Elder_Jackal_Assassin = new Definition(
-            new Behavior[] {
-                new RunBehaviors(
-                    SmoothWandering.Instance(2f, 2f),
-                    Chasing.Instance(8, 11, 1, null),
-                    Cooldown.Instance(800, MultiAttack.Instance(500, 30 * (float)Math.PI / 360, 6, 0, projectileIndex: 0))
-                    )
-            },
-            null,
-            new LootBehavior(LootDef.Empty,
-                    Tuple.Create(100, new LootDef(0, 3, 0, 8,
-                        Tuple.Create(0.01, (ILoot)new ItemLoot("Health Potion"))
-                        ))));
-
-        // Elder Jackal Lord
-        public static readonly Definition M_Elder_Jackal_Lord = new Definition(
-            new Behavior[] {
-                new RunBehaviors(
-                    Once.Instance(SpawnMinionImmediate.Instance( T("Elder Jackal Assassin"), 5, 1, 2)),
-                    Once.Instance(SpawnMinionImmediate.Instance( T("Elder Jackal Veteran"), 5, 1, 2)),
-                    Once.Instance(SpawnMinionImmediate.Instance( T("Elder Jackal Warrior"), 5, 1, 2)),
-                    SmoothWandering.Instance(2f, 2f),
-                    Chasing.Instance(8, 11, 1, null),
-                    Cooldown.Instance(860, MultiAttack.Instance(900, 15 * (float)Math.PI / 360, 3, 0, projectileIndex: 0))
-                    )
-            },
-            null,
-            new LootBehavior(LootDef.Empty,
-                    Tuple.Create(100, new LootDef(0, 3, 0, 8,
-                        Tuple.Create(0.01, (ILoot)new ItemLoot("Health Potion"))
-                        ))));
-
-        // Elder Jackal Veteran
-        public static readonly Definition M_Elder_Jackal_Veteran = new Definition(
-            new Behavior[] {
-                new RunBehaviors(
-                    SmoothWandering.Instance(2f, 2f),
-                    Chasing.Instance(8, 11, 1, null),
-                    Cooldown.Instance(1860, MultiAttack.Instance(600, 30 * (float)Math.PI / 360, 4, 0, projectileIndex: 0))
-                    )
-            },
-            null,
-            new LootBehavior(LootDef.Empty,
-                    Tuple.Create(100, new LootDef(0, 3, 0, 8,
-                        Tuple.Create(0.01, (ILoot)new ItemLoot("Health Potion"))
-                        ))));
-
-        // Elder Jackal Warrior
-        public static readonly Definition M_Elder_Jackal_Warrior = new Definition(
-            new Behavior[] {
-                new RunBehaviors(
-                    SmoothWandering.Instance(2f, 2f),
-                    Chasing.Instance(8, 11, 1, null),
-                    Cooldown.Instance(1860, MultiAttack.Instance(600, 30 * (float)Math.PI / 360, 3, 0, projectileIndex: 0))
-                    )
-            },
-            null,
-            new LootBehavior(LootDef.Empty,
-                    Tuple.Create(100, new LootDef(0, 3, 0, 8,
-                        Tuple.Create(0.01, (ILoot)new ItemLoot("Health Potion"))
-                        ))));
-
-        // Elder Lair Big Black Slime
-        public static readonly Definition M_Elder_Lair_Big_Black_Slime = new Definition(
-            new Behavior[] {
-                new RunBehaviors(
-                    SimpleWandering.Instance(2f),
-                    Cooldown.Instance(500, SimpleAttack.Instance(10, projectileIndex: 0))
-                    )
-            },
-            new ConditionalBehavior[]
-                {
-                    new DeathTransmute( T("Elder Lair Medium Black Slime"), 4, 4)
-                },
-            null);
-
-        // Elder Lair Big Brown Slime
-        public static readonly Definition M_Elder_Lair_Big_Brown_Slime = new Definition(
-            new Behavior[] {
-                new RunBehaviors(
-                    SimpleWandering.Instance(2f),
-                    Cooldown.Instance(500, MultiAttack.Instance(10, 1*(float) Math.PI/30, 3, 0, projectileIndex: 0))
-                    )
-            },
-            new ConditionalBehavior[]
-                {
-                    new DeathTransmute( T("Elder Lair Little Brown Slime"), 6, 6)
-                },
-            null);
-
-        // Elder Lair Blast Trap
-        public static readonly Definition M_Elder_Lair_Blast_Trap = new Definition(
-            new Behavior[] {
-                new RunBehaviors(
-                    If.Instance(
-                        IsEntityPresent.Instance(5, null),
-                        new QueuedBehavior(
-                            MultiAttack.Instance(8, 10*(float) Math.PI/180, 6),
-                            Die.Instance
-                            )
-                        )
-                    )
-            },
-            null,
-            null);
-
         // Elder Lair Blue Spectre
-        public static readonly Definition M_Elder_Lair_Blue_Spectre = new Definition(
-            new Behavior[] {
-                new RunBehaviors(
-                    SimpleWandering.Instance(2f),
-                    Cooldown.Instance(1000, SimpleAttack.Instance(14, projectileIndex: 0)),
-                    Cooldown.Instance(1000, ThrowAttack.Instance(2, 8, 90))
-                    )
-            },
-            null,
+        public static readonly Definition M_Elder_Lair_Blue_Spectre = new Definition(null, null,
             new LootBehavior(LootDef.Empty,
                     Tuple.Create(100, new LootDef(0, 1, 0, 2,
                         Tuple.Create(0.2, (ILoot) new TierLoot(4, ItemType.Ability))
                         ))));
 
         // Elder Lair Brown Bat
-        public static readonly Definition M_Elder_Lair_Brown_Bat = new Definition(
-            new Behavior[] {
-                new RunBehaviors(
-                    IfNot.Instance(
-                        Cooldown.Instance(2000, Charge.Instance(40, 10, null)),
-                        SimpleWandering.Instance(2f)
-                        ),
-                    Cooldown.Instance(1000, SimpleAttack.Instance(2, projectileIndex: 0))
-                    )
-            },
-            null,
+        public static readonly Definition M_Elder_Lair_Brown_Bat = new Definition(null, null,
             new LootBehavior(
                     new LootDef(0, 1, 0, 8,
                         Tuple.Create(0.1, (ILoot) PotionLoot.Instance)
                         )));
 
-        // Elder Lair Burst Trap
-        public static readonly Definition M_Elder_Lair_Burst_Trap = new Definition(
-            new Behavior[] {
-                new RunBehaviors(
-                    If.Instance(
-                        IsEntityPresent.Instance(5, null),
-                        new QueuedBehavior(
-                            MultiAttack.Instance(8, 10*(float) Math.PI/180, 6),
-                            Die.Instance
-                            )
-                        )
-                    )
-            },
-            null,
-            null);
-
         // Elder Lair Construct Giant
-        public static readonly Definition M_Elder_Lair_Construct_Giant = new Definition(
-            new Behavior[] {
-                new RunBehaviors(
-                    IfNot.Instance(
-                        Chasing.Instance(13, 10, 7, null),
-                        SimpleWandering.Instance(4f)
-                        ),
-                    Cooldown.Instance(1000, MultiAttack.Instance(10, 1*(float) Math.PI/30, 3, 0, projectileIndex: 0)),
-                    Cooldown.Instance(1000, MultiAttack.Instance(10, 1*(float) Math.PI/30, 3, 0, 1))
-                    )
-            },
-            null,
+        public static readonly Definition M_Elder_Lair_Construct_Giant = new Definition(null, null,
             new LootBehavior(
                     new LootDef(0, 1, 0, 8,
                         Tuple.Create(0.3, (ILoot) new TierLoot(5, ItemType.Armor))
@@ -2470,18 +1407,7 @@ namespace WorldServer.logic.doomed
                         )));
 
         // Elder Lair Construct Titan
-        public static readonly Definition M_Elder_Lair_Construct_Titan = new Definition(
-            new Behavior[] {
-                new RunBehaviors(
-                    IfNot.Instance(
-                        Chasing.Instance(13, 10, 7, null),
-                        SimpleWandering.Instance(4f)
-                        ),
-                    Cooldown.Instance(1000, MultiAttack.Instance(10, 1*(float) Math.PI/30, 3, 0, projectileIndex: 0)),
-                    Cooldown.Instance(1000, MultiAttack.Instance(10, 1*(float) Math.PI/30, 3, 0, 1))
-                    )
-            },
-            null,
+        public static readonly Definition M_Elder_Lair_Construct_Titan = new Definition(null, null,
             new LootBehavior(
                     new LootDef(0, 1, 0, 8,
                         Tuple.Create(0.3, (ILoot) new TierLoot(5, ItemType.Armor))
@@ -2499,142 +1425,49 @@ namespace WorldServer.logic.doomed
                         )));
 
         // Elder Lair Ghost Bat
-        public static readonly Definition M_Elder_Lair_Ghost_Bat = new Definition(
-            new Behavior[] {
-                new RunBehaviors(
-                    IfNot.Instance(
-                        Cooldown.Instance(2000, Charge.Instance(40, 10, null)),
-                        SimpleWandering.Instance(2f)
-                        ),
-                    Cooldown.Instance(1000, SimpleAttack.Instance(2, projectileIndex: 0))
-                    )
-            },
-            null,
+        public static readonly Definition M_Elder_Lair_Ghost_Bat = new Definition(null, null,
             new LootBehavior(
                     new LootDef(0, 1, 0, 8,
                         Tuple.Create(0.1, (ILoot) PotionLoot.Instance)
                         )));
 
-        // Elder Lair Ghost Warrior
-        public static readonly Definition M_Elder_Lair_Ghost_Warrior = new Definition(
-            new Behavior[] {
-                new RunBehaviors(
-                    Chasing.Instance(8, 10, 1, null),
-                    Cooldown.Instance(500, SimpleAttack.Instance(12))
-                    )
-            },
-            null,
-            null);
-
         // Elder Lair Grey Spectre
-        public static readonly Definition M_Elder_Lair_Grey_Spectre = new Definition(
-            new Behavior[] {
-                new RunBehaviors(
-                    SimpleWandering.Instance(2f),
-                    Cooldown.Instance(1000, SimpleAttack.Instance(14, projectileIndex: 0)),
-                    Cooldown.Instance(1000, ThrowAttack.Instance(2, 8, 50))
-                    )
-            },
-            null,
+        public static readonly Definition M_Elder_Lair_Grey_Spectre = new Definition(null, null,
             new LootBehavior(LootDef.Empty,
                     Tuple.Create(100, new LootDef(0, 1, 0, 2,
                         Tuple.Create(0.2, (ILoot) new TierLoot(4, ItemType.Ability))
                         ))));
 
         // Elder Lair Little Black Slime
-        public static readonly Definition M_Elder_Lair_Little_Black_Slime = new Definition(
-            new Behavior[] {
-                IfNot.Instance(
-                    Chasing.Instance(12, 10, 1, T("Elder Lair Big Black Slime")),
-                    IfNot.Instance(
-                        Chasing.Instance(12, 10, 1, T("Elder Lair Medium Black Slime")),
-                        SimpleWandering.Instance(2f)
-                        )
-                    ),
-                Cooldown.Instance(500, SimpleAttack.Instance(10, projectileIndex: 0)
-                    )
-            },
-            null,
+        public static readonly Definition M_Elder_Lair_Little_Black_Slime = new Definition(null, null,
             new LootBehavior(
                     new LootDef(0, 1, 0, 8,
                         Tuple.Create(0.1, (ILoot) PotionLoot.Instance)
                         )));
 
         // Elder Lair Little Brown Slime
-        public static readonly Definition M_Elder_Lair_Little_Brown_Slime = new Definition(
-            new Behavior[] {
-                IfNot.Instance(
-                    Chasing.Instance(12, 10, 1, T("Elder Lair Big Brown Slime")),
-                    SimpleWandering.Instance(2f)
-                    ),
-                Cooldown.Instance(500, MultiAttack.Instance(10, 1*(float) Math.PI/30, 3, 0, projectileIndex: 0)
-                    )
-            },
-            null,
+        public static readonly Definition M_Elder_Lair_Little_Brown_Slime = new Definition(null, null,
             new LootBehavior(
                     new LootDef(0, 1, 0, 8,
                         Tuple.Create(0.1, (ILoot) PotionLoot.Instance)
                         )));
 
-        // Elder Lair Medium Black Slime
-        public static readonly Definition M_Elder_Lair_Medium_Black_Slime = new Definition(
-            new Behavior[] {
-                IfNot.Instance(
-                    Chasing.Instance(12, 10, 1, T("Elder Lair Big Black Slime")),
-                    SimpleWandering.Instance(2f)
-                    ),
-                Cooldown.Instance(500, SimpleAttack.Instance(10, projectileIndex: 0)
-                    )
-            },
-            new ConditionalBehavior[]
-                {
-                    new DeathTransmute( T("Elder Lair Little Black Slime"), 4, 4)
-                },
-            null);
-
         // Elder Lair Mummy
-        public static readonly Definition M_Elder_Lair_Mummy = new Definition(
-            new Behavior[] {
-                IfNot.Instance(
-                    Chasing.Instance(12, 10, 7, null),
-                    SimpleWandering.Instance(4f)
-                    ),
-                Cooldown.Instance(1000, SimpleAttack.Instance(10, projectileIndex: 0)
-                    )
-            },
-            null,
+        public static readonly Definition M_Elder_Lair_Mummy = new Definition(null, null,
             new LootBehavior(
                     new LootDef(0, 1, 0, 8,
                         Tuple.Create(0.1, (ILoot) PotionLoot.Instance)
                         )));
 
         // Elder Lair Mummy King
-        public static readonly Definition M_Elder_Lair_Mummy_King = new Definition(
-            new Behavior[] {
-                IfNot.Instance(
-                    Chasing.Instance(12, 10, 7, null),
-                    SimpleWandering.Instance(4f)
-                    ),
-                Cooldown.Instance(1000, SimpleAttack.Instance(10, projectileIndex: 0)
-                    )
-            },
-            null,
+        public static readonly Definition M_Elder_Lair_Mummy_King = new Definition(null, null,
             new LootBehavior(
                     new LootDef(0, 1, 0, 8,
                         Tuple.Create(0.1, (ILoot) PotionLoot.Instance)
                         )));
 
         // Elder Lair Mummy Pharaoh
-        public static readonly Definition M_Elder_Lair_Mummy_Pharaoh = new Definition(
-            new Behavior[] {
-                IfNot.Instance(
-                    Chasing.Instance(13, 10, 1, null),
-                    SimpleWandering.Instance(4f)
-                    ),
-                Cooldown.Instance(1000, SimpleAttack.Instance(10, projectileIndex: 0)
-                    )
-            },
-            null,
+        public static readonly Definition M_Elder_Lair_Mummy_Pharaoh = new Definition(null, null,
             new LootBehavior(
                     new LootDef(0, 1, 0, 8,
                         Tuple.Create(0.3, (ILoot) new TierLoot(5, ItemType.Armor))
@@ -2651,16 +1484,7 @@ namespace WorldServer.logic.doomed
                         )));
 
         // Elder Lair Reaper
-        public static readonly Definition M_Elder_Lair_Reaper = new Definition(
-            new Behavior[] {
-                IfNot.Instance(
-                    Chasing.Instance(15, 10, 1, null),
-                    SimpleWandering.Instance(2f)
-                    ),
-                Cooldown.Instance(1000, SimpleAttack.Instance(3, projectileIndex: 0)
-                    )
-            },
-            null,
+        public static readonly Definition M_Elder_Lair_Reaper = new Definition(null, null,
             new LootBehavior(
                     new LootDef(0, 1, 0, 8,
                         Tuple.Create(0.3, (ILoot) new TierLoot(5, ItemType.Armor))
@@ -2677,32 +1501,14 @@ namespace WorldServer.logic.doomed
                         )));
 
         // Elder Lair Skeleton
-        public static readonly Definition M_Elder_Lair_Skeleton = new Definition(
-            new Behavior[] {
-                IfNot.Instance(
-                    Chasing.Instance(13, 7, 1, null),
-                    SimpleWandering.Instance(4f)
-                    ),
-                Cooldown.Instance(1000, SimpleAttack.Instance(10, projectileIndex: 0)
-                    )
-            },
-            null,
+        public static readonly Definition M_Elder_Lair_Skeleton = new Definition(null, null,
             new LootBehavior(
                     new LootDef(0, 1, 0, 8,
                         Tuple.Create(0.1, (ILoot) PotionLoot.Instance)
                         )));
 
         // Elder Lair Skeleton King
-        public static readonly Definition M_Elder_Lair_Skeleton_King = new Definition(
-            new Behavior[] {
-                IfNot.Instance(
-                    Chasing.Instance(13, 10, 7, null),
-                    SimpleWandering.Instance(4f)
-                    ),
-                Cooldown.Instance(1000, MultiAttack.Instance(10, 1*(float) Math.PI/30, 3, 0, projectileIndex: 0)
-                    )
-            },
-            null,
+        public static readonly Definition M_Elder_Lair_Skeleton_King = new Definition(null, null,
             new LootBehavior(
                     new LootDef(0, 1, 0, 8,
                         Tuple.Create(0.3, (ILoot) new TierLoot(5, ItemType.Armor))
@@ -2719,82 +1525,35 @@ namespace WorldServer.logic.doomed
                         )));
 
         // Elder Lair Skeleton Mage
-        public static readonly Definition M_Elder_Lair_Skeleton_Mage = new Definition(
-            new Behavior[] {
-                IfNot.Instance(
-                    Chasing.Instance(13, 10, 7, null),
-                    SimpleWandering.Instance(4f)
-                    ),
-                Cooldown.Instance(1000, MultiAttack.Instance(10, 1*(float) Math.PI/30, 3, 0, projectileIndex: 0)
-                    )
-            },
-            null,
+        public static readonly Definition M_Elder_Lair_Skeleton_Mage = new Definition(null, null,
             new LootBehavior(
                     new LootDef(0, 1, 0, 8,
                         Tuple.Create(0.1, (ILoot) PotionLoot.Instance)
                         )));
 
         // Elder Lair Skeleton Swordsman
-        public static readonly Definition M_Elder_Lair_Skeleton_Swordsman = new Definition(
-            new Behavior[] {
-                IfNot.Instance(
-                    Chasing.Instance(13, 10, 1, null),
-                    SimpleWandering.Instance(4f)
-                    ),
-                Cooldown.Instance(1000, SimpleAttack.Instance(10, projectileIndex: 0)
-                    )
-            },
-            null,
+        public static readonly Definition M_Elder_Lair_Skeleton_Swordsman = new Definition(null, null,
             new LootBehavior(
                     new LootDef(0, 1, 0, 8,
                         Tuple.Create(0.1, (ILoot) PotionLoot.Instance)
                         )));
 
         // Elder Lair Skeleton Veteran
-        public static readonly Definition M_Elder_Lair_Skeleton_Veteran = new Definition(
-            new Behavior[] {
-                IfNot.Instance(
-                    Chasing.Instance(13, 10, 7, null),
-                    SimpleWandering.Instance(4f)
-                    ),
-                Cooldown.Instance(1000, SimpleAttack.Instance(10, projectileIndex: 0)
-                    )
-            },
-            null,
+        public static readonly Definition M_Elder_Lair_Skeleton_Veteran = new Definition(null, null,
             new LootBehavior(
                     new LootDef(0, 1, 0, 8,
                         Tuple.Create(0.1, (ILoot) PotionLoot.Instance)
                         )));
 
         // Elder Lair Vampire
-        public static readonly Definition M_Elder_Lair_Vampire = new Definition(
-            new Behavior[] {
-                IfNot.Instance(
-                    Chasing.Instance(13, 10, 1, null),
-                    SimpleWandering.Instance(2f)
-                    ),
-                Cooldown.Instance(500, SimpleAttack.Instance(20, projectileIndex: 0)),
-                Cooldown.Instance(1000, SimpleAttack.Instance(2, 1)
-                    )
-            },
-            null,
+        public static readonly Definition M_Elder_Lair_Vampire = new Definition(null, null,
             new LootBehavior(
                         new LootDef(0, 1, 0, 8,
                             Tuple.Create(0.1, (ILoot) PotionLoot.Instance)
                             )));
 
         // Elder Lair Vampire King
-        public static readonly Definition M_Elder_Lair_Vampire_King = new Definition(
-            new Behavior[] {
-                IfNot.Instance(
-                    Chasing.Instance(13, 10, 1, null),
-                    SimpleWandering.Instance(2f)
-                    ),
-                Cooldown.Instance(500, SimpleAttack.Instance(20, projectileIndex: 0)),
-                Cooldown.Instance(1000, SimpleAttack.Instance(2, 1)
-                    )
-            },
-            null,
+        public static readonly Definition M_Elder_Lair_Vampire_King = new Definition(null, null,
             new LootBehavior(
                         new LootDef(0, 1, 0, 8,
                             Tuple.Create(0.3, (ILoot) new TierLoot(5, ItemType.Armor))
@@ -2811,305 +1570,14 @@ namespace WorldServer.logic.doomed
                             )));
 
         // Elder Lair White Spectre
-        public static readonly Definition M_Elder_Lair_White_Spectre = new Definition(
-            new Behavior[] {
-                new RunBehaviors(
-                    SimpleWandering.Instance(2f),
-                    Cooldown.Instance(1000, SimpleAttack.Instance(14, projectileIndex: 0)),
-                    Cooldown.Instance(1000, ThrowAttack.Instance(2, 8, 90))
-                    )
-            },
-            null,
+        public static readonly Definition M_Elder_Lair_White_Spectre = new Definition(null, null,
             new LootBehavior(LootDef.Empty,
                     Tuple.Create(100, new LootDef(0, 1, 0, 2,
                         Tuple.Create(0.2, (ILoot) new TierLoot(4, ItemType.Ability))
                         ))));
 
-        // Elder Lil Feratu
-        public static readonly Definition M_Elder_Lil_Feratu = new Definition(
-            new Behavior[] {
-                new RunBehaviors(
-                                SimpleWandering.Instance(1, 1),
-                                Cooldown.Instance(1200, MultiAttack.Instance(7, 18 * (float)Math.PI / 360, 5, 0, projectileIndex: 0))
-                              )
-            },
-            null,
-            null);
-
-        // Elder Limon Element 1
-        public static readonly Definition M_Elder_Limon_Element_1 = new Definition(
-            new Behavior[] {
-                new RunBehaviors(
-                    If.Instance(IsEntityNotPresent.Instance(30, T("Elder Limon the Sprite God")), Despawn.Instance),
-                    SetConditionEffect.Instance(ConditionEffectIndex.Invulnerable),
-                    Once.Instance(new SetKey(-1, 1)),
-                    IfEqual.Instance(-1, 1,
-                        new RunBehaviors(
-                            new QueuedBehavior(
-                                AngleAttack.Instance(270*(float) Math.PI/180, 0),
-                                Cooldown.Instance(250),
-                                AngleAttack.Instance(270*(float) Math.PI/180, 0),
-                                new QueuedBehavior(
-                                    AngleAttack.Instance(180*(float) Math.PI/180, 0),
-                                    Cooldown.Instance(250),
-                                    AngleAttack.Instance(180*(float) Math.PI/180, 0)
-                                    )))),
-                    IfEqual.Instance(-1, 2,
-                        new RunBehaviors(
-                            new QueuedBehavior(
-                                AngleAttack.Instance(270*(float) Math.PI/180, 0),
-                                Cooldown.Instance(250),
-                                AngleAttack.Instance(270*(float) Math.PI/180, 0)),
-                            new QueuedBehavior(
-                                AngleAttack.Instance(180*(float) Math.PI/180, 0),
-                                Cooldown.Instance(250),
-                                AngleAttack.Instance(180*(float) Math.PI/180, 0)),
-                            new QueuedBehavior(
-                                AngleAttack.Instance(225*(float) Math.PI/180, 0),
-                                Cooldown.Instance(250),
-                                AngleAttack.Instance(225*(float) Math.PI/180, 0)
-                                ))
-                        ))
-            },
-            null,
-            null);
-
-        // Elder Limon Element 2
-        public static readonly Definition M_Elder_Limon_Element_2 = new Definition(
-            new Behavior[] {
-                new RunBehaviors(
-                    If.Instance(IsEntityNotPresent.Instance(30, T("Elder Limon the Sprite God")), Despawn.Instance),
-                    SetConditionEffect.Instance(ConditionEffectIndex.Invulnerable),
-                    Once.Instance(new SetKey(-1, 1)),
-                    IfEqual.Instance(-1, 1,
-                        new RunBehaviors(
-                            new QueuedBehavior(
-                                AngleAttack.Instance(90*(float) Math.PI/180, 0),
-                                Cooldown.Instance(250),
-                                AngleAttack.Instance(90*(float) Math.PI/180, 0)
-                                ),
-                            new QueuedBehavior(
-                                AngleAttack.Instance(180*(float) Math.PI/180, 0),
-                                Cooldown.Instance(250),
-                                AngleAttack.Instance(180*(float) Math.PI/180, 0)
-                                ))),
-                    IfEqual.Instance(-1, 2,
-                        new RunBehaviors(
-                            new QueuedBehavior(
-                                AngleAttack.Instance(90*(float) Math.PI/180, 0),
-                                Cooldown.Instance(250),
-                                AngleAttack.Instance(90*(float) Math.PI/180, 0)),
-                            new QueuedBehavior(
-                                AngleAttack.Instance(180*(float) Math.PI/180, 0),
-                                Cooldown.Instance(250),
-                                AngleAttack.Instance(180*(float) Math.PI/180, 0)
-                                ),
-                            new QueuedBehavior(
-                                AngleAttack.Instance(135*(float) Math.PI/180, 0),
-                                Cooldown.Instance(250),
-                                AngleAttack.Instance(135*(float) Math.PI/180, 0)
-                                ))
-                        ))
-            },
-            null,
-            null);
-
-        // Elder Limon Element 3
-        public static readonly Definition M_Elder_Limon_Element_3 = new Definition(
-            new Behavior[] {
-                new RunBehaviors(
-                    If.Instance(IsEntityNotPresent.Instance(30, T("Elder Limon the Sprite God")), Despawn.Instance),
-                    SetConditionEffect.Instance(ConditionEffectIndex.Invulnerable),
-                    Once.Instance(new SetKey(-1, 1)),
-                    IfEqual.Instance(-1, 1,
-                        new RunBehaviors(
-                            new QueuedBehavior(
-                                AngleAttack.Instance(0*(float) Math.PI/180, 0),
-                                Cooldown.Instance(250),
-                                AngleAttack.Instance(0*(float) Math.PI/180, 0)
-                                ),
-                            new QueuedBehavior(
-                                AngleAttack.Instance(270*(float) Math.PI/180, 0),
-                                Cooldown.Instance(250),
-                                AngleAttack.Instance(270*(float) Math.PI/180, 0)
-                                ))),
-                    IfEqual.Instance(-1, 2,
-                        new RunBehaviors(
-                            new QueuedBehavior(
-                                AngleAttack.Instance(0*(float) Math.PI/180, 0),
-                                Cooldown.Instance(250),
-                                AngleAttack.Instance(0*(float) Math.PI/180, 0)),
-                            new QueuedBehavior(
-                                AngleAttack.Instance(270*(float) Math.PI/180, 0),
-                                Cooldown.Instance(250),
-                                AngleAttack.Instance(270*(float) Math.PI/180, 0)
-                                ),
-                            new QueuedBehavior(
-                                AngleAttack.Instance(315*(float) Math.PI/180, 0),
-                                Cooldown.Instance(250),
-                                AngleAttack.Instance(315*(float) Math.PI/180, 0)
-                                ))
-                        ))
-            },
-            null,
-            null);
-
-        // Elder Limon Element 4
-        public static readonly Definition M_Elder_Limon_Element_4 = new Definition(
-            new Behavior[] {
-                new RunBehaviors(
-                    If.Instance(IsEntityNotPresent.Instance(30, T("Elder Limon the Sprite God")), Despawn.Instance),
-                    SetConditionEffect.Instance(ConditionEffectIndex.Invulnerable),
-                    Once.Instance(new SetKey(-1, 1)),
-                    IfEqual.Instance(-1, 1,
-                        new RunBehaviors(
-                            new QueuedBehavior(
-                                AngleAttack.Instance(0*(float) Math.PI/180, 0),
-                                Cooldown.Instance(250),
-                                AngleAttack.Instance(0*(float) Math.PI/180, 0)
-                                ),
-                            new QueuedBehavior(
-                                AngleAttack.Instance(90*(float) Math.PI/180, 0),
-                                Cooldown.Instance(250),
-                                AngleAttack.Instance(90*(float) Math.PI/180, 0)
-                                ))),
-                    IfEqual.Instance(-1, 2,
-                        new RunBehaviors(
-                            new QueuedBehavior(
-                                AngleAttack.Instance(0*(float) Math.PI/180, 0),
-                                Cooldown.Instance(250),
-                                AngleAttack.Instance(0*(float) Math.PI/180, 0)),
-                            new QueuedBehavior(
-                                AngleAttack.Instance(90*(float) Math.PI/180, 0),
-                                Cooldown.Instance(250),
-                                AngleAttack.Instance(90*(float) Math.PI/180, 0)
-                                ),
-                            new QueuedBehavior(
-                                AngleAttack.Instance(45*(float) Math.PI/180, 0),
-                                Cooldown.Instance(250),
-                                AngleAttack.Instance(45*(float) Math.PI/180, 0)
-                                ))
-                        ))
-            },
-            null,
-            null);
-
         // Elder Limon the Sprite God
-        public static readonly Definition M_Elder_Limon_the_Sprite_God = new Definition(
-            new Behavior[] {
-                new RunBehaviors(
-                    Once.Instance(new SetKey(-1, 1)),
-                    IfEqual.Instance(-1, 1,
-                        new RunBehaviors(
-                            UnsetConditionEffect.Instance(ConditionEffectIndex.Armored),
-                            Flashing.Instance(500, 0xff00ff00),
-                            SetConditionEffect.Instance(ConditionEffectIndex.Invulnerable),
-                            Cooldown.Instance(2000, If.Instance(IsEntityPresent.Instance(11, null),
-                                new SetKey(-1, 2))
-                                ))),
-                    IfEqual.Instance(-1, 2,
-                        new RunBehaviors(
-                            Flashing.Instance(500, 0xff00ff00),
-                            SimpleWandering.Instance(3, 1f),
-                            new QueuedBehavior(
-                                Cooldown.Instance(5000),
-                                new SetKey(-1, 3)
-                                ))),
-                    IfEqual.Instance(-1, 3,
-                        new RunBehaviors(
-                            Cooldown.Instance(1000, RingAttack.Instance(2, 0, 90*(float) Math.PI/180, 0)),
-                            If.Instance(IsEntityPresent.Instance(10, null),
-                                Cooldown.Instance(1000, MultiAttack.Instance(10, 10*(float) Math.PI/180, 2, 0, 0)),
-                                Cooldown.Instance(1000, RingAttack.Instance(20, 0, 0, 0))),
-                            If.Instance(IsEntityPresent.Instance(10, null),
-                                Cooldown.Instance(1000, RingAttack.Instance(2, 0, 90*(float) Math.PI/180, 0))),
-                            new QueuedBehavior(
-                                CooldownExact.Instance(10000, new SetKey(-1, 4))),
-                            new QueuedBehavior(
-                                Charge.Instance(40, 10, null),
-                                Timed.Instance(1000, SimpleWandering.Instance(2, 2f))),
-                            new QueuedBehavior(
-                                UnsetConditionEffect.Instance(ConditionEffectIndex.Invulnerable),
-                                Cooldown.Instance(3000),
-                                SetConditionEffect.Instance(ConditionEffectIndex.Invulnerable),
-                                Cooldown.Instance(3000),
-                                UnsetConditionEffect.Instance(ConditionEffectIndex.Invulnerable),
-                                Cooldown.Instance(3000),
-                                SetConditionEffect.Instance(ConditionEffectIndex.Invulnerable),
-                                Cooldown.Instance(4000)
-                                ))),
-                    IfEqual.Instance(-1, 4,
-                        new RunBehaviors(
-                            new QueuedBehavior(
-                                TossEnemy.Instance(315*(float) Math.PI/180, 9, T("Elder Limon Element 2")),
-                                TossEnemy.Instance(45*(float) Math.PI/180, 9, T("Elder Limon Element 1")),
-                                TossEnemy.Instance(135*(float) Math.PI/180, 9, T("Elder Limon Element 3")),
-                                TossEnemy.Instance(225*(float) Math.PI/180, 9, T("Elder Limon Element 4")),
-                                TossEnemy.Instance(315*(float) Math.PI/180, 14, T("Elder Limon Element 2")),
-                                TossEnemy.Instance(45*(float) Math.PI/180, 14, T("Elder Limon Element 1")),
-                                TossEnemy.Instance(135*(float) Math.PI/180, 14, T("Elder Limon Element 3")),
-                                TossEnemy.Instance(225*(float) Math.PI/180, 14, T("Elder Limon Element 4")),
-                                new SetKey(-1, 5)
-                                ))),
-                    IfEqual.Instance(-1, 5,
-                        new RunBehaviors(
-                            new QueuedBehavior(
-                                CooldownExact.Instance(10000),
-                                OrderGroup.Instance(30, "AttackType", new SetKey(-1, 2)),
-                                CooldownExact.Instance(8000),
-                                OrderGroup.Instance(30, "AttackType", new SetKey(-1, 1))
-                                ),
-                            new QueuedBehavior(
-                                UnsetConditionEffect.Instance(ConditionEffectIndex.Invulnerable),
-                                Cooldown.Instance(375, RingAttack.Instance(3, 7, 0, 0)),
-                                Cooldown.Instance(375, RingAttack.Instance(3, 7, 0, 0)),
-                                Cooldown.Instance(375, RingAttack.Instance(3, 7, 0, 0)),
-                                Cooldown.Instance(375, RingAttack.Instance(3, 7, 0, 0)),
-                                Cooldown.Instance(375, RingAttack.Instance(3, 7, 0, 0)),
-                                Cooldown.Instance(375, RingAttack.Instance(3, 7, 0, 0)),
-                                Cooldown.Instance(375, RingAttack.Instance(3, 7, 0, 0)),
-                                Cooldown.Instance(375, RingAttack.Instance(3, 7, 0, 0)),
-                                SetConditionEffect.Instance(ConditionEffectIndex.Invulnerable),
-                                Cooldown.Instance(500, RingAttack.Instance(3, 7, 0, 0)),
-                                Cooldown.Instance(500, RingAttack.Instance(3, 7, 0, 0)),
-                                Cooldown.Instance(500, RingAttack.Instance(3, 7, 0, 0)),
-                                Cooldown.Instance(500, RingAttack.Instance(3, 7, 0, 0)),
-                                Cooldown.Instance(500, RingAttack.Instance(3, 7, 0, 0)),
-                                Cooldown.Instance(500, RingAttack.Instance(3, 7, 0, 0))
-                                ),
-                            new QueuedBehavior(
-                                CooldownExact.Instance(20000),
-                                new SetKey(-1, 6)
-                                )
-                            )),
-                    IfEqual.Instance(-1, 6,
-                        new RunBehaviors(
-                            UnsetConditionEffect.Instance(ConditionEffectIndex.Invulnerable),
-                            SetConditionEffect.Instance(ConditionEffectIndex.Armored),
-                            SimpleWandering.Instance(4, 2f),
-                            Flashing.Instance(500, 0xff00ff00),
-                            new QueuedBehavior(
-                                SpawnMinionImmediate.Instance( T("Elder Native Ice Sprite"), 1, 1, 2),
-                                SpawnMinionImmediate.Instance( T("Elder Native Magic Sprite"), 1, 1, 2),
-                                CooldownExact.Instance(3000),
-                                HpLesserPercent.Instance(0.5f, new SetKey(-1, 1), new SetKey(-1, 7))),
-                            new QueuedBehavior(
-                                CooldownExact.Instance(2000),
-                                OrderGroup.Instance(30, "AttackType", Despawn.Instance)
-                                ))),
-                    IfEqual.Instance(-1, 7,
-                        new RunBehaviors(
-                            SimpleWandering.Instance(4, 1f),
-                            Cooldown.Instance(1000, MultiAttack.Instance(10, 10*(float) Math.PI/180, 3, 0, 0)),
-                            new QueuedBehavior(
-                                CooldownExact.Instance(10000, new SetKey(-1, 1)))
-                            ))
-                    )
-            },
-            new ConditionalBehavior[]
-                {
-                    new DeathPortal( T("Elder Undead Lair Portal"), 100, -1)
-                },
+        public static readonly Definition M_Elder_Limon_the_Sprite_God = new Definition(null, null,
             new LootBehavior(LootDef.Empty,
                     Tuple.Create(100, new LootDef(0, 1, 0, 1,
                         Tuple.Create(0.005, (ILoot) new ItemLoot("Staff of Extreme Prejudice")),
@@ -3128,346 +1596,8 @@ namespace WorldServer.logic.doomed
                         Tuple.Create(0.025, (ILoot)new ItemLoot("Potion of Max Defense"))
                         ))));
 
-        // Elder Lion Archer
-        public static readonly Definition M_Elder_Lion_Archer = new Definition(
-            new Behavior[] {
-                IfNot.Instance(
-                    Chasing.Instance(11, 8, 6, T("Hobbit Mage")),
-                    IfNot.Instance(
-                        Chasing.Instance(8, 8, 0, null),
-                        SimpleWandering.Instance(4)
-                        )
-                    ),
-                new RunBehaviors(
-                    Cooldown.Instance(1000, MultiAttack.Instance(25, 10 * (float)Math.PI / 180, 1, 0, projectileIndex: 0)),
-                    Cooldown.Instance(1200, MultiAttack.Instance(25, 10 * (float)Math.PI / 180, 1, 0, 1)),
-                    Cooldown.Instance(1300, MultiAttack.Instance(25, 10 * (float)Math.PI / 180, 1, 0, 2)),
-                    Cooldown.Instance(1000, Once.Instance(RingAttack.Instance(5, 0, 5, 3)))
-                    )
-            },
-            null,
-            new LootBehavior(
-                    new LootDef(0, 2, 0, 8,
-                        Tuple.Create(0.03, (ILoot)HpPotionLoot.Instance),
-                        Tuple.Create(0.03, (ILoot)MpPotionLoot.Instance)
-                        )));
-
         // Elder Lord Ruthven
-        public static readonly Definition M_Elder_Lord_Ruthven = new Definition(
-            new Behavior[] {
-                new RunBehaviors(
-                                    IfExist.Instance(-1,
-                                      IfGreater.Instance(-1, 0,
-                                        NullBehavior.Instance
-                                                        )
-                                                    ),
-
-
- If.Instance(IsEntityPresent.Instance(20, null),
-                                           Once.Instance(new SetKey(-1, 1))
-                                          ),
-                               IfEqual.Instance(-1, 1,
-                                                new RunBehaviors(
-                                                        OrderEntity.Instance(50, T("Elder Vampire Bat Swarmer 1"), Die.Instance),
-                                                    SetAltTexture.Instance(0),
-                                               new RunBehaviors(
-                                                 SmoothWandering.Instance(1, 1),
-                                                 Cooldown.Instance(700, MultiAttack.Instance(30, 20 * (float)Math.PI / 360, 3, 0, projectileIndex: 0))
-                                                ),
-                                                new QueuedBehavior(
-                                                 CooldownExact.Instance(9101),
-                                                 new SetKey(-1, 2)
-                                                )
-                                                )),
-
-
-
- IfEqual.Instance(-1, 2,
-                                                     new RunBehaviors(
-                                                    If.Instance(IsEntityPresent.Instance(20, null),
-                                                         Chasing.Instance(8, 20, 2, null)
-                                                        ),
-                                                    IfNot.Instance(Chasing.Instance(8, 20, 2, null),
-                                                         SimpleWandering.Instance(2, 1)
-                                                        )
-                                                     )
-                                                    ),
-                               IfEqual.Instance(-1, 2,
-                                                new QueuedBehavior(
-                                                 SetConditionEffect.Instance(ConditionEffectIndex.Paralyzed),
-                                                 SetAltTexture.Instance(2),
-                                                 CooldownExact.Instance(500),
-                                                 SetAltTexture.Instance(2),
-                                                 CooldownExact.Instance(250),
-                                                 SetAltTexture.Instance(2),
-                                                 SetConditionEffect.Instance(ConditionEffectIndex.Invulnerable),
-                                                 RingAttack.Instance(20, 20, 0, projectileIndex: 1),
-                                                 CooldownExact.Instance(700),
-                                                 RingAttack.Instance(6, 20, 0, projectileIndex: 1),
-                                                 CooldownExact.Instance(800),
-                                                 RingAttack.Instance(15, 20, 0, projectileIndex: 1),
-                                                 CooldownExact.Instance(400),
-                                                 RingAttack.Instance(25, 20, 0, projectileIndex: 1),
-                                                 new RunBehaviors(
-                                                  TossEnemy.Instance(90 * (float)Math.PI / 180, 12, T("Elder Coffin Creature")),
-                                                  TossEnemy.Instance(180 * (float)Math.PI / 180, 12, T("Elder Coffin Creature")),
-                                                  TossEnemy.Instance(270 * (float)Math.PI / 180, 12, T("Elder Coffin Creature")),
-                                                  TossEnemy.Instance(360 * (float)Math.PI / 180, 12, T("Elder Coffin Creature"))
-                                                 ),
-                                                 CooldownExact.Instance(4000),
-                                                 UnsetConditionEffect.Instance(ConditionEffectIndex.Invulnerable),
-                                                 CooldownExact.Instance(1000),
-                                                 new RunBehaviors(
-                                                  SpawnMinionImmediate.Instance( T("Elder Vampire Bat"), 2, 10, 15),
-                                                  SpawnMinionImmediate.Instance( T("Elder Vampire Bat Swarmer 1"), 2, 10, 15),
-                                                  SetAltTexture.Instance(1)
-                                                 ),
-                                                 UnsetConditionEffect.Instance(ConditionEffectIndex.Paralyzed),
-                                                 SetConditionEffect.Instance(ConditionEffectIndex.Invincible),
-                                                 CooldownExact.Instance(5000),
-                                                 UnsetConditionEffect.Instance(ConditionEffectIndex.Invincible),
-
-
-
- DamageLesserEqual.Instance(1000,
-                                                  new SetKey(-1, 1),
-                                                  DamageLesserEqual.Instance(2000,
-                                                   new SetKey(-1, 3),
-                                                   DamageLesserEqual.Instance(5000,
-                                                    new SetKey(-1, 4),
-                                                    DamageLesserEqual.Instance(10000,
-                                                     new SetKey(-1, 5),
-                                                     DamageLesserEqual.Instance(20000,
-                                                      new SetKey(-1, 6),
-                                                      DamageLesserEqual.Instance(30000,
-                                                       new SetKey(-1, 7),
-                                                       DamageLesserEqual.Instance(40000,
-                                                        new SetKey(-1, 8),
-                                                        DamageLesserEqual.Instance(50000,
-                                                         new SetKey(-1, 9),
-                                                         DamageLesserEqual.Instance(60000,
-                                                          new SetKey(-1, 10),
-                                                          DamageLesserEqual.Instance(70000,
-                                                           new SetKey(-1, 11),
-                                                           DamageLesserEqual.Instance(80000,
-                                                            new SetKey(-1, 12),
-                                                            DamageLesserEqual.Instance(90000,
-                                                             new SetKey(-1, 13),
-                                                             DamageLesserEqual.Instance(100000,
-                                                              new SetKey(-1, 14),
-                                                              DamageLesserEqual.Instance(110000,
-                                                               new SetKey(-1, 15),
-                                                               DamageLesserEqual.Instance(119999,
-                                                                new SetKey(-1, 16)
-                                                               )))))))))))))))
-
-
-
-)),
-
-
-
- IfEqual.Instance(-1, 3,
-                                                new RunBehaviors(
-                                                        OrderEntity.Instance(50, T("Elder Vampire Bat Swarmer 1"), Die.Instance),
-                                                    SetAltTexture.Instance(0),
-                                               new RunBehaviors(
-                                                 SmoothWandering.Instance(1, 1),
-                                                 Cooldown.Instance(700, MultiAttack.Instance(30, 20 * (float)Math.PI / 360, 4, 0, projectileIndex: 0))
-                                                ),
-                                                new QueuedBehavior(
-                                                 CooldownExact.Instance(9101),
-                                                 new SetKey(-1, 2)
-                                                )
-                                                )),
-                               IfEqual.Instance(-1, 4,
-                                                new RunBehaviors(
-                                                        OrderEntity.Instance(50, T("Elder Vampire Bat Swarmer 1"), Die.Instance),
-                                                    SetAltTexture.Instance(0),
-                                               new RunBehaviors(
-                                                 SmoothWandering.Instance(1, 1),
-                                                 Cooldown.Instance(700, MultiAttack.Instance(30, 20 * (float)Math.PI / 360, 5, 0, projectileIndex: 0))
-                                                ),
-                                                new QueuedBehavior(
-                                                 CooldownExact.Instance(9101),
-                                                 new SetKey(-1, 2)
-                                                )
-                                                )),
-                                  IfEqual.Instance(-1, 5,
-                                                new RunBehaviors(
-                                                        OrderEntity.Instance(50, T("Elder Vampire Bat Swarmer 1"), Die.Instance),
-                                                    SetAltTexture.Instance(0),
-                                               new RunBehaviors(
-                                                 SmoothWandering.Instance(1, 1),
-                                                 Cooldown.Instance(700, MultiAttack.Instance(30, 20 * (float)Math.PI / 360, 6, 0, projectileIndex: 0))
-                                                ),
-                                                new QueuedBehavior(
-                                                 CooldownExact.Instance(9101),
-                                                 new SetKey(-1, 2)
-                                                )
-                                                )),
-                                  IfEqual.Instance(-1, 6,
-                                                new RunBehaviors(
-                                                        OrderEntity.Instance(50, T("Elder Vampire Bat Swarmer 1"), Die.Instance),
-                                                    SetAltTexture.Instance(0),
-                                               new RunBehaviors(
-                                                 SmoothWandering.Instance(1, 1),
-                                                 Cooldown.Instance(700, MultiAttack.Instance(30, 20 * (float)Math.PI / 360, 7, 0, projectileIndex: 0))
-                                                ),
-                                                new QueuedBehavior(
-                                                 CooldownExact.Instance(9101),
-                                                 new SetKey(-1, 2)
-                                                )
-                                                )),
-                                  IfEqual.Instance(-1, 7,
-                                                new RunBehaviors(
-                                                        OrderEntity.Instance(50, T("Elder Vampire Bat Swarmer 1"), Die.Instance),
-                                                    SetAltTexture.Instance(0),
-                                               new RunBehaviors(
-                                                 SmoothWandering.Instance(1, 1),
-                                                 Cooldown.Instance(700, MultiAttack.Instance(30, 20 * (float)Math.PI / 360, 8, 0, projectileIndex: 0))
-                                                ),
-                                                new QueuedBehavior(
-                                                 CooldownExact.Instance(9101),
-                                                 new SetKey(-1, 2)
-                                                )
-                                                )),
-                                  IfEqual.Instance(-1, 8,
-                                                new RunBehaviors(
-                                                        OrderEntity.Instance(50, T("Elder Vampire Bat Swarmer 1"), Die.Instance),
-                                                    SetAltTexture.Instance(0),
-                                               new RunBehaviors(
-                                                 SmoothWandering.Instance(1, 1),
-                                                 Cooldown.Instance(700, MultiAttack.Instance(30, 20 * (float)Math.PI / 360, 9, 0, projectileIndex: 0))
-                                                ),
-                                                new QueuedBehavior(
-                                                 CooldownExact.Instance(9101),
-                                                 new SetKey(-1, 2)
-                                                )
-                                                )),
-                                  IfEqual.Instance(-1, 9,
-                                                new RunBehaviors(
-                                                        OrderEntity.Instance(50, T("Elder Vampire Bat Swarmer 1"), Die.Instance),
-                                                    SetAltTexture.Instance(0),
-                                               new RunBehaviors(
-                                                 SmoothWandering.Instance(1, 1),
-                                                 Cooldown.Instance(700, MultiAttack.Instance(30, 20 * (float)Math.PI / 360, 10, 0, projectileIndex: 0))
-                                                ),
-                                                new QueuedBehavior(
-                                                 CooldownExact.Instance(9101),
-                                                 new SetKey(-1, 2)
-                                                )
-                                                )),
-                                  IfEqual.Instance(-1, 10,
-                                                new RunBehaviors(
-                                                        OrderEntity.Instance(50, T("Elder Vampire Bat Swarmer 1"), Die.Instance),
-                                                    SetAltTexture.Instance(0),
-                                               new RunBehaviors(
-                                                 SmoothWandering.Instance(1, 1),
-                                                 Cooldown.Instance(700, MultiAttack.Instance(30, 20 * (float)Math.PI / 360, 11, 0, projectileIndex: 0))
-                                                ),
-                                                new QueuedBehavior(
-                                                 CooldownExact.Instance(9101),
-                                                 new SetKey(-1, 2)
-                                                )
-                                                )),
-                                  IfEqual.Instance(-1, 11,
-                                                new RunBehaviors(
-                                                        OrderEntity.Instance(50, T("Elder Vampire Bat Swarmer 1"), Die.Instance),
-                                                    SetAltTexture.Instance(0),
-                                               new RunBehaviors(
-                                                 SmoothWandering.Instance(1, 1),
-                                                 Cooldown.Instance(700, MultiAttack.Instance(30, 20 * (float)Math.PI / 360, 12, 0, projectileIndex: 0))
-                                                ),
-                                                new QueuedBehavior(
-                                                 CooldownExact.Instance(9101),
-                                                 new SetKey(-1, 2)
-                                                )
-                                                )),
-                                  IfEqual.Instance(-1, 12,
-                                                new RunBehaviors(
-                                                        OrderEntity.Instance(50, T("Elder Vampire Bat Swarmer 1"), Die.Instance),
-                                                    SetAltTexture.Instance(0),
-                                               new RunBehaviors(
-                                                 SmoothWandering.Instance(1, 1),
-                                                 Cooldown.Instance(700, MultiAttack.Instance(30, 20 * (float)Math.PI / 360, 13, 0, projectileIndex: 0))
-                                                ),
-                                                new QueuedBehavior(
-                                                 CooldownExact.Instance(9101),
-                                                 new SetKey(-1, 2)
-                                                )
-                                                )),
-                                  IfEqual.Instance(-1, 13,
-                                                new RunBehaviors(
-                                                        OrderEntity.Instance(50, T("Elder Vampire Bat Swarmer 1"), Die.Instance),
-                                                    SetAltTexture.Instance(0),
-                                               new RunBehaviors(
-                                                 SmoothWandering.Instance(1, 1),
-                                                 Cooldown.Instance(700, MultiAttack.Instance(30, 20 * (float)Math.PI / 360, 14, 0, projectileIndex: 0))
-                                                ),
-                                                new QueuedBehavior(
-                                                 CooldownExact.Instance(9101),
-                                                 new SetKey(-1, 2)
-                                                )
-                                                )),
-                                  IfEqual.Instance(-1, 14,
-                                                new RunBehaviors(
-                                                        OrderEntity.Instance(50, T("Elder Vampire Bat Swarmer 1"), Die.Instance),
-                                                    SetAltTexture.Instance(0),
-                                               new RunBehaviors(
-                                                 SmoothWandering.Instance(1, 1),
-                                                 Cooldown.Instance(700, MultiAttack.Instance(30, 20 * (float)Math.PI / 360, 15, 0, projectileIndex: 0))
-                                                ),
-                                                new QueuedBehavior(
-                                                 CooldownExact.Instance(9101),
-                                                 new SetKey(-1, 2)
-                                                )
-                                                )),
-                                  IfEqual.Instance(-1, 15,
-                                                new RunBehaviors(
-                                                        OrderEntity.Instance(50, T("Elder Vampire Bat Swarmer 1"), Die.Instance),
-                                                    SetAltTexture.Instance(0),
-                                               new RunBehaviors(
-                                                 SmoothWandering.Instance(1, 1),
-                                                 Cooldown.Instance(700, MultiAttack.Instance(30, 20 * (float)Math.PI / 360, 16, 0, projectileIndex: 0))
-                                                ),
-                                                new QueuedBehavior(
-                                                 CooldownExact.Instance(9101),
-                                                 new SetKey(-1, 2)
-                                                )
-                                                )),
-                                  IfEqual.Instance(-1, 16,
-                                                new RunBehaviors(
-                                                        OrderEntity.Instance(50, T("Elder Vampire Bat Swarmer 1"), Die.Instance),
-                                                    SetAltTexture.Instance(0),
-                                               new RunBehaviors(
-                                                 SmoothWandering.Instance(1, 1),
-                                                 Cooldown.Instance(700, MultiAttack.Instance(30, 20 * (float)Math.PI / 360, 17, 0, projectileIndex: 0))
-                                                ),
-                                                new QueuedBehavior(
-                                                 CooldownExact.Instance(9101),
-                                                 new SetKey(-1, 2)
-                                                )
-                                                )),
-                                  IfEqual.Instance(-1, 17,
-                                                new RunBehaviors(
-                                                        OrderEntity.Instance(50, T("Elder Vampire Bat Swarmer 1"), Die.Instance),
-                                                    SetAltTexture.Instance(0),
-                                               new RunBehaviors(
-                                                 SmoothWandering.Instance(1, 1),
-                                                 Cooldown.Instance(700, MultiAttack.Instance(30, 20 * (float)Math.PI / 360, 18, 0, projectileIndex: 0))
-                                                ),
-                                                new QueuedBehavior(
-                                                 CooldownExact.Instance(9101),
-                                                 new SetKey(-1, 2)
-                                                )
-                                                ))
-
-)
-            },
-            new ConditionalBehavior[] {
-                        new DeathPortal( T("Random Realm Portal"), 100, 100)
-                    },
+        public static readonly Definition M_Elder_Lord_Ruthven = new Definition(null, null,
             new LootBehavior(LootDef.Empty,
                         Tuple.Create(100, new LootDef(0, 2, 0, 2,
                             Tuple.Create(0.04, (ILoot)new ItemLoot("Tome of Purification")),
@@ -3480,84 +1610,8 @@ namespace WorldServer.logic.doomed
                             Tuple.Create(0.12, (ILoot)new ItemLoot("Ring of Divine Faith"))
                     ))));
 
-        // Elder Malphas Flamer
-        public static readonly Definition M_Elder_Malphas_Flamer = new Definition(
-            new Behavior[] {
-                new QueuedBehavior(
-                    Not.Instance(Chasing.Instance(7, 10, 2, null)),
-                    Timed.Instance(4000, Not.Instance(new RunBehaviors(
-                        Flashing.Instance(200, 0xffffff00),
-                        GrowSize.Instance(20, 130),
-                        Cooldown.Instance(200, SimpleAttack.Instance(10)),
-                        HpLesser.Instance(200,
-                            new RunBehaviors(
-                                Despawn.Instance
-                                )
-                            )
-                        ))),
-                    Not.Instance(ShrinkSize.Instance(20, 70)),
-                    Not.Instance(HpLesser.Instance(200,
-                        new RunBehaviors(
-                            Despawn.Instance
-                            )
-                        ))
-                    )
-            },
-            null,
-            null);
-
-        // Elder Malphas Missile
-        public static readonly Definition M_Elder_Malphas_Missile = new Definition(
-            new Behavior[] {
-                new RunBehaviors(
-                  Chasing.Instance(10, 11, 0, null),
-                  CooldownExact.Instance(2000, new SetKey(-1, 1)),
-                  HpLesser.Instance(1000, new SetKey(-1, 1)),
-                  IfEqual.Instance(-1, 1,
-                      new RunBehaviors(
-                          Flashing.Instance(500, 0x01FAEBD7),
-                          Cooldown.Instance(1000, RingAttack.Instance(6, 0, 0, projectileIndex: 0)),
-                          Cooldown.Instance(1000, Despawn.Instance)
-                          ))
-                  )
-            },
-            null,
-            null);
-
-        // Elder Malphas Protector
-        public static readonly Definition M_Elder_Malphas_Protector = new Definition(
-            new Behavior[] {
-                new RunBehaviors(
-                  StrictCircling.Instance(10, 10, T("Elder Archdemon Malphas")),
-                  Cooldown.Instance(2000, MultiAttack.Instance(100, 1*(float) Math.PI/30, 3, 0, projectileIndex: 0))
-                  )
-            },
-            null,
-            null);
-
         // Elder Masked Party God
-        public static readonly Definition M_Elder_Masked_Party_God = new Definition(
-            new Behavior[] {
-                Cooldown.Instance(1000, Heal.Instance(5, 25000, T("Masked Party God"))),
-                new QueuedBehavior(
-                    HpLesser.Instance(10000,
-                        new QueuedBehavior(
-                            Cooldown.Instance(500,
-                                new SimpleTaunt("Oh no, Mixcoatl is my brother, I prefer partying to fighting.")),
-                            Cooldown.Instance(1500, new SimpleTaunt("Lets have a fun-time in the sun-shine!")),
-                            Cooldown.Instance(2000, new SimpleTaunt("Nothing like relaxin' on the beach.")),
-                            Cooldown.Instance(2500, new SimpleTaunt("Chillin' is the name of the game!")),
-                            Cooldown.Instance(3000, new SimpleTaunt("I hope you're having a good time!")),
-                            Cooldown.Instance(3500, new SimpleTaunt("How do you like my shades?")),
-                            Cooldown.Instance(4000, new SimpleTaunt("EVERYBODY BOOGEY!")),
-                            Cooldown.Instance(4500, new SimpleTaunt("What a beautiful day!")),
-                            Cooldown.Instance(5000, new SimpleTaunt("Whoa there!")),
-                            Cooldown.Instance(5500, new SimpleTaunt("Oh SNAP!")),
-                            Cooldown.Instance(6000, new SimpleTaunt("Ho!"))
-                            ))
-                    )
-            },
-            null,
+        public static readonly Definition M_Elder_Masked_Party_God = new Definition(null, null,
             new LootBehavior(LootDef.Empty,
                     Tuple.Create(100, new LootDef(0, 3, 0, 8,
                         Tuple.Create(0.1, (ILoot) new ItemLoot("Blue Paradise")),
@@ -3568,179 +1622,15 @@ namespace WorldServer.logic.doomed
                     ));
 
         // Elder Mixcoatl the Masked God
-        public static readonly Definition M_Elder_Mixcoatl_the_Masked_God = new Definition(
-            new Behavior[] {
-                new RunBehaviors(
-                Cooldown.Instance(5000, ReturnSpawn.Instance(3)),
-                Once.Instance(SetConditionEffect.Instance(ConditionEffectIndex.Invulnerable)),
-                If.Instance(IsEntityPresent.Instance(10, null), Once.Instance(new SetKey(-1, 1))),
-                IfEqual.Instance(-1, 1,
-                    new RunBehaviors(
-                        new QueuedBehavior(
-                            SetAltTexture.Instance(3),
-                            Cooldown.Instance(200),
-                            SetAltTexture.Instance(4),
-                            Cooldown.Instance(200),
-                            SetAltTexture.Instance(5),
-                            Cooldown.Instance(200),
-                            SetAltTexture.Instance(6),
-                            Cooldown.Instance(200),
-                        Cooldown.Instance(200, TossEnemy.Instance(0f, 5f, T("Elder Totem Spirit"))),
-                        Cooldown.Instance(400, TossEnemy.Instance(0f, 5f, T("Elder Totem Spirit"))),
-                        Cooldown.Instance(600, TossEnemy.Instance(0f, 5f, T("Elder Totem Spirit"))),
-                        Cooldown.Instance(800, TossEnemy.Instance(0f, 5f, T("Elder Totem Spirit")))
-                        ),
-
-                        new QueuedBehavior(
-                            CooldownExact.Instance(5000),
-                            new SetKey(-1, 2)
-                        )
-                    )
-                ),
-                IfEqual.Instance(-1, 2,
-                new RunBehaviors(
-                    Once.Instance(UnsetConditionEffect.Instance(ConditionEffectIndex.Invulnerable)),
-                    Once.Instance(SetAltTexture.Instance(0)),
-                    SimpleWandering.Instance(2, 2f),
-                    new QueuedBehavior(
-                        SimpleAttack.Instance(10, 2),
-                        Cooldown.Instance(250),
-                        SimpleAttack.Instance(10, 2),
-                        Cooldown.Instance(1000),
-                        SimpleAttack.Instance(10, 2),
-                        Cooldown.Instance(250),
-                        SimpleAttack.Instance(10, 2)
-                        ),
-
-                        new QueuedBehavior(
-                            CooldownExact.Instance(5000),
-                            new SetKey(-1, 3)
-                            )
-                    )
-                   ),
-                    IfEqual.Instance(-1, 3,
-                    new RunBehaviors(
-                        new QueuedBehavior(
-                            ReturnSpawn.Instance(8),
-                            MultiAttack.Instance(20, 10 * (float)Math.PI / 180, 3, -90 * (float)Math.PI / 180, 1),
-                            Cooldown.Instance(200),
-                            MultiAttack.Instance(20, 10 * (float)Math.PI / 180, 3, -45 * (float)Math.PI / 180, 1),
-                            Cooldown.Instance(200),
-                            MultiAttack.Instance(20, 10 * (float)Math.PI / 180, 3, 0 * (float)Math.PI / 180, 1),
-                            Cooldown.Instance(200),
-                            MultiAttack.Instance(20, 10 * (float)Math.PI / 180, 3, 45 * (float)Math.PI / 180, 1),
-                            Cooldown.Instance(200),
-                            MultiAttack.Instance(20, 10 * (float)Math.PI / 180, 3, 90 * (float)Math.PI / 180, 1),
-                            Cooldown.Instance(200),
-                            MultiAttack.Instance(20, 10 * (float)Math.PI / 180, 3, 135 * (float)Math.PI / 180, 1),
-                            Cooldown.Instance(200),
-                            MultiAttack.Instance(20, 10 * (float)Math.PI / 180, 3, 180 * (float)Math.PI / 180, 1),
-                            Cooldown.Instance(200),
-                            MultiAttack.Instance(20, 10 * (float)Math.PI / 180, 3, 225 * (float)Math.PI / 180, 1),
-                            Cooldown.Instance(200)
-                                                ),
-                          new QueuedBehavior(
-                            CooldownExact.Instance(3000),
-                            new SetKey(-1, 4)
-                            )
-                    )
-                   ),
-                            IfEqual.Instance(-1, 4,
-                            new RunBehaviors(
-                                SimpleWandering.Instance(2, 2f),
-                                new QueuedBehavior(
-                                    ReturnSpawn.Instance(5),
-                                    Once.Instance(SetConditionEffect.Instance(ConditionEffectIndex.Paralyzed)),
-                                    SetAltTexture.Instance(1),
-                                    Cooldown.Instance(500),
-                                    SetAltTexture.Instance(2),
-                                    RingAttack.Instance(8, 5, 0, 0),
-                                    Cooldown.Instance(400),
-                                    RingAttack.Instance(8, 5, 0, 0),
-                                    Cooldown.Instance(400),
-                                    RingAttack.Instance(8, 5, 0, 0),
-                                    Cooldown.Instance(400),
-                                    RingAttack.Instance(8, 5, 0, 0),
-                                    Cooldown.Instance(400),
-                                    RingAttack.Instance(8, 5, 0, 0),
-                                    Cooldown.Instance(400),
-                                    RingAttack.Instance(8, 5, 0, 0),
-                                    Cooldown.Instance(400),
-                                    RingAttack.Instance(8, 5, 0, 0),
-                                    Cooldown.Instance(400),
-                                    RingAttack.Instance(8, 5, 0, 0),
-                                    Cooldown.Instance(400),
-                                    SetAltTexture.Instance(0)
-                                    ),
-                            new QueuedBehavior(
-                            CooldownExact.Instance(3000),
-                            new SetKey(-1, 5)
-                            )
-                    )
-                    ),
-                    IfEqual.Instance(-1, 5,
-                    new RunBehaviors(
-                         Chasing.Instance(2, 5, 2, null),
-                        Once.Instance(UnsetConditionEffect.Instance(ConditionEffectIndex.Paralyzed)),
-                        SetAltTexture.Instance(0),
-                    new QueuedBehavior(
-                                    RingAttack.Instance(8, 5, 0, 0),
-                                    Cooldown.Instance(400),
-                            MultiAttack.Instance(20, 10 * (float)Math.PI / 180, 3, -90 * (float)Math.PI / 180, 1),
-                            Cooldown.Instance(200),
-                            MultiAttack.Instance(20, 10 * (float)Math.PI / 180, 3, -45 * (float)Math.PI / 180, 1),
-                            Cooldown.Instance(200),
-                                    RingAttack.Instance(8, 5, 0, 0),
-                                    Cooldown.Instance(400),
-                            MultiAttack.Instance(20, 10 * (float)Math.PI / 180, 3, 0 * (float)Math.PI / 180, 1),
-                            Cooldown.Instance(200),
-                            MultiAttack.Instance(20, 10 * (float)Math.PI / 180, 3, 45 * (float)Math.PI / 180, 1),
-                            Cooldown.Instance(200),
-                                    RingAttack.Instance(8, 5, 0, 0),
-                                    Cooldown.Instance(400),
-                            MultiAttack.Instance(20, 10 * (float)Math.PI / 180, 3, 90 * (float)Math.PI / 180, 1),
-                            Cooldown.Instance(200),
-                            MultiAttack.Instance(20, 10 * (float)Math.PI / 180, 3, 135 * (float)Math.PI / 180, 1),
-                            Cooldown.Instance(200),
-                                    RingAttack.Instance(8, 5, 0, 0),
-                                    Cooldown.Instance(400),
-                            MultiAttack.Instance(20, 10 * (float)Math.PI / 180, 3, 180 * (float)Math.PI / 180, 1),
-                            Cooldown.Instance(200),
-                            MultiAttack.Instance(20, 10 * (float)Math.PI / 180, 3, 225 * (float)Math.PI / 180, 1),
-                            Cooldown.Instance(200),
-                                    RingAttack.Instance(8, 5, 0, 0),
-                                    Cooldown.Instance(400)
-                    )
-                    )
-                    )
-                )
-            },
-            new ConditionalBehavior[] {
-                        new DeathPortal( T("Realm Portal"), 100, -1)
-                    },
+        public static readonly Definition M_Elder_Mixcoatl_the_Masked_God = new Definition(null, null,
             new LootBehavior(LootDef.Empty,
                         Tuple.Create(100, new LootDef(0, 6, 0, 10,
                         Tuple.Create(0.4, (ILoot)new ItemLoot("Cracked Crystal Skull")),
                         Tuple.Create(0.5, (ILoot)new ItemLoot("Robe of the Tlatoani"))
                                     ))));
 
-        // Elder NM Green Dragon Shield
-        public static readonly Definition M_Elder_NM_Green_Dragon_Shield = new Definition(
-            new Behavior[] {
-                new RunBehaviors(
-                    Circling.Instance(4, 100, 5, T("Elder Green Dragon God"))
-                    )
-            },
-            null,
-            null);
-
         // Elder Native Darkness Sprite
-        public static readonly Definition M_Elder_Native_Darkness_Sprite = new Definition(
-            new Behavior[] {
-                SimpleWandering.Instance(15),
-                Cooldown.Instance(1000, MultiAttack.Instance(10, 7*(float) Math.PI/180, 5))
-            },
-            null,
+        public static readonly Definition M_Elder_Native_Darkness_Sprite = new Definition(null, null,
             new LootBehavior(
                     new LootDef(0, 2, 0, 8,
                         Tuple.Create(0.3, (ILoot) new ItemLoot("Ring of Dexterity")),
@@ -3750,12 +1640,7 @@ namespace WorldServer.logic.doomed
                     ));
 
         // Elder Native Fire Sprite
-        public static readonly Definition M_Elder_Native_Fire_Sprite = new Definition(
-            new Behavior[] {
-                SimpleWandering.Instance(15),
-                Cooldown.Instance(300, MultiAttack.Instance(10, 7*(float) Math.PI/180, 2))
-            },
-            null,
+        public static readonly Definition M_Elder_Native_Fire_Sprite = new Definition(null, null,
             new LootBehavior(
                     new LootDef(0, 2, 0, 8,
                         Tuple.Create(0.03, (ILoot) new TierLoot(5, ItemType.Weapon)),
@@ -3765,12 +1650,7 @@ namespace WorldServer.logic.doomed
                     ));
 
         // Elder Native Ice Sprite
-        public static readonly Definition M_Elder_Native_Ice_Sprite = new Definition(
-            new Behavior[] {
-                SimpleWandering.Instance(15),
-                Cooldown.Instance(1000, MultiAttack.Instance(10, 7*(float) Math.PI/180, 3))
-            },
-            null,
+        public static readonly Definition M_Elder_Native_Ice_Sprite = new Definition(null, null,
             new LootBehavior(
                     new LootDef(0, 2, 0, 8,
                         Tuple.Create(0.03, (ILoot) new TierLoot(2, ItemType.Ability)),
@@ -3780,12 +1660,7 @@ namespace WorldServer.logic.doomed
                     ));
 
         // Elder Native Magic Sprite
-        public static readonly Definition M_Elder_Native_Magic_Sprite = new Definition(
-            new Behavior[] {
-                SimpleWandering.Instance(15),
-                Cooldown.Instance(1000, MultiAttack.Instance(10, 7*(float) Math.PI/180, 4))
-            },
-            null,
+        public static readonly Definition M_Elder_Native_Magic_Sprite = new Definition(null, null,
             new LootBehavior(
                     new LootDef(0, 2, 0, 8,
                         Tuple.Create(0.03, (ILoot) new TierLoot(5, ItemType.Armor)),
@@ -3795,12 +1670,7 @@ namespace WorldServer.logic.doomed
                     ));
 
         // Elder Native Nature Sprite
-        public static readonly Definition M_Elder_Native_Nature_Sprite = new Definition(
-            new Behavior[] {
-                SimpleWandering.Instance(15),
-                Cooldown.Instance(1000, MultiAttack.Instance(10, 7*(float) Math.PI/180, 5))
-            },
-            null,
+        public static readonly Definition M_Elder_Native_Nature_Sprite = new Definition(null, null,
             new LootBehavior(
                     new LootDef(0, 2, 0, 8,
                         Tuple.Create(0.03, (ILoot) MpPotionLoot.Instance),
@@ -3809,15 +1679,7 @@ namespace WorldServer.logic.doomed
                     ));
 
         // Elder Native Sprite God
-        public static readonly Definition M_Elder_Native_Sprite_God = new Definition(
-            new Behavior[] {
-                SimpleWandering.Instance(2),
-                new RunBehaviors(
-                    Cooldown.Instance(1000, PredictiveMultiAttack.Instance(12, 10*(float) Math.PI/180, 4, 1, 0)),
-                    Cooldown.Instance(1000, PredictiveAttack.Instance(10, 1, 1))
-                    )
-            },
-            null,
+        public static readonly Definition M_Elder_Native_Sprite_God = new Definition(null, null,
             new LootBehavior(LootDef.Empty,
                     Tuple.Create(1, CommonGodSoulBag),
                     Tuple.Create(360, new LootDef(0, 1, 0, 8,
@@ -3825,53 +1687,8 @@ namespace WorldServer.logic.doomed
                         ))
                     ));
 
-        // Elder Nile Artifact 1
-        public static readonly Definition M_Elder_Nile_Artifact_1 = new Definition(
-            new Behavior[] {
-                IfNot.Instance(
-                    Circling.Instance(3, 3, 10, T("Elder Tomb Support")),
-                    Chasing.Instance(10, 20, 1, null)
-                    ),
-                Cooldown.Instance(3000, MultiAttack.Instance(120, 120 * (float)Math.PI / 180, 3, 0, projectileIndex: 0))
-            },
-            null,
-            null);
-
-        // Elder Nile Artifact 2
-        public static readonly Definition M_Elder_Nile_Artifact_2 = new Definition(
-            new Behavior[] {
-                IfNot.Instance(
-                    Circling.Instance(3, 3, 10, T("Elder Tomb Attacker")),
-                    Chasing.Instance(10, 20, 1, null)
-                    ),
-                Cooldown.Instance(3000, MultiAttack.Instance(120, 120 * (float)Math.PI / 180, 3, 0, projectileIndex: 0))
-            },
-            null,
-            null);
-
-        // Elder Nile Artifact 3
-        public static readonly Definition M_Elder_Nile_Artifact_3 = new Definition(
-            new Behavior[] {
-                IfNot.Instance(
-                    Circling.Instance(3, 3, 10, T("Elder Tomb Defender")),
-                    Chasing.Instance(10, 20, 1, null)
-                    ),
-                Cooldown.Instance(3000, MultiAttack.Instance(120, 120 * (float)Math.PI / 180, 3, 0, projectileIndex: 0))
-            },
-            null,
-            null);
-
         // Elder Pirate Admiral
-        public static readonly Definition M_Elder_Pirate_Admiral = new Definition(
-            new Behavior[] {
-                IfNot.Instance(
-                    Circling.Instance(3, 10, 6, T("Dreadstump the Pirate King")),
-                    SimpleWandering.Instance(2)
-                    ),
-                Cooldown.Instance(500, MultiAttack.Instance(100, 1 * (float)Math.PI / 30, 1, 0, projectileIndex: 0)
-                    )
-            },
-            null,
+        public static readonly Definition M_Elder_Pirate_Admiral = new Definition(null, null,
             new LootBehavior(
                             new LootDef(0, 1, 0, 8,
                                 Tuple.Create(0.3, (ILoot)new TierLoot(1, ItemType.Armor)),
@@ -3884,16 +1701,7 @@ namespace WorldServer.logic.doomed
                            ))));
 
         // Elder Pirate Captain
-        public static readonly Definition M_Elder_Pirate_Captain = new Definition(
-            new Behavior[] {
-                IfNot.Instance(
-                    Circling.Instance(3, 10, 6, T("Dreadstump the Pirate King")),
-                    SimpleWandering.Instance(2)
-                    ),
-                Cooldown.Instance(500, MultiAttack.Instance(100, 1 * (float)Math.PI / 30, 1, 0, projectileIndex: 0)
-                    )
-            },
-            null,
+        public static readonly Definition M_Elder_Pirate_Captain = new Definition(null, null,
             new LootBehavior(
                        new LootDef(0, 1, 0, 8,
                            Tuple.Create(0.3, (ILoot)new TierLoot(1, ItemType.Armor)),
@@ -3906,16 +1714,7 @@ namespace WorldServer.logic.doomed
                            ))));
 
         // Elder Pirate Commander
-        public static readonly Definition M_Elder_Pirate_Commander = new Definition(
-            new Behavior[] {
-                IfNot.Instance(
-                    Circling.Instance(3, 10, 6, T("Dreadstump the Pirate King")),
-                    SimpleWandering.Instance(2)
-                    ),
-                Cooldown.Instance(500, MultiAttack.Instance(100, 1 * (float)Math.PI / 30, 1, 0, projectileIndex: 0)
-                    )
-            },
-            null,
+        public static readonly Definition M_Elder_Pirate_Commander = new Definition(null, null,
             new LootBehavior(
                        new LootDef(0, 1, 0, 8,
                            Tuple.Create(0.3, (ILoot)new TierLoot(1, ItemType.Armor)),
@@ -3928,16 +1727,7 @@ namespace WorldServer.logic.doomed
                            ))));
 
         // Elder Pirate Lieutenant
-        public static readonly Definition M_Elder_Pirate_Lieutenant = new Definition(
-            new Behavior[] {
-                IfNot.Instance(
-                    Circling.Instance(3, 10, 6, T("Dreadstump the Pirate King")),
-                    SimpleWandering.Instance(2)
-                    ),
-                Cooldown.Instance(500, MultiAttack.Instance(100, 1 * (float)Math.PI / 30, 1, 0, projectileIndex: 0)
-                    )
-            },
-            null,
+        public static readonly Definition M_Elder_Pirate_Lieutenant = new Definition(null, null,
             new LootBehavior(
                        new LootDef(0, 1, 0, 8,
                            Tuple.Create(0.3, (ILoot)new TierLoot(1, ItemType.Armor)),
@@ -3948,51 +1738,6 @@ namespace WorldServer.logic.doomed
                            Tuple.Create(100, new LootDef(0, 1, 0, 2,
                            Tuple.Create(0.01, (ILoot)new ItemLoot("Pirate Rum"))
                            ))));
-
-        // Elder Pit Snake
-        public static readonly Definition M_Elder_Pit_Snake = new Definition(
-            new Behavior[] {
-                SimpleWandering.Instance(8),
-                Cooldown.Instance(1000, SimpleAttack.Instance(10, projectileIndex: 0))
-            },
-            null,
-            null);
-
-        // Elder Pit Viper
-        public static readonly Definition M_Elder_Pit_Viper = new Definition(
-            new Behavior[] {
-                SimpleWandering.Instance(9),
-                Cooldown.Instance(1000, SimpleAttack.Instance(10, projectileIndex: 0))
-            },
-            null,
-            null);
-
-        // Elder Pyramid Artifact 1
-        public static readonly Definition M_Elder_Pyramid_Artifact_1 = new Definition(
-            new Behavior[] {
-                Circling.Instance(3, 3, 10, T("Elder Tomb Support")),
-                Cooldown.Instance(5000, MultiAttack.Instance(120, 120 * (float)Math.PI / 180, 3, 0, projectileIndex: 0))
-            },
-            null,
-            null);
-
-        // Elder Pyramid Artifact 2
-        public static readonly Definition M_Elder_Pyramid_Artifact_2 = new Definition(
-            new Behavior[] {
-                Circling.Instance(3, 3, 10, T("Elder Tomb Attacker")),
-                Cooldown.Instance(5000, MultiAttack.Instance(120, 120 * (float)Math.PI / 180, 3, 0, projectileIndex: 0))
-            },
-            null,
-            null);
-
-        // Elder Pyramid Artifact 3
-        public static readonly Definition M_Elder_Pyramid_Artifact_3 = new Definition(
-            new Behavior[] {
-                Circling.Instance(3, 3, 10, T("Elder Tomb Defender")),
-                Cooldown.Instance(5000, MultiAttack.Instance(120, 120 * (float)Math.PI / 180, 3, 0, projectileIndex: 0))
-            },
-            null,
-            null);
 
         // Elder Red Spider
         public static readonly Definition M_Elder_Red_Spider = new Definition(
@@ -4010,595 +1755,14 @@ namespace WorldServer.logic.doomed
                     ));
 
         // Elder Red Spotted Den Spider
-        public static readonly Definition M_Elder_Red_Spotted_Den_Spider = new Definition(
-            new Behavior[] {
-                new RunBehaviors(
-                SimpleWandering.Instance(4, 3f),
-                Cooldown.Instance(1000, SimpleAttack.Instance(10, projectileIndex: 0))
-                )
-            },
-            null,
+        public static readonly Definition M_Elder_Red_Spotted_Den_Spider = new Definition(null, null,
             new LootBehavior(LootDef.Empty,
                         Tuple.Create(100, new LootDef(0, 5, 0, 10,
                         Tuple.Create(0.2, (ILoot)new ItemLoot("Healing Ichor"))
                         ))));
 
-        // Elder Scarab
-        public static readonly Definition M_Elder_Scarab = new Definition(
-            new Behavior[] {
-                IfNot.Instance(
-                    Chasing.Instance(12, 9, 6, T("Elder Scarab")),
-                    Chasing.Instance(8.5f, 8, 1, null)
-                    ),
-                Cooldown.Instance(200, SimpleAttack.Instance(3, projectileIndex: 0)),
-                Cooldown.Instance(400, RingAttack.Instance(5, 10, 0, 1)
-                    )
-            },
-            null,
-            null);
-
-        // Elder Sea Horse
-        public static readonly Definition M_Elder_Sea_Horse = new Definition(
-            new Behavior[] {
-                IfNot.Instance(
-                    Chasing.Instance(12, 9, 1, T("Elder Sea Mare")),
-                    SimpleWandering.Instance(4)
-                    ),
-                Cooldown.Instance(660, MultiAttack.Instance(25, 10*(float) Math.PI/180, 5, 0, projectileIndex: 0))
-            },
-            null,
-            null);
-
-        // Elder Sea Mare
-        public static readonly Definition M_Elder_Sea_Mare = new Definition(
-            new Behavior[] {
-                IfNot.Instance(
-                    Charge.Instance(10, 10, null),
-                    SimpleWandering.Instance(4)
-                    ),
-                Cooldown.Instance(500, MultiAttack.Instance(25, 10*(float) Math.PI/180, 5, 0, projectileIndex: 0)),
-                Cooldown.Instance(1500, SimpleAttack.Instance(3, 1))
-            },
-            null,
-            null);
-
-        // Elder Sea Slurp Home
-        public static readonly Definition M_Elder_Sea_Slurp_Home = new Definition(
-            new Behavior[] {
-                new QueuedBehavior(
-                    Cooldown.Instance(500, RingAttack.Instance(8, 4, 0, projectileIndex: 0)),
-                    Cooldown.Instance(500, RingAttack.Instance(8, 2, 0, 1))
-                    )
-            },
-            null,
-            null);
-
-        // Elder Septavius Summoner
-        public static readonly Definition M_Elder_Septavius_Summoner = new Definition(
-            new Behavior[] {
-                new QueuedBehavior(
-                    SetConditionEffect.Instance(ConditionEffectIndex.Invincible),
-                    Cooldown.Instance(2000),
-                    new SetKey(-1, 1)),
-                IfEqual.Instance(-1, 1,
-                    If.Instance(IsEntityNotPresent.Instance(100, T("Elder Septavius the Ghost God")), Die.Instance)
-                    )
-            },
-            new ConditionalBehavior[]
-                {
-                    new DeathPortal( T("Elder Abyss Portal"), 100, -1)
-                },
-            null);
-
         // Elder Septavius the Ghost God
-        public static readonly Definition M_Elder_Septavius_the_Ghost_God = new Definition(
-            new Behavior[] {
-                Once.Instance(SpawnMinionImmediate.Instance( T("Septavius Summoner"), 0, 1, 1)),
-                If.Instance(IsEntityPresent.Instance(8, null),
-                    new RunBehaviors(
-                        new RunBehaviors(
-                            SmoothWandering.Instance(0.5f, 0.5f),
-                            Once.Instance(SpawnMinionImmediate.Instance( T("Ghost Warrior of Septavius"), 0, 4, 6)),
-                            Once.Instance(SpawnMinionImmediate.Instance( T("Ghost Mage of Septavius"), 0, 4, 6)),
-                            Once.Instance(SpawnMinionImmediate.Instance( T("Ghost Rogue of Septavius"), 0, 4, 6))
-                            ),
-                        Once.Instance(IsEntityPresent.Instance(1, null)),
-                        new QueuedBehavior(
-
-
-                            Cooldown.Instance(150),
-                            new RunBehaviors(
-                                SimpleAttack.Instance(5, 3),
-                                RingAttack.Instance(3, offset: 0*(float) Math.PI/180)
-                                ),
-                            Cooldown.Instance(150),
-                            new RunBehaviors(
-                                RingAttack.Instance(3, offset: 18*(float) Math.PI/180)
-                                ),
-                            Cooldown.Instance(150),
-                            new RunBehaviors(
-                                RingAttack.Instance(3, offset: 36*(float) Math.PI/180)
-                                ),
-                            Cooldown.Instance(150),
-                            new RunBehaviors(
-                                RingAttack.Instance(3, offset: 54*(float) Math.PI/180)
-                                ),
-                            Cooldown.Instance(150),
-                            new RunBehaviors(
-                                RingAttack.Instance(3, offset: 72*(float) Math.PI/180)
-                                ),
-                            Cooldown.Instance(150),
-                            new RunBehaviors(
-                                SetConditionEffect.Instance(ConditionEffectIndex.Invulnerable),
-                                SimpleAttack.Instance(5, 3),
-                                RingAttack.Instance(3, offset: 90*(float) Math.PI/180)
-                                ),
-                            Cooldown.Instance(150),
-                            new RunBehaviors(
-                                RingAttack.Instance(3, offset: 108*(float) Math.PI/180)
-                                ),
-                            Cooldown.Instance(150),
-                            new RunBehaviors(
-                                RingAttack.Instance(3, offset: 126*(float) Math.PI/180)
-                                ),
-                            Cooldown.Instance(150),
-                            new RunBehaviors(
-                                RingAttack.Instance(3, offset: 144*(float) Math.PI/180)
-                                ),
-                            Cooldown.Instance(150),
-                            new RunBehaviors(
-                                RingAttack.Instance(3, offset: 162*(float) Math.PI/180)
-                                ),
-                            Cooldown.Instance(150),
-                            new RunBehaviors(
-                                SimpleAttack.Instance(5, 3),
-                                RingAttack.Instance(3, offset: 180*(float) Math.PI/180)
-                                ),
-                            Cooldown.Instance(150),
-                            new RunBehaviors(
-                                RingAttack.Instance(3, offset: 198*(float) Math.PI/180)
-                                ),
-                            Cooldown.Instance(150),
-                            new RunBehaviors(
-                                RingAttack.Instance(3, offset: 216*(float) Math.PI/180)
-                                ),
-                            Cooldown.Instance(150),
-                            new RunBehaviors(
-                                RingAttack.Instance(3, offset: 234*(float) Math.PI/180)
-                                ),
-                            Cooldown.Instance(150),
-                            new RunBehaviors(
-                                RingAttack.Instance(3, offset: 252*(float) Math.PI/180)
-                                ),
-                            Cooldown.Instance(150),
-                            new RunBehaviors(
-                                SimpleAttack.Instance(5, 3),
-                                RingAttack.Instance(3, offset: 270*(float) Math.PI/180)
-                                ),
-                            Cooldown.Instance(150),
-                            new RunBehaviors(
-                                RingAttack.Instance(3, offset: 288*(float) Math.PI/180)
-                                ),
-                            Cooldown.Instance(150),
-                            new RunBehaviors(
-                                RingAttack.Instance(3, offset: 306*(float) Math.PI/180)
-                                ),
-                            Cooldown.Instance(150),
-                            new RunBehaviors(
-                                RingAttack.Instance(3, offset: 324*(float) Math.PI/180)
-                                ),
-                            Cooldown.Instance(150),
-                            new RunBehaviors(
-                                RingAttack.Instance(3, offset: 342*(float) Math.PI/180)
-                                ),
-                            Cooldown.Instance(250),
-                            new RunBehaviors(
-                                UnsetConditionEffect.Instance(ConditionEffectIndex.Invulnerable),
-                                RingAttack.Instance(3, offset: 360*(float) Math.PI/180)
-                                ),
-                            Cooldown.Instance(100),
-
-
-                            Cooldown.Instance(150),
-                            new RunBehaviors(
-                                SimpleAttack.Instance(5, 3),
-                                RingAttack.Instance(3, offset: 0*(float) Math.PI/180)
-                                ),
-                            Cooldown.Instance(150),
-                            new RunBehaviors(
-                                RingAttack.Instance(3, offset: 18*(float) Math.PI/180)
-                                ),
-                            Cooldown.Instance(150),
-                            new RunBehaviors(
-                                RingAttack.Instance(3, offset: 36*(float) Math.PI/180)
-                                ),
-                            Cooldown.Instance(150),
-                            new RunBehaviors(
-                                RingAttack.Instance(3, offset: 54*(float) Math.PI/180)
-                                ),
-                            Cooldown.Instance(150),
-                            new RunBehaviors(
-                                RingAttack.Instance(3, offset: 72*(float) Math.PI/180)
-                                ),
-                            Cooldown.Instance(150),
-                            new RunBehaviors(
-                                SetConditionEffect.Instance(ConditionEffectIndex.Invulnerable),
-                                SimpleAttack.Instance(5, 3),
-                                RingAttack.Instance(3, offset: 90*(float) Math.PI/180)
-                                ),
-                            Cooldown.Instance(150),
-                            new RunBehaviors(
-                                RingAttack.Instance(3, offset: 108*(float) Math.PI/180)
-                                ),
-                            Cooldown.Instance(150),
-                            new RunBehaviors(
-                                RingAttack.Instance(3, offset: 126*(float) Math.PI/180)
-                                ),
-                            Cooldown.Instance(150),
-                            new RunBehaviors(
-                                RingAttack.Instance(3, offset: 144*(float) Math.PI/180)
-                                ),
-                            Cooldown.Instance(150),
-                            new RunBehaviors(
-                                RingAttack.Instance(3, offset: 162*(float) Math.PI/180)
-                                ),
-                            Cooldown.Instance(150),
-                            new RunBehaviors(
-                                SimpleAttack.Instance(5, 3),
-                                RingAttack.Instance(3, offset: 180*(float) Math.PI/180)
-                                ),
-                            Cooldown.Instance(150),
-                            new RunBehaviors(
-                                RingAttack.Instance(3, offset: 198*(float) Math.PI/180)
-                                ),
-                            Cooldown.Instance(150),
-                            new RunBehaviors(
-                                RingAttack.Instance(3, offset: 216*(float) Math.PI/180)
-                                ),
-                            Cooldown.Instance(150),
-                            new RunBehaviors(
-                                RingAttack.Instance(3, offset: 234*(float) Math.PI/180)
-                                ),
-                            Cooldown.Instance(150),
-                            new RunBehaviors(
-                                RingAttack.Instance(3, offset: 252*(float) Math.PI/180)
-                                ),
-                            Cooldown.Instance(150),
-                            new RunBehaviors(
-                                SimpleAttack.Instance(5, 3),
-                                RingAttack.Instance(3, offset: 270*(float) Math.PI/180)
-                                ),
-                            Cooldown.Instance(150),
-                            new RunBehaviors(
-                                UnsetConditionEffect.Instance(ConditionEffectIndex.Invulnerable),
-                                RingAttack.Instance(3, offset: 288*(float) Math.PI/180)
-                                ),
-                            Cooldown.Instance(150),
-                            new RunBehaviors(
-                                RingAttack.Instance(3, offset: 306*(float) Math.PI/180)
-                                ),
-                            Cooldown.Instance(150),
-                            new RunBehaviors(
-                                RingAttack.Instance(3, offset: 324*(float) Math.PI/180)
-                                ),
-                            Cooldown.Instance(150),
-                            new RunBehaviors(
-                                RingAttack.Instance(3, offset: 342*(float) Math.PI/180)
-                                ),
-                            Cooldown.Instance(250),
-                            new RunBehaviors(
-                                RingAttack.Instance(3, offset: 360*(float) Math.PI/180)
-                                ),
-                            Cooldown.Instance(100),
-
-
-
-
-
-
-
-                            new QueuedBehavior(
-                                SetConditionEffect.Instance(ConditionEffectIndex.Invulnerable),
-                                Flashing.Instance(500, 0x0000FF0C),
-                                Flashing.Instance(500, 0x0000FF0C),
-                                Flashing.Instance(500, 0x0000FF0C),
-                                Flashing.Instance(500, 0x0000FF0C),
-                                Cooldown.Instance(2500, RingAttack.Instance(12, 10, 12, 3)),
-                                Cooldown.Instance(2500, RingAttack.Instance(12, 10, 12, 3)),
-                                Cooldown.Instance(2500, RingAttack.Instance(12, 10, 12, 3)),
-                                Cooldown.Instance(2500, RingAttack.Instance(12, 10, 12, 3)),
-
-
-
-                                Flashing.Instance(200, 0x0000FF0C),
-                                Flashing.Instance(200, 0x0000FF0C),
-                                Flashing.Instance(200, 0x0000FF0C),
-                                Flashing.Instance(200, 0x0000FF0C),
-                                Flashing.Instance(200, 0x0000FF0C),
-                                Flashing.Instance(200, 0x0000FF0C),
-                                Flashing.Instance(200, 0x0000FF0C),
-                                Flashing.Instance(200, 0x0000FF0C),
-                                UnsetConditionEffect.Instance(ConditionEffectIndex.Invulnerable),
-
-
-                                
-                                MultiAttack.Instance(10, 1*(float) Math.PI/30, 3, 0, 2),
-                                
-                                
-                                Cooldown.Instance(500, RingAttack.Instance(10, 10, 0*(float) Math.PI/180, 1)),
-                                Cooldown.Instance(500, RingAttack.Instance(10, 10, 90*(float) Math.PI/180, 1)),
-                                Cooldown.Instance(500, RingAttack.Instance(10, 10, 180*(float) Math.PI/180, 1)),
-                                Cooldown.Instance(500, RingAttack.Instance(10, 10, 270*(float) Math.PI/180, 1)),
-                                
-                                
-                                MultiAttack.Instance(10, 1*(float) Math.PI/30, 3, 0, 2),
-                                
-                                
-                                Cooldown.Instance(500, RingAttack.Instance(10, 10, 360*(float) Math.PI/180, 1)),
-                                Cooldown.Instance(500, RingAttack.Instance(10, 10, 0*(float) Math.PI/180, 1)),
-                                Cooldown.Instance(500, RingAttack.Instance(10, 10, 90*(float) Math.PI/180, 1)),
-                                Cooldown.Instance(500, RingAttack.Instance(10, 10, 180*(float) Math.PI/180, 1)),
-                                
-                                
-                                SetConditionEffect.Instance(ConditionEffectIndex.Invulnerable),
-                                MultiAttack.Instance(10, 1*(float) Math.PI/30, 3, 0, 2),
-                                
-                                
-                                Cooldown.Instance(500, RingAttack.Instance(10, 10, 270*(float) Math.PI/180, 1)),
-                                Cooldown.Instance(500, RingAttack.Instance(10, 10, 360*(float) Math.PI/180, 1)),
-                                Cooldown.Instance(500, RingAttack.Instance(10, 10, 0*(float) Math.PI/180, 1)),
-                                Cooldown.Instance(500, RingAttack.Instance(10, 10, 90*(float) Math.PI/180, 1)),
-                                
-                                
-                                MultiAttack.Instance(10, 1*(float) Math.PI/30, 3, 0, 2),
-                                
-                                
-                                Cooldown.Instance(500, RingAttack.Instance(10, 10, 180*(float) Math.PI/180, 1)),
-                                Cooldown.Instance(500, RingAttack.Instance(10, 10, 270*(float) Math.PI/180, 1)),
-                                Cooldown.Instance(500, RingAttack.Instance(10, 10, 360*(float) Math.PI/180, 1)),
-                                Cooldown.Instance(500, RingAttack.Instance(10, 10, 0*(float) Math.PI/180, 1)),
-                                
-                                
-                                MultiAttack.Instance(10, 1*(float) Math.PI/30, 3, 0, 2),
-                                UnsetConditionEffect.Instance(ConditionEffectIndex.Invulnerable),
-                                
-                                
-                                Cooldown.Instance(500, RingAttack.Instance(10, 10, 90*(float) Math.PI/180, 1)),
-                                Cooldown.Instance(500, RingAttack.Instance(10, 10, 180*(float) Math.PI/180, 1)),
-                                Cooldown.Instance(500, RingAttack.Instance(10, 10, 270*(float) Math.PI/180, 1)),
-                                Cooldown.Instance(500, RingAttack.Instance(10, 10, 360*(float) Math.PI/180, 1)),
-                                
-                                
-                                MultiAttack.Instance(10, 1*(float) Math.PI/30, 3, 0, 2),
-                                
-                                
-                                SetConditionEffect.Instance(ConditionEffectIndex.Invulnerable),
-                                Cooldown.Instance(500, RingAttack.Instance(10, 10, 0*(float) Math.PI/180, 1)),
-                                Cooldown.Instance(500, RingAttack.Instance(10, 10, 90*(float) Math.PI/180, 1)),
-                                Cooldown.Instance(500, RingAttack.Instance(10, 10, 180*(float) Math.PI/180, 1)),
-                                Cooldown.Instance(500, RingAttack.Instance(10, 10, 270*(float) Math.PI/180, 1)),
-                                
-                                
-                                MultiAttack.Instance(10, 1*(float) Math.PI/30, 3, 0, 2),
-                                
-                                
-                                Cooldown.Instance(500, RingAttack.Instance(10, 10, 360*(float) Math.PI/180, 1)),
-                                Cooldown.Instance(500, RingAttack.Instance(10, 10, 0*(float) Math.PI/180, 1)),
-                                Cooldown.Instance(500, RingAttack.Instance(10, 10, 90*(float) Math.PI/180, 1)),
-                                Cooldown.Instance(500, RingAttack.Instance(10, 10, 180*(float) Math.PI/180, 1)),
-                                Cooldown.Instance(500, RingAttack.Instance(10, 10, 270*(float) Math.PI/180, 1)),
-                                
-
-                                Cooldown.Instance(1500),
-                                UnsetConditionEffect.Instance(ConditionEffectIndex.Invulnerable),
-
-
-
-
-                                
-                                
-                                
-                                
-                                
-
-                                SpawnMinionImmediate.Instance( T("Ghost Warrior of Septavius"), 0, 4, 6),
-                                SpawnMinionImmediate.Instance( T("Ghost Mage of Septavius"), 0, 4, 6),
-                                SpawnMinionImmediate.Instance( T("Ghost Rogue of Septavius"), 0, 4, 6),
-
-
-
-
-                                Cooldown.Instance(150),
-                                new RunBehaviors(
-                                    MultiAttack.Instance(5, 1*(float) Math.PI/30, 3, 0, 4),
-                                    RingAttack.Instance(3, offset: 0*(float) Math.PI/180)
-                                    ),
-                                Cooldown.Instance(150),
-                                new RunBehaviors(
-                                    RingAttack.Instance(3, offset: 18*(float) Math.PI/180)
-                                    ),
-                                Cooldown.Instance(150),
-                                new RunBehaviors(
-                                    RingAttack.Instance(3, offset: 36*(float) Math.PI/180)
-                                    ),
-                                Cooldown.Instance(150),
-                                new RunBehaviors(
-                                    RingAttack.Instance(3, offset: 54*(float) Math.PI/180)
-                                    ),
-                                Cooldown.Instance(150),
-                                new RunBehaviors(
-                                    RingAttack.Instance(3, offset: 72*(float) Math.PI/180)
-                                    ),
-                                Cooldown.Instance(150),
-                                new RunBehaviors(
-                                    MultiAttack.Instance(5, 1*(float) Math.PI/30, 3, 0, 4),
-                                    RingAttack.Instance(3, offset: 90*(float) Math.PI/180)
-                                    ),
-                                Cooldown.Instance(150),
-                                new RunBehaviors(
-                                    RingAttack.Instance(3, offset: 108*(float) Math.PI/180)
-                                    ),
-                                Cooldown.Instance(150),
-                                new RunBehaviors(
-                                    RingAttack.Instance(3, offset: 126*(float) Math.PI/180)
-                                    ),
-                                Cooldown.Instance(150),
-                                new RunBehaviors(
-                                    RingAttack.Instance(3, offset: 144*(float) Math.PI/180)
-                                    ),
-                                Cooldown.Instance(150),
-                                new RunBehaviors(
-                                    RingAttack.Instance(3, offset: 162*(float) Math.PI/180)
-                                    ),
-                                Cooldown.Instance(150),
-                                new RunBehaviors(
-                                    MultiAttack.Instance(5, 1*(float) Math.PI/30, 3, 0, 4),
-                                    RingAttack.Instance(3, offset: 180*(float) Math.PI/180)
-                                    ),
-                                Cooldown.Instance(150),
-                                new RunBehaviors(
-                                    RingAttack.Instance(3, offset: 198*(float) Math.PI/180)
-                                    ),
-                                Cooldown.Instance(150),
-                                new RunBehaviors(
-                                    RingAttack.Instance(3, offset: 216*(float) Math.PI/180)
-                                    ),
-                                Cooldown.Instance(150),
-                                new RunBehaviors(
-                                    RingAttack.Instance(3, offset: 234*(float) Math.PI/180)
-                                    ),
-                                Cooldown.Instance(150),
-                                new RunBehaviors(
-                                    RingAttack.Instance(3, offset: 252*(float) Math.PI/180)
-                                    ),
-                                Cooldown.Instance(150),
-                                new RunBehaviors(
-                                    MultiAttack.Instance(5, 1*(float) Math.PI/30, 3, 0, 4),
-                                    RingAttack.Instance(3, offset: 270*(float) Math.PI/180)
-                                    ),
-                                Cooldown.Instance(150),
-                                new RunBehaviors(
-                                    RingAttack.Instance(3, offset: 288*(float) Math.PI/180)
-                                    ),
-                                Cooldown.Instance(150),
-                                new RunBehaviors(
-                                    RingAttack.Instance(3, offset: 306*(float) Math.PI/180)
-                                    ),
-                                Cooldown.Instance(150),
-                                new RunBehaviors(
-                                    RingAttack.Instance(3, offset: 324*(float) Math.PI/180)
-                                    ),
-                                Cooldown.Instance(150),
-                                new RunBehaviors(
-                                    RingAttack.Instance(3, offset: 342*(float) Math.PI/180)
-                                    ),
-                                Cooldown.Instance(250),
-                                new RunBehaviors(
-                                    RingAttack.Instance(3, offset: 360*(float) Math.PI/180)
-                                    ),
-                                Cooldown.Instance(100),
-
-
-
-                                Cooldown.Instance(150),
-                                new RunBehaviors(
-                                    MultiAttack.Instance(5, 1*(float) Math.PI/30, 3, 0, 4),
-                                    RingAttack.Instance(3, offset: 0*(float) Math.PI/180)
-                                    ),
-                                Cooldown.Instance(150),
-                                new RunBehaviors(
-                                    RingAttack.Instance(3, offset: 18*(float) Math.PI/180)
-                                    ),
-                                Cooldown.Instance(150),
-                                new RunBehaviors(
-                                    RingAttack.Instance(3, offset: 36*(float) Math.PI/180)
-                                    ),
-                                Cooldown.Instance(150),
-                                new RunBehaviors(
-                                    RingAttack.Instance(3, offset: 54*(float) Math.PI/180)
-                                    ),
-                                Cooldown.Instance(150),
-                                new RunBehaviors(
-                                    RingAttack.Instance(3, offset: 72*(float) Math.PI/180)
-                                    ),
-                                Cooldown.Instance(150),
-                                new RunBehaviors(
-                                    MultiAttack.Instance(5, 1*(float) Math.PI/30, 3, 0, 4),
-                                    RingAttack.Instance(3, offset: 90*(float) Math.PI/180)
-                                    ),
-                                Cooldown.Instance(150),
-                                new RunBehaviors(
-                                    RingAttack.Instance(3, offset: 108*(float) Math.PI/180)
-                                    ),
-                                Cooldown.Instance(150),
-                                new RunBehaviors(
-                                    RingAttack.Instance(3, offset: 126*(float) Math.PI/180)
-                                    ),
-                                Cooldown.Instance(150),
-                                new RunBehaviors(
-                                    RingAttack.Instance(3, offset: 144*(float) Math.PI/180)
-                                    ),
-                                Cooldown.Instance(150),
-                                new RunBehaviors(
-                                    RingAttack.Instance(3, offset: 162*(float) Math.PI/180)
-                                    ),
-                                Cooldown.Instance(150),
-                                new RunBehaviors(
-                                    MultiAttack.Instance(5, 1*(float) Math.PI/30, 3, 0, 4),
-                                    RingAttack.Instance(3, offset: 180*(float) Math.PI/180)
-                                    ),
-                                Cooldown.Instance(150),
-                                new RunBehaviors(
-                                    RingAttack.Instance(3, offset: 198*(float) Math.PI/180)
-                                    ),
-                                Cooldown.Instance(150),
-                                new RunBehaviors(
-                                    RingAttack.Instance(3, offset: 216*(float) Math.PI/180)
-                                    ),
-                                Cooldown.Instance(150),
-                                new RunBehaviors(
-                                    RingAttack.Instance(3, offset: 234*(float) Math.PI/180)
-                                    ),
-                                Cooldown.Instance(150),
-                                new RunBehaviors(
-                                    RingAttack.Instance(3, offset: 252*(float) Math.PI/180)
-                                    ),
-                                Cooldown.Instance(150),
-                                new RunBehaviors(
-                                    MultiAttack.Instance(5, 1*(float) Math.PI/30, 3, 0, 4),
-                                    RingAttack.Instance(3, offset: 270*(float) Math.PI/180)
-                                    ),
-                                Cooldown.Instance(150),
-                                new RunBehaviors(
-                                    RingAttack.Instance(3, offset: 288*(float) Math.PI/180)
-                                    ),
-                                Cooldown.Instance(150),
-                                new RunBehaviors(
-                                    RingAttack.Instance(3, offset: 306*(float) Math.PI/180)
-                                    ),
-                                Cooldown.Instance(150),
-                                new RunBehaviors(
-                                    RingAttack.Instance(3, offset: 324*(float) Math.PI/180)
-                                    ),
-                                Cooldown.Instance(150),
-                                new RunBehaviors(
-                                    RingAttack.Instance(3, offset: 342*(float) Math.PI/180)
-                                    ),
-                                Cooldown.Instance(250),
-                                new RunBehaviors(
-                                    RingAttack.Instance(3, offset: 360*(float) Math.PI/180)
-                                    ),
-                                Cooldown.Instance(1100))
-
-
-
-
-                            )))
-            },
-            new ConditionalBehavior[]
-                {
-                    new DeathPortal( T("Elder Abyss Portal"), 100, -1)
-                },
+        public static readonly Definition M_Elder_Septavius_the_Ghost_God = new Definition(null, null,
             new LootBehavior(LootDef.Empty,
                     Tuple.Create(800, new LootDef(0, 5, 1, 2,
                         Tuple.Create(0.001, (ILoot) new ItemLoot("Doom Bow")),
@@ -4617,22 +1781,7 @@ namespace WorldServer.logic.doomed
                     ));
 
         // Elder Snakepit Guard
-        public static readonly Definition M_Elder_Snakepit_Guard = new Definition(
-            new Behavior[] {
-                SetSize.Instance(100),
-                SmoothWandering.Instance(2f, 2f),
-                new RunBehaviors(
-                    Cooldown.Instance(2000,
-                        MultiAttack.Instance(15, 10*(float) Math.PI/180, 1, 120*(float) Math.PI/180, 2)),
-                    Cooldown.Instance(2000,
-                        MultiAttack.Instance(15, 10*(float) Math.PI/180, 1, 240*(float) Math.PI/180, 2)),
-                    Cooldown.Instance(2000,
-                        MultiAttack.Instance(15, 10*(float) Math.PI/180, 1, 360*(float) Math.PI/180, 2)),
-                    Cooldown.Instance(500, MultiAttack.Instance(100, 30*(float) Math.PI/180, 3, 0, projectileIndex: 0)),
-                    Cooldown.Instance(1000, RingAttack.Instance(6, 10, 0, 1))
-                    )
-            },
-            null,
+        public static readonly Definition M_Elder_Snakepit_Guard = new Definition(null, null,
             new LootBehavior(LootDef.Empty,
                         Tuple.Create(100, new LootDef(0, 2, 2, 8,
                             Tuple.Create(0.005, (ILoot) new ItemLoot("Wand of the Bulwark")),
@@ -4648,140 +1797,8 @@ namespace WorldServer.logic.doomed
                             Tuple.Create(0.1, (ILoot) new TierLoot(10, ItemType.Armor))
                             ))));
 
-        // Elder Sphinx Artifact 1
-        public static readonly Definition M_Elder_Sphinx_Artifact_1 = new Definition(
-            new Behavior[] {
-                IfNot.Instance(
-                    Circling.Instance(3, 3, 10, T("Elder Tomb Support")),
-                    Chasing.Instance(10, 20, 1, null)
-                    ),
-                Cooldown.Instance(3000, MultiAttack.Instance(120, 120 * (float)Math.PI / 180, 3, 0, projectileIndex: 0)),
-                Cooldown.Instance(5000, MultiAttack.Instance(120, 120 * (float)Math.PI / 180, 3, 0, 1))
-            },
-            null,
-            null);
-
-        // Elder Sphinx Artifact 2
-        public static readonly Definition M_Elder_Sphinx_Artifact_2 = new Definition(
-            new Behavior[] {
-                IfNot.Instance(
-                    Circling.Instance(3, 3, 10, T("Elder Tomb Attacker")),
-                    Chasing.Instance(10, 20, 1, null)
-                    ),
-                Cooldown.Instance(3000, MultiAttack.Instance(120, 120 * (float)Math.PI / 180, 3, 0, projectileIndex: 0)),
-                Cooldown.Instance(5000, MultiAttack.Instance(120, 120 * (float)Math.PI / 180, 3, 0, 1))
-            },
-            null,
-            null);
-
-        // Elder Sphinx Artifact 3
-        public static readonly Definition M_Elder_Sphinx_Artifact_3 = new Definition(
-            new Behavior[] {
-                IfNot.Instance(
-                    Circling.Instance(3, 3, 10, T("Elder Tomb Defender")),
-                    Chasing.Instance(10, 20, 1, null)
-                    ),
-                Cooldown.Instance(3000, MultiAttack.Instance(120, 120 * (float)Math.PI / 180, 3, 0, projectileIndex: 0)),
-                Cooldown.Instance(5000, MultiAttack.Instance(120, 120 * (float)Math.PI / 180, 3, 0, 1))
-            },
-            null,
-            null);
-
-        // Elder Spider Egg Sac
-        public static readonly Definition M_Elder_Spider_Egg_Sac = new Definition(
-            new Behavior[] {
-                
-            },
-            new ConditionalBehavior[]
-                 {
-                 new DeathTransmute( T("Elder Green Den Spider Hatchling"), 3, 5)},
-            null);
-
-        // Elder Stheno Pet
-        public static readonly Definition M_Elder_Stheno_Pet = new Definition(
-            new Behavior[] {
-                IfNot.Instance(
-                    Circling.Instance(14, 20, 18, T("Elder Stheno the Snake Queen")),
-                    SimpleWandering.Instance(4)
-                    ),
-                Chasing.Instance(8, 3, 3, null),
-                Cooldown.Instance(2000, SimpleAttack.Instance(20, projectileIndex: 0))
-            },
-            null,
-            null);
-
-        // Elder Stheno Swarm
-        public static readonly Definition M_Elder_Stheno_Swarm = new Definition(
-            new Behavior[] {
-                IfNot.Instance(
-                    Chasing.Instance(4, 100, 2, T("Elder Stheno the Snake Queen")),
-                    SimpleWandering.Instance(4)
-                    ),
-                If.Instance(IsEntityNotPresent.Instance(10, T("Elder Stheno the Snake Queen")), Despawn.Instance),
-                Cooldown.Instance(1000, SimpleAttack.Instance(20, projectileIndex: 0))
-            },
-            null,
-            null);
-
         // Elder Stheno the Snake Queen
-        public static readonly Definition M_Elder_Stheno_the_Snake_Queen = new Definition(
-            new Behavior[] {
-                new RunBehaviors(
-                    If.Instance(EntityLesserThan.Instance(20, 4, T("Elder Stheno Pet")),
-                        Cooldown.Instance(500, SpawnMinionImmediate.Instance( T("Elder Stheno Pet"), 1, 1, 1))),
-                    Once.Instance(If.Instance(IsEntityPresent.Instance(12, null), new SetKey(-1, 1))),
-                    IfEqual.Instance(-1, 1,
-                        new RunBehaviors(
-                            Cooldown.Instance(1000,
-                                MultiAttack.Instance(15, 10*(float) Math.PI/180, 2, 135*(float) Math.PI/180,
-                                    projectileIndex: 0)),
-                            Cooldown.Instance(1000,
-                                MultiAttack.Instance(15, 10*(float) Math.PI/180, 2, 225*(float) Math.PI/180,
-                                    projectileIndex: 0)),
-                            Cooldown.Instance(1000,
-                                MultiAttack.Instance(15, 10*(float) Math.PI/180, 2, 45*(float) Math.PI/180,
-                                    projectileIndex: 0)),
-                            Cooldown.Instance(1000,
-                                MultiAttack.Instance(15, 10*(float) Math.PI/180, 2, 315*(float) Math.PI/180,
-                                    projectileIndex: 0)),
-                            new QueuedBehavior(
-                                Cooldown.Instance(2000, SetConditionEffect.Instance(ConditionEffectIndex.Invulnerable)),
-                                Cooldown.Instance(4000, UnsetConditionEffect.Instance(ConditionEffectIndex.Invulnerable))
-                                ),
-                            new QueuedBehavior(
-                                CooldownExact.Instance(10000),
-                                new SetKey(-1, 2)
-                                )
-                            )),
-                    IfEqual.Instance(-1, 2,
-                        new RunBehaviors(
-                            If.Instance(EntityLesserThan.Instance(10, 8, T("Elder Stheno Swarm")),
-                                Cooldown.Instance(100, SpawnMinionImmediate.Instance( T("Elder Stheno Swarm"), 3, 1, 1))),
-                            SmoothWandering.Instance(2f, 3f),
-                            Cooldown.Instance(1000, RingAttack.Instance(4, 12, 0, 0)),
-                            new QueuedBehavior(
-                                Cooldown.Instance(2000, SetConditionEffect.Instance(ConditionEffectIndex.Invulnerable)),
-                                Cooldown.Instance(4000, UnsetConditionEffect.Instance(ConditionEffectIndex.Invulnerable))),
-                            new QueuedBehavior(
-                                CooldownExact.Instance(15000),
-                                OrderAllEntity.Instance(20, T("Elder Stheno Swarm"), Despawn.Instance),
-                                new SetKey(-1, 3)
-                                ))),
-                    IfEqual.Instance(-1, 3,
-                        new RunBehaviors(
-                            Cooldown.Instance(500, RingAttack.Instance(8, 4, 0, 1)),
-                            Cooldown.Instance(1000, ThrowAttack.Instance(5, 8, 100)),
-                            new QueuedBehavior(
-                                Cooldown.Instance(4000, SetConditionEffect.Instance(ConditionEffectIndex.Invulnerable)),
-                                Cooldown.Instance(4000, UnsetConditionEffect.Instance(ConditionEffectIndex.Invulnerable))),
-                            new QueuedBehavior(
-                                CooldownExact.Instance(10000),
-                                new SetKey(-1, 1)
-                                ))))
-            },
-            new ConditionalBehavior[] {
-                        new DeathPortal( T("Elder Sprite World Portal"), 100, 100)
-                    },
+        public static readonly Definition M_Elder_Stheno_the_Snake_Queen = new Definition(null, null,
             new LootBehavior(LootDef.Empty,
                     Tuple.Create(100, new LootDef(0, 2, 2, 8,
                         Tuple.Create(0.025, (ILoot)new ItemLoot("Potion of Max Speed")),
@@ -4797,183 +1814,7 @@ namespace WorldServer.logic.doomed
                         ))));
 
         // Elder Thessal the Mermaid Goddess
-        public static readonly Definition M_Elder_Thessal_the_Mermaid_Goddess = new Definition(
-            new Behavior[] {
-                new RunBehaviors(
-                    Once.Instance(SpawnMinionImmediate.Instance( T("Thessal Summoner"), 1, 1, 1)),
-                    HpGreaterEqual.Instance(25000, (new SetKey(-1, 1))),
-                    HpLesser.Instance(25000, new SetKey(-1, 2)),
-                    Cooldown.Instance(5000, If.Instance(EntityLesserThan.Instance(20, 4, T("Elder Deep Sea Beast")),
-                        new QueuedBehavior(
-                            new RunBehaviors(
-                                TossEnemy.Instance(0*(float) Math.PI/180, 10, T("Elder Deep Sea Beast")),
-                                TossEnemy.Instance(90*(float) Math.PI/180, 10, T("Elder Deep Sea Beast")),
-                                TossEnemy.Instance(180*(float) Math.PI/180, 10, T("Elder Deep Sea Beast")),
-                                TossEnemy.Instance(270*(float) Math.PI/180, 10, T("Elder Deep Sea Beast"))),
-                            Cooldown.Instance(1000),
-                            OrderAllEntity.Instance(20, T("Deep Sea Beast"), Despawn.Instance),
-                            Cooldown.Instance(1000)
-                            ))),
-                    IfEqual.Instance(-1, 1,
-                        new RunBehaviors(
-                            Cooldown.Instance(2500, TossEnemyAtPlayer.Instance(20, T("Elder Coral Bomb Big"))),
-                            Cooldown.Instance(8000, new RunBehaviors(
-                                TossEnemy.Instance(45*(float) Math.PI/180, 14, T("Elder Coral Bomb Big")),
-                                TossEnemy.Instance(135*(float) Math.PI/180, 14, T("Elder Coral Bomb Big")),
-                                TossEnemy.Instance(225*(float) Math.PI/180, 14, T("Elder Coral Bomb Big")),
-                                TossEnemy.Instance(315*(float) Math.PI/180, 14, T("Elder Coral Bomb Big")))),
-                            SmoothWandering.Instance(1f, 1f),
-                            new QueuedBehavior(
-                                new RunBehaviors(
-                                    AngleMultiAttack.Instance(45*(float) Math.PI/180, 20*(float) Math.PI/180, 2, 2),
-                                    AngleMultiAttack.Instance(135*(float) Math.PI/180, 20*(float) Math.PI/180, 2, 2),
-                                    AngleMultiAttack.Instance(225*(float) Math.PI/180, 20*(float) Math.PI/180, 2, 2),
-                                    AngleMultiAttack.Instance(315*(float) Math.PI/180, 20*(float) Math.PI/180, 2, 2)),
-                                Cooldown.Instance(500),
-                                new RunBehaviors(
-                                    AngleMultiAttack.Instance(0*(float) Math.PI/180, 20*(float) Math.PI/180, 2, 2),
-                                    AngleMultiAttack.Instance(90*(float) Math.PI/180, 20*(float) Math.PI/180, 2, 2),
-                                    AngleMultiAttack.Instance(180*(float) Math.PI/180, 20*(float) Math.PI/180, 2, 2),
-                                    AngleMultiAttack.Instance(270*(float) Math.PI/180, 20*(float) Math.PI/180, 2, 2)),
-                                Cooldown.Instance(1000),
-                                new RunBehaviors(
-                                    AngleMultiAttack.Instance(45*(float) Math.PI/180, 20*(float) Math.PI/180, 2, 2),
-                                    AngleMultiAttack.Instance(135*(float) Math.PI/180, 20*(float) Math.PI/180, 2, 2),
-                                    AngleMultiAttack.Instance(225*(float) Math.PI/180, 20*(float) Math.PI/180, 2, 2),
-                                    AngleMultiAttack.Instance(315*(float) Math.PI/180, 20*(float) Math.PI/180, 2, 2)),
-                                Cooldown.Instance(500),
-                                new RunBehaviors(
-                                    AngleMultiAttack.Instance(0*(float) Math.PI/180, 20*(float) Math.PI/180, 2, 2),
-                                    AngleMultiAttack.Instance(90*(float) Math.PI/180, 20*(float) Math.PI/180, 2, 2),
-                                    AngleMultiAttack.Instance(180*(float) Math.PI/180, 20*(float) Math.PI/180, 2, 2),
-                                    AngleMultiAttack.Instance(270*(float) Math.PI/180, 20*(float) Math.PI/180, 2, 2)),
-                                Cooldown.Instance(1000),
-                                new RunBehaviors(
-                                    AngleMultiAttack.Instance(45*(float) Math.PI/180, 20*(float) Math.PI/180, 2, 2),
-                                    AngleMultiAttack.Instance(135*(float) Math.PI/180, 20*(float) Math.PI/180, 2, 2),
-                                    AngleMultiAttack.Instance(225*(float) Math.PI/180, 20*(float) Math.PI/180, 2, 2),
-                                    AngleMultiAttack.Instance(315*(float) Math.PI/180, 20*(float) Math.PI/180, 2, 2)),
-                                Cooldown.Instance(500),
-                                new RunBehaviors(
-                                    AngleMultiAttack.Instance(0*(float) Math.PI/180, 20*(float) Math.PI/180, 2, 2),
-                                    AngleMultiAttack.Instance(90*(float) Math.PI/180, 20*(float) Math.PI/180, 2, 2),
-                                    AngleMultiAttack.Instance(180*(float) Math.PI/180, 20*(float) Math.PI/180, 2, 2),
-                                    AngleMultiAttack.Instance(270*(float) Math.PI/180, 20*(float) Math.PI/180, 2, 2)),
-                                Cooldown.Instance(1000),
-                                new RunBehaviors(
-                                    AngleMultiAttack.Instance(45*(float) Math.PI/180, 20*(float) Math.PI/180, 2, 2),
-                                    AngleMultiAttack.Instance(135*(float) Math.PI/180, 20*(float) Math.PI/180, 2, 2),
-                                    AngleMultiAttack.Instance(225*(float) Math.PI/180, 20*(float) Math.PI/180, 2, 2),
-                                    AngleMultiAttack.Instance(315*(float) Math.PI/180, 20*(float) Math.PI/180, 2, 2)),
-                                Cooldown.Instance(500),
-                                RingAttack.Instance(8, 0, 0, 0),
-                                Cooldown.Instance(1000),
-                                RingAttack.Instance(8, 0, 0, 0),
-                                Cooldown.Instance(1000),
-                                RingAttack.Instance(8, 0, 0, 0),
-                                Cooldown.Instance(1000)
-                                ))
-                        ),
-                    IfEqual.Instance(-1, 2,
-                        new RunBehaviors(
-                            SimpleWandering.Instance(1f, 1f),
-                            Cooldown.Instance(550, Once.Instance(Flashing.Instance(500, 0x01ADFF2F))),
-                            Cooldown.Instance(6000, new RunBehaviors(
-                                TossEnemy.Instance(45*(float) Math.PI/180, 14, T("Elder Coral Bomb Big")),
-                                TossEnemy.Instance(135*(float) Math.PI/180, 14, T("Elder Coral Bomb Big")),
-                                TossEnemy.Instance(225*(float) Math.PI/180, 14, T("Elder Coral Bomb Big")),
-                                TossEnemy.Instance(315*(float) Math.PI/180, 14, T("Elder Coral Bomb Big")))),
-                            Cooldown.Instance(1500, TossEnemyAtPlayer.Instance(20, T("Elder Coral Bomb Big"))),
-                            new QueuedBehavior(
-                                ReturnSpawn.Instance(40),
-                                Flashing.Instance(1000, 0x01ADFF2F),
-                                RingAttack.Instance(30, 0, 0, 3),
-                                Cooldown.Instance(1000),
-                                RingAttack.Instance(30, 0, 0, 3),
-                                Cooldown.Instance(1000),
-                                RingAttack.Instance(30, 0, 0, 3),
-                                Cooldown.Instance(1000),
-                                new RunBehaviors(
-                                    AngleMultiAttack.Instance(45*(float) Math.PI/180, 20*(float) Math.PI/180, 2, 2),
-                                    AngleMultiAttack.Instance(135*(float) Math.PI/180, 20*(float) Math.PI/180, 2, 2),
-                                    AngleMultiAttack.Instance(225*(float) Math.PI/180, 20*(float) Math.PI/180, 2, 2),
-                                    AngleMultiAttack.Instance(315*(float) Math.PI/180, 20*(float) Math.PI/180, 2, 2)),
-                                Cooldown.Instance(500),
-                                new RunBehaviors(
-                                    AngleMultiAttack.Instance(0*(float) Math.PI/180, 20*(float) Math.PI/180, 2, 2),
-                                    AngleMultiAttack.Instance(90*(float) Math.PI/180, 20*(float) Math.PI/180, 2, 2),
-                                    AngleMultiAttack.Instance(180*(float) Math.PI/180, 20*(float) Math.PI/180, 2, 2),
-                                    AngleMultiAttack.Instance(270*(float) Math.PI/180, 20*(float) Math.PI/180, 2, 2)),
-                                Cooldown.Instance(750),
-                                new RunBehaviors(
-                                    AngleMultiAttack.Instance(45*(float) Math.PI/180, 20*(float) Math.PI/180, 2, 2),
-                                    AngleMultiAttack.Instance(135*(float) Math.PI/180, 20*(float) Math.PI/180, 2, 2),
-                                    AngleMultiAttack.Instance(225*(float) Math.PI/180, 20*(float) Math.PI/180, 2, 2),
-                                    AngleMultiAttack.Instance(315*(float) Math.PI/180, 20*(float) Math.PI/180, 2, 2)),
-                                Cooldown.Instance(500),
-                                new RunBehaviors(
-                                    AngleMultiAttack.Instance(0*(float) Math.PI/180, 20*(float) Math.PI/180, 2, 2),
-                                    AngleMultiAttack.Instance(90*(float) Math.PI/180, 20*(float) Math.PI/180, 2, 2),
-                                    AngleMultiAttack.Instance(180*(float) Math.PI/180, 20*(float) Math.PI/180, 2, 2),
-                                    AngleMultiAttack.Instance(270*(float) Math.PI/180, 20*(float) Math.PI/180, 2, 2)),
-                                Cooldown.Instance(750),
-                                new RunBehaviors(
-                                    AngleMultiAttack.Instance(45*(float) Math.PI/180, 20*(float) Math.PI/180, 2, 2),
-                                    AngleMultiAttack.Instance(135*(float) Math.PI/180, 20*(float) Math.PI/180, 2, 2),
-                                    AngleMultiAttack.Instance(225*(float) Math.PI/180, 20*(float) Math.PI/180, 2, 2),
-                                    AngleMultiAttack.Instance(315*(float) Math.PI/180, 20*(float) Math.PI/180, 2, 2)),
-                                Cooldown.Instance(500),
-                                new RunBehaviors(
-                                    AngleMultiAttack.Instance(0*(float) Math.PI/180, 20*(float) Math.PI/180, 2, 2),
-                                    AngleMultiAttack.Instance(90*(float) Math.PI/180, 20*(float) Math.PI/180, 2, 2),
-                                    AngleMultiAttack.Instance(180*(float) Math.PI/180, 20*(float) Math.PI/180, 2, 2),
-                                    AngleMultiAttack.Instance(270*(float) Math.PI/180, 20*(float) Math.PI/180, 2, 2)),
-                                Cooldown.Instance(750),
-                                new RunBehaviors(
-                                    AngleMultiAttack.Instance(45*(float) Math.PI/180, 20*(float) Math.PI/180, 2, 2),
-                                    AngleMultiAttack.Instance(135*(float) Math.PI/180, 20*(float) Math.PI/180, 2, 2),
-                                    AngleMultiAttack.Instance(225*(float) Math.PI/180, 20*(float) Math.PI/180, 2, 2),
-                                    AngleMultiAttack.Instance(315*(float) Math.PI/180, 20*(float) Math.PI/180, 2, 2)),
-                                Cooldown.Instance(500),
-                                new RunBehaviors(
-                                    AngleMultiAttack.Instance(0*(float) Math.PI/180, 20*(float) Math.PI/180, 2, 2),
-                                    AngleMultiAttack.Instance(90*(float) Math.PI/180, 20*(float) Math.PI/180, 2, 2),
-                                    AngleMultiAttack.Instance(180*(float) Math.PI/180, 20*(float) Math.PI/180, 2, 2),
-                                    AngleMultiAttack.Instance(270*(float) Math.PI/180, 20*(float) Math.PI/180, 2, 2)),
-                                Cooldown.Instance(750),
-                                new RunBehaviors(
-                                    AngleMultiAttack.Instance(45*(float) Math.PI/180, 20*(float) Math.PI/180, 2, 2),
-                                    AngleMultiAttack.Instance(135*(float) Math.PI/180, 20*(float) Math.PI/180, 2, 2),
-                                    AngleMultiAttack.Instance(225*(float) Math.PI/180, 20*(float) Math.PI/180, 2, 2),
-                                    AngleMultiAttack.Instance(315*(float) Math.PI/180, 20*(float) Math.PI/180, 2, 2)),
-                                Cooldown.Instance(500),
-                                new RunBehaviors(
-                                    AngleMultiAttack.Instance(0*(float) Math.PI/180, 20*(float) Math.PI/180, 2, 2),
-                                    AngleMultiAttack.Instance(90*(float) Math.PI/180, 20*(float) Math.PI/180, 2, 2),
-                                    AngleMultiAttack.Instance(180*(float) Math.PI/180, 20*(float) Math.PI/180, 2, 2),
-                                    AngleMultiAttack.Instance(270*(float) Math.PI/180, 20*(float) Math.PI/180, 2, 2)),
-                                Cooldown.Instance(750),
-                                new RunBehaviors(
-                                    AngleMultiAttack.Instance(45*(float) Math.PI/180, 20*(float) Math.PI/180, 2, 2),
-                                    AngleMultiAttack.Instance(135*(float) Math.PI/180, 20*(float) Math.PI/180, 2, 2),
-                                    AngleMultiAttack.Instance(225*(float) Math.PI/180, 20*(float) Math.PI/180, 2, 2),
-                                    AngleMultiAttack.Instance(315*(float) Math.PI/180, 20*(float) Math.PI/180, 2, 2)),
-                                Cooldown.Instance(500),
-                                RingAttack.Instance(16, 0, 0, 0),
-                                Cooldown.Instance(1000),
-                                RingAttack.Instance(16, 0, 0, 0),
-                                Cooldown.Instance(1000),
-                                RingAttack.Instance(16, 0, 0, 0),
-                                Cooldown.Instance(1000),
-                                RingAttack.Instance(16, 0, 0, 0)
-                                )))
-                    )
-            },
-            new ConditionalBehavior[]
-                {
-                    new OnDeath(
-                        Once.Instance(new RandomDo(20, SpawnMinionImmediate.Instance( T("Elder Thessal the Mermaid Goddess Wounded"), 1, 1, 1))))
-                },
+        public static readonly Definition M_Elder_Thessal_the_Mermaid_Goddess = new Definition(null, null,
             new LootBehavior(LootDef.Empty,
                     Tuple.Create(100, new LootDef(0, 5, 2, 5,
                         Tuple.Create(0.05, (ILoot) new ItemLoot("Potion of Max Mana")),
@@ -4983,358 +1824,6 @@ namespace WorldServer.logic.doomed
                             Tuple.Create(0.05, (ILoot)new ItemLoot("Large Blue Wave Cloth")),
                             Tuple.Create(0.05, (ILoot)new ItemLoot("Small Blue Wave Cloth"))
                         ))));
-
-        // Elder Thessal the Mermaid Goddess Wounded
-        public static readonly Definition M_Elder_Thessal_the_Mermaid_Goddess_Wounded = new Definition(
-            new Behavior[] {
-                new RunBehaviors(
-                    Once.Instance(new SimpleTaunt("Who Rules all things in this realm?")),
-                    Once.Instance(SetConditionEffect.Instance(ConditionEffectIndex.Invincible)),
-                    Once.Instance(new SetKey(-1, 1)
-                        ),
-                    new QueuedBehavior(
-                        SetAltTexture.Instance(0),
-                        Cooldown.Instance(500),
-                        SetAltTexture.Instance(1)
-                        ),
-                    IfEqual.Instance(-1, 1,
-                        new RunBehaviors(
-                            new QueuedBehavior(
-                                CooldownExact.Instance(12000),
-                                new SetKey(-1, 3)
-                                ))),
-                    IfEqual.Instance(-1, 2,
-                        new QueuedBehavior(
-                            Once.Instance(new SimpleTaunt("Thank you, kind doominite!")),
-                            TossEnemy.Instance(60*(float) Math.PI/180, 4, T("Elder Coral Gift")),
-                            TossEnemy.Instance(180*(float) Math.PI/180, 4, T("Elder Coral Gift")),
-                            TossEnemy.Instance(300*(float) Math.PI/180, 4, T("Elder Coral Gift")),
-                            CooldownExact.Instance(4500),
-                            Die.Instance
-                            )),
-                    IfEqual.Instance(-1, 3,
-                        new RunBehaviors(
-                            Cooldown.Instance(1000, TossEnemy.Instance(0*(float) Math.PI/180, 10, T("Elder Deep Sea Beast"))),
-                            Cooldown.Instance(1000, TossEnemy.Instance(90*(float) Math.PI/180, 10, T("Elder Deep Sea Beast"))),
-                            Cooldown.Instance(1000, TossEnemy.Instance(180*(float) Math.PI/180, 10, T("Elder Deep Sea Beast"))),
-                            Cooldown.Instance(1000, TossEnemy.Instance(270*(float) Math.PI/180, 10, T("Elder Deep Sea Beast"))),
-                            new QueuedBehavior(
-                                Cooldown.Instance(500, RingAttack.Instance(12, 20, projectileIndex: 2)),
-                                Cooldown.Instance(500, RingAttack.Instance(6, 20, 60, projectileIndex: 0))
-                                ),
-                            Cooldown.Instance(1500, RingAttack.Instance(20, 20, projectileIndex: 3)),
-                            new QueuedBehavior(
-                                Cooldown.Instance(10000),
-                                Die.Instance
-                                )
-                            )
-                        )
-                    )
-            },
-            new ConditionalBehavior[]
-                {
-                    new ChatEvent(
-                        IfEqual.Instance(-1, 1, new SetKey(-1, 2))
-                        ).SetChats(
-                        "Doom Rules",
-                        "Doom Rules!",
-                        "Volmore Rules",
-                        "Volmore Rules.",
-                        "Volmore Rules!",
-                        "XVolmoreX Rules!",
-                        "XVolmoreX Rules",
-                        "XVolmoreX Rules.",
-                        "Doom Rules."
-                        )
-                },
-            null);
-
-        // Elder Tomb Attacker
-        public static readonly Definition M_Elder_Tomb_Attacker = new Definition(
-            new Behavior[] {
-                new RunBehaviors(
-                    HpGreaterEqual.Instance(9000, 
-                        new RunBehaviors(
-                            Circling.Instance(10, 100, 5, T("Tomb Boss Anchor"))
-                            )),
-                    HpLesserPercent.Instance(0.99f,
-                        new RunBehaviors(
-                            Cooldown.Instance(700, MultiAttack.Instance(25, 10*(float) Math.PI/180, 2, 0, 2)),
-                            
-                            Cooldown.Instance(3000, MultiAttack.Instance(25, 45*(float) Math.PI/180, 10, 0, 1)),
-                            
-                            Cooldown.Instance(3100, ThrowAttack.Instance(4, 8, 120)), 
-                            Cooldown.Instance(2000, ThrowAttack.Instance(3, 8, 70)), 
-                            Cooldown.Instance(2500, ThrowAttack.Instance(10, 12, 40)) 
-                            )),
-                    HpLesserPercent.Instance(0.1f, 
-                        new RunBehaviors(
-                            Flashing.Instance(500, 0xffff3333), 
-                            MaintainDist.Instance(6, 5, 15, null),
-                            
-                            True.Instance(Once.Instance(SpawnMinionImmediate.Instance( T("Elder Nile Artifact 1"), 1, 1, 4))),
-                            
-                            True.Instance(Once.Instance(SpawnMinionImmediate.Instance( T("Elder Nile Artifact 2"), 1, 1, 4))),
-                            
-                            True.Instance(Once.Instance(SpawnMinionImmediate.Instance( T("Elder Nile Artifact 3"), 1, 1, 4))),
-                            
-                            Cooldown.Instance(1000, MultiAttack.Instance(25, 10*(float) Math.PI/180, 2, 0, 2)),
-                            Cooldown.Instance(4000, RingAttack.Instance(5, 0, 5, projectileIndex: 0)),
-                            
-                            Cooldown.Instance(500, AngleAttack.Instance(225)),
-                            
-                            Cooldown.Instance(500, AngleAttack.Instance(36)),
-                            
-                            Cooldown.Instance(500, AngleAttack.Instance(0)),
-                            
-                            Cooldown.Instance(500, AngleAttack.Instance(135)),
-                            
-                            Cooldown.Instance(500, AngleAttack.Instance(90)),
-                            
-                            Cooldown.Instance(1000, MultiAttack.Instance(25, 10*(float) Math.PI/180, 2, 0, 5)),
-                            
-                            Cooldown.Instance(3000, MultiAttack.Instance(25, 45*(float) Math.PI/180, 10, 0, 1)),
-                            
-                            Once.Instance(new SimpleTaunt("Argh! You shall pay for your crimes!")) 
-                            )
-                        ),
-                    HpLesserPercent.Instance(0.5f, 
-                        Once.Instance( 
-                            new RunBehaviors(
-                                Circling.Instance(5, 10, 5, T("Tomb Boss Anchor")),
-                                True.Instance(
-                                    Once.Instance(
-                                        new SimpleTaunt("My artifacts shall destroy you from your soul to your flesh!"))),
-                                
-                                Once.Instance(
-                                    new RunBehaviors(
-                                        SpawnMinionImmediate.Instance( T("Elder Nile Artifact 1"), 3, 3, 4), 
-                                        SpawnMinionImmediate.Instance( T("Elder Nile Artifact 2"), 3, 3, 4), 
-                                        SpawnMinionImmediate.Instance( T("Elder Nile Artifact 3"), 3, 3, 4) 
-                                        ))
-                                )
-                            )
-                        )
-                    )
-            },
-            null,
-            new LootBehavior(LootDef.Empty, 
-                    Tuple.Create(100, new LootDef(0, 2, 0, 2,
-                        Tuple.Create(0.025, (ILoot)new ItemLoot("Potion of Max Life")),
-                          Tuple.Create(0.01, (ILoot)new ItemLoot("Raw Hope")),
-                            Tuple.Create(0.01, (ILoot)new ItemLoot("Large Egyptian Cloth")),
-                            Tuple.Create(0.01, (ILoot)new ItemLoot("Small Egyptian Cloth"))
-                        ))
-                    ));
-
-        // Elder Tomb Attacker Statue
-        public static readonly Definition M_Elder_Tomb_Attacker_Statue = new Definition(
-            new Behavior[] {
-                SetConditionEffect.Instance(ConditionEffectIndex.Invulnerable),
-                If.Instance(
-                    IsEntityNotPresent.Instance(50000, T("Elder Active Sarcophagus")),
-                    IsEntityNotPresent.Instance(50000, T("Elder Inactive Sarcophagus")),
-                    new Transmute( T("Elder Tomb Attacker"))
-                    )
-            },
-            null,
-            null);
-
-        // Elder Tomb Defender
-        public static readonly Definition M_Elder_Tomb_Defender = new Definition(
-            new Behavior[] {
-                Once.Instance(new SimpleTaunt("THIS WILL NOW BE YOUR TOMB!")),
-                new RunBehaviors(
-                    new State("idle",
-                        Circling.Instance(5, 100, 5, T("Tomb Boss Anchor")),
-                        SetConditionEffect.Instance(ConditionEffectIndex.Armored),
-                        HpLesserPercent.Instance(0.99f, SetState.Instance("Quieting"))
-                        ),
-                    new State("Quieting",
-                        Circling.Instance(5, 100, 5, T("Tomb Boss Anchor")),
-                        Once.Instance(new SimpleTaunt("Impudence! I am an immortal, I needn't take you seriously.")),
-                        CooldownExact.Instance(5000, RingAttack.Instance(24, 20, 0, 3)),
-                        HpLesserPercent.Instance(0.97f, SetState.Instance("active"))
-                        ),
-                    new State("active",
-                        Circling.Instance(5, 100, 5, T("Tomb Boss Anchor")),
-                        Cooldown.Instance(1000, RingAttack.Instance(8, 20, 0, 2)),
-                        Cooldown.Instance(3000, RingAttack.Instance(4, 20, 0, 1)),
-                        Cooldown.Instance(3100, RingAttack.Instance(6, 20, 0, projectileIndex: 0)),
-                        HpLesserPercent.Instance(0.9f, SetState.Instance("active2"))
-                        ),
-                    new State("active2",
-                        Circling.Instance(5, 100, 5, T("Tomb Boss Anchor")),
-                        CooldownExact.Instance(1000, RingAttack.Instance(8, projectileIndex: 2)),
-                        CooldownExact.Instance(4750,
-                            MultiAttack.Instance(10, 10*(float) Math.PI/180, 8, projectileIndex: 1)),
-                        CooldownExact.Instance(4750,
-                            MultiAttack.Instance(25, 10*(float) Math.PI/180, 1, 0, projectileIndex: 0)),
-                        HpLesserPercent.Instance(0.66f, SetState.Instance("active3"))
-                        ),
-                    new State("active3",
-                        Circling.Instance(5, 100, 5, T("Tomb Boss Anchor")),
-                        CooldownExact.Instance(1000, RingAttack.Instance(8, projectileIndex: 2)),
-                        CooldownExact.Instance(4750,
-                            MultiAttack.Instance(10, 10*(float) Math.PI/180, 8, projectileIndex: 1)),
-                        CooldownExact.Instance(4750,
-                            MultiAttack.Instance(25, 10*(float) Math.PI/180, 1, 0, projectileIndex: 0)),
-                        HpLesserPercent.Instance(0.50f, SetState.Instance("artifacts"))
-                        ),
-                    new State("artifacts",
-                        Circling.Instance(5, 100, 5, T("Tomb Boss Anchor")),
-                        CooldownExact.Instance(1000, RingAttack.Instance(8, projectileIndex: 2)),
-                        CooldownExact.Instance(4750,
-                            MultiAttack.Instance(10, 10*(float) Math.PI/180, 8, projectileIndex: 1)),
-                        CooldownExact.Instance(4750,
-                            MultiAttack.Instance(25, 10*(float) Math.PI/180, 1, 0, projectileIndex: 0)),
-                        Once.Instance(new SimpleTaunt("My artifacts shall prove my wall of defense is impenetrable!")),
-                        Once.Instance(SpawnMinionImmediate.Instance( T("Elder Pyramid Artifact 1"), 1, 1, 3)),
-                        Once.Instance(SpawnMinionImmediate.Instance( T("Elder Pyramid Artifact 2"), 1, 1, 3)),
-                        Once.Instance(SpawnMinionImmediate.Instance( T("Elder Pyramid Artifact 3"), 1, 1, 3)),
-                        Reproduce.Instance( T("Elder Pyramid Artifact 3"), 4, 1500, 4),
-                        Reproduce.Instance( T("Elder Pyramid Artifact 2"), 4, 1500, 4),
-                        Reproduce.Instance( T("Elder Pyramid Artifact 1"), 4, 1500, 4),
-                        HpLesserPercent.Instance(0.33f, SetState.Instance("active4"))
-                        ),
-                    new State("active4",
-                        Circling.Instance(5, 100, 5, T("Tomb Boss Anchor")),
-                        CooldownExact.Instance(1000, RingAttack.Instance(8, projectileIndex: 2)),
-                        CooldownExact.Instance(4750,
-                            MultiAttack.Instance(10, 10*(float) Math.PI/180, 8, projectileIndex: 1)),
-                        CooldownExact.Instance(5000,
-                            MultiAttack.Instance(25, 10*(float) Math.PI/180, 3, 0, projectileIndex: 0)),
-                        HpLesserPercent.Instance(0.1f, SetState.Instance("rage"))
-                        ),
-                    new State("rage",
-                        Once.Instance(new SimpleTaunt("The end of your path is here!")),
-                        Flashing.Instance(10000, 0xFFFF0000),
-                        Chasing.Instance(5, 5, 0, null),
-                        CooldownExact.Instance(250,
-                            MultiAttack.Instance(10, 10*(float) Math.PI/180, 4, projectileIndex: 4)),
-                        CooldownExact.Instance(4750,
-                            MultiAttack.Instance(10, 15*(float) Math.PI/180, 8, projectileIndex: 1)),
-                        CooldownExact.Instance(4750,
-                            MultiAttack.Instance(25, 10*(float) Math.PI/180, 1, 0, projectileIndex: 0)),
-                        CooldownExact.Instance(500, SimpleAttack.Instance(10))
-                        )
-                    )
-            },
-            null,
-            new LootBehavior(LootDef.Empty,
-                    Tuple.Create(100, new LootDef(0, 5, 0, 8,
-                        Tuple.Create(0.05, (ILoot)new ItemLoot("Crusader's Lost Relic")),
-                           Tuple.Create(0.025, (ILoot)new ItemLoot("Potion of Max Life")),
-                        Tuple.Create(0.01, (ILoot)new ItemLoot("Angel's Hope")),
-                            Tuple.Create(0.015, (ILoot)new ItemLoot("Pyramid Artifact Generator")),
-                            Tuple.Create(0.5, (ILoot)new ItemLoot("Large Egyptian Cloth")),
-                            Tuple.Create(0.5, (ILoot)new ItemLoot("Small Egyptian Cloth"))
-                        ))));
-
-        // Elder Tomb Defender Statue
-        public static readonly Definition M_Elder_Tomb_Defender_Statue = new Definition(
-            new Behavior[] {
-                SetConditionEffect.Instance(ConditionEffectIndex.Invulnerable),
-                If.Instance(
-                    IsEntityNotPresent.Instance(50000, T("Elder Active Sarcophagus")),
-                    IsEntityNotPresent.Instance(50000, T("Elder Inactive Sarcophagus")),
-                    new Transmute( T("Elder Tomb Defender"))
-                    )
-            },
-            null,
-            null);
-
-        // Elder Tomb Support
-        public static readonly Definition M_Elder_Tomb_Support = new Definition(
-            new Behavior[] {
-                new RunBehaviors(
-                    HpGreaterEqual.Instance(5000,
-                        new RunBehaviors(
-                            Circling.Instance(10, 100, 5, T("Tomb Boss Anchor")),
-                            Cooldown.Instance(1000, Heal.Instance(6f, 100, T("Elder Tomb Defender"))),
-                            Cooldown.Instance(1000, Heal.Instance(6f, 100, T("Elder Tomb Attacker")))
-                            )
-                        ),
-                    HpLesserPercent.Instance(0.99f,
-                        new RunBehaviors(
-                            Cooldown.Instance(2000, MultiAttack.Instance(10, 10*(float) Math.PI/180, 1, 0, 5)),
-                            Cooldown.Instance(5000, MultiAttack.Instance(10, 10*(float) Math.PI/180, 1, 0, 6)),
-                            Cooldown.Instance(3000, MultiAttack.Instance(10, 45*(float) Math.PI/180, 10, 0, 1)),
-                            Cooldown.Instance(3500, MultiAttack.Instance(10, 45*(float) Math.PI/180, 10, 0, 2)),
-                            Cooldown.Instance(3500, MultiAttack.Instance(10, 45*(float) Math.PI/180, 10, 0, 3)),
-                            Cooldown.Instance(3500, MultiAttack.Instance(10, 45*(float) Math.PI/180, 10, 0, 4)),
-                            Cooldown.Instance(5000,
-                                MultiAttack.Instance(10, 45*(float) Math.PI/180, 7, 0, projectileIndex: 0))
-                            )),
-                    HpLesserPercent.Instance(0.5f,
-                        Once.Instance(
-                            new RunBehaviors(
-                                True.Instance(
-                                    Once.Instance(
-                                        new SimpleTaunt(
-                                            "My artifacts shall make your lethargic lives end much more switfly!"))),
-                                Once.Instance(
-                                    new RunBehaviors(
-                                        SpawnMinionImmediate.Instance( T("Elder Sphinx Artifact 1"), 3, 3, 4),
-                                        SpawnMinionImmediate.Instance( T("Elder Sphinx Artifact 2"), 3, 3, 4),
-                                        SpawnMinionImmediate.Instance( T("Elder Sphinx Artifact 3"), 3, 3, 4)
-                                        )
-                                    )
-                                )
-                            )
-                        ),
-                    HpLesserPercent.Instance(0.0625f,
-                        new RunBehaviors(
-                            Flashing.Instance(500, 0xffff3333),
-                            Chasing.Instance(8, 10, 0, null),
-                            Cooldown.Instance(3000, MultiAttack.Instance(25, 45*(float) Math.PI/180, 10, 0, 1)),
-                            Cooldown.Instance(3500, MultiAttack.Instance(25, 45*(float) Math.PI/180, 10, 0, 2)),
-                            Cooldown.Instance(3500, MultiAttack.Instance(25, 45*(float) Math.PI/180, 10, 0, 3)),
-                            Cooldown.Instance(500, MultiAttack.Instance(25, 10*(float) Math.PI/180, 5, 0, 8)),
-                            Cooldown.Instance(700, MultiAttack.Instance(25, 10*(float) Math.PI/180, 1, 0, 5)),
-                            Cooldown.Instance(4000, MultiAttack.Instance(25, 10*(float) Math.PI/180, 2, 0, 6)),
-                            Once.Instance(new SimpleTaunt("This cannot be! You shall not succeed!"))
-                            ))
-                    )
-            },
-            null,
-            new LootBehavior(LootDef.Empty,
-                    Tuple.Create(100, new LootDef(0, 2, 0, 2,
-                        Tuple.Create(0.025, (ILoot) new ItemLoot("Potion of Max Life")),
-                                                Tuple.Create(0.01, (ILoot)new ItemLoot("Wings of Natural Bloodlust")),
-                            Tuple.Create(0.5, (ILoot)new ItemLoot("Large Egyptian Cloth")),
-                            Tuple.Create(0.5, (ILoot)new ItemLoot("Small Egyptian Cloth"))
-                        ))));
-
-        // Elder Tomb Support Statue
-        public static readonly Definition M_Elder_Tomb_Support_Statue = new Definition(
-            new Behavior[] {
-                SetConditionEffect.Instance(ConditionEffectIndex.Invulnerable),
-                If.Instance(
-                    IsEntityNotPresent.Instance(50000, T("Elder Active Sarcophagus")),
-                    IsEntityNotPresent.Instance(50000, T("Elder Inactive Sarcophagus")),
-                    new Transmute( T("Elder Tomb Support"))
-                    )
-            },
-            null,
-            null);
-
-        // Elder Totem Spirit
-        public static readonly Definition M_Elder_Totem_Spirit = new Definition(
-            new Behavior[] {
-                new RunBehaviors(
-                        Cooldown.Instance(1000, MultiAttack.Instance(25, 10 * (float)Math.PI / 180, 4, 0, projectileIndex: 0)),
-                        SimpleWandering.Instance(1, 1)
-                    ),
-                Cooldown.Instance(1000,
-                        Rand.Instance(
-                            new RandomTaunt(0.001, "Die"),
-                            new RandomTaunt(0.001, "Die")
-                        )
-                    )
-            },
-            null,
-            null);
 
         // Elder Tree
         public static readonly Definition M_Elder_Tree = new Definition(
@@ -5424,52 +1913,8 @@ namespace WorldServer.logic.doomed
                         )
                     ));
 
-        // Elder Vampire Bat
-        public static readonly Definition M_Elder_Vampire_Bat = new Definition(
-            new Behavior[] {
-                new RunBehaviors(
-                                    If.Instance(IsEntityPresent.Instance(20, null),
-                                                Chasing.Instance(8, 20, 2, null)
-                                               ),
-                                    IfNot.Instance(Chasing.Instance(8, 20, 2, null),
-                                    SimpleWandering.Instance(2, 1)
-                                  ),
-                                    Cooldown.Instance(900, SimpleAttack.Instance(1, projectileIndex: 0))
-                                  )
-            },
-            null,
-            null);
-
-        // Elder Vampire Bat Swarmer 1
-        public static readonly Definition M_Elder_Vampire_Bat_Swarmer_1 = new Definition(
-            new Behavior[] {
-                new RunBehaviors(
-                                    Chasing.Instance(8, 20, 4, T("Elder Lord Ruthven")),
-                                    If.Instance(IsEntityPresent.Instance(5, T("Elder Lord Ruthven")),
-                                               SimpleWandering.Instance(2, 1)
-                                              ),
-                                    Cooldown.Instance(900, SimpleAttack.Instance(1, projectileIndex: 0))
-                                  ),
-                If.Instance(IsEntityNotPresent.Instance(200, T("Elder Lord Ruthven")),
-                                             new QueuedBehavior(
-                                                CooldownExact.Instance(2000),
-                                              Die.Instance
-                                             ))
-            },
-            null,
-            null);
-
         // Elder Yellow Python
-        public static readonly Definition M_Elder_Yellow_Python = new Definition(
-            new Behavior[] {
-                IfNot.Instance(
-                    Chasing.Instance(10, 10, 1, null),
-                    SimpleWandering.Instance(8)
-                    ),
-                Cooldown.Instance(1000, SimpleAttack.Instance(10, projectileIndex: 0)
-                    )
-            },
-            null,
+        public static readonly Definition M_Elder_Yellow_Python = new Definition(null, null,
             new LootBehavior(
                     new LootDef(0, 1, 0, 8,
                         Tuple.Create(0.1, (ILoot) new ItemLoot("Snake Oil")),
@@ -5690,7 +2135,7 @@ namespace WorldServer.logic.doomed
             null,
             new LootBehavior(
                     new LootDef(0, 2, 0, 8,
-                        Tuple.Create(0.05, (ILoot) new TierLoot(4, ItemType.Armor)),
+                        Tuple.Create(0.025, (ILoot) new TierLoot(4, ItemType.Armor)),
                         Tuple.Create(0.03, (ILoot) MpPotionLoot.Instance)
                         )
                     ));
@@ -6381,23 +2826,6 @@ namespace WorldServer.logic.doomed
             null,
             null);
 
-        // Knight of Doom
-        public static readonly Definition M_Knight_of_Doom = new Definition(
-            new Behavior[] {
-                new RunBehaviors(
-                    Chasing.Instance(15, 10, 2, null),
-                    new QueuedBehavior(
-                        Cooldown.Instance(250, SimpleAttack.Instance(5)),
-                        Cooldown.Instance(250, PredictiveAttack.Instance(5, 0.2f))
-                    )
-                )
-            },
-            null,
-            new LootBehavior(LootDef.Empty,
-                        Tuple.Create(100, new LootDef(0, 1, 0, 8,
-                            Tuple.Create(0.005, (ILoot)new ItemLoot("Sword of Dark Enchantment"))
-                ))));
-
         // Large Ghost
         public static readonly Definition M_Large_Ghost = new Definition(
             new Behavior[] {
@@ -6640,57 +3068,6 @@ namespace WorldServer.logic.doomed
                                 ))
                             ));
 
-        // Mask Hunter
-        public static readonly Definition M_Mask_Hunter = new Definition(
-            new Behavior[] {
-                new RunBehaviors(
-                        Cooldown.Instance(1000, MultiAttack.Instance(25, 10 * (float)Math.PI / 180, 4, 0, projectileIndex: 0)),
-                        SimpleWandering.Instance(2, 2)
-                    ),
-                Cooldown.Instance(1000,
-                        Rand.Instance(
-                            new RandomTaunt(0.001, "Die"),
-                            new RandomTaunt(0.001, "Die")
-                        )
-                    )
-            },
-            null,
-            null);
-
-        // Mask Shaman
-        public static readonly Definition M_Mask_Shaman = new Definition(
-            new Behavior[] {
-                new RunBehaviors(
-                        Cooldown.Instance(1000, MultiAttack.Instance(25, 10 * (float)Math.PI / 180, 4, 0, projectileIndex: 0)),
-                        SimpleWandering.Instance(2, 2)
-                    ),
-                Cooldown.Instance(1000,
-                        Rand.Instance(
-                            new RandomTaunt(0.001, "Die"),
-                            new RandomTaunt(0.001, "Die")
-                        )
-                    )
-            },
-            null,
-            null);
-
-        // Mask Warrior
-        public static readonly Definition M_Mask_Warrior = new Definition(
-            new Behavior[] {
-                new RunBehaviors(
-                        Cooldown.Instance(1000, MultiAttack.Instance(25, 10 * (float)Math.PI / 180, 4, 0, projectileIndex: 0)),
-                        SimpleWandering.Instance(2, 2)
-                    ),
-                Cooldown.Instance(1000,
-                        Rand.Instance(
-                            new RandomTaunt(0.001, "Die"),
-                            new RandomTaunt(0.001, "Die")
-                        )
-                    )
-            },
-            null,
-            null);
-
         // Medium Ghost
         public static readonly Definition M_Medium_Ghost = new Definition(
             new Behavior[] {
@@ -6852,13 +3229,12 @@ namespace WorldServer.logic.doomed
                 new RunBehaviors(
                     Cooldown.Instance(1000, SimpleAttack.Instance(10)),
                     Once.Instance(GolemSatelliteSpawn.Instance)
-                    ),
-                Reproduce.Instance( T("Metal Golem"), 3)
+                    )
             },
             null,
             new LootBehavior(
                     new LootDef(0, 2, 0, 8,
-                        Tuple.Create(0.03, (ILoot) new TierLoot(5, ItemType.Weapon)),
+                        Tuple.Create(0.015, (ILoot) new TierLoot(5, ItemType.Weapon)),
                         Tuple.Create(0.03, (ILoot) HpPotionLoot.Instance)
                         )
                     ));
@@ -7090,281 +3466,6 @@ namespace WorldServer.logic.doomed
                                 Tuple.Create(0.20, (ILoot) new ItemLoot("Large Chocolate Cake"))
                                 ))));
 
-        // Oryx the Mad God 4
-        public static readonly Definition M_Oryx_the_Mad_God_4 = new Definition(
-            new Behavior[] {
-                new RunBehaviors(
-                    If.Instance(IsEntityPresent.Instance(10, null),
-                        Once.Instance(new SetKey(-1, 1))),
-                    Once.Instance(new SimpleTaunt("Fools! I still have {HP} hitpoints!")),
-                    IfEqual.Instance(-1, 1,
-                        new RunBehaviors(
-                            Once.Instance(SpawnMinionImmediate.Instance( T("Minion of Oryx"), 4, 4, 6)),
-                            Cooldown.Instance(1000,
-                                If.Instance(EntityLesserThan.Instance(20, 4, T("Minion of Oryx")),
-                                    SpawnMinionImmediate.Instance( T("Minion of Oryx"), 4, 1, 1))),
-                            Cooldown.Instance(800, MultiAttack.Instance(10, 15 * (float)Math.PI / 180, 4, 0, 4)),
-                            new QueuedBehavior(
-                                Cooldown.Instance(20000),
-                                OrderAllEntity.Instance(20, T("Minion of Oryx"), Despawn.Instance),
-                                new SetKey(-1, 3)
-                                )
-                            )
-                        ),
-                    IfEqual.Instance(-1, 2,
-                        new RunBehaviors(
-                            SimpleWandering.Instance(2, 1f),
-                            Flashing.Instance(500, 0xff00ff00),
-                            SetConditionEffect.Instance(ConditionEffectIndex.Invulnerable),
-                            new QueuedBehavior(
-                                CooldownExact.Instance(5000),
-                                Rand.Instance(
-                                    new SetKey(-1, 3),
-                                    new SetKey(-1, 4),
-                                    new SetKey(-1, 5),
-                                    new SetKey(-1, 6),
-                                    new SetKey(-1, 7),
-                                    new SetKey(-1, 8),
-                                    new SetKey(-1, 9),
-                                    new SetKey(-1, 10))
-                                )
-                            )
-                        ),
-                    IfEqual.Instance(-1, 3,
-                        new RunBehaviors(
-                            Once.Instance(new SimpleTaunt("BE SILENT!!!")),
-                            Timed.Instance(2500, Flashing.Instance(200, 0xf389E13)),
-                            new QueuedBehavior(
-                                new RunBehaviors(
-                                    TossEnemy.Instance(24 * (float)Math.PI / 180, 9, T("Ring Element")),
-                                    TossEnemy.Instance(48 * (float)Math.PI / 180, 9, T("Ring Element")),
-                                    TossEnemy.Instance(72 * (float)Math.PI / 180, 9, T("Ring Element")),
-                                    TossEnemy.Instance(96 * (float)Math.PI / 180, 9, T("Ring Element")),
-                                    TossEnemy.Instance(120 * (float)Math.PI / 180, 9, T("Ring Element")),
-                                    TossEnemy.Instance(144 * (float)Math.PI / 180, 9, T("Ring Element")),
-                                    TossEnemy.Instance(168 * (float)Math.PI / 180, 9, T("Ring Element")),
-                                    TossEnemy.Instance(192 * (float)Math.PI / 180, 9, T("Ring Element")),
-                                    TossEnemy.Instance(216 * (float)Math.PI / 180, 9, T("Ring Element")),
-                                    TossEnemy.Instance(240 * (float)Math.PI / 180, 9, T("Ring Element")),
-                                    TossEnemy.Instance(264 * (float)Math.PI / 180, 9, T("Ring Element")),
-                                    TossEnemy.Instance(288 * (float)Math.PI / 180, 9, T("Ring Element")),
-                                    TossEnemy.Instance(312 * (float)Math.PI / 180, 9, T("Ring Element")),
-                                    TossEnemy.Instance(336 * (float)Math.PI / 180, 9, T("Ring Element")),
-                                    TossEnemy.Instance(360 * (float)Math.PI / 180, 9, T("Ring Element"))),
-                                                            If.Instance(CheckConditionEffects.Instance(new ConditionEffects[] { ConditionEffects.Stunned }),
-                                    CooldownExact.Instance(3000, SpawnMinionImmediate.Instance( T("Knight of Doom"), 5, 1, 1))
-                        ),
-                        If.Instance(CheckConditionEffects.Instance(new ConditionEffects[] { ConditionEffects.Stunned }),
-                                    CooldownExact.Instance(3000, SpawnMinionImmediate.Instance( T("Knight of Doom"), 5, 1, 1))
-                        ),
-                                Cooldown.Instance(50000)
-                                ),
-                            Cooldown.Instance(900, RingAttack.Instance(15, 20, 0, 6)),
-                            Cooldown.Instance(3000, ThrowAttack.Instance(4, 5, 240)),
-                            Cooldown.Instance(3000, ThrowAttack.Instance(4, 5, 240, 160)),
-                            Cooldown.Instance(3000, ThrowAttack.Instance(4, 5, 240, 180)),
-                            new QueuedBehavior(
-                                Cooldown.Instance(30000),
-                                OrderAllEntity.Instance(20, T("Ring Element"), Despawn.Instance),
-                                new SetKey(-1, 3)))
-                        )
-                    ),
-                IfEqual.Instance(-1, 4,
-                    new RunBehaviors(
-                        Once.Instance(new SimpleTaunt("My Artifacts will protect me!")),
-                        Timed.Instance(2500, Flashing.Instance(200, 0xf389E13)),
-                        Cooldown.Instance(1500, RingAttack.Instance(3, 10, 0, 9)),
-                        Cooldown.Instance(2000, RingAttack.Instance(10, 10, 0, 8)),
-                        Cooldown.Instance(500, RingAttack.Instance(10, 10, 0, 7)),
-                                                If.Instance(CheckConditionEffects.Instance(new ConditionEffects[] { ConditionEffects.Stunned }),
-                                    CooldownExact.Instance(3000, SpawnMinionImmediate.Instance( T("Knight of Doom"), 5, 1, 1))
-                        ),
-                        If.Instance(CheckConditionEffects.Instance(new ConditionEffects[] { ConditionEffects.Stunned }),
-                                    CooldownExact.Instance(3000, SpawnMinionImmediate.Instance( T("Knight of Doom"), 5, 1, 1))
-                        ),
-            
-                        Once.Instance(
-                            new RunBehaviors(
-                                TossEnemy.Instance(0 * (float)Math.PI / 180, 2, T("Guardian Element 1")),
-                                TossEnemy.Instance(90 * (float)Math.PI / 180, 2, T("Guardian Element 2")),
-                                TossEnemy.Instance(180 * (float)Math.PI / 180, 2, T("Guardian Element 3")),
-                                TossEnemy.Instance(270 * (float)Math.PI / 180, 2, T("Guardian Element 4")),
-            
-                                TossEnemy.Instance(0 * (float)Math.PI / 180, 9, T("Outer Guardian Element")),
-                                TossEnemy.Instance(90 * (float)Math.PI / 180, 9, T("Outer Guardian Element")),
-                                TossEnemy.Instance(180 * (float)Math.PI / 180, 9, T("Outer Guardian Element")),
-                                TossEnemy.Instance(270 * (float)Math.PI / 180, 9, T("Outer Guardian Element"))
-                                )),
-                        new QueuedBehavior(Cooldown.Instance(55000, new SetKey(-1, 4)))
-                        )),
-                IfEqual.Instance(-1, 4,
-                    new RunBehaviors(
-                        Once.Instance(new SimpleTaunt("I am the master of this existence!")),
-                        Timed.Instance(2500, Flashing.Instance(200, 0xf389E13)),
-                        Timed.Instance(7000, Cooldown.Instance(2000, RingAttack.Instance(10, 20, 0, 16))),
-                        Cooldown.Instance(900, RingAttack.Instance(15, 20, 0, 6)),
-                        Once.Instance(TossEnemy.Instance(360 * (float)Math.PI / 180, 8, T("White Moon"))),
-                        Once.Instance(TossEnemy.Instance(45 * (float)Math.PI / 180, 8, T("White Moon"))),
-                        Once.Instance(TossEnemy.Instance(90 * (float)Math.PI / 180, 8, T("White Moon"))),
-                        Once.Instance(TossEnemy.Instance(135 * (float)Math.PI / 180, 8, T("White Moon"))),
-                        Once.Instance(TossEnemy.Instance(180 * (float)Math.PI / 180, 8, T("White Moon"))),
-                        Once.Instance(TossEnemy.Instance(225 * (float)Math.PI / 180, 8, T("White Moon"))),
-                        Once.Instance(TossEnemy.Instance(315 * (float)Math.PI / 180, 8, T("White Moon"))),
-                                                If.Instance(CheckConditionEffects.Instance(new ConditionEffects[] { ConditionEffects.Stunned }),
-                                    CooldownExact.Instance(3000, SpawnMinionImmediate.Instance( T("Knight of Doom"), 5, 1, 1))
-                        ),
-                        If.Instance(CheckConditionEffects.Instance(new ConditionEffects[] { ConditionEffects.Stunned }),
-                                    CooldownExact.Instance(3000, SpawnMinionImmediate.Instance( T("Knight of Doom"), 5, 1, 1))
-                        ),
-                        Once.Instance(TossEnemy.Instance(360 * (float)Math.PI / 180, 8, T("White Moon")))
-            
-            
-            
-            
-            
-            
-            
-            
-            
-            
-            
-            
-            
-            
-            
-            
-            
-            
-            
-            
-                        ))
-            },
-            new ConditionalBehavior[] {
-                    new DeathPortal( T("Doomed Cellar Portal"), 100, 100),
-                    new ChatEvent(new SimpleTaunt("NEVER"))
-                    .SetChats(new string[]{ "Die", "die", "die allready", "die already", "Die allready!", "Die!", "die!", "die already!" })
-                },
-            new LootBehavior(LootDef.Empty,
-                            Tuple.Create(100, new LootDef(5, 6, 5, 22,
-                           Tuple.Create(0.025, (ILoot)new ItemLoot("Doom Bow")),
-                            Tuple.Create(0.029, (ILoot)new TierLoot(8, ItemType.Ability)),
-                            Tuple.Create(0.029, (ILoot)new TierLoot(15, ItemType.Armor)),
-                            Tuple.Create(0.029, (ILoot)new TierLoot(14, ItemType.Weapon)),
-                            Tuple.Create(0.1, (ILoot)new ItemLoot("Tornado Generator")),
-                            Tuple.Create(0.1, (ILoot)new ItemLoot("Rain Bow")),
-                            Tuple.Create(0.05, (ILoot)new ItemLoot("Gyarados Generator")),
-                            Tuple.Create(0.05, (ILoot)new ItemLoot("Doom Dirk")),
-                            Tuple.Create(0.1, (ILoot)new ItemLoot("Platinum Wand")),
-                            Tuple.Create(0.2, (ILoot)new ItemLoot("Large Black Striped Cloth")),
-                            Tuple.Create(0.2, (ILoot)new ItemLoot("Small Black Striped Cloth")),
-                            Tuple.Create(0.005, (ILoot)new ItemLoot("Doom Poison")),
-                            Tuple.Create(0.1, (ILoot)new ItemLoot("Shark Generator")),
-                            Tuple.Create(0.5, (ILoot)new ItemLoot("Potion of Oryx")),
-                            Tuple.Create(0.1, (ILoot)new ItemLoot("XP Booster")),
-                            Tuple.Create(0.15, (ILoot)new ItemLoot("Strike Amulet")),
-                            Tuple.Create(0.4, (ILoot)new ItemLoot("Transformation Potion")),
-                            Tuple.Create(0.05, (ILoot)new ItemLoot("Flying Doom Daggers")),
-                            Tuple.Create(0.4, (ILoot)new ItemLoot("Large Oryx Cloth")),
-                            Tuple.Create(0.4, (ILoot)new ItemLoot("Small Oryx Cloth"))
-                                ))));
-
-        // Oryx the Mad God 5
-        public static readonly Definition M_Oryx_the_Mad_God_5 = new Definition(
-            new Behavior[] {
-                new RunBehaviors(
-                    new State("idle",
-                        SetConditionEffect.Instance(ConditionEffectIndex.Invulnerable),
-                        IfNot.Instance(
-                            IsEntityPresent.Instance(20000, T("Tree of Doom")),
-                            SetState.Instance("flash")
-                        )
-                    ),
-                    new State("flash",
-                        SetConditionEffect.Instance(ConditionEffectIndex.Invulnerable),
-                        Once.Instance(new RunBehaviors(new SimpleTaunt("How DARE you follow me here, this will be your DOOM."))),
-                        Timed.Instance(24000, False.Instance(Flashing.Instance(250, 0xffff0000))),
-                        CooldownExact.Instance(5000, Once.Instance(new SimpleTaunt("You have killed me too many times."))),
-                        CooldownExact.Instance(10000, Once.Instance(new SimpleTaunt("This is MY realm."))),
-                        CooldownExact.Instance(15000, Once.Instance(new SimpleTaunt("Now, I will rip your soul from my realm."))),
-                        CooldownExact.Instance(20000, Once.Instance(new SimpleTaunt("This day will be MINE!"))),
-                        CooldownExact.Instance(22000, Once.Instance(new SimpleTaunt("Prepare to meet your DOOM!"))),
-                        CooldownExact.Instance(24000, UnsetConditionEffect.Instance(ConditionEffectIndex.Invulnerable)),
-                        CooldownExact.Instance(24000, SetState.Instance("battle")),
-                        new QueuedBehavior(
-                            PlaySound.Instance(1),
-                            CooldownExact.Instance(5000, PlaySound.Instance()),
-                            CooldownExact.Instance(5000, PlaySound.Instance()),
-                            CooldownExact.Instance(5000, PlaySound.Instance()),
-                            CooldownExact.Instance(5000, PlaySound.Instance()),
-                            CooldownExact.Instance(2000, PlaySound.Instance()),
-                            CooldownExact.Instance(2000, PlaySound.Instance(2))
-                        )
-                    ),
-                    new State("battle",
-                        Chasing.Instance(1, 10, 5, null),
-                        Cooldown.Instance(1500, PredictiveMultiAttack.Instance(25, 10 * (float)Math.PI / 180, 3, 1, projectileIndex: 1)),
-                        Cooldown.Instance(1500, PredictiveMultiAttack.Instance(25, 10 * (float)Math.PI / 180, 3, 1, projectileIndex: 2)),
-                        Cooldown.Instance(1500, PredictiveMultiAttack.Instance(25, 10 * (float)Math.PI / 180, 2, 1, projectileIndex: 3)),
-                        Cooldown.Instance(1500, PredictiveMultiAttack.Instance(25, 10 * (float)Math.PI / 180, 3, 1, projectileIndex: 4)),
-                        Cooldown.Instance(1500, PredictiveMultiAttack.Instance(25, 10 * (float)Math.PI / 180, 3, 1, projectileIndex: 9)),
-                        Cooldown.Instance(1500, PredictiveMultiAttack.Instance(25, 10 * (float)Math.PI / 180, 2, 1, projectileIndex: 5)),
-                        Cooldown.Instance(1500, PredictiveMultiAttack.Instance(25, 10 * (float)Math.PI / 180, 3, 1, projectileIndex: 6)),
-                        Cooldown.Instance(5000, RingAttack.Instance(16, projectileIndex: 9)),
-                        If.Instance(CheckConditionEffects.Instance(new ConditionEffects[] { ConditionEffects.Stunned }),
-                                    CooldownExact.Instance(1000, SpawnMinionImmediate.Instance( T("Knight of Doom"), 5, 1, 1))
-                        ),
-                        HpLesserPercent.Instance(0.1f, SetState.Instance("neardeath"))
-                    ),
-                    new State("neardeath",
-                        Once.Instance(new SimpleTaunt("I will destroy you!")),
-                                Chasing.Instance(3, 25, 2, null),
-                        Cooldown.Instance(800, MultiAttack.Instance(25, 50 * (float)Math.PI / 180, 3, 0, projectileIndex: 1)),
-                        Cooldown.Instance(800, MultiAttack.Instance(25, 50 * (float)Math.PI / 180, 3, 0, projectileIndex: 2)),
-                        Cooldown.Instance(800, MultiAttack.Instance(25, 50 * (float)Math.PI / 180, 2, 0, projectileIndex: 3)),
-                        Cooldown.Instance(800, MultiAttack.Instance(25, 50 * (float)Math.PI / 180, 3, 0, projectileIndex: 4)),
-                        Cooldown.Instance(800, MultiAttack.Instance(25, 50 * (float)Math.PI / 180, 3, 0, projectileIndex: 9)),
-                        Cooldown.Instance(800, MultiAttack.Instance(25, 50 * (float)Math.PI / 180, 2, 0, projectileIndex: 5)),
-                        Cooldown.Instance(800, MultiAttack.Instance(25, 50 * (float)Math.PI / 180, 3, 0, projectileIndex: 6)),
-                        If.Instance(CheckConditionEffects.Instance(new ConditionEffects[] { ConditionEffects.Stunned }),
-                                    CooldownExact.Instance(1000, SpawnMinionImmediate.Instance( T("Knight of Doom"), 5, 1, 1))
-                        ),
-                        If.Instance(CheckConditionEffects.Instance(new ConditionEffects[] { ConditionEffects.Stunned }),
-                                    CooldownExact.Instance(2000, SpawnMinionImmediate.Instance( T("Knight of Doom"), 5, 1, 1))
-                        ),
-                        If.Instance(CheckConditionEffects.Instance(new ConditionEffects[] { ConditionEffects.Stunned }),
-                                    CooldownExact.Instance(3000, SpawnMinionImmediate.Instance( T("Knight of Doom"), 5, 1, 1))
-                        ),
-                        new QueuedBehavior(
-                            Cooldown.Instance(1000, RingAttack.Instance(8, projectileIndex: 9)),
-                            Cooldown.Instance(1000, RingAttack.Instance(8, offset: 90, projectileIndex: 9))
-                        )
-                    )
-                )
-            },
-            new ConditionalBehavior[] {
-                    new OnDeath(new SimpleTaunt("How can this BE!!!")),
-                    new DeathPortal( T("Elder Pirate Cave Portal"), 100, 100),
-                    new ChatEvent(new SimpleTaunt("NEVER"))
-                    .SetChats(new string[]{ "Die", "die", "die allready", "die already", "Die allready!", "Die!", "die!", "die already!" })
-                },
-            new LootBehavior(LootDef.Empty,
-                        Tuple.Create(100, new LootDef(5, 9, 6, 25,
-                            Tuple.Create(0.025, (ILoot)new ItemLoot("Doom Bow")),
-                            Tuple.Create(0.2, (ILoot)new TierLoot(8, ItemType.Ability)),
-                            Tuple.Create(0.2, (ILoot)new TierLoot(9, ItemType.Ability)),
-                            Tuple.Create(0.2, (ILoot)new TierLoot(15, ItemType.Armor)),
-                            Tuple.Create(0.2, (ILoot)new TierLoot(14, ItemType.Weapon)),
-                            Tuple.Create(0.1, (ILoot)new ItemLoot("Doom Dirk")),
-                            Tuple.Create(0.9, (ILoot)new ItemLoot("Potion of Oryx")),
-                            Tuple.Create(0.1, (ILoot)new ItemLoot("Oceanic Nova")),
-                            Tuple.Create(0.09, (ILoot)new ItemLoot("Potion of Power")),
-                            Tuple.Create(0.025, (ILoot)new ItemLoot("Great Coil Snake Generator")),
-                            Tuple.Create(0.05, (ILoot)new ItemLoot("Lil' Oryx 3 Generator")),
-            
-            
-                            Tuple.Create(0.05, (ILoot)new ItemLoot("Flying Doom Daggers"))
-                ))));
-
         // Paper Golem
         public static readonly Definition M_Paper_Golem = new Definition(
             new Behavior[] {
@@ -7381,7 +3482,7 @@ namespace WorldServer.logic.doomed
             new LootBehavior(
                     new LootDef(0, 2, 0, 8,
                         Tuple.Create(0.03, (ILoot) HpPotionLoot.Instance),
-                        Tuple.Create(0.03, (ILoot) new TierLoot(5, ItemType.Weapon))
+                        Tuple.Create(0.015, (ILoot) new TierLoot(5, ItemType.Weapon))
                         )
                     ));
 
@@ -7588,16 +3689,16 @@ namespace WorldServer.logic.doomed
             null,
             new LootBehavior(LootDef.Empty,
                     Tuple.Create(100, new LootDef(0, 2, 0, 8,
-                        Tuple.Create(0.02, (ILoot) new ItemLoot("Golden Sword")),
-                        Tuple.Create(0.02, (ILoot) new ItemLoot("Ring of Greater Defense")),
-                        Tuple.Create(0.02, (ILoot) new ItemLoot("Steel Helm")),
+                        Tuple.Create(0.01, (ILoot) new ItemLoot("Golden Sword")),
+                        Tuple.Create(0.01, (ILoot) new ItemLoot("Ring of Greater Defense")),
+                        Tuple.Create(0.01, (ILoot) new ItemLoot("Steel Helm")),
                             Tuple.Create(0.01, (ILoot)new ItemLoot("Red Demon Generator")),
                             Tuple.Create(0.01, (ILoot)new ItemLoot("Large Red Diamond Cloth")),
                             Tuple.Create(0.01, (ILoot)new ItemLoot("Small Red Diamond Cloth")),
                         Tuple.Create(0.5, (ILoot) HpPotionLoot.Instance),
                         Tuple.Create(0.5, (ILoot) MpPotionLoot.Instance),
-                        Tuple.Create(0.01, (ILoot) new StatPotionLoot(StatPotion.Spd)),
-                        Tuple.Create(0.01, (ILoot) new StatPotionLoot(StatPotion.Att))
+                        Tuple.Create(0.005, (ILoot) new StatPotionLoot(StatPotion.Spd)),
+                        Tuple.Create(0.005, (ILoot) new StatPotionLoot(StatPotion.Att))
                         ))
                     ));
 
@@ -7739,23 +3840,6 @@ namespace WorldServer.logic.doomed
                     ))
             },
             null,
-            null);
-
-        // Septavius Summoner
-        public static readonly Definition M_Septavius_Summoner = new Definition(
-            new Behavior[] {
-                new QueuedBehavior(
-                    SetConditionEffect.Instance(ConditionEffectIndex.Invincible),
-                    Cooldown.Instance(2000),
-                    new SetKey(-1, 1)),
-                IfEqual.Instance(-1, 1,
-                    If.Instance(IsEntityNotPresent.Instance(100, T("Septavius the Ghost God")), Die.Instance)
-                    )
-            },
-            new ConditionalBehavior[]
-                {
-                    new DeathPortal( T("Realm Portal"), 100, -1)
-                },
             null);
 
         // Skeleton
@@ -7948,42 +4032,6 @@ namespace WorldServer.logic.doomed
                 },
             null);
 
-        // Totem Spirit
-        public static readonly Definition M_Totem_Spirit = new Definition(
-            new Behavior[] {
-                new RunBehaviors(
-                        Cooldown.Instance(1000, MultiAttack.Instance(25, 10 * (float)Math.PI / 180, 4, 0, projectileIndex: 0)),
-                        SimpleWandering.Instance(1, 1)
-                    ),
-                Cooldown.Instance(1000,
-                        Rand.Instance(
-                            new RandomTaunt(0.001, "Die"),
-                            new RandomTaunt(0.001, "Die")
-                        )
-                    )
-            },
-            null,
-            null);
-
-        // Tree of Doom
-        public static readonly Definition M_Tree_of_Doom = new Definition(
-            new Behavior[] {
-                
-            },
-            new ConditionalBehavior[] {
-                    new OnDeath(
-                        If.Instance(
-                            IsEntityPresent.Instance(20000, T("Tree of Doom")),
-                            Rand.Instance(
-                                new SimpleTaunt("We protect the lord!"),
-                                new SimpleTaunt("You will die today!"),
-                                new SimpleTaunt("Prepare to meet your DOOM!")
-                            )
-                        )
-                    )
-                },
-            null);
-
         // Turkey God
         public static readonly Definition M_Turkey_God = new Definition(
             new Behavior[] {
@@ -8037,41 +4085,6 @@ namespace WorldServer.logic.doomed
                             Tuple.Create(0.5, (ILoot)new StatPotionLoot(StatPotion.Vit)),
                             Tuple.Create(0.5, (ILoot)new StatPotionLoot(StatPotion.Spd))
                     ))));
-
-        // Vampire Bat
-        public static readonly Definition M_Vampire_Bat = new Definition(
-            new Behavior[] {
-                new RunBehaviors(
-                                    If.Instance(IsEntityPresent.Instance(20, null),
-                                                Chasing.Instance(8, 20, 2, null)
-                                               ),
-                                    IfNot.Instance(Chasing.Instance(8, 20, 2, null),
-                                    SimpleWandering.Instance(2, 1)
-                                  ),
-                                    Cooldown.Instance(900, SimpleAttack.Instance(1, projectileIndex: 0))
-                                  )
-            },
-            null,
-            null);
-
-        // Vampire Bat Swarmer 1
-        public static readonly Definition M_Vampire_Bat_Swarmer_1 = new Definition(
-            new Behavior[] {
-                new RunBehaviors(
-                                    Chasing.Instance(8, 20, 4, T("Lord Ruthven")),
-                                    If.Instance(IsEntityPresent.Instance(5, T("Lord Ruthven")),
-                                               SimpleWandering.Instance(2, 1)
-                                              ),
-                                    Cooldown.Instance(900, SimpleAttack.Instance(1, projectileIndex: 0))
-                                  ),
-                If.Instance(IsEntityNotPresent.Instance(200, T("Lord Ruthven")),
-                                             new QueuedBehavior(
-                                                CooldownExact.Instance(2000),
-                                              Die.Instance
-                                             ))
-            },
-            null,
-            null);
 
         // West Tutorial Gun
         public static readonly Definition M_West_Tutorial_Gun = new Definition(

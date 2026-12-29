@@ -12,15 +12,15 @@ namespace WorldServer.logic.behaviors
 {
     public class OpenGate : Behavior
     {
-        private int xMin;
-        private int xMax;
-        private int yMin;
-        private int yMax;
+        private readonly int xMin;
+        private readonly int xMax;
+        private readonly int yMin;
+        private readonly int yMax;
 
-        private string target;
-        private int area;
+        private readonly string target;
+        private readonly int area;
 
-        private bool usearea;
+        private readonly bool usearea;
 
         public OpenGate(int xMin, int xMax, int yMin, int yMax)
         {

@@ -563,6 +563,7 @@ namespace WorldServer.core.worlds.impl
                 ArenaForWyvern();
                 wyvern = Add("LOD Ivory Wyvern", AltarX, AltarY);
                 wyvern.SetCondition(ConditionEffectIndex.Invincible, true);
+                controller.Look("SetAlt1");     // its light becomes the Wyvern: left there, it shows over its chest on the altar
                 Later(800, () =>
                 {
                     wyvern.SetCondition(ConditionEffectIndex.Invincible, false);

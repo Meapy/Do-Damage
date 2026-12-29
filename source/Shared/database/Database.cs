@@ -96,10 +96,9 @@ namespace Shared.database
             DatabaseIndex = config.dbInfo.index;
 
             var conString = config.dbInfo.host + ":" + config.dbInfo.port + ",syncTimeout=120000";
+            Log.Info($"Connecting database to: {conString}"); // before the password goes on it
             if (!string.IsNullOrWhiteSpace(config.dbInfo.auth))
                 conString += ",password=" + config.dbInfo.auth;
-
-            Log.Info($"Connecting database to: {conString}");
 
             _multiplexer = ConnectionMultiplexer.Connect(conString);
             _server = _multiplexer.GetServer(_multiplexer.GetEndPoints(true)[0]);
@@ -224,17 +223,6 @@ namespace Shared.database
                 return false;
         }
 
-        public void AddToTreasury(int amount, ITransaction transaction = null)
-        {
-            if (transaction != null)
-            {
-                transaction.StringIncrementAsync("collectedTaxes", amount);
-                return;
-            }
-
-            _db.StringIncrement("collectedTaxes", amount, CommandFlags.FireAndForget);
-        }
-
         public void Ban(int accId, string reason = "", int liftTime = -1)
         {
             var acc = new DbAccount(_db, accId)
@@ -289,14 +277,6 @@ namespace Shared.database
         }
 
         public void CleanLegends() => DbLegend.Clean(_db);
-
-        public void CreateAndSetHashToAllGuilds()
-        {
-            var lastGuildId = (int)_db.StringGet("nextGuildId");
-
-            for (var i = 1; i <= lastGuildId; i++)
-                _db.HashSet($"guild.{i}", "guildLootBoost", 0);
-        }
 
         public DbCreateStatus CreateCharacter(DbAccount acc, ushort type, ushort skinType, out DbChar character, bool hardMode = false)
         {
@@ -380,48 +360,6 @@ namespace Shared.database
             return null;
         }
 
-        public int CreateGiftChest(DbAccount acc) => (int)_db.HashIncrement(acc.Key, "giftCount");
-
-        public DbAccount CreateGuestAccount(string uuid)
-        {
-            var newAccounts = _resources.Settings.NewAccounts;
-            var acnt = new DbAccount(_db, 0)
-            {
-                UUID = uuid,
-                Name = GuestNames[(uint)uuid.GetHashCode() % GuestNames.Length],
-                Rank = 0,
-                Admin = false,
-                NameChosen = false,
-                FirstDeath = true,
-                GuildId = 0,
-                GuildRank = 0,
-                VaultCount = newAccounts.VaultCount,
-                MaxCharSlot = newAccounts.MaxCharSlot,
-                RegTime = DateTime.Now,
-                Guest = true,
-                StoredPotions = new int[8],
-                Fame = newAccounts.Fame,
-                TotalFame = newAccounts.Fame,
-                Credits = newAccounts.Credits,
-                TotalCredits = newAccounts.Credits,
-                PassResetToken = ""
-            };
-
-            // make sure guest have all classes if they are supposed to
-            var stats = new DbClassStats(acnt);
-
-            if (newAccounts.ClassesUnlocked)
-            {
-                foreach (var @class in _resources.GameData.Classes.Keys)
-                    stats.Unlock(@class);
-                stats.FlushAsync();
-            }
-            else
-                _db.KeyDelete("classStats.0");
-
-            return acnt;
-        }
-
         public DbGuildCreateStatus CreateGuild(string guildName, out DbGuild guild)
         {
             guild = null;
@@ -484,6 +422,7 @@ namespace Shared.database
                 Killer = killer,
                 FirstBorn = firstBorn,
                 HardMode = character.HardMode,
+                World = world,
                 DeathTime = DateTime.UtcNow
             };
             fill?.Invoke(death);
@@ -494,7 +433,7 @@ namespace Shared.database
             _db.SetRemoveAsync("alive." + acc.AccountId, idBuff, CommandFlags.FireAndForget);
             _db.ListLeftPushAsync("dead." + acc.AccountId, idBuff, When.Always, CommandFlags.FireAndForget);
 
-            UpdateFame(acc, finalFame);
+            UpdateFame(acc, finalFame, source: AdminAnalytics.DeathSource);
 
             var guild = new DbGuild(acc);
 
@@ -653,8 +592,6 @@ namespace Shared.database
             acc.FlushAsync();
         }
 
-        public bool HasUUID(string uuid) => _db.HashExists("logins", uuid.ToUpperInvariant());
-
         public void IgnoreAccount(DbAccount target, DbAccount acc, bool add)
         {
             var ignoreList = target.IgnoreList.ToList();
@@ -765,11 +702,10 @@ namespace Shared.database
         public void LogAccountByIp(string ip, int accountId)
         {
             var abi = new DbIpInfo(_db, ip);
-            if (!abi.IsNull && !abi.Accounts.Contains(accountId))
-                abi.Accounts.Add(accountId);
-            else
-                abi.Accounts = new List<int>() { accountId };
-            abi.Accounts = abi.Accounts.Distinct().ToList();
+            var accounts = abi.IsNull ? null : abi.Accounts;
+            if (accounts?.Contains(accountId) == true)
+                return;
+            abi.Accounts = (accounts ?? new List<int>()).Append(accountId).Distinct().ToList();
             abi.Flush();
         }
 
@@ -935,8 +871,6 @@ namespace Shared.database
         }
 
         public DbClassStats ReadClassStats(DbAccount acc) => new DbClassStats(acc);
-
-        public DbVault ReadVault(DbAccount acc) => new DbVault(acc);
 
         public DbRegisterStatus Register(string uuid, string password, bool isGuest, out DbAccount acc)
         {
@@ -1154,6 +1088,8 @@ namespace Shared.database
         public bool ReviveCharacter(DbAccount acc, DbChar character) =>
             CharacterRevival.TryRevive(_db, acc, character, acc?.LockToken);
 
+        public int ForgetRevivedDeaths() => CharacterRevival.ForgetRevived(_db);
+
         public bool SetGuildBoard(DbGuild guild, string text)
         {
             if (guild.IsNull)
@@ -1227,30 +1163,6 @@ namespace Shared.database
             acc.FlushAsync();
 
             return true;
-        }
-
-        public void UpdateAllCurrency()
-        {
-            var lastGuildId = (int)_db.StringGet("nextGuildId");
-
-            for (var i = 1; i <= lastGuildId; i++)
-                _db.HashSet($"guild.{i}", "guildCurrency", 0);
-        }
-
-        public void UpdateAllGuildPoints()
-        {
-            var lastGuildId = (int)_db.StringGet("nextGuildId");
-
-            for (var i = 1; i <= lastGuildId; i++)
-                _db.HashSet($"guild.{i}", "guildPoints", 0);
-        }
-
-        public void UpdateAllPlayer()
-        {
-            var lastaccid = (int)_db.StringGet("nextAccId");
-
-            for (var i = 1; i <= lastaccid; i++)
-                _db.HashSet($"account.{i}", "enemyKilled", 0);
         }
 
         public Task UpdateCredit(DbAccount acc, int amount, ITransaction transaction = null, string source = "other")

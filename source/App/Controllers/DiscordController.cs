@@ -16,7 +16,7 @@ namespace App.Controllers
     /// </summary>
     [ApiController]
     [Route("discord")]
-    public class DiscordController : ControllerBase
+    public partial class DiscordController : ControllerBase
     {
         private readonly CoreService _core;
 

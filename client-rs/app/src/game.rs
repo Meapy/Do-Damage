@@ -12,7 +12,7 @@ use bsk_proto::{
     CreateGuild, GuildRemove, Reskin, UseStorage,
 };
 use bsk_session::{Event, HelloParams, Join, Session};
-use bsk_world::{Hit, MoveInput, Projectile, World};
+use bsk_world::{Hit, MoveInput, World};
 
 /// The AIR client's default camera angle (`Parameters`: 7π/4).
 pub const DEFAULT_CAMERA_ANGLE: f64 = 7.0 * std::f64::consts::PI / 4.0;
@@ -227,6 +227,9 @@ pub struct Game {
     pub keys: Vec<u32>,
     /// A gold discount the server just told us of (`GlobalNotification` kind 1), for its banner.
     pub gold_sale: Option<crate::goldsale::Notice>,
+    /// The server asks how we found the game (true), or a new world came, where an earlier
+    /// question doesn't belong (false): for the Nexus's card (`foundus.rs`).
+    pub found_us: Option<bool>,
     /// When merchants last spoke (`Merchant.update`'s balloons every 5 s), and which message.
     merchant_talk: std::collections::HashMap<i32, (i32, usize)>,
     /// When the ability (Space) can be used again (`Player.nextAltAttack_`).
@@ -571,6 +574,7 @@ impl Game {
             teleport_asked: None,
             keys: Vec::new(),
             gold_sale: None,
+            found_us: None,
             merchant_talk: Default::default(),
             next_ability: 0,
             next_note: 0,
@@ -612,7 +616,7 @@ impl Game {
         // TradeDone can be lost in the switch (both players taking the same portal)
         self.trade = None;
         self.sent_view_radius = MIN_VIEW_RADIUS;
-        self.status = format!("Entering {}…", r.name);
+        self.status = tf!("Entering {world}…", world = r.name);
     }
 
     /// Keeps the map seen of the world being left (`seen_maps`), the oldest let go past SEEN_MAPS.
@@ -750,7 +754,10 @@ impl Game {
                     };
                     self.ended = true;
                 }
-                SocketEvent::Message(msg) => self.handle(&msg, now, data),
+                SocketEvent::Message(mut msg) => {
+                    crate::content::localise(&mut msg);
+                    self.handle(&msg, now, data)
+                }
             }
             if self.ended || self.socket_done {
                 break;
@@ -762,7 +769,7 @@ impl Game {
     fn set_quest_damage(&mut self, object_id: i32, object_type: Option<u16>, hitters: Vec<Hitter>, mine: (i32, i32), data: &GameData) {
         let seen = self.world.as_ref().and_then(|w| w.objects.get(&object_id)).map(|o| {
             let desc = data.objects.get(&o.object_type);
-            let name = o.name().map(str::to_owned).or_else(|| desc.map(|d| d.display_id.clone())).unwrap_or_default();
+            let name = o.name().map(crate::content::object_name).or_else(|| desc.map(|d| d.display_id.clone())).unwrap_or_default();
             (name, o.object_type)
         });
         let kept = self.quest_damage.as_ref().filter(|q| q.object_id == object_id).map(|q| (q.name.clone(), q.object_type));
@@ -821,6 +828,7 @@ impl Game {
                 // whose picture the quest arrow drew at the view's edge until a new quest came
                 self.quest = None;
                 self.guide.clear();
+                self.found_us = Some(false);
                 self.first_guide = None;
                 self.first_guide_hello = false;
                 self.white_bag_at = None;
@@ -922,7 +930,7 @@ impl Game {
                     // Kept for the new version, which goes through the portal instead.
                     self.socket.close();
                     self.world = None;
-                    self.status = format!("Entering {}…", r.name);
+                    self.status = tf!("Entering {world}…", world = r.name);
                     self.held = Some(r);
                     return;
                 }
@@ -1018,6 +1026,7 @@ impl Game {
             ServerMessage::GlobalNotification(n) if n.kind == crate::goldsale::KIND => {
                 self.gold_sale = crate::goldsale::parse(&n.text);
             }
+            ServerMessage::GlobalNotification(n) if n.kind == crate::foundus::KIND => self.found_us = Some(true),
             ServerMessage::GlobalNotification(n) => {
                 let key = match n.text.as_str() {
                     "yellow" => Some(0xF5D33C),
@@ -1095,7 +1104,7 @@ impl Game {
             // GameServerConnection.onText: a balloon over the speaker, coloured by who it is.
             let speaker = self.world.as_ref().and_then(|w| w.objects.get(&t.object_id));
             if let (Some(o), true) = (speaker, t.object_id >= 0 && t.bubble_time > 0) {
-                let enemy = data.objects.get(&o.object_type).is_some_and(|d| d.enemy);
+                let (enemy, speaker_is_player) = data.objects.get(&o.object_type).map_or((false, true), |d| (d.enemy, d.player));
                 // a monster's quip is an enemy's balloon; anyone else's aside (a Nexus villager's,
                 // NexusVillagers) a plain one
                 use crate::options::bubble;
@@ -1115,7 +1124,7 @@ impl Game {
                 self.bubbles.retain(|b| b.object_id != t.object_id);
                 self.bubbles.push(crate::view::Bubble {
                     object_id: t.object_id,
-                    text: t.text.clone(),
+                    text: if speaker_is_player { t.text.clone() } else { crate::content::said(&t.text) },
                     colors,
                     kind,
                     at: now,
@@ -1147,7 +1156,7 @@ impl Game {
                     let mut shiny = false;
                     for o in &u.new_objs.0 {
                         let Some(d) = data.objects.get(&(o.object_type as u16)) else { continue };
-                        if d.class == ObjectClass::Container && d.xml.has("Loot")
+                        if d.class == ObjectClass::Container && d.loot
                             && (o.status.pos.x as f64 - me.x).hypot(o.status.pos.y as f64 - me.y) < 10.0
                         {
                             near_loot = true;
@@ -1268,51 +1277,24 @@ impl Game {
                     }
                 }
             }
-            ServerMessage::Goto(g) => world.apply_goto(g.object_id, g.pos.x as f64, g.pos.y as f64, now, data),
+            ServerMessage::Goto(_) | ServerMessage::FloorTiles(_) | ServerMessage::EnemyShoot(_) => world.apply(msg, now, data),
             ServerMessage::Layers(l) => {
                 log::info!("floors: {} squares above the map, {} tiles apart", l.tiles.len(), l.height);
-                world.set_layers(l.height as f64, &l.tiles)
-            }
-            ServerMessage::FloorTiles(f) => world.patch_floors(&f.tiles),
-            ServerMessage::EnemyShoot(e) => {
-                let Some(owner) = world.objects.get(&e.owner_id).filter(|o| !o.dead) else { return };
-                let container = owner.object_type;
-                let (num, inc) = e.spread.map_or((1, 0.0), |s| (s.num_shots as i32, s.angle_inc as f64));
-                for i in 0..num {
-                    let angle = e.angle as f64 + inc * i as f64;
-                    let (x, y) = (e.starting_pos.x as f64, e.starting_pos.y as f64);
-                    let p = Projectile::new(e.owner_id, e.bullet_id + i, container, e.bullet_type as i32, angle, now, x, y, 1.0, e.damage, true);
-                    world.add_projectile(p);
-                }
-                if let Some(owner) = world.objects.get_mut(&e.owner_id) {
-                    owner.note_attack(now, e.angle as f64 + inc * (num - 1) as f64 / 2.0);
-                }
+                world.apply(msg, now, data);
             }
             ServerMessage::ServerPlayerShoot(s) => {
-                if world.objects.get(&s.owner_id).is_some_and(|o| !o.dead) {
-                    let (x, y) = (s.starting_pos.x as f64, s.starting_pos.y as f64);
-                    let mut p = Projectile::new(s.owner_id, s.bullet_id, s.container_type as u16, s.bullet_type.unwrap_or(0) as i32, s.angle as f64, now, x, y, 1.0, s.damage, false);
-                    // a turret's shot leaves its barrel, at its head's height
-                    if data.objects.get(&(s.container_type as u16)).is_some_and(|d| d.xml.has("TurretHead")) {
-                        p.z = crate::particles::turret::HEAD_Z;
-                    }
-                    world.add_projectile(p);
-                    // a Mechanic's turret's shot: a flash at its muzzle (particles/turret.rs), as
-                    // faint as other players' shots
-                    if Some(s.owner_id) == world.me || self.particles.others > 0.0 {
-                        self.particles.turret_shot(x, y, s.angle as f64, now);
-                    }
+                // a Mechanic's turret's shot: a flash at its muzzle (particles/turret.rs), as
+                // faint as other players' shots
+                if world.server_player_shoot(s, now, data) && (Some(s.owner_id) == world.me || self.particles.others > 0.0) {
+                    self.particles.turret_shot(s.starting_pos.x as f64, s.starting_pos.y as f64, s.angle as f64, now);
                 }
             }
             ServerMessage::AllyShoot(a) => {
-                let Some(owner) = world.objects.get_mut(&a.owner_id).filter(|o| !o.dead) else { return };
-                if !self.adventurers && data.objects.get(&owner.object_type).is_some_and(crate::view::is_adventurer) {
-                    return;
+                let hidden = !self.adventurers
+                    && world.objects.get(&a.owner_id).and_then(|o| data.objects.get(&o.object_type)).is_some_and(crate::view::is_adventurer);
+                if !hidden {
+                    world.apply(msg, now, data);
                 }
-                owner.note_attack(now, a.angle as f64);
-                let (x, y) = (owner.x, owner.y);
-                let p = Projectile::new(a.owner_id, a.bullet_id, a.container_type as u16, 0, a.angle as f64, now, x, y, 1.0, 0, false);
-                world.add_projectile(p);
             }
             ServerMessage::Notification(n) => {
                 // CharacterStatusText: two seconds over the object. The Pirate's luck (a shot that
@@ -1322,7 +1304,7 @@ impl Game {
                 let text = if n.text == "Lucky!" {
                     crate::i18n::tr("Lucky!").to_owned()
                 } else {
-                    crate::particles::cache::callout(&n.text).map_or_else(|| n.text.clone(), str::to_owned)
+                    crate::particles::cache::callout(&n.text).map_or_else(|| crate::content::said(&n.text), str::to_owned)
                 };
                 self.floaters.push(crate::view::Floater {
                     object_id: n.object_id,
@@ -1495,6 +1477,22 @@ impl Game {
         if let Some(sound) = crate::bosssound::voice(name, text) {
             self.sounds.push((format!("crucible/{sound}"), 0.9, false));
         }
+        // The server's own lines and what monsters and villagers say, in our language; what
+        // players say is theirs. (A help call is put together where it's drawn: it has a link.)
+        let own = stars < 0 && recipient.is_empty() && !crate::hud::is_help_text(text);
+        let (speaker, said);
+        let (name, text) = match name.strip_prefix('#') {
+            _ if !own => (name, text),
+            Some(who) => {
+                (speaker, said) = (format!("#{}", crate::content::object_name(who)), crate::content::said(text));
+                (speaker.as_str(), said.as_str())
+            }
+            None if matches!(name, "" | "&" | "*Help*" | "*Error*") => {
+                said = crate::content::said(text);
+                (name, said.as_str())
+            }
+            None => (name, text),
+        };
         // TextBox.tellers_: who we last whispered with, newest last.
         let me = self.world.as_ref().and_then(|w| w.player()).and_then(|p| p.name()).unwrap_or("").to_owned();
         let other = if !recipient.is_empty() && recipient == me {
@@ -1536,7 +1534,7 @@ impl Game {
         }
         if let Some(world) = self.world.as_mut().filter(|w| w.levels.is_some() && text.eq_ignore_ascii_case("/floors")) {
             world.see_through = !world.see_through;
-            let line = if world.see_through { "The floors are see-through: you can see what is under them." } else { "The floors are solid again." };
+            let line = if world.see_through { tr("The floors are see-through: you can see what is under them.") } else { tr("The floors are solid again.") };
             let now = self.now;
             self.add_chat("", "", line, 0, 0, -1, now);
             return;

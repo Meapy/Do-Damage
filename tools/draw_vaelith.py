@@ -25,7 +25,7 @@ Herald's warm motes rising, the Ravenwing's black feathers drifting down, the Va
 sparks, the Seraph's motes of violet drawn in, the Sovereign's embers rising off her wingtips.
 
 The 8 by 8 figures are painted as the King's are (tools/draw_king.py, through tools/draw_druid.py
-`paint`), the 16 by 16 as the Realm Pass's skins are, through tools/draw_monk.py `big_block`.
+`paint`), the 16 by 16 is in tools/great_skins/sky.py.
 Dyes: a figure's `mask` says which letters (8 by 8) or materials (16 by 16) are cloth: red the main
 dye, green the accent.
 
@@ -37,10 +37,9 @@ the edges; longer feathers and more light with each tier.
 Outputs (generated, don't edit):
 - the Vaelith's block (index 31) in the client's doomed/images/players.png and playersMask.png;
 - VaelithSkins8x8.png, VaelithSkins16x16.png and their masks, and VaelithWings16x16.png, in the
-  client's custom/images, registered for the Rust client by tools/gen_rs_manifest.py
+  client's custom/images, listed in assets/manifest.json
   ("vaelithSkins8", "vaelithSkins16", "vaelithWings16x16");
-- VaelithSkins.xml in source/Shared/resources/xml/custom and the client's custom/xmls (the Rust
-  client's RS_ONLY_OBJECT_XML).
+- VaelithSkins.xml in assets/xml/custom (listed in assets/manifest.json).
 Type codes 0xE260 on, fixed here (characters keep their skin by type: never renumber one). Needs
 Pillow. `--preview` also saves the sheets as the game draws them, each dyed red and blue, the
 icons large, and the Vaelith beside the other classes.
@@ -57,9 +56,11 @@ import draw_druid as druid  # noqa: E402
 import draw_king as king  # noqa: E402
 import draw_monk as monk  # noqa: E402
 import draw_pass_skins as passkins  # noqa: E402
+from great_skins import pose  # noqa: E402
+from great_skins.sky import SOVEREIGN  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-ASSETS = os.path.join(ROOT, "client", "src", "kabam", "rotmg", "assets")
+ASSETS = os.path.join(ROOT, "assets")
 IMAGES = os.path.join(ASSETS, "custom", "images")
 PLAYERS = os.path.join(ASSETS, "doomed", "images", "players.png")
 PLAYERS_MASK = os.path.join(ASSETS, "doomed", "images", "playersMask.png")
@@ -69,8 +70,7 @@ OUT_8_MASK = os.path.join(IMAGES, "VaelithSkinsMask8x8.png")
 OUT_16 = os.path.join(IMAGES, "VaelithSkins16x16.png")
 OUT_16_MASK = os.path.join(IMAGES, "VaelithSkinsMask16x16.png")
 OUT_ICONS = os.path.join(IMAGES, "VaelithWings16x16.png")
-OUT_XML = [os.path.join(ROOT, "source", "Shared", "resources", "xml", "custom", "VaelithSkins.xml"),
-           os.path.join(ASSETS, "custom", "xmls", "VaelithSkins.xml")]
+OUT_XML = os.path.join(ROOT, "assets", "xml", "custom", "VaelithSkins.xml")
 VAELITH = 0x5719
 FIRST_TYPE = 0xE260
 
@@ -291,144 +291,6 @@ VOID = figure(
 SMALL = [DAWN, RAVEN, STORM, VOID]
 
 
-# --- the Apex Sovereign, 16 by 16 ------------------------------------------------------------------
-# Vaelith as the Crucible's summit knew her, at the classes' proportions (a head half the figure's
-# width): her silhouette is the wings, spread wide behind her (where the other great skins are a
-# robe, a mantle, a frame): white feathers edged in gold, burning at their tips. A crown of three
-# stars over long gold hair, gilt plate over a violet tabard, a lance of light.
-
-APEX_MATERIALS = {
-    # the wings' white feathers
-    "w": [(255, 255, 255), (236, 238, 250), (196, 204, 232), (132, 140, 180)],
-    # their gold edges and the plate's gilt (the accent)
-    "p": [(255, 240, 160), (240, 196, 72), (176, 132, 40), (110, 76, 22)],
-    # the plate
-    "a": [(250, 250, 255), (214, 220, 236), (160, 168, 196), (100, 106, 136)],
-    # the tabard (the main dye)
-    "c": [(176, 132, 255), (122, 68, 216), (78, 42, 156), (44, 22, 96)],
-    # face and hands
-    "s": [(255, 230, 180), (255, 201, 122), (206, 150, 86), (140, 96, 52)],
-    # long gold hair
-    "h": [(255, 246, 200), (255, 226, 140), (214, 176, 92), (150, 116, 52)],
-    # boots, and the eyes
-    "d": [(84, 70, 104), (52, 42, 70), (32, 26, 46), (14, 10, 22)],
-}
-APEX_GLOWS = {
-    # the stars of her crown and the lance's light
-    "o": (255, 244, 190),
-    "x": (255, 255, 255),
-    # the burning tips of her wings
-    "f": (255, 150, 60),
-    "y": (255, 214, 110),
-}
-APEX_MASK = {"c": "main", "p": "accent"}
-
-
-def lance(x, top, length):
-    """A lance of light standing at column x from row `top`: its bright head, a gold shaft."""
-    return [(x, top, "x"), (x, top + 1, "o")] + [(x, y, "p") for y in range(top + 2, min(16, top + length))]
-
-
-APEX = {
-    "right": {
-        "stand": [
-            "......o.o.o.....",
-            "......ooooo.....",
-            "f....hhhhhhh....",
-            "ywp.hhhhhhhh....",
-            "wwwphhssssds....",
-            ".wwwphhsssss....",
-            "fwwwwhhssss.....",
-            "ywwwwphhaaa.....",
-            ".wwwwpaaaaaaa...",
-            "..wwwpaapaass...",
-            "..wwwppaaaaa....",
-            "...wwpcccccc....",
-            "....ppccccccc...",
-            ".....ccccccccc..",
-            ".....cccccccc...",
-            "......ddd..dd...",
-        ],
-        "hold": lance(13, 1, 11),
-        "raise": lance(13, 0, 9),
-        "strike": [(11, 9, "ss"), (13, 9, "pppppp"), (19, 9, "o"), (20, 9, "x"), (21, 9, "y")],
-        "steps": [
-            [".....cccccccc...", ".....dd....dd..."],
-            [".....cccccccc...", "......ddddd....."],
-        ],
-    },
-    "down": {
-        "stand": [
-            "......o.o.o.....",
-            ".....ooooooo....",
-            "f...hhhhhhhh...f",
-            "yw.hhhhhhhhhh.wy",
-            "wwphhsssssshhpww",
-            "wwphhsdssdshhpww",
-            "fwwphssssssh.pwf",
-            "ywwphhssssh.pwwy",
-            ".wwwpaapppaapww.",
-            ".wwwsaaaaaaaswww",
-            "..wwpaaapaaapww.",
-            "...wpcccccccpw..",
-            "....pccccccccp..",
-            ".....ccccccc....",
-            ".....ccc.ccc....",
-            ".....ddd.ddd....",
-        ],
-        "hold": lance(14, 1, 9),
-        "raise": lance(14, 0, 9),
-        "strike": [(14, 10, "p"), (14, 11, "p"), (14, 12, "p"), (14, 13, "o"), (14, 14, "x"), (14, 15, "y")],
-        "steps": [
-            [".....ccc.ccc....", ".....dd...dd...."],
-            [".....ccc.ccc....", "......dd.dd....."],
-        ],
-    },
-    "up": {
-        "stand": [
-            ".....o.o.o......",
-            "....ooooooo.....",
-            "f...hhhhhhhh...f",
-            "yw.hhhhhhhhhh.wy",
-            "wwphhhhhhhhhhpww",
-            "wwwphhhhhhhhpwww",
-            "fwwwphhhhhhpwwwf",
-            "ywwwwphhhhpwwwwy",
-            ".wwwwwphhpwwwww.",
-            ".swwwwwpwwwwwws.",
-            "..wwwwwpwwwwww..",
-            "...wwwpcppwww...",
-            "....wpccccpw....",
-            ".....ccccccc....",
-            ".....ccc.ccc....",
-            ".....ddd.ddd....",
-        ],
-        "hold": lance(1, 1, 9),
-        "raise": lance(1, 0, 9),
-        # swung down past her side, as the classes' blows are seen from behind (over her wing it
-        # was lost in its gold)
-        "strike": [(1, 10, "p"), (1, 11, "p"), (1, 12, "p"), (1, 13, "o"), (1, 14, "x"), (1, 15, "y")],
-        "steps": [
-            [".....ccc.ccc....", ".....dd...dd...."],
-            [".....ccc.ccc....", "......dd.dd....."],
-        ],
-    },
-}
-
-for _way, _d in APEX.items():
-    assert len(_d["stand"]) == 16 and all(len(r) == 16 for r in _d["stand"]), (_way, [len(r) for r in _d["stand"]])
-    assert all(len(r) == 16 for s in _d["steps"] for r in s), _way
-
-BIG = [(APEX, APEX_MATERIALS, APEX_GLOWS, APEX_MASK)]
-
-
-def big_sheet(mask=False):
-    out = Image.new("RGBA", (passkins.CELL * 7, passkins.CELL * 3 * len(BIG)), (0, 0, 0, 0))
-    for i, (look, materials, glows, dyes) in enumerate(BIG):
-        out.paste(monk.big_block(look, materials, glows, dyes, mask), (0, i * passkins.CELL * 3))
-    return out
-
-
 # --- the wings' icons ------------------------------------------------------------------------------
 
 ICON = 16
@@ -554,7 +416,7 @@ def main():
         small_mask.paste(druid.paint(skin, mask=True), (0, i * 24))
     small.save(OUT_8)
     small_mask.save(OUT_8_MASK)
-    big, big_mask = big_sheet(), big_sheet(mask=True)
+    big, big_mask = pose.sheet([SOVEREIGN]), pose.sheet([SOVEREIGN], druid.mask_color)
     big.save(OUT_16)
     big_mask.save(OUT_16_MASK)
     icons = Image.new("RGBA", (ICON * 9, ICON), (0, 0, 0, 0))
@@ -579,9 +441,9 @@ def main():
     ET.indent(root, "\t")
     text = ("<!-- The Vaelith's skins sold at the Armoire: generated by tools/draw_vaelith.py, don't edit -->\n"
             + ET.tostring(root, encoding="unicode") + "\n")
-    for path in OUT_XML:
-        with open(path, "w", encoding="utf-8", newline="\n") as f:
-            f.write(text)
+    path = OUT_XML
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
+        f.write(text)
     print(f"Vaelith, {len(SKINS)} skins and 9 wings")
     if "--preview" in sys.argv:
         path = sys.argv[sys.argv.index("--preview") + 1]

@@ -28,35 +28,8 @@ namespace Shared
             if (typeof(T) == typeof(string)) return x.Split(',').Select(_ => (T)(object)_.Trim()).ToArray();
             else return x.Split(',').Select(_ => (T)(object)GetInt(_.Trim())).ToArray();
         }
-        public static string FirstCharToUpper(string input)
-        {
-            switch (input)
-            {
-                case null:
-                    throw new ArgumentNullException(nameof(input));
-                case "":
-                    throw new ArgumentException($"{nameof(input)} cannot be empty", nameof(input));
-                default:
-                    return input.First().ToString().ToUpper() + input.Substring(1);
-            }
-        }
         /// <summary>A value a request sent, safe to log: a line break in it could forge log lines.</summary>
         public static string ForLog(this string value) => value?.Replace("\r", "").Replace("\n", "");
-        public static byte[] Deflate(byte[] src)
-        {
-            byte[] zipBytes;
-
-            using (var dst = new MemoryStream())
-            {
-                using (var df = new DeflateStream(dst, CompressionMode.Compress))
-                    df.Write(src, 0, src.Length);
-
-                zipBytes = dst.ToArray();
-            }
-
-            return zipBytes;
-        }
-
         public static T FromJson<T>(string json) where T : class
         {
             if (string.IsNullOrWhiteSpace(json)) return null;
@@ -85,11 +58,6 @@ namespace Shared
             var dateTime = new DateTime(1970, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc);
             dateTime = dateTime.AddSeconds(time).ToLocalTime();
             return dateTime;
-        }
-
-        public static string GetAssemblyDirectory()
-        {
-            return Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location);
         }
 
         public static T GetAttribute<T>(this XElement e, string n, T def = default)
@@ -178,28 +146,6 @@ namespace Shared
             return def;
         }
 
-        public static byte[] GZipCompress(this byte[] buffer)
-        {
-            using (var stream = new MemoryStream())
-            using (var zip = new GZipStream(stream, CompressionMode.Compress))
-            {
-                zip.Write(buffer, 0, buffer.Length);
-                zip.Close();
-                return stream.ToArray();
-            }
-        }
-
-        public static byte[] GZipDecompress(this byte[] buffer)
-        {
-            using (var zipStream = new MemoryStream(buffer))
-            using (var stream = new MemoryStream())
-            using (var unzip = new GZipStream(zipStream, CompressionMode.Decompress))
-            {
-                unzip.CopyTo(stream);
-                return stream.ToArray();
-            }
-        }
-
         public static bool HasAttribute(this XElement e, string name) => e.Attribute(name) != null;
         public static bool HasAttribute(this XElement e, string name, out XAttribute attribute)
         {
@@ -228,8 +174,6 @@ namespace Shared
                 return false;
             }
         }
-
-        public static bool IsInt(this string str) => int.TryParse(str, out int dummy);
 
         public static bool IsValidEmail(string strIn)
         {
@@ -273,31 +217,6 @@ namespace Shared
             Invoke(true, () => ret = File.ReadAllText(p));
 
             return ret;
-        }
-
-        public static void ReadAfter(string p, Action<string> c)
-        {
-            var ret = "";
-
-            Invoke(true, () => ret = File.ReadAllText(p));
-
-            c.Invoke(ret);
-        }
-
-        public static async Task<string> ReadAsync(string p)
-        {
-            var t1 = Task.Run(() =>
-            {
-                var ret = "";
-
-                Invoke(true, () => ret = File.ReadAllText(p));
-
-                return ret;
-            });
-
-            await t1;
-
-            return t1.Result;
         }
 
         public static byte[] ReadBytes(string p)

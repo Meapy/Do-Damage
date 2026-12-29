@@ -440,6 +440,29 @@ def hard_death_message(d, site=SITE):
     return {"embeds": [embed]}
 
 
+def staff_notices(answer):
+    """The notices in the account server's discord/staffNotices answer: [{id, title, text, time}],
+    oldest first, and the newest id (Last)."""
+    try:
+        notices = json.loads((answer or {}).get("Notices") or "[]")
+    except ValueError:
+        notices = []
+    try:
+        last = int((answer or {}).get("Last") or 0)
+    except ValueError:
+        last = 0
+    return notices, last
+
+
+def staff_notice_message(n):
+    """One notice as the private staff channel gets it."""
+    embed = {"title": str(n.get("title") or "Notice")[:250], "description": _md(str(n.get("text") or ""))[:2000], "color": 0xE0A030}
+    ts = _iso(n.get("time"))
+    if ts:
+        embed["timestamp"] = ts
+    return {"embeds": [embed]}
+
+
 def _iso(t):
     import datetime
     try:

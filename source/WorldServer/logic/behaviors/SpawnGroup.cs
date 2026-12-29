@@ -11,9 +11,9 @@ namespace WorldServer.logic.behaviors
     {
         private readonly int maxChildren;
         private readonly double radius;
-        private ushort[] children;
-        private Cooldown coolDown;
-        private int initialSpawn;
+        private readonly ushort[] children;
+        private readonly Cooldown coolDown;
+        private readonly int initialSpawn;
 
         public SpawnGroup(string group, int maxChildren = 5, double initialSpawn = 0.5, Cooldown coolDown = new Cooldown(), double radius = 0)
         {

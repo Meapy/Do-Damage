@@ -3,7 +3,9 @@ title: The Realm Pass
 nav: 35
 section: The Nexus
 icon: The Wayfarer
-summary: The Do Damage Realm Pass: a new season every month, pass XP from playing, the free and Gilded tracks, and what the Gilded pass adds.
+summary: The Realm Pass in Do Damage, a RotMG private server: a new season every month, pass XP from playing, and what the free and Gilded tracks give.
+head: RotMG Realm Pass: free and Gilded rewards
+shot: realm-pass
 blurb: A new season of rewards every month, earned by playing.
 ---
 Each month brings a new season of {{v:pass_tiers}} tiers, earned by playing as you already do.

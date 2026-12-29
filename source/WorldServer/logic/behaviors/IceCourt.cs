@@ -38,8 +38,9 @@ namespace WorldServer.logic.behaviors
         internal static void Raise(World world, Entity door)
         {
             var data = world.GameServer.Resources.GameData;
-            ushort Obj(string id) => data.IdToObjectType.TryGetValue(id, out var t) ? t : (ushort)0;
-            ushort Gnd(string id) => data.IdToTileType.TryGetValue(id, out var t) ? t : (ushort)0;
+            // (the Elder tomb's Court rises in its own ice)
+            ushort Obj(string id) => data.IdToObjectType.TryGetValue(IceTomb.Id(world, id), out var t) ? t : (ushort)0;
+            ushort Gnd(string id) => data.IdToTileType.TryGetValue(IceTomb.Id(world, id), out var t) ? t : (ushort)0;
             var wall = Obj(Wall);
             var sconce = Obj("Ice Tomb Sconce Wall");
             var map = world.Map;
@@ -259,7 +260,7 @@ namespace WorldServer.logic.behaviors
             var across = plan.EntryAngle + Math.PI;
             Gather(world, c, across, BossR, ThroneR, sigilFrom + 1500, steps);
             steps.Add(sigilFrom + 6200, w =>
-                w.ForeachPlayer(p => p.SendInfo("The Frozen Court has risen across the dark. Break the Heart of Winter, and the Court wakes.")));
+                w.ForeachPlayer(p => p.SendInfo($"The {(IceTomb.Elder(w) ? "Elder" : "Frozen")} Court has risen across the dark. Break the Heart of Winter, and the Court wakes.")));
             steps.Run(world);
             world.ForeachPlayer(p => p.SendInfo("The Sealed Door cracks... something rises out of the dark beyond it."));
         }
@@ -277,7 +278,7 @@ namespace WorldServer.logic.behaviors
                 var a = across + (i - 1) * Math.PI * 2 / 3;
                 var tx = (int)Math.Floor(c.X + Math.Cos(a) * throneR);
                 var ty = (int)Math.Floor(c.Y + Math.Sin(a) * throneR);
-                var throne = data.IdToObjectType.TryGetValue(Thrones[i], out var tt) ? tt : (ushort)0;
+                var throne = data.IdToObjectType.TryGetValue(IceTomb.Id(world, Thrones[i]), out var tt) ? tt : (ushort)0;
                 steps.Add(from + i * 250, w =>
                 {
                     if (throne == 0 || !w.Map.Contains(tx, ty))
@@ -316,7 +317,7 @@ namespace WorldServer.logic.behaviors
 
         private static void Spawn(World w, string name, Position at)
         {
-            var e = Entity.Resolve(w.GameServer, name);
+            var e = Entity.Resolve(w.GameServer, IceTomb.Id(w, name));
             if (e == null)
                 return;
             e.Move(at.X, at.Y);

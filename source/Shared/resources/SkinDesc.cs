@@ -13,7 +13,7 @@ namespace Shared.resources
         public readonly int UnlockLevel;
 
         public string ObjectId;
-        // a Realm Pass season's skin (tools/make_pass_skins.py): only the pass gives it, never sold
+        // a Realm Pass season's skin: only the pass gives it, never sold
         public readonly bool PassSkin;
         // a skin given to players for something they did (`<Exclusive/>`): never sold
         public readonly bool Exclusive;

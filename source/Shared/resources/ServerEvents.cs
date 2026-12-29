@@ -35,6 +35,10 @@ namespace Shared.resources
         // crucibleWhiteChance (at most a sure drop). 1: unchanged.
         public double crucibleWhiteChance { get; set; } = 1;
 
+        // Every item that drops in a white bag (its BagType; the pets too): its own chance times
+        // whiteChance (at most a sure drop). 1: unchanged.
+        public double whiteChance { get; set; } = 1;
+
         // Shiny drops (ShinyRolls.Chance): serverSettings.shinyChance times shinyChance. 1: unchanged.
         public double shinyChance { get; set; } = 1;
 
@@ -53,6 +57,8 @@ namespace Shared.resources
                 parts.Add($"potions drop {Times(potionChance)} as often");
             if (potionAmount > 1)
                 parts.Add($"{Times(potionAmount)} as many");
+            if (whiteChance > 1)
+                parts.Add($"white bags drop {Times(whiteChance)} as often");
             if (relicChance > 1)
                 parts.Add($"Necromantic Relics drop {Times(relicChance)} as often from the Elder bosses");
             if (crucibleClimbs > 1)
@@ -113,6 +119,11 @@ namespace Shared.resources
         // two overlap), before the loot boosts, as a stat potion's chance
         public static double CrucibleWhiteChance(ServerEvent[] events, DateTime utcNow) =>
             Active(events, utcNow).Aggregate(1.0, (m, e) => m * Math.Max(1, e.crucibleWhiteChance));
+
+        // What the events running now multiply a white bag item's chance by (both multiply when two
+        // overlap, and with crucibleWhiteChance), before the loot boosts, as a stat potion's chance
+        public static double WhiteChance(ServerEvent[] events, DateTime utcNow) =>
+            Active(events, utcNow).Aggregate(1.0, (m, e) => m * Math.Max(1, e.whiteChance));
 
         // What the events running now multiply the chance of a Shiny drop by (both multiply when two
         // overlap)

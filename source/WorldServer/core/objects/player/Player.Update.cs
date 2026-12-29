@@ -77,49 +77,31 @@ namespace WorldServer.core.objects
 
         public void GetDrops(Update update)
         {
-            var drops = new List<int>();
-            var staticDrops = new List<int>();
-
-            foreach (var staticTile in _newStaticObjects)
+            _newStaticObjects.RemoveWhere(tile =>
             {
-                if (staticTile.ObjType == 0)
-                    if (staticTile.ObjId != 0)
-                    {
-                        update.Drops.Add(staticTile.ObjId);
-                        staticDrops.Add(staticTile.ObjId);
-                    }
-            }
-
-            foreach (var entity in _newObjects)
+                if (tile.ObjType != 0 || tile.ObjId == 0)
+                    return false;
+                update.Drops.Add(tile.ObjId);
+                return true;
+            });
+            _newObjects.RemoveWhere(entity =>
             {
-                if (entity == Quest && !entity.Dead)
-                    continue;
-
-                if (entity.Dead)
-                {
-                    drops.Add(entity.Id);
-                    update.Drops.Add(entity.Id);
-                    continue;
-                }
-
-                if (entity is Player && (entity as Player).CanBeSeenBy(this))
-                    continue;
-
-                // on the map wherever they are, as players are
-                if (entity is adventurers.Adventurer && entity.CanBeSeenBy(this))
-                    continue;
-
-                if (entity is Player || StaysInSight((int)entity.X, (int)entity.Y) && entity.CanBeSeenBy(this))
-                    continue;
-
-                drops.Add(entity.Id);
+                if (Keeps(entity))
+                    return false;
                 update.Drops.Add(entity.Id);
-            }
+                return true;
+            });
+        }
 
-            if (drops.Count != 0)
-                _newObjects.RemoveWhere(_ => drops.Contains(_.Id));
-            if (staticDrops.Count != 0)
-                _ = _newStaticObjects.RemoveWhere(_ => staticDrops.Contains(_.ObjId));
+        // whether an object the client was sent stays with it
+        private bool Keeps(Entity entity)
+        {
+            if (entity.Dead)
+                return false;
+            // players, and the Lantern Company as they are, stay on the map wherever they stand
+            if (entity == Quest || entity is Player)
+                return true;
+            return (entity is adventurers.Adventurer || StaysInSight((int)entity.X, (int)entity.Y)) && entity.CanBeSeenBy(this);
         }
 
         /// <summary>

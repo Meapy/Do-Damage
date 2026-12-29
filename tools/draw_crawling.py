@@ -8,7 +8,7 @@ the floors, walls, webs, eggs and shots (spiderDenObjects8x8 and 16x16) and the 
 and redraws each as tools/draw_docks.py does the Docks': flat tones, a little brighter, our
 outline black, no dithering.
 
-Writes, in client/src/kabam/rotmg/assets/custom/images: CrawlingObjects8x8.png,
+Writes, in assets/custom/images: CrawlingObjects8x8.png,
 CrawlingObjects16x16.png, CrawlingChars8x8.png, CrawlingChars16x16.png. Their objects are in
 xml/custom/CrawlingDepths.xml. It needs Pillow.
 """

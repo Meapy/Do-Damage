@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Linq;
 
 namespace WorldServer.core.objects.player.data.container
 {
@@ -26,9 +25,13 @@ namespace WorldServer.core.objects.player.data.container
 
         public new void RemoveWhere(Predicate<Entity> match)
         {
-            foreach (var e in this.Where(match.Invoke))
+            base.RemoveWhere(e =>
+            {
+                if (!match(e))
+                    return false;
                 e.StatChanged -= _player.HandleStatChanges;
-            base.RemoveWhere(match);
+                return true;
+            });
         }
 
         public void Dispose() => RemoveWhere(e => true);

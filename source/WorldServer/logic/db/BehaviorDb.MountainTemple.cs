@@ -4,8 +4,6 @@ using Shared.resources;
 using WorldServer.logic.loot;
 using WorldServer.logic.behaviors;
 using WorldServer.logic.transitions;
-using WorldServer.logic.data;
-using WorldServer.logic.behaviors.@new.labels;
 
 #endregion
 

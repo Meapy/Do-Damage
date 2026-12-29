@@ -8,16 +8,19 @@ using WorldServer.core.worlds.impl;
 
 namespace WorldServer.core
 {
-    // What a Hard Mode character may not do, and why (HARD-MODE-PLAN.md; what it gains is
+    // What a Hard Mode character may not do, and why (docs/plans/hard-mode.md; what it gains is
     // Shared.resources.HardMode). Self-found: nothing from another player, nothing out of any vault,
     // no public bag; its own loot bags and the bags it drops are tied to it (Container.BagChar).
     // Anything it puts in its vault is sealed to it (ItemData.Sealed) until it dies: it can take it
     // back out, and nobody else can.
+    // On the Marketplace it sells and doesn't buy, and the Broker keeps Marketplace.HardModeTaxPercent.
     public static class HardModeRules
     {
         public const string NoTrade = "Hard Mode: this character can't trade.";
         public const string TheyNoTrade = "Hard Mode characters can't trade.";
-        public const string NoMarket = "Hard Mode: this character can't use the Marketplace.";
+        public const string NoMarket = "Hard Mode: this character can sell on the Marketplace, not buy.";
+        public const string NotListedByIt = "Hard Mode: this character collects only what it listed itself.";
+        public const string ListedByHard = "Listed by a Hard Mode character: only that character can collect it while it lives.";
         public const string NoShop = "Hard Mode: the only items this character can buy are Backpacks and Loot Drop Potions.";
         public const string OneLootBoost = "Hard Mode: only one loot boost at a time. Use this when the one running ends.";
         public const string NoForge = "Hard Mode: this character forges and imprints only with what it carries.";
@@ -158,12 +161,26 @@ namespace WorldServer.core
         // sealed it lives.
         public static bool SealHolds(Player player, ItemData data)
         {
-            if (data?.Sealed is not int charId)
-                return false;
+            return data?.Sealed is int charId && Lives(player, charId);
+        }
+
+        // Whether this character of the player's account is alive.
+        private static bool Lives(Player player, int charId)
+        {
             var acc = player.Client?.Account;
             if (acc == null)
                 return true;
             return player.GameServer.Database.Conn.SetContains("alive." + acc.AccountId, BitConverter.GetBytes(charId));
+        }
+
+        // Why this player can't have back an unsold item from the Marketplace, or null. hardChar: the
+        // Hard Mode character that listed it (0: another). As the vault's seal: it's that character's
+        // alone until it dies, and a Hard Mode character gets nothing any other listed.
+        public static string MarketHolds(Player player, int hardChar)
+        {
+            if (player.IsHardMode)
+                return hardChar == player.Client.Character.CharId ? null : NotListedByIt;
+            return hardChar != 0 && Lives(player, hardChar) ? ListedByHard : null;
         }
 
         // The item in a slot a swap names, or null for one outside the inventory: the health and

@@ -43,14 +43,14 @@ namespace WorldServer.core.objects
         public void AwaitMove(int tickId) => _move.Enqueue(tickId);
 
         public long C2STime(int clientTime) => clientTime + TimeMap;
-        public long S2CTime(int serverTime) => serverTime - TimeMap;
-
         public int GotoAckCount() => _gotoAckTimeout.Count;
 
         public void GotoAckReceived()
         {
             if (!_gotoAckTimeout.TryDequeue(out var ignored))
                 Client.Disconnect("One too many GotoAcks");
+            else
+                OnGotoAck();
         }
 
         public void MoveReceived(TickTime ticKTime, int time, int moveTickId)
@@ -107,6 +107,7 @@ namespace WorldServer.core.objects
             StaticLogger.Instance.Info($"{Name} is walking on an occupied tile. {x}, {y}; sent back to {X}, {Y}");
             AwaitGotoAck(tickTime.TotalElapsedMs);
             Client.SendPacket(new GotoMessage(Id, new Position(X, Y)));
+            OnPutAt(X, Y);
         }
 
         public void Pong(TickTime tickTime, int time, int serial)
@@ -124,12 +125,6 @@ namespace WorldServer.core.objects
             RoundTrip = RoundTrip < 0 ? rtt : (RoundTrip * 3 + rtt) / 4;
 
             _pongTime = tickTime.TotalElapsedMs;
-        }
-
-        public void UpdateAckReceived()
-        {
-            if (!_updateAckTimeout.TryDequeue(out var ignored))
-                Client.Disconnect("One too many UpdateAcks");
         }
 
         private bool KeepAlive(TickTime time)

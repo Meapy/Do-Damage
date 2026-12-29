@@ -328,7 +328,7 @@ namespace WorldServer.logic
                     )
                 )
             )
-        // the drill before the wall, in the drill room (tools/dungeon_placements.py): it shows its
+        // the drill before the wall, in the drill room: it shows its
         // charge in five steps up to 20 crystals, and once full drills for 40 s while war bands come
         // out round the room, then breaks the wall (OpenGate)
         .Init("GC Drill Charge",

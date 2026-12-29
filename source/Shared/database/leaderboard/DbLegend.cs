@@ -33,6 +33,9 @@ namespace Shared.database.leaderboard
         // account a legend ("legend") or keep a replay: the time spans above do that.
         public const string Hard = "hard";
 
+        /// <summary>Whether there is such a list: the names come from the client.</summary>
+        public static bool Has(string timeSpan) => timeSpan == Hard || TimeSpans.ContainsKey(timeSpan);
+
         public static void Clean(IDatabase db)
         {
             foreach (var span in TimeSpans)
@@ -85,12 +88,46 @@ namespace Shared.database.leaderboard
             return listings.Select(e => new DbLegendEntry(BitConverter.ToInt32(e, 0), BitConverter.ToInt32(e, 4))).ToArray();
         }
 
-        public static void Insert(IDatabase db, int accId, int chrId, int totalFame, bool hard = false)
+        private static byte[] Entry(int accId, int chrId)
         {
             var buff = new byte[8];
 
             Buffer.BlockCopy(BitConverter.GetBytes(accId), 0, buff, 0, 4);
             Buffer.BlockCopy(BitConverter.GetBytes(chrId), 0, buff, 4, 4);
+
+            return buff;
+        }
+
+        /// <summary>Everyone on any board, past the places shown too.</summary>
+        public static DbLegendEntry[] All(IDatabase db) =>
+            TimeSpans.Keys.Append(Hard)
+                .SelectMany(span => db.SortedSetRangeByRank($"legends:{span}:byFame"))
+                .Select(e => new DbLegendEntry(BitConverter.ToInt32(e, 0), BitConverter.ToInt32(e, 4)))
+                .Distinct()
+                .ToArray();
+
+        /// <summary>
+        /// Takes a character off every board, as part of <paramref name="trans"/> (a revival:
+        /// CharacterRevival). Whether its account is still a legend follows with the next Clean.
+        /// </summary>
+        public static void Remove(ITransaction trans, int accId, int chrId)
+        {
+            var buff = Entry(accId, chrId);
+
+            trans.SortedSetRemoveAsync($"legends:{Hard}:byFame", buff);
+
+            foreach (var span in TimeSpans.Keys)
+            {
+                trans.SortedSetRemoveAsync($"legends:{span}:byFame", buff);
+                trans.SortedSetRemoveAsync($"legends:{span}:byTimeOfDeath", buff);
+            }
+
+            trans.StringSetAsync("legends:updateTime", DateTime.UtcNow.ToUnixTimestamp());
+        }
+
+        public static void Insert(IDatabase db, int accId, int chrId, int totalFame, bool hard = false)
+        {
+            var buff = Entry(accId, chrId);
 
             var trans = db.CreateTransaction();
 

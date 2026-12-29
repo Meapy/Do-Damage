@@ -35,6 +35,7 @@ namespace WorldServer.core.objects
     //    seconds as a pool of ink, hurting and Slowing what's in it every GlyphPulseMs.
     //  - amount, range (the Last Archivist's, from Avalon): a closed glyph heals everyone within
     //    `range` of its middle, those standing in it twice as much.
+    // The Quill of the Stolen Dawn (Resurrection.xml) has a RelicPower instead: GlyphStruck.
     //  - look: which of QuillColors and the client's looks it has.
     //
     // While drawing, the stat (StatDataType.Glyph, GlyphStat) goes to everyone: the Rust client
@@ -64,12 +65,13 @@ namespace WorldServer.core.objects
         public const float CinderReach = 0.6f;
 
         // the quills' colours: T0 to T8, then the untiered ones' looks (9 the Plumed Serpent's, 10 the
-        // Devil's Signature, 11 Nevermore, 12 the Last Archivist's); glyph.rs knows them too
+        // Devil's Signature, 11 Nevermore, 12 the Last Archivist's, 13 the Stolen Dawn's); glyph.rs knows them too
         public static readonly uint[] QuillColors =
         {
             0xFFC8D8FF, 0xFF8FE0C8, 0xFFFFB870, 0xFF70C8FF, 0xFFC890FF,
             0xFFFF80B0, 0xFF70FFD0, 0xFFFFD860, 0xFFB8A0FF,
             0xFF38E070, 0xFFFF4A28, 0xFF8068E0, 0xFFFFF0C8,
+            0xFFA0FFC8,
         };
 
         // The line of light as it's drawn: the points walked, oldest first, at most Reach long.
@@ -443,11 +445,13 @@ namespace WorldServer.core.objects
                 (cx, cy) = (cx + p.X / loop.Count, cy + p.Y / loop.Count);
             foreach (var p in loop)
                 reach = Math.Max(reach, Dist((cx, cy), p));
+            var struck = 0;
             // who was inside as it closed is caught, wherever they've got to as it strikes
             foreach (var e in EnemiesNear(cx, cy, reach + GlyphEdge))
             {
                 if (!GlyphHolds(loop, e.X, e.Y))
                     continue;
+                struck++;
                 var enemy = e;
                 After(GlyphStrikeMs, (w, t) =>
                 {
@@ -459,6 +463,8 @@ namespace WorldServer.core.objects
                     RelicDamage(enemy, damage, ref t, false);
                 });
             }
+            // the Quill of the Stolen Dawn takes light from each (Player.RelicPowers.cs)
+            GlyphStruck(struck, grand);
             // a pool of ink left where it was
             if (d.PulseDamage > 0)
                 for (var at = GlyphPulseMs; at <= d.Linger; at += GlyphPulseMs)

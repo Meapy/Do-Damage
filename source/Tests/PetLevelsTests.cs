@@ -13,7 +13,7 @@ namespace Tests
     public class PetLevelsTests
     {
         private static readonly Lazy<Resources> Res = new Lazy<Resources>(() =>
-            new Resources(Path.Combine(AppContext.BaseDirectory, "resources"), true, false));
+            GameFiles.Resources);
 
         [Fact]
         public void LevelsGrowAndStopAtTheSizesLast()

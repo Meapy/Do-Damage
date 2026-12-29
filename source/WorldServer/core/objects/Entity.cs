@@ -21,13 +21,6 @@ namespace WorldServer.core.objects
     {
         private const float COL_SKIP_BOUNDARY = 0.4f;
 
-        // used for behaviour system
-        // Hashset to have non duplicates
-        private readonly HashSet<string> Labels = new HashSet<string>();
-        public bool HasLabel(string labelName) => Labels.Contains(labelName.ToLower());
-        public bool SetLabel(string labelName) => Labels.Equals(labelName.ToLower());
-        public bool RemoveLabel(string labelName) => Labels.Remove(labelName.ToLower());
-
         private StatTypeValue<int> _altTextureIndex;
         private StatTypeValue<string> _name;
         private StatTypeValue<int> _size;
@@ -383,12 +376,15 @@ namespace WorldServer.core.objects
 
             var prevX = X;
             var prevY = Y;
-            X = x;
-            Y = y;
+            // both at once, so those who see it are told once
+            var movedX = _x.Change(x);
+            if ((_y.Change(y) || movedX) && HasStatListeners)
+                InvokeMoved();
             PrevX = prevX;
             PrevY = prevY;
 
             _spawnPoint ??= new Position(X, Y);
+            (this as Enemy)?.Moved();
         }
 
         public virtual void OnChatTextReceived(Player player, string text)

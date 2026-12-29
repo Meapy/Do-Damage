@@ -25,19 +25,19 @@ namespace WorldServer.logic
         private static MobDrops[] R2Mob(string potion, params MobDrops[] extra) => new MobDrops[]
         {
             new Threshold(0.01, LootTemplates.MountainDrop()),
-            new Threshold(0.01, new ItemLoot(potion, 0.05)),
+            new Threshold(0.01, new ItemLoot(potion, 0.025)),
         }.Concat(extra).ToArray();
 
         private static MobDrops[] R2Quest(string potionA, string potionB, params MobDrops[] extra) => new MobDrops[]
         {
             new Threshold(0.025,
-                new TierLoot(10, ItemType.Weapon, 0.08), new TierLoot(11, ItemType.Weapon, 0.04),
-                new TierLoot(11, ItemType.Armor, 0.08), new TierLoot(12, ItemType.Armor, 0.04),
-                new TierLoot(4, ItemType.Ability, 0.08), new TierLoot(5, ItemType.Ability, 0.04),
-                new TierLoot(4, ItemType.Ring, 0.08), new TierLoot(5, ItemType.Ring, 0.04)),
+                new TierLoot(10, ItemType.Weapon, 0.04), new TierLoot(11, ItemType.Weapon, 0.02),
+                new TierLoot(11, ItemType.Armor, 0.04), new TierLoot(12, ItemType.Armor, 0.02),
+                new TierLoot(4, ItemType.Ability, 0.04), new TierLoot(5, ItemType.Ability, 0.02),
+                new TierLoot(4, ItemType.Ring, 0.04), new TierLoot(5, ItemType.Ring, 0.02)),
             new Threshold(0.025,
-                new ItemLoot(potionA, 0.3), new ItemLoot(potionB, 0.3),
-                new ItemLoot("Potion of Life", 0.02), new ItemLoot("Potion of Mana", 0.02)),
+                new ItemLoot(potionA, 0.15), new ItemLoot(potionB, 0.15),
+                new ItemLoot("Potion of Life", 0.01), new ItemLoot("Potion of Mana", 0.01)),
         }.Concat(extra).ToArray();
 
         // a little monster's quip now and then, over its head only (not in chat), to whoever is near

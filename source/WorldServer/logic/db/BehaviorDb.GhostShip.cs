@@ -189,16 +189,16 @@ namespace WorldServer.logic
                     new Reproduce("Vengeful Spirit", densityMax: 1, coolDown: 5000),
                     new TossObject("Water Mine", 5, coolDown: 2250),
                     new TimedTransition(10000, "countdown"),
-                    new State("2",
+                    new State("midfight2",
                         new SetAltTexture(0),
                         new ReturnToSpawn(speed: 1),
                         new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable),
                         new Shoot(10, count: 4, projectileIndex: 0, coolDownOffset: 800, angleOffset: 270, coolDown: 1000),
                         new Shoot(10, count: 4, projectileIndex: 0, coolDownOffset: 800, angleOffset: 90, coolDown: 1000),
                         new Shoot(8.4, count: 1, projectileIndex: 1, coolDown: 1250),
-                        new TimedTransition(3000, "1")
+                        new TimedTransition(3000, "midfight1")
                         ),
-                    new State("1",
+                    new State("midfight1",
                         new Prioritize(
                             new Follow(0.8, 8, 1),
                             new Wander(0.5)
@@ -206,7 +206,7 @@ namespace WorldServer.logic
                         new Taunt(1.00, "Fire at will!"),
                         new Shoot(8.4, count: 2, shootAngle: 25, projectileIndex: 1, coolDown: 1250),
                         new Shoot(8.4, count: 6, projectileIndex: 0, shootAngle: 10, coolDown: 950),
-                        new TimedTransition(4000, "2")
+                        new TimedTransition(4000, "midfight2")
                         )
                     ),
                 new State("countdown",
@@ -243,10 +243,10 @@ namespace WorldServer.logic
                 new ItemLoot("Trap of the Vile Spirit", 0.001)
                 ),
             new Threshold(.005,
-                LootTemplates.BasicDrop()
+                LootTemplates.EventDrop()
                 ),
             new Threshold(.005,
-                LootTemplates.BasicPots()
+                LootTemplates.EventPots()
                 ),
             new ItemLoot("Lil' Ghost Ship Generator", 0.015)
             )

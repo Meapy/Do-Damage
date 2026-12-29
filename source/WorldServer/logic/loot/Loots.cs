@@ -21,16 +21,17 @@ using WorldServer.networking.packets.outgoing;
 
 namespace WorldServer.logic.loot
 {
+    // what a realm set piece's chest holds (core/setpieces)
     public class ChestLoot
     {
-        private readonly static List<MobDrops> ChestItems = new List<MobDrops>();
+        private readonly MobDrops[] _drops;
 
-        public ChestLoot(params MobDrops[] drops) => ChestItems.AddRange(ChestItems);
+        public ChestLoot(params MobDrops[] drops) => _drops = drops;
 
         public IEnumerable<Item> CalculateItems(GameServer core, Random random, int min, int max)
         {
             var consideration = new List<LootDef>();
-            foreach (var i in ChestItems)
+            foreach (var i in _drops)
                 i.Populate(consideration);
 
             var retCount = random.Next(min, max);
@@ -39,7 +40,9 @@ namespace WorldServer.logic.loot
             {
                 if (random.NextDouble() < i.Probabilty)
                 {
-                    yield return core.Resources.GameData.Items[core.Resources.GameData.IdToObjectType[i.Item]];
+                    yield return i.Item == null
+                        ? Loot.Pick(Loot.GetItems(i.ItemType, i.Tier))
+                        : core.Resources.GameData.Items[core.Resources.GameData.IdToObjectType[i.Item]];
                     retCount--;
                 }
 
@@ -72,7 +75,7 @@ namespace WorldServer.logic.loot
         private static readonly object ChristmasUntieredItemsLock = new object();
 
         // a pool's item, each as likely as the others but TierLoot.ExtraPoolItems at their weight
-        private static Item Pick(List<Item> items)
+        internal static Item Pick(List<Item> items)
         {
             double Weight(Item i) => TierLoot.ExtraPoolItems.TryGetValue(i.ObjectId, out var e) ? e.Weight : 1;
             var r = Random.Shared.NextDouble() * items.Sum(Weight);
@@ -82,7 +85,7 @@ namespace WorldServer.logic.loot
             return items[^1];
         }
 
-        public List<Item> GetItems(ItemType itemType, int tier)
+        public static List<Item> GetItems(ItemType itemType, int tier)
         {
             if (Items.TryGetValue(itemType, out var keyValuePairs))
                 if (keyValuePairs.TryGetValue(tier, out var items))
@@ -262,6 +265,36 @@ namespace WorldServer.logic.loot
         public static double Chance(double probability, double boost, double worldRate) =>
             Math.Min(1, probability * boost) * worldRate;
 
+        // What the timed events running now (ServerEvents) multiply an item's own chance by, before the
+        // boosts. The Necromantic Relic's is already in its chance (BossResurrection.AddRelicDrop).
+        public static double EventRate(Item item, ServerEvent[] events, DateTime utcNow)
+        {
+            if (ServerEvents.IsStatPotion(item.ObjectId))
+                return ServerEvents.PotionChance(events, utcNow);
+            if (item.BagType != WhiteBag)
+                return 1;
+            var white = ServerEvents.WhiteChance(events, utcNow);
+            return Shared.crucible.CrucibleRules.IsWhiteBag(item.ObjectId)
+                ? white * ServerEvents.CrucibleWhiteChance(events, utcNow)
+                : white;
+        }
+
+        // the stat (its index) each Potion of Max maxes. Life's and Mana's aren't here: they drop as
+        // often whether it's maxed or not
+        public static readonly Dictionary<string, int> MaxPotionStats = new Dictionary<string, int>
+        {
+            ["Potion of Max Attack"] = 2,
+            ["Potion of Max Defense"] = 3,
+            ["Potion of Max Speed"] = 4,
+            ["Potion of Max Dexterity"] = 5,
+            ["Potion of Max Vitality"] = 6,
+            ["Potion of Max Wisdom"] = 7,
+        };
+
+        // a Potion of Max drops half as often for a character whose stat is at its highest already
+        public static double MaxPotionRate(string item, Func<int, bool> maxed) =>
+            item != null && MaxPotionStats.TryGetValue(item, out var stat) && maxed(stat) ? 0.5 : 1;
+
         // a boss's drops under a LootRate: that share of them, rounded up, picked at random
         public static List<Item> KeepShare(List<Item> drops, double share)
         {
@@ -329,9 +362,7 @@ namespace WorldServer.logic.loot
             }
 
             var events = enemy.GameServer.Configuration.serverSettings.events;
-            var potionChance = ServerEvents.PotionChance(events, DateTime.UtcNow);
             var potionAmount = ServerEvents.PotionAmount(events, DateTime.UtcNow);
-            var crucibleWhite = ServerEvents.CrucibleWhiteChance(events, DateTime.UtcNow);
 
             var privDrops = new Dictionary<Player, IList<Item>>();
             var shares = new Dictionary<Player, double>();
@@ -403,16 +434,15 @@ namespace WorldServer.logic.loot
                         }
 
                         // a stat potion during an event (ServerEvents): its own chance and its amount
-                        // multiplied, the boosts on top as for any drop; a Crucible white bag's chance too
+                        // multiplied, the boosts on top as for any drop; a white bag item's chance too
                         var potion = ServerEvents.IsStatPotion(item.ObjectId);
                         var seasonalDropKey = i.SeasonalKey == null ? null : SeasonalDropKey(enemy, player, i);
                         var itemChance = seasonalDropKey != null
                             && player.Client.GameServer.Database.Conn.KeyExists(seasonalDropKey)
                                 ? i.RepeatProbability
                                 : i.Probabilty;
-                        var own = potion ? itemChance * potionChance
-                            : Shared.crucible.CrucibleRules.IsWhiteBag(item.ObjectId) ? itemChance * crucibleWhite
-                            : itemChance;
+                        var own = itemChance * EventRate(item, events, DateTime.UtcNow);
+                        own *= MaxPotionRate(item.ObjectId, player.IsStatMaxed);
                         // Hard Mode: a white bag's item twice as likely, the Necromantic Relic 1.5 times
                         if (player.IsHardMode)
                             own *= core.HardModeRules.DropRate(item);

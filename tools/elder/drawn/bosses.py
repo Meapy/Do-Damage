@@ -1,8 +1,8 @@
-"""What makes each boss an Elder's: the lights, fires and bigger strikes put on its own pictures (lift.py).
+"""What makes each boss an Elder's: the lights, fires and flashes put on its own pictures (lift.py).
 A painter takes a `Frame`; `f.alt` is the AltTexture it's drawn for (0: the boss as it stands)."""
 import math
 
-from .lift import BLOOD, FIRE, FROST, GHOST, GOLD, LEAF, SAND, SMOKE, STAR, STEEL, VENOM, VOID, WATER
+from .lift import BLOOD, FIRE, FROST, GHOST, GOLD, LEAF, SAND, SMOKE, STAR, SOUL, STEEL, VENOM, VIOLET, VOID, WATER
 
 LEG = ("#8cff70", "#3fe033", "#00b831", "#057023", "#033c18")
 FEATHER = ("#ffd0c0", "#ff7a5c", "#e03030", "#960c24", "#4a0818")
@@ -10,6 +10,7 @@ HEXES = ("#fff0ff", "#e0a0ff", "#a050ff", "#5a1cc8", "#280a6c")
 STONE = ("#fff8ec", "#d8d0d4", "#b5adb2", "#93888f", "#5a5058")
 CONFETTI = ("#ff5c8c", "#ffe040", "#50e0ff", "#80f060", "#c070ff")
 MIST = ("#ffffff", "#e4f4ff", "#b8dcf4", "#86b0d8", "#5a7cb0")
+ARC = ("#ffffff", "#dff6ff", "#7fd4ff", "#2f7fd6", "#1c3f7a")
 
 
 # the Elder dungeons' own
@@ -25,12 +26,7 @@ def dreadstump(f):
     if f.p == 3:
         f.spark(OXY(15), OXY(3, 1), 3, FIRE)
     if f.strike:
-        f.blast(55, 38, 9, FIRE, n=9, seed=4)
-        f.breath(56, 38, 13, 6, 9, FIRE, seed=3)
-        f.ball(76, 38, 6, ("#c8ccd8", "#7c8296", "#484c60", "#282a3c", "#14141f"))
-        for dx, dy, r in ((-9, -8, 2), (-5, 7, 2), (-14, 9, 1.5), (-17, -9, 1.5)):
-            f.ball(76 + dx, 38 + dy, r, SMOKE, "back")
-        f.motes(9, FIRE, seed=5, box=(56, 26, 80, 47), on="front")
+        f.flash(*f.tip(), FIRE)
 
 
 def OXY(v, axis=0):
@@ -48,21 +44,7 @@ def arachna(f):
     f.glow("#ffffff", ramp=("#ffffff", "#ffffff", "#f0ffe0", "#c0e0a0", "#80a060"), light=0)
     f.motes(5, VENOM, seed=3, box=(10, 38, 38, 47), rise=-1, on="front")
     if f.strike:
-        for k, (y, r) in enumerate(((27, 3), (37, 5), (45, 3))):
-            f.trailed(66 + (k == 1) * 16, y, r, VENOM, 14 + 6 * (k == 1), seed=k)
-        web(f, 45, 36, 34)
-        f.motes(8, VENOM, seed=8, box=(46, 24, 90, 47), on="front")
-
-
-def web(f, x, y, r):
-    """A fan of web thrown to the right."""
-    for a in (-34, -17, 0, 17, 34):
-        for d in range(4, r):
-            f.px(x + d * math.cos(math.radians(a)), y + d * math.sin(math.radians(a)) * .8, "#dcf0e0" if d % 5 else "#ffffff", "back")
-    for d in (d for d in (12, 20, 28) if d < r):
-        for a in range(-34, 35, 2):
-            s = d - 2.2 * math.cos(math.radians((a % 17 - 8.5) * 10))
-            f.px(x + s * math.cos(math.radians(a)), y + s * math.sin(math.radians(a)) * .8, "#b4d4bc", "back")
+        f.flash(24, 44, VENOM)
 
 
 def mixcoatl(f):
@@ -75,9 +57,7 @@ def mixcoatl(f):
     if f.p == 3:
         f.spark(OXY(1), OXY(1, 1), 4, STEEL)
     if f.strike:
-        f.arc(34, 30, 48, 13, -52, 46, STEEL, squash=.62)
-        f.arc(30, 30, 42, 5, -40, 36, FIRE, squash=.62)
-        f.motes(9, FIRE, seed=6, box=(60, 12, 92, 46), on="front")
+        f.flash(OXY(10), OXY(11, 1), STEEL)
 
 
 def stheno(f):
@@ -87,14 +67,7 @@ def stheno(f):
     f.glow("#ea1d2e", "#d11a2a", "#d1192c", ramp=BLOOD)
     f.motes(7, VENOM, seed=4, box=(6, 4, 42, 28))
     if f.strike:
-        for k, (y, bend) in enumerate(((24, -9), (32, 0), (40, 8))):
-            f.limb([(40, 30), (52, 30 + bend * .3), (64, y - 4 + 2 * k), (76 + 6 * (k == 1), y)], [2, 4, 4, 5], VENOM, "front")
-            hx = 78 + 6 * (k == 1)
-            f.ball(hx, y, 3.4, VENOM)
-            f.px(hx + 1, y - 1, "#b01020")
-            f.px(hx + 4, y + 1, "#ffffff")
-            f.px(hx + 4, y + 2, "#ffffff")
-        f.motes(8, VENOM, seed=9, box=(48, 16, 92, 46), on="front")
+        f.flash(*f.tip(), VENOM)
 
 
 def septavius(f):
@@ -106,25 +79,69 @@ def septavius(f):
                 f.px(OXY(x) + i, OXY(2, 1) + j, f.ramp(FIRE)[c])
     f.motes(7, GHOST, seed=2, box=(2, 24, 40, 46))
     if f.strike:
-        for x, y, r, s in ((84, 31, 5, 1), (68, 22, 4, 2), (67, 41, 4, 3), (54, 32, 3, 4)):
-            f.trailed(x, y, r, GHOST, 15, seed=s, skull=r > 3)
+        f.flash(*f.tip(), GHOST)
 
 
 def limon(f):
-    f.flames(FIRE, h=8, seed=2, sides=1, x1=24, gaps=.25)
-    f.flames(FROST, h=8, seed=5, sides=1, x0=24, gaps=.25)
-    f.eyes("#ffffff", ramp=("#ffffff", "#ffffff", "#ffffd0", "#ffe0a0", "#ffc060"), tol=1)
-    f.motes(6, FIRE, seed=3, box=(1, 8, 20, 44))
-    f.motes(6, FROST, seed=4, box=(28, 8, 47, 44))
-    if f.strike:
-        for i in range(44):
-            a = i / 44 * 2.6 * math.pi
-            for s, ramp in ((1, FIRE), (-1, FROST)):
-                y = 30 + s * 9 * math.sin(a) * (1 - i / 60)
-                r = 2.6 - i * .02
-                f.ball(42 + i, y, r, ramp, "back" if math.cos(a) * s < 0 else "front")
-        f.blast(86, 30, 9, FIRE, n=8, seed=2, on="back")
-        f.blast(87, 31, 6, FROST, n=6, seed=3)
+    """A little fire on the red one's shoulder and frost on the blue one's, clear of the crown and the faces.
+    The two gems under them swell and go off as the shots leave, then cool."""
+    for x, h, w, ramp, beat in ((13, 14, 3.4, FIRE, 0), (17, 9, 2.2, FIRE, 2), (11, 6, 1.6, FIRE, 4),
+                                (35, 14, 3.4, FROST, 1), (31, 9, 2.2, FROST, 3), (37, 6, 1.6, FROST, 5)):
+        lick(f, x, 25, h, w, ramp, beat)
+    limon_faces(f)
+    f.motes(3, FIRE, seed=3, box=(5, 6, 16, 26), big=.2)
+    f.motes(3, FROST, seed=4, box=(33, 6, 43, 26), big=.2)
+    if f.p > 2:
+        for x, ramp in ((15, FIRE), (33, FROST)):
+            gem(f, x, 41, VIOLET if f.dead else ramp, f.p == 3)
+
+
+def limon_fallen(f):
+    """Its remains: the fire's out."""
+    limon_faces(f)
+
+
+def limon_faces(f):
+    """Four white eyes on plain red and plain blue; raised, a split or two in each, well off the eyes."""
+    if f.dead:
+        for line in (((13, 26), (14, 27), (14, 28), (15, 28)), ((18, 34), (17, 35), (17, 36)),
+                     ((36, 26), (35, 27), (35, 28)), ((30, 25), (30, 26), (29, 27), (30, 28))):
+            for k, (x, y) in enumerate(line):
+                f.tint(x, y, SOUL[1] if k == 1 else SOUL[4], .75)
+    for x, y in ((2, 7), (4, 7), (11, 7), (13, 7)):
+        cx, cy = f.at(x, y)
+        for i, j in ((0, 0), (1, 0), (0, 1), (1, 1)):
+            f.px(cx + i, cy + j, "#ffffff" if not f.dead else SOUL[1 if i and j else 0])
+
+
+def lick(f, x, y, h, w, ramp, beat=0):
+    """A tongue of fire behind it, `h` high and `w` to a side from its foot at (x, y), its tip swaying."""
+    q = f.ramp(ramp)
+    beat += (0, 2, 4, 1, 3)[f.p] * 1.3
+    h += 2 * math.sin(beat)
+    for k in range(int(h) + 1):
+        t = k / h
+        mid = x + 2.2 * t * math.sin(beat + t * 3)
+        half = w * (1 - t) ** .7
+        for i in range(int(mid - half), int(mid + half) + 1):
+            edge = abs(i - mid) / max(.8, half)
+            f.px(i, y - k, q[min(4, int(1 + edge * 1.3 + t * 1.9))], "back")
+
+
+def gem(f, x, y, ramp, off):
+    """A gem at (x, y), going `off` with four short points of light, or still hot from it."""
+    r = 5 if off else 3
+    if off:
+        f.pool(x, y, 8, ramp[2], .35)
+        for k in range(6, 8):
+            for i, j in ((k, 0), (-k, 0), (0, -k)):
+                f.px(x + i, y + j, ramp[k - 5])
+    y += 0 if off else 2
+    for j in range(-r, r + 1):
+        for i in range(-r, r + 1):
+            d = abs(i) + abs(j)
+            if d <= r:
+                f.px(x + i, y + j, ramp[min(4, d * 5 // (r + 1) + (0 if off else 1))])
 
 
 def malphas(f):
@@ -137,31 +154,23 @@ def malphas(f):
     f.pool(26, 36, 7, "#fff6a0", .55)
     f.motes(10, FIRE, seed=2, box=(1, 4, 46, 44))
     if f.strike:
-        f.breath(40, 30, 40, 6, 20, FIRE, seed=8, on="back")
-        f.ball(80, 30, 9, FIRE, soft=1.2)
-        f.skull(81, 30, eye="#8a1a0a")
-        f.motes(9, FIRE, seed=9, box=(50, 12, 94, 46), on="front")
+        f.flash(*f.tip(), FIRE)
 
 
 def ruthven(f):
     f.eyes("#d30017", ramp=BLOOD, trail=3)
     f.flames(BLOOD, h=5, seed=4, sides=1, top=26, gaps=.4)
-    for k, (x, y) in enumerate(((8, 13), (39, 10), (43, 25)) if not f.strike else ()):
+    for k, (x, y) in enumerate(((8, 13), (39, 10), (43, 25))):
         bat(f, x + (f.p * (k + 1)) % 3 - 1, y + (f.p + k) % 3 - 1, f.p + k)
     if f.strike:
-        f.arc(36, 30, 40, 7, -44, 44, BLOOD, squash=.6, on="back")
-        for k, (x, y) in enumerate(((56, 20), (66, 34), (76, 18), (84, 29), (74, 43), (56, 44))):
-            bat(f, x, y, k, big=k % 2 == 1)
+        f.flash(OXY(8) + 1, OXY(9, 1), BLOOD)
 
 
-def bat(f, x, y, beat=0, big=False):
+def bat(f, x, y, beat=0):
     c = {"k": "#1e1428", "r": "#d8182c", "h": "#4c2a50", "e": "#ffe070"}
     up = ("k.....k", "kr.k.rk", "krkhkrk", ".kkekk.", "...k...")
     down = ("...k...", ".kkhkk.", "krkekrk", "kr.k.rk", "k.....k")
     rows = down if beat % 2 else up
-    if big:
-        rows = ("k........k", "kk.k..k.kk", "krkkhhkkrk", "krrkekerrk", ".krkhhkrk.", "..k.kk.k..") if not beat % 2 else \
-            ("...k..k...", ".kkkhhkkk.", "krrkekerrk", "krkkhhkkrk", "kk..kk..kk", "k........k")
     if f.dead:
         c.update(r="#109c78", e="#f0fff4")
     f.stamp(rows, c, int(x) - 3, int(y) - 2)
@@ -180,16 +189,7 @@ def party_god(f):
     if f.p < 3:
         f.spark(OXY(15) + 1, OXY(4, 1), 3, GOLD)
     if f.strike:
-        f.pool(38, 26, 6, "#ffe680", .4)
-        for k, a in enumerate(range(-40, 41, 16)):
-            c = CONFETTI[k % 5]
-            for d in range(6, 38):
-                yy = 28 + d * math.sin(math.radians(a)) * .7 + 1.8 * math.sin(d * .55 + k)
-                f.px(48 + d * math.cos(math.radians(a)), yy, ("#a4ffd0" if d % 4 else "#3ce8a4") if f.dead else c if d % 6 < 4 else "#ffffff")
-        f.blast(49, 28, 9, GOLD, n=10, seed=2)
-        for k in range(14):
-            x, y = r.uniform(58, 92), r.uniform(8, 46)
-            f.stamp(("cc", "cc"), {"c": CONFETTI[k % 5] if not f.dead else "#3ce8a4"}, int(x), int(y))
+        f.flash(*f.tip(), GOLD)
 
 
 def davy(f):
@@ -205,34 +205,56 @@ def davy(f):
     if f.p < 3:
         f.spark(OXY(14), OXY(5, 1), 3, STEEL)
     if f.strike:
-        f.arc(34, 30, 52, 14, -48, 48, WATER, squash=.6)
-        f.arc(30, 30, 44, 4, -38, 38, STEEL, squash=.6)
-        f.motes(12, WATER, seed=8, box=(50, 10, 94, 46), on="front")
+        f.flash(OXY(14), OXY(11, 1), WATER)
 
 
 def thessal(f):
-    f.eyes("#323825", ramp=WATER, tol=4)
-    f.motes(9, WATER, seed=3, box=(1, 6, 46, 46), big=.5)
+    """Sea about her feet and a coral crown; as she strikes her hair whirls round her, the sea with it."""
+    f.true("#e6feaa", "#cbe096", "#b0c483")
+    f.eyes("#323825", "#2d3813", ramp=WATER, tol=4, light=.15, r=2)
     if f.p < 3:
-        s = f.p % 3
-        f.limb([(4, 45), (13, 47), (28, 46), (42, 44), (45, 37 + s), (41, 34 + s)], [3, 4, 4, 4, 3, 2], WATER)
-        f.limb([(43, 20 + s), (46, 27), (44, 34)], [1.5, 2.4, 1.5], WATER)
-        crown(f, *(f.mid("#63b275", "#63b274") or (20, 17)))
+        swell(f, 18, 17, 3)
+        spots = ((3, 33, 1), (34, 36, 1), (39, 27, 0), (5, 15, 0), (33, 17, 1))
     else:
-        for k, y in enumerate((20, 28, 36, 43)):
-            q = math.sin(f.p * 2 + k * 1.4) * 4
-            f.limb([(24 - 15 + k * 2 + q, y), (24 + q, y + 4), (24 + 15 - k * 2 + q, y - 1)], [2, 3, 2], WATER, "front" if k % 2 else "back")
+        swell(f, 21, 12, 2)
+        spots = ((4, 36, 1), (40, 33, 1), (36, 41, 0), (6, 26, 0), (44, 20, 1))
+    for k, (x, y, big) in enumerate(spots):
+        bubble(f, x, y - (f.p + k) % 3, big)
+    crown(f, (f.mid("#63b275", "#63b274") or (20, 17))[0], 21)
     if f.strike:
-        for k, (y0, amp) in enumerate(((22, 5), (32, -6), (41, 4))):
-            f.limb([(41, 24 + k * 8), (53, y0 + amp), (67, y0 - amp), (82 + 5 * (k == 1), y0)], [3, 5, 5, 3], WATER)
-            f.ball(84 + 5 * (k == 1), y0, 3.4, WATER)
-        f.motes(12, WATER, seed=8, box=(48, 8, 94, 47), on="front", big=.5)
+        f.flash(23, 35, WATER, 4, light=0)
+
+
+def thessal_fallen(f):
+    """Her remains: lying on their side, so with no sea or bubbles."""
+    f.true("#e6feaa", "#cbe096", "#b0c483")
+    crown(f, (f.mid("#63b275", "#63b274") or (20, 17))[0], 21)
+
+
+def swell(f, cx, half, high):
+    """Low water round its feet: waves behind, a line of foam in front, lapping from step to step."""
+    q = f.ramp(WATER)
+    for x in range(cx - half, cx + half + 1):
+        t = 1 - ((x - cx) / (half + 1)) ** 2
+        lap = math.sin(x * .55 + f.p * 1.4)
+        top = 47 - int(round(high * t ** .5 + 1.5 * t * lap))
+        for y in range(top, 48):
+            f.px(x, y, q[min(3, y - top + (0 if lap > .3 else 1))], "back")
+        if t > .25 and math.sin(x * .6 - f.p * 1.4) > .2:
+            f.px(x, 47, q[1])
+
+
+def bubble(f, x, y, big):
+    """A round bubble, clear in its middle, its shine at the upper left."""
+    q = f.ramp(WATER)
+    rows = (".bb.", "a..c", "b..c", ".cc.") if big else ("ab", "bc")
+    f.stamp(rows, {"a": q[0], "b": q[1], "c": q[3]}, x, y, "back")
 
 
 def crown(f, x, y):
-    """A small crown of coral."""
-    c = {"p": "#ff8a70", "q": "#ffc8a8", "g": "#ffd040"} if not f.dead else {"p": "#3ce8a4", "q": "#a4ffd0", "g": "#c0d0ae"}
-    f.stamp(("q..q..q", "p..p..p", "pp.p.pp", ".ggggg."), c, int(x) - 4, int(y) - 5)
+    """A small crown of coral, standing on its head."""
+    c = {"p": "#ff8a70", "q": "#ffe0c8", "g": "#ffd040", "d": "#a86a14"} if not f.dead else {"p": "#3ce8a4", "q": "#a4ffd0", "g": "#c0d0ae", "d": "#40564e"}
+    f.stamp(("q..q..q", "p..p..p", "pp.p.pp", "ggggggg", ".ddddd."), c, int(x) - 3, int(y) - 6)
 
 
 def tomb_defender(f):
@@ -244,13 +266,8 @@ def tomb_defender(f):
     f.motes(9, SAND, seed=3, box=(1, 26, 46, 47), big=.5)
     f.flames(SAND, h=4, seed=5, sides=0, top=34, gaps=.3)
     if f.strike:
-        for k in range(5):
-            x, h = 48 + k * 9, (13, 20, 26, 17, 10)[k]
-            for i in range(-4, 5):
-                top = 47 - h * (1 - abs(i) / 4.6)
-                for y in range(int(top), 48):
-                    f.px(x + i, y, f.ramp(SAND)[1 if i < -1 else 2 if i < 1 else 3 if i < 3 else 4])
-        f.motes(14, SAND, seed=9, box=(46, 16, 92, 44), on="front", big=.5)
+        for x in (13, 35):
+            f.flash(x, 45, SAND)
 
 
 def tomb_support(f):
@@ -260,9 +277,7 @@ def tomb_support(f):
     f.spark(5, 12 + f.p % 3, 2 + f.p % 2, STAR, "back")
     f.spark(42, 9 + (f.p + 1) % 3, 3 - f.p % 2, STAR, "back")
     if f.strike:
-        f.arc(58, 29, 26, 11, -78, 78, STAR, squash=.72)
-        for x, y, s in ((54, 17, 3), (62, 30, 4), (54, 42, 3), (91, 14, 2), (91, 44, 2)):
-            f.spark(x, y, s, STAR)
+        f.flash(24, 33, STAR)
 
 
 def halo(f, x, y, r, ramp):
@@ -289,16 +304,11 @@ def tomb_attacker(f):
     if f.p == 3:
         f.spark(OXY(10) + 1, OXY(2, 1), 4, LEAF)
     if f.strike:
-        f.breath(50, 29, 24, 3, 10, LEAF, seed=5)
-        f.ball(80, 29, 7, LEAF, soft=.6)
-        f.spark(80, 28, 5, GOLD)
-        for k in range(4):
-            f.limb([(54 + k * 10, 47), (55 + k * 10, 42), (53 + k * 10 + k % 2 * 4, 37 - k % 2 * 3)], [4, 3, 1], LEAF)
-        f.motes(8, LEAF, seed=9, box=(50, 12, 94, 46), on="front", big=.6)
+        f.flash(*f.tip(), LEAF)
 
 
 # the Nest's and the Draconis hall's dragons
-def dragon(ramp, eyes, tol=10, heat=5, mouth=(40, 37), wide=20, shape="breath"):
+def dragon(ramp, eyes, tol=10, heat=5, mouth=(40, 37)):
     def paint(f):
         lying = f.alt == 1
         f.eyes(*eyes, ramp=ramp, tol=tol, trail=0 if lying else 2)
@@ -307,25 +317,18 @@ def dragon(ramp, eyes, tol=10, heat=5, mouth=(40, 37), wide=20, shape="breath"):
         if f.p == 3:
             f.pool(mouth[0] - 4, mouth[1], 6, ramp[1], .5)
         if f.strike:
-            x, y = mouth
-            f.breath(x, y, 92 - x, 4, wide, ramp, seed=6)
-            if shape == "shards":
-                for dx, dy, n in ((16, -11, 10), (30, -13, 12), (24, 9, 10), (44, -10, 9), (42, 8, 10)):
-                    f.dart(x + dx, min(45, y + dy), n, ramp, half=1)
-            else:
-                f.blast(x + 3, y, 6, ramp, n=8, seed=3)
-            f.motes(12, ramp, seed=8, box=(50, 14, 94, 47), on="front")
+            f.flash(*mouth, ramp)
     return paint
 
 
 limoz = dragon(VENOM, ("#6eb8aa",), heat=4)
 limoz_hall = dragon(VENOM, ("#73ff2f",), heat=4, mouth=(43, 37))
-nikao = dragon(FROST, ("#b3faf2", "#b4faf3"), mouth=(28, 33), wide=22, shape="shards")
-nikao_hall = dragon(FROST, (), mouth=(34, 32), wide=22, shape="shards")
-pyyr = dragon(FIRE, ("#d0eb50",), heat=6, mouth=(40, 28), wide=24)
-pyyr_hall = dragon(FIRE, ("#f98d1b",), heat=6, mouth=(47, 27), wide=22)
-feargus = dragon(HEXES, ("#9f2a61",), heat=5, mouth=(42, 39), shape="shards")
-feargus_hall = dragon(HEXES, (), heat=5, mouth=(40, 37), shape="shards")
+nikao = dragon(FROST, ("#b3faf2", "#b4faf3"), mouth=(28, 33))
+nikao_hall = dragon(FROST, (), mouth=(34, 32))
+pyyr = dragon(FIRE, ("#d0eb50",), heat=6, mouth=(40, 28))
+pyyr_hall = dragon(FIRE, ("#f98d1b",), heat=6, mouth=(47, 27))
+feargus = dragon(HEXES, ("#9f2a61",), heat=5, mouth=(42, 39))
+feargus_hall = dragon(HEXES, (), heat=5, mouth=(40, 37))
 serpent = dragon(VENOM, (), heat=4, mouth=(41, 26))
 
 
@@ -333,21 +336,19 @@ def statue(f):
     """An ivory dragon: only a glimmer about it, and its breath."""
     f.motes(5, GOLD, seed=4, box=(2, 6, 45, 44))
     if f.strike:
-        f.breath(43, 33, 48, 4, 18, GOLD, seed=6)
+        f.flash(*f.tip(), GOLD)
 
 
 def wyvern(f):
-    f.eyes("#ff780f", ramp=FIRE, trail=4)
-    f.flames(GOLD, h=4, seed=3, sides=0, foot=32, gaps=.4)
-    five = (FIRE, VENOM, FROST, HEXES, GOLD)
-    for k, ramp in enumerate(five):
-        a = k * 1.257 + f.p * .5
-        f.ball(24 + 21 * math.cos(a), 25 + 15 * math.sin(a), 1.7, ramp, "back")
+    """The four dragons' powers and its own, held over its back: each keeps its place, bobbing a little,
+    as three poses going back and forth can't carry a circle round."""
+    f.eyes("#ff780f", ramp=FIRE, light=.2, r=2)
+    f.flames(GOLD, h=5, seed=3, sides=1, foot=24, gaps=.3, open_=True)
+    for k, ramp in enumerate((FIRE, VENOM, GOLD, FROST, HEXES)):
+        a = math.radians(200 + k * 29)
+        f.ball(24 + 21 * math.cos(a), 25 + 21 * math.sin(a) + round(math.sin(k * 2.2 + f.p * 1.5)), 2.3, ramp, "back")
     if f.strike:
-        for k, ramp in enumerate((FROST, VENOM, GOLD, FIRE, HEXES)):
-            y = 12 + k * 8
-            f.limb([(46, 29), (56, 29 + (y - 29) * .5), (70, y), (84, y)], [2, 3, 3.4, 2.6], ramp, "front")
-            f.ball(87, y, 3.6, ramp)
+        f.flash(44, 31, GOLD, 4, light=.15)     # in its open jaws
 
 
 def mirror(f):
@@ -355,7 +356,7 @@ def mirror(f):
     f.motes(9, FROST, seed=4)
     f.flames(FROST, h=4, seed=3, sides=0, gaps=.3)
     if f.strike:
-        f.breath(40, 38, 50, 5, 20, FROST, seed=6)
+        f.flash(24, 41, FROST)
 
 
 # the Shatters'
@@ -375,9 +376,7 @@ def sentinel(f):
     f.flames(FROST, h=5, seed=4, sides=1, gaps=.35)
     f.motes(6, FROST, seed=3)
     if f.strike:
-        f.arc(30, 34, 50, 15, -44, 34, FROST, squash=.7)
-        for k, (x, y) in enumerate(((50, 44), (58, 46), (67, 43), (75, 45))):
-            f.ball(x, y, 2 - k % 2 * .6, STONE)
+        f.flash(24, 44, FROST)
 
 
 def archmage(f):
@@ -392,12 +391,8 @@ def archmage(f):
         f.px(ex + dx, ey + 1, f.ramp(ramp)[2])
     hands = f.pts("#e6e6e6", "#b7d6e8")
     for k, (x, y) in enumerate(hands[:: max(1, len(hands) - 1)] if len(hands) > 1 else hands):
-        f.ball(OXY(x) + 1, OXY(y, 1), 2.6 + (f.p >= 3), FIRE if k else FROST)
+        f.ball(OXY(x) + 1, OXY(y, 1), 2.6 + (f.p >= 3) + (f.p == 4), FIRE if k else FROST)
     f.motes(8, ramp, seed=5)
-    if f.strike:
-        f.trailed(80, 22, 6, FIRE, 26, seed=2)
-        f.trailed(80, 38, 6, FROST, 26, seed=5)
-        f.arc(54, 30, 22, 3, -80, 80, HEXES, on="back")
 
 
 def king(f):
@@ -414,24 +409,8 @@ def king(f):
     f.flames(LEAF, h=4, seed=8, sides=0, top=28, gaps=.4)
     f.motes(8, GOLD, seed=3)
     if f.strike:
-        for k, y in enumerate((14, 30, 45)):
-            sword(f, 54 + 9 * (k == 1), y - (k == 2), 30)
-        f.arc(38, 30, 28, 5, -60, 60, BLOOD, on="back")
-
-
-def sword(f, x, y, n):
-    """A blade flying right."""
-    q, g = f.ramp(STEEL), f.ramp(GOLD)
-    for i in range(5):
-        f.px(x + i, y, "#6a3418" if i % 2 else "#8a4a20")
-    for j in range(-3, 4):
-        f.px(x + 5, y + j, g[1 if j < 0 else 2])
-        f.px(x + 6, y + j, g[3])
-    for i in range(7, n):
-        half = 2 if i < n - 5 else 1 if i < n - 2 else 0
-        for j in range(-half, half + 1):
-            f.px(x + i, y + j, q[0 if j == -half else 1 if j < 0 else 2 if j == 0 else 3])
-    f.spark(x + n - 6, y - 2, 2, STEEL)
+        for side in (-1, 1):
+            f.flash(*f.tip(side), BLOOD)
 
 
 # the Lost Halls'
@@ -442,18 +421,15 @@ def colossus(f):
     for x, y in cold:
         f.pool(OXY(x), OXY(y, 1), 3, f.ramp(HEXES)[3], .4)
     for x, y in cold:
-        for i, j, c in ((0, 0, 1), (1, 0, 2), (0, 1, 2), (1, 1, 3)):
-            f.px(OXY(x) + i, OXY(y, 1) + j, f.ramp(HEXES)[c])
+        f.lamp(OXY(x), OXY(y, 1), x, y, cold, f.ramp(HEXES)[1:], 1)
     for k in range(6):      # stones held up around him
         a = k * 1.047 + f.p * .35
         f.ball(24 + 19.5 * math.cos(a), 24 + 16 * math.sin(a), 1.3 + k % 3 * .6, STONE, "back")
     ramp = HEXES if len(cold) > 4 else GOLD
     f.motes(7, ramp, seed=4)
     if f.strike:
-        f.arc(38, 33, 48, 8, -40, 40, ramp, squash=.62)
-        f.arc(34, 33, 36, 5, -36, 36, ramp, squash=.62)
-        for k, (x, y, r) in enumerate(((60, 17, 3), (72, 26, 4), (66, 42, 4), (82, 38, 3), (54, 45, 2), (84, 18, 2))):
-            f.ball(x, y, r, STONE)
+        for side in (-1, 1):
+            f.flash(*f.tip(side), ramp)
 
 
 def malus(f):
@@ -480,25 +456,7 @@ def malus(f):
     f.flames(ramp if f.alt != 3 else MIST, h=5, seed=4, sides=0, gaps=.3)
     f.motes(9, ramp, seed=5)
     if f.strike:
-        ring(f, 68, 30, 17, ramp)
-        f.motes(9, ramp, seed=8, box=(48, 10, 92, 46), on="front")
-
-
-def ring(f, x, y, r, ramp):
-    """His sign: a ring in a ring, a light breaking in it."""
-    q = f.ramp(ramp)
-    for a in range(0, 720):
-        a = math.radians(a / 2)
-        f.px(x + r * math.cos(a), y + r * math.sin(a), q[1])
-        f.px(x + (r - 1) * math.cos(a), y + (r - 1) * math.sin(a), q[2])
-        f.px(x + (r + 1) * math.cos(a), y + (r + 1) * math.sin(a), q[3])
-    for k in range(48):
-        a = math.radians(k * 7.5)
-        if k % 6 < 3:
-            f.px(x + (r - 4) * math.cos(a), y + (r - 4) * math.sin(a), q[2])
-        if k % 6 == 4:
-            f.px(x + (r + 3) * math.cos(a), y + (r + 3) * math.sin(a), q[1])
-    f.blast(x, y, 12, ramp, n=8, seed=2)
+        f.flash(36, 32, ramp)
 
 
 def void_entity(f):
@@ -507,14 +465,7 @@ def void_entity(f):
     f.pool(25, 34, 6, f.ramp(VOID)[2], .6)
     f.motes(12, VOID, seed=4)
     if f.strike:
-        for k, (y, b) in enumerate(((14, -8), (30, 5), (45, 7))):
-            f.limb([(34, 32), (50, 30 + b), (64, y + (4 if k % 2 else -3)), (82, y)], [4, 5, 4, 1.4], VOID, "back")
-        f.ball(70, 30, 10, VOID, soft=1.5)
-        for j in range(-6, 7):
-            for i in range(-2, 3):
-                if abs(i) * 3 + abs(j) < 8:
-                    f.px(70 + i, 30 + j, "#ffffff" if abs(i) * 3 + abs(j) < 4 else "#1a0436")
-        f.motes(10, VOID, seed=9, box=(48, 8, 94, 46), on="front")
+        f.flash(25, 34, VOID)
 
 
 def void_still(f):
@@ -535,9 +486,7 @@ def bride(f):
     if f.p < 3:
         veil(f)
     if f.strike:
-        for k, r in enumerate((16, 27, 38)):
-            f.arc(40, 26, r, 5, -42, 42, ramp if k % 2 else BLOOD, squash=.8)
-        f.motes(8, BLOOD, seed=8, box=(52, 8, 88, 46), on="front", big=.7)
+        f.flash(OXY(7) + 1, OXY(5, 1), BLOOD)
 
 
 def veil(f):
@@ -561,25 +510,90 @@ def caretaker(f):
     f.motes(8, FIRE, seed=4, box=(20, 10, 46, 46))
     f.flames(GHOST, h=4, seed=3, sides=0, foot=40, gaps=.4)
     if f.strike:
-        f.breath(48, 33, 44, 5, 26, FIRE, seed=7)
-        for x, y in ((66, 27), (74, 38), (82, 29)):
-            f.skull(x, y, eye="#8a1a0a")
+        f.flash(*(lamp or f.tip()), FIRE)
+
+
+WISP = ("#4b894b", "#4f874e", "#6ab869", "#6fc16e", "#71c470", "#75d475", "#7ed87a", "#88ea85", "#8aea87",
+        "#a2c4a2", "#afd3af", "#bce3bc", "#cdf7cd")
 
 
 def skuld(f):
-    f.flames(LEAF, h=9, seed=5, sides=1, foot=24, gaps=.15)
-    f.eyes("#3b0000", "#ed002b", "#ff0004", ramp=("#ffb060", "#ff4030", "#d00820", "#7a0418", "#3b0000"), tol=4, light=.12)
-    f.glow("#deaa0e", "#dead0e", "#dea60e", "#dea30e", ramp=GOLD, light=.1, tol=3)
-    f.motes(8, LEAF, seed=4)
-    f.flames(BLOOD, h=3, seed=8, sides=0, top=30, gaps=.4)
-    if f.strike and f.alt in (0, 1):
-        for x, y, r, s in ((84, 29, 5, 1), (68, 17, 4, 2), (69, 41, 4, 3), (54, 29, 3, 4)):
-            f.trailed(x, y, r, LEAF, 16, seed=s, skull=r > 3)
+    """Ghost fire round his hem, clear of the head. What he shoots goes off over his open hand, or in the dark
+    of the cloak when that's spread, as it leaves (looks.py has the hand out by then), then cools."""
+    skuld_fire(f, 1)
+    skuld_body(f)
+    if f.p < 3:
+        return
+    if f.pts("#3b0000"):
+        orb(f, 36, 28, LEAF, f.p == 3)
+    else:
+        orb(f, *f.mid("#35001d"), LEAF, f.p == 3)
 
 
 def skuld_fading(f):
-    f.motes(6, LEAF, seed=4)
-    f.eyes("#ff0004", ramp=BLOOD, tol=4)
+    """Coming apart, his fire going down with him."""
+    skuld_fire(f, (9 - f.alt) / 5)
+    skuld_body(f)
+
+
+def skuld_fallen(f):
+    """His remains: the fire's out, and nothing looks back."""
+    skuld_body(f, False)
+
+
+def skuld_fire(f, k):
+    foot = [x for x in range(f.w) for y in range(38, 48) if f.solid(x, y)]
+    if not foot or k <= 0:
+        return
+    left, right = min(foot), max(foot)
+    for x, h, w, beat in ((left + 1, 12, 3, 0), (left - 2, 7, 2, 2), (left + 5, 15, 2.6, 4),
+                          (right - 1, 12, 3, 1), (right + 2, 7, 2, 3), (right - 5, 15, 2.6, 5)):
+        lick(f, x, 47, h * k, w, LEAF, beat)
+    f.motes(round(4 * k), LEAF, seed=4, box=(max(2, left - 4), 20, min(45, right + 4), 40), big=.2)
+
+
+def skuld_body(f, awake=True):
+    """His own pale greens and a robe that stays wine-red, not neon, where the light falls; dark sockets with
+    an ember in them, all red when he's angry. Raised, two thin splits in the robe."""
+    f.true(*WISP)
+    for x in range(0 if f.dead else f.w):
+        for y in range(48):
+            r, g, b, _ = f.body.getpixel((x, y))
+            if r > 160 and g < 90 and b > 70:
+                f.tint(x, y, "#b02a60", .85)
+    if f.dead:
+        for line in (((14, 39), (15, 40), (15, 41), (16, 42)), ((32, 37), (31, 38), (32, 39), (32, 40))):
+            for k, (x, y) in enumerate(line):
+                f.tint(x, y, SOUL[1] if k == 1 else SOUL[4], .75)
+    angry = f.pts("#ed002b", "#ff0004", tol=4)
+    if f.dead:
+        dark = "#0a1a1e"
+        eye = (dark, dark, SOUL[3], SOUL[2]) if angry else (dark, dark, dark, SOUL[2])
+    else:
+        dark = "#4a0010" if angry else "#26020a"
+        eye = ("#ff2a1c", "#ffd8a8", "#e00c14", "#ff2a1c") if angry else (dark, dark, dark, "#ff2a1c")
+    for x, y in angry or f.pts("#3b0000", tol=4):
+        cx, cy = f.at(x, y)
+        for k in range(4):
+            f.px(cx + k % 2, cy + k // 2, eye[k] if awake else dark)
+
+
+def orb(f, x, y, ramp, off):
+    """A round of ghost fire where he strikes from: going `off` with four short points of light, or cooling."""
+    if f.dead:
+        ramp = VIOLET
+    x, y = int(x), int(y) + (0 if off else 2)
+    r = 4 if off else 2
+    if off:
+        for k in range(5, 8):
+            for i, j in ((k, 0), (-k, 0), (0, -k), (0, k)):
+                if k < 7 or j < 0 or i:
+                    f.px(x + i, y + j, ramp[k - 4])
+    for j in range(-r, r + 1):
+        for i in range(-r, r + 1):
+            d = math.hypot(i, j)
+            if d <= r + .3:
+                f.px(x + i, y + j, ramp[min(4, int(d * (3.4 if off else 1.6) / r) + (0 if off else 1))])
 
 
 def esben(f):
@@ -596,10 +610,50 @@ def esben(f):
             for i in range(-1 if j > 2 else 0, 2 if j > 2 else 1):
                 f.px(x + i + (j - h) * (-.3 if x > 24 else .3), y - h + j, f.ramp(FROST)[1 if i < 0 else 2 if i == 0 else 3], "back")
     if f.strike:
-        for k, (x, y, n) in enumerate(((58, 15, 16), (70, 26, 20), (56, 34, 18), (74, 41, 16), (50, 44, 12))):
-            f.dart(x, y, n, FROST, half=1 + (k == 1))
-        f.breath(40, 28, 46, 3, 24, ("#e8fbff", "#b0e4fa", "#74bce8", "#4a88c8", "#30609c"), seed=5, on="back")
-        f.motes(10, FROST, seed=9, box=(48, 8, 94, 46), on="front")
+        f.flash(*f.tip(), FROST)
+
+
+def terrible(f):
+    """His glasses lit green by what he's holding, and his own fumes about his feet."""
+    lens = [(x, y) for x, y in f.pts("#210505", tol=4) if y < 7]       # his open mouth is the same black
+    for x, y in lens:
+        f.pool(OXY(x), OXY(y, 1), 3, f.ramp(VENOM)[2], .2)
+    for x, y in lens:
+        f.lamp(OXY(x), OXY(y, 1), x, y, lens, f.ramp(VENOM)[1:], 0)
+    f.motes(6, VENOM, seed=4, box=(6, 26, 42, 46))
+    flask = f.mid("#37c42d", "#00b82e", tol=6)
+    if flask:
+        x, y = flask
+        f.pool(x - 5, y, 8, f.ramp(VENOM)[2], .35)
+        f.flash(x, y, VENOM)
+
+
+def creation(f, charged=False):
+    """One green eye awake in all that flesh, and the stuff of the vats running off it. `charged`, with a
+    coil's current in it: it climbs from spike to spike."""
+    f.eyes("#00b82e", "#548920", ramp=ARC if charged else VENOM, tol=6, trail=0 if f.strike else 2, light=.3)
+    f.motes(7, ARC if charged else VENOM, seed=5, box=(5, 18, 43, 46), rise=1 if charged else -1)
+    if charged:
+        current(f, ARC)
+    if f.strike:
+        f.flash(*f.tip(), ARC if charged else VENOM)
+
+
+def creation_charged(f):
+    creation(f, True)
+
+
+def current(f, ramp):
+    """Short sparks jumping between the ends of it."""
+    ramp = f.ramp(ramp)
+    ends = [f.at(x, y) for x, y in f.pts("#916a76", tol=6)][::3]
+    rnd = f.rng(17)
+    for x, y in rnd.sample(ends, min(4, len(ends))):
+        for k in range(4):
+            f.px(x, y, ramp[k // 2], "front")
+            x, y = x + rnd.choice((-1, 1)), y - rnd.choice((0, 1, 1))
+    for x, y in ends[f.p % 2::4]:
+        f.spark(x, y, 1, ramp)
 
 
 def plain(f):

@@ -8,6 +8,7 @@ using WorldServer.core.objects.containers;
 using WorldServer.core.worlds;
 using WorldServer.core.worlds.impl;
 using WorldServer.networking;
+using WorldServer.utils;
 
 namespace WorldServer.core.net.handlers
 {
@@ -17,23 +18,6 @@ namespace WorldServer.core.net.handlers
         public abstract void Handle(Client client, NetworkReader rdr, ref TickTime time);
 
         public static bool IsAvailable(Client client) => client.GameServer.WorldManager.Nexus.MarketEnabled;
-
-        public static bool IsEnabledOrAdminOnly(Client client)
-        {
-            var player = client.Player;
-            if (player.Client.Account.IsAdmin)
-                return true;
-
-            if (player.GameServer.Configuration.serverInfo.adminOnly)
-            {
-                if (!player.GameServer.IsWhitelisted(player.AccountId))
-                {
-                    player.SendError("This feature (as of right now) is Admin only!");
-                    return false;
-                }
-            }
-            return true;
-        }
 
         // Whether the player may take items out of this entity's slots: their own inventory, or a
         // bag or chest within a tile of them that is theirs or everyone's (as InvSwap allows).
@@ -69,17 +53,11 @@ namespace WorldServer.core.net.handlers
         {
             Handlers = new Dictionary<MessageId, IMessageHandler>();
 
-            try
+            foreach (var type in Assembly.GetAssembly(typeof(IMessageHandler)).GetTypes().Where(_ => _.IsClass && !_.IsAbstract && _.IsSubclassOf(typeof(IMessageHandler))))
             {
-                foreach (var type in Assembly.GetAssembly(typeof(IMessageHandler)).GetTypes().Where(_ => _.IsClass && !_.IsAbstract && _.IsSubclassOf(typeof(IMessageHandler))))
-                {
-                    var handler = (IMessageHandler)Activator.CreateInstance(type);
-                    Handlers.Add(handler.MessageId, handler);
-                }
-            }
-            catch
-            {
-                Console.WriteLine();
+                var handler = (IMessageHandler)Activator.CreateInstance(type);
+                if (!Handlers.TryAdd(handler.MessageId, handler))
+                    StaticLogger.Instance.Error($"Two handlers for {handler.MessageId}: {type.Name} is left out");
             }
         }
 

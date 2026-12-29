@@ -28,7 +28,7 @@ pub mod stat {
 /// (`DbAccount.PotionStorageUpgradeCost`, fame).
 pub const NAME_CHANGE_PRICE: i32 = 50_000;
 pub const GUILD_PRICE: i32 = 1000;
-pub const STORAGE_UPGRADE_PRICE: i32 = 500;
+pub const STORAGE_UPGRADE_PRICE: i32 = 1000;
 
 /// An NPC with a panel, by its object class.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -637,12 +637,7 @@ impl Npcs {
         ui.label(&title, r[0] + 20.0 * s, r[1] + 16.0 * s, font(19.0), true, title_color);
         // The close button, top right.
         let cb = [r[0] + r[2] - 40.0 * s, r[1] + 12.0 * s, 28.0 * s, 28.0 * s];
-        if inside(cb, mouse) {
-            theme::fill(ui.renderer, cb, 6.0 * s, 0xFFFFFF, 0.1);
-        }
-        let xs = font(16.0);
-        let xw = ui.measure("×", xs, true);
-        ui.label("×", cb[0] + (cb[2] - xw) / 2.0, cb[1] + (cb[3] - xs * 1.22) / 2.0, xs, true, color::TEXT_DIM);
+        ui.close_x(cb, inside(cb, mouse), font(16.0), s);
         self.buttons.push((Hit::Close, cb));
         let body = [r[0] + 20.0 * s, r[1] + 54.0 * s, r[2] - 40.0 * s, r[3] - 74.0 * s];
 
@@ -891,7 +886,7 @@ impl Npcs {
                                 self.buttons.push((Hit::Storage(k as u8, action), br));
                             }
                         }
-                        buttons.push((Hit::Storage(0, 4), tf!("Upgrade  ·  {price} fame", price = STORAGE_UPGRADE_PRICE), Kind::Secondary));
+                        buttons.push((Hit::Storage(0, 4), tf!("Upgrade  ·  {price} fame", price = crate::hud::group_digits(STORAGE_UPGRADE_PRICE)), Kind::Secondary));
                         if let Some(e) = error {
                             ui.label(e, body[0], body[1] + body[3] - 30.0 * s, font(12.0), true, color::DANGER);
                         }
@@ -1116,6 +1111,15 @@ pub fn run_reached(wave: i32, crucible: Option<i32>) -> String {
     }
 }
 
+/// `run_reached` for a best run, shown on its own: the Crucible's with how many floors there are,
+/// "Floor 5 of 10".
+pub fn best_reached(wave: i32, crucible: Option<i32>) -> String {
+    match crucible {
+        Some(floors) if wave < floors => tf!("Floor {floor} of {floors}", floor = wave, floors),
+        _ => run_reached(wave, crucible),
+    }
+}
+
 /// The leaderboard's runs in `body`: the best one in a gold-edged card (its wave, time, arena
 /// and everyone who took part; from Season 2 the Empowered bosses it slew and the round it ended
 /// in), then the rest a row each. The viewer's own name stands out. With `crucible` (its
@@ -1134,7 +1138,7 @@ fn draw_runs(ui: &mut Ui, runs: &[ArenaRun], body: [f32; 4], s: f32, me: &str, c
     let (x, mut y) = (card[0] + 16.0 * s, card[1] + 12.0 * s);
     let big = font(22.0);
     ui.label("#1", x, y, big, true, GOLD);
-    let wave = run_reached(best.wave, crucible);
+    let wave = best_reached(best.wave, crucible);
     let wx = x + ui.measure("#1", big, true) + 14.0 * s;
     ui.label(&wave, wx, y, big, true, color::TEXT);
     let tx = wx + ui.measure(&wave, big, true) + 14.0 * s;
@@ -1225,8 +1229,8 @@ pub fn wrap(ui: &mut Ui, text: &str, size: f32, width: f32) -> Vec<String> {
     let mut out = Vec::new();
     for para in text.split('\n') {
         let mut line = String::new();
-        for word in para.split(' ') {
-            let candidate = if line.is_empty() { word.to_owned() } else { format!("{line} {word}") };
+        for (gap, word) in crate::text::words(para) {
+            let candidate = if line.is_empty() { word.to_owned() } else { format!("{line}{gap}{word}") };
             if !line.is_empty() && ui.measure(&candidate, size, false) > width {
                 out.push(std::mem::take(&mut line));
                 line = word.to_owned();

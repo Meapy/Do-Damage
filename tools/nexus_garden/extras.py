@@ -13,7 +13,7 @@ from .floors import RIM, EMBER as FIRE
 from .models import GOLD
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-LOFI_CHAR = os.path.join(ROOT, "client", "src", "kabam", "rotmg", "assets", "prod", "images", "lofiChar.png")
+LOFI_CHAR = os.path.join(ROOT, "assets", "prod", "images", "lofiChar.png")
 
 
 def elder_sakura(seed=61):
@@ -405,7 +405,7 @@ def walk_strip(stand, size, feet=1):
     return out
 
 
-QUEST_NPCS = os.path.join(ROOT, "client", "src", "kabam", "rotmg", "assets", "custom", "images", "QuestNpcs16x16.png")
+QUEST_NPCS = os.path.join(ROOT, "assets", "custom", "images", "QuestNpcs16x16.png")
 
 
 def quest_npc(index):

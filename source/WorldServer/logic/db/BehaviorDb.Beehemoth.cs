@@ -158,10 +158,10 @@ namespace WorldServer.logic
                     new ItemLoot("EH Blue Bee Armor", 0.02)
                     ),
                 new Threshold(.005,
-                    LootTemplates.BasicDrop()
+                    LootTemplates.EventPartDrop()
                     ),
                 new Threshold(.005,
-                    LootTemplates.BasicPots()
+                    LootTemplates.EventPartPots()
                     )
                 )
         .Init("EH Yellow Guardian Bee",
@@ -254,10 +254,10 @@ namespace WorldServer.logic
                     new ItemLoot("EH Yellow Bee Armor", 0.02)
                     ),
                 new Threshold(.005,
-                    LootTemplates.BasicDrop()
+                    LootTemplates.EventPartDrop()
                     ),
                 new Threshold(.005,
-                    LootTemplates.BasicPots()
+                    LootTemplates.EventPartPots()
                     )
                 )
         .Init("EH Red Guardian Bee",
@@ -351,10 +351,10 @@ namespace WorldServer.logic
                     new ItemLoot("EH Red Bee Armor", 0.02)
                     ),
                 new Threshold(.005,
-                    LootTemplates.BasicDrop()
+                    LootTemplates.EventPartDrop()
                     ),
                 new Threshold(.005,
-                    LootTemplates.BasicPots()
+                    LootTemplates.EventPartPots()
                     )
                 )
         .Init("EH Hive Bomb",

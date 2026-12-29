@@ -14,7 +14,7 @@ namespace WorldServer.logic.behaviors.doomed
         private readonly ConditionEffectIndex _effect;
         private readonly int _durationMs;
         private readonly double _range;
-        private Cooldown _coolDown;
+        private readonly Cooldown _coolDown;
 
         public PetOwnerEffect(ConditionEffectIndex effect, int durationMs, Cooldown coolDown, double range = 10)
         {

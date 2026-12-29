@@ -1,0 +1,367 @@
+<!-- Minigames, the shop, Oryx's Inferno and Elysium, and the Elder dungeons (their maps: tools/make_elder.py map). -->
+<Worlds>
+	<World id="Admin Room">
+		<Width>34</Width>
+		<Height>34</Height>
+		<MapJM>Doomed/Admin Room.jm</MapJM>
+		<VisibilityType>1</VisibilityType>
+		<Dungeon/>
+	</World>
+	<!-- the Arena's ring, walls, moat and forest as one island in the sky (tools/build_arena_sky.py),
+	     its floor changing shape and size every ten waves (ArenaStages); the Rust client's arena sky
+	     (arena.rs SKY_ARENA) and the island's underside -->
+	<World id="Arena">
+		<Width>132</Width>
+		<Height>135</Height>
+		<MapJM>Dungeons/Arena Sky.jm</MapJM>
+		<Background>13</Background>
+		<VisibilityType>1</VisibilityType>
+		<Dungeon/>
+	</World>
+	<World id="Christmas Oryxs Chamber">
+		<Width>49</Width>
+		<Height>61</Height>
+		<MapJM>Doomed/Christmas Oryxs Chamber.jm</MapJM>
+		<VisibilityType>1</VisibilityType>
+		<Dungeon/>
+	</World>
+	<World id="Oryx's Elysium">
+		<Width>96</Width>
+		<Height>136</Height>
+		<MapJM>Dungeons/Oryx's Elysium/Oryx's Elysium.jm</MapJM>
+		<VisibilityType>1</VisibilityType>
+		<Dungeon/>
+	</World>
+	<World id="Doom Crystal Dungeon">
+		<Width>72</Width>
+		<Height>67</Height>
+		<MapJM>Doomed/Doom Crystal Dungeon.jm</MapJM>
+		<VisibilityType>1</VisibilityType>
+		<Dungeon/>
+	</World>
+	<World id="Oryx's Inferno">
+		<Width>64</Width>
+		<Height>122</Height>
+		<MapJM>Dungeons/Oryx's Inferno/Oryx's Inferno.jm</MapJM>
+		<VisibilityType>1</VisibilityType>
+		<Dungeon/>
+	</World>
+	<World id="Elder Abyss">
+		<Width>159</Width>
+		<Height>89</Height>
+		<MapJM>Doomed/Elder Abyss.jm</MapJM>
+		<VisibilityType>1</VisibilityType>
+		<RandomLayout corridor="3" passage="4">
+			<Goal>Elder Archdemon Malphas</Goal>
+		</RandomLayout>
+		<Dungeon/>
+	</World>
+	<World id="Elder Beach Zone">
+		<Width>108</Width>
+		<Height>104</Height>
+		<MapJM>Doomed/Elder Beach Zone.jm</MapJM>
+		<VisibilityType>1</VisibilityType>
+		<Dungeon/>
+	</World>
+	<World id="Elder Cemetery">
+		<Width>44</Width>
+		<Height>44</Height>
+		<MapJM>Doomed/Elder Cemetery.jm</MapJM>
+		<VisibilityType>1</VisibilityType>
+		<Dungeon/>
+	</World>
+	<World id="Elder Cemetery Final Battle">
+		<Width>49</Width>
+		<Height>49</Height>
+		<MapJM>Doomed/Elder Cemetery Final Battle.jm</MapJM>
+		<VisibilityType>1</VisibilityType>
+		<Dungeon/>
+	</World>
+	<World id="Elder Cemetery Gates">
+		<Width>46</Width>
+		<Height>44</Height>
+		<MapJM>Doomed/Elder Cemetery Gates.jm</MapJM>
+		<VisibilityType>1</VisibilityType>
+		<Dungeon/>
+	</World>
+	<World id="Elder Cemetery Graves">
+		<Width>48</Width>
+		<Height>49</Height>
+		<MapJM>Doomed/Elder Cemetery Graves.jm</MapJM>
+		<VisibilityType>1</VisibilityType>
+		<Dungeon/>
+	</World>
+	<World id="Elder Cultist Hideout">
+		<Width>103</Width>
+		<Height>138</Height>
+		<MapJM>Doomed/Elder Cultist Hideout.jm</MapJM>
+		<VisibilityType>1</VisibilityType>
+		<Dungeon/>
+	</World>
+	<World id="Elder Davy Jones' Locker">
+		<Width>153</Width>
+		<Height>118</Height>
+		<MapJM>Doomed/Elder Davy Jones' Locker.jm</MapJM>
+		<RandomLayout generator="Locker" elder="1"/>
+		<VisibilityType>1</VisibilityType>
+		<Dungeon/>
+	</World>
+	<World id="Lair of Elder Draconis">
+		<Width>256</Width>
+		<Height>256</Height>
+		<MapJM>Doomed/Lair of Elder Draconis.jm</MapJM>
+		<VisibilityType>1</VisibilityType>
+		<MinSightRadius>24</MinSightRadius>
+		<Dungeon/>
+	</World>
+	<World id="The Elder Ivory Wyvern">
+		<!-- the same hall, the four dragons already slain -->
+		<Width>256</Width>
+		<Height>256</Height>
+		<MapJM>Doomed/Lair of Elder Draconis.jm</MapJM>
+		<VisibilityType>1</VisibilityType>
+		<MinSightRadius>24</MinSightRadius>
+		<Dungeon/>
+	</World>
+	<!-- the Elder Ice Cave: the regular Esben leads to it half the time, and its Spawner opens
+	     the Elder Inner Sanctum, where the Elder Esben waits -->
+	<World id="Elder Ice Cave">
+		<Width>113</Width>
+		<Height>112</Height>
+		<MapJM>Doomed/Elder Ice Cave.jm</MapJM>
+		<VisibilityType>1</VisibilityType>
+		<Dungeon/>
+	</World>
+	<World id="The Elder Inner Sanctum">
+		<Width>58</Width>
+		<Height>58</Height>
+		<MapJM>Doomed/Elder The Inner Sanctum.jm</MapJM>
+		<Dungeon/>
+	</World>
+	<!-- the Elder Ice Tomb: the Ice Tomb's rooms in older ice (tools/build_elder_ice_tomb.py), laid
+	     out the same way (Dungeons.xml has the why of it) -->
+	<World id="Elder Ice Tomb">
+		<Width>176</Width>
+		<Height>220</Height>
+		<MapJM>Doomed/Elder Ice Tomb.jm</MapJM>
+		<RandomLayout passage="4" corridor="5" margin="56" keep="Chasm Mist" winding="1" mirror="1">
+			<Goal>Elder Seal of the Warden</Goal>
+			<Goal>Elder Seal of the Oracle</Goal>
+			<Goal>Elder Seal of the Reaver</Goal>
+			<Goal>Elder Sealed Door</Goal>
+		</RandomLayout>
+		<VisibilityType>0</VisibilityType>
+		<MinSightRadius>22</MinSightRadius>
+		<Background>10</Background>
+		<Dungeon/>
+	</World>
+	<!-- the Elder Mad Lab: laid out anew each visit, as the Mad Lab is (MadLabWorld); its map is a
+	     sample of a layout, used only should one fail -->
+	<World id="Elder Mad Lab">
+		<Width>256</Width>
+		<Height>256</Height>
+		<MapJM>Doomed/Elder Mad Lab.jm</MapJM>
+		<VisibilityType>2</VisibilityType>
+		<Dungeon/>
+	</World>
+	<World id="Elder Jungle">
+		<Width>28</Width>
+		<Height>28</Height>
+		<MapJM>Doomed/Elder Jungle.jm</MapJM>
+		<RandomLayout generator="Jungle" elder="1"/>
+		<VisibilityType>1</VisibilityType>
+		<Dungeon/>
+	</World>
+	<World id="Elder Lost Halls">
+		<Width>110</Width>
+		<Height>246</Height>
+		<MapJM>Doomed/Elder Lost Halls.jm</MapJM>
+		<VisibilityType>1</VisibilityType>
+		<RandomLayout corridor="5" maxGap="12" medium="0.75" minGap="5" passage="7" small="0.5">
+			<Goal>Elder LH Monster Spawner</Goal>
+		</RandomLayout>
+		<Dungeon/>
+	</World>
+	<World id="Elder Manor">
+		<Width>64</Width>
+		<Height>87</Height>
+		<MapJM>Doomed/Elder Manor.jm</MapJM>
+		<VisibilityType>1</VisibilityType>
+		<RandomLayout generator="Manor" elder="1"/>
+		<Dungeon/>
+	</World>
+	<World id="Elder Ocean Trench">
+		<Width>127</Width>
+		<Height>107</Height>
+		<MapJM>Doomed/Elder Ocean Trench.jm</MapJM>
+		<VisibilityType>1</VisibilityType>
+		<RandomLayout corridor="3" passage="4">
+			<Goal>Elder Thessal the Mermaid Goddess</Goal>
+		</RandomLayout>
+		<Dungeon/>
+	</World>
+	<World id="Elder Pirate Cave">
+		<Width>94</Width>
+		<Height>98</Height>
+		<MapJM>Doomed/Elder Pirate Cave.jm</MapJM>
+		<VisibilityType>1</VisibilityType>
+		<RandomLayout corridor="3" passage="4">
+			<Goal>Elder Dreadstump the Pirate King</Goal>
+		</RandomLayout>
+		<Dungeon/>
+	</World>
+	<World id="The Elder Shatters">
+		<Width>489</Width>
+		<Height>281</Height>
+		<MapJM>Doomed/The Elder Shatters.jm</MapJM>
+		<VisibilityType>1</VisibilityType>
+		<Dungeon/>
+	</World>
+	<World id="Elder Snake Pit">
+		<Width>120</Width>
+		<Height>119</Height>
+		<MapJM>Doomed/Elder Snake Pit.jm</MapJM>
+		<VisibilityType>1</VisibilityType>
+		<RandomLayout corridor="3" passage="4">
+			<Goal>Elder Stheno the Snake Queen</Goal>
+		</RandomLayout>
+		<Dungeon/>
+	</World>
+	<World id="Elder Spider Den">
+		<Width>98</Width>
+		<Height>88</Height>
+		<MapJM>Doomed/Elder Spider Den.jm</MapJM>
+		<VisibilityType>1</VisibilityType>
+		<RandomLayout corridor="3" passage="4">
+			<Goal>Elder Arachna the Spider Queen</Goal>
+		</RandomLayout>
+		<Dungeon/>
+	</World>
+	<World id="Elder Sprite World">
+		<Width>128</Width>
+		<Height>128</Height>
+		<MapJM>Doomed/Elder Sprite World.jm</MapJM>
+		<VisibilityType>1</VisibilityType>
+		<RandomLayout corridor="2" passage="2">
+			<Goal>Elder Limon the Sprite God</Goal>
+		</RandomLayout>
+		<Dungeon/>
+	</World>
+	<World id="Elder Tomb of the Ancients">
+		<Width>185</Width>
+		<Height>147</Height>
+		<MapJM>Doomed/Elder Tomb of the Ancients.jm</MapJM>
+		<VisibilityType>1</VisibilityType>
+		<!-- margin: dark round the tomb for the Hall of Judgement a raised god builds (TombCourt.cs) -->
+		<RandomLayout margin="56">
+			<Goal>Elder Inactive Sarcophagus</Goal>
+		</RandomLayout>
+		<Dungeon/>
+	</World>
+	<World id="Elder Undead Lair">
+		<Width>134</Width>
+		<Height>116</Height>
+		<MapJM>Doomed/Elder Undead Lair.jm</MapJM>
+		<VisibilityType>1</VisibilityType>
+		<RandomLayout corridor="3" passage="4">
+			<Goal>Elder Septavius the Ghost God</Goal>
+		</RandomLayout>
+		<Dungeon/>
+	</World>
+	<World id="The Elder Void">
+		<Width>65</Width>
+		<Height>65</Height>
+		<MapJM>Doomed/The Elder Void.jm</MapJM>
+		<!-- the Rust client's starry void sky (voidsky.rs SKY_VOID) round the platform, and the
+		     whole platform in view: the projections fire from its landmarks, 18.5 tiles out
+		     (25.5 once the Empowered Entity has widened it, VoidArena.cs) -->
+		<Background>8</Background>
+		<MinSightRadius>28</MinSightRadius>
+		<VisibilityType>1</VisibilityType>
+		<Dungeon/>
+	</World>
+	<World id="Forest Sanctuary">
+		<Width>256</Width>
+		<Height>256</Height>
+		<MapJM>Doomed/Forest Sanctuary.jm</MapJM>
+		<VisibilityType>1</VisibilityType>
+		<Dungeon/>
+	</World>
+	<World id="The Gauntlet">
+		<Width>19</Width>
+		<Height>61</Height>
+		<MapJM>Doomed/The Gauntlet.jm</MapJM>
+		<VisibilityType>1</VisibilityType>
+		<Dungeon/>
+	</World>
+	<World id="Sheep Herding Minigame">
+		<Width>70</Width>
+		<Height>78</Height>
+		<MapJM>Doomed/Sheep Herding Minigame.jm</MapJM>
+		<VisibilityType>1</VisibilityType>
+		<Dungeon/>
+	</World>
+	<World id="Forgotten Island">
+		<Width>512</Width>
+		<Height>512</Height>
+		<MapJM>Doomed/Forgotten Island.jm</MapJM>
+		<VisibilityType>1</VisibilityType>
+		<Dungeon/>
+	</World>
+	<World id="Kitchen">
+		<Width>33</Width>
+		<Height>145</Height>
+		<MapJM>Doomed/Kitchen.jm</MapJM>
+		<VisibilityType>1</VisibilityType>
+		<Dungeon/>
+	</World>
+	<World id="Underground Mine">
+		<Width>256</Width>
+		<Height>256</Height>
+		<MapJM>Doomed/Underground Mine.jm</MapJM>
+		<VisibilityType>1</VisibilityType>
+		<Dungeon/>
+	</World>
+	<World id="Party Cellar">
+		<Width>140</Width>
+		<Height>132</Height>
+		<MapJM>Doomed/Party Cellar.jm</MapJM>
+		<VisibilityType>1</VisibilityType>
+		<Dungeon/>
+	</World>
+	<World id="?????">
+		<Width>85</Width>
+		<Height>95</Height>
+		<MapJM>Doomed/Secret.jm</MapJM>
+		<VisibilityType>1</VisibilityType>
+		<Dungeon/>
+	</World>
+	<World id="Shop">
+		<Width>31</Width>
+		<Height>31</Height>
+		<MapJM>Doomed/Shop.jm</MapJM>
+		<VisibilityType>1</VisibilityType>
+		<Dungeon/>
+	</World>
+	<World id="Turkey Hunting Grounds">
+		<Width>174</Width>
+		<Height>173</Height>
+		<MapJM>Doomed/Turkey Hunting Grounds.jm</MapJM>
+		<VisibilityType>1</VisibilityType>
+		<Dungeon/>
+	</World>
+	<World id="Zombies Minigame">
+		<Width>81</Width>
+		<Height>90</Height>
+		<MapJM>Doomed/Zombies Minigame.jm</MapJM>
+		<VisibilityType>1</VisibilityType>
+		<Dungeon/>
+	</World>
+	<World id="Zombies">
+		<Width>81</Width>
+		<Height>90</Height>
+		<MapJM>Doomed/Zombies.jm</MapJM>
+		<VisibilityType>1</VisibilityType>
+		<Dungeon/>
+	</World>
+</Worlds>

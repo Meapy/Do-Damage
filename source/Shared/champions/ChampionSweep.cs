@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using Newtonsoft.Json;
+using Shared.crucible;
 using Shared.database.leaderboard;
 using Shared.quests;
 using StackExchange.Redis;
@@ -75,12 +76,14 @@ namespace Shared.champions
             boards[(int)ChampionTab.ArenaSolo] = Rank(ArenaBests(live, runs.Where(r => r.Solo).ToList()));
             boards[(int)ChampionTab.ArenaGroup] = ChampionBoards.Rank(ArenaGroups(live, runs.Where(r => !r.Solo).ToList()));
             // the Crucible's climbs, ranked as the Arena's runs: the floors cleared, then the
-            // quicker; a group's climb stays a group's with one of it left on it
+            // quicker; a group's climb stays a group's with one of it left on it, and each place has
+            // somebody no better one has, as on the leaderboard (CrucibleRules.Places)
             var climbs = DbCrucibleRuns.Top(_db, ArenaRuns);
             List<DbArenaRun> AsRuns(bool solo) => climbs.Where(c => c.Solo == solo)
                 .Select(c => new DbArenaRun { Wave = c.Floors, Seconds = c.Seconds, Time = c.Time, Players = c.Players }).ToList();
             boards[(int)ChampionTab.CrucibleSolo] = Rank(ArenaBests(live, AsRuns(true)));
-            boards[(int)ChampionTab.CrucibleGroup] = ChampionBoards.Rank(ArenaGroups(live, AsRuns(false), least: 1));
+            boards[(int)ChampionTab.CrucibleGroup] = ChampionBoards.Rank(CrucibleRules.Places(
+                ArenaGroups(live, AsRuns(false), least: 1), g => g.Members.Select(m => m.AccountId)));
             DbChampions.SeedGuildDead(_db, weekNow.Year);
             var guilds = Guilds(live, weekNow).ToList();
             boards[(int)ChampionTab.GuildLiving] = ChampionBoards.Rank(guilds.Select(g => g.Living));

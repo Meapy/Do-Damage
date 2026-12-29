@@ -21,7 +21,7 @@ namespace WorldServer.logic.behaviors.doomed
         private readonly double _range;
         private readonly int _bleedDamage;
         private readonly int _bleedMs;
-        private Cooldown _coolDown;
+        private readonly Cooldown _coolDown;
 
         public PetStrike(int min, int max, Cooldown coolDown, double range = 10, int bleedDamage = 0, int bleedMs = 0)
         {

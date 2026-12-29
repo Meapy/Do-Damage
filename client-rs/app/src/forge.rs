@@ -919,12 +919,7 @@ impl Forge {
         // underlined in the ember accent
         ui.rect(fx, (mid + fs * 0.62).round(), fw, (2.0 * s).max(1.0).round(), color::ACCENT, 1.0);
         let cb = [r[0] + r[2] - 42.0 * s, (mid - 14.0 * s).round(), 28.0 * s, 28.0 * s];
-        if inside(cb, mouse) {
-            theme::fill(ui.renderer, cb, 6.0 * s, 0xFFFFFF, 0.1);
-        }
-        let xs = font(16.0);
-        let xw = ui.measure("×", xs, true);
-        ui.label("×", cb[0] + (cb[2] - xw) / 2.0, cb[1] + (cb[3] - xs * 1.22) / 2.0, xs, true, color::TEXT_DIM);
+        ui.close_x(cb, inside(cb, mouse), font(16.0), s);
         self.hits.push((Hit::Close, cb));
 
         let body = [r[0] + 22.0 * s, r[1] + 62.0 * s, r[2] - 44.0 * s, r[3] - 110.0 * s];
@@ -954,10 +949,7 @@ impl Forge {
     }
 
     fn chip(&self, ui: &mut Ui, r: [f32; 4], label: &str, on: bool, mouse: (f64, f64), size: f32) {
-        let fill = if on { color::ACCENT } else if inside(r, mouse) { color::SECONDARY } else { color::CHIP };
-        theme::fill(ui.renderer, r, r[3] / 2.0, fill, 1.0);
-        let lw = ui.measure(label, size, true);
-        ui.label(label, r[0] + (r[2] - lw) / 2.0, r[1] + (r[3] - size * 1.22) / 2.0, size, true, if on { color::ACCENT_TEXT } else { color::TEXT_DIM });
+        ui.pill(r, label, on, inside(r, mouse), size);
     }
 
     /// A row of chips from `x`, wrapping within `right`; returns the y below them.

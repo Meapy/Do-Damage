@@ -198,6 +198,8 @@ namespace WorldServer.core.objects
                 {
                     ApplyConditionEffect(ConditionEffectIndex.Berserk, FlowBerserkMs);
                     RealmFullFlow();
+                    // the Hands of the Horrific Creation (Player.RelicPowers.cs)
+                    Overcharge();
                 }
                 RealmFlowBurst(end, chiBack);
             });

@@ -6,7 +6,7 @@ Most of its art (AGPL-3.0, as this repository) is in the Crawling Depths' sheets
 (tools/draw_crawling.py: the floors, walls, trees, monsters and shots). This adds what came from
 other sheets, redrawn the same way (tools/draw_docks.py's redraw).
 
-Writes, in client/src/kabam/rotmg/assets/custom/images: WoodlandObjects8x8.png (0 black, 1 and 2
+Writes, in assets/custom/images: WoodlandObjects8x8.png (0 black, 1 and 2
 the Swarm Tree's pink and green stars) and WoodlandTree32x32.png (0 the Swarm Tree). Their objects
 are in xml/custom/WoodlandLabyrinth.xml. It needs Pillow.
 """

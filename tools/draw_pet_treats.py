@@ -1,10 +1,9 @@
 """Draws the Realm Pass's pet food: the Pet Biscuit, the Hearty Pet Stew, the Royal Pet Feast and the
-Growth Tonic (source/Shared/resources/xml/custom/CustomItems.xml, Shared/pets/PetFood.cs).
+Growth Tonic (assets/xml/custom/CustomItems.xml, Shared/pets/PetFood.cs).
 
     python tools/draw_pet_treats.py [--preview <png>]
 
-Writes `PetTreats8x8.png` (client/src/kabam/rotmg/assets/custom/images, `petTreats8x8`, which
-tools/gen_rs_manifest.py registers for the Rust client), 8 by 8 pixels a cell in the order of
+Writes `PetTreats8x8.png` (assets/custom/images, `petTreats8x8`, listed in assets/manifest.json), 8 by 8 pixels a cell in the order of
 TREATS; the items' <Index> is the cell. Drawn without an outline: the client gives items theirs.
 The art is drawn here rather than in an editor so it can be changed and redrawn; it needs Pillow.
 """
@@ -14,7 +13,7 @@ import sys
 from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT = os.path.join(ROOT, "client", "src", "kabam", "rotmg", "assets", "custom", "images", "PetTreats8x8.png")
+OUT = os.path.join(ROOT, "assets", "custom", "images", "PetTreats8x8.png")
 CELL = 8
 
 PALETTE = {

@@ -14,16 +14,15 @@ namespace WorldServer.logic.behaviors
         private readonly bool isMapPosition;
         private readonly float speed;
 
-        private bool once;
-        private bool returned;
-        private float X;
-        private float Y;
+        private sealed class Goal
+        {
+            public float X, Y;
+        }
 
-        public MoveTo2(float X, float Y, double speed = 2, bool once = false, bool isMapPosition = false, bool instant = false)
+        public MoveTo2(float X, float Y, double speed = 2, bool isMapPosition = false, bool instant = false)
         {
             this.isMapPosition = isMapPosition;
             this.speed = (float)speed;
-            this.once = once;
             this.instant = instant;
 
             baseX = X;
@@ -32,19 +31,11 @@ namespace WorldServer.logic.behaviors
 
         protected override void OnStateEntry(Entity host, TickTime time, ref object state)
         {
-            if (!isMapPosition)
-            {
-                X = baseX + host.X;
-                Y = baseY + host.Y;
-            }
-            else
-            {
-                X = baseX;
-                Y = baseY;
-            }
+            var goal = isMapPosition ? new Goal { X = baseX, Y = baseY } : new Goal { X = baseX + host.X, Y = baseY + host.Y };
+            state = goal;
 
             if (instant)
-                host.Move(X, Y);
+                host.Move(goal.X, goal.Y);
         }
 
         protected override void TickCore(Entity host, TickTime time, ref object state)
@@ -52,23 +43,17 @@ namespace WorldServer.logic.behaviors
             if (instant)
                 return;
 
-            if (!returned)
+            if (state is Goal goal)
             {
                 var spd = host.GetSpeed(speed) * time.BehaviourTickTime;
 
-                if (Math.Abs(X - host.X) > 0.5 || Math.Abs(Y - host.Y) > 0.5)
+                if (Math.Abs(goal.X - host.X) > 0.5 || Math.Abs(goal.Y - host.Y) > 0.5)
                 {
-                    var vect = new Vector2(X, Y) - new Vector2(host.X, host.Y);
+                    var vect = new Vector2(goal.X, goal.Y) - new Vector2(host.X, host.Y);
                     vect.Normalize();
                     vect *= spd;
 
                     host.Move(host.X + vect.X, host.Y + vect.Y);
-
-                    if (host.X == X && host.Y == Y && once)
-                    {
-                        once = true;
-                        returned = true;
-                    }
                 }
             }
         }

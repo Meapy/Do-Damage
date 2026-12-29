@@ -178,9 +178,11 @@
   var mat = spriteMat();
 
   var A = spot(art);
-  function cell(col, row) { return { url: A.url, x: A.x + col * 16, y: A.y + row * 16, w: 16, h: 16 }; }
+  function cell(col, row) { return { url: A.url, x: A.x + col * A.w, y: A.y + row * A.h, w: A.w, h: A.h }; }
+  // a cell of 80 has him 64 of them tall, with room above him
+  function tall(s, h) { return s && s.h === 80 ? h * 1.25 : h; }
   function past(n) { return spot(document.querySelector("#descent .stop:nth-child(" + n + ") [data-boss]")); }
-  // his sheet (elysiumOryx16x16): row 0 as he is, row 1 his Apotheosis in gold; column 0 standing,
+  // his sheet (oryxWorldsGodsDown80x80), from his own row: row 0 as he is, row 1 his Apotheosis in gold; column 0 standing,
   // 1 and 2 walking, 4 and 5 his attack. His past selves are the stage cards' sprites.
   var FORMS = {
     asc: [cell(0, 0), ORYX_H], ascW1: [cell(1, 0), ORYX_H], ascW2: [cell(2, 0), ORYX_H], ascAtk: [cell(5, 0), ORYX_H],
@@ -191,7 +193,7 @@
   Object.keys(FORMS).forEach(function (name) {
     var f = FORMS[name][0];
     if (!f) return;
-    cut(f, 0, FORMS[name][1], mat, function (g) {
+    cut(f, 0, tall(f, FORMS[name][1]), mat, function (g) {
       if (!g) return;
       g.visible = false;
       meshes[name] = g;

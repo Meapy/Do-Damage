@@ -17,7 +17,7 @@ namespace WorldServer.logic.behaviors
 
         private readonly double _range;
         private readonly double? _angle;
-        private Cooldown _coolDown;
+        private readonly Cooldown _coolDown;
         private readonly int _coolDownOffset;
         private readonly bool _tossInvis;
         private readonly double _probability;
@@ -31,7 +31,6 @@ namespace WorldServer.logic.behaviors
         private readonly string _group;
         private readonly TileRegion _region;
         private readonly double _regionRange;
-        private List<IntPoint> _reproduceRegions;
         // the range worked out at each toss, where the place changes it (VoidArena's widened platform)
         private readonly Func<Entity, double> _rangeFor;
 
@@ -73,25 +72,6 @@ namespace WorldServer.logic.behaviors
         protected override void OnStateEntry(Entity host, TickTime time, ref object state)
         {
             state = _coolDownOffset;
-
-            if (_region == TileRegion.None)
-                return;
-
-            var map = host.World.Map;
-
-            var w = map.Width;
-            var h = map.Height;
-
-            _reproduceRegions = new List<IntPoint>();
-
-            for (var y = 0; y < h; y++)
-                for (var x = 0; x < w; x++)
-                {
-                    if (map[x, y].Region != _region)
-                        continue;
-
-                    _reproduceRegions.Add(new IntPoint(x, y));
-                }
         }
 
         protected override void TickCore(Entity host, TickTime time, ref object state)
@@ -152,14 +132,8 @@ namespace WorldServer.logic.behaviors
                             Y = player.Y,
                         };
 
-                    if (_reproduceRegions != null && _reproduceRegions.Count > 0)
+                    if (_region != TileRegion.None && RegionTileNear(host, _region, _regionRange) is { } tile)
                     {
-                        var sx = (int)host.X;
-                        var sy = (int)host.Y;
-                        var regions = _reproduceRegions
-                            .Where(p => Math.Abs(sx - p.X) <= _regionRange &&
-                                        Math.Abs(sy - p.Y) <= _regionRange).ToList();
-                        var tile = regions[Random.Next(regions.Count)];
                         target = new Position()
                         {
                             X = tile.X,

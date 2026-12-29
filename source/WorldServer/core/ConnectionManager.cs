@@ -4,6 +4,7 @@ using System.IO;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
+using Shared.database;
 using Shared.database.account;
 using Shared.isc;
 using Shared.isc.data;
@@ -28,6 +29,7 @@ namespace WorldServer.core
         private ConcurrentDictionary<int, ReconnectInfo> ReconnectInfo { get; } = new ConcurrentDictionary<int, ReconnectInfo>();
 
         private long LastTickTime { get; set; }
+        private long LastSessionRenewal { get; set; }
         public int MaxPlayerCount { get; set; }
 
         public ConnectionManager(GameServer gameServer)
@@ -73,7 +75,7 @@ namespace WorldServer.core
                 return;
 
             var rInfo = new ReconnectInfo(rcp.GameId, rcp.Key, DateTime.Now.AddSeconds(RECON_TTL));
-            ReconnectInfo.TryAdd(accountId, rInfo);
+            ReconnectInfo[accountId] = rInfo; // the last one is where they were sent
         }
 
         // A ticket for a player coming from another world server (RemoteVisits): their client
@@ -93,6 +95,8 @@ namespace WorldServer.core
             plrInfo.WorldInstance = client.Player.World.Id;
             plrInfo.WorldName = client.Player.World.IdName;
             plrInfo.WorldDisplay = client.Player.World.GetDisplayName();
+            plrInfo.Class = client.Character.ObjectType;
+            plrInfo.Level = client.Player.Level;
         }
 
         public void HandleConnect(ConnectionInfo connectionInfo)
@@ -191,8 +195,15 @@ namespace WorldServer.core
 
             if (!world.CanEnter(client))
             {
-                client.SendFailure("Invalid Access Permissions [If you think this is a bug report it :)].", FailureMessage.MessageWithDisconnect);
-                return;
+                // Client.Reconnect turns most away before they leave; it closed to them on the way (a
+                // realm closing, a game starting), or they came from another world server
+                client.SendPacket(new Text() {
+                    BubbleTime = 0,
+                    NumStars = -1,
+                    Name = "*Error*",
+                    Txt = world.WhyNoEntry()
+                });
+                world = client.GameServer.WorldManager.GetWorld(World.NEXUS_ID);
             }
 
             if (world.InstanceType == WorldResourceInstanceType.Vault)
@@ -279,6 +290,16 @@ namespace WorldServer.core
                 // for those that go through the connection process but never send a Create or Load packet
                 foreach (var c in Connecting.Where(c => DateTime.Compare(c.Value, dateTime) < 0))
                     Connecting.TryRemove(c.Key, out var ignored);
+
+                // what the staff dashboard shows of who's online
+                foreach (var (client, info) in Clients)
+                    if (client.Player is { } player)
+                        info.Level = player.Level;
+                if (time - LastSessionRenewal > PlaySession.RenewEvery.TotalMilliseconds)
+                {
+                    LastSessionRenewal = time;
+                    PlaySession.Renew(GameServer.Database.Conn, Clients.Values.Select(info => info.AccountId));
+                }
             }
         }
 
@@ -293,7 +314,8 @@ namespace WorldServer.core
                 AccountId = client.Account.AccountId,
                 GuildId = client.Account.GuildId,
                 Name = client.Account.Name,
-                WorldInstance = -1
+                WorldInstance = -1,
+                Since = PlaySession.Begin(GameServer.Database.Conn, client.Account.AccountId, DateTime.UtcNow)
             };
 
             Clients[client] = playerInfo;

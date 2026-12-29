@@ -160,7 +160,10 @@ impl Sprites {
         let t = web_time::Instant::now();
         let fetched = futures::future::join_all(files.iter().map(|f| source.load(f))).await;
         let fetch_ms = t.elapsed().as_millis();
-        let (mut decode, mut upload) = (std::time::Duration::ZERO, std::time::Duration::ZERO);
+        let t = web_time::Instant::now();
+        let decoded = decode_all(&files, fetched);
+        let decode_ms = t.elapsed().as_millis();
+        let mut upload = std::time::Duration::ZERO;
 
         // Each file is cut into pieces whose sides are multiples of every tile and block size
         // registered for it, so no tile straddles two pieces.
@@ -184,11 +187,8 @@ impl Sprites {
         let mut sprites = Sprites::default();
         let mut index_of: HashMap<&str, usize> = HashMap::new();
         let max = renderer.max_image_size();
-        for (file, bytes) in files.iter().zip(fetched) {
-            let bytes = bytes.map_err(|e| e.to_string())?;
-            let t = web_time::Instant::now();
-            let image = bsk_assets::decode_image(file, &bytes).map_err(|e| e.to_string())?;
-            decode += t.elapsed();
+        for (file, image) in files.iter().zip(decoded) {
+            let image = image?;
             let t = web_time::Instant::now();
             let (width, height) = image.dimensions();
             let (uw, uh) = unit[file];
@@ -209,7 +209,7 @@ impl Sprites {
             index_of.insert(file, sprites.sheets.len());
             sprites.sheets.push(Sheet { image, piece_w, piece_h, columns, pieces });
         }
-        log::info!("sheets: fetch {fetch_ms} ms, decode {} ms, atlas {} ms", decode.as_millis(), upload.as_millis());
+        log::info!("sheets: fetch {fetch_ms} ms, decode {decode_ms} ms, atlas {} ms", upload.as_millis());
 
         for s in &manifest.image_sets {
             let sheet = s.file.as_deref().map(|f| index_of[f]);
@@ -246,6 +246,39 @@ impl Sprites {
         sprites.emotes = manifest.emotes.iter().map(|e| (e.code.clone(), e.clone())).collect();
         Ok(sprites)
     }
+}
+
+type Fetched = Vec<bsk_assets::Result<Vec<u8>>>;
+
+fn decode(file: &str, bytes: bsk_assets::Result<Vec<u8>>) -> Result<image::RgbaImage, String> {
+    bytes.and_then(|b| bsk_assets::decode_image(file, &b)).map_err(|e| e.to_string())
+}
+
+/// The sheets' pictures, in the files' order: several at once, a thread for each processor core.
+#[cfg(not(target_arch = "wasm32"))]
+fn decode_all(files: &[&str], fetched: Fetched) -> Vec<Result<image::RgbaImage, String>> {
+    use std::sync::Mutex;
+    let threads = std::thread::available_parallelism().map_or(1, |n| n.get()).min(8);
+    let waiting = Mutex::new(files.iter().zip(fetched).enumerate());
+    let done = Mutex::new(Vec::with_capacity(files.len()));
+    std::thread::scope(|s| {
+        for _ in 0..threads {
+            s.spawn(|| loop {
+                let Some((i, (file, bytes))) = waiting.lock().unwrap().next() else { break };
+                let image = decode(file, bytes);
+                done.lock().unwrap().push((i, image));
+            });
+        }
+    });
+    let mut done = done.into_inner().unwrap();
+    done.sort_unstable_by_key(|(i, _)| *i);
+    done.into_iter().map(|(_, image)| image).collect()
+}
+
+/// A browser has the one thread.
+#[cfg(target_arch = "wasm32")]
+fn decode_all(files: &[&str], fetched: Fetched) -> Vec<Result<image::RgbaImage, String>> {
+    files.iter().zip(fetched).map(|(file, bytes)| decode(file, bytes)).collect()
 }
 
 fn src(sheet: usize, x: u32, y: u32, w: u32, h: u32) -> SrcRect {

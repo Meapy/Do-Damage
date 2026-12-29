@@ -173,7 +173,11 @@ namespace WorldServer.logic
                         new TimedTransition(250, "100%")
                     )
                 ),
-                new Threshold(0.01, LootTemplates.StrongerDrop()),
+                new Threshold(0.01,
+                    new TierLoot(11, ItemType.Weapon, 0.05), new TierLoot(12, ItemType.Weapon, 0.025),
+                    new TierLoot(5, ItemType.Ability, 0.05), new TierLoot(6, ItemType.Ability, 0.025),
+                    new TierLoot(12, ItemType.Armor, 0.05), new TierLoot(13, ItemType.Armor, 0.025),
+                    new TierLoot(5, ItemType.Ring, 0.05), new TierLoot(6, ItemType.Ring, 0.025)),
                 new Threshold(0.01, LootTemplates.StrongerPots()),
                 new Threshold(0.03, new ItemLoot("Lost Halls Key", 0.05))
             )

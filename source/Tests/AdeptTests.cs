@@ -13,7 +13,7 @@ namespace Tests
     public class AdeptTests
     {
         private static readonly Lazy<XmlData> Data = new Lazy<XmlData>(() =>
-            new Resources(Path.Combine(AppContext.BaseDirectory, "resources"), true, false).GameData);
+            GameFiles.Resources.GameData);
 
         private static PlayerDesc Adept => (PlayerDesc)Data.Value.ObjectDescs[Data.Value.IdToObjectType["Adept"]];
 
@@ -147,7 +147,7 @@ namespace Tests
         public void EveryUntieredQuillHasItsOwnTwist()
         {
             var quills = Data.Value.Items.Values.Where(i => i.SlotType == Player.QuillSlotType && i.Tier < 0).ToList();
-            Assert.Equal(4, quills.Count);
+            Assert.Equal(5, quills.Count);
             var looks = new HashSet<int>();
             var twists = new HashSet<string>();
             foreach (var q in quills)
@@ -158,11 +158,14 @@ namespace Tests
                 Assert.InRange(eff.Look, 9, Player.QuillColors.Length - 1);
                 Assert.True(looks.Add(eff.Look), q.ObjectId);
                 Assert.True(q.Cooldown * 1000 >= eff.DurationMS + eff.MoreMS * (eff.Glyphs - 1), q.ObjectId);
-                var twist = (eff.Glyphs > 3 ? "glyphs" : "") + (eff.LineDamage > 0 ? "fire" : "") + (eff.PulseDamage > 0 ? "ink" : "") + (eff.Amount > 0 ? "heal" : "");
+                var twist = (eff.Glyphs > 3 ? "glyphs" : "") + (eff.LineDamage > 0 ? "fire" : "") + (eff.PulseDamage > 0 ? "ink" : "") + (eff.Amount > 0 ? "heal" : "") + (q.RelicPower == "StolenLight" ? "light" : "");
                 Assert.True(twist.Length > 0 && twists.Add(twist), q.ObjectId);
                 // every glyph with the enemy in it, and all the fire or ink it can stand in
                 var cast = Enumerable.Range(1, eff.Glyphs).Sum(i => Player.GlyphPercent(i, eff.StepPercent)) / 100f
                     * (eff.ImpactDamage + eff.PulseDamage * (eff.LingerMS / Player.GlyphPulseMs)) + eff.LineDamage * (Player.CinderMs / Player.GlyphPulseMs);
+                // the light three glyphs take from it, thrown back as rays (Player.RelicPowers.cs)
+                if (q.RelicPower == "StolenLight")
+                    cast += eff.Glyphs * Player.StolenLightDamage;
                 Assert.InRange(cast / q.Cooldown, 250, 410);   // the Quill of the First Word's is 364
             }
             Assert.Equal(9 + quills.Count, Player.QuillColors.Length);

@@ -4,8 +4,6 @@ namespace Shared.logger
 {
     public static class Log
     {
-        public static void Custom(string message, ConsoleColor color) => Logger(message, null, color);
-
         public static void Error(string message, Exception exception = null) => Logger(message, exception, ConsoleColor.Red);
 
         public static void Info(string message) => Logger(message, null, ConsoleColor.Gray);

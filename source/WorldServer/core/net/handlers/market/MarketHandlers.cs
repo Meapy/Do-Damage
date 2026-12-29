@@ -45,13 +45,13 @@ namespace WorldServer.core.net.handlers.market
                 Version = (int)version,
                 Now = System.DateTime.UtcNow.ToUnixTimestamp(),
                 Unchanged = known == (int)version && version >= 0,
-                Tax = Marketplace.TaxPercent,
+                Tax = (byte)Marketplace.Tax(player, Shared.resources.CurrencyType.Fame),
                 Limit = (byte)Marketplace.Limit(client.Account),
                 SlotPrice = Marketplace.SlotPrice(client.Account),
                 Listings = sent,
                 Box = market.Store.Box(id).Select(b => b.Item).ToArray(),
                 History = (knowsGold ? history : history.Where(h => h.Currency != Shared.resources.CurrencyType.Gold)).ToArray(),
-                GoldTax = Marketplace.GoldTaxPercent,
+                GoldTax = (byte)Marketplace.Tax(player, Shared.resources.CurrencyType.Gold),
                 FameTaxRemoved = fameTaxRemoved,
                 GoldTaxRemoved = goldTaxRemoved,
                 KnowsGold = knowsGold,
@@ -59,6 +59,7 @@ namespace WorldServer.core.net.handlers.market
                 KnowsDeals = knowsDeals,
                 Orders = orders,
                 Prices = prices,
+                MyTaxes = sent.Where(l => l.SellerId == id).Select(l => (l.Id, (byte)Marketplace.Tax(l))).ToArray(),
                 MyOffers = offers?.Where(o => o.BidderId == id).ToArray(),
                 OffersToMe = offers?.Where(o => sentIds.Contains(o.ListingId) && sent.First(l => l.Id == o.ListingId).SellerId == id).ToArray()
             });

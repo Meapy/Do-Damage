@@ -96,6 +96,7 @@ namespace WorldServer.core.objects
                 p.Allowed = GildedTripsFor(world, moverAccountId) ? VisitRules.GildedTrips : VisitRules.Trips;
             }
             p.SinglePlayer = world != null && world.MaxPlayers <= 1;
+            p.Private = world != null && world.OwnedBy != 0 && world.OwnedBy != moverAccountId;
             p.Full = world != null && world.IsPlayersMax();
             p.Closed = world is RealmWorld realm && realm.Closed;
             p.Begun = world != null && world.Begun;
@@ -217,6 +218,11 @@ namespace WorldServer.core.objects
             if (SealedDungeons.WhyAdminsOnly(world.IdName) is { } adminsOnly)
             {
                 SendError(adminsOnly);
+                return new List<VisitBook.Request>();
+            }
+            if (world.OwnedBy != 0)
+            {
+                SendError(VisitRules.OwnDungeon(world.GetDisplayName()));
                 return new List<VisitBook.Request>();
             }
             if (world.Begun)

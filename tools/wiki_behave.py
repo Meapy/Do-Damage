@@ -61,6 +61,18 @@ class Raw:
         return "?"
 
 
+class Lambda(Raw):
+    """x => expr, kept to be read again with what x is (states made one a number)."""
+    def __init__(self, reader, start, params):
+        self.reader, self.start, self.params = reader, start, params
+
+    def read(self, *values):
+        p = Parser("", self.reader.elder, dict(self.reader.consts, **dict(zip(self.params, values))),
+                   self.reader.depth + 1, self.reader.file)
+        p.t, p.i = self.reader.t, self.start
+        return p.expr()
+
+
 class Ref(str):
     """A name: a constant, an enum's member (ConditionEffectIndex.Slowed)."""
 
@@ -111,7 +123,12 @@ class Parser:
             if self.peek()[0] == "id" and self.peek(1)[1] == ":" and self.peek(1)[0] == "op":
                 name = self.take()[1]
                 self.take()
-            out.append((name, self.expr()))
+            if self.peek()[1] == "." and self.peek(1)[1] == ".":  # [a, .. more, b]
+                self.take(); self.take()
+                more = self.expr()
+                out += [(None, x) for x in more[1]] if isinstance(more, tuple) and more[0] == "list" else [(None, more)]
+            else:
+                out.append((name, self.expr()))
             if self.accept(","):
                 if self.accept(close):  # a trailing comma
                     return out
@@ -134,8 +151,9 @@ class Parser:
     def expr(self):
         # a lambda: x => ..., (a, b) => ...
         if self.peek()[0] == "id" and self.peek(1)[1] == "=>":
-            self.take(); self.take()
-            return self.lambda_body()
+            param = self.take()[1]
+            self.take()
+            return self.lambda_body([param])
         if self.peek()[1] == "(":
             j, depth = self.i, 0
             while j < len(self.t):
@@ -231,12 +249,13 @@ class Parser:
             elif v == ";" and depth <= 0:
                 return
 
-    def lambda_body(self):
+    def lambda_body(self, params=None):
         if self.peek()[1] == "{":
             self.skip_balanced()
             return Raw()
+        start = self.i
         self.expr()
-        return Raw()
+        return Lambda(self, start, params) if params else Raw()
 
     OPS = [("??",), ("||",), ("&&",), ("==", "!="), ("<", ">", "<=", ">="), ("+", "-"), ("*", "/", "%")]
 
@@ -260,8 +279,8 @@ class Parser:
                 return a
         if op == "??":
             return a
-        if op == "+" and isinstance(a, str) and isinstance(b, str) and not isinstance(a, Ref):
-            return a + b
+        if op == "+" and isinstance(a, str) and isinstance(b, (str, int)) and not isinstance(a, Ref):
+            return a + str(b)
         return a
 
     def unary(self):
@@ -294,6 +313,28 @@ class Parser:
                 if member in ("ToArray", "ToList") and self.peek()[1] == "(":
                     self.take()
                     self.accept(")")
+                    continue
+                # one state a number: Enumerable.Range(0, 8).Select(c => new State("R-" + c, ...))
+                if member == "Select" and isinstance(v, Call) and v.name == "Enumerable.Range" and self.peek()[1] == "(":
+                    self.take()
+                    given = self.args(")")
+                    first, count = [x for _, x in v.args]
+                    make = given[0][1]
+                    if isinstance(make, Lambda) and isinstance(first, int) and isinstance(count, int) and self.depth < 8:
+                        made = [make.read(first + k) for k in range(count)]
+                        if made and all(isinstance(s, New) and s.name == "State" for s in made):
+                            v = ("list", made)
+                            continue
+                    v = Call(v.name + "." + member, given)
+                    continue
+                # one behaviour a number of a list: angles.Select(angle => new TossObject(..., angle))
+                if member == "Select" and isinstance(v, tuple) and v[1] and self.peek()[1] == "(" and \
+                        all(isinstance(x, (int, float)) for x in v[1]) and self.depth < 8:
+                    self.take()
+                    make = self.args(")")[0][1]
+                    made = [make.read(x) for x in v[1]] if isinstance(make, Lambda) else []
+                    if made and all(isinstance(x, New) for x in made):
+                        v = ("list", made)
                     continue
                 # a list filtered or reshaped (Where, OfType<State>(), SelectMany...): kept as it was
                 if isinstance(v, tuple) and self.peek()[1] in ("(", "<"):
@@ -344,6 +385,8 @@ class Parser:
                     bound[pname] = Parser(default, self.elder, dict(self.consts), self.depth + 1, file).expr()
             sub = Parser(body, self.elder, bound, self.depth + 1, file)
             got = (sub.run_block() if body.lstrip().startswith("{") else sub.expr()) if body else None
+            if isinstance(got, New) and not got.name:
+                got.name = ret  # `=> new(...)`: the type is the one the helper returns
             if isinstance(got, New) or (isinstance(got, tuple) and got[1]):
                 return got
             # a helper this reader can't follow (it builds its list in a loop): what it was given
@@ -448,7 +491,7 @@ class Parser:
 CONSTS = {}
 METHODS = None
 HELPER = re.compile(r'^[ \t]*(?:(?:private|public|internal|protected|static|readonly)\s+)*'
-                    r'(State|IStateChildren|IStateChildren\[\]|IEnumerable<IStateChildren>|List<IStateChildren>|'
+                    r'(State|State\[\]|IStateChildren|IStateChildren\[\]|IEnumerable<IStateChildren>|List<IStateChildren>|'
                     r'Behavior|Behavior\[\]|Transition|IStateChildren\[\]\[\]|\w+Transition|Shoot|Shoot\[\])'
                     r'\s+([A-Z]\w*)\s*\(', re.M)
 INIT_FILES = {}  # the start of each .Init block -> its file
@@ -532,6 +575,24 @@ def methods():
                     cur += ch
             METHODS.setdefault(name, []).append((path, ret, params, body))
     return METHODS
+
+
+def helpers_of(block):
+    """The text of the helpers a monster's .Init block uses, and of those they use, from its own file."""
+    path = INIT_FILES.get(re.sub(r"\s+", " ", block[:160])) if methods() else None
+    if path is None:
+        return ""
+    out, todo, seen = [], [block], set()
+    while todo:
+        for name in re.findall(r"\b([A-Z]\w*)\(", todo.pop()):
+            if name in seen:
+                continue
+            seen.add(name)
+            for file, _, _, body in methods().get(name, []):
+                if file == path:
+                    out.append(body)
+                    todo.append(body)
+    return "\n".join(out)
 
 
 # --- the constructors' parameter names --------------------------------------------------------
@@ -797,8 +858,6 @@ def is_loot(name):
 
 
 # --- in words ---------------------------------------------------------------------------------
-def esc(s):
-    return str(s).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;")
 
 
 def num(v, default=0):
@@ -840,17 +899,6 @@ EFFECT_WORDS = {"ArmorBroken": "Armor Broken", "Bleeding": "Bleeding", "Paralyze
                 "Blind": "Blind", "Hallucinating": "Hallucinating", "Drunk": "Drunk", "Sick": "Sick", "Dazed": "Dazed",
                 "Petrify": "Petrified", "Petrified": "Petrified", "Curse": "Cursed", "Cursed": "Cursed",
                 "Darkness": "Darkness", "Exposed": "Exposed", "Unstable": "Unstable", "Bleed": "Bleeding"}
-
-# behaviours that only change how a monster looks, sounds, or what the server keeps track of
-COSMETIC = re.compile(r"^(SetAltTexture|Flash|ChangeSize|Decay|StayAbove|ScaleHP\d*|BossStats|DropPortalOnDeath|"
-                      r"AnnounceOnDeath|MarkWorldOnDeath|RemoveObjectOnDeath|RemoveEntitiesOnExit|ArrivalMark|"
-                      r"Buzz|ApplySetpiece|PlaceMap|OpenGate|Order|OrderOnce|OrderOnDeath|RemoveEntity|"
-                      r"RemoveConditionalEffect|Taunt|EncounterCue|CrucibleCue|CrucibleCaches|CacheCharge|SectorChime|"
-                      r"Cooldown|Music|Sound|SetNoXp|Suicide|Despawn|RemoveObject|ConditionEffectBehavior|Pet.*|Ally.*|"
-                      r"KeepMinions|WormSegment|FungalFlash|TheatreHold|"
-                      r"RollingBarrel|ColonyLights|ObstacleFuse|RingOnce|NightmareColonyFight|"
-                      r"ArachnaBuffs|ArachnaSacs|ArachnaMode|ArachnaSpokes|ArachnaStarRun|ArachnaJoin|ArachnaDeath|CrawlingEggBreak|MwCover|MwClearTiles|MwGrow|MwFountainSpawns|MwStarLob|MwHeal|LabDeath|VatHex|DrTerribleFight|CreationFight|"
-                      r"WoodlandNextForm|WoodlandClear|EvolveOnDeath|SpawnCorners)$")
 
 # special attacks the behaviour files share, as a player sees them
 SPECIAL = {

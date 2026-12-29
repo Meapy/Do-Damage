@@ -13,7 +13,7 @@ namespace WorldServer.logic
                 new ScaleHP2(20),
                 new DropPortalOnDeath("Ice Cave Portal", 0.5),
                 new DropPortalOnDeath("Ice Tomb Portal", 0.25, xAdjustment: 2),
-                new State("Waiting",
+                new State("Unhurt",
                     new HpLessTransition(0.99, "Start1.0")
                     ),
                 new State("Start1.0",
@@ -114,10 +114,10 @@ namespace WorldServer.logic
                     new ItemLoot("Realmforged Coat of the Lost Lands", 0.0005)
                     ),
                 new Threshold(0.005,
-                    LootTemplates.BasicDrop()
+                    LootTemplates.EventDrop()
                 ),
                 new Threshold(0.005,
-                    LootTemplates.BasicPots()
+                    LootTemplates.EventPots()
                 ),
                 new Threshold(0.01,
                     new ItemLoot("Companion Knight Generator", 0.01),

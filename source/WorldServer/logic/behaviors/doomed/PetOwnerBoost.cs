@@ -16,7 +16,7 @@ namespace WorldServer.logic.behaviors.doomed
         private readonly int _amount;
         private readonly int _durationMs;
         private readonly double _range;
-        private Cooldown _coolDown;
+        private readonly Cooldown _coolDown;
 
         public PetOwnerBoost(StatDataType stat, int amount, int durationMs, Cooldown coolDown, double range = 10)
         {

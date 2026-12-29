@@ -9,8 +9,8 @@ namespace WorldServer.logic.behaviors
     internal class Flash : Behavior
     {
         private readonly uint color;
-        private float flashPeriod;
-        private int flashRepeats;
+        private readonly float flashPeriod;
+        private readonly int flashRepeats;
 
         public Flash(uint color, double flashPeriod, int flashRepeats)
         {

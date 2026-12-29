@@ -112,6 +112,7 @@ namespace WorldServer.core.objects
         public void ShootAck(int time)
         {
             var topLevelShootAck = PendingShootAcknowlegements.Dequeue();
+            OnShotsSeen(topLevelShootAck, time);
 
             // -1 means that it was dead or null on client so we need to validate if this is the case
             if (time == -1)
@@ -159,10 +160,10 @@ namespace WorldServer.core.objects
                 return;
             }
 
-            var projectileDesc = projectile.ProjectileDesc;
+            OnShotAnswered(projectile, true);
 
             var elapsedSinceStart = LastClientTime - projectile.Time;
-            if (elapsedSinceStart > projectileDesc.LifetimeMS)
+            if (elapsedSinceStart > projectile.ProjectileDesc.LifetimeMS)
             {
                 projectile.Disabled = true;
                 //Console.WriteLine("[PlayerHit] -> A expired shot tried to hit entity");
@@ -170,6 +171,13 @@ namespace WorldServer.core.objects
                 return;
             }
 
+            TakeShot(projectile, bulletId, objectId);
+        }
+
+        // A monster's shot has hit us: its damage and effects.
+        private void TakeShot(ValidatedProjectile projectile, int bulletId, int objectId)
+        {
+            var projectileDesc = projectile.ProjectileDesc;
             projectile.Disabled = !projectileDesc.MultiHit;
 
             var dmg = StatsManager.DamageWithDefense(this, projectile.Damage, projectileDesc.ArmorPiercing, Stats[3]);
@@ -200,6 +208,7 @@ namespace WorldServer.core.objects
             dmg = WardAbsorb(dmg);
             dmg = VowedDamage(dmg);
             Health -= dmg;
+            OnShotHurt(dmg);
             EnterCombat();
             if (dmg > 0)
                 ClimbSlip();
@@ -268,6 +277,11 @@ namespace WorldServer.core.objects
             if (e.Dead)
                 return;
 
+            var take = true;
+            OnHit(projectile, e, time, ref take);
+            if (!take)
+                return;
+
             if (e is Enemy)
             {
                 var entity = e as Enemy;
@@ -321,6 +335,7 @@ namespace WorldServer.core.objects
                     RealmHit(entity, dmg, entity.Health <= 0, ref tickTime);
                     ArenaHit(entity, dmg, entity.Health <= 0, ref tickTime);
                     ChiHit(bulletId);
+                    OverchargedHit(entity, dmg, bulletId, ref tickTime);
                     if (bloodied)
                         FrenzyBloodHit(bulletId);
                     FrontlineHit(dmg);
@@ -393,6 +408,7 @@ namespace WorldServer.core.objects
                 return;
             }
 
+            OnShotAnswered(projectile, false);
             var projectileDesc = projectile.ProjectileDesc;
 
             var elapsed = time - projectile.Time;
@@ -433,6 +449,7 @@ namespace WorldServer.core.objects
                 return;
             }
 
+            OnShotAnswered(projectile, false);
             var elapsed = time - projectile.Time;
             var hitPos = projectile.GetPosition(elapsed, bulletId, projectileDesc, SpeedMult / 100f); // Inspired: 1.25 (in whole numbers it was 1)
 

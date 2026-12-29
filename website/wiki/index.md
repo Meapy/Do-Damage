@@ -3,7 +3,8 @@ title: The Do Damage wiki
 nav: 0
 section: Start here
 icon: Realm Portal
-summary: The Do Damage wiki: how to start, how to play, every dungeon and boss, the realm's enemies and every piece of equipment, with the game's own sprites.
+summary: The wiki of Do Damage, a RotMG private server: guides for new players, every class, dungeon, boss and enemy, and every piece of gear with where it drops.
+shot: nexus
 blurb: Everything in the game, read straight from its data.
 ---
 {{gen:home-tiles}}

@@ -15,7 +15,7 @@ namespace WorldServer.logic.behaviors
     // The Nest's fights (BehaviorDb.Nest.cs), after Exalted Sanctum's (logic/behaviors/TheNest.cs,
     // AGPL-3.0, as this repository): the Killer Bee Queen, her hives and Beehemoths, the Beekeeper,
     // the Soldier Bees, and the bees' hops and broods. Angles are in degrees, the shots by each
-    // monster's own projectiles (EmbeddedData_epicHiveObjectsCXML.xml).
+    // monster's own projectiles (epicHiveObjects.xml).
     internal static class NestFire
     {
         [ThreadStatic] private static Random _rand;

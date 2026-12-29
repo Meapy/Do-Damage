@@ -1,4 +1,5 @@
 ﻿using Shared.resources;
+using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using WorldServer.core.worlds;
@@ -148,29 +149,39 @@ namespace WorldServer.core.objects.vendors
                 return;
         }
 
+        // Nothing waits for this: an error let out of here would end the whole server.
         private async void PurchaseItem(Player player, Item item)
         {
-            var db = GameServer.Database;
-            var trans = db.Conn.CreateTransaction();
-            var t1 = db.UpdateCurrency(player.Client.Account, -Price, Currency, trans, "shop");
-            var invTrans = TransactionItem(player, item);
-            if (Currency == CurrencyType.Gold)
-                AdminAnalytics.RecordGoldItemSpend(trans, player.Client.Account.AccountId, Item, Price);
-            var t2 = trans.ExecuteAsync();
-
-            await Task.WhenAll(t1, t2);
-
-            var success = !t2.IsCanceled && t2.Result;
-
-            TransactionItemComplete(player, invTrans, success);
-
-            if (success && Count != -1 && --Count <= 0)
+            try
             {
-                Reload();
-                AwaitingReload = false;
-            }
+                var db = GameServer.Database;
+                var trans = db.Conn.CreateTransaction();
+                var t1 = db.UpdateCurrency(player.Client.Account, -Price, Currency, trans, "shop");
+                var invTrans = TransactionItem(player, item);
+                if (Currency == CurrencyType.Gold)
+                    AdminAnalytics.RecordGoldItemSpend(trans, player.Client.Account.AccountId, Item, Price);
+                var t2 = trans.ExecuteAsync();
 
-            BeingPurchased = false;
+                await Task.WhenAll(t1, t2);
+
+                var success = !t2.IsCanceled && t2.Result;
+
+                TransactionItemComplete(player, invTrans, success);
+
+                if (success && Count != -1 && --Count <= 0)
+                {
+                    Reload();
+                    AwaitingReload = false;
+                }
+            }
+            catch (Exception e)
+            {
+                StaticLogger.Instance.Error(e);
+            }
+            finally
+            {
+                BeingPurchased = false;
+            }
         }
     }
 }

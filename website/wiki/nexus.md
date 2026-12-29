@@ -3,7 +3,9 @@ title: The Nexus
 nav: 30
 section: The Nexus
 icon: Divine Forge
-summary: Everything in the Do Damage Nexus: the Divine Forge, the Marketplace, quests, the Arena and Crucible, pets, guilds, the Realm Pass and more.
+summary: Everything in the Nexus of Do Damage, a RotMG private server: the Divine Forge, the Marketplace, quests, the Arena and Crucible, pets, guilds and the Realm Pass.
+head: The RotMG Nexus: NPCs, shops and portals
+shot: nexus
 blurb: The safe hub between runs, and everything you can do there.
 ---
 The Nexus is where every character starts and where you come back to between runs. Nothing can
@@ -70,6 +72,7 @@ gold. `/shop` opens the same shops from anywhere. See [Your vault and the shops]
 - **Don't idle.** Stand still in the Nexus for {{v:nexus_afk}} minutes and you're sent back to the
   character screen. Walking resets the clock.
 - **The deck heals you,** and so do the stone water basins at its corners.
-- **XP ducks:** every ten minutes the Support Bot lets a flock of ducks onto the pond. Shoot them
-  for experience.
+- **XP ducks:** a hundred ducks swim on the pond. Shoot them for experience. Once they're all gone,
+  the Support Bot lets a new flock out within five minutes, and whenever a level 1 character comes to
+  the Nexus it fills the pond back up at once.
 - **Shared vault chests:** four chests north of the pond that anyone can put items in or take from.

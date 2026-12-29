@@ -24,7 +24,7 @@ from the workflow never overlap.
 admin-only world server (install-site.sh --testing-only, a rolling deploy), leaving everything
 else as it is: what .github/workflows/testing.yml does for each pull request. The next full
 deploy (a merge to main) puts main's world server back on Testing. Testing plays on the live
-Redis, so a pull request's code reaches live data there (SETUP-LOCAL.md, "Pull requests on
+Redis, so a pull request's code reaches live data there (docs/deploying.md, "Pull requests on
 Testing").
 
 Client releases (183 MB by 2.3.2) move only as what's new. Each run lists the server's release
@@ -35,7 +35,7 @@ since) first fetches the files it lacks (sync_releases), so it never puts an old
 
 Before building, it publishes the desktop client (tools/build_client_rs.py --package --publish,
 with --account https://<site>/api, or http://<public_address>:<account port> without a site) when the
-client changed since the newest release in dist/client: anything under client-rs/ or client/src/
+client changed since the newest release in dist/client: anything under client-rs/ or assets/
 (its assets) since that release's commit. That needs the main checkout on main with those folders
 committed (the release is signed with build/client-update.key, which only the main checkout has),
 and a version in client-rs/Cargo.toml above the release's, with its changelog section named.
@@ -77,7 +77,7 @@ The settings are in deploy/vps.local.json (copy deploy/vps.example.json; --confi
                       game_address      the game machine's IP, which the tunnel goes to and whose
                                         gateway Testing trusts for players' addresses
                     The game's own "site" then only serves the game (/play, /api, /ws) and sends
-                    everything else to the website. See SETUP-LOCAL.md, "Two machines".
+                    everything else to the website. See docs/deploying.md, "Two machines".
 
 What it builds (in build/vps/bundle), then unpacks into /opt/bsk/incoming and installs with
 deploy/remote/install.sh as root:
@@ -237,7 +237,7 @@ def player_account(cfg):
     return "http://%s:%d" % (cfg["public_address"], cfg["ports"]["account"])
 
 
-CLIENT_PATHS = ["client-rs", "client/src"]
+CLIENT_PATHS = ["client-rs", "assets"]
 
 
 def client_change():
@@ -274,7 +274,7 @@ def publish_client(cfg):
         sys.exit(why + ", but this checkout isn't on main: releases are published from main, after the"
                  " release's pull request is merged." + stop)
     if git("status", "--porcelain", "--", *CLIENT_PATHS)[1]:
-        sys.exit(why + ", but client-rs/ or client/src/ has uncommitted changes." + stop)
+        sys.exit(why + ", but client-rs/ or assets/ has uncommitted changes." + stop)
     if published and version_key(current) <= version_key(published):
         sys.exit(why + ", but client-rs/Cargo.toml still says %s: raise the version and name its"
                  " changelog section." % current + stop)
@@ -454,7 +454,7 @@ def build(cfg, args):
         secret = discord_link_secret()
         if secret:
             d["serverSettings"]["discordSecret"] = secret
-        # the gold store's PayPal keys (SETUP-LOCAL.md, "Gold store"); without
+        # the gold store's PayPal keys (docs/website.md, "Gold store"); without
         # deploy/paypal.local.json, install.sh keeps the ones the server has
         paypal = paypal_settings()
         if paypal:
@@ -521,7 +521,7 @@ def build(cfg, args):
             trusted = "\tservers {\n\t\ttrusted_proxies static %s\n\t}\n" % ssh_host(web)
             client_ip = "\t\t\theader_up X-Forwarded-For {client_ip}\n"
         else:
-            elsewhere = "\thandle {\n\t\troot * %s/site\n\t\tfile_server\n\t}\n" % REMOTE
+            elsewhere = site_pages()
             trusted = client_ip = ""
         write_lf(os.path.join(STAGE, "Caddyfile"),
                  "# Written by deploy/deploy.py: the website, and the browser client over https (wss for the game).\n"
@@ -586,6 +586,32 @@ def ssh_host(machine):
     return machine["ssh"].rpartition("@")[2]
 
 
+def site_pages():
+    """The Caddyfile lines that serve the website's files: the pages that moved (website/moved.txt)
+    as permanent redirects, so search engines and old links find the new ones; files asked for with
+    their build's ?v= kept by browsers for a year (a new build asks for new ones), and the pages
+    themselves checked for a newer one each time; and 404.html for an address with nothing behind it."""
+    with open(os.path.join(ROOT, "website", "moved.txt"), encoding="utf-8") as f:
+        moved = [line.split() for line in f if line.strip() and not line.startswith("#")]
+    return ("".join("\tredir %s %s permanent\n" % (old, new) for old, new in moved)
+            + "\thandle {\n"
+              "\t\troot * %(root)s/site\n"
+              "\t\t@versioned {\n\t\t\tquery v=*\n\t\t\tfile\n\t\t}\n"
+              "\t\theader @versioned Cache-Control \"public, max-age=31536000, immutable\"\n"
+              "\t\t@page {\n\t\t\tpath */ *.html\n\t\t\tnot query v=*\n\t\t}\n"
+              "\t\theader @page Cache-Control no-cache\n"
+              "\t\tfile_server\n"
+              "\t}\n"
+              "\thandle_errors {\n"
+              "\t\t@missing expression {http.error.status_code} == 404\n"
+              "\t\thandle @missing {\n"
+              "\t\t\troot * %(root)s/site\n"
+              "\t\t\trewrite * /404.html\n"
+              "\t\t\tfile_server\n"
+              "\t\t}\n"
+              "\t}\n" % {"root": REMOTE})
+
+
 def build_site(cfg, stage):
     web = website(cfg)
     run([sys.executable, os.path.join(ROOT, "tools", "build_site.py"),
@@ -628,13 +654,13 @@ def build_website(cfg, args):
              "\t\t\tstream_close_delay 3h\n"
              "\t\t}\n"
              "\t}\n"
-             "\thandle {\n\t\troot * %(root)s/site\n\t\tfile_server\n\t}\n"
+             "%(pages)s"
              "}\n"
              # the oldest desktop clients sign in over plain http on the account port: forwarded
              # to the game's, whose server list then sends them straight to its world servers
              "http://:%(account)d {\n"
              "\treverse_proxy http://%(game)s:%(account)d\n"
-             "}\n" % {"site": web["site"], "game": game, "root": REMOTE, "account": cfg["ports"]["account"]}
+             "}\n" % {"site": web["site"], "game": game, "pages": site_pages(), "account": cfg["ports"]["account"]}
              + "".join("%s {\n\tredir https://%s{uri} permanent\n}\n" % (alias, web["site"])
                        for alias in web.get("site_redirects", [])))
 
@@ -675,7 +701,7 @@ def stage_testing(cfg, args):
     write_lf(os.path.join(SITE_STAGE, "deploy", "systemd", "bsk-redis-tunnel.service"),
              "# Written by deploy/deploy.py: Testing reaches the game's Redis through this SSH tunnel\n"
              "# (127.0.0.1:%(local)d here). On the game machine the bsk-tunnel user's key may only\n"
-             "# forward to its 127.0.0.1:%(redis)d (SETUP-LOCAL.md, \"Two machines\").\n"
+             "# forward to its 127.0.0.1:%(redis)d (docs/deploying.md, \"Two machines\").\n"
              "[Unit]\nDescription=betterSkillys Redis tunnel to the game machine\n"
              "After=network-online.target\nWants=network-online.target\nBefore=bsk-world.service\n"
              "ConditionPathExists=%(r)s/.ssh/redis_tunnel\n\n"
@@ -705,8 +731,8 @@ def build_testing(cfg, args):
 
 
 def discord_link_secret():
-    """What the Discord bot and the account server share for linked accounts (SETUP-LOCAL.md,
-    "Discord"): BSK_LINK_SECRET from deploy/discord.local.env, else made from the bot's token
+    """What the Discord bot and the account server share for linked accounts (docs/discord.md,
+    "Linked accounts"): BSK_LINK_SECRET from deploy/discord.local.env, else made from the bot's token
     there, as the bot makes it (tools/discord/dodmg.py). '' without that file."""
     local = os.path.join(HERE, "discord.local.env")
     if not os.path.exists(local):
@@ -728,7 +754,7 @@ def paypal_settings():
         cfg = json.load(f)
     cfg = {k: v for k, v in cfg.items() if not k.startswith("_")}
     if not cfg.get("clientId") or not cfg.get("secret"):
-        sys.exit("deploy/paypal.local.json needs a clientId and a secret (SETUP-LOCAL.md, \"Gold store\")")
+        sys.exit("deploy/paypal.local.json needs a clientId and a secret (docs/website.md, \"Gold store\")")
     if cfg.get("mode", "sandbox") not in ("sandbox", "live"):
         sys.exit("deploy/paypal.local.json: mode is \"sandbox\" or \"live\"")
     # never the keys or the payee's address: GitHub's deploy logs are public
@@ -737,7 +763,7 @@ def paypal_settings():
 
 
 def discord_env(cfg, stage, releases=None):
-    """The Discord bot's settings (SETUP-LOCAL.md, "Discord"): deploy/discord.local.env, with where
+    """The Discord bot's settings (docs/discord.md): deploy/discord.local.env, with where
     the releases and the site are on the server. Without that file there's no discord.env in the
     bundle, and install.sh leaves the bot as it is. releases: the published latest.json's address
     when it's on another machine (the website machine's bot reads the game's over https)."""
@@ -827,11 +853,11 @@ def main():
                     help="with --client-only: upload the releases and the website even if nothing was published")
     ap.add_argument("--testing-only", action="store_true",
                     help="build only the world server and install it as Testing on the website machine"
-                         " (pull requests; SETUP-LOCAL.md, \"Pull requests on Testing\")")
+                         " (pull requests; docs/deploying.md, \"Pull requests on Testing\")")
     ap.add_argument("--dry-run", action="store_true", help="build and pack, but don't touch the server")
     ap.add_argument("--retire-game", action="store_true",
                     help="with a website machine: stop and mask its own Redis, account server, gateways and"
-                         " backups first (the move to two machines, once; SETUP-LOCAL.md, \"Two machines\")")
+                         " backups first (the move to two machines, once; docs/deploying.md, \"Two machines\")")
     args = ap.parse_args()
     if not os.path.exists(args.config):
         sys.exit("no %s: copy deploy/vps.example.json there and fill it in" % args.config)

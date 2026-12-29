@@ -1,143 +1,421 @@
-Release 2.7.9: the Crucible goes on to ten floors, with five new champions, the Ice Tomb, the Elder dungeons and all of Realm 2's own monsters are redrawn, Frostfall's skins are remade, the Nexus's scenery is in 3D, ghosts lose the effects they died with, and the Key & Pet Storage takes Vials, Oryx's incantations and runes. Deploys the world server, the account server and the client; nobody is disconnected.
+Release 2.7.10: the Elder Ice Tomb, the Elder Mad Lab, White Winter's extra white bags and Necromantic Relics, the Forest Maze remade, the Crucible's leaderboard put right for ten floors, pet generators fit their slots, the Key & Pet Storage takes the Ivory Wyvern Key, Hard Mode characters sell on the Marketplace at a 50% tax, the Elder bosses' and monsters' attacks look right, the big 16 by 16 skins are redrawn with small attacks, Oryx's Sanctuary, Inferno and Elysium are redrawn, and the game speaks Korean, Japanese, Chinese, Vietnamese, Indonesian and Thai too. Deploys the world server, the account server, the gateway, the client, the website and the Discord bot; nobody is disconnected.
 
 ## For players
 
-### The Crucible
-- **Five more floors above the Apex:** the way up builds itself on past Vaelith to five harder champions, each a little harder than the last. Each has an arena that changes shape as the fight goes on, and one trick the whole fight turns on that you can use against them.
-- **A way home from the fifth floor up:** once Vaelith falls, a portal to the Nexus opens beside the way up, and again after each floor above. From there on a climb keeps every floor it cleared, whether you leave by the portal or fall further up. Falling before the fifth floor is cleared still loses it.
-- **VI. The Stormspire, Tavrex, the Storm Warden:** his lightning follows you and strikes where you lead it. Three charged storm rods strike him instead. The lights go out, and wires come alive across the floor.
-- **VII. The Lightless Gallery, Nocthul, the Unlit:** the floor is a canvas flooded with ink, and wherever you walk turns to light. Light enough of it and he's laid bare. He turns the canvas over, and paints portraits that come after you.
-- **VIII. The Wyrmcoil, Ouroveth, the Sky-Eater:** a serpent as long as the arena who bites the floor away. Burst the length of him a bite went into and it falls back. Then he swallows you, and you fight his heart from inside.
-- **IX. The Gilded Table, Mirabel, the Last Wager:** she deals three cards, each a gain for you and one for her, and you pick by standing on one. There's a roulette wheel to ride, dice, and a marked card that catches her cheating.
-- **X. The Summit, Caedryn, the First Climber:** he fights with your own class's craft, and dodging it puts him off balance. The tower's other champions come back beside him, there's one last stair to run while it falls away, and the sun comes up as you win.
-- **Something to keep from each:** a Life or Mana potion for certain; a white bag, Tavrex's Conductor (Sorcerer), Nocthul's Brush (Ninja), Ouroveth's Fang (Summoner), Mirabel's Marked Deck (Trickster) and The First Climber's Band (a ring for any class); and a pet, Lil' Tavrex, Nocthul, Ouroveth, Mirabel and Caedryn.
-- **Heard as well as seen:** all ten champions, the first five too, have music of their own, sounds for what they do, and a wordless voice as they speak. Ferrogrim marches to anvils, Nerissa sings, Pyrrhax has drums and shouting, Chronarch a clockwork fugue that's played backwards when he turns time back, and Vaelith a great organ that brings back the tune of each champion she calls up. You can hear the tide draw back, the hours about to strike and the gates coming up.
-- **The first five champions, redrawn:** Ferrogrim is a walking castle with a furnace behind its gate, Nerissa rides her own wave, Pyrrhax carries a white-hot cleaver, Chronarch has a tower's clock turning behind him, and Vaelith has six wings of fire. Each has its other forms redrawn too, and all thirty of their shots are new and animated. Their pets wear the new look.
+### Events
+- **White Winter**, until the end of 12 January (UTC): everything that drops in a white bag drops 1.5 times as often, everywhere, and so do Necromantic Relics from the Elder bosses.
 
-### The Ice Tomb
-- **Redrawn from the door to the thrones:** Kaldrun stands in the glacier's own plate, Ysolde wears the northern lights and turns to an eclipse at half health, and Hrimgar's armour shatters off a frozen heart. The three Seal Keepers, nine monsters and the serpent under the ice, the relics, the seals and their lanterns, the coffins that crack as you come near, the thrones and the gate are all new, and the fourteen kinds of shot are bigger drawings that move. The pets match. Nothing in the fights changed.
-
-### Elder dungeons
-- **The Elder bosses, sharper and fiercer:** all 29 keep their own shapes, colours and poses, now in twice the detail and a little bigger, with light in their eyes, fire, frost, venom or smoke about them, and a strike that reaches: Dreadstump's pistol shot, Davy's and Mixcoatl's slashes, Septavius's and Skuld's flying skulls, the dragons' breath. The form a Necromantic Relic raises is the same boss gone grey, split with soul-fire. Their other pictures (the Colossus's stances, Malus's fires, Skuld's faces, the dragons asleep) have the same treatment. The fights are the same.
-- **Their dungeons' monsters too:** all 369 of the Elder dungeons' smaller monsters, traps, statues, totems, eggs and orbs keep their own shapes and colours, now in twice the detail, with lit eyes, embers, frost or spirits about them, and a strike that shows what they do: slashes, claws, bites, webs, breath, skulls, pistol shots. The 110 or so the game only ever had one still picture of now walk, float, hop, flap, slither or crawl. The smallest stand up to a quarter taller. The Marble Colossus's pillars and stones have a brighter gem, easier to tell apart.
-- **Shots of their own:** 467 animated shots, named and drawn for the dungeon they're fired in, each with a faint light and a short trail of what it's made of (flames, frost, spray, coins, bones, blood), with a dead version in soul-green and grave-violet for the raised bosses. Speeds, damage and patterns are the same.
-- **Floors and walls that suit the place:** 127 floors, most of them one picture eight squares wide with the dungeon's own signs carved in it, in quiet colours so monsters and shots stand out; lava, water and the void flow; braziers light the same floor brighter and warmer. 53 kinds of wall in relief, up to twelve looks each, with dark tops that show where nobody can walk. A few move: the Abyss's seams, eyes in a hole or a dark arch, a portrait that blinks. Torches and candles on walls burn now, in every dungeon.
+### Dungeons
+- **The Forest Maze, remade:** 17 to 21 clearings, joined in a new way each visit by dark passages that hide whoever is in them. Its monsters are tougher and drop potions, Speed Sprouts and low-tier gear. Mama Megamoth drops two untiered items for new characters: the **Bramble Bow** and the **Cocoon Quiver**. More of the realms' monsters can leave its portal.
+- **Realm Portals lead to Realm 2:** after a dungeon opened in the Nexus, your vault or another dungeon, the Realm Portal could drop you in one of the old realms. Now it always takes you to Realm 2, or to the Nexus if Realm 2 is full or just being made.
 
 ### Realm 2
-- **Every one of its own monsters redrawn:** all 167. The two quest bosses of each of its lands, the Plague Doctor, Possessed Pumpkin and Ancient Kaiju with all they bring, the camps' bosses and the waystones' guardians, the six newer gods of the Godlands with Loki's illusions and Fenrir's pups, the Gilded Thief, Starborn Colossus, Blight Mother and Rime Herald, and every smaller monster. They were 8, 16 or 32 pixels a side, many of the small ones recolours of other monsters. Each is now its own drawing at 48 or 80, with its own strike: the Star Prism splits its light into a rainbow, the Headless Rider throws the pumpkin off its shoulders. Bosses are the size they were, the smallest stand a little taller; what hits them, and what they do, is the same. The pets and allies that look like them match.
-- **Its lands and shots redrawn too:** 192 shots, each new and moving, for every monster of Realm 2; 77 kinds of scenery, many in two or three looks and about thirty of them moving; 78 floors at twice the detail, fading into one another where they meet; and 19 kinds of wall, three looks each.
+- **No more crowds of Metal Golems:** they made copies of themselves every ten seconds. Now the realm brings them like any other golem.
 
-### Realm Pass
-- **Frostfall's skins remade:** the Frostcrown Archmage is the Wizard in a peaked midnight hood through a crown of ice shards, his beard ending in icicles, a great snowflake on his staff and a bigger one for his strike. The Winterguard is the Warrior in steel with horns of ice, a wolf's pelt and a sword hewn from a glacier; the cut it leaves freezes into spikes. The Aurora Ranger is the Archer in her green hood, after the Finnish tale that the northern lights are a fox running over the snow: a fox's ears, a tail of the lights, and a fox of light for a shot.
-- **Auras and skin effects in finer light:** the six auras, Frostfall's skins' effects and the sparks and stars of Emberwake's and Starfall's are drawn in soft light, with snowflakes, crystals and flames of their own shapes. What circles you passes behind you and in front.
+### Arena
+- **No more giants filling the ring:** a Rare monster is at most a quarter bigger than the ordinary one, an Epic one half and a Legendary one three quarters. Health and defense are as before.
+- **No more freeze as a big wave begins:** the game stood still for up to 0.4 seconds as several combined waves spawned.
 
-### The Nexus
-- **Scenery in 3D:** everything that grew or stood in the Nexus as a flat picture is a solid model now, on the everyday map and in the snow, like the Great Christmas Tree: cherries, weeping cherries, maples, pines, bamboo, azaleas, boulders, stone and paper lanterns, basins, benches, shrines, banners, the samurai, the dojo's racks, drum and dummies, the Armoire, the Guild Register, the bar's stools and telescope; and the firs, lit firs, presents, snowmen, holly, drifts and candy canes. They keep their size, shape and colours, turn with the camera, and trees and rocks of a kind stand turned their own way. The Elder Sakura is one great model. Guild halls, vaults and Oryx's snowed-in chamber use the same pieces, so they change too. Flowers, grass, lily pads, portals, people and the leaderboards stay as they were.
+### The Crucible
+- **Second Ascent**, until the end of 12 January (UTC): two climbs a day, or four with a Gilded Realm Pass.
+- **The leaderboard shows more of you:** each place has to bring somebody who isn't on a better one, solo and group, so one player can't fill the board. Your best climb still counts, and says how high it got ("Floor 5 of 10"). `/crucible status` tells the best solo and group climbs. A few more players get the Hall's loot boost.
+- **In the Collection:** the white bags of all ten champions are there, under The Crucible.
+- **Cleared floors are safe at once:** from the fifth floor up, your climb goes on the board as each champion falls.
 
-### Your vault
-- **Key & Pet Storage takes more:** what unlocks the way to a dungeon now goes in with your keys: the Vial of Pure Darkness, Oryx's incantations (the Inferno's and Elysium's among them) and the Sword, Shield and Helmet Runes. It holds as many of each as it does of each key, and "Store all" takes them too.
+### King
+- **Assist damage for the King:** he earns a quarter of what others deal to the enemies he Condemns, and half of what players carrying his Tribute deal for 10 seconds after each stack, up to the usual limit of a fifth of the boss's damage.
+
+### Ninja
+- **No more negative mana:** a held star could take your mana below zero, where it stayed stuck. Now the star stops at zero.
+- **Let go and the drain stops:** the Daybreak Chakram and the Knight's Crystal Shield went on draining mana after you let go. Now they drain only while held.
+
+### Items
+- **Pet generators fit their slots:** eight of them were drawn far too big. The line under a pet's name no longer runs through its picture.
+
+### Key & Pet Storage
+- **The Ivory Wyvern Key goes in**, and so does the Mad God Mayhem Key.
+- **Storage upgrades cost twice the fame:** 50 more of every potion costs 1,000 fame instead of 500. One more of every key, or of every pet, starts at 1,000 instead of 500 and still doubles after every five. The price in gold stays at 100, and what you've bought stays.
+
+### Hard Mode
+- **Hard Mode characters can sell on the Marketplace:** listings, auctions and filling buy orders, from the inventory or their own Hard Mode chests. The Market Broker keeps 50% of each sale, in fame and gold (5% and 10% for everyone else). They still can't buy. What doesn't sell waits for that character alone while it lives.
+
+### Nexus
+- **A full pond for new characters:** whenever a level 1 character comes to the Nexus, the pond is filled back up to 100 XP ducks.
+- **How did you find us?** A small card in the corner of the Nexus asks how you found Do Damage. One click answers or closes it, and it doesn't come back. If you let it pass, it asks again another day.
+
+### Languages
+- **Seven new languages:** Korean, Japanese, Chinese (Simplified and Traditional), Thai, Vietnamese and Indonesian, eighteen in all.
+- **The whole game, not just the menus:** items, monsters, dungeons, quests, what bosses and villagers say, and the server's messages are in your language. Tooltips give an item's English name too, and a switch in Options, Language keeps names in English.
+- **Every translation gone over:** over 2,000 lines corrected in the ten there were.
+- **Chat in your own script:** everyone sees Korean, Japanese and Chinese in chat, and they can be typed in the desktop game. Quick lines in other alphabets, Russian and Ukrainian included, are no longer dropped as spam.
+
+### Chat
+- **Click away without losing your message:** a click outside the chat box, or on a name to whisper, keeps what you were typing, and Enter brings it back. Escape still throws it away.
+
+### First Steps
+- **Everyone can beat the raised Elder Limon:** all eight of the Lantern Company come as Morrow's Relic is used, protect the player, and can beat him by themselves. The step counts whoever lands the last blow; his loot still goes by your own damage.
+- **You can't die in your own Elder Sprite World:** a blow that would kill you puts you back at full health with three seconds in which nothing hurts you, as often as it takes. Hard Mode characters get none of this, as before.
+
+### Joining other players
+- **No more "Invalid Access Permissions":** friends who joined a new player's own Sprite World were thrown out of the game. Now they're told the dungeon is for one, and any other place that can't take you leaves you where you are or in the Nexus and says why.
+
+### Legends
+- **Revived characters leave the Legends:** when staff bring a character back, its death goes from every board, Recent Deaths and the Scrying Glass. Characters revived before are taken off too.
+
+### Quests and goals
+- **This month's gift is a Lil' Bes:** until the end of 25 January (UTC), every account with 5 stars can claim a free Bes on the quest log's Daily Rewards tab. He does about 600 damage a second, breaks armor and heals his owner. Using him replaces the pet you have out.
+- **Half the fame:** daily, weekly and monthly quests, set bonuses, achievements and the Warcaller's goals pay about half the fame they did: a daily quest 50 to 100, a weekly 200 to 300, a monthly 750 to 1,100, an achievement's tiers 10, 50, 125 and 375. Items, potions, loot rolls, daily login rewards and First Steps are the same. A reward earned but not claimed yet pays the new amount.
+
+### Elder dungeons
+- **The Elder Ice Tomb:** the Frozen Court in a darker tomb, with twice the health, harder hits, white bags half again as often, T13 weapons and T14 armor. Each of the Court has a phase of its own at 30%, and the last one standing calls the Long Night. The last of the regular Court leaves the portal half the time, an Empowered Rime Herald opens it, and its key costs 50 gold. It counts for Raid Night and Elder Conqueror.
+- **Raise the Frozen Court** with Necromantic Relics, one or all three together. Each drops an item found nowhere else: the Star of the Rime Warden (Ninja), the Quill of the Stolen Dawn (Adept) and the Lute of the Great Hunt (Bard).
+- **The Elder Mad Lab:** the Mad Lab after dark, laid out anew each visit, with twice the health, harder hits, white bags half again as often, T13 weapons and T14 armor. At 30% Dr Terrible floods his room with gas and the Horrific Creation is Overcharged. The regular Dr Terrible leaves the portal half the time, a realm's Empowered boss can open it, and its key costs 30 gold. It counts for Elder Conqueror.
+- **Raise Dr Terrible and the Horrific Creation:** they drop The Terrible Coil (Mechanic) and the Hands of the Horrific Creation (Monk), found nowhere else.
+- **Attacks that look right:** Elder and Necromantic bosses and monsters no longer show a big painted attack that always went to one side. The only shots on the screen are the ones that can hit you.
+- **Four bosses cleaned up:** the Elder Ivory Wyvern, Thessal, Limon and Skuld, and their Necromantic versions, have clear faces, strikes that keep time with their shots, and speech bubbles above their heads.
+- **The Ghost of Skuld stays in sight:** after the last hop of each round he fired a whole volley unseen. Now he's in view for all of it.
+- **A clear way over the lava:** the safe path in the Elder Abyss is now pale stone slabs instead of red squares on red lava.
+
+### Oryx 3, 4 and 5
+- **His three worlds redrawn:** Oryx's Sanctuary, Inferno and Elysium look like the Elder dungeons do, each in its own colours, and shots are plainer to see on the arenas' floors. Nothing about the fights has changed.
+
+### Skins
+- **The Realm Pass's eleven and the Armoire's ten big skins redrawn:** each now has a shape nobody else has. Voidstep only strikes differently.
+- **Old set skins redrawn:** the Rosen Blade, Lost Golem, Horrific Sorcerer, Parasitic Host and Crystal Kunoichi, with three more retouched.
+- **Smaller attacks:** the big skins' weapon is at most half their size, stays in the hand and points where they face. The First White Star and the Asura of a Thousand Cuts strike this way too.
+
+### Graphics
+- **No more ghost shots:** 227 of the monsters' shots were drawn again, faded, up to five times behind themselves. Each is now drawn once, and flies and hits as before.
 
 ### Game
-- **Ghosts shake off what killed them:** a player lingering at their grave kept every effect they died with, such as Slowed or Paralyzed, until it ran out, and for good if it never does. They're all cleared as the ghost rises.
+- **Smoother and lighter:** big fights run more smoothly, going into a realm takes hundreds of megabytes less memory, and the game opens a little sooner. With a frame rate limit, what you press takes effect a frame earlier.
+- **Windows keep to themselves:** the mouse no longer acts on the world behind an open window, and the Marketplace and the Forge close when you leave.
+- **Hidden staff don't get in your way:** `/invite`, `/tp` and `/trade` work again while somebody hidden is online.
+- **Small fixes:** "Entering..." is in your language, and in the Scrying Glass a Mechanic's turret fires from its barrel.
+
+### The realm
+- **Set pieces' chests have loot again:** the chests in some of the realm's ruins and lairs were empty.
+
+### Bosses and monsters
+- **Fights that skipped a part:** the Marble Colossus's outer rocks fly out in every direction; the Ghost Ship, Giant Crabs and Horned Drakes play each of their attacks in full; Oryx the Ascended God opens with his own three patterns in the arenas. These fights get somewhat harder.
+- **The Celestial God's Horn** boosts you at 90% health or more, as it says, not only at full health.
+
+### Phones and tablets
+- **The keyboard stays open on Android** when you register or sign in, and the box you're typing in stays in view.
+- **Touch controls can't be lost on a phone:** they can no longer be set to Never there, and a phone that was has its controls back.
+
+### Website and wiki
+- **A loot calculator:** your chance of any drop, by item or by boss, with your boosts and the running events counted. It also opens bags and keeps a wish list.
+- **A DPS calculator:** your damage a second by class, weapon and target, and every weapon your class can use, best first. A link shares your setup.
+- **Raised bosses' items:** every Elder dungeon's page shows what each of its bosses drops when raised with a Necromantic Relic, and the chance.
+- **Class pages are back**, old wiki links work again, and the home page says you can play on a phone.
 
 ## Details
 
-### The Crucible's floors VI to X
-- What and why: asked for by the owner. Five champions after Vaelith, in the same climb, each a little harder: health 370,000 / 400,000 / 435,000 / 470,000 / 560,000, defense 72 to 80. The first five floors fight as they did, and look new (below).
-- Server: `CrucibleRules.cs` (the floors, who goes on the board, each floor's music), `CrucibleWorld.cs` (the way home, banking floors, music), `BehaviorDb.CrucibleUpper.cs` (the fights and loot), one file a floor in `logic/behaviors/` (`Stormspire`, `Gallery` with `InkCanvas`, `Wyrmcoil`, `Wager`, `Summit`), `CrucibleArenas.cs` and `FloorMorph.cs` (the changing floors), `Player.CruciblePowers.cs` (the white bags). `/crucible up` (admins) walks a climber up every way, to test a whole climb.
-- Client: `particles/storm.rs`, `ink.rs`, `wyrm.rs`, `wager.rs`, `summit.rs` (looks 132 to 136), `wager.rs` (Mirabel's cards on screen), `cruciblesky.rs`, `bosssound.rs`, a short fade between pieces of music (`audio.rs`), and new text in all ten languages. `SETUP-LOCAL.md` ("The Crucible's upper floors") has the rest.
-- Regenerated by `tools/build_crucible.py`: the Crucible's XML (both copies), map, sheets and `types.json`; `client-rs/assets/manifest.json` by `tools/gen_rs_manifest.py`. The sprites are drawn in code (`tools/crucible/`), the music, sounds and voices made in code by `tools/crucible/boss_sound.py`; about 10 MB of MP3s come with them.
-- The wiki's Markdown lists can nest now (`tools/build_wiki.py`).
-- World server, account server (it serves the music and sounds, and the board) and client redeploy; nobody is disconnected. Older clients can climb: they draw the new floors plainly, and miss the new sounds and Mirabel's cards on screen.
-- Redis: nothing to migrate. On the leaderboard, "conquered" now means all ten floors, so climbs from before this show as floor 5.
-- `tools/testclient/film.py` is new: pictures of a scripted run of the client.
-- Not done: the voices speak no words; recorded lines would need a paid voice service.
+Most pieces were asked for or reported by the owner. True of every part unless it says otherwise: nobody is disconnected, no Redis data is changed or migrated, there's nothing for the owner to do, and an older client works with the new servers. Each part ends with what redeploys. Parts after the first name files as they were when written: since the tidy-up the XML, art and translations have one copy, in `assets/`, and `assets/manifest.json` is written by hand.
 
-### The Crucible's first five champions, redrawn
-- What and why: asked for by the owner, to bring them up to the upper floors' art. The five champions and their six other forms are 80x80 with a strike two cells wide (they were 32x32), a little bigger in the world (5.2 to 6 tiles, from 4.6 to 5), and never quite still. Their 30 shots are 32x32 with three frames each; the fast ones leave copies of themselves behind. Names, type numbers, damage, speed and the sizes that hit are as they were, so the monsters elsewhere that throw the same shots (Realm 2's) get the new look too.
-- Files: `tools/crucible/first.py` is new (champions, echoes, shots); the old drawings are gone from `bosses.py` and `small.py`, and the sheet `CrucibleChars32x32` is replaced by `CrucibleFirst80x80`. `forge.py` no longer keeps a glow on empty space, which the client showed as a dark blot: that cleans up the upper floors' shots too. Regenerated by `tools/build_crucible.py` and `tools/gen_rs_manifest.py`.
-- Every champion already dropped its Lil' pet (1 in 200): a test now holds all ten to it.
-- Client and world server redeploy; nobody is disconnected. Older clients keep the old look.
+### The whole repository tidied up
+- A review of all the code and then its fixes. What was kept twice has one copy, what nothing used is gone (over 500,000 lines, most of them the old AIR client and second copies of the game's data), and the servers and the client do less work.
+- Server bugs: a trade happens as both sides last saw it, whole or not at all. Saves write only the fields that changed and leave lifetime fame alone. What a behaviour remembers is each monster's own. An error in one monster, a purchase or a disconnect no longer stops the world's tick or the server. A realm that fails to build is tried again.
+- **Balance, each in a commit of its own so it can be taken back:** the set pieces' chests ("The realm set pieces' chests..."), the fights' skipped parts ("Fights play the parts they skipped...") and the Celestial God's Horn ("A boost that needs 90% health...").
+- `assets/` holds the one copy of the art, fonts, translations and XML; a test finds what its manifest misses. The AIR client (`client/`), its tools and the map editor's autosaves are in the history only. Older desktop clients still connect.
+- Fights copied out several times are written once, and the wiki's reader follows their helpers. The largest files are split by subject (`frame.rs`, `hud/`, `Player.UseItem.*.cs`, the Doomed worlds and behaviours). Every change's notes moved from SETUP-LOCAL.md to `docs/changes/`, a file a month.
+- The guides are half as long and split by subject: `AGENTS.md` says which covers what, with testing, deploying, the website and Discord in `docs/` and the finished plans in `docs/plans/`.
+- The client's log no longer has the servers' lines a language lacks, which can name players: `BSK_UNTRANSLATED=<file>` writes them for whoever translates.
+- **For the owner:** the world proxy's own fix (it carries on through a full disk, and `proxy.log` stays under 5 MB) only starts when `bsk-world` itself is restarted, which kicks everyone. Do it at a quiet time, when it suits.
+- The assets' paths changed, so browsers download them once more, and a browser page open across the deploy may miss a font until it's reloaded.
+- Not done: publishing the client and building the bundle side by side in the deploy, moving the particles into a crate of their own, and `DoomedMonsters.cs`'s three alike wisps.
+- Redeploys: both sides (world and account servers, gateway and web client, desktop client, website).
 
-### Music, sounds and voices for the first five champions
-- What and why: asked for by the owner, so that floors I to V are heard as VI to X are. Five pieces of music (80 to 103 s, each a loop), 33 sounds, 20 lines of voice and a hit and a death each: about 12 MB of MP3s, made in code (`tools/crucible/sound_<name>.py`, `boss_voice.py`, `synth.py`) by `tools/crucible/boss_sound.py`. The tower's own theme now plays between fights.
-- Server: these five fight with moving floors and marks that other places use, so the server says when something's heard: `ChampionSounds.cs` sends a `ShowEffect` that shows nothing (look 137). A `CrucibleFloor` tells its own beats (`Heard`), so a sound can't drift from its wave or bell; `Starfall` and `LeapStrike` take one for their landing. No fight changed. `CrucibleRules.Music` names the tracks, and `CrucibleObjects.xml` (both copies, from `tools/build_crucible.py`) the hit and death sounds.
-- Client: `bosssound.rs` (look 137, cues 1 to 28, five more voices).
-- World server, account server and client redeploy; nobody is disconnected. Older clients hear the music and the hit and death sounds, and ignore the rest.
+### Giant monsters in the Arena
+- `Enemy.ClasifyEnemyJson` added a flat amount to `Size`, a percentage of the sprite, so an Epic Realm 2 boss stood up to 25 tiles tall instead of 5.6. `Enemy.GradeGrowth` now adds the monster's `RollSize` per rank, at most a quarter of its own size each.
+- The roll one quest monster in five makes for itself goes by the same rule everywhere: only monsters below Size 100 without a `RollSize` of their own change. One graded twice keeps the larger growth. `/spawn` with a grade does the same.
+- Redeploys: world server.
 
-### The Ice Tomb redrawn
-- **What and why:** its art was 8 to 32 pixels a side and looked flat next to the Crucible's champions. The bosses and keepers are 80x80 now, monsters, relics and scenery 48x48, shots 32x32 with three frames, drawn with the Crucible's `forge.py`. Sizes in the XML are scaled so everything stands as tall as before; health, damage, patterns and types are untouched.
-- **Files:** new `tools/ice_tomb/court.py` (the Court), `dead.py` (keepers, monsters, relics), `props.py`, `shots.py`; `art.py` keeps the floors, walls and three item icons, `pixels.py` is gone. `tools/build_ice_tomb.py`, `tools/gen_rs_manifest.py`, `draw_layout.py`. Regenerated: both copies of `IceTombObjects.xml` and `IceTombGrounds.xml`, the sheets, `manifest.json`. `IceTombChars16x16.png` and `IceTombChars32x32.png` are replaced by the 48, 80 and shot sheets. The Platinum Sword's, Edict's and Rimejaw's icons moved to the front of their sheets (`DoomedRealms.xml`, `CustomItems.xml`, both copies).
-- **Rare, epic and legendary bosses:** the roll added a flat 25 to 75 to `Size`, which on the new smaller `Size`s would have more than doubled a boss. `<RollSize>` (`ObjectDesc.cs`, `Enemy.cs`) sets the step, 25 as before when absent; the tomb's and all ten Crucible champions' are scaled to their cells. `tools/build_crucible.py` and both copies of `CrucibleObjects.xml` too, with a test in `IceTombTests.cs`.
-- **Elsewhere:** Realm 2's frozen monsters and the Ringborn throw some of the same shots, and Realm 2 places the same brazier and coffin, so they get the new look too.
-- **Redeploy:** client and world server together (sizes are the server's, sheets the client's). Nobody is disconnected by the deploy; no Redis data.
-- **Not done:** the floors and walls are the 8x8 ones they were.
+### The freeze as combined waves spawn
+- The client draws each monster's picture on the processor the first time it sees it at that size (`client-rs/app/src/redraw.rs`), and the oversized monsters took about 120 ms a picture. Drawing them is about four times as fast now, for the same pictures.
+- Redeploys: client; the sizes are the world server's.
 
-### The Elder dungeons and the Necromantic bosses redrawn
-- **What and why:** asked for by the owner: Elder and Necromantic dungeons, bosses and shots that fit their themes. Everything is painted by code in `tools/elder/drawn/`. Compared object by object with the last commit, only pictures, the shots' `Size`, `<Detail>` and `<Restless/>` changed: health, damage, speeds, behaviours, order and type numbers are untouched.
-- **Bosses:** a first set of all-new 80x80 drawings strayed too far from the bosses players know, so the owner asked for the originals with more punch. `tools/elder/looks.py` now takes each boss's own 16x16 pictures (`originals.json` names them, AltTextures included), `drawn/lift.py` brings every pose to 32x32 with its shape and colours kept and lights it, and `drawn/bosses.py` adds each one's eyes, fires and strike. They go onto `ElderBosses48x48.png`, `RaisedBosses48x48.png` and `ElderStates48x48.png` (the boss 32x32 in a 48x48 cell), and `DoomedRealms.xml`, `ElderObjects.xml` and `Resurrection.xml` point at them. A boss's `Size` is left alone, since its fight changes it and its shots are drawn at it: the new `<Detail>` says how many times finer the picture is, and the client divides by it. They stand up to 12% bigger, those of `Size` 100 30%, the largest as before. The wounded Thessal, Skuld's doubles, the Tomb gods' statues and the Cursed Crown wear the same pictures.
-- **Smaller monsters:** as with the bosses, all-new drawings gave way to the originals. `tools/elder/monsters.py` takes each one's own 8x8 or 16x16 pictures (`originals_small.json` names them: rows, stills, AltTextures, and the frames of an old `<Animation>`, which become its steps), and `drawn/small.py` holds a table, `WHAT`, of each one's lights and strike, and the moves (`MOVES`) for those with one picture. They go onto `ElderMonsters48x48.png`, `ElderMonsters2x48x48.png` and `ElderThings48x48.png`, and `DoomedRealms.xml`, `ElderObjects.xml`, `ElderHeroic.xml` and `ManorVault.xml` point at them. Their `Size` is left alone too. An old `<Animation>` that would swap the stock pictures back in is dropped. Left as they were: what is never seen (`Size` 0 spawners, wind, lasers), the Tomb's turrets and the Inner Sanctum's purifier (models), and walls.
-- **Fixed on the way:** `looks.py` could take a boss's scale from one of its shots' `<Size>`, which made the raised Malus a fifth too big.
-- **Shots:** `tools/elder/shots.py`, `drawn/shots.py`, `drawn/charge.py`: 467 new objects in `ElderShots.xml` (types from 0xD801, `shot_types.json`) on `ElderShots48x48.png`, fired only by Elder and Empowered monsters; the regular dungeons' shots are as they were. The shot itself is 32x32 in the middle of a 48x48 cell and its wake lies round it: `<Body>` tells the client how big the shot is in its picture, so it's drawn at the size it was. `<Glow>` on the look is its light. Every one has its own `Size`, 80 to 200 where it had none. `tools/elder/dungeons.json` says which dungeon a monster is of.
-- **Floors and walls:** `tools/elder/tiles.py`, `drawn/ground.py` (the toolkit), `drawn/floors.py`, `drawn/walls.py`, `drawn/fittings.py`, `drawn/edges.py`, `ElderTiles16x16.png`, both copies of `ElderGrounds.xml` and `ElderObjects.xml`. Ids and types are the same, so the maps and the arenas that name them are too; compared one by one with before, only looks changed (speeds, damage, sinking and pushing are as they were).
-- **How loud it all is:** a first version was too much, so the owner asked for less punch. The strengths are in one place each: `charge.py` `REACH`, `SPREAD`, `ROUND` (wakes) and `bits`' `n`; `ground.py` `CALM` and `dimmed` (floors), `shine` (glows); `walls.py` `SOFT` and each wall's frames (one frame: it keeps still).
-- **What the client learned for them (`crates/data/src/ground.rs`, `object.rs`, `app/src/ground.rs`, `view.rs`, `particles.rs`):** a mosaic named by its first picture (`<Mosaic run>`), one in a `<Top>`, one that flows (its pictures are stitched, so nothing jumps at a square's edge), `<Light>` on a ground (a brazier's floor is the same picture, lit, instead of six more sets of tiles), a `<Top>` drawn over floors that hurt or have `<TopOnGround/>`, and a wall's `<Animation>`, which was read but never drawn: the stock dungeons' wall torches and candles burn too now. The client's "composite" squares take tiles finer than 8x8.
-- **Reruns:** `make_elder.py` and `build_resurrection.py` apply all of this at the end; rerunning `make_elder.py` reproduces the committed files.
-- **Redeploy:** client and world server together. A client from before draws an Elder boss several times too large (no `<Detail>`) and has no pictures for the new shots, so it must update. Nobody is disconnected by the deploy; no Redis data.
+### Where the world server's long pauses go
+- The start of a full background garbage collection stopped every world for 0.3 to 1.6 seconds ten times from 18 to 29 December, and the cause isn't known yet. `GcPauseLog` now adds to each "GC pause" line how long each step took and the processor time the server used.
+- Not done: the pauses themselves. **Read the first long one in the log after this is live.**
+- Redeploys: world server.
 
-### Realm 2's monsters redrawn
-- **What and why:** asked for by the owner. Every monster of `Realm2Objects.xml` (167) is drawn with the Crucible's `forge.py`: small ones and helpers at 48x48, the lands', camps' and events' bosses, the waystones' guardians and the gods at 80x80. 98 were at 8x8 or 16x16, 69 at 32x32. Compared object by object with before, only pictures, `Size` and the big quests' `RollSize` changed: health, damage, shots, behaviours and type numbers are untouched. The old 8x8 ones stand somewhat taller than before, the 32x32 ones as tall as they were; hit areas don't depend on `Size`.
-- **Files:** new `tools/realm2/drawn/` (`kit.py` the shared body parts, `lands1.py` to `lands3.py`, `camps.py`, `gods.py`, `events.py`, `bosses1.py` to `bosses5.py`) and `tools/realm2/waystone.py` (the waystone and its pylon, unchanged, out of `guards32.py`); gone are `adapt.py`, `adapted.py`, `lands32.py`, `lands32b.py`, `lands32c.py`, `camps32.py`, `guards32.py` and the monsters' pixel maps in `art.py` and `camps_art.py`. `tools/build_realm2.py`, `tools/gen_rs_manifest.py`. Regenerated: both copies of `Realm2Objects.xml`, the pets' and `CustomItems.xml` entries that borrow these pictures, `manifest.json`. `Realm2Chars8x8.png`, `Realm2Chars16x16.png` and `Realm2Chars32x32.png` are replaced by `Realm2Chars48x48.png` and `Realm2Chars80x80.png`.
-- **Redeploy:** client and world server together (sizes are the server's, sheets the client's). Nobody is disconnected by the deploy; no Redis data.
-- **Not done:** the original game's own realm monsters.
+### The Elder Ice Tomb
+- The Ice Tomb was the hardest dungeon without an Elder version. `BehaviorDb.IceTomb.cs` builds both tombs from one `FrozenTombBehaviours(db, elder)`; the Elder phases' floors are in `IceTombElder.cs`. The regular fight is unchanged but for the portal it can leave.
+- Generated by `tools/build_elder_ice_tomb.py`; the portal, key and world are written by hand. Raising is in `EmpoweredSignatures.cs`, `Empowered.cs` and `Resurrection.xml`, the items' powers in `Player.RelicPowers.cs`.
+- **Elder Conqueror now asks for the Elder Ice Tomb too** (`FameStats`; characters' clears stay): a living character who had every other Elder dungeon needs this one as well.
+- Not done: no Elder version of the Rime Herald; the three's pets are the regular Court's.
+- Redeploys: world server, account server, client and website. An older client doesn't know the new monsters, floors or items.
 
-### Realm 2's shots, scenery, floors and walls redrawn
-- **What and why:** asked for by the owner. 192 shots at 32x32 with their frames (`drawn/shots.py`, `shots2.py`), 77 props at 48x48 (`props.py`, `props2.py`), 78 floors and 19 walls at 16x16 (`floors.py`), all under `tools/realm2/drawn/`. Compared object by object with the last commit, only pictures, `Size` and which picture a shot uses changed. The solid 3D models and the 28 painted floors stay.
-- **A shot's size:** a shot without a `<Size>` is drawn at its shooter's, and the redrawn monsters' `Size`s are much smaller, so about 330 shots, with those of ten pets and allies, would have come out at a third of their size. Every Realm 2 shot now has its own `Size`. The mistake was only on this branch, never live.
-- **Finer floors (client):** `ground.rs` blended only the top left quarter of a floor finer than 8x8. The blend now works at the finest floor meeting there, with a test.
-- **Files:** also `tools/build_realm2.py`, `tools/realm_empowered.py`, `tools/gen_rs_manifest.py`. Regenerated: both copies of `Realm2Objects.xml`, `Realm2Grounds.xml`, and the entries of `CustomItems.xml`, the pets and the encounters that borrow these pictures; `Realm2Shots32x32.png` and `Realm2Scenery48x48.png` are new, `Realm2Env8x8.png` and `Realm2Env16x16.png` redrawn; `manifest.json`.
-- **Redeploy:** client and world server together. Nobody is disconnected by the deploy; no Redis data.
+### The Elder Mad Lab
+- `BehaviorDb.Lab.cs` builds both labs from one `LabBehaviours(db, elder)`; `MadLabWorld` and `MadLabLayout` lay both out; the Elder phases are in `LabFights.cs`. The regular fight is unchanged but for the portal it can leave.
+- Generated by `tools/make_elder.py`; the sheets moved, so other Elder things' indices change with them. The items' powers are in `Player.Turrets.cs` and `Player.RelicPowers.cs`.
+- **Elder Conqueror now asks for the Elder Mad Lab too**, on the same terms as the Ice Tomb.
+- Not done: no Elder version of the lab's pets.
+- Redeploys: world server, account server, client and website. An older client doesn't know the new monsters, floors or items.
 
-### Frostfall's skins and the pass's effects
-- **What and why:** asked for by the owner: better, more their own, and true to their classes. Frostfall's three were the last drawn the old way (two steps, a short strike). They're now posed by `rig.py` like the other eight, which are unchanged (`tools/pass_skins/frostfall.py`, `tools/draw_pass_skins.py`, `PassSkins16x16.png`). Names, type numbers and who owns them are the same.
-- **Effects:** `client-rs/app/src/auras.rs`, with the pet effects' brushes (`petfx.rs`, looks unchanged). Aura ids are the same. Glows meant for a head sat a third of a tile above it; they're on it now.
-- **Redeploy:** client only. No Redis data.
+### The Forest Maze
+- From Exalted Sanctum (AGPL-3.0), which rebuilt it from recordings of the original. `ForestMazeWorld` lays it out with `ForestMazeLayout` from `rooms/ForestMazeRooms.cs`.
+- Monsters' health, experience and shots' effects are as in the recordings (`ForestMaze.xml`); Mama keeps our 1000 health, and her minis heal her more slowly (six healed 60 a second, now about 18).
+- Loot in `BehaviorDb.ForestMaze.cs`, the realm monsters' portals at 5%, the two items in `custom/ForestMazeItems.xml`.
+- Not done: the Sapling Buddy pet and the woodland pet eggs of the original; there is no Elder Forest Maze.
+- Redeploys: world server, account server, client and website. An older client doesn't know the two items or draw the canopy.
 
-### The Nexus's scenery in 3D
-- **What and why:** asked for by the owner: the flat objects of both Nexus maps as models, like the tree by the realm portal. 56 objects get models; ids, places and blocked squares are the same, and so are the maps.
-- **Data:** an object keeps its sprite (`<Texture>`: the wiki's picture) and gains one or more `<Model>`s, `<ModelTexture>`s (one picked a copy, or shown in turn with `time`), `<ModelTurns>`, `<ModelContrast>`, `<ModelShadow>` and `<ModelDepthSort/>`. Which model, turn and picture a copy has comes from where it stands, so it's always the same.
-- **Art:** `tools/nexus_garden/scenery3d.py` (trees, rocks, stone lantern, presents) and `pieces3d.py` (the rest), built with `solid.py`; `look.py` draws them as the client does, and `Solid.thin` uses it to leave out faces a tree's own clumps hide from every side. Written by `build_nexus_garden.py`, `build_nexus_islands.py` and `build_nexus_christmas.py`: rerun, with `gen_rs_manifest.py` after (it reads `scenery_models.json`). About 650 KB of OBJ text more before compression.
-- **Client:** `ModelLook` in `crates/data/src/object.rs`; `view.rs` `ModelView` works out a model once for the camera's angle, for all its copies, and skips those off the screen; `Renderer::triangles`. Every triangle's corner (walls and other models too) is packed into 32 bytes instead of 56 (`TriVertex`, `triangle.wgsl`): what a browser spends most on is copying them to the GPU each frame. A `Decal...` material lies flat on the face behind it. A model with `ShowName` has its label (the Guild Register's).
-- **Redeploy:** client; the server's copy of the XML changes with it, but nothing on the server reads the new tags. Older clients go on showing the flat pictures. No Redis data, nobody is disconnected.
-- **Test stacks:** `iso_stack.py start --map-event none` (or `Christmas`) plays that season's maps whatever the date.
-- **Not done:** the scenery only other places use (the well, sake barrels, rice bales, bonsai and memorial stone) is still flat.
+### Realm Portals to Realm 2
+- `UsePortalHandler.ToRealm2` takes the place of `ReturnRealm`, for the Realm Portal, the Glowing and the Random one. Portals of Cowardice still go back the way you came, and to Realm 2 where they went to a random realm. `/realm classic` (admins) goes into an ordinary realm.
+- Not done: the ordinary realms are still kept open, though no portal leads to them.
+- Redeploys: world server.
 
-### Vials, incantations and runes in the Key & Pet Storage
-- What and why: asked for by the owner. A consumable whose effect is `ChangeObject` (it opens a locked portal, or lights a monument) now counts as a key, next to those that make a portal. In `KeyPetStore.KindOf` and the client's `keypets.rs` `half_of`, which must agree; `KeyPetStorage.cs` says so when it refuses something else.
-- World server and client redeploy; nobody is disconnected. With only one side new, these items just can't be stored or aren't shown. No Redis changes: they're kept in `keyPets.<account>` like any key.
+### The Crucible's leaderboard with ten floors
+- One player held all ten solo places, the group top 10 was seven groups, climbs were only saved as their world emptied (a crash lost them), and a climb that split up listed whoever left alone.
+- `CrucibleRules.Places`, `Standings` and `Reached`; `DbCrucibleRuns.Save` swaps a climb's entries in one transaction, at each floor from the fifth and as the climb ends. `ChampionSweep` ranks the group board by the same places.
+- Redis: `crucible.climbs` keeps every climb in the same format; only what's shown changed.
+- Not done: the Arena's leaderboard still lists every run, repeats too.
+- Redeploys: world server, account server and client. Older clients get the new places too, without "of 10".
 
-### Every build warning fixed
-- What and why: asked for by the owner. The servers built with 10 warnings, the server tests with 3 more, and each GitHub run warned that its actions use Node.js 20. The Rust client, desktop and browser, had none.
-- One was a bug: `Player.ArenaPowers.cs` had its own `RemoveCondition`, which hid `Entity`'s for all of `Player` and worked by giving the effect for 0 ms. A ghost refuses every effect, so `Player.Grave.cs` cleared nothing (since 2.7.3). It's gone; `Entity`'s takes an effect off at once.
-- The rest change nothing: unused angles in `BehaviorDb.cs`, a check that was never true in `SkuldArena.cs`, a needless `new` in `NexusMerchant.cs`, a missing one in `Command.Duat.cs`, and two methods renamed so they don't hide `World`'s (`DraconisWorld.IdHere`, `SecludedThicketWorld.StepDoor`).
-- Tests: `GoldStoreTests.CreditsRacingEachOtherPayOnce` ran its 16 credits one after another; they do race now, and still pay once.
-- GitHub: checkout v5, setup-python v6, setup-dotnet v5, upload-artifact v6, download-artifact v7, build-push-action v7 and setup-buildx-action v4, the first of each on Node.js 24.
-- World server redeploys; nobody is disconnected. No Redis data.
+### The Crucible in the Collection
+- `tools/build_collection.py` now reads the champions from `CrucibleRules.Floors`. The wiki said other monsters drop the upper three champions' whites and pets; it names the champions now (`tools/wiki_data.py`).
+- Redeploys: world server and website. Older clients show it too.
+
+### Metal Golems
+- `M_Metal_Golem` (`DoomedMonsters.cs`) had a `Reproduce` of itself, alone among the golems, and `EnsurePopulation` neither counted nor removed the extra ones. The `Reproduce` is gone; the realm still brings golems to its middle forests every minute.
+- Redeploys: world server. The golems already out there go with the old one.
+
+### Fewer stat potions and less gear from the realm
+- **Left out of the changelog and of For players on purpose.**
+- Average stat potions a kill before boosts, for a whole event: Cube God, Lord of the Lost Lands, Ghost Ship, Grand Sphinx, Skull Shrine and Dragon Head 0.96 to 0.48; Starborn Colossus, Blight Mother, Rime Herald, Plague Doctor, Possessed Pumpkin and Ancient Kaiju 1.96 to 0.88; Hermit God 2 to 0.7; the Avatar 1.6 to 0.8; the statues 1.92 to 0.48; the Pentaract's five towers 2.4 to 0.75; the three guardian bees 2.88 to 0.72; the Gilded Thief with three coffers about 6 to 1.4 (his own Life and Mana stay 10% each, the coffers have none now). Gods, `R2Mob`, `R2Quest`, `R2Camp`, the Lost Sentry and the Crystal Prisoner are halved; Kage Kami's four go from certain to 25% each.
+- Tiered gear, average pieces: gods and `R2Mob` 0.72 to 0.36, most events 0.56 to 0.28, the statues 1.12 to 0.28, the bees 1.68 to 0.42, the Pentaract 2.8 to 0.4, the Avatar 0.6 to 0.3, the Thief with three mimics 2.24 to 0.7. `R2Quest`, `R2Camp`, the camps' own monsters, the Lucky Ent God, the Lost Sentry and the Crystal Prisoner are halved. The Hive's queen keeps her old rates.
+- The rest of the realm: every tiered drop of the Shore, Lowland, Midland and Highland, the golems, the heroes and their minions at half. The Forbidden Jungle's Mask tribe keeps its rates; the Doom Crystal Dungeon's Ice Sprites are the realm's and don't.
+- Potions of Max: the six for Attack, Defense, Speed, Dexterity, Vitality and Wisdom drop half as often, wherever they drop, for a character whose stat is maxed (`Loot.MaxPotionRate`). Life's, Mana's and the Potion of Maxy drop as before.
+- Realm monsters that also fight in the Arena drop less there too, and so do the Empowered events, their loot boost as before. Dungeon and Arena bosses' `BasicPots` are as they were.
+- Files: `MobDrops.cs`, `DoomedExtraLoot.cs`, the monsters' `BehaviorDb.*.cs`.
+- Redeploys: world server and website.
+
+### Second Ascent
+- Two weeks of double Crucible climbs. An event in `wServer.json` (`crucibleClimbs` 2, 2026-12-26 to 2027-01-13 00:00 UTC). It's on from the deploy and ends by itself.
+- Redeploys: world server and website.
+
+### White Winter
+- Two weeks of white bags and Necromantic Relics 1.5 times as often. An event in `wServer.json` (`whiteChance` 1.5, `relicChance` 1.5, 2026-12-27 to 2027-01-13 00:00 UTC). It's on from the deploy and ends by itself.
+- `whiteChance` is new (`ServerEvents.cs`, `Loot.EventRate`): every item with a white bag's `BagType`, pets too.
+- Redeploys: world server and website.
+
+### Item icons of any size
+- `Ui::item_icon_tinted` only shrank sprites 16 pixels tall, and eight generators' pictures are other sizes. `redraw::fit_item` now sizes an item by its sprite's longer side; 8- and 16-pixel items are the size they were.
+- Redeploys: client.
+
+### Assist credit for the King
+- The Royal Decree isn't a condition effect, so it never reached the hooks that give assist credit. `Enemy.Condemn` now calls `DamageCounter.DebuffedBy`, and `Player.GainTribute` calls `BuffedBy` (10 s from the last stack). `AssistCredit`'s rates and caps are unchanged, and his own hits earn him none.
+- Redeploys: world server.
+
+### Hard Mode on the Marketplace
+- The rate is `Marketplace.HardModeTaxPercent` (50). The tax and the character are written on the listing (`DbMarketData.Tax`, `HardChar`), so it's 50% whichever character is played when it sells. Buying, offers, bids and posting buy orders are still refused.
+- An unsold or taken-back item goes only to that character while it lives (`HardModeRules.MarketHolds`), and a Hard Mode character can't collect or take back what another listed, so items can't pass between characters untaxed.
+- Worth knowing: listings aren't counted in the eight items of vault space, so a Hard Mode character's listed items also outlive it.
+- Redis: two new optional fields on listings, one on box entries and one on history lines.
+- Redeploys: world server, client and website. An older client sells for a Hard Mode character from its inventory, but doesn't list its own chests' items, and may show the wrong tax on My listings.
+
+### Negative mana
+- A held star's drain (`Player.Effects.cs`) stopped only at exactly 0, and below 0 the release was refused. The drain now stops at 0 or less, and `Player.Mana` never goes below 0. A character saved below 0 comes back in at 0.
+- The Crystal Shield's and Daybreak Chakram's drain now goes with the release (`AEShurikenAbility`), **which makes both cheaper to use in short bursts**.
+- Redeploys: world server.
+
+### Tooltips with only a name beside the icon
+- `draw_tooltip` drew the first rule of an item without a tag (pet stones) beside the icon. `lines_beside_icon` stops at the rule, and a title alone is centred on the icon.
+- Redeploys: client.
+
+### Keys the storage didn't know
+- The storage tells a key by its effect, `CreatePortal`. The Ivory Wyvern Key (`LairOfDraconis.xml`) and the Mad God Mayhem Key (`EquipKeys.xml`) used the generic `Create`. Both are `CreatePortal` now; nothing changes when they're used, and keys players already have go in as they are.
+- Redeploys: world server and client, which both need it, as each decides from its own XML.
+
+### Storage upgrades at twice the fame
+- `DbAccount.PotionStorageUpgradeCost`, `UnlockPrices.StorageFame` and the client's `STORAGE_UPGRADE_PRICE` go from 500 to 1000. The doubling every five and the gold price are unchanged, so somebody who has bought five with fame now pays 2,000 for the next.
+- Redeploys: world server, client and website. A client that hasn't updated still says 500 on the potion storage's button and is charged 1,000.
+
+### Thrown out with "Invalid Access Permissions"
+- The live logs had it 12 times on 25 and 27 December. `World.OwnedBy` lets nobody else into a new player's own Sprite World, but `/visit`, `/summon`, the help calls, `/pinviteworld` and `/pjoin` didn't know that.
+- `VisitRules.Place.Private` refuses as it's asked, on this server or another. `Client.Reconnect` now asks every world whether it takes the player and says why not (`World.WhyNoEntry`), and `ConnectionManager.HandleConnect` sends whoever still gets that far to the Nexus. An admin by rank alone may go into such a dungeon now, but not `/summon` anyone into one.
+- Redeploys: world server.
+
+### Revived characters on the Legends
+- `CharacterRevival.TryRevive` now takes the character off `legends:*` and `deaths:recent` too, in the revival's own transaction. `CharacterRevival.ForgetRevived` does the same for those revived before, as the account server starts.
+- Redis: entries taken out of `legends:*` and `deaths:recent`.
+- Not changed: the death's record and replay stay in Redis, listed nowhere, and the fame the account and guild got stays. The all-time and Hard Mode boards keep only 20, so a place left there stays empty until the next death that earns it.
+- Redeploys: account server.
+
+### The Elder strikes
+- An attack picture is only drawn facing right and mirrored for left, so an attack painted into it can't point where the shot goes. `Frame.flash` (`tools/elder/drawn/lift.py`) takes the place of 65 looks' painted attacks in `bosses.py` and of nearly every kind in `small.py`.
+- The Elder Ivory Wyvern, Thessal, Limon and Skuld are redrawn in `drawn/bosses.py`, with their Necromantic looks; the last three's remains have pictures of their own. Limon has `<DontFaceAttacks/>`, which the client keeps to again, so the stock enemies with that tag hold steady too.
+- World server: `DraconisWorld.StartWyvernStage` hides the altar's light when the Wyvern is born, and the Ghost of Skuld's state `gotem` (`BehaviorDb.HauntedCemeteryFinalBattle.cs`) shows him after the last hop.
+- A speech bubble over a creature with `<Detail>` goes above its standing picture (`head_of` in `view.rs`).
+- Redeploys: client, and the world server for the altar's light and Skuld. Either side works with an older other.
+
+### The way over the Elder Abyss's lava
+- The Elder Abyss lays `Elder Partial Red Floor` (0xF193) on the same 553 squares: ash stone slabs, protecting from the lava as before.
+- Redeploys: client and world server together. A client from before shows bare lava there until it updates.
+
+### The 16 by 16 skins
+- The ten great skins are drawn in `tools/great_skins/`; each class's `tools/draw_*.py` still writes its sheet and mask. `Skin.strike` (`tools/pass_skins/rig.py`) draws every blow, for these and the Pass's eleven, at most 7 by 7 pixels.
+- `tools/clear_set_skins.py` retouches three stock skins and puts in the five drawn anew, in `playersSkins16.png` and its mask; the five take cloth and dyes.
+- No XML, type, price or effect changed. Not changed: the other stock 16 by 16 skins.
+- Redeploys: client.
+
+### Oryx's Sanctuary, Inferno and Elysium redrawn
+- The three worlds are in the Elder dungeons' style, at 16 pixels a tile where they had 8, monsters at two to four times the detail. Looks only: no behaviour, damage or speed changed. Whoever fights stands 12% taller to the eye; hits land where they did.
+- The new package `tools/oryx_worlds/` paints them, and its `looks.py` runs last in `tools/build_hash_cellar.py` and `tools/build_elysium.py`. The Inferno's court has copies of the common shots, only for their looks (16 new objects, every number as it was), and both maps have some tiles and props of their own.
+- The home page's `website/scene.js` draws them at the right size. The new looks also show in the arenas that use the Sanctuary's pieces, and on the Lil' Oryx champions' shots.
+- Redeploys: client and world server together (new tiles and objects in both maps), and the website.
+
+### Who earned and spent, on the staff dashboard
+- Pointing at a bar, a total or a source on the Economy tab shows the top players behind it and what each earned or spent it on. It covers the last 90 days from the start.
+- `EconomyBreakdown.cs` (new), `AdminDashboardController.cs`, `website/admin.js`. The big "Other" was the fame deaths pay out: it's `death` now, older records included.
+- Redis: deaths' records gain a `world` field, so older deaths show no world.
+- Redeploys: account server, world server and website. Until the account server has it, the page says it couldn't load who.
+
+### Guilds and players, on the staff dashboard
+- A Guilds tab lists every guild, with its members, what they earned, spent and cleared, its board, and its vault's contents and last 100 moves. Players is now a list of everyone, to search, filter and sort. The guild pages only show.
+- `StaffDirectory.cs` (new). A guild's numbers are those of the members it has now, from before they joined too. Admins are listed but not counted.
+- Not done: changing ranks or removing members, players' gear and vaults, recording who joins and leaves.
+- Redeploys: account server and website.
+
+### Who's online, on the staff dashboard
+- An Online tab: everyone in the game now with class, level, time on, world, server, guild, fame, Realm Pass and gold, refreshed every 15 seconds. Admins and players using `/hide` are listed and marked; the count leaves admins out.
+- Time on carries through a change of world, character or server. Those already playing at this release's deploy start from zero.
+- `StaffOnline.cs` and `PlaySession.cs` (new).
+- Redis: new keys `online.since.<account>`, which run out by themselves two minutes after somebody has gone.
+- Redeploys: world server, account server and website.
+
+### How players found the game: the Nexus's card and the staff dashboard
+- The owner wants to know where players come from. Each account is asked by a card in the client (`foundus.rs`), at most once a day until it answers or closes it; the Overview's "How they found us" shows the answers. Admins are asked but not counted; guests are.
+- The world server asks (`GlobalNotification` kind 2, which older clients ignore) and the client answers with `/foundus <id>`. The first answer stays. Files: `FoundUsPoll.cs`, `Command.FoundUs.cs`, `foundus.rs` (new).
+- Redis: the hash `poll.foundUs` (kept for good) and `poll.foundUs.asked.<account>` (a day).
+- Redeploys: world server, account server, client and website.
+
+### Where players play from, on the staff dashboard
+- A panel on the Overview lists the countries of those who played in the chosen 7, 30 or 90 days, with how many are online now. Admins aren't counted, guests are.
+- `StaffCountry.cs` (new), `overview` in `AdminDashboardController.cs`. It counts the last sign-in country accounts already have since 2.7.0; no address is read or sent anywhere.
+- **For the owner:** it needs `/opt/bsk/GeoLite2-Country.mmdb` on the game's VPS (docs/changes/2026-12.md, "Admin dashboard and weekly pulse"); without it everyone is unknown.
+- Redeploys: account server and website.
+
+### Realm Pass on the staff dashboard
+- A player's page shows their Realm Pass, and admins can give them tiers or XP there. The player list and a guild's members show the tier and who is Gilded.
+- A gift waits in Redis until the world server puts it on the pass: at once for somebody in the game, else as they next come in. The player is told in chat. It can't be taken back; the account server logs who gave what to whom.
+- `PassGifts.cs`, `PassStanding.cs` and `PassGiftNews.cs` (new).
+- Redis: one new key per gift (`pass.given.<account>`), removed as it's taken.
+- Redeploys: account server, world server and website.
+
+### Half the fame from quests, achievements and the Warcaller
+- In `resources/data/quests.json` and `community.json`: every tier, bonus and top prize. Halves are rounded to 10s below 100 (75 stays), to 25s up to 500 and to 50s above. Hard Mode quests still pay more than their ordinary matches.
+- Amounts are read when a reward is claimed, so earned but unclaimed ones, this week's goals included, pay the new amount.
+- Left as they were: the daily login rewards, First Steps, the Realm Pass.
+- Redeploys: world server and website.
+
+### The Lil' Bes gift
+- `lil_bes_2027_01` in `quests.json`'s `gifts`: a Bes Generator, once per account, 28 December to 25 January (UTC days, both included).
+- **For the owner:** it can only be claimed once this release is deployed. If that's late, move `until`.
+- Redeploys: world server, and the client for the translations (an older one shows the gift in English).
+
+### XP ducks for level 1 characters
+- A level 1 character entering the Nexus has the ducks that were shot replaced, up to 100, at every arrival at level 1 (`NexusGuide.cs`).
+- Redeploys: world server and website.
+
+### The Company against the raised Limon, and no dying there
+- The help was there since 2.7.8 but capped at a third of his 45,000 health, and a second death in there was a real one.
+- Numbers and rules in `GuideRules.cs`; the fight in `Guides.Doors.cs` and `Guides.cs`; `Player.Death.cs` asks `Guides.Undying` before anything else is spent on a death.
+- Redeploys: world server, client (for one new line; an older client shows it in English) and website.
+
+### Eighteen languages
+- To reach more players, new tables for the client's text, and a review of the ten there were. The Realm Pass keeps its English name in German, French, Italian, Dutch, Polish, Russian and Ukrainian.
+- Client: the `lang` tables, `i18n.rs`, `text.rs` (more than one font, loaded when needed), `main.rs` (input methods). Fonts: Noto Sans (SIL Open Font License, in the folder), cut down by the new `tools/build_fonts.py`. A rare Traditional Chinese character can show as an empty box. The desktop client grows by about 25 MB (11 MB to download), once.
+- The servers still speak English; the client puts their lines and the game's data into the player's language as they arrive (`app/src/content.rs`), with any server. `tools/lang_content.py` says what's missing. Players' own chat is never touched.
+- Thai: `text.rs` (`shaped`) places its stacked marks, and the new `tools/thai_breaks.py` marks where lines may break. Run it after changing a `th.json`.
+- World server: the spam filter (`Player.Chat.cs`) dropped every character outside a to z and 0 to 9, so any two lines in Cyrillic or Korean were "the same".
+- Not done: the What's New window stays in English, as do staff announcements, the replies to staff commands and any line put together from pieces in code. Input methods don't work in a desktop browser. **No native speaker has read the translations yet.**
+- Redeploys: client, world server and website. Either side works with the other's old version.
+
+### The website and wiki for search engines
+- The owner asked for more impressions on Google. The wiki's 56 old addresses are redirected, class pages are back at their old addresses, and every page has its own title and description naming RotMG.
+- Files: `website/moved.txt` and `404.html` (new), `tools/build_site.py`, `wiki_site.py`, `client-rs/web/index.html`, `deploy/deploy.py` (redirects, the 404 page, caching).
+- **For the owner, once it's live:** in Search Console, submit `https://dodmg.com/sitemap.xml` again, and press Validate fix on "Not found (404)".
+- Redeploys: website and gateway (its page's title); Caddy reloads on the website's machine, keeping open connections.
+
+### Raised bosses' items on the wiki's dungeon pages
+- They were only on the Endgame page and the items' own; a dungeon's page named the relic but not what it's for. `raised_loot` in `tools/wiki_site.py` adds them from `resurrection.json`, and the build names any raised boss no page lists.
+- Redeploys: website.
+
+### The wiki's DPS calculator
+- Searches for a RotMG DPS calculator had no page to find. `wiki/dps-calculator.html` asks for a class, a weapon and a target and gives the damage a second, counting distance (it starts at 3 tiles).
+- Files: `tools/wiki_dps.py`, `website/wiki/dps-calculator.md` and `dps.js` (new). `dps.js` and `wiki_dps.py` hold the server's damage rules (`StatsManager`) and change with them.
+- Not counted, and said on the page: abilities, pets, weapons' own powers, imprints, Shiny rolls and the Realmforge.
+- Redeploys: website.
+
+### The wiki's loot calculator
+- `wiki/loot-calculator.html` has the chance of every drop of every monster players meet. It replaces the old Loot Simulation page. Alone, your share of the damage is 100%, so chances there are twice the drop's own, which the rest of the wiki shows; the page says so.
+- `source/Tests/LootTablesTests.cs` writes the server's own drops and rules to `tools/loot_tables.json`. **The test fails when the game's loot changes and the file hasn't been written again** (source/AGENTS.md, "Build and test").
+- Files: `website/wiki/loot-calculator.md` and `loot.js` (new), `tools/wiki_loot.py` (rewritten). `MobDrops.cs` changed for the test only; what drops is unchanged.
+- Not counted, and said on the page: time per kill, the brown bags anyone can take, the Crucible boards' extra loot, potions from the Duat's rewards, the Arena's halving for bosses met elsewhere too, Shiny versions. Monsters that nothing in the game brings in are left out.
+- Redeploys: website.
+
+### Ghosts behind shots
+- The client drew a shot's picture again behind it for each `<Afterimage>` its object asked for (new in 2.7.9). The effect and its tag are gone, from the client, the XML and the tools that write it.
+- Redeploys: client.
+
+### Unsent chat lines
+- `ChatHistory` (`client-rs/app/src/main.rs`) keeps the line when a click closes the box or opens a whisper over it. An empty line, or only what a key put there (`/g `, `/tell Name `), isn't kept.
+- Redeploys: client.
+
+### The phone keyboard on the register form
+- Android shrinks the page as its keyboard opens, the form moved, and the game took the focus away from the box. The keyboard now follows the box itself (`textedit::boxes::follow`), the menus' sheet keeps its size (`hud::page::sheet_height`), and the page scrolls to the box.
+- Redeploys: browser client.
+
+### Touch controls set to Never on a phone
+- `TouchMode::Off` turned touch play off whatever the device, and it's a saved setting. `TouchMode::choices` leaves it out where the screen is mainly touched, and `TouchMode::touch_on` reads one saved there as Automatic; the saved setting isn't rewritten until the slider is moved.
+- Redeploys: browser client.
+
+### The servers' private part
+- Some server code is better not public, so the servers and their tests can take C# from a private repository when they're built. This one only has the hooks: `Player.Watch.cs` and `Watching.cs` (partial methods, empty without that code) and where they're called from.
+- Files: `source/Directory.Build.targets`, `.github/workflows/deploy.yml` (checks it out when set up), the staff dashboard's Watch tab (shown only when the account server has the part) and the Discord bot's private staff channel.
+- `PRIVATE_REPO` and `PRIVATE_REPO_KEY` are set, so this deploy has it. **For the owner:** for the notices, make a private channel and set `DISCORD_STAFF_CHANNEL`, in the `DISCORD_ENV` secret too.
+- Redeploys: world server, account server, website and Discord bot. Clients don't change.
 
 ## Checks
 
-- The Crucible: a whole climb on an isolated stack, floor I to X, walking every way up and ending in victory (champions beaten with admin commands), then all five new fights with sound on, no errors in the world server's log. All server tests (1,040) and client tests pass, the browser client compiles, the wiki was built. Every sound the client names has its file, and every floor its music (tests).
-- The redrawn champions: floors I to V on an isolated stack, each champion and its shots seen in its fight, no errors in the world server's log.
-- The first five's music and sounds: floors I to V on an isolated stack with sound on, every phase of each fight; the client's log shows each track, cue, sound and voice as its moment came, no errors in the world server's log.
-- Not checked: how hard the new floors are for real players, alone or in a group; the five white bags, the new pets, and Mirabel's "House Broken" in game. Nobody has judged the music by ear before this was written.
-- `KeyPetStoreTests` names nine of these items as keys, from the game's own data. The client's storage tests pass, the world server builds without warnings, and the wiki's vault page was built. Not tried in game.
-- Ice Tomb: the regenerated XML compared with the old, object by object: only textures, animations and sizes differ (`RollSize` came after). All 1,041 server tests and the client tests pass; the site and the wiki build. In game on a test server: the three keepers with their monsters and seals, the coffins, the Heart, and the Court frozen, awake and in its second forms with their shots and relics. The Sealed Door's gate and lanterns and the thrones were only checked as drawings.
-- Realm 2's redrawn monsters: the regenerated XML compared with the old, object by object: only pictures and sizes differ. All 1,041 server tests and the client tests pass; the site and the wiki build. In game on a test server: the lands', camps' and events' bosses, the guardians, the gods and about 45 of the others spawned in Realm 2, the sleeping dragon asleep and awake, no errors in the world server's log. The rest were judged from their drawings, not in game, and so were six bosses that ran but weren't caught on film (the Tesseract, Hypercube Warden, Eye of the Pentagram, Elder Watcher, Sentry Captain and Forgotten Warlord); the matching pets weren't looked at in game.
-- Realm 2's shots, scenery and floors: data compared as above, no shot without a `Size`, no missing pictures. In game on a test server: the Tidepools, Jade Garden, Honey Meadow, Sunken Tombs, Bonefields and Dragon's Roost. The other lands, the walls close up and most shots were judged from their drawings.
-- The Elder dungeons: all 1,041 server tests and 248 client tests pass (a new one covers `<Detail>` and that every new shot exists with a size), the browser client compiles, the wiki builds. In game on a test server, bosses living and raised in the Snake Pit, the Abyss, the Manor, the Lost Halls, the Inner Sanctum and the Ocean Trench, and the raised Nut in the Tomb. The other dungeons, the Tomb's living gods, the dragons and most fight states were judged from their drawings.
-- The Elder bosses from their own pictures: compared object by object with the last commit, only pictures, `<Detail>` and `<Restless/>` changed, all 1,041 server tests and the client tests pass, the browser client compiles, the site and the wiki build. In game on a test server: Stheno, Ruthven and Pyyr, and Arachna raised, no errors in the world log. The rest were judged from their pictures, enlarged beside the originals.
-- The Elder dungeons' smaller monsters: compared object by object with the last commit, only pictures, `<Detail>`, `<Restless/>` and `<Animation>` changed, the same in both copies; all 1,041 server tests and the client tests pass (one checks that every sheet an Elder monster names is one the client loads), the browser client compiles, the site and the wiki build, and rerunning `make_elder.py` reproduces the files. In game on a test server, 18 of them spawned in the Undead Lair, the Abyss and the Pirate Cave, no errors in the world log. All were looked at enlarged beside their originals.
-- The Elder dungeons' shots, floors and walls: compared one by one with the last commit, only looks changed, the same in both copies; all 1,041 server tests and the client tests pass (new ones cover the mosaics, the lamplight, the flowing pictures and a shot's `<Body>` and `<Glow>`), the browser client compiles, the site and the wiki build, and rerunning `make_elder.py` reproduces the files. In game on a test server: the rooms round the way in of all 19 Elder dungeons, most with their boss firing, at 240 to 760 frames a second, no errors in the world log. The wall tops were then darkened and the Void's floor dimmed, so walls and shots stand out, and seven of the dungeons looked at again. After everything was calmed, nine of the dungeons were looked at once more. Most shots, and rooms further in, were judged from their drawings. Not measured: how it runs on a slow PC or in the browser.
-- The pass: all 1,041 server tests and 228 client tests pass, the site, the wiki and the browser client build. In game: five auras (Snowfall only as code and drawing), Frostfall's three skins and the Phoenix with their effects; the strikes, and the other seven skins' softened sparks, weren't looked at in game.
-- The Nexus's scenery in 3D: compared object by object with the last commit, only the model tags are new, the same in both copies, and the regenerated maps are unchanged. All 1,041 server tests and the client tests pass (a new one covers how a copy's model, turn and picture are picked), the browser client compiles, the wiki builds. In game on two test servers, the everyday maps and the Christmas ones: the forest, the spawn, the village, the Arena court, the vault and a level 4 guild hall. Frame rate at 1080p in the densest forest: on the desktop about 330, as with the flat pictures (335); in the browser (Edge) about 135 against 165, until the corners were packed: swapping the two formats every 128 frames in one session, 6.3 ms a frame against 7.6 (158 fps against 131), and 32 against 36 with the processor slowed to a quarter, so about as quick as the flat pictures were. No clear difference on the snowed-in map on the desktop. Thinning the trees by 10 to 40% made no clear difference in the browser, nor did joining their draws (168 calls down to 46, 0.2 ms a frame slower, so left out). After the packing, screenshots of the forest and the village match the client before it but for what moves (shades within 2 of 255), and it runs on WebGPU and WebGL2. Not checked: Oryx's Chamber at Christmas, the sky bar's stools and telescope from its own floor, and how fast it runs on a phone or in Safari.
-- The warnings: the servers, the server tests and the Rust client (desktop and browser) build with none, and all 1,041 server tests pass. Not checked: a ghost losing its effects in game, and the deploy's own use of the newer GitHub actions, which first runs on the merge (the checks passed with them on the release branch).
+All 1,162 server tests and all 408 client tests pass on the final state, with new ones for most pieces below. No line is missing in any language, and the website and wiki build. "Seen" means in the game on an isolated test server. No native speaker has read any of the translations.
+
+- **The whole repository tidied up:** the desktop and browser clients built; the bot fought through the gateway and a guest went from the browser's menu to the Nexus. All 2,592 monsters' definitions and every wiki page compared before and after. Trades, saves, purchases, windows and fights tried with old and new clients. Not tried: the Docker images, a real deploy, and touch, death and replays after the client's files were split.
+- **Covered by tests only, not tried or watched in the game:** the Crucible in the Collection, Metal Golems, fewer stat potions and less gear (every rate held to its new number), White Winter (no kills counted), assist credit for the King, negative mana, storage upgrades, revived characters (not clicked through in the staff dashboard), half the fame, the Lil' Bes gift (not claimed; it goes the same way as the two before it) and unsent chat lines.
+- **Giant monsters in the Arena:** seen beside the old code with the same rounds.
+- **The freeze as combined waves spawn:** the slowest frame as waves 11 to 16 spawned went from 335 and 116 ms to 6 and 8 ms. Not timed in the browser.
+- **The Elder Ice Tomb:** filmed from the seals to the Court's fall, with the remains, the Court raised and the three items used. Not watched: the fallen two's turns in the Long Night, and the keepers' last stands. The monsters' new poses, Kaldrun raised in his new looks and the lab's circuit boards were only looked at as pictures, and the fix for shades with nobody left to mourn came after the run.
+- **The Elder Mad Lab:** the Meltdown to Dr Terrible's fall, both raised bosses, the Creation shorted out, the current between two turrets, the fists' Overcharged seen. Not seen: a punch leaping to a second enemy, and a whole run from the door with a group.
+- **The Forest Maze:** tests build 40 layouts and walk each one. Seen: the clearings, a covered passage, Mama's room, her loot and the portal home. Not watched: her two later phases, a fight at normal pace, the two new items in use and the realm monsters' portals.
+- **Realm Portals:** the bot went through them from the Nexus, Realm 2, a second Realm 2 and an ordinary realm. Not tried: Realm 2 full or being built.
+- **The Crucible's leaderboard and Second Ascent:** the window, the sign, `/crucible status` and a bot's climb to floor 7 seen with the live board's climbs copied in. Not tried with a real group splitting up: the tests cover that.
+- **Item icons, tooltips and keys:** Jade Golem Generators in the bag and their tooltip seen. A test that every consumable that opens a portal goes in the storage.
+- **Hard Mode on the Marketplace:** the bot listed from its inventory and its own chest, was paid 100 of 200 fame and 150 of 300 gold, and was refused what it should be; items didn't cross between characters. Not tried: filling a buy order, and the window itself on a Hard Mode character.
+- **"Invalid Access Permissions":** `/visit`, `/help` and an admin's `/summon` each refused with the reason, both bots still connected. Not seen: `/pinviteworld`, and the way to the Nexus when a world closes to somebody already on their way.
+- **The Elder strikes:** all 392 animated looks compared with 2.7.9's; seven bosses and six smaller monsters seen shooting.
+  - Wyvern: filmed to the second barrier. Not watched: its last phases, the regular one and the Necromantic one.
+  - Thessal: her attacks, remains and the Necromantic one filmed. Not watched: the wounded Thessal, who uses the same picture.
+  - Limon: both filmed through their fights, with the remains and the speech bubble.
+  - Skuld: the Elder and the Necromantic one filmed through the last hop. Not watched: the regular one, and the fading looks, which nothing in the game shows now.
+- **The way over the Elder Abyss's lava:** seen in Malphas's room. That it keeps the lava off was checked in the code only, not by standing on it.
+- **The 16 by 16 skins:** every frame looked at. The Pass's eleven seen shooting before their last redraw, the Armoire's ten before their last small changes, the Lost Golem and the White Star partly hidden by the fight.
+- **Oryx's three worlds redrawn:** every picture looked at beside its old one; each boss's arena and the main rooms seen with nothing missing. Not watched: a whole fight with any of the three, Oryx 5's change of forms, and each of the Inferno's new shots in flight.
+- **Staff dashboard:** each page tried in a browser on an isolated stack with made-up accounts, at phone size too, and refused without a session.
+  - Guilds and players: reviving was tried with the server's answer faked, only for the page's side of it.
+  - Who's online: not tried in the game, the time carrying on through a hand-over between two world servers.
+  - Where players play from: the country lookup itself is as it was, and wasn't tried again.
+  - Realm Pass: gifts came to the bot at once and as it came in. Not tried: a gift given to somebody away over the end of a season.
+- **How players found the game:** the card seen in English and, as a phone, in German, both answers stored. Not tried: the card in a browser, and beside a new player's First Steps.
+- **XP ducks:** with the bot, a level 20 left the pond as it was, and a level 1 filled it to 100, from 42 and from none.
+- **The Company against the raised Limon:** with a new account standing still and the guide sent away, the Company beat him 89 s after he rose and the step counted; killing blows healed to full. Hard Mode wasn't played, only its rule tested.
+- **Eighteen languages:** the quest log, Realm Pass, Options, chat, the Nexus, tooltips, a boss fight and the map seen across the new languages. Not tried: typing with an input method, the new languages (Thai too) in a browser, and a rare Traditional Chinese character in chat.
+- **The website and wiki for search engines:** every page audited by a script; on a real Caddy all 56 old addresses redirect and a wrong one gets the 404 page. Not checked: the gateway's page with its new title, as built for the web.
+- **Raised bosses' items:** all 34 are on their 22 dungeons' pages, and the links there all lead somewhere. Looked at on a desktop's and a phone's screen.
+- **The DPS calculator:** agrees with the wiki's own maths on all 268 weapons in six setups each. Not compared with a Training Dummy in the game.
+- **The loot calculator:** 49,780 chances compared with the server's own functions, all the same. Not compared with bags dropped in the game.
+- **Ghosts behind shots:** saved replays of three Elder dungeons played with shots drawn once. The Tomb's boomerangs themselves weren't caught in a picture.
+- **The phone keyboard and the touch controls:** in the browser as an emulated Android phone, all four boxes of the register form keep the keyboard, and a phone left on Never gets its layout back. Not tried on a real phone, and moving in a world after Never was not played.
+- **The servers' private part:** tests and builds both with and without it, and the dashboard's tab used on an isolated stack. The workflow's checkout and the bot's channel haven't run for real yet.

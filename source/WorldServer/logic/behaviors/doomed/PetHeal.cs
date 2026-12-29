@@ -17,7 +17,7 @@ namespace WorldServer.logic.behaviors.doomed
         private readonly int _min;
         private readonly int _max;
         private readonly double _range;
-        private Cooldown _coolDown;
+        private readonly Cooldown _coolDown;
 
         public PetHeal(bool mana, int min, int max, Cooldown coolDown, double range = 10)
         {

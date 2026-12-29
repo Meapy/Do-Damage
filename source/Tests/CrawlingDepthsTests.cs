@@ -17,7 +17,7 @@ namespace Tests
     public class CrawlingDepthsTests
     {
         private static readonly Lazy<Resources> Res = new Lazy<Resources>(() =>
-            new Resources(Path.Combine(AppContext.BaseDirectory, "resources"), true, false));
+            GameFiles.Resources);
 
         [Fact]
         public void MapAndSpotsAreWhole()

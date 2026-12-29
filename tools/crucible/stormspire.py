@@ -2,7 +2,7 @@
 the thunderhawks, the scenery and the floor. tools/build_crucible.py puts them on the sheets.
 
 The upper floors' shots are 32x32 with frames of their own (the client plays a shot's <Animation> as
-it flies and draws <Afterimage> copies behind it), pointing right; each attack has a shape of its
+it flies), pointing right; each attack has a shape of its
 own, so what's coming can be told at a glance: lances are long and straight, orbs round and
 crackling, sparks small and four-pointed, the drum's beat a broad crescent, the javelin huge.
 The floors are 16x16 a tile, cut from one picture that spans several tiles (<Mosaic>), so a floor
@@ -131,14 +131,14 @@ def storm_feather(f):
 
 
 def shots():
-    """name -> (frames, seconds a frame, copies drawn fading behind it)"""
+    """name -> (frames, seconds a frame)"""
     return {
-        "Storm Lance": ([storm_lance(f) for f in range(FRAMES)], .06, 3),
-        "Static Orb": ([static_orb(f) for f in range(FRAMES)], .08, 0),
-        "Storm Spark": ([storm_spark(f) for f in range(2)], .09, 0),
-        "Thunder Javelin": ([thunder_javelin(f) for f in range(FRAMES)], .06, 4),
-        "Drum Beat": ([drum_beat(f) for f in range(FRAMES)], .08, 2),
-        "Storm Feather": ([storm_feather(f) for f in range(FRAMES)], .07, 2),
+        "Storm Lance": ([storm_lance(f) for f in range(FRAMES)], .06),
+        "Static Orb": ([static_orb(f) for f in range(FRAMES)], .08),
+        "Storm Spark": ([storm_spark(f) for f in range(2)], .09),
+        "Thunder Javelin": ([thunder_javelin(f) for f in range(FRAMES)], .06),
+        "Drum Beat": ([drum_beat(f) for f in range(FRAMES)], .08),
+        "Storm Feather": ([storm_feather(f) for f in range(FRAMES)], .07),
     }
 
 

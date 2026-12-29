@@ -90,31 +90,43 @@ namespace WorldServer.core.worlds
             }
         }
 
-        public void CreateNewRealmAsync(string name, RealmSnapshot restore = null)
+        public void CreateNewRealmAsync(string name, Action failed, RealmSnapshot restore = null)
         {
             var worldResource = GameServer.Resources.GameData.GetWorld("Realm of the Mad God");
             if (worldResource == null)
+            {
+                failed();
                 return;
+            }
 
             var nextId = Interlocked.Increment(ref NextWorldId);
 
-            _ = Task.Factory.StartNew(() =>
+            _ = Task.Run(() =>
             {
-                var world = new RealmWorld(GameServer, nextId, worldResource);
-                world.SetMaxPlayers(RealmPortalMonitor.MAX_PER_REALM);
-                world.DisplayName = name;
-                world.RealmManager.SnapshotKey = SnapshotKey(restore);
-                world.Restoring = restore;
-                var success = world.LoadMapFromData(worldResource);
-                if (!success)
-                    return null;
-                world.Init();
-                _ = Worlds.TryAdd(world.Id, world);
-                lock (Threads)
+                try
                 {
-                    Threads.Add(world.Id, new RootWorldThread(this, world));
+                    var world = new RealmWorld(GameServer, nextId, worldResource);
+                    world.SetMaxPlayers(RealmPortalMonitor.MAX_PER_REALM);
+                    world.DisplayName = name;
+                    world.RealmManager.SnapshotKey = SnapshotKey(restore);
+                    world.Restoring = restore;
+                    if (!world.LoadMapFromData(worldResource))
+                    {
+                        failed();
+                        return;
+                    }
+                    world.Init();
+                    _ = Worlds.TryAdd(world.Id, world);
+                    lock (Threads)
+                    {
+                        Threads.Add(world.Id, new RootWorldThread(this, world));
+                    }
                 }
-                return world;
+                catch (Exception e)
+                {
+                    StaticLogger.Instance.Error($"Building the realm {name}: {e}");
+                    failed();
+                }
             });
         }
 
@@ -244,8 +256,11 @@ namespace WorldServer.core.worlds
                 case WorldResourceInstanceType.Dungeon when worldResource.IdName == MagicWoodsWorld.Name:
                     world = new MagicWoodsWorld(GameServer, nextId, worldResource, parent);
                     break;
-                case WorldResourceInstanceType.Dungeon when worldResource.IdName == MadLabWorld.Name:
+                case WorldResourceInstanceType.Dungeon when worldResource.IdName is MadLabWorld.Name or MadLabWorld.ElderName:
                     world = new MadLabWorld(GameServer, nextId, worldResource, parent);
+                    break;
+                case WorldResourceInstanceType.Dungeon when worldResource.IdName == ForestMazeWorld.Name:
+                    world = new ForestMazeWorld(GameServer, nextId, worldResource, parent);
                     break;
                 case WorldResourceInstanceType.Dungeon when worldResource.IdName == WoodlandLabyrinthWorld.Name:
                     world = new WoodlandLabyrinthWorld(GameServer, nextId, worldResource, parent);
@@ -328,8 +343,6 @@ namespace WorldServer.core.worlds
 
         public World GetWorld(int id) => Worlds.TryGetValue(id, out World ret) ? ret : null;
         public World GetGuild(int guildId) => Guilds.TryGetValue(guildId, out var ret) ? ret : null;
-        public int GetGuildId(int gameId) => WorldToGuildId.TryGetValue(gameId, out var ret) ? ret : -1;
-
         public void RemoveWorld(World world)
         {
             // a realm gone some other way than closing still takes its Nexus portal with it, so the

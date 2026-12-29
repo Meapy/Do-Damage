@@ -3,7 +3,9 @@ title: Endgame
 nav: 13
 section: Dungeons and enemies
 icon: Oryx the Ascended God
-summary: The Do Damage endgame: the Godlands, realm events and Empowered events, Realm 2, closing a realm, the Oryx chain stage by stage with its incantations, Elder dungeons and raising their bosses with a Necromantic Relic, and the Black Between.
+summary: The endgame in Do Damage, a RotMG private server: the Godlands, realm events, Realm 2, the Oryx chain stage by stage, Elder dungeons and the Black Between.
+head: RotMG endgame: Godlands, Realm 2 and Oryx 5
+shot: godlands
 ---
 Once you're level 20 with a few stats maxed, this is where the game goes. Everything here is meant
 for a group.
@@ -15,7 +17,7 @@ The far end of the realm: grey rock where the gods roam. `/godlands` takes you s
 {{gen:godlands}}
 
 They drop the realm's best gear and stat potions. Each god drops one kind of potion, more often
-the tougher it is (about 1 in 25 from a small god that comes in a group, up to 1 in 7 from
+the tougher it is (about 1 in 50 from a small god that comes in a group, up to 1 in 13 from
 Fenrir), and several drop dungeon portals. Five of them walk alone, out of the old myths, each a
 fight of its own:
 
@@ -68,7 +70,8 @@ later everyone still inside is sent to **Oryx's Castle**, the start of the chain
 
 ## Realm 2
 
-The Nexus always has a **Realm 2** open beside the realms' portals (`/realm2` from anywhere). It's
+The Nexus always has a **Realm 2** open behind its realm portal (`/realm2` from anywhere), and the
+Realm Portal a dungeon's boss leaves takes you to Realm 2 too: the one you came from, or that. It's
 one long island, built new every time it opens: the shore at one end, the midlands, then the
 Godlands to the far coast. Its events come quicker than the realm's, and each brings a land of
 its own that stays once its event is beaten. Thirteen events close it. A **Realm 2 Key** opens one

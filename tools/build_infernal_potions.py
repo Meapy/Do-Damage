@@ -13,9 +13,9 @@ Each sprite is the stat's own potion (d3LofiObj, 0x100 on) set alight in Oryx 4'
 smouldering cork, flames licking up both sides and embers under it, so the eight read as the
 potions players know.
 
-Writes `InfernalPotions8x8.png` (client/src/kabam/rotmg/assets/custom/images, `infernalPotions8x8`,
-which tools/gen_rs_manifest.py registers for the Rust client), one 8 by 8 cell a potion in stat
-order, and the items into both copies of CustomItems.xml between the BEGIN and END marks
+Writes `InfernalPotions8x8.png` (assets/custom/images, `infernalPotions8x8`,
+listed in assets/manifest.json), one 8 by 8 cell a potion in stat
+order, and the items into CustomItems.xml between the BEGIN and END marks
 (replacing what's there). Type codes 0x5880 on are kept: characters store items by type code, so
 never renumber them. Needs Pillow.
 """
@@ -25,13 +25,10 @@ import sys
 from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SRC = os.path.join(ROOT, "client", "src", "kabam", "rotmg", "assets")
+SRC = os.path.join(ROOT, "assets")
 SOURCE = os.path.join(SRC, "prod", "images", "d3LofiObj.png")
 OUT = os.path.join(SRC, "custom", "images", "InfernalPotions8x8.png")
-ITEM_XMLS = [
-    os.path.join(ROOT, "source", "Shared", "resources", "xml", "custom", "CustomItems.xml"),
-    os.path.join(SRC, "custom", "xmls", "CustomItems.xml"),
-]
+ITEMS_XML = os.path.join(ROOT, "assets", "xml", "custom", "CustomItems.xml")
 SHEET = "infernalPotions8x8"
 CELL = 8
 FIRST_TYPE = 0x5880
@@ -131,9 +128,9 @@ def main():
     sheet.save(OUT)
     print(f"wrote {os.path.relpath(OUT, ROOT)}")
     lines = items()
-    for path in ITEM_XMLS:
-        write_xml(path, lines)
-        print(f"wrote {os.path.relpath(path, ROOT)}")
+    path = ITEMS_XML
+    write_xml(path, lines)
+    print(f"wrote {os.path.relpath(path, ROOT)}")
     if "--preview" in sys.argv:
         out = sys.argv[sys.argv.index("--preview") + 1]
         src = Image.open(SOURCE).convert("RGBA")

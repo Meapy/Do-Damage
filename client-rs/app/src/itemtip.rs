@@ -383,8 +383,8 @@ fn heading(text: &str) -> Line {
 
 /// A sentence with its numbers in the value colour.
 fn sentence(text: &str, size: f32) -> Line {
-    let pieces = text
-        .split_inclusive(' ')
+    let pieces = crate::text::pieces(text)
+        .into_iter()
         .map(|w| (w.to_owned(), if w.chars().any(|c| c.is_ascii_digit()) { VALUE } else { color::TEXT }))
         .collect();
     Line::of(pieces, size, false)
@@ -430,6 +430,10 @@ pub fn item_tooltip_with(data: &GameData, item: i32, me: Option<&GameObj>, kind:
     } else {
         t.head.push(Line::new(&desc.display_id, 16.0, true, title_color));
     }
+    // trades and guides go by the English name
+    if desc.display_id != desc.english {
+        t.head.push(Line::new(&desc.english, 11.0, false, color::TEXT_MUTED));
+    }
     let mut tag: Vec<(String, u32)> = Vec::new();
     if shiny.is_some() {
         tag.push((tr("Shiny UT").to_owned(), crate::shiny::COLOR));
@@ -453,17 +457,17 @@ pub fn item_tooltip_with(data: &GameData, item: i32, me: Option<&GameObj>, kind:
     if let Some(extra) = xml.child("ExtraTooltipData") {
         for info in &extra.children {
             if info.name == "Keyword" {
-                t.keyword(info.text.trim().to_owned());
+                t.keyword(crate::content::line(info.text.trim()).to_owned());
                 continue;
             }
             if info.name != "EffectInfo" {
                 continue;
             }
             let name = info.attr("name").unwrap_or("").trim();
-            let text = info.attr("description").unwrap_or("").trim();
-            let when = info.attr("when").unwrap_or("").trim();
+            let text = crate::content::line(info.attr("description").unwrap_or("").trim());
+            let when = crate::content::line(info.attr("when").unwrap_or("").trim());
             if is_trigger(name) {
-                let mut lead = Line::of(vec![(name.to_owned(), color::TEXT)], 13.0, false);
+                let mut lead = Line::of(vec![(crate::content::line(name).to_owned(), color::TEXT)], 13.0, false);
                 lead.lead_bold = true;
                 if !when.is_empty() {
                     lead.pieces.push((format!("  {when}"), color::TEXT_MUTED));
@@ -481,6 +485,7 @@ pub fn item_tooltip_with(data: &GameData, item: i32, me: Option<&GameObj>, kind:
                 t.details.push((sentence(text, 12.0), true));
                 continue;
             }
+            let name = crate::content::line(name);
             match (name.is_empty(), text.is_empty()) {
                 (false, false) => {
                     t.numbers.push(row(name, vec![val(text, false)]));
@@ -756,7 +761,7 @@ pub fn item_tooltip_with(data: &GameData, item: i32, me: Option<&GameObj>, kind:
 
     // 9. Flavour, then binding, who uses it and how.
     if let Some(d) = xml.lines_of("Description") {
-        for l in d.lines() {
+        for l in crate::content::line(&d).lines() {
             t.flavour.push(Line::new(l.trim(), if l.trim().is_empty() { 6.0 } else { 12.5 }, false, DESCRIPTION));
         }
     }
@@ -854,7 +859,7 @@ fn spaced(name: &str) -> String {
         }
         out.push(c);
     }
-    out
+    crate::content::line(&out).to_owned()
 }
 
 /// A permanent pet's numbers: its size and level, its damage and healing now and at its last
@@ -910,6 +915,7 @@ fn pet_rows(t: &mut Tip, a: &Element, (xp, grown, tune): PetStone) {
                 },
                 None => effect.to_string(),
             };
+            let effect = crate::content::said(&effect);
             t.numbers.push(row(tr("Also"), vec![(effect, VALUE)]));
         }
     }
@@ -1071,7 +1077,7 @@ pub(crate) fn activate_rows(a: &Element, share: f64, dmg: f64, wis: Option<i32>)
                 r.push(row("", tr("Allies' heals and buffs reach it").to_owned()));
                 r.push(row("", tf!("Up to {n} out at once", n = if has("amount") { num_of("amount") } else { 3.0 })));
             } else {
-                r.push(row(tr("Builds"), tf!("{effect} for {time}", effect = text("objectId"), time = secs(num_of("duration")))));
+                r.push(row(tr("Builds"), tf!("{effect} for {time}", effect = crate::content::name(&text("objectId")), time = secs(num_of("duration")))));
             }
             r
         }
@@ -1209,7 +1215,7 @@ pub(crate) fn activate_rows(a: &Element, share: f64, dmg: f64, wis: Option<i32>)
             ]
         }
         "Summon" => {
-            let mut r = vec![row(tr("Summons"), tf!("{effect} for {time}", effect = text("objectId"), time = secs(num_of("duration"))))];
+            let mut r = vec![row(tr("Summons"), tf!("{effect} for {time}", effect = crate::content::name(&text("objectId")), time = secs(num_of("duration"))))];
             r.extend(ally_shot_rows(a).unwrap_or_default());
             r.push(row("", tf!("Up to {n} out at once", n = MAX_SUMMONS)));
             r
@@ -1268,7 +1274,7 @@ pub(crate) fn activate_rows(a: &Element, share: f64, dmg: f64, wis: Option<i32>)
         "ConditionEffectSelf" | "ConditionEffectAura" => {
             // A tome's Speedy is Swift (the server's `SelfCondition`): half Speedy's speed boost.
             let swift = effect == "ConditionEffectSelf" && share > 0.0 && a.attr("effect") == Some("Speedy");
-            let name = if swift { "Swift".to_owned() } else { spaced(&text("effect")) };
+            let name = if swift { crate::content::line("Swift").to_owned() } else { spaced(&text("effect")) };
             let (time, c, b) = modded("duration", 1);
             let mut r = vec![Row {
                 label: tr("Grants").to_owned(),
@@ -1335,17 +1341,17 @@ fn activate_detail(a: &Element) -> String {
         "BulletNova" => tf!("Fires a ring of {n} shots", n = if has("numShots") { num_of("numShots") } else { 20.0 }),
         "BulletCreate" => tf!("Fires {n} shots", n = num_of("numShots")),
         "Shoot" => tr("Fires its shots").to_owned(),
-        "ObjectToss" => tf!("Throws a {object}", object = text("objectId")),
-        "MonsterToss" => tf!("Throws a {object} to fight for you", object = text("objectId")),
-        "Pet" => tf!("Summons the pet {object}", object = text("objectId")),
+        "ObjectToss" => tf!("Throws a {object}", object = crate::content::name(&text("objectId"))),
+        "MonsterToss" => tf!("Throws a {object} to fight for you", object = crate::content::name(&text("objectId"))),
+        "Pet" => tf!("Summons the pet {object}", object = crate::content::name(&text("objectId"))),
         "RemoveNegativeConditions" => tf!("Removes negative conditions from allies within {range}", range = tiles(num_of("range"))),
         "RemoveNegativeConditionsSelf" => tr("Removes your negative conditions").to_owned(),
         "ClearConditionEffectAura" => tf!("Removes {effect} from allies within {range}", effect = spaced(&text("effect")), range = tiles(num_of("range"))),
         "ClearConditionEffectSelf" => tf!("Removes {effect}", effect = spaced(&text("effect"))),
         "Fame" => tf!("+{n} fame", n = num_of("amount")),
         "Gold" => tf!("+{n} gold", n = num_of("amount")),
-        "CreatePortal" | "Create" => tf!("Opens {object}", object = text("id")),
-        "Exchange" => tf!("Gives you a {object}", object = text("id")),
+        "CreatePortal" | "Create" => tf!("Opens {object}", object = crate::content::name(&text("id"))),
+        "Exchange" => tf!("Gives you a {object}", object = crate::content::name(&text("id"))),
         "MysteryDyes" => tr("Gives you one of the items listed").to_owned(),
         "Backpack" => tr("Gives you a backpack").to_owned(),
         "UnlockSkin" => tr("Unlocks a skin").to_owned(),

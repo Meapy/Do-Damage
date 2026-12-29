@@ -3,7 +3,9 @@ title: Your vault and the shops
 nav: 31
 section: The Nexus
 icon: Vault Portal
-summary: Your vault in Do Damage: vault chests, gift chests, potion storage, key and pet storage, the Collection, plus the shops, keys, skins and gold.
+summary: Your vault in Do Damage, a RotMG private server: vault and gift chests, potion storage, key and pet storage, the Collection, the shops, skins and gold.
+head: RotMG vault, potion storage, keys and shops
+shot: potion-storage
 blurb: Where your items stay safe, and where to spend your fame.
 ---
 ## Your vault
@@ -18,7 +20,8 @@ vault chest is **safe when a character dies**, so keep your best things here.
 - **Gift chests** are where rewards arrive: quests, community goals, the Realm Pass. You can only
   take items out.
 - **Potion storage** keeps spare stat potions, {{v:storage_base}} of each to start. Its window lets
-  you drink just enough to max a stat, so nothing is wasted.
+  you drink just enough to max a stat, so nothing is wasted. Room for {{v:storage_step}} more of every
+  potion costs {{v:storage_cost}} fame.
 - **Key & Pet Storage**, the cabinet beside it, keeps dungeon keys and pets: {{v:keypet_base}} of each
   key and {{v:keypet_base}} of each pet to start. Holding 1 more of every key, or of every pet, costs
   {{v:keypet_fame}} fame or {{v:keypet_gold}} gold, and the two are upgraded separately. The fame price

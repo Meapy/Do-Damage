@@ -47,7 +47,17 @@ namespace WorldServer.core.net.handlers
                 return;
             }
 
-            player.TradeOffers = player.CleanTradeOffer(myOffer, out _);
+            // only what both sides were shown is accepted: an offer that isn't the one on the table
+            // is a change of offer, which the other side has to see and accept again
+            var offer = player.CleanTradeOffer(myOffer, out _);
+            if (!offer.SequenceEqual(player.TradeOffers))
+            {
+                player.TradeOffers = offer;
+                tradeTarget.TradeAccepted = false;
+                tradeTarget.Client.SendPacket(new TradeChanged() { Offer = offer });
+                return;
+            }
+
             if (tradeTarget.TradeOffers.SequenceEqual(yourOffer))
             {
                 player.TradeAccepted = true;
@@ -108,37 +118,19 @@ namespace WorldServer.core.net.handlers
             // only a trade that moves something counts for the achievements
             var moved = thisItems.Count(x => x.Item1 != null) + targetItems.Count(x => x.Item1 != null);
 
-            // what each side gives, for the log: the moves below empty these lists
+            // what each side gives, for the log
             var thisGives = ItemNames(thisItems);
             var targetGives = ItemNames(targetItems);
 
-            // move thisItems -> tradeTarget (into its backpack too, if it has one)
-            for (var i = 0; i < tradeTarget.TradeSlots; i++)
-                for (var j = 0; j < thisItems.Count; j++)
-                {
-                    if (tradeTarget.SlotTypes[i] == 0 && tInvTrans[i] == null || thisItems[j].Item1 != null && tradeTarget.SlotTypes[i] == thisItems[j].Item1.SlotType && tInvTrans[i] == null)
-                    {
-                        tInvTrans[i] = thisItems[j].Item1;
-                        tInvDataTrans[i] = thisItems[j].Item2;
-                        thisItems.Remove(thisItems[j]);
-                        break;
-                    }
-                }
+            // nothing moves unless all of it fits (backpacks too, for those who have one)
+            if (!TradeRules.Place(thisItems, tradeTarget.SlotTypes, tradeTarget.TradeSlots, tInvTrans, tInvDataTrans)
+                || !TradeRules.Place(targetItems, player.SlotTypes, player.TradeSlots, pInvTrans, pInvDataTrans))
+            {
+                TradeDone(player, tradeTarget, failedMsg);
+                return;
+            }
 
-            // move tradeItems -> this
-            for (var i = 0; i < player.TradeSlots; i++)
-                for (var j = 0; j < targetItems.Count; j++)
-                {
-                    if (player.SlotTypes[i] == 0 && pInvTrans[i] == null || targetItems[j].Item1 != null && player.SlotTypes[i] == targetItems[j].Item1.SlotType && pInvTrans[i] == null)
-                    {
-                        pInvTrans[i] = targetItems[j].Item1;
-                        pInvDataTrans[i] = targetItems[j].Item2;
-                        targetItems.Remove(targetItems[j]);
-                        break;
-                    }
-                }
-
-            // save
+            // save: the items and their data together, or neither
             if (!Inventory.DatExecute(pInvDataTrans, tInvDataTrans))
             {
                 TradeDone(player, tradeTarget, failedMsg);
@@ -146,6 +138,7 @@ namespace WorldServer.core.net.handlers
             }
             if (!Inventory.Execute(pInvTrans, tInvTrans))
             {
+                Inventory.DatRevert(pInvDataTrans, tInvDataTrans);
                 TradeDone(player, tradeTarget, failedMsg);
                 return;
             }
@@ -153,12 +146,6 @@ namespace WorldServer.core.net.handlers
             LogTrade(player, tradeTarget, thisGives);
             LogTrade(tradeTarget, player, targetGives);
 
-            // check for lingering items
-            if (thisItems.Count > 0 || targetItems.Count > 0)
-            {
-                msg = "An error occured while trading! Some items were lost!";
-            }
-            
             // trade successful, notify and save
             TradeDone(player, tradeTarget, msg);
             if (moved > 0)

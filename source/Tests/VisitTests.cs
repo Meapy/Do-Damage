@@ -51,6 +51,18 @@ namespace Tests
             Assert.Null(VisitRules.Refusal(Dungeon(), "Bob", realm: true));
         }
 
+        // a new player's own Sprite World (First Steps): refused as it's asked, by /visit, /summon,
+        // /help and the Scrying Glass, not at its door
+        [Fact]
+        public void NobodyIsAskedIntoSomebodysOwnDungeon()
+        {
+            var p = Dungeon();
+            p.Private = true;
+            Assert.Contains("of their own", VisitRules.Refusal(p, "Bob"));
+            Assert.Contains("of their own", VisitRules.Refusal(p, "Bob", realm: true));
+            Assert.Contains("yours alone", VisitRules.Refusal(p, "Bob", summon: true));
+        }
+
         // a Crucible climb once it has begun: nobody new, by /visit, /summon or /help (a summon
         // request is a help call's too), the Scrying Glass's Ask to join included
         [Fact]

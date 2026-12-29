@@ -135,6 +135,12 @@ namespace WorldServer.core.net.handlers
                 return;
             }
 
+            if (!player.TakesShot(time, item, slot, startingPosition, angle))
+            {
+                player.SkipShotRoll(desc);
+                return;
+            }
+
             player.PlayerShoot(time, newBulletId, startingPosition, angle, slot, desc);
         }
 

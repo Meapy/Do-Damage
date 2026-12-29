@@ -4,7 +4,7 @@ using System.Linq;
 
 namespace WorldServer.core.worlds.impl
 {
-    // Season 3 of the Arena's pickups (ARENA-SEASON-3-PLAN.md, "Pickups"): relics that appear on the
+    // Season 3 of the Arena's pickups (docs/plans/arena-season-3.md, "Pickups"): relics that appear on the
     // floor during fights, each a timed power for whoever walks onto it first. The rules are here;
     // DoomedBattleArena.Pickups.cs puts them down and hands them out, Player.ArenaPowers.cs runs
     // the powers. The Rust client words their names and hints itself (arenapowers.rs, by number):

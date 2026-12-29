@@ -31,10 +31,9 @@ Between the platforms there is no ground at all: the client draws the Duat's sky
 
 Outputs (generated, don't edit):
 - the map, source/Shared/resources/worlds/Dungeons/The Duat/The Duat.jm;
-- DuatGrounds.xml and DuatObjects.xml, in source/Shared/resources/xml/custom and the client's
-  custom/xmls;
+- DuatGrounds.xml and DuatObjects.xml, in assets/xml/custom;
 - the sheets Duat8x8.png, Duat16x16.png, Duat32x32.png, DuatChars16x16.png and DuatChars32x32.png
-  in the client's custom/images (registered for the Rust client by tools/gen_rs_manifest.py).
+  in the client's custom/images (listed in assets/manifest.json).
 The art is drawn by tools/duat/tiles.py (the floors and the temple under them) and
 tools/duat/figures.py (everyone in it, the trials' things and the shots). Type codes are kept
 stable in tools/duat/types.json.
@@ -54,16 +53,14 @@ from build_black_between import Grid, Chars, sub, texture, write_xml  # noqa: E4
 import build_black_between as bbb  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-XML_DIR = os.path.join(ROOT, "source", "Shared", "resources", "xml")
-CLIENT = os.path.join(ROOT, "client", "src", "kabam", "rotmg", "assets")
+XML_DIR = os.path.join(ROOT, "assets", "xml")
+CLIENT = os.path.join(ROOT, "assets")
 IMAGES = os.path.join(CLIENT, "custom", "images")
 MAP_DIR = os.path.join(ROOT, "source", "Shared", "resources", "worlds", "Dungeons", "The Duat")
 MAP_NAME = "The Duat"
 OUT_XML = {
-    "grounds": [os.path.join(XML_DIR, "custom", "DuatGrounds.xml"),
-                os.path.join(CLIENT, "custom", "xmls", "DuatGrounds.xml")],
-    "objects": [os.path.join(XML_DIR, "custom", "DuatObjects.xml"),
-                os.path.join(CLIENT, "custom", "xmls", "DuatObjects.xml")],
+    "grounds": os.path.join(XML_DIR, "custom", "DuatGrounds.xml"),
+    "objects": os.path.join(XML_DIR, "custom", "DuatObjects.xml"),
 }
 TYPES = os.path.join(ROOT, "tools", "duat", "types.json")
 GROUND_TYPES = (0x8E00, 0x8E40)

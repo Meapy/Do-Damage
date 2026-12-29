@@ -13,7 +13,7 @@ namespace Tests
     public class EmpoweredHealthTests
     {
         private static readonly Lazy<Resources> Res = new Lazy<Resources>(() =>
-            new Resources(Path.Combine(AppContext.BaseDirectory, "resources"), true, false));
+            GameFiles.Resources);
 
         private readonly ITestOutputHelper _out;
 
@@ -102,7 +102,8 @@ namespace Tests
         }
 
         // every boss a Necromantic Relic raises is a quest, in its Elder and Empowered forms: the
-        // arrow and its health at the top of the screen
+        // arrow and its health at the top of the screen. But for the Elder Horrific Creation, a quest
+        // only once raised: the Mad Lab counts as cleared when Dr Terrible falls, the regular one too
         [Fact]
         public void EveryRaisableBossIsAQuest()
         {
@@ -112,7 +113,7 @@ namespace Tests
                 foreach (var id in new[] { b.GetProperty("boss").GetString(), b.GetProperty("empowered").GetString() })
                 {
                     Assert.True(data.IdToObjectType.TryGetValue(id, out var type), $"no {id}");
-                    Assert.True(data.ObjectDescs[type].Quest, $"{id} is no quest");
+                    Assert.True(data.ObjectDescs[type].Quest == (id != "Elder Horrific Creation"), $"{id}: a quest? {data.ObjectDescs[type].Quest}");
                 }
         }
 

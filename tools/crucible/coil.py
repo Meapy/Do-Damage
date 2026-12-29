@@ -137,15 +137,15 @@ def coil_shock(f):
 
 
 def shots():
-    """name -> (frames, seconds a frame, copies drawn fading behind it)"""
+    """name -> (frames, seconds a frame)"""
     return {
-        "Sky Fang": ([sky_fang(f) for f in range(FRAMES)], .07, 3),
-        "Plume Dart": ([plume_dart(f) for f in range(FRAMES)], .06, 2),
-        "Wind Scale": ([wind_scale(f) for f in range(FRAMES)], .06, 0),
-        "Swallowed Star": ([swallowed_star(f) for f in range(FRAMES)], .07, 4),
-        "Acid Gob": ([acid_gob(f) for f in range(FRAMES)], .1, 0),
-        "Blood Pearl": ([blood_pearl(f) for f in range(FRAMES)], .1, 0),
-        "Coil Shock": ([coil_shock(f) for f in range(FRAMES)], .07, 2),
+        "Sky Fang": ([sky_fang(f) for f in range(FRAMES)], .07),
+        "Plume Dart": ([plume_dart(f) for f in range(FRAMES)], .06),
+        "Wind Scale": ([wind_scale(f) for f in range(FRAMES)], .06),
+        "Swallowed Star": ([swallowed_star(f) for f in range(FRAMES)], .07),
+        "Acid Gob": ([acid_gob(f) for f in range(FRAMES)], .1),
+        "Blood Pearl": ([blood_pearl(f) for f in range(FRAMES)], .1),
+        "Coil Shock": ([coil_shock(f) for f in range(FRAMES)], .07),
     }
 
 

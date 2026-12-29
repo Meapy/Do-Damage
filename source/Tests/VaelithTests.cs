@@ -11,7 +11,7 @@ namespace Tests
     public class VaelithTests
     {
         private static readonly Lazy<XmlData> Data = new Lazy<XmlData>(() =>
-            new Resources(Path.Combine(AppContext.BaseDirectory, "resources"), true, false).GameData);
+            GameFiles.Resources.GameData);
 
         // anyone may play the Vaelith now: a sword, wings, leather and a ring, starting with the
         // Fledgling Wings

@@ -141,15 +141,15 @@ def house_ball(f):
 
 
 def shots():
-    """name -> (frames, seconds a frame, copies drawn fading behind it)"""
+    """name -> (frames, seconds a frame)"""
     return {
-        "Razor Card": ([razor_card(f) for f in range(FRAMES)], .06, 2),
-        "High Chip": ([high_chip(f) for f in range(FRAMES)], .08, 0),
-        "Burning Heart": ([burning_heart(f) for f in range(FRAMES)], .08, 2),
-        "Black Spade": ([black_spade(f) for f in range(FRAMES)], .07, 3),
-        "Loaded Die": ([loaded_die(f) for f in range(FRAMES)], .08, 0),
-        "Lucky Coin": ([lucky_coin(f) for f in range(FRAMES)], .07, 0),
-        "House Ball": ([house_ball(f) for f in range(FRAMES)], .06, 4),
+        "Razor Card": ([razor_card(f) for f in range(FRAMES)], .06),
+        "High Chip": ([high_chip(f) for f in range(FRAMES)], .08),
+        "Burning Heart": ([burning_heart(f) for f in range(FRAMES)], .08),
+        "Black Spade": ([black_spade(f) for f in range(FRAMES)], .07),
+        "Loaded Die": ([loaded_die(f) for f in range(FRAMES)], .08),
+        "Lucky Coin": ([lucky_coin(f) for f in range(FRAMES)], .07),
+        "House Ball": ([house_ball(f) for f in range(FRAMES)], .06),
     }
 
 

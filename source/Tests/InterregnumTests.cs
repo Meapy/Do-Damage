@@ -15,7 +15,7 @@ namespace Tests
     // and its objects (Interregnum.xml) agree.
     public class InterregnumTests
     {
-        private static readonly Lazy<Resources> Res = new Lazy<Resources>(() => new Resources(Path.Combine(AppContext.BaseDirectory, "resources"), true, false));
+        private static readonly Lazy<Resources> Res = new Lazy<Resources>(() => GameFiles.Resources);
 
         private static (string Ground, string Object, string Region)[,] Map()
         {

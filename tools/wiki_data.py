@@ -15,7 +15,7 @@ import xml.etree.ElementTree as ET
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, "source")
-XML = os.path.join(SRC, "Shared", "resources", "xml")
+XML = os.path.join(ROOT, "assets", "xml")
 WORLDS = os.path.join(SRC, "Shared", "resources", "worlds")
 LOGIC = os.path.join(SRC, "WorldServer", "logic")
 COMMANDS = os.path.join(SRC, "WorldServer", "core", "commands")
@@ -162,9 +162,9 @@ class Data:
 
     # worlds laid out anew by a world class of their own rather than <RandomLayout>
     # (source/WorldServer/core/worlds/impl/CandylandWorld.cs, CursedLibraryWorld.cs, TombWorld.cs, DocksWorld.cs, TheatreWorld.cs,
-    # NestWorld.cs)
+    # NestWorld.cs, ForestMazeWorld.cs)
     GENERATED_WORLDS = {"Candyland Hunting Grounds", "Cursed Library", "Tomb of the Ancients", "Deadwater Docks",
-                        "Puppet Master's Theatre", "The Nest"}
+                        "Puppet Master's Theatre", "The Nest", "Forest Maze"}
 
     def _load_worlds(self):
         for fn in ("Dungeons.xml", os.path.join("custom", "DoomedRealmsWorlds.xml")):
@@ -217,8 +217,9 @@ class Data:
         hand-written behaviour replaces it (as InitDoomed does)."""
         inits = {}
         # .Init("x", ...), or .Init(O4, ...) with the name in a constant (private const string O4 =
-        # "Oryx the Mad God 4";), which may be in another file of the partial class
-        start = re.compile(r'\.Init(Doomed)?\(\s*(E\(|Elder\()?\s*(?:"([^"]+)"|([A-Za-z_]\w*)\s*,)')
+        # "Oryx the Mad God 4";), which may be in another file of the partial class, or in a class of
+        # its own (.Init(Serpent.Champion, ...), Wyrmcoil.cs)
+        start = re.compile(r'\.Init(Doomed)?\(\s*(E\(|Elder\()?\s*(?:"([^"]+)"|([A-Za-z_][\w.]*)\s*,)')
         doomed_names = {}
         paths = [p for p in glob.glob(os.path.join(LOGIC, "**", "*.cs"), recursive=True)
                  if os.path.basename(p) != "DoomedMonsters.cs"]
@@ -228,6 +229,11 @@ class Data:
             with open(path, encoding="utf-8-sig") as f:
                 texts[path] = f.read()
             consts.update(re.findall(r'\bconst string (\w+)\s*=\s*"([^"]+)"\s*;', texts[path]))
+            cls = None
+            for m in re.finditer(r'\bclass (\w+)|\bconst string ([^;]+);', texts[path]):
+                cls = m.group(1) or cls
+                for k, v in re.findall(r'(\w+)\s*=\s*"([^"]+)"', m.group(2) or ""):
+                    consts["%s.%s" % (cls, k)] = v
         for path in paths:
             text = texts[path]
             # a drop's chance named by a constant of the file (private const double FamilyGear =
@@ -242,8 +248,9 @@ class Data:
             # which its monsters call
             helpers = dict(re.findall(r'static MobDrops\[\]\s+(\w+)\(\)\s*=>\s*new MobDrops\[\]\s*\{(.*?)\};', text, re.S))
             # and a shared builder's local ones (MobDrops[] Common() => [ ... ];, BehaviorDb.Draconis.cs)
-            helpers.update(re.findall(r'\bMobDrops\[\]\s+(\w+)\(\)\s*=>\s*\[(.*?)\];', text, re.S))
-            # and one drop a file's monsters share (static MobDrops IceTombTreasure() => new Threshold(...);)
+            # (IceTombTreasure(bool elder): its chances written for both versions)
+            helpers.update(re.findall(r'\bMobDrops\[\]\s+(\w+)\((?:bool elder)?\)\s*=>\s*\[(.*?)\];', text, re.S))
+            # and one drop a file's monsters share (static MobDrops KeeperLoot() => new Threshold(...);)
             helpers.update(re.findall(r'static MobDrops\s+(\w+)\(\)\s*=>(.*?)\n\s*\);', text, re.S))
             marks = list(start.finditer(text))
             for i, m in enumerate(marks):
@@ -252,12 +259,12 @@ class Data:
                 # (a list may call another: each dragon's own list calls the lair's Common())
                 seen, todo = set(), [block]
                 while todo:
-                    for h in re.findall(r'\b(\w+)\(\)', todo.pop()):
+                    for h in re.findall(r'\b(\w+)\((?:elder|false)?\)', todo.pop()):
                         if h in helpers and h not in seen:
                             seen.add(h)
                             block += helpers[h]
                             todo.append(helpers[h])
-                name = m.group(3) or consts.get(m.group(4))
+                name = m.group(3) or consts.get(".".join(m.group(4).split(".")[-2:]))
                 if not name:
                     continue
                 if m.group(1):
@@ -361,14 +368,6 @@ class Data:
                 return s0 + (s1 - s0) * math.log(elder_hp / h0) / math.log(h1 / h0)
         return curve[-1][1]
 
-    def empowered_health(self, elder_hp):
-        return elder_hp + round(elder_hp * (self.empowered_scale(elder_hp) - 1))
-
-    def empowered_defense_bonus(self, defense):
-        """The defense an Empowered boss adds (Empowered.DefenseBonusFor)."""
-        top = self.resurrection()["empowered"].get("DefenseBonusMax", 10)
-        return max(0, int(math.floor(top * (1 - defense / 100.0) + 0.5)))
-
     # TierLoot(5, ItemType.Weapon ...) or TierLoot(tier: 5, type: ItemType.Weapon ...)
     # ItemLoot("x", 0.01) or ItemLoot(item: "x", probability: 0.01); OnePlayerLoot("x", 0.5, 0.01)
     # by its one player's chance
@@ -380,14 +379,35 @@ class Data:
     ITEM_LOOT_ID = re.compile(r'(?:ItemLoot|OnePlayerLoot)\(\s*(?:item:\s*)?"([^"]+)"')  # with or without a chance
     TIER_LOOT = re.compile(r'TierLoot\(\s*(?:tier:\s*)?(\d+)\s*,\s*(?:type:\s*)?ItemType\.(\w+)')
 
+    @classmethod
+    def tier_loot(cls, block, elder):
+        """[(tier, kind)] of a block's tiered loot; `elder ? <Elder's> : <regular's>` tiers read for one."""
+        block = re.sub(r'(TierLoot\(\s*)elder\s*\?\s*(\d+)\s*:\s*(\d+)', r'\1\2' if elder else r'\1\3', block)
+        return cls.TIER_LOOT.findall(block)
+
     def _loot_templates(self):
         """{name: source of its list} for the shared drop lists in MobDrops.cs (LootTemplates:
-        MountainDrop, the godlands gods'; BasicDrop and StrongerDrop, many dungeon bosses')."""
+        MountainDrop, the godlands gods'; EventDrop, the realm events'; BasicDrop and StrongerDrop,
+        many dungeon bosses')."""
         if not hasattr(self, "_templates"):
             with open(os.path.join(LOGIC, "loot", "MobDrops.cs"), encoding="utf-8-sig") as f:
                 text = f.read()
             self._templates = dict(re.findall(r'public static MobDrops\[\] (\w+)\(\)(.*?)\];', text, re.S))
         return self._templates
+
+    def loot_left(self, monster):
+        """What a boss leaves its loot in, with loot tables of their own: the chest or balloon it turns
+        into or spawns, and its chest spawners (chest_spawners)."""
+        out = []
+        for block in self.inits.get(monster, []):
+            # N("x") in a shared builder is "Elder x" in the Elder version, where there is one
+            for m in re.finditer(r'(?:TransformOnDeath|Spawn|TossObject)\(\s*(N\()?"([^"]*(?:Loot|Chest|Balloon|Treasure|Coffin)[^"]*)"', block):
+                target = m.group(2)
+                if m.group(1) and monster.startswith("Elder ") and "Elder " + target in self.inits:
+                    target = "Elder " + target
+                if self.objects.get(target, {}).get("class") != "Portal":
+                    out.append(target)
+        return out + self.chest_spawners().get(monster, [])
 
     def drops(self, monster, _seen=None):
         """[(kind, id, chance)] a monster drops: kind is 'portal', 'item' or 'tier'. Loot a boss
@@ -401,17 +421,9 @@ class Data:
                 own = [x for x in self.drops(b["boss"]) if x[0] != "portal" and x[1] != res["relic"]]
                 return own + [("item", i, c) for i, c in b["loot"]]
         out = []
-        for block in self.inits.get(monster, []):
-            # N("x") in a shared builder is "Elder x" in the Elder version, where there is one
-            for m in re.finditer(r'(?:TransformOnDeath|Spawn|TossObject)\(\s*(N\()?"([^"]*(?:Loot|Chest|Balloon|Treasure|Coffin)[^"]*)"', block):
-                target = m.group(2)
-                if m.group(1) and monster.startswith("Elder ") and "Elder " + target in self.inits:
-                    target = "Elder " + target
-                if target not in seen and self.objects.get(target, {}).get("class") != "Portal":
-                    out.extend(x for x in self.drops(target, seen) if x[0] != "portal")
-        for spawner in self.chest_spawners().get(monster, []):
-            if spawner not in seen:
-                out.extend(x for x in self.drops(spawner, seen) if x[0] != "portal")
+        for holder in self.loot_left(monster):
+            if holder not in seen:
+                out.extend(x for x in self.drops(holder, seen) if x[0] != "portal")
         for block in self.inits.get(monster, []):
             elder = monster.startswith("Elder ")
             for m in re.finditer(r'DropPortalOnDeath\(\s*(?:target:\s*)?(?:elder\s*\?\s*"([^"]+)"\s*:\s*)?"([^"]+)"\s*(?:,\s*(?:probability:\s*)?([^,)]+))?', block):
@@ -421,7 +433,9 @@ class Data:
                 if chance and re.match(r'\s*elder\s*\?', chance):
                     two = re.findall(r'[0-9.]+', chance)
                     c = float(two[0] if elder else two[1]) if len(two) >= 2 else c
-                out.append(("portal", portal, c))
+                # (0 for the Elder version: only the regular boss leads on)
+                if c != 0:
+                    out.append(("portal", portal, c))
             # TossObject(elder ? "<Elder's>" : "<regular's>", ...) in a shared builder
             for m in re.finditer(r'(?:new Spawn|new TossObject)\(\s*(?:elder\s*\?\s*"([^"]+)"\s*:\s*)?"([^"]+)"', block):
                 oid = m.group(1) if (m.group(1) and elder) else m.group(2)
@@ -438,8 +452,8 @@ class Data:
             # a chance written for both versions of an E("x") block: elder ? <Elder's> : <regular's>
             for m in self.ITEM_LOOT_ELDER.finditer(block):
                 out.append(("item", m.group(1), float(m.group(2) if monster.startswith("Elder ") else m.group(3))))
-            for m in self.TIER_LOOT.finditer(block):
-                out.append(("tier", (m.group(2), int(m.group(1))), None))
+            for tier, kind in self.tier_loot(block, elder):
+                out.append(("tier", (kind, int(tier)), None))
         block = self.doomed.get(monster) or self.elder_loot.get(monster)
         if block:
             if monster in self.doomed:
@@ -642,7 +656,7 @@ class Data:
                     j += 1
                 seasonal.update(self.ITEM_LOOT_ID.findall(b[sm.end():j]))
             dropped.update(self.ITEM_LOOT_ID.findall(b))
-            for tier, kind in self.TIER_LOOT.findall(b):
+            for tier, kind in self.tier_loot(b, True) + self.tier_loot(b, False):
                 dropped.update(pools.get((kind, int(tier)), []))
         dropped -= seasonal
         winter = re.search(r'WinterBossDrops\s*=\s*\{(.*?)\};', _read(os.path.join(LOGIC, "loot", "Loots.cs")), re.S)
@@ -1147,7 +1161,8 @@ def market_rules():
     def const(name):
         m = re.search(r'const int %s\s*=\s*([\d_]+)' % name, src)
         return int(m.group(1).replace("_", "")) if m else 0
-    return {"tax": const("TaxPercent"), "gold_tax": const("GoldTaxPercent"), "limit": const("MaxListings"), "max_price": const("MaxPrice"),
+    return {"tax": const("TaxPercent"), "gold_tax": const("GoldTaxPercent"),
+            "hard_tax": const("HardModeTaxPercent"), "limit": const("MaxListings"), "max_price": const("MaxPrice"),
             "default_days": const("DefaultHours") // 24, "max_days": const("MaxHours") // 24,
             "slot_step": const("SlotPriceStep"), "max_extra": const("MaxExtraSlots"),
             "max_slots": const("MaxListings") + const("MaxExtraSlots"),
@@ -1314,10 +1329,10 @@ def shop_items():
 
 
 def image_sets():
-    """The client's sprite sheets: {name: (path under client/src, tile width, tile height, block
+    """The client's sprite sheets: {name: (path under assets, tile width, tile height, block
     width, block height)}, from the Rust client's asset manifest. Index n is the nth block; a block
     is one tile, or an animated character's frames."""
-    with open(os.path.join(ROOT, "client-rs", "assets", "manifest.json"), encoding="utf-8") as f:
+    with open(os.path.join(ROOT, "assets", "manifest.json"), encoding="utf-8") as f:
         manifest = json.load(f)
     out = {s["name"]: (s["file"], s["w"], s["h"], s["w"], s["h"]) for s in manifest["image_sets"] if s.get("file")}
     # animated characters: each is a block of frames; its first frame is the block's top left tile
@@ -1331,15 +1346,6 @@ def mystery_crate():
     src = _read(os.path.join(SRC, "WorldServer", "core", "objects", "player", "Player.MysteryBoxes.cs"))
     m = re.search(r'MysteryStCrate\s*=\s*\{(.*?)\};', src, re.S)
     return [(i, int(w)) for i, w in re.findall(r'\("([^"]+)",\s*(\d+)\)', m.group(1))] if m else []
-
-
-def mystery_keys():
-    """What each Mystery Key opens: [(key, [portal ids])] (Player.MysteryBoxes.cs MysteryKeys)."""
-    src = _read(os.path.join(SRC, "WorldServer", "core", "objects", "player", "Player.MysteryBoxes.cs"))
-    m = re.search(r'MysteryKeys\s*=\s*new Dictionary<string, string\[\]>\s*\{(.*?)\n        \};', src, re.S)
-    if not m:
-        return []
-    return [(k, re.findall(r'"([^"]+)"', body)) for k, body in re.findall(r'\["([^"]+)"\]\s*=\s*new\[\]\s*\{(.*?)\}', m.group(1), re.S)]
 
 
 def mystery_sets():
@@ -1401,7 +1407,6 @@ def _chance(text):
 
 
 # --- commands --------------------------------------------------------------------------------
-RANKS = ["Regular", "Donator", "Supporter", "Sponsor", "Sandbox", "Moderator", "Admin"]
 
 
 def commands():

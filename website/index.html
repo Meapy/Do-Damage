@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{NAME}} (dodmg): a RotMG private server, free in your browser</title>
-  <meta name="description" content="{{NAME}} (dodmg.com) is a Realm of the Mad God (RotMG) private server: play free in your browser or download the desktop client, with Oryx 3 and 5, Elder dungeons, pets, imprints and a full wiki.">
+  <meta name="description" content="A free Realm of the Mad God (RotMG) private server. Play in your browser, on your phone or on the desktop: {{DUNGEONS}} dungeons, {{CLASSES}} classes, pets and Oryx 5.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="{{NAME}}">
   <meta property="og:title" content="{{NAME}}: a RotMG private server">
-  <meta property="og:description" content="A Realm of the Mad God private server. Play free in your browser, or download the client.">
+  <meta property="og:description" content="A free Realm of the Mad God private server. Play in your browser, on your phone, or download the client.">
   <meta property="og:image" content="{{URL}}screenshots/oryx.webp">
   <meta property="og:image:width" content="1600">
   <meta property="og:image:height" content="900">
@@ -19,10 +19,11 @@
   {"@context": "https://schema.org", "@graph": [
     {"@type": "WebSite", "name": "{{NAME}}", "alternateName": ["dodmg", "DoDmg", "dodmg.com"], "url": "{{URL}}"},
     {"@type": "VideoGame", "name": "{{NAME}}", "alternateName": "dodmg", "url": "{{URL}}",
-     "description": "A free Realm of the Mad God (RotMG) private server, played in the browser or with a desktop client.",
-     "genre": ["Bullet hell", "MMORPG"], "gamePlatform": ["Web browser", "Windows", "Linux", "macOS"],
+     "description": "A free Realm of the Mad God (RotMG) private server, played in the browser, on a phone or with a desktop client.",
+     "genre": ["Bullet hell", "MMORPG"], "gamePlatform": ["Web browser", "Android", "iOS", "Windows", "Linux", "macOS"],
      "playMode": "MultiPlayer", "isAccessibleForFree": true, "image": "{{URL}}screenshots/oryx.webp",
-     "sameAs": ["https://discord.gg/YTYWTFDRCD", "https://github.com/Meapy/Do-Damage"],
+     "sameAs": ["https://discord.gg/YTYWTFDRCD", "https://github.com/Meapy/Do-Damage", "https://www.youtube.com/@playdodmg",
+       "https://www.instagram.com/playdodmg/", "https://www.tiktok.com/@playdodmg"],
      "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}
   ]}
   </script>
@@ -57,12 +58,12 @@
       <div class="hero-copy">
         <p class="live" id="status"><span class="beacon"></span><span id="status-text">Looking for the realm…</span></p>
         <h1>Do <em>Damage</em></h1>
-        <p class="tagline">A Realm of the Mad God private server. Free, and playable right here in your browser.</p>
+        <p class="tagline">A free Realm of the Mad God (RotMG) private server, playable right here in your browser.</p>
         <div class="cta">
           <a class="btn btn-ember" href="play/" id="play">Play in browser</a>
           <a class="btn btn-ghost" href="#get" id="download-main">Download the client</a>
         </div>
-        <p class="fine" id="play-note">No install. Chrome, Edge, Firefox or Safari, with a keyboard and mouse.</p>
+        <p class="fine" id="play-note">No install. Chrome, Edge, Firefox or Safari, on a computer, phone or tablet.</p>
         <!-- Filled by site.js from api/app/status; stays hidden when that can't be read -->
         <p class="stats" id="stats" hidden>
           <span class="stat">Players <b id="stat-players">0</b></span>
@@ -74,11 +75,11 @@
       <p class="hero-say" id="hero-say" aria-hidden="true"></p>
       <!-- The game in numbers, counted from its data by tools/build_site.py -->
       <ul class="facts" aria-label="The game in numbers">
-        <li><b>{{DUNGEONS}}</b> dungeons</li>
-        <li><b>{{CLASSES}}</b> classes</li>
-        <li><b>{{GEAR}}</b> pieces of gear</li>
+        <li><a href="wiki/dungeons.html"><b>{{DUNGEONS}}</b> dungeons</a></li>
+        <li><a href="wiki/classes.html"><b>{{CLASSES}}</b> classes</a></li>
+        <li><a href="wiki/equipment.html"><b>{{GEAR}}</b> pieces of gear</a></li>
         <li><b>6</b> Oryx stages</li>
-        <li><b>11</b> languages</li>
+        <li><b>18</b> languages</li>
       </ul>
     </section>
 
@@ -143,12 +144,12 @@
         <p class="lede">When a realm closes, Oryx runs. Follow him through six stages, each harder than the last,
           to Oryx's Elysium at the end. The best loot is waiting there.</p>
         <ol class="path">
-          <li class="stop" style="--d:1"><div class="stop-card"><span class="depth">I</span>{{BOSS_1}}<div class="stop-text"><h3>Oryx's Castle</h3><p>Opens when a realm closes. Get past the Stone Guardians to reach him.</p></div><span class="danger" role="img" aria-label="Danger 1 of 6"></span></div></li>
-          <li class="stop" style="--d:2"><div class="stop-card"><span class="depth">II</span>{{BOSS_2}}<div class="stop-text"><h3>Oryx's Chamber</h3><p>Oryx 1 and his dance. His fall leaves the way down open.</p></div><span class="danger" role="img" aria-label="Danger 2 of 6"></span></div></li>
-          <li class="stop" style="--d:3"><div class="stop-card"><span class="depth">III</span>{{BOSS_3}}<div class="stop-text"><h3>Wine Cellar</h3><p>Oryx 2. He calls his guards at half health, and leaves the way to his Sanctuary open.</p></div><span class="danger" role="img" aria-label="Danger 3 of 6"></span></div></li>
-          <li class="stop" style="--d:4"><div class="stop-card"><span class="depth">IV</span>{{BOSS_4}}<div class="stop-text"><h3>Oryx's Sanctuary</h3><p>Oryx 3 and his court. Get far away when he shouts "KNEEL!".</p></div><span class="danger" role="img" aria-label="Danger 4 of 6"></span></div></li>
-          <li class="stop" style="--d:5"><div class="stop-card"><span class="depth">V</span>{{BOSS_5}}<div class="stop-text"><h3>Oryx's Inferno</h3><p>Oryx 4. Your first real chance at the Oryx set.</p></div><span class="danger" role="img" aria-label="Danger 5 of 6"></span></div></li>
-          <li class="stop final" style="--d:6"><div class="stop-card"><span class="depth">VI</span>{{BOSS_6}}<div class="stop-text"><h3>Oryx's Elysium</h3><p>Oryx 5, ascended. Fell his twelve Trees of Doom and his guardians to open the Holy Gates. Every kill is announced to the server.</p></div><span class="danger" role="img" aria-label="Danger 6 of 6"></span></div></li>
+          <li class="stop" style="--d:1"><div class="stop-card"><span class="depth">I</span>{{BOSS_1}}<div class="stop-text"><h3><a href="wiki/dungeons/oryx-s-castle.html">Oryx's Castle</a></h3><p>Opens when a realm closes. Get past the Stone Guardians to reach him.</p></div><span class="danger" role="img" aria-label="Danger 1 of 6"></span></div></li>
+          <li class="stop" style="--d:2"><div class="stop-card"><span class="depth">II</span>{{BOSS_2}}<div class="stop-text"><h3><a href="wiki/dungeons/oryx-s-chamber.html">Oryx's Chamber</a></h3><p>Oryx 1 and his dance. His fall leaves the way down open.</p></div><span class="danger" role="img" aria-label="Danger 2 of 6"></span></div></li>
+          <li class="stop" style="--d:3"><div class="stop-card"><span class="depth">III</span>{{BOSS_3}}<div class="stop-text"><h3><a href="wiki/dungeons/wine-cellar.html">Wine Cellar</a></h3><p>Oryx 2. He calls his guards at half health, and leaves the way to his Sanctuary open.</p></div><span class="danger" role="img" aria-label="Danger 3 of 6"></span></div></li>
+          <li class="stop" style="--d:4"><div class="stop-card"><span class="depth">IV</span>{{BOSS_4}}<div class="stop-text"><h3><a href="wiki/dungeons/oryx-s-sanctuary.html">Oryx's Sanctuary</a></h3><p>Oryx 3 and his court. Get far away when he shouts "KNEEL!".</p></div><span class="danger" role="img" aria-label="Danger 4 of 6"></span></div></li>
+          <li class="stop" style="--d:5"><div class="stop-card"><span class="depth">V</span>{{BOSS_5}}<div class="stop-text"><h3><a href="wiki/dungeons/oryx-s-inferno.html">Oryx's Inferno</a></h3><p>Oryx 4. Your first real chance at the Oryx set.</p></div><span class="danger" role="img" aria-label="Danger 5 of 6"></span></div></li>
+          <li class="stop final" style="--d:6"><div class="stop-card"><span class="depth">VI</span>{{BOSS_6}}<div class="stop-text"><h3><a href="wiki/dungeons/oryx-s-elysium.html">Oryx's Elysium</a></h3><p>Oryx 5, ascended. Fell his twelve Trees of Doom and his guardians to open the Holy Gates. Every kill is announced to the server.</p></div><span class="danger" role="img" aria-label="Danger 6 of 6"></span></div></li>
         </ol>
       </div>
     </section>
@@ -159,15 +160,15 @@
       <div class="sec-body">
         <h2>More than the <em>classic</em> game.</h2>
         <div class="feats">
-          <article class="feat"><i class="sprite" data-sprite="portal" data-px="3"></i><h3>Dungeons that work</h3><p>{{DUNGEONS}} dungeons, made playable again: random layouts, Mystery Keys that open a surprise run, and tougher Elder versions whose bosses can drop a Potion of Max.</p></article>
-          <article class="feat"><i class="sprite" data-sprite="skull" data-px="3"></i><h3>More to play</h3><p>Thirteen extra classes, hundreds of items, minigames and Elder dungeons, with item tiers that glow.</p></article>
-          <article class="feat"><i class="sprite" data-sprite="paw" data-px="3"></i><h3>Pets that fight</h3><p>Every pet drops somewhere, from Tiny to Large, and fights beside you. Keep the rest in the pet pen.</p></article>
-          <article class="feat"><i class="sprite" data-sprite="gem" data-px="3"></i><h3>Imprints and the Collection</h3><p>Imprint your best gear at the Enchanter, and fill the Collection with every piece of gear in the game.</p></article>
-          <article class="feat"><i class="sprite" data-sprite="anvil" data-px="3"></i><h3>The Divine Forge</h3><p>Turn two of a tier into the next, forge Enthroned gear, and pick from hundreds of recipes.</p></article>
-          <article class="feat"><i class="sprite" data-sprite="banner" data-px="3"></i><h3>Community goals</h3><p>Three goals a week for the whole server. Everyone who helps claims every tier reached, even offline.</p></article>
-          <article class="feat"><i class="sprite" data-sprite="chest" data-px="3"></i><h3>Trade and stash</h3><p>Trade, sell on the marketplace, and keep your best gear in your vault and potion storage.</p></article>
-          <article class="feat"><i class="sprite" data-sprite="shield" data-px="3"></i><h3>Guilds and parties</h3><p>Run a guild with its own hall, party up with friends, and ping danger and loot for them.</p></article>
-          <article class="feat"><i class="sprite" data-sprite="globe" data-px="3"></i><h3>Your game, your way</h3><p>11 languages, your own crosshair, and every key rebindable, mouse buttons included.</p></article>
+          <article class="feat"><i class="sprite" data-sprite="portal" data-px="3"></i><h3><a href="wiki/dungeons.html">Dungeons that work</a></h3><p>{{DUNGEONS}} dungeons, made playable again: random layouts, Mystery Keys that open a surprise run, and tougher Elder versions whose bosses can drop a Potion of Max.</p></article>
+          <article class="feat"><i class="sprite" data-sprite="skull" data-px="3"></i><h3><a href="wiki/classes.html">More to play</a></h3><p>Thirteen extra classes, hundreds of items, minigames and Elder dungeons, with item tiers that glow. Compare them in the <a href="wiki/dps-calculator.html">DPS calculator</a>, and see your odds in the <a href="wiki/loot-calculator.html">loot calculator</a>.</p></article>
+          <article class="feat"><i class="sprite" data-sprite="paw" data-px="3"></i><h3><a href="wiki/pets.html">Pets that fight</a></h3><p>Every pet drops somewhere, from Tiny to Large, and fights beside you. Keep the rest in the pet pen.</p></article>
+          <article class="feat"><i class="sprite" data-sprite="gem" data-px="3"></i><h3><a href="wiki/crafting.html#the-enchanter">Imprints and the Collection</a></h3><p>Imprint your best gear at the Enchanter, and fill the Collection with every piece of gear in the game.</p></article>
+          <article class="feat"><i class="sprite" data-sprite="anvil" data-px="3"></i><h3><a href="wiki/crafting.html">The Divine Forge</a></h3><p>Turn two of a tier into the next, forge Enthroned gear, and pick from hundreds of recipes.</p></article>
+          <article class="feat"><i class="sprite" data-sprite="banner" data-px="3"></i><h3><a href="wiki/quests.html#community-goals">Community goals</a></h3><p>Three goals a week for the whole server. Everyone who helps claims every tier reached, even offline.</p></article>
+          <article class="feat"><i class="sprite" data-sprite="chest" data-px="3"></i><h3><a href="wiki/marketplace.html">Trade and stash</a></h3><p>Trade, sell on the marketplace, and keep your best gear in your vault and potion storage.</p></article>
+          <article class="feat"><i class="sprite" data-sprite="shield" data-px="3"></i><h3><a href="wiki/guilds.html">Guilds and parties</a></h3><p>Run a guild with its own hall, party up with friends, and ping danger and loot for them.</p></article>
+          <article class="feat"><i class="sprite" data-sprite="globe" data-px="3"></i><h3><a href="wiki/how-to-play.html">Your game, your way</a></h3><p>18 languages, your own crosshair, and every key rebindable, mouse buttons included.</p></article>
           <article class="feat"><i class="sprite" data-sprite="bolt" data-px="3"></i><h3>Updates without kicks</h3><p>New content lands almost every day, and server updates never disconnect you: keep playing, and move to the new version at your next trip to the Nexus.</p></article>
         </div>
         <!-- The Hall of Iron: Hard Mode's legends, live from the game (site.js, api/fame/hard) -->
@@ -249,13 +250,14 @@
       <div class="sec-body">
         <div class="sec-head"><h2><em>Questions.</em></h2><a class="link-arrow" href="wiki/">New here? Read the wiki</a></div>
         <div class="faq">
-          <details><summary>Is it free?</summary><p>Yes. There's nothing to buy, and new characters can take free starter gear with <code>/gear</code>.</p></details>
+          <details><summary>What is {{NAME}}?</summary><p>A private server for Realm of the Mad God (RotMG), the pixel bullet-hell MMO: a fan-made version of the game with its own client, dungeons, classes and bosses. It isn't the official game, so your account there doesn't carry over; you make a new one here.</p></details>
+          <details><summary>Is it free?</summary><p>Yes. Every class is open from the start, and new characters can take free starter gear with <code>/gear</code>. The <a href="gold.html">Gold Store</a> is optional: gold buys extras such as character slots, vault chests and Elder dungeon keys, and keeps the server running.</p></details>
           <details><summary>I'm new. Where do I start?</summary><p>Make a character, type <code>/gear</code> for starter gear, then <code>/realm</code> to go fight. The Support Bot in the Nexus helps along the way, and the <a href="wiki/getting-started.html">Getting started</a> guide explains the rest.</p></details>
-          <details><summary>Can I play on my phone?</summary><p>Not really: the game needs a keyboard and mouse. Any computer with a recent browser works.</p></details>
+          <details><summary>Can I play on my phone?</summary><p>Yes, and on a tablet: open <a href="play/">play.dodmg.com</a> in its browser, hold it sideways and play by touch. Add it to your home screen and it opens like an app. The <a href="wiki/how-to-play.html#on-a-phone-or-tablet">touch controls</a> are in the wiki.</p></details>
           <details><summary>The browser version won't start.</summary><p>It needs WebGL 2. Update your browser and turn on hardware acceleration in its settings, or download the desktop client.</p></details>
           <details><summary>Are browser and desktop accounts the same?</summary><p>Yes. Sign in with the same name and password in either, and your characters, vault and fame are all there.</p></details>
           <details><summary>Is there a Discord?</summary><p>Yes: <a href="https://discord.gg/YTYWTFDRCD">join it here</a>. Every update is posted there as soon as it's out, it shows whether the game is up, and #help is the quickest way to ask anything.</p></details>
-          <details><summary>Does it play in my language?</summary><p>The game speaks 11 languages: English, German, Spanish, French, Italian, Dutch, Polish, Brazilian Portuguese, Russian, Turkish and Ukrainian. It starts in your computer's language; change it in Options, under Language.</p></details>
+          <details><summary>Does it play in my language?</summary><p>The game speaks 18 languages: English, German, Spanish, French, Italian, Dutch, Polish, Brazilian Portuguese, Russian, Turkish, Ukrainian, Japanese, Korean, Chinese (Simplified and Traditional), Thai, Vietnamese and Indonesian. Items, monsters, quests and what the bosses say are translated too. It starts in your computer's language; change it in Options, under Language.</p></details>
           <details><summary>Windows warns about the download.</summary><p>The client isn't signed with a paid certificate, so SmartScreen may say it doesn't recognise it. Choose "More info", then "Run anyway".</p></details>
         </div>
       </div>
@@ -278,7 +280,7 @@
 
   <script src="site.js?v={{BUILD}}"></script>
   <script src="palette.js?v={{BUILD}}" data-index="wiki/search-index.js?v={{INDEX}}"></script>
-  <script src="vendor/three.min.js" defer></script>
+  <script src="vendor/three.min.js?v=r149" defer></script>
   <script src="scene.js?v={{BUILD}}" defer></script>
 </body>
 </html>

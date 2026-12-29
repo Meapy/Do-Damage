@@ -10,14 +10,16 @@ using WorldServer.networking.packets.outgoing;
 namespace WorldServer.core.worlds.impl
 {
     // The Support Bot by the Nexus spawn: it tells new players about /gear (now and then, and to
-    // each player who comes near) and every ten minutes puts out a wave of GIFT_COUNT XP ducks
+    // each player who comes near) and every five minutes puts out a wave of GIFT_COUNT XP ducks
     // on the pond round the spawn's island, a new wave only once every duck of the last one has
-    // been shot down. The bot is Doomed Realms' pet, its pet behaviour cleared so it stands still;
+    // been shot down. A level 1 character arriving doesn't wait for that: the ones shot down are
+    // replaced at once, so there are always GIFT_COUNT for them (NewcomerArrived). The bot is
+    // Doomed Realms' pet, its pet behaviour cleared so it stands still;
     // the ducks (`NG XP Duck`, tools/build_nexus_garden.py) have the testing objects' XP Gift's
     // numbers: 600 HP, no attacks, the usual kill experience. At Christmas the pond is frozen
     // (MapEvents, tools/build_nexus_christmas.py): the ducks waddle on its ice instead, in Santa
     // hats (`NX XP Duck`, the same numbers). Halfway between the
-    // gift checks, every ten minutes too, it opens a portal to a random dungeon south of the
+    // gift checks, every five minutes too, it opens a portal to a random dungeon south of the
     // spawn, which stays until the next one replaces it or its dungeon is cleared. Players inside
     // stay: a dungeon lives while it has players, whatever happens to its portal.
     public sealed class NexusGuide
@@ -90,6 +92,7 @@ namespace WorldServer.core.worlds.impl
         private Entity _bot;
         private readonly List<Entity> _gifts = new List<Entity>();
         private float _giftTimer;
+        private bool _newcomer;     // a level 1 character arrived since the last update
         private float _dungeonTimer = GIFT_INTERVAL / 2;
         private Entity _portal;
         private float _clearedFor;
@@ -136,6 +139,10 @@ namespace WorldServer.core.worlds.impl
                 .ToList();
         }
 
+        /// <summary>A level 1 character came into the Nexus: the next update fills the pond up for
+        /// them (not at once: the world is still going through what's entering it).</summary>
+        public void NewcomerArrived() => _newcomer = true;
+
         public void Update(ref TickTime time)
         {
             if (_bot == null)
@@ -150,6 +157,11 @@ namespace WorldServer.core.worlds.impl
                 _gifts.RemoveAll(g => g.Dead);
                 if (_gifts.Count == 0)
                     SpawnGifts();
+            }
+            if (_newcomer)
+            {
+                _newcomer = false;
+                SpawnGifts();
             }
 
             _dungeonTimer -= dt;
@@ -260,10 +272,15 @@ namespace WorldServer.core.worlds.impl
             return null;
         }
 
-        // GIFT_COUNT ducks, each on its own open tile of the pond (no object on it) round the island,
-        // on the spawn's floor: its water, or at Christmas its ice
+        // fills the pond up to GIFT_COUNT ducks, each on its own open tile (no object or other duck on
+        // it) round the island, on the spawn's floor: its water, or at Christmas its ice
         private void SpawnGifts()
         {
+            _gifts.RemoveAll(g => g.Dead);
+            var missing = GIFT_COUNT - _gifts.Count;
+            if (missing <= 0)
+                return;
+            var taken = _gifts.Select(g => ((int)g.X, (int)g.Y)).ToHashSet();
             var christmas = _world.MapEvent == MapEvents.Christmas;
             var data = _world.GameServer.Resources.GameData;
             var gift = christmas && data.IdToObjectType.ContainsKey(CHRISTMAS_GIFT) ? CHRISTMAS_GIFT : GIFT;
@@ -280,11 +297,11 @@ namespace WorldServer.core.worlds.impl
                     if (((int)_botSpot.X == x && (int)_botSpot.Y == y) || ((int)_portalSpot.X == x && (int)_portalSpot.Y == y))
                         continue;
                     var desc = data.Tiles[map[x, y].TileId];
-                    if (!desc.NoWalk && (desc.Sink || map[x, y].TileId == ice))
+                    if (!taken.Contains((x, y)) && !desc.NoWalk && (desc.Sink || map[x, y].TileId == ice))
                         tiles.Add((x, y));
                 }
             var z = _world.Levels == null ? (float?)null : _pondLevel * _world.LevelHeight;
-            foreach (var (x, y) in tiles.OrderBy(_ => Random.Shared.Next()).Take(GIFT_COUNT))
+            foreach (var (x, y) in tiles.OrderBy(_ => Random.Shared.Next()).Take(missing))
             {
                 var duck = _world.CreateNewEntity(gift, x + 0.5f, y + 0.5f, z);
                 if (duck != null)

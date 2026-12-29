@@ -245,7 +245,7 @@ namespace WorldServer.logic
                     )
                 ),
                 new Threshold(0.01, new ItemLoot("Tome of Frigid Protection", 0.005)),
-                IceTombTreasure())
+                new Threshold(.01, IceTombTreasure(false)))
             .Init("Ice Tomb Support",
                 new State(
                     new State("Idle",
@@ -463,7 +463,7 @@ namespace WorldServer.logic
                         new HpLessTransition(0.10, "Rage")
                     )
                 ),
-                IceTombTreasure())
+                new Threshold(.01, IceTombTreasure(false)))
             .Init("Ice Tomb Attacker",
                 new State(
                     new State("Idle",
@@ -673,7 +673,7 @@ namespace WorldServer.logic
                         new HpLessTransition(0.10, "Rage")
                     )
                 ),
-                IceTombTreasure())
+                new Threshold(.01, IceTombTreasure(false)))
             .Init("shard Artifact 1",
                 new State(
                     new Prioritize(

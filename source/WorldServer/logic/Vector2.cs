@@ -317,8 +317,6 @@ namespace WorldServer.logic
 
         public float Length() => (float)Math.Sqrt(X * X + Y * Y);
 
-        public float LengthSquared() => X * X + Y * Y;
-
         public void Normalize()
         {
             var d = (float)Math.Sqrt(X * X + Y * Y);

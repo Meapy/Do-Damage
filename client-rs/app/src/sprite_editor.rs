@@ -810,7 +810,7 @@ impl SpriteEditor {
                         self.original = None;
                     } else {
                         // found by its id at the next frame (it needs the game data)
-                        self.wanted_item = Some(s.item.clone());
+                        self.wanted_item = Some(s.item);
                     }
                     self.tab = Tab::Draw;
                     self.message = None;
@@ -887,14 +887,8 @@ impl SpriteEditor {
     #[allow(clippy::too_many_arguments)]
     fn chip(&mut self, ui: &mut Ui, hit: Hit, r: [f32; 4], label: &str, on: bool, s: f32, mouse: (f64, f64)) {
         let over = inside(r, mouse);
-        let (bg, fg) = if on { (color::ACCENT, color::ACCENT_TEXT) } else if over { (color::CHIP_HI, color::TEXT) } else { (color::CHIP, color::TEXT_DIM) };
-        theme::fill(ui.renderer, r, r[3] / 2.0, bg, 0.95);
-        if !on {
-            theme::frame(ui.renderer, r, r[3] / 2.0, s.max(1.0), (color::BORDER, 0.9), ((bg, 0.0), (bg, 0.0)));
-        }
         let size = ui.fit_size(label, r[2] - 10.0 * s, (13.0 * s).round().max(9.0), true);
-        let tw = ui.measure(label, size, true);
-        ui.label(label, r[0] + (r[2] - tw) / 2.0, r[1] + (r[3] - size * 1.22) / 2.0, size, true, fg);
+        ui.pill_ringed(r, label, on, over, size, s);
         self.hits.push((hit, r));
     }
 
@@ -931,7 +925,7 @@ impl SpriteEditor {
         let s = crate::screens::scale(w, h);
         self.resolve(ui);
 
-        self.button(ui, Hit::Back, [16.0 * s, 16.0 * s, 110.0 * s, 38.0 * s], "\u{2039} Back", Kind::Secondary, s, mouse);
+        self.button(ui, Hit::Back, [16.0 * s, 16.0 * s, 110.0 * s, 38.0 * s], &format!("\u{2039} {}", tr("Back")), Kind::Secondary, s, mouse);
         let title = tr("Sprite Editor");
         let ts = (26.0 * s).round();
         let tw = ui.measure(title, ts, true);

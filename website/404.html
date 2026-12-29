@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page not found: {{NAME}}</title>
+  <meta name="robots" content="noindex">
+  <!-- Caddy serves this for any address with nothing behind it (deploy/deploy.py), so every link starts from the root -->
+  <meta name="theme-color" content="#0c0915">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/style.css?v={{BUILD}}">
+</head>
+<body class="sub-page">
+  <header class="bar">
+    <a class="logo" href="/"><i class="sprite" data-sprite="crown" data-px="2"></i><span>{{NAME}}</span></a>
+    <nav class="links">
+      <a href="/#descent">The descent</a>
+      <a href="/#realm">The realm</a>
+      <a href="/#get">Get the game</a>
+      <a href="/wiki/">Wiki</a>
+      <a href="/gold.html">Gold</a>
+      <a href="/changelog.html">Changelog</a>
+      <a href="https://discord.gg/YTYWTFDRCD">Discord</a>
+    </nav>
+    <a class="bar-link" href="/wiki/">Wiki</a>
+    <a class="pill-play" href="/play/">Play now</a>
+  </header>
+
+  <main class="block page">
+    <header class="block-head">
+      <p class="eyebrow">Page not found</p>
+      <h1>Nothing here but slimes</h1>
+      <p class="sub">This page moved or never was. Search the wiki with <kbd>Ctrl</kbd>+<kbd>K</kbd>, or start from one of these.</p>
+    </header>
+    <p><a class="btn btn-ember" href="/play/">Play in browser</a> <a class="btn btn-ghost" href="/wiki/">Open the wiki</a></p>
+    <ul>
+      <li><a href="/wiki/dungeons.html">Dungeons</a>, <a href="/wiki/bosses.html">bosses</a> and <a href="/wiki/enemies.html">enemies</a></li>
+      <li><a href="/wiki/classes.html">Classes</a> and <a href="/wiki/equipment.html">equipment</a></li>
+      <li><a href="/wiki/getting-started.html">Getting started</a></li>
+      <li><a href="/changelog.html">What's new</a></li>
+    </ul>
+  </main>
+
+  <footer class="foot">
+    <p><span class="mono">{{NAME}} {{VERSION}}</span> · <a href="/play/">Play</a> · <a href="/">Home</a> · <a href="https://github.com/Meapy/Do-Damage">Source code</a></p>
+    <p class="dim">A fan-made private server, not affiliated with DECA Games or Kabam. Realm of the Mad God is a trademark of its owners.</p>
+  </footer>
+
+  <script src="/site.js?v={{BUILD}}"></script>
+  <script src="/palette.js?v={{BUILD}}" data-index="/wiki/search-index.js?v={{INDEX}}"></script>
+</body>
+</html>

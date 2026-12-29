@@ -152,8 +152,7 @@
       note.textContent = "Your browser doesn't have WebGL 2, which the game needs. Update it, turn on hardware acceleration, or download the client.";
       note.classList.add("warn");
     } else if (touchOnly) {
-      note.textContent = "The game needs a keyboard and mouse: open this page on a computer to play.";
-      note.classList.add("warn");
+      note.textContent = "No install. Plays by touch in your phone's or tablet's browser: hold it sideways.";
     }
   }
 

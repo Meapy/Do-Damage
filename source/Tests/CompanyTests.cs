@@ -14,7 +14,7 @@ namespace Tests
     public class CompanyTests
     {
         private static readonly Lazy<Resources> Res = new(() =>
-            new Resources(Path.Combine(AppContext.BaseDirectory, "resources"), true, false));
+            GameFiles.Resources);
         private static readonly QuestData Quests = QuestData.Load(Path.Combine(AppContext.BaseDirectory, "resources", "data", "quests.json"));
         private static readonly string[] Steps = { "gear", "level10", "level20", "nexus", "vault", "gods", "sprite", "elder", "raise", "lantern" };
 
@@ -171,12 +171,30 @@ namespace Tests
             Assert.Equal(0, Wears(WearBelowLevel, false, false, 100, 100));
             Assert.Equal(0, Wears(1, true, false, 100, 100));
             Assert.Equal(0, Wears(1, false, true, 100, 100));
-            // the raised Limon: a third of him between them all
-            const int Max = 300000;
-            var taken = 0;
-            for (var i = 0; i < 5000; i++)
-                taken += RaisedHit(Max, taken);
-            Assert.Equal(Max / 3, taken);
+        }
+
+        // eight of them beat the raised Limon (45,000 health) in under a minute of the time he can be hurt, and three deal with what he sends after the player
+        [Fact]
+        public void TheCompanyBeatsTheRaisedLimonWithThem()
+        {
+            const int Max = 45000;
+            var hits = Max / (float)RaisedHit(Max);
+            Assert.InRange(hits / Company.Names.Length * RaisedEveryS, 20, 60);
+            Assert.Equal(3, Enumerable.Range(0, Company.Names.Length).Count(Guards));
+            Assert.True(Guarded(540, Max));         // a Wailing Soul
+            Assert.False(Guarded(200000, Max));     // his elements
+            Assert.True(ShoutMs > ShoutEveryS * 1000);
+            Assert.True(Heals(700, true) / HealEveryS(true) > 2 * Heals(700, false) / HealEveryS(false));
+        }
+
+        [Fact]
+        public void NobodyDiesInTheirOwnElderSpriteWorld()
+        {
+            foreach (var place in Enum.GetValues<Place>())
+            {
+                Assert.Equal(place == Place.Elder, Undying(place, false));
+                Assert.False(Undying(place, true));
+            }
         }
 
         [Fact]

@@ -222,39 +222,5 @@ namespace WorldServer.core.objects.inventory
             var gameData = (Parent as Entity).GameServer.Resources.GameData;
             return a.Select(_ => _ == 0xffff || !gameData.Items.ContainsKey(_) ? null : gameData.Items[_]).ToArray();
         }
-
-        public static string NameFromSlotType(int type)
-        {
-            return type switch
-            {
-                InventoryConstants.ALL_SLOT_TYPE => "Any",
-                InventoryConstants.SWORD_SLOT_TYPE => "Sword",
-                InventoryConstants.DAGGER_SLOT_TYPE => "Dagger",
-                InventoryConstants.BOW_SLOT_TYPE => "Bow",
-                InventoryConstants.TOME_SLOT_TYPE => "Tome",
-                InventoryConstants.SHIELD_SLOT_TYPE => "Shield",
-                InventoryConstants.LEATHER_SLOT_TYPE => "Leather Armor",
-                InventoryConstants.PLATE_SLOT_TYPE => "Armor",
-                InventoryConstants.WAND_SLOT_TYPE => "Wand",
-                InventoryConstants.RING_SLOT_TYPE => "Accessory",
-                InventoryConstants.POTION_SLOT_TYPE => "Potion",
-                InventoryConstants.SPELL_SLOT_TYPE => "Spell",
-                InventoryConstants.SEAL_SLOT_TYPE => "Holy Seal",
-                InventoryConstants.CLOAK_SLOT_TYPE => "Cloak",
-                InventoryConstants.ROBE_SLOT_TYPE => "Robe",
-                InventoryConstants.QUIVER_SLOT_TYPE => "Quiver",
-                InventoryConstants.HELM_SLOT_TYPE => "Helm",
-                InventoryConstants.STAFF_SLOT_TYPE => "Staff",
-                InventoryConstants.POISON_SLOT_TYPE => "Poison",
-                InventoryConstants.SKULL_SLOT_TYPE => "Skull",
-                InventoryConstants.TRAP_SLOT_TYPE => "Trap",
-                InventoryConstants.ORB_SLOT_TYPE => "Orb",
-                InventoryConstants.PRISM_SLOT_TYPE => "Prism",
-                InventoryConstants.SCEPTER_SLOT_TYPE => "Scepter",
-                InventoryConstants.KATANA_SLOT_TYPE => "Katana",
-                InventoryConstants.SHURIKEN_SLOT_TYPE => "Shuriken",
-                _ => "Invalid Type!",
-            };
-        }
     }
 }

@@ -23,10 +23,10 @@ namespace WorldServer.logic
                     new ItemLoot("Realmforged Censer of the Bonefields", 0.0005)
                     ),
                 new Threshold(0.005,
-                    LootTemplates.BasicDrop()
+                    LootTemplates.EventDrop()
                     ),
                 new Threshold(0.005,
-                    LootTemplates.BasicPots()
+                    LootTemplates.EventPots()
                     ),
             new Threshold(0.01,
                 new ItemLoot("Skull Shrine Generator", 0.0075),

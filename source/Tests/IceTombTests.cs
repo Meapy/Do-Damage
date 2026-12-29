@@ -18,7 +18,7 @@ namespace Tests
     public class IceTombTests
     {
         private static readonly Lazy<Resources> Res = new Lazy<Resources>(() =>
-            new Resources(Path.Combine(AppContext.BaseDirectory, "resources"), true, false));
+            GameFiles.Resources);
 
         private static readonly string[] Goals = { "Seal of the Warden", "Seal of the Oracle", "Seal of the Reaver", "Sealed Door" };
 
@@ -28,7 +28,7 @@ namespace Tests
 
         private static CourtCell Cell(XmlData data, TerrainTile t)
         {
-            if (t.TileObj is "Ice Tomb Wall" or "Ice Tomb Sconce Wall")
+            if (t.TileObj is "Ice Tomb Wall" or "Ice Tomb Sconce Wall" or "Elder Ice Tomb Wall" or "Elder Ice Tomb Sconce Wall")
                 return CourtCell.Wall;
             if (t.TileId == 0xFF && string.IsNullOrEmpty(t.TileObj))
                 return CourtCell.Void;
@@ -38,7 +38,7 @@ namespace Tests
         // walkable once the bridges stand: a chasm's mist and its heart are where the bridge lies
         private static bool Solid(XmlData data, TerrainTile t)
         {
-            if (t.TileObj is "Chasm Mist" or "Chasm Heart")
+            if (t.TileObj is "Chasm Mist" or "Chasm Heart" or "Elder Chasm Mist" or "Elder Chasm Heart")
                 return false;
             if (t.TileId == 0xFF || (data.Tiles.TryGetValue(t.TileId, out var td) && td.NoWalk))
                 return true;
@@ -48,11 +48,13 @@ namespace Tests
             return !od.Enemy && (od.Class is "Wall" or "ConnectedWall" or "CaveWall" || (od.FullOccupy && od.Static));
         }
 
-        [Fact]
-        public void EveryLayoutKeepsItsSealsAndItsCourt()
+        [Theory]
+        [InlineData("Ice Tomb", "")]
+        [InlineData("Elder Ice Tomb", "Elder ")]
+        public void EveryLayoutKeepsItsSealsAndItsCourt(string tomb, string elder)
         {
             var data = Res.Value.GameData;
-            var world = data.GetWorld("Ice Tomb");
+            var world = data.GetWorld(tomb);
             Assert.NotNull(world.RandomLayout);
             Assert.True(world.RandomLayout.Margin >= 50, "the tomb keeps dark round it for the Court");
             var map = world.MapJM[0];
@@ -68,10 +70,10 @@ namespace Tests
                 var all = Enumerable.Range(0, w).SelectMany(x => Enumerable.Range(0, h).Select(y => (x, y))).ToList();
                 var counts = all.Select(q => tiles[q.x, q.y].TileObj).Where(o => !string.IsNullOrEmpty(o))
                     .GroupBy(o => o).ToDictionary(g => g.Key, g => g.Count());
-                foreach (var goal in Goals)
+                foreach (var goal in Goals.Select(g => elder + g))
                     Assert.True(counts.GetValueOrDefault(goal) == 1, $"seed {seed}: {counts.GetValueOrDefault(goal)} {goal}");
                 // every chasm that came along has its heart
-                Assert.True(counts.GetValueOrDefault("Chasm Mist") == 0 || counts.GetValueOrDefault("Chasm Heart") > 0, $"seed {seed}: a chasm without its heart");
+                Assert.True(counts.GetValueOrDefault(elder + "Chasm Mist") == 0 || counts.GetValueOrDefault(elder + "Chasm Heart") > 0, $"seed {seed}: a chasm without its heart");
 
                 // walk from the spawn
                 var seen = new bool[w, h];
@@ -91,7 +93,7 @@ namespace Tests
                             queue.Enqueue((nx, ny));
                         }
                 }
-                foreach (var goal in Goals)
+                foreach (var goal in Goals.Select(g => elder + g))
                 {
                     var at = all.First(q => tiles[q.x, q.y].TileObj == goal);
                     var near = Enumerable.Range(-2, 5).Any(i => Enumerable.Range(-2, 5).Any(j => seen[at.x + i, at.y + j]));
@@ -100,7 +102,7 @@ namespace Tests
                 }
 
                 // the Frozen Court's way and hall, from the Sealed Door
-                var door = all.First(q => tiles[q.x, q.y].TileObj == "Sealed Door");
+                var door = all.First(q => tiles[q.x, q.y].TileObj == elder + "Sealed Door");
                 var plan = TombCourtPlan.Make(w, h, (x, y) => Cell(data, tiles[x, y]), door.x, door.y, out var why);
                 if (plan == null)
                     Assert.Fail($"seed {seed}: no room for the Frozen Court: {why}\n{Draw(tiles, null)}");
@@ -149,6 +151,8 @@ namespace Tests
             var names = new[]
             {
                 "Kaldrun, the Rime Warden", "Ysolde, the Aurora Oracle", "Hrimgar, the Frost Reaver",
+                "Elder Kaldrun, the Rime Warden", "Elder Ysolde, the Aurora Oracle", "Elder Hrimgar, the Frost Reaver",
+                "Elder Rime Colossus", "Elder Aurora Matron", "Elder Frostfang Alpha",
                 "Rime Colossus", "Aurora Matron", "Frostfang Alpha", "Seal of the Warden", "Seal of the Oracle",
                 "Seal of the Reaver", "Ferrogrim, the Iron Warden", "Nerissa, the Tidecaller", "Pyrrhax, the Forge Tyrant",
                 "Chronarch, the Hour Thief", "Vaelith, the Crucible Sovereign", "Tavrex, the Storm Warden",
@@ -161,6 +165,34 @@ namespace Tests
                 Assert.True(d.Quest, name);
                 Assert.True(d.RollSize > 0 && 3 * d.RollSize <= d.Size * 2 / 3, $"{name}: Size {d.Size}, RollSize {d.RollSize}");
             }
+        }
+
+        // Ysolde's Stolen Dawn: the slices of light are there to stand in all the while, wide enough to
+        // stand in, and the edge that glows is the one the dark takes next, whichever way they turn.
+        [Theory]
+        [InlineData(1)]
+        [InlineData(-1)]
+        public void TheStolenDawnWarnsBeforeTheDark(int way)
+        {
+            const double degPerSec = 12, r = 9;
+            var dawn = new WorldServer.logic.behaviors.StolenDawn("Polar Dark", 3, 50, 18, degPerSec, 2500, "Aurora Warning", 900);
+            for (var ms = 0; ms < 30000; ms += 100)
+            {
+                var turned = 40 + way * degPerSec * ms / 1000.0;
+                var later = 40 + way * degPerSec * (ms + 100) / 1000.0;
+                var lit = 0;
+                for (var deg = 0; deg < 360; deg++)
+                {
+                    var now = dawn.At(r, deg, turned, way);
+                    if (now == WorldServer.logic.behaviors.StolenDawn.Light.Lit)
+                    {
+                        lit++;
+                        Assert.NotEqual(WorldServer.logic.behaviors.StolenDawn.Light.Dark, dawn.At(r, deg, later, way));
+                    }
+                }
+                Assert.InRange(lit, 3 * 30, 3 * 50);
+            }
+            Assert.Equal(WorldServer.logic.behaviors.StolenDawn.Light.Dark, dawn.At(1, 40, 40, way));
         }
 
         private static string Draw(TerrainTile[,] tiles, TombCourtPlan plan)

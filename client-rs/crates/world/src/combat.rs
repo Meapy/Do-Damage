@@ -320,6 +320,18 @@ impl Projectile {
     }
 }
 
+/// Something shots can hit, as it stands this frame (`World::targets`).
+struct Target {
+    id: i32,
+    x: f64,
+    y: f64,
+    z: f64,
+    /// A monster: players' shots hit it.
+    enemy: bool,
+    /// A player or a Mechanic's turret: monsters' shots hit it.
+    ours: bool,
+}
+
 impl World {
     /// The projectile description for a projectile, from its container.
     pub fn projectile_desc<'a>(&self, p: &Projectile, data: &'a GameData) -> Option<&'a ProjectileDesc> {
@@ -580,14 +592,15 @@ impl World {
             }
         }
         let mut projectiles = std::mem::take(&mut self.projectiles);
-        projectiles.retain_mut(|p| self.step_projectile(p, time, data, &mut hits));
+        let targets = if projectiles.is_empty() { Vec::new() } else { self.targets(data) };
+        projectiles.retain_mut(|p| self.step_projectile(p, time, data, &targets, &mut hits));
         self.projectiles = projectiles;
         self.ground_damage(time, data, &mut hits);
         hits
     }
 
     /// `Projectile.update`: false when the projectile is done.
-    fn step_projectile(&mut self, p: &mut Projectile, time: i32, data: &GameData, hits: &mut Vec<Hit>) -> bool {
+    fn step_projectile(&mut self, p: &mut Projectile, time: i32, data: &GameData, targets: &[Target], hits: &mut Vec<Hit>) -> bool {
         let Some(desc) = self.projectile_desc(p, data) else { return false };
         let elapsed = time - p.start_time;
         if elapsed > p.life.unwrap_or(desc.lifetime) {
@@ -627,7 +640,7 @@ impl World {
                 }
             }
         }
-        let Some(target_id) = self.hit_target(p, x, y, desc, data) else { return true };
+        let Some(target_id) = self.hit_target(p, x, y, desc, targets) else { return true };
         let me = self.me;
         let target = &self.objects[&target_id];
         let tdesc = data.objects.get(&target.object_type);
@@ -640,7 +653,7 @@ impl World {
         if send {
             let defense = target.stat_int(STAT_DEFENSE).unwrap_or_else(|| tdesc.map_or(0, |d| d.xml.int("Defense", 0)));
             // a Mechanic's turret's shot weakens over its reach (the server's `Turret.Falloff`)
-            let damage = if data.objects.get(&p.container_type).is_some_and(|d| d.xml.has("TurretHead")) {
+            let damage = if data.objects.get(&p.container_type).is_some_and(|d| d.turret_head.is_some()) {
                 turret_falloff(p.damage, (x - p.start_x).hypot(y - p.start_y), desc.speed as f64 * desc.lifetime as f64 / 10000.0)
             } else {
                 p.damage
@@ -683,41 +696,52 @@ impl World {
         }
     }
 
+    /// What shots can hit this frame, in the order of `objects`: scenery, and what nothing hits
+    /// (invincible, paused, in stasis, ghosts), left out. Nothing moves or changes its conditions
+    /// while the shots are stepped; what dies is told by its `dead`.
+    fn targets(&self, data: &GameData) -> Vec<Target> {
+        self.objects
+            .values()
+            .filter_map(|go| {
+                let gd = data.objects.get(&go.object_type)?;
+                // a monster's shot stops on a Mechanic's turret too: the server works out the hit
+                // (`TurretShots.cs`) and sends it as a Damage message
+                let target = Target { id: go.id, x: go.x, y: go.y, z: go.z, enemy: gd.enemy, ours: gd.player || gd.turret_head.is_some() };
+                if !(target.enemy || target.ours) {
+                    return None;
+                }
+                let c = go.conditions();
+                let untouched = has(c, condition::INVINCIBLE) || has(c, condition::PAUSED) || has(c, condition::STASIS);
+                // shots pass through ghosts, ours too
+                (!untouched && !go.is_ghost() && !(self.ghost && Some(go.id) == self.me)).then_some(target)
+            })
+            .collect()
+    }
+
     /// `Projectile.getHit`: us if we're in reach, otherwise the nearest target in reach.
-    fn hit_target(&self, p: &Projectile, x: f64, y: f64, desc: &ProjectileDesc, data: &GameData) -> Option<i32> {
+    fn hit_target(&self, p: &Projectile, x: f64, y: f64, desc: &ProjectileDesc, targets: &[Target]) -> Option<i32> {
         let mut best: Option<(f64, i32)> = None;
-        for go in self.objects.values() {
-            let (dx, dy) = ((go.x - x).abs(), (go.y - y).abs());
-            if dx > HIT_RADIUS || dy > HIT_RADIUS {
+        for t in targets {
+            let (dx, dy) = ((t.x - x).abs(), (t.y - y).abs());
+            if dx > HIT_RADIUS || dy > HIT_RADIUS || !(if p.damages_players { t.ours } else { t.enemy }) {
                 continue;
             }
-            if desc.multi_hit && p.hit.contains(&go.id) {
+            if desc.multi_hit && p.hit.contains(&t.id) {
                 continue;
             }
             // on another floor
-            if (go.z - p.floor).abs() > LEVEL_REACH {
+            if (t.z - p.floor).abs() > LEVEL_REACH {
                 continue;
             }
-            let c = go.conditions();
-            if go.dead || has(c, condition::INVINCIBLE) || has(c, condition::PAUSED) || has(c, condition::STASIS) {
+            if (p.damages_players && Some(t.id) == self.untouchable) || self.objects.get(&t.id).is_none_or(|o| o.dead) {
                 continue;
             }
-            // shots pass through ghosts, ours too
-            if go.is_ghost() || (self.ghost && Some(go.id) == self.me) || (p.damages_players && Some(go.id) == self.untouchable) {
-                continue;
+            if Some(t.id) == self.me {
+                return Some(t.id);
             }
-            let Some(gd) = data.objects.get(&go.object_type) else { continue };
-            // a monster's shot stops on a Mechanic's turret too: the server works out the hit
-            // (`TurretShots.cs`) and sends it as a Damage message
-            let turret = p.damages_players && gd.xml.has("TurretHead");
-            if (!p.damages_players && gd.enemy) || (p.damages_players && gd.player) || turret {
-                if Some(go.id) == self.me {
-                    return Some(go.id);
-                }
-                let dist = (dx * dx + dy * dy).sqrt();
-                if best.is_none_or(|(d, _)| dist < d) {
-                    best = Some((dist, go.id));
-                }
+            let dist = (dx * dx + dy * dy).sqrt();
+            if best.is_none_or(|(d, _)| dist < d) {
+                best = Some((dist, t.id));
             }
         }
         best.map(|(_, id)| id)

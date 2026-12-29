@@ -139,6 +139,7 @@ namespace WorldServer.core.objects
                 _.AwaitGotoAck(time.TotalElapsedMs);
                 _.Client.SendPackets(tpPkts);
             });
+            OnPutAt(position.X, position.Y);
 
             UpdateTiles();
         }
@@ -153,6 +154,7 @@ namespace WorldServer.core.objects
                 _.AwaitGotoAck(time.TotalElapsedMs);
                 _.Client.SendPacket(goTo);
             });
+            OnPutAt(position.X, position.Y);
             UpdateTiles();
         }
     }

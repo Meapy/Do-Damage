@@ -165,10 +165,10 @@ namespace WorldServer.logic
                    new ItemLoot("Realmforged Kageboshi", 0.00025)
                    ),
                new Threshold(0.01,
-                   LootTemplates.BasicPots()
+                   LootTemplates.EventPartPots()
                    ),
                new Threshold(0.01,
-                   LootTemplates.BasicDrop()
+                   LootTemplates.EventPartDrop()
                    ),
                 new Threshold(0.01,
                     new ItemLoot("Kageboshi", 0.004)
@@ -318,10 +318,10 @@ namespace WorldServer.logic
                     new ItemLoot("Realmforged Kageboshi", 0.00025)
                     ),
                 new Threshold(0.01,
-                    LootTemplates.BasicPots()
+                    LootTemplates.EventPartPots()
                     ),
                 new Threshold(0.01,
-                    LootTemplates.BasicDrop()
+                    LootTemplates.EventPartDrop()
                     ),
                 new Threshold(0.01,
                     new ItemLoot("Kageboshi", 0.004)

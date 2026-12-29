@@ -40,6 +40,11 @@ namespace Shared.isc
         // an admin gave everyone their Crucible climbs back for today (/resetcrucible): each world
         // server reloads them for the players it holds (WorldServer CrucibleAccess.OnReset)
         [Description("Crucible")]
-        Crucible
+        Crucible,
+
+        // staff gave an account Realm Pass tiers or XP (App AdminDashboardController): the server
+        // it plays on puts them on its pass (WorldServer PassGiftNews)
+        [Description("Pass")]
+        Pass
     }
 }

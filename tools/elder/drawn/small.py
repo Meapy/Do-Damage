@@ -1,5 +1,5 @@
 """What makes each of the Elder dungeons' smaller monsters, traps and things an Elder's: the lights, fires and
-strikes put on its own 8x8 or 16x16 picture (lift.py). `WHAT` names each one's steps; one that isn't named
+flashes put on its own 8x8 or 16x16 picture (lift.py). `WHAT` names each one's steps; one that isn't named
 there takes the steps of the one whose picture it wears. The stock game gives many of them a single still
 picture: those are walked, floated, hopped or flapped from it (`bend`)."""
 import math
@@ -79,6 +79,7 @@ class Small(Frame):
     def __init__(self, src, p=0, move=None, n=8, dark=False, salt=0):
         self.move, self.n, self.pose = move, n, p
         self.rows = None
+        self.sight = None       # where it looks from, once its eyes are lit
         super().__init__(src, p, dark=dark, salt=salt)
         self.k = 1 if n == 8 else 1.55
         b = self.body.getbbox() or (OX, OY, OX + 32, CELL)
@@ -120,6 +121,9 @@ class Small(Frame):
 def eyes(f, hexes, ramp, trail=0, light=.4, rows=None):
     """`rows`: only where they lie this far under the top of it, for a colour it has elsewhere too."""
     f.rows = rows
+    q = f.pts(*hexes, tol=6)
+    if q:
+        f.sight = f.at(max(x for x, _ in q), sum(y for _, y in q) / len(q))
     f.eyes(*hexes, ramp=ramp, tol=6, trail=trail, light=light * (.7 if f.n == 8 else 1), r=2 if f.n == 8 else 4)
     f.rows = None
 
@@ -205,116 +209,30 @@ def sheen(f, ramp, s=2, dx=-3, dy=-3):
         f.spark(f.mx + dx * f.k, f.my + dy * f.k, s + (f.p == 1), ramp)
 
 
-def strike(f, kind, ramp, size=1.0, dy=0, two=None):
-    """Its strike, from the edge of its body out into the next cell."""
+def strike(f, where, ramp, size=1.0):
+    """Its strike: a small flash at the "tip" of what it holds or reaches with, at its "mouth" or under its
+    "feet"; or, all round it, a "nova". It looks the same whichever way it aims (`Frame.flash`)."""
     if not f.strike:
         return
-    s = f.k * size
-    x, y = f.r, f.my + 1 + dy
-    room = f.w - 2 - x
-    if kind == "slash":
-        f.arc(x - 11 * s, y, 18 * s, 6 * s, -56, 50, ramp, squash=.85)
-        if two:
-            f.arc(x - 12 * s, y, 14 * s, 2.4 * s, -44, 40, two, squash=.85)
-    elif kind == "claws":
-        for k in (-1, 0, 1):
-            f.arc(x - 9 * s + (k + 1) * 4 * s, y + k, 12 * s, 2.6 * s, -48, 44, ramp, squash=.8)
-    elif kind == "bolt":
-        f.trailed(x + 11 * s, y, 3 * s, ramp, 11 * s, seed=2)
-        f.spark(x + 16 * s, y - 4 * s, 1, ramp)
-        f.px(x + 9 * s, y + 5 * s, ramp[1])
-    elif kind == "skull":
-        f.trailed(x + 12 * s, y, max(3.6, 3.2 * s), ramp, 12 * s, seed=2, skull=True)
-    elif kind == "three":
-        for k in (-1, 0, 1):
-            f.trailed(x + (12 - 3 * abs(k)) * s, y + 6 * k * s, (2.5 - .5 * abs(k)) * s, two if two and k else ramp, 8 * s, seed=k + 3)
-    elif kind == "shards":
-        for k, (i, j, n) in enumerate(((3, 0, 12), (1, -5, 8), (1, 5, 8))):
-            f.dart(x + i * s, y + j * s, int(n * s), ramp, half=max(1, round((2 - (k > 0)) * s)))
-    elif kind == "arrow":
-        n = int(15 * s)
-        for i in range(n):
-            f.px(x + i, y, "#e0c080" if i % 5 else "#a87c40")
-            if i < n * .7:
-                f.px(x + i, y + (1 if i % 3 else -1), f.ramp(ramp)[2 + i % 2], "back")
-        f.dart(x + n - 1, y, int(6 * s), ramp, half=2)
-        for i in (0, 1, 2):
-            f.px(x + i, y - 1, ramp[1])
-            f.px(x + i, y + 1, ramp[2])
-    elif kind == "breath":
-        f.breath(x - 1, y, min(room, 22 * s), 3 * s, 12 * s, ramp, seed=f.salt % 89 + 1, taper=.5)
-    elif kind == "bite":
-        f.arc(x - 3 * s, y + 6 * s, 14 * s, 4 * s, -110, -18, ramp)
-        f.arc(x - 3 * s, y - 6 * s, 14 * s, 4 * s, 18, 110, ramp)
-        for i, n in ((2, 4), (5, 3), (8, 2)):
-            for d in range(int(n * s)):
-                for q in range(max(1, int(1.6 * s - d * .45))):
-                    f.px(x + i * s + q, y - 6 * s + d + i * .35, "#ffffff" if not q else "#d8d0b8")
-                    f.px(x + i * s + q, y + 6 * s - d - i * .35, "#f4ecd4" if not q else "#b8ac8c")
-    elif kind == "gun":
-        f.blast(x + 3 * s, y, 5.5 * s, FIRE, n=8, seed=4)
-        f.ball(x + 15 * s, y, 2.6 * s, ramp)
-        for i, j, r in ((9, -3, 1.5), (7, 4, 1.8), (11, 3, 1)):
-            f.ball(x + i * s, y + j * s, r * s, SMOKE, "back")
-    elif kind == "burst":
-        f.blast(x + 7 * s, y, 8.5 * s, ramp, n=10, seed=3)
-        if two:
-            f.blast(x + 7 * s, y, 5 * s, two, n=8, seed=5)
-    elif kind == "spit":
-        for i, j, r in ((13, 0, 3), (6, -4, 1.8), (7, 4, 2), (2, 0, 1.4), (17, -4, 1)):
-            f.ball(x + i * s, y + j * s, r * s, ramp)
-    elif kind == "web":
-        bosses.web(f, x - 2, y, int(20 * s))
-        f.ball(x + 17 * s, y, 2.4 * s, ramp)
-    elif kind == "lance":
-        n = int(min(room, 21 * s))
-        for i in range(n):
-            r = 2.2 * s * math.sin(min(1, i / (n * .3)) * math.pi / 2) * (1 - max(0, i / n - .45) / .55)
-            for j in range(-int(r + .5), int(r + .5) + 1):
-                f.px(x + i, y + j, ramp[min(4, int(abs(j) / (r + .6) * 3 + i % 4 * .2))])
-        for i in (6, 11, 15):
-            f.px(x + i * s, y - 4 * s, ramp[1])
-            f.px(x + (i - 2) * s, y + 4 * s, ramp[2])
-    elif kind == "spikes":
-        for i, n in ((2, 5), (6, 9), (11, 12), (16, 7)):
-            top = int(n * s)
-            for d in range(top):
-                r = d / top * 2.2 * s
-                for q in range(-int(r), int(r) + 1):
-                    f.px(x + i * s + q, 47 - (top - 1 - d), ramp[1 if q < 0 else 2 if q < r * .6 else 3])
-    elif kind == "zap":
-        for seed, col in ((1, ramp[2]), (0, ramp[0])):
-            yy = y
-            for i in range(int(min(room, 22 * s))):
-                yy += (1.4 if (i // 4) % 2 else -1.4) * (1 if i > 1 else 0)
-                f.px(x + i, yy + seed, col)
-                f.px(x + i, yy - seed, col)
-        f.spark(x + min(room - 4, 22 * s), y, int(3 * s), ramp)
-    elif kind == "star":
-        f.spark(x + 9 * s, y, int(6 * s), ramp)
-        f.spark(x + 3 * s, y - 5 * s, int(2 * s), ramp)
-        f.spark(x + 16 * s, y + 5 * s, int(2 * s), ramp)
-    elif kind == "party":
-        rnd = f.rng(5)
-        f.blast(x + 3 * s, y, 4 * s, GOLD, n=8, seed=2)
-        for k in range(int(26 * s)):
-            a, d = rnd.uniform(-.7, .7), rnd.uniform(4, 20) * s
-            c = CONFETTI[k % 5]
-            f.px(x + d * math.cos(a), y + d * math.sin(a), c)
-            if k % 3 == 0:
-                f.px(x + d * math.cos(a) + 1, y + d * math.sin(a), c)
-    elif kind == "ram":
-        f.blast(x + 3 * s, y, 6 * s, ramp, n=8, seed=6)
-        for j in (-5, -1, 4):
-            for i in range(int(9 * s)):
-                f.px(f.l - 3 - i, y + j * s, ramp[2 + (i > 4 * s)], "back")
-    elif kind == "nova":
+    if where == "nova":
+        s = f.k * size
         for r, c in ((12, 2), (11, 1), (15, 3)):
             for a in range(0, 360, 4):
                 if r != 15 or a % 16 < 8:
                     f.px(f.mx + r * s * math.cos(math.radians(a)), f.my + r * s * .8 * math.sin(math.radians(a)), ramp[c], "back" if a > 180 else "front")
-    else:
-        raise KeyError(kind)
+        return
+    s = (3 if f.n == 8 else 4.5) * size
+    if where == "feet":
+        for side in (-1, 1):
+            f.flash(f.mx + side * (f.r - f.l) * .42, CELL - 2, ramp, s * .8)
+        return
+    x, y = f.tip()
+    if where == "mouth" and f.sight:
+        y = min(f.b - 2, f.sight[1] + 3 * f.k)
+        x = max((a for a, b in f.blobs()[0] if abs(b - y) < 1.5), default=x)
+    elif where not in ("tip", "mouth"):
+        raise KeyError(where)
+    f.flash(x, y, ramp, s)
 
 
 # ---- the table: a step is (its name, what it's given)
@@ -340,8 +258,8 @@ def M(r, n=4, rise=1, on="back"):
     return ("motes", r, n, rise, on)
 
 
-def S(kind, r, size=1.0, dy=0, two=None):
-    return ("strike", kind, r, size, dy, two)
+def S(where, r, size=1.0):
+    return ("strike", where, r, size)
 
 
 def L(*hexes, r=STEEL, s=2):
@@ -366,7 +284,7 @@ def Z(r, s=2, dx=-3, dy=-3):
 
 DEMON = lambda *s: (E("dcff4f", "f9fd36", r=BOLT), F(FIRE, 3, sides=0, gaps=.45), M(FIRE, 3)) + s  # noqa: E731
 LEADER = lambda eye, r, *s: (E(*eye, r=r, trail=2), M(r, 5)) + s  # noqa: E731
-CULTIST = lambda r: (E("eeeeee", r=r, trail=1), M(r, 3), S("bolt", r))  # noqa: E731
+CULTIST = lambda r: (E("eeeeee", r=r, trail=1), M(r, 3), S("tip", r))  # noqa: E731
 SPECTRE = lambda *s: (E("1a4a6b", r=BLOOD, light=.2), F(GHOST, 3, sides=0, gaps=.4), M(GHOST, 3)) + s  # noqa: E731
 SOULFIRE = lambda r: (F(r, 4, sides=1, gaps=.15), P("ffffff", r=r), M(r, 5))  # noqa: E731
 ORB = lambda r: (("ring", r, 7, 8), Z(r, 3), M(r, 4))  # noqa: E731
@@ -374,61 +292,61 @@ OBELISK = (F(LEAF, 2, sides=0, gaps=.5), M(LEAF, 5))
 
 WHAT = {
     # the Abyss
-    "Imp of the Abyss": ("floats", DEMON(S("bolt", FIRE, .8))),
-    "Demon of the Abyss": ("legs", DEMON(S("bolt", FIRE))),
-    "Demon Warrior of the Abyss": ("legs", DEMON(S("slash", FIRE))),
-    "Demon Mage of the Abyss": ("floats", DEMON(G("fdff87", r=BOLT), S("three", FIRE))),
-    "Brute of the Abyss": ("legs", (E("000000", r=FIRE), F(FIRE, 3, sides=0, gaps=.4), M(SMOKE, 3), S("spikes", FIRE))),
-    "Brute Warrior of the Abyss": ("legs", (E("000000", r=FIRE), F(FIRE, 3, sides=0, gaps=.4), L("9d9d9d"), S("slash", STEEL, 1.1, two=FIRE))),
-    "Malphas Protector": (None, (F(FIRE, 5, gaps=.12), E("ffef61", r=WHITE, light=.1), M(FIRE, 5), S("breath", FIRE, .9))),
+    "Imp of the Abyss": ("floats", DEMON(S("tip", FIRE))),
+    "Demon of the Abyss": ("legs", DEMON(S("tip", FIRE))),
+    "Demon Warrior of the Abyss": ("legs", DEMON(S("tip", FIRE))),
+    "Demon Mage of the Abyss": ("floats", DEMON(G("fdff87", r=BOLT), S("tip", FIRE))),
+    "Brute of the Abyss": ("legs", (E("000000", r=FIRE), F(FIRE, 3, sides=0, gaps=.4), M(SMOKE, 3), S("feet", FIRE))),
+    "Brute Warrior of the Abyss": ("legs", (E("000000", r=FIRE), F(FIRE, 3, sides=0, gaps=.4), L("9d9d9d"), S("tip", STEEL))),
+    "Malphas Protector": (None, (F(FIRE, 5, gaps=.12), E("ffef61", r=WHITE, light=.1), M(FIRE, 5), S("mouth", FIRE))),
     "Malphas Missile": ("pulses", (F(FIRE, 5, gaps=.1), C(FIRE, 2.4), M(FIRE, 5), S("nova", FIRE, .7))),
     "Abyss Idol": ("pulses", (F(FIRE, 3, sides=1, gaps=.3), P("f7d933", r=GOLD, rad=5, light=.25), M(GOLD, 5), S("nova", FIRE))),
-    "Malphas Hound": (None, (E("aa0a14", r=FIRE, trail=2), F(FIRE, 4, sides=0, gaps=.35, foot=42), M(FIRE, 4), S("breath", FIRE, .9))),
-    "Red Demon of the Abyss": ("flaps", (E("14121c", r=BOLT, trail=1), F(FIRE, 4, sides=0, gaps=.35), M(FIRE, 5), S("breath", FIRE, .9))),
-    "Magus of the Abyss": (None, (G("d26414", r=FIRE), M(FIRE, 5), S("three", FIRE, .85))),
-    "Sorceress of the Abyss": (None, (G("ffe478", r=GOLD, light=.15), M(FIRE, 5), S("burst", FIRE, .75))),
-    "Native White Demon": (None, (E("000000", r=FROST, trail=2), F(FROST, 4, sides=0, gaps=.35), M(FROST, 5), S("shards", FROST, .9))),
+    "Malphas Hound": (None, (E("aa0a14", r=FIRE, trail=2), F(FIRE, 4, sides=0, gaps=.35, foot=42), M(FIRE, 4), S("mouth", FIRE))),
+    "Red Demon of the Abyss": ("flaps", (E("14121c", r=BOLT, trail=1), F(FIRE, 4, sides=0, gaps=.35), M(FIRE, 5), S("mouth", FIRE))),
+    "Magus of the Abyss": (None, (G("d26414", r=FIRE), M(FIRE, 5), S("tip", FIRE))),
+    "Sorceress of the Abyss": (None, (G("ffe478", r=GOLD, light=.15), M(FIRE, 5), S("tip", FIRE))),
+    "Native White Demon": (None, (E("000000", r=FROST, trail=2), F(FROST, 4, sides=0, gaps=.35), M(FROST, 5), S("tip", FROST))),
     # the Beach
-    "Captain Pinch": (None, (L("ecce82", r=GOLD), S("claws", WATER, .9), M(WATER, 4, rise=-1))),
-    "Coconut Monkey": (None, (E("0d0d12", r=GOLD, light=.2), S("bolt", MUD))),
-    "Conga Dancer": (None, (G("ffa53a", "ffe45a", r=GOLD, light=.15), M(CONFETTI, 5, rise=-1), S("party", GOLD))),
-    "Flaming Tiki": (None, (F(FIRE, 6, sides=0, gaps=.1, foot=34), E("0d0d12", r=FIRE), M(FIRE, 6), S("breath", FIRE, .8))),
+    "Captain Pinch": (None, (L("ecce82", r=GOLD), S("tip", WATER), M(WATER, 4, rise=-1))),
+    "Coconut Monkey": (None, (E("0d0d12", r=GOLD, light=.2), S("tip", MUD))),
+    "Conga Dancer": (None, (G("ffa53a", "ffe45a", r=GOLD, light=.15), M(CONFETTI, 5, rise=-1), S("tip", GOLD))),
+    "Flaming Tiki": (None, (F(FIRE, 6, sides=0, gaps=.1, foot=34), E("0d0d12", r=FIRE), M(FIRE, 6), S("mouth", FIRE))),
     "Giant Beach Ball": (None, (Z(WHITE, 3), S("nova", WATER, .8))),
-    "Party Crab": (None, (E("0d0d12", r=WHITE, light=0), M(CONFETTI, 4), S("claws", FIRE, .9))),
-    "Sunburnt Tourist": (None, (G("f0765a", r=("#ffe0d0", "#ff9a80", "#f0765a", "#d85040", "#a03028"), light=.1), S("party", GOLD, .8))),
-    "Surfing Shark": (None, (E("0d0d12", r=BLOOD, light=.2), M(WATER, 6, rise=1, on="front"), S("bite", WATER))),
-    "The Big Kahuna": (None, (E("e8402c", r=BLOOD, light=.1), M(WATER, 7), S("bite", WATER, .9))),
-    "Tiki Barkeep": (None, (F(FIRE, 3, sides=0, gaps=.4, foot=26), E("0d0d12", r=FIRE), S("burst", FIRE, .8))),
+    "Party Crab": (None, (E("0d0d12", r=WHITE, light=0), M(CONFETTI, 4), S("tip", FIRE))),
+    "Sunburnt Tourist": (None, (G("f0765a", r=("#ffe0d0", "#ff9a80", "#f0765a", "#d85040", "#a03028"), light=.1), S("tip", GOLD))),
+    "Surfing Shark": (None, (E("0d0d12", r=BLOOD, light=.2), M(WATER, 6, rise=1, on="front"), S("mouth", WATER))),
+    "The Big Kahuna": (None, (E("e8402c", r=BLOOD, light=.1), M(WATER, 7), S("mouth", WATER))),
+    "Tiki Barkeep": (None, (F(FIRE, 3, sides=0, gaps=.4, foot=26), E("0d0d12", r=FIRE), S("tip", FIRE))),
     # the Haunted Cemetery
     "Arena Mushroom": (None, (M(BLOOD, 4),)),
-    "Arena Skeleton": (None, (E("000000", r=FROST), L("c5fefc", r=FROST), S("slash", FROST))),
-    "Troll 1": (None, (E("aa2a00", r=FIRE), M(LEAF, 4, rise=-1), S("bite", LEAF, .8))),
-    "Troll 2": (None, (E("541500", r=FIRE), S("bolt", MUD))),
-    "Troll 3": (None, (E("ded309", r=GOLD, trail=2), M(HEXES, 6), S("three", HEXES, .8))),
-    "Blue Zombie": (None, (E("d63333", r=BLOOD), M(VENOM, 3, rise=-1), S("claws", VENOM, .85))),
-    "Classic Ghost": (None, (E("3d3d3d", r=SOUL, light=.15), F(SOUL, 3, gaps=.3), M(SOUL, 4), S("skull", SOUL, .8))),
-    "Mini Werewolf": (None, (E("0ede76", r=VENOM, trail=1), S("claws", STEEL, .8))),
-    "Werewolf": (None, (E("0ede76", r=VENOM, trail=3), F(SMOKE, 3, sides=0, gaps=.45), S("claws", BLOOD))),
-    "Zombie Hulk": (None, (E("e53620", "e52920", r=BLOOD, trail=1), M(VENOM, 5, rise=-1), S("spikes", MUD))),
-    "Arena Ghost 1": (None, (E("1a4a6b", r=WHITE, light=.1), F(GHOST, 3, gaps=.3), M(GHOST, 4), S("bolt", GHOST))),
-    "Arena Ghost 2": (None, (E("b50000", r=BLOOD, trail=1), F(GHOST, 3, gaps=.3), M(GHOST, 4), S("bolt", GHOST))),
+    "Arena Skeleton": (None, (E("000000", r=FROST), L("c5fefc", r=FROST), S("tip", FROST))),
+    "Troll 1": (None, (E("aa2a00", r=FIRE), M(LEAF, 4, rise=-1), S("mouth", LEAF))),
+    "Troll 2": (None, (E("541500", r=FIRE), S("mouth", MUD))),
+    "Troll 3": (None, (E("ded309", r=GOLD, trail=2), M(HEXES, 6), S("tip", HEXES))),
+    "Blue Zombie": (None, (E("d63333", r=BLOOD), M(VENOM, 3, rise=-1), S("tip", VENOM))),
+    "Classic Ghost": (None, (E("3d3d3d", r=SOUL, light=.15), F(SOUL, 3, gaps=.3), M(SOUL, 4), S("tip", SOUL))),
+    "Mini Werewolf": (None, (E("0ede76", r=VENOM, trail=1), S("tip", STEEL))),
+    "Werewolf": (None, (E("0ede76", r=VENOM, trail=3), F(SMOKE, 3, sides=0, gaps=.45), S("tip", BLOOD))),
+    "Zombie Hulk": (None, (E("e53620", "e52920", r=BLOOD, trail=1), M(VENOM, 5, rise=-1), S("feet", MUD))),
+    "Arena Ghost 1": (None, (E("1a4a6b", r=WHITE, light=.1), F(GHOST, 3, gaps=.3), M(GHOST, 4), S("tip", GHOST))),
+    "Arena Ghost 2": (None, (E("b50000", r=BLOOD, trail=1), F(GHOST, 3, gaps=.3), M(GHOST, 4), S("tip", GHOST))),
     "Arena Possessed Girl": (None, (E("000000", r=BLOOD), F(BLOOD, 3, gaps=.3), M(BLOOD, 5), S("nova", BLOOD, .9))),
-    "Arena Statue Left": (None, (E("ff3c36", r=FIRE, trail=2), F(GOLD, 2, sides=0, gaps=.5), M(GOLD, 4), S("lance", GOLD, .8))),
-    "Arena Statue Right": (None, (E("ff3739", r=BLOOD, trail=2), F(FIRE, 2, sides=0, gaps=.5), M(FIRE, 4), S("lance", FIRE, .8))),
+    "Arena Statue Left": (None, (E("ff3c36", r=FIRE, trail=2), F(GOLD, 2, sides=0, gaps=.5), M(GOLD, 4), S("tip", GOLD))),
+    "Arena Statue Right": (None, (E("ff3739", r=BLOOD, trail=2), F(FIRE, 2, sides=0, gaps=.5), M(FIRE, 4), S("tip", FIRE))),
     "Arena Blue Flame": (None, (F(FROST, 5, gaps=.12), P("128be2", r=FROST), M(FROST, 5), S("nova", FROST, .7))),
-    "Arena Risen Archer": (None, (E("f2d42e", r=FIRE), M(SOUL, 3), S("arrow", SOUL))),
-    "Arena Risen Brawler": (None, (E("f2d42e", r=FIRE), M(SOUL, 3), S("claws", SOUL, .8))),
-    "Arena Risen Mage": (None, (E("f2d12e", r=FIRE), G("340078", r=VOID), M(VOID, 4), S("skull", VOID, .85))),
-    "Arena Risen Warrior": (None, (E("f2d12e", r=FIRE), M(SOUL, 3), L("777676"), S("slash", SOUL))),
+    "Arena Risen Archer": (None, (E("f2d42e", r=FIRE), M(SOUL, 3), S("tip", SOUL))),
+    "Arena Risen Brawler": (None, (E("f2d42e", r=FIRE), M(SOUL, 3), S("tip", SOUL))),
+    "Arena Risen Mage": (None, (E("f2d12e", r=FIRE), G("340078", r=VOID), M(VOID, 4), S("tip", VOID))),
+    "Arena Risen Warrior": (None, (E("f2d12e", r=FIRE), M(SOUL, 3), L("777676"), S("tip", SOUL))),
     # the Cultist Hideout
-    "Argus": (None, LEADER(("b2642c",), HEXES, G("f6e5ff", "dfd8ff", r=HEXES), S("bolt", HEXES))),
-    "Basaran": (None, LEADER(("b2642c",), FROST, G("d8f2ff", r=FROST, light=.2), S("shards", FROST, .9))),
-    "Dirge": (None, LEADER(("1e2326",), WHITE, G("cde6f2", r=SNOW), S("bolt", SNOW))),
-    "Gaius": (None, LEADER(("2b160c",), FIRE, G("ffee32", r=BOLT), S("slash", BOLT, .9, two=FIRE))),
-    "Balaam": (None, (G("00f2ff", r=FROST), E("e30c21", r=BLOOD), M(VENOM, 5), S("three", VENOM, .8))),
+    "Argus": (None, LEADER(("b2642c",), HEXES, G("f6e5ff", "dfd8ff", r=HEXES), S("tip", HEXES))),
+    "Basaran": (None, LEADER(("b2642c",), FROST, G("d8f2ff", r=FROST, light=.2), S("tip", FROST))),
+    "Dirge": (None, LEADER(("1e2326",), WHITE, G("cde6f2", r=SNOW), S("tip", SNOW))),
+    "Gaius": (None, LEADER(("2b160c",), FIRE, G("ffee32", r=BOLT), S("tip", BOLT))),
+    "Balaam": (None, (G("00f2ff", r=FROST), E("e30c21", r=BLOOD), M(VENOM, 5), S("tip", VENOM))),
     "Balaam 1": (None, (E("00c809", r=VENOM, trail=2), M(VENOM, 6), S("nova", VENOM))),
-    "Balaam 2": (None, (G("00f2ff", r=FROST), G("cc5800", r=FIRE), M(GOLD, 5), S("spikes", MUD))),
-    "Balaam 3": (None, (E("e30c21", r=BLOOD, trail=2), F(BLOOD, 3, sides=0, gaps=.4), M(BLOOD, 5), S("ram", BLOOD))),
+    "Balaam 2": (None, (G("00f2ff", r=FROST), G("cc5800", r=FIRE), M(GOLD, 5), S("feet", MUD))),
+    "Balaam 3": (None, (E("e30c21", r=BLOOD, trail=2), F(BLOOD, 3, sides=0, gaps=.4), M(BLOOD, 5), S("tip", BLOOD))),
     "Black Cultist": (None, CULTIST(SMOKE)),
     "Blue Cultist": (None, CULTIST(FROST)),
     "Green Cultist": (None, CULTIST(LEAF)),
@@ -436,27 +354,27 @@ WHAT = {
     "Red Cultist": (None, CULTIST(BLOOD)),
     "White Cultist": (None, CULTIST(WHITE)),
     "Yellow Cultist": (None, CULTIST(GOLD)),
-    "Fire Demon": (None, (E("ff9f19", r=FIRE), F(FIRE, 4, gaps=.2), M(FIRE, 4), S("breath", FIRE, .8))),
-    "Ice Demon": (None, (E("60f2f2", r=FROST), F(FROST, 4, gaps=.2), M(FROST, 4), S("shards", FROST, .9))),
-    "Lightning Demon": (None, (E("ffd819", r=BOLT), F(BOLT, 4, gaps=.3), M(BOLT, 4), S("zap", BOLT, .9))),
-    "Molek": (None, (E("fff962", r=FIRE, trail=2), F(FIRE, 5, sides=0, gaps=.3, foot=40), M(FIRE, 7), S("breath", FIRE))),
+    "Fire Demon": (None, (E("ff9f19", r=FIRE), F(FIRE, 4, gaps=.2), M(FIRE, 4), S("mouth", FIRE))),
+    "Ice Demon": (None, (E("60f2f2", r=FROST), F(FROST, 4, gaps=.2), M(FROST, 4), S("tip", FROST))),
+    "Lightning Demon": (None, (E("ffd819", r=BOLT), F(BOLT, 4, gaps=.3), M(BOLT, 4), S("tip", BOLT))),
+    "Molek": (None, (E("fff962", r=FIRE, trail=2), F(FIRE, 5, sides=0, gaps=.3, foot=40), M(FIRE, 7), S("mouth", FIRE))),
     "Molek Flame": ("pulses", (F(FIRE, 4, gaps=.15), M(FIRE, 6), S("nova", FIRE, .8))),
     # the Lair of Draconis
     "NM Green Dragon Shield": (None, (Z(VENOM, 2), M(VENOM, 3))),
     "NM Altar of Draconis": ("pulses", (R(FROST, 8, 10), C(FROST, 2, dy=0), M(FROST, 6))),
-    "NM Black Dragon Minion": ("legs", (E("9e2a60", r=VOID, trail=1), F(HEXES, 3, sides=0, gaps=.4), M(HEXES, 3), S("breath", HEXES, .8))),
-    "NM Blue Dragon Minion": ("legs", (E("051e3f", r=FROST), M(FROST, 4), S("breath", FROST, .8))),
-    "NM Green Dragon Minion": (None, (E("000000", r=VENOM), M(VENOM, 4), S("breath", VENOM, .8))),
-    "NM Red Dragon Minion": ("flaps", (E("de8f80", r=FIRE), M(FIRE, 4), S("breath", FIRE, .8))),
+    "NM Black Dragon Minion": ("legs", (E("9e2a60", r=VOID, trail=1), F(HEXES, 3, sides=0, gaps=.4), M(HEXES, 3), S("mouth", HEXES))),
+    "NM Blue Dragon Minion": ("legs", (E("051e3f", r=FROST), M(FROST, 4), S("mouth", FROST))),
+    "NM Green Dragon Minion": (None, (E("000000", r=VENOM), M(VENOM, 4), S("mouth", VENOM))),
+    "NM Red Dragon Minion": ("flaps", (E("de8f80", r=FIRE), M(FIRE, 4), S("mouth", FIRE))),
     "NM Black Dragon Soul": ("pulses", SOULFIRE(HEXES)),
     "NM Blue Dragon Soul": ("pulses", SOULFIRE(FROST)),
     "NM Green Dragon Soul": ("pulses", SOULFIRE(VENOM)),
     "NM Red Dragon Soul": ("pulses", SOULFIRE(FIRE)),
     "LOD Abundant Shield": ("floats", (Z(LEAF, 2), M(LEAF, 5, rise=-1))),
-    "LOD Azure Soul Shard": (None, (E("051e3f", r=FROST), F(FROST, 3, gaps=.3), M(FROST, 4), S("shards", FROST, .8))),
-    "LOD Crimson Soul Shard": (None, (E("f98d1b", r=FIRE), F(FIRE, 3, gaps=.3), M(FIRE, 4), S("breath", FIRE, .8))),
-    "LOD Obsidian Soul Shard": (None, (E("fbd0ff", r=VOID, light=.2), F(HEXES, 3, gaps=.3), M(HEXES, 4), S("bolt", HEXES))),
-    "LOD Veridian Soul Shard": (None, (E("73ff2f", r=VENOM), F(VENOM, 2, gaps=.4), M(VENOM, 4), S("spit", VENOM))),
+    "LOD Azure Soul Shard": (None, (E("051e3f", r=FROST), F(FROST, 3, gaps=.3), M(FROST, 4), S("tip", FROST))),
+    "LOD Crimson Soul Shard": (None, (E("f98d1b", r=FIRE), F(FIRE, 3, gaps=.3), M(FIRE, 4), S("mouth", FIRE))),
+    "LOD Obsidian Soul Shard": (None, (E("fbd0ff", r=VOID, light=.2), F(HEXES, 3, gaps=.3), M(HEXES, 4), S("tip", HEXES))),
+    "LOD Veridian Soul Shard": (None, (E("73ff2f", r=VENOM), F(VENOM, 2, gaps=.4), M(VENOM, 4), S("mouth", VENOM))),
     "LOD Black Dragon Orb": ("pulses", ORB(HEXES)),
     "LOD Blue Dragon Orb": ("pulses", ORB(FROST)),
     "LOD Green Dragon Orb": ("pulses", ORB(VENOM)),
@@ -469,150 +387,159 @@ WHAT = {
     "lod Green Soul Flame": ("pulses", (F(LEAF, 3, gaps=.25), M(LEAF, 5))),
     "lod Red Soul Flame": ("pulses", (F(FIRE, 3, gaps=.25), M(FIRE, 5))),
     # the Lost Halls
-    "Agonized Titan": (None, (E("ab9740", r=FIRE, trail=1), G("243691", r=FROST), M(GOLD, 4), S("spikes", STONE))),
-    "Champion of Oryx": (None, (E("334047", r=BLOOD, trail=2), F(BLOOD, 3, sides=0, gaps=.45), S("lance", BLOOD, .9))),
+    "Agonized Titan": (None, (E("ab9740", r=FIRE, trail=1), G("243691", r=FROST), M(GOLD, 4), S("feet", STONE))),
+    "Champion of Oryx": (None, (E("334047", r=BLOOD, trail=2), F(BLOOD, 3, sides=0, gaps=.45), S("tip", BLOOD))),
     "Colossus Pillar": (None, (("gem",),)),
     "Colossus Rock 1": (None, ()),
     "Colossus Rock 10": (None, (("gem",), M(STONE, 3, rise=-1))),
-    "Commander of the Crusade": (None, (E("a22123", r=BLOOD, trail=1), F(BLOOD, 2, sides=0, gaps=.5), S("slash", IRON, 1.05, two=BLOOD))),
-    "Crusade Explorer": (None, (E("a22123", r=FIRE), G("ffbf00", "ff3f00", r=FIRE, light=.5, rad=4), M(FIRE, 4), S("breath", FIRE, .8))),
-    "Crusade Shipwright": (None, (E("a22123", r=BLOOD), S("slash", STEEL))),
-    "Crusade Soldier": (None, (E("a22123", r=BLOOD), S("lance", STEEL, .8))),
-    "Evil Spirit 1": (None, (F(PINK, 5, gaps=.15), P("f7e26b", r=PINK), M(PINK, 5), S("skull", PINK, .85))),
-    "Golem of Anger": (None, (E("561118", r=FIRE), F(FIRE, 4, sides=0, gaps=.3), M(FIRE, 5), S("breath", FIRE, .85))),
-    "Golem of Fear": (None, (E("bf1633", r=BLOOD, trail=2), F(HEXES, 3, sides=1, gaps=.35), M(HEXES, 4), S("claws", VOID, .9))),
-    "Golem of Sorrow": (None, (G("99a5bf", r=SNOW), F(FROST, 2, sides=0, gaps=.45), M(WATER, 6, rise=-1), S("shards", SNOW, .9))),
+    "Commander of the Crusade": (None, (E("a22123", r=BLOOD, trail=1), F(BLOOD, 2, sides=0, gaps=.5), S("tip", IRON))),
+    "Crusade Explorer": (None, (E("a22123", r=FIRE), G("ffbf00", "ff3f00", r=FIRE, light=.5, rad=4), M(FIRE, 4), S("mouth", FIRE))),
+    "Crusade Shipwright": (None, (E("a22123", r=BLOOD), S("tip", STEEL))),
+    "Crusade Soldier": (None, (E("a22123", r=BLOOD), S("tip", STEEL))),
+    "Evil Spirit 1": (None, (F(PINK, 5, gaps=.15), P("f7e26b", r=PINK), M(PINK, 5), S("tip", PINK))),
+    "Golem of Anger": (None, (E("561118", r=FIRE), F(FIRE, 4, sides=0, gaps=.3), M(FIRE, 5), S("mouth", FIRE))),
+    "Golem of Fear": (None, (E("bf1633", r=BLOOD, trail=2), F(HEXES, 3, sides=1, gaps=.35), M(HEXES, 4), S("tip", VOID))),
+    "Golem of Sorrow": (None, (G("99a5bf", r=SNOW), F(FROST, 2, sides=0, gaps=.45), M(WATER, 6, rise=-1), S("tip", SNOW))),
     "Grenade Trap": (None, (G("ff3f4f", "e52d3d", r=BLOOD, light=.6, rad=4),)),
-    "Grotto Bat": (None, (E("a22123", r=BLOOD, trail=1), S("bite", BLOOD, .8))),
-    "Grotto Blob": (None, (Z(VENOM, 2, dx=-3, dy=-4), M(VENOM, 4), S("spit", VENOM, .9))),
-    "Grotto Rat": (None, (E("000000", r=BLOOD), S("bite", STEEL, .8))),
-    "Grotto Slime": (None, (M(VENOM, 4), S("spit", VENOM))),
+    "Grotto Bat": (None, (E("a22123", r=BLOOD, trail=1), S("mouth", BLOOD))),
+    "Grotto Blob": (None, (Z(VENOM, 2, dx=-3, dy=-4), M(VENOM, 4), S("mouth", VENOM))),
+    "Grotto Rat": (None, (E("000000", r=BLOOD), S("mouth", STEEL))),
+    "Grotto Slime": (None, (M(VENOM, 4), S("mouth", VENOM))),
     "Marble Core 1": (None, (C(GOLD, 2.4), R(GOLD, 9, 10), M(GOLD, 4), S("nova", GOLD, .8))),
-    "Marble Defender": (None, (V("3f4754", 3, 3, BOLT, 1), M(GOLD, 4), S("slash", GOLD, .95))),
-    "Oryx Admiral": (None, (E("ffffff", r=FIRE), S("slash", STEEL, 1.05, two=FIRE))),
-    "Oryx Armorbearer": (None, (V("a22123", 1, 2, BLOOD, 1), F(BLOOD, 2, sides=0, gaps=.5), S("slash", STEEL, 1.05, two=BLOOD))),
-    "Oryx Swordsman": (None, (E("a22123", r=BLOOD, trail=1), F(BLOOD, 2, sides=0, gaps=.5), S("lance", STEEL, .9))),
+    "Marble Defender": (None, (V("3f4754", 3, 3, BOLT, 1), M(GOLD, 4), S("tip", GOLD))),
+    "Oryx Admiral": (None, (E("ffffff", r=FIRE), S("tip", STEEL))),
+    "Oryx Armorbearer": (None, (V("a22123", 1, 2, BLOOD, 1), F(BLOOD, 2, sides=0, gaps=.5), S("tip", STEEL))),
+    "Oryx Swordsman": (None, (E("a22123", r=BLOOD, trail=1), F(BLOOD, 2, sides=0, gaps=.5), S("tip", STEEL))),
     "Pot 1": (None, (Z(WHITE, 1, dx=-2, dy=-2),)),
-    "Spectral Sentry E": (None, (F(SOUL, 3, gaps=.35), M(SOUL, 6), S("slash", SOUL, .9))),
-    "Tormented Golem": (None, (V("141008", 2, 2, FIRE, 1), M(FIRE, 5), S("spikes", MUD))),
+    "Spectral Sentry E": (None, (F(SOUL, 3, gaps=.35), M(SOUL, 6), S("tip", SOUL))),
+    "Tormented Golem": (None, (V("141008", 2, 2, FIRE, 1), M(FIRE, 5), S("feet", MUD))),
     # the Ice Cave
-    "Big Yeti": (None, (E("d5ed20", r=VENOM, trail=2), M(SNOW, 6, rise=-1), S("claws", FROST))),
-    "CC": (None, (F(HEXES, 3, sides=0, gaps=.35), M(HEXES, 6), S("burst", HEXES, .8))),
-    "Mini Yeti": (None, (E("d5ed20", r=VENOM), M(SNOW, 4, rise=-1), S("bolt", SNOW))),
-    "Snow Bat": (None, (M(FROST, 4, rise=-1), S("shards", FROST, .7))),
-    "Snow Bat Mama": (None, (M(FROST, 6, rise=-1), S("shards", FROST, .9))),
-    "ic CreepyTime": (None, (G("adc200", "bdff00", r=VENOM), E("812530", r=BLOOD, light=.3), M(SNOW, 5, rise=-1), S("spit", VENOM, .8))),
+    "Big Yeti": (None, (E("d5ed20", r=VENOM, trail=2), M(SNOW, 6, rise=-1), S("tip", FROST))),
+    "CC": (None, (F(HEXES, 3, sides=0, gaps=.35), M(HEXES, 6), S("tip", HEXES))),
+    "Mini Yeti": (None, (E("d5ed20", r=VENOM), M(SNOW, 4, rise=-1), S("tip", SNOW))),
+    "Snow Bat": (None, (M(FROST, 4, rise=-1), S("tip", FROST))),
+    "Snow Bat Mama": (None, (M(FROST, 6, rise=-1), S("tip", FROST))),
+    "ic CreepyTime": (None, (G("adc200", "bdff00", r=VENOM), E("812530", r=BLOOD, light=.3), M(SNOW, 5, rise=-1), S("mouth", VENOM))),
     "ic Whirlwind": (None, (R(FROST, 9, 9), M(SNOW, 7), S("nova", FROST, .7))),
     # the Forbidden Jungle
     "Boss Totem": (None, (V("5b5181", 2, 3, FIRE), M(LEAF, 5), S("nova", LEAF))),
-    "Totem Spirit": (None, (E("ee0000", r=BLOOD, trail=2), F(SOUL, 3, gaps=.3), M(SOUL, 4), S("skull", SOUL, .85))),
-    "Great Temple Snake": (None, (E("000000", r=VENOM), S("bite", VENOM, .85))),
+    "Totem Spirit": (None, (E("ee0000", r=BLOOD, trail=2), F(SOUL, 3, gaps=.3), M(SOUL, 4), S("tip", SOUL))),
+    "Great Temple Snake": (None, (E("000000", r=VENOM), S("mouth", VENOM))),
     "Great Snake Egg": ("pulses", (Z(FIRE, 2), M(FIRE, 3))),
-    "Great Coil Snake": (None, (E("dda22e", r=VENOM), M(FIRE, 4), S("bite", VENOM, .85))),
-    "Basilisk": (None, (G("fd7745", "fd1e0d", r=FIRE), M(VENOM, 5), S("breath", VENOM, .85))),
-    "Basilisk Baby": (None, (E("ffef61", r=GOLD), M(VENOM, 3), S("spit", VENOM, .85))),
+    "Great Coil Snake": (None, (E("dda22e", r=VENOM), M(FIRE, 4), S("mouth", VENOM))),
+    "Basilisk": (None, (G("fd7745", "fd1e0d", r=FIRE), M(VENOM, 5), S("mouth", VENOM))),
+    "Basilisk Baby": (None, (E("ffef61", r=GOLD), M(VENOM, 3), S("mouth", VENOM))),
     "Jungle Fire": ("pulses", (F(FIRE, 3, gaps=.2), M(FIRE, 6))),
     "Jungle Plant Solid": (None, (M(LEAF, 3),)),
-    "Jungle Totem": (None, (E("fc001a", r=BLOOD, trail=1), G("bbbbbb", r=WHITE, light=0), M(FIRE, 5), S("three", FIRE, .8))),
-    "Mask Hunter": (None, (E("ff2020", r=BLOOD, trail=1), L("e6e6e6"), S("arrow", VENOM))),
-    "Mask Shaman": (None, (G("e69100", "e02b17", "f25241", r=FIRE, light=.4), M(FIRE, 5), S("three", FIRE, .9))),
-    "Mask Warrior": (None, (E("10afc4", r=FROST, trail=1), S("slash", GOLD, two=FIRE))),
+    "Jungle Totem": (None, (E("fc001a", r=BLOOD, trail=1), G("bbbbbb", r=WHITE, light=0), M(FIRE, 5), S("tip", FIRE))),
+    "Mask Hunter": (None, (E("ff2020", r=BLOOD, trail=1), L("e6e6e6"), S("tip", VENOM))),
+    "Mask Shaman": (None, (G("e69100", "e02b17", "f25241", r=FIRE, light=.4), M(FIRE, 5), S("tip", FIRE))),
+    "Mask Warrior": (None, (E("10afc4", r=FROST, trail=1), S("tip", GOLD))),
     # Davy Jones's Locker
-    "GhostShip Rat": (None, (E("8e292d", r=BLOOD), S("bite", GHOST, .8))),
-    "Lil' Ghost Pirate": (None, (E("52668c", r=GHOST), F(GHOST, 3, gaps=.35), M(GHOST, 3), S("slash", GHOST))),
-    "Violent Spirit": (None, (E("980002", r=BLOOD, trail=2), F(GHOST, 3, gaps=.3), M(GHOST, 4), S("skull", GHOST, .85))),
-    "Zombie Pirate Jr": (None, (E("ff2521", r=BLOOD), M(WATER, 3, rise=-1), S("slash", STEEL))),
-    "Zombie Pirate Sr": (None, (E("ff3232", "ff3131", r=BLOOD, trail=1), M(WATER, 4, rise=-1), S("slash", STEEL, .95, two=VENOM))),
-    "School of Ghostfish": (None, (E("753e3e", r=BLOOD), M(GHOST, 6), S("bite", GHOST, .75))),
-    "Ghost of Roger": (None, (V("000000", 4, 5, FROST), F(GHOST, 4, gaps=.25), M(GHOST, 6), S("skull", GHOST, .9))),
-    "Lost Soul": ("floats", (F(HEXES, 5, gaps=.15), P("a97fff", r=HEXES), M(HEXES, 5), S("bolt", HEXES, .8))),
+    "GhostShip Rat": (None, (E("8e292d", r=BLOOD), S("mouth", GHOST))),
+    "Lil' Ghost Pirate": (None, (E("52668c", r=GHOST), F(GHOST, 3, gaps=.35), M(GHOST, 3), S("tip", GHOST))),
+    "Violent Spirit": (None, (E("980002", r=BLOOD, trail=2), F(GHOST, 3, gaps=.3), M(GHOST, 4), S("tip", GHOST))),
+    "Zombie Pirate Jr": (None, (E("ff2521", r=BLOOD), M(WATER, 3, rise=-1), S("tip", STEEL))),
+    "Zombie Pirate Sr": (None, (E("ff3232", "ff3131", r=BLOOD, trail=1), M(WATER, 4, rise=-1), S("tip", STEEL))),
+    "School of Ghostfish": (None, (E("753e3e", r=BLOOD), M(GHOST, 6), S("mouth", GHOST))),
+    "Ghost of Roger": (None, (V("000000", 4, 5, FROST), F(GHOST, 4, gaps=.25), M(GHOST, 6), S("tip", GHOST))),
+    "Lost Soul": ("floats", (F(HEXES, 5, gaps=.15), P("a97fff", r=HEXES), M(HEXES, 5), S("tip", HEXES))),
     "Ghost Lanturn Off": ("pulses", (M(SMOKE, 3),)),
     "Ghost Lanturn On": ("pulses", (G("ffcf22", r=GOLD, light=.4), F(GOLD, 3, gaps=.4), M(FIRE, 5), S("nova", GOLD, .8))),
-    "Ghost Pirate Sr": (None, (E("ff2020", r=BLOOD, trail=2), F(GHOST, 3, sides=1, gaps=.35), M(GHOST, 5), S("slash", GHOST))),
+    "Ghost Pirate Sr": (None, (E("ff2020", r=BLOOD, trail=2), F(GHOST, 3, sides=1, gaps=.35), M(GHOST, 5), S("tip", GHOST))),
     "GhostShip Barrel": (None, (Z(GHOST, 1, dx=-2, dy=-2), M(GHOST, 3))),
     "Sunken Treasure": (None, (G("fffece", r=GOLD, light=.3), Z(GOLD, 3, dx=4, dy=-4), M(GOLD, 6))),
+    # the Mad Lab
+    "Mini Bot": (None, (Z(PINK, 2, dx=-2, dy=-5), M(PINK, 3), S("tip", PINK))),
+    "Rampage Cyborg": (None, (E("c900a0", "eb00a0", r=PINK, trail=1), M(BOLT, 3), S("tip", BOLT))),
+    "Escaped Experiment": (None, (E("ffd461", "ccb34f", r=GOLD, trail=1, light=.25), M(VENOM, 4, rise=-1), S("mouth", VENOM))),
+    "Enforcer Bot 3000": (None, (G("9bde0a", r=VENOM, light=.25), M(BOLT, 4), S("tip", VENOM))),
+    "Crusher Abomination": (None, (E("8dc428", "48771f", r=VENOM, trail=1), M(VENOM, 4, rise=-1), S("tip", VENOM))),
+    "Green Potion": ("pulses", (G("5ed63f", "87f273", r=VENOM, light=.2), M(VENOM, 4), S("nova", VENOM, .7))),
+    "Monster Cage": (None, (G("ddff00", "bef221", r=VENOM, light=.2),)),
+    "Dr Terrible Bubble": ("pulses", (Z(WHITE, 2, dx=-4, dy=-5), R(VENOM, 9, 8), M(VENOM, 3))),
     # the Manor of the Immortals
-    "Vampire Bat": (None, (E("980002", r=BLOOD, trail=1), S("bite", BLOOD, .8))),
+    "Vampire Bat": (None, (E("980002", r=BLOOD, trail=1), S("mouth", BLOOD))),
     "Coffin Creature": ("pulses", (F(BLOOD, 3, gaps=.35), M(BLOOD, 5), S("nova", BLOOD, .9))),
     "Coffin": ("pulses", (F(BLOOD, 2, gaps=.45), M(BLOOD, 4))),
     "Coffin Deux": ("pulses", (F(BLOOD, 2, gaps=.45), M(BLOOD, 4))),
-    "Nosferatu": (None, (V("000000", 2, 2, BLOOD, 1, light=.18), F(BLOOD, 3, sides=0, gaps=.45), M(BLOOD, 5), S("claws", BLOOD))),
-    "Armor Guard": (None, (V("161616", 2, 2, BLOOD, 1), F(HEXES, 3, sides=0, gaps=.4), M(HEXES, 5), S("slash", HEXES, .95))),
+    "Nosferatu": (None, (V("000000", 2, 2, BLOOD, 1, light=.18), F(BLOOD, 3, sides=0, gaps=.45), M(BLOOD, 5), S("tip", BLOOD))),
+    "Armor Guard": (None, (V("161616", 2, 2, BLOOD, 1), F(HEXES, 3, sides=0, gaps=.4), M(HEXES, 5), S("tip", HEXES))),
     "RockBomb": ("pulses", (C(HEXES, 2), F(HEXES, 3, gaps=.3), M(HEXES, 4), S("nova", HEXES, .8))),
-    "Hellhound": (None, (E("b50000", r=FIRE, trail=3), F(FIRE, 4, sides=0, gaps=.35, foot=42), M(FIRE, 6), S("breath", FIRE, .85))),
-    "Lesser Bald Vampire": (None, (E("de1d1d", r=BLOOD), M(BLOOD, 3), S("claws", BLOOD, .9))),
-    "Lil Feratu": (None, (V("000000", 1, 2), M(BLOOD, 3), S("claws", BLOOD, .9))),
-    "Helmet Head": ("floats", (E("161616", r=BLOOD), F(HEXES, 3, gaps=.35), M(HEXES, 4), S("skull", HEXES, .8))),
+    "Hellhound": (None, (E("b50000", r=FIRE, trail=3), F(FIRE, 4, sides=0, gaps=.35, foot=42), M(FIRE, 6), S("mouth", FIRE))),
+    "Lesser Bald Vampire": (None, (E("de1d1d", r=BLOOD), M(BLOOD, 3), S("tip", BLOOD))),
+    "Lil Feratu": (None, (V("000000", 1, 2), M(BLOOD, 3), S("tip", BLOOD))),
+    "Helmet Head": ("floats", (E("161616", r=BLOOD), F(HEXES, 3, gaps=.35), M(HEXES, 4), S("tip", HEXES))),
     # the Pirate Cave
-    "Pirate Lieutenant": ("legs", (L("bfbfbd"), S("slash", STEEL, two=AZURE),)),
-    "Pirate Commander": ("legs", (L("bfbfbf"), S("gun", IRON),)),
-    "Pirate Captain": ("legs", (L("bfbfbf", "bfbfbd"), G("a29446", r=GOLD, light=.2), S("gun", IRON),)),
-    "Pirate Admiral": ("legs", (L("bfbfbf"), G("ffffff", r=GOLD, light=.1), S("slash", STEEL, 1.1, two=GOLD),)),
-    "Cave Pirate Brawler": ("legs", (S("ram", GOLD, .8),)),
-    "Cave Pirate Sailor": ("legs", (L("bfbfbf"), S("slash", STEEL),)),
-    "Cave Pirate Veteran": ("legs", (L("bfbfbf"), S("slash", STEEL, 1.1, two=BLOOD),)),
-    "Cave Pirate Moll": ("legs", (M(PINK, 2), S("burst", PINK, .75),)),
-    "Cave Pirate Parrot": ("flaps", (S("claws", AZURE, .75),)),
-    "Cave Pirate Macaw": ("flaps", (S("claws", FIRE, .75),)),
-    "Cave Pirate Monkey": ("legs", (S("bolt", GOLD, .8),)),
-    "Cave Pirate Hunchback": ("legs", (L("9a9a9a"), S("lance", STEEL, .7),)),
-    "Cave Pirate Cabin Boy": ("legs", (L("9a9a9a"), S("lance", STEEL, .7),)),
+    "Pirate Lieutenant": ("legs", (L("bfbfbd"), S("tip", STEEL),)),
+    "Pirate Commander": ("legs", (L("bfbfbf"), S("tip", FIRE),)),
+    "Pirate Captain": ("legs", (L("bfbfbf", "bfbfbd"), G("a29446", r=GOLD, light=.2), S("tip", FIRE),)),
+    "Pirate Admiral": ("legs", (L("bfbfbf"), G("ffffff", r=GOLD, light=.1), S("tip", STEEL),)),
+    "Cave Pirate Brawler": ("legs", (S("tip", GOLD),)),
+    "Cave Pirate Sailor": ("legs", (L("bfbfbf"), S("tip", STEEL),)),
+    "Cave Pirate Veteran": ("legs", (L("bfbfbf"), S("tip", STEEL),)),
+    "Cave Pirate Moll": ("legs", (M(PINK, 2), S("tip", PINK),)),
+    "Cave Pirate Parrot": ("flaps", (S("tip", AZURE),)),
+    "Cave Pirate Macaw": ("flaps", (S("tip", FIRE),)),
+    "Cave Pirate Monkey": ("legs", (S("tip", GOLD),)),
+    "Cave Pirate Hunchback": ("legs", (L("9a9a9a"), S("tip", STEEL),)),
+    "Cave Pirate Cabin Boy": ("legs", (L("9a9a9a"), S("tip", STEEL),)),
     # the Shatters
     "Abandoned Switch 1": (None, (G("6d8b17", "6e8a14", r=VENOM, light=.2), M(LEAF, 4))),
-    "Archmage of Flame": (None, (F(FIRE, 4, sides=0, gaps=.25), E("1c1c1c", r=FIRE), M(FIRE, 5), S("three", FIRE))),
-    "Blizzard": (None, (F(FROST, 4, sides=0, gaps=.3), M(SNOW, 8), S("breath", FROST))),
-    "Blobomb": (None, (G("ad0098", r=PINK, light=.2), M(VOID, 5), S("spit", VOID))),
-    "Blue Crystal": (None, (Z(FROST, 2, dx=-1, dy=-1), F(FROST, 3, gaps=.4), M(FROST, 4), S("star", FROST, .8))),
-    "Green Crystal": (None, (Z(LEAF, 2, dx=-1, dy=-1), F(LEAF, 3, gaps=.4), M(LEAF, 4), S("star", LEAF, .8))),
-    "Red Crystal": (None, (Z(BLOOD, 2, dx=-1, dy=-1), F(BLOOD, 3, gaps=.4), M(BLOOD, 4), S("star", BLOOD, .8))),
-    "Yellow Crystal": (None, (Z(BOLT, 2, dx=-1, dy=-1), F(BOLT, 3, gaps=.4), M(BOLT, 4), S("star", BOLT, .8))),
+    "Archmage of Flame": (None, (F(FIRE, 4, sides=0, gaps=.25), E("1c1c1c", r=FIRE), M(FIRE, 5), S("tip", FIRE))),
+    "Blizzard": (None, (F(FROST, 4, sides=0, gaps=.3), M(SNOW, 8), S("mouth", FROST))),
+    "Blobomb": (None, (G("ad0098", r=PINK, light=.2), M(VOID, 5), S("mouth", VOID))),
+    "Blue Crystal": (None, (Z(FROST, 2, dx=-1, dy=-1), F(FROST, 3, gaps=.4), M(FROST, 4), S("tip", FROST))),
+    "Green Crystal": (None, (Z(LEAF, 2, dx=-1, dy=-1), F(LEAF, 3, gaps=.4), M(LEAF, 4), S("tip", LEAF))),
+    "Red Crystal": (None, (Z(BLOOD, 2, dx=-1, dy=-1), F(BLOOD, 3, gaps=.4), M(BLOOD, 4), S("tip", BLOOD))),
+    "Yellow Crystal": (None, (Z(BOLT, 2, dx=-1, dy=-1), F(BOLT, 3, gaps=.4), M(BOLT, 4), S("tip", BOLT))),
     "Bridge Obelisk A": (None, OBELISK),
     "Bridge Obelisk C": ("floats", (Z(GOLD, 3, dx=0, dy=-6), F(GOLD, 2, gaps=.45), M(FROST, 5))),
-    "Fire Adept": (None, (E("1c1c1c", r=FIRE), M(FIRE, 4), S("bolt", FIRE))),
-    "Fire Mage": (None, (F(FIRE, 2, sides=0, gaps=.45), M(FIRE, 4), S("breath", FIRE, .75))),
-    "Ice Adept": (None, (E("1c1c1c", r=FROST), M(FROST, 4), S("bolt", FROST))),
-    "Ice Mage": (None, (F(FROST, 2, sides=0, gaps=.45), M(FROST, 4), S("shards", FROST, .8))),
-    "Glassier Archmage": (None, (F(FROST, 4, sides=0, gaps=.25), E("1c1c1c", "565f7f", r=FROST), M(SNOW, 5), S("shards", FROST))),
+    "Fire Adept": (None, (E("1c1c1c", r=FIRE), M(FIRE, 4), S("tip", FIRE))),
+    "Fire Mage": (None, (F(FIRE, 2, sides=0, gaps=.45), M(FIRE, 4), S("mouth", FIRE))),
+    "Ice Adept": (None, (E("1c1c1c", r=FROST), M(FROST, 4), S("tip", FROST))),
+    "Ice Mage": (None, (F(FROST, 2, sides=0, gaps=.45), M(FROST, 4), S("tip", FROST))),
+    "Glassier Archmage": (None, (F(FROST, 4, sides=0, gaps=.25), E("1c1c1c", "565f7f", r=FROST), M(SNOW, 5), S("tip", FROST))),
     "Fire Portal": ("pulses", (R(FIRE, 10, 14), F(FIRE, 5, gaps=.15), M(FIRE, 8))),
     "Ice Portal": ("pulses", (R(FROST, 10, 14), F(FROST, 5, gaps=.15), M(FROST, 8))),
     "Firebomb": ("pulses", (("apex", FIRE), Z(WHITE, 1, dx=-1, dy=1), S("nova", FIRE, .8))),
     "Ice Shield": (None, (Z(FROST, 2), M(FROST, 4), R(FROST, 9, 8))),
-    "Inferno": (None, (F(FIRE, 4, sides=0, gaps=.3), M(FIRE, 8), S("breath", FIRE))),
-    "Lava Souls": (None, (E("ff9328", r=BOLT, trail=1), F(FIRE, 4, gaps=.2), M(FIRE, 5), S("spit", FIRE))),
+    "Inferno": (None, (F(FIRE, 4, sides=0, gaps=.3), M(FIRE, 8), S("mouth", FIRE))),
+    "Lava Souls": (None, (E("ff9328", r=BOLT, trail=1), F(FIRE, 4, gaps=.2), M(FIRE, 5), S("mouth", FIRE))),
     "MagiGenerators": ("pulses", (P("ffffff", "f7f4ff", r=HEXES, rad=5), R(HEXES, 8, 10), M(HEXES, 6))),
-    "Royal Guardian J": (None, (V("000000", 2, 2, BLOOD, 2), F(BLOOD, 2, sides=0, gaps=.45), M(BLOOD, 4), S("slash", BLOOD, 1, two=STEEL))),
-    "Stone Knight": (None, (E("111111", r=VENOM), M(LEAF, 3), S("slash", STONE, two=LEAF))),
-    "Stone Mage": (None, (E("1c1c1c", r=VENOM), M(LEAF, 4), S("bolt", LEAF))),
-    "Stone Paladin": (None, (V("000000", 2, 2, VENOM), M(LEAF, 3), S("slash", STONE, 1.05, two=LEAF))),
+    "Royal Guardian J": (None, (V("000000", 2, 2, BLOOD, 2), F(BLOOD, 2, sides=0, gaps=.45), M(BLOOD, 4), S("tip", BLOOD))),
+    "Stone Knight": (None, (E("111111", r=VENOM), M(LEAF, 3), S("tip", STONE))),
+    "Stone Mage": (None, (E("1c1c1c", r=VENOM), M(LEAF, 4), S("tip", LEAF))),
+    "Stone Paladin": (None, (V("000000", 2, 2, VENOM), M(LEAF, 3), S("tip", STONE))),
     # the Snake Pit
-    "Fire Python": ("slithers", (E("f7e26b", r=FIRE), M(FIRE, 4), S("breath", FIRE, .7))),
-    "Brown Python": ("slithers", (E("f7e26b", r=GOLD), S("bite", GOLD, .75))),
-    "Yellow Python": ("slithers", (E("be2633", r=BLOOD), S("bite", GOLD, .75))),
-    "Greater Pit Snake": ("slithers", (E("000000", "ee0000", "e62a2a", r=BLOOD), M(VENOM, 4), S("spit", VENOM))),
-    "Greater Pit Viper": ("slithers", (E("000000", "ee0000", "e62a2a", r=BLOOD), M(HEXES, 4), S("spit", HEXES))),
-    "Pit Snake": ("slithers", (E("000000", r=BLOOD), S("spit", VENOM, .8))),
-    "Pit Viper": ("slithers", (E("000000", r=BLOOD), S("spit", HEXES, .8))),
-    "Stheno Pet": (None, (E("980002", r=BLOOD, trail=2), M(VENOM, 5), S("bite", VENOM, .9))),
-    "Stheno Swarm": (None, (E("e62a2a", r=BLOOD), M(VENOM, 3), S("bite", VENOM, .75))),
-    "Snakepit Guard": (None, (E("e7b609", r=GOLD, trail=2), M(BLOOD, 4), S("bite", BLOOD, .9))),
+    "Fire Python": ("slithers", (E("f7e26b", r=FIRE), M(FIRE, 4), S("mouth", FIRE))),
+    "Brown Python": ("slithers", (E("f7e26b", r=GOLD), S("mouth", GOLD))),
+    "Yellow Python": ("slithers", (E("be2633", r=BLOOD), S("mouth", GOLD))),
+    "Greater Pit Snake": ("slithers", (E("000000", "ee0000", "e62a2a", r=BLOOD), M(VENOM, 4), S("mouth", VENOM))),
+    "Greater Pit Viper": ("slithers", (E("000000", "ee0000", "e62a2a", r=BLOOD), M(HEXES, 4), S("mouth", HEXES))),
+    "Pit Snake": ("slithers", (E("000000", r=BLOOD), S("mouth", VENOM))),
+    "Pit Viper": ("slithers", (E("000000", r=BLOOD), S("mouth", HEXES))),
+    "Stheno Pet": (None, (E("980002", r=BLOOD, trail=2), M(VENOM, 5), S("mouth", VENOM))),
+    "Stheno Swarm": (None, (E("e62a2a", r=BLOOD), M(VENOM, 3), S("mouth", VENOM))),
+    "Snakepit Guard": (None, (E("e7b609", r=GOLD, trail=2), M(BLOOD, 4), S("mouth", BLOOD))),
     "Snakepit Button": (None, ()),
     # the Spider Den
-    "Red Spider": ("crawls", (E("beb151", r=VENOM), S("web", BLOOD, .75))),
-    "Red Spotted Den Spider": ("crawls", (E("beb151", r=VENOM), G("706ecb", r=AZURE, light=.1), S("web", BLOOD, .75))),
-    "Brown Den Spider": ("crawls", (E("000000", r=FIRE), S("web", MUD, .75))),
-    "Black Den Spider": ("crawls", (E("be2633", r=BLOOD, trail=1), S("web", BLOOD, .75))),
-    "Black Spotted Den Spider": ("crawls", (E("be2633", r=BLOOD, trail=1), G("eeee73", r=GOLD, light=.1), S("web", GOLD, .75))),
-    "Green Den Spider Hatchling": ("crawls", (E("ffffff", r=VENOM), S("web", VENOM, .7))),
-    "Spider Egg Sac": ("pulses", (P("26ad26", r=VENOM, rad=4), Z(VENOM, 1, dx=-2, dy=-3), M(VENOM, 4), S("burst", VENOM, .7))),
+    "Red Spider": ("crawls", (E("beb151", r=VENOM), S("mouth", BLOOD))),
+    "Red Spotted Den Spider": ("crawls", (E("beb151", r=VENOM), G("706ecb", r=AZURE, light=.1), S("mouth", BLOOD))),
+    "Brown Den Spider": ("crawls", (E("000000", r=FIRE), S("mouth", MUD))),
+    "Black Den Spider": ("crawls", (E("be2633", r=BLOOD, trail=1), S("mouth", BLOOD))),
+    "Black Spotted Den Spider": ("crawls", (E("be2633", r=BLOOD, trail=1), G("eeee73", r=GOLD, light=.1), S("mouth", GOLD))),
+    "Green Den Spider Hatchling": ("crawls", (E("ffffff", r=VENOM), S("mouth", VENOM))),
+    "Spider Egg Sac": ("pulses", (P("26ad26", r=VENOM, rad=4), Z(VENOM, 1, dx=-2, dy=-3), M(VENOM, 4), S("tip", VENOM))),
     "Arachna Web Spoke 1": (None, (Z(WHITE, 1, dx=0, dy=0),)),
     # the Sprite World
-    "Native Fire Sprite": (None, (E("000000", r=WHITE, light=.1), F(FIRE, 5, sides=0, gaps=.15, foot=42), M(FIRE, 5), S("bolt", FIRE))),
-    "Native Ice Sprite": (None, (E("ffffff", r=WHITE, light=.1), F(FROST, 4, sides=0, gaps=.25, foot=42), M(FROST, 5), S("shards", FROST, .8))),
-    "Native Magic Sprite": (None, (E("ffffff", r=WHITE, light=.1), F(AQUA, 4, sides=0, gaps=.25, foot=42), M(AQUA, 5), S("star", AQUA))),
-    "Native Nature Sprite": ("floats", (E("ffffff", r=WHITE, light=.1), F(LEAF, 4, sides=0, gaps=.25, foot=42), M(LEAF, 5), S("bolt", LEAF))),
-    "Native Darkness Sprite": ("floats", (E("ffffff", r=VOID, light=.2), F(SMOKE, 5, sides=0, gaps=.15, foot=42), M(SMOKE, 5), S("bolt", HEXES))),
-    "Native Sprite God": (None, (E("fdfdfd", r=WHITE, trail=2, light=.1), F(VOID, 4, sides=0, gaps=.25), M(VOID, 6), S("three", VOID, .85))),
-    "Limon Element 1": (None, (R(STAR, 8, 8), C(STAR, 1.6), M(STAR, 5), S("star", STAR))),
+    "Native Fire Sprite": (None, (E("000000", r=WHITE, light=.1), F(FIRE, 5, sides=0, gaps=.15, foot=42), M(FIRE, 5), S("tip", FIRE))),
+    "Native Ice Sprite": (None, (E("ffffff", r=WHITE, light=.1), F(FROST, 4, sides=0, gaps=.25, foot=42), M(FROST, 5), S("tip", FROST))),
+    "Native Magic Sprite": (None, (E("ffffff", r=WHITE, light=.1), F(AQUA, 4, sides=0, gaps=.25, foot=42), M(AQUA, 5), S("tip", AQUA))),
+    "Native Nature Sprite": ("floats", (E("ffffff", r=WHITE, light=.1), F(LEAF, 4, sides=0, gaps=.25, foot=42), M(LEAF, 5), S("tip", LEAF))),
+    "Native Darkness Sprite": ("floats", (E("ffffff", r=VOID, light=.2), F(SMOKE, 5, sides=0, gaps=.15, foot=42), M(SMOKE, 5), S("tip", HEXES))),
+    "Native Sprite God": (None, (E("fdfdfd", r=WHITE, trail=2, light=.1), F(VOID, 4, sides=0, gaps=.25), M(VOID, 6), S("tip", VOID))),
+    "Limon Element 1": (None, (R(STAR, 8, 8), C(STAR, 1.6), M(STAR, 5), S("tip", STAR))),
     "Tree": ("pulses", (M(LEAF, 5, rise=-1, on="front"),)),
     "Tree Roots": (None, ()),
     "Blue Sprite Tree": (None, (G("abadff", r=AZURE, light=.3), M(AZURE, 4))),
@@ -621,64 +548,64 @@ WHAT = {
     "Red Sprite Tree": (None, (G("ffa2a2", r=BLOOD, light=.3), M(BLOOD, 4))),
     "Yellow Sprite Tree": (None, (G("feffca", r=GOLD, light=.3), M(GOLD, 4))),
     # the Tomb of the Ancients
-    "Jackal Warrior": (None, (E("de1d1d", r=BLOOD, trail=1), G("ffcc00", r=GOLD, light=.1), S("slash", GOLD))),
-    "Jackal Veteran": (None, (E("de1d1d", r=BLOOD, trail=1), G("00d640", r=VENOM), S("slash", VENOM, 1.05))),
-    "Jackal Assassin": (None, (E("de1d1d", r=BLOOD, trail=1), G("30a4f2", r=FROST), S("claws", FROST, .9))),
-    "Jackal Lord": (None, (G("ee0000", r=BLOOD), G("09de41", "00b82e", r=VENOM), E("340078", r=GOLD), M(SAND, 5), S("slash", GOLD))),
+    "Jackal Warrior": (None, (E("de1d1d", r=BLOOD, trail=1), G("ffcc00", r=GOLD, light=.1), S("tip", GOLD))),
+    "Jackal Veteran": (None, (E("de1d1d", r=BLOOD, trail=1), G("00d640", r=VENOM), S("tip", VENOM))),
+    "Jackal Assassin": (None, (E("de1d1d", r=BLOOD, trail=1), G("30a4f2", r=FROST), S("tip", FROST))),
+    "Jackal Lord": (None, (G("ee0000", r=BLOOD), G("09de41", "00b82e", r=VENOM), E("340078", r=GOLD), M(SAND, 5), S("tip", GOLD))),
     "Sphinx Artifact 1": (None, (R(LEAF, 9, 12), G("86db85", r=LEAF), M(LEAF, 4), S("nova", LEAF, .8))),
     "Nile Artifact 1": (None, (R(FROST, 9, 12), C(FROST, 1.4), M(WATER, 4), S("nova", FROST, .8))),
     "Pyramid Artifact 1": (None, (("apex", GOLD), M(SAND, 5), S("nova", GOLD, .8))),
     "Active Sarcophagus": ("pulses", (E("ee0000", r=BLOOD, trail=2), G("38b7f2", r=FROST), F(GOLD, 3, gaps=.35), M(SAND, 6), S("nova", GOLD))),
     "Inactive Sarcophagus": ("pulses", (G("38b7f2", r=FROST, light=.15), M(SAND, 4, rise=-1))),
-    "Beam Priest": (None, (G("ff0000", r=BLOOD), E("000000", r=GOLD), S("lance", BOLT))),
-    "Beam Priestess": (None, (G("ff0000", r=BLOOD), E("000000", r=GOLD, light=.2), S("lance", BOLT))),
-    "Eagle Sentry": (None, (E("000000", r=GOLD), L("9d9d9d"), S("lance", STEEL, .85))),
-    "Lion Archer": (None, (E("000000", r=FIRE, light=.2), S("arrow", GOLD))),
-    "Bloated Mummy": (None, (E("ee0000", r=BLOOD, trail=1), G("c98b18", r=GOLD, light=.1), M(SAND, 4, rise=-1), S("spit", VENOM))),
-    "Scarab": (None, (E("b50000", r=BLOOD), Z(FROST, 1, dx=-3, dy=-1), S("bite", SAND, .7))),
+    "Beam Priest": (None, (G("ff0000", r=BLOOD), E("000000", r=GOLD), S("tip", BOLT))),
+    "Beam Priestess": (None, (G("ff0000", r=BLOOD), E("000000", r=GOLD, light=.2), S("tip", BOLT))),
+    "Eagle Sentry": (None, (E("000000", r=GOLD), L("9d9d9d"), S("tip", STEEL))),
+    "Lion Archer": (None, (E("000000", r=FIRE, light=.2), S("tip", GOLD))),
+    "Bloated Mummy": (None, (E("ee0000", r=BLOOD, trail=1), G("c98b18", r=GOLD, light=.1), M(SAND, 4, rise=-1), S("mouth", VENOM))),
+    "Scarab": (None, (E("b50000", r=BLOOD), Z(FROST, 1, dx=-3, dy=-1), S("mouth", SAND))),
     # the Ocean Trench
-    "Fishman Warrior": (None, (E("d45131", r=FIRE), M(WATER, 5), S("lance", WATER, .85))),
+    "Fishman Warrior": (None, (E("d45131", r=FIRE), M(WATER, 5), S("tip", WATER))),
     "Coral Bomb Big": (None, (C(PINK, 2.2), M(PINK, 5), S("nova", PINK, .8))),
     "Coral Bomb Small": (None, (C(PINK, 1.6), M(PINK, 4), S("nova", PINK, .7))),
     "Coral Gift": (None, (Z(FIRE, 2), M(FIRE, 4))),
-    "Deep Sea Beast": (None, (E("d6bb0d", r=BOLT, trail=2), M(WATER, 6), S("spit", WATER, .9))),
-    "Fishman": (None, (E("000000", r=FIRE), M(WATER, 4), S("lance", WATER, .8))),
-    "Sea Horse": (None, (E("ded309", r=BOLT, trail=1), M(WATER, 6), S("bolt", WATER))),
-    "Sea Mare": (None, (E("a7ea09", r=VENOM, trail=3), F(WATER, 3, sides=0, gaps=.35), M(WATER, 6), S("ram", WATER, .9))),
-    "Giant Squid": (None, (E("d30017", r=BLOOD, trail=1), M(WATER, 6), S("spit", INK, .95))),
+    "Deep Sea Beast": (None, (E("d6bb0d", r=BOLT, trail=2), M(WATER, 6), S("mouth", WATER))),
+    "Fishman": (None, (E("000000", r=FIRE), M(WATER, 4), S("tip", WATER))),
+    "Sea Horse": (None, (E("ded309", r=BOLT, trail=1), M(WATER, 6), S("tip", WATER))),
+    "Sea Mare": (None, (E("a7ea09", r=VENOM, trail=3), F(WATER, 3, sides=0, gaps=.35), M(WATER, 6), S("tip", WATER))),
+    "Giant Squid": (None, (E("d30017", r=BLOOD, trail=1), M(WATER, 6), S("mouth", INK))),
     "Sea Slurp Home": (None, (M(WATER, 5),)),
-    "Grey Sea Slurp": (None, (E("ffff3d", r=BOLT, trail=1), M(WATER, 4), S("spit", WATER, .85))),
+    "Grey Sea Slurp": (None, (E("ffff3d", r=BOLT, trail=1), M(WATER, 4), S("mouth", WATER))),
     "Ink Bubble": (None, (Z(WHITE, 1, dx=-2, dy=-2), F(HEXES, 2, gaps=.45), M(INK, 4), S("nova", HEXES, .8))),
     # the Undead Lair
-    "Lair Skeleton": ("legs", (V("000000", 1, 2, SOUL, light=.12), S("claws", SOUL, .8))),
-    "Lair Skeleton Swordsman": ("legs", (V("000000", 1, 2, SOUL, light=.12), L("9d9d9d"), S("slash", STEEL))),
-    "Lair Skeleton Veteran": ("legs", (V("000000", 1, 2, SOUL, light=.12), L("9d9d9d"), S("slash", STEEL, 1.1, two=SOUL))),
-    "Lair Skeleton Mage": ("floats", (V("000000", 1, 2, SOUL, light=.12), G("eb8931", r=FIRE), M(HEXES, 4), S("skull", HEXES, .85))),
-    "Lair Skeleton King": ("floats", (V("000000", 1, 2, SOUL, light=.12), G("dcff4f", r=BOLT, light=.1), M(GOLD, 4), S("three", SOUL, two=GOLD))),
-    "Lair Mummy": ("legs", (E("000000", r=BLOOD), M(SAND, 3, rise=-1), S("claws", SAND, .85))),
-    "Lair Mummy King": ("legs", (E("000000", r=BLOOD), G("dcff4f", r=BOLT, light=.1), M(SAND, 4, rise=-1), S("bolt", SAND))),
-    "Lair Mummy Pharaoh": ("legs", (E("171717", r=BLOOD), G("fff700", r=GOLD, light=.1), M(SAND, 4, rise=-1), S("three", SAND, two=GOLD))),
-    "Lair Construct Giant": ("legs", (E("ffffff", r=FROST, trail=1), M(FROST, 4), S("spikes", FROST))),
-    "Lair Construct Titan": ("legs", (E("dcff4f", r=BOLT, trail=1), M(GOLD, 4), S("spikes", MUD, 1.1))),
-    "Lair Big Black Slime": ("hops", (E("ee0000", r=BLOOD), M(SMOKE, 3), S("spit", INK))),
-    "Lair Big Brown Slime": ("hops", (E("ffffff", r=GOLD), M(MUD, 3), S("spit", MUD))),
-    "Lair Brown Bat": ("flaps", (E("beb151", r=FIRE), S("bite", BLOOD, .7))),
-    "Lair Ghost Bat": ("flaps", (E("ffffff", r=FROST), F(GHOST, 2, gaps=.45), M(GHOST, 3), S("bite", GHOST, .7))),
-    "Lair Reaper": ("floats", (E("be2633", r=BLOOD, trail=1), F(SMOKE, 3, gaps=.35), M(SOUL, 4), L("9d9d9d"), S("slash", STEEL, 1.2, two=BLOOD))),
-    "Lair Vampire": ("legs", (("spots", ((3, 2), (5, 2)), BLOOD), M(BLOOD, 3), S("claws", BLOOD, .9))),
-    "Lair Vampire King": ("legs", (("spots", ((3, 2), (5, 2)), BLOOD), F(BLOOD, 2, gaps=.45), M(BLOOD, 4), S("claws", BLOOD))),
-    "Lair Grey Spectre": ("floats", (E("ffffff", r=WHITE, light=.1), F(SMOKE, 3, gaps=.35), M(SMOKE, 3), S("bolt", SMOKE))),
-    "Lair Blue Spectre": ("floats", (E("ffffff", r=WHITE, light=.1), F(GHOST, 3, gaps=.35), M(GHOST, 3), S("bolt", GHOST))),
-    "Lair White Spectre": ("floats", (E("000000", r=SOUL, light=.15), F(WHITE, 3, gaps=.35), M(WHITE, 3), S("skull", SOUL, .8))),
-    "Lair Ghost Archer": ("floats", SPECTRE(S("arrow", GHOST))),
-    "Lair Ghost Warrior": ("floats", SPECTRE(S("slash", GHOST))),
-    "Lair Ghost Mage": ("floats", SPECTRE(S("three", GHOST, .9))),
-    "Lair Ghost Rogue": ("floats", SPECTRE(S("claws", GHOST, .85))),
-    "Lair Ghost Paladin": ("floats", SPECTRE(S("slash", GHOST, 1.1, two=GOLD))),
-    "Lair Ghost Knight": ("floats", SPECTRE(S("lance", GHOST, .85))),
-    "Living Armor": (None, (E("14121c", r=HEXES, trail=1), M(HEXES, 5), S("slash", HEXES))),
-    "Living Skeleton": (None, (E("14121c", r=SOUL, light=.12), M(SOUL, 4), S("slash", SOUL, .95))),
-    "Spectral Skeleton": (None, (F(GHOST, 3, gaps=.4), M(GHOST, 5), S("skull", GHOST))),
+    "Lair Skeleton": ("legs", (V("000000", 1, 2, SOUL, light=.12), S("tip", SOUL))),
+    "Lair Skeleton Swordsman": ("legs", (V("000000", 1, 2, SOUL, light=.12), L("9d9d9d"), S("tip", STEEL))),
+    "Lair Skeleton Veteran": ("legs", (V("000000", 1, 2, SOUL, light=.12), L("9d9d9d"), S("tip", STEEL))),
+    "Lair Skeleton Mage": ("floats", (V("000000", 1, 2, SOUL, light=.12), G("eb8931", r=FIRE), M(HEXES, 4), S("tip", HEXES))),
+    "Lair Skeleton King": ("floats", (V("000000", 1, 2, SOUL, light=.12), G("dcff4f", r=BOLT, light=.1), M(GOLD, 4), S("tip", SOUL))),
+    "Lair Mummy": ("legs", (E("000000", r=BLOOD), M(SAND, 3, rise=-1), S("tip", SAND))),
+    "Lair Mummy King": ("legs", (E("000000", r=BLOOD), G("dcff4f", r=BOLT, light=.1), M(SAND, 4, rise=-1), S("tip", SAND))),
+    "Lair Mummy Pharaoh": ("legs", (E("171717", r=BLOOD), G("fff700", r=GOLD, light=.1), M(SAND, 4, rise=-1), S("tip", SAND))),
+    "Lair Construct Giant": ("legs", (E("ffffff", r=FROST, trail=1), M(FROST, 4), S("feet", FROST))),
+    "Lair Construct Titan": ("legs", (E("dcff4f", r=BOLT, trail=1), M(GOLD, 4), S("feet", MUD))),
+    "Lair Big Black Slime": ("hops", (E("ee0000", r=BLOOD), M(SMOKE, 3), S("mouth", INK))),
+    "Lair Big Brown Slime": ("hops", (E("ffffff", r=GOLD), M(MUD, 3), S("mouth", MUD))),
+    "Lair Brown Bat": ("flaps", (E("beb151", r=FIRE), S("mouth", BLOOD))),
+    "Lair Ghost Bat": ("flaps", (E("ffffff", r=FROST), F(GHOST, 2, gaps=.45), M(GHOST, 3), S("mouth", GHOST))),
+    "Lair Reaper": ("floats", (E("be2633", r=BLOOD, trail=1), F(SMOKE, 3, gaps=.35), M(SOUL, 4), L("9d9d9d"), S("tip", STEEL))),
+    "Lair Vampire": ("legs", (("spots", ((3, 2), (5, 2)), BLOOD), M(BLOOD, 3), S("tip", BLOOD))),
+    "Lair Vampire King": ("legs", (("spots", ((3, 2), (5, 2)), BLOOD), F(BLOOD, 2, gaps=.45), M(BLOOD, 4), S("tip", BLOOD))),
+    "Lair Grey Spectre": ("floats", (E("ffffff", r=WHITE, light=.1), F(SMOKE, 3, gaps=.35), M(SMOKE, 3), S("tip", SMOKE))),
+    "Lair Blue Spectre": ("floats", (E("ffffff", r=WHITE, light=.1), F(GHOST, 3, gaps=.35), M(GHOST, 3), S("tip", GHOST))),
+    "Lair White Spectre": ("floats", (E("000000", r=SOUL, light=.15), F(WHITE, 3, gaps=.35), M(WHITE, 3), S("tip", SOUL))),
+    "Lair Ghost Archer": ("floats", SPECTRE(S("tip", GHOST))),
+    "Lair Ghost Warrior": ("floats", SPECTRE(S("tip", GHOST))),
+    "Lair Ghost Mage": ("floats", SPECTRE(S("tip", GHOST))),
+    "Lair Ghost Rogue": ("floats", SPECTRE(S("tip", GHOST))),
+    "Lair Ghost Paladin": ("floats", SPECTRE(S("tip", GHOST))),
+    "Lair Ghost Knight": ("floats", SPECTRE(S("tip", GHOST))),
+    "Living Armor": (None, (E("14121c", r=HEXES, trail=1), M(HEXES, 5), S("tip", HEXES))),
+    "Living Skeleton": (None, (E("14121c", r=SOUL, light=.12), M(SOUL, 4), S("tip", SOUL))),
+    "Spectral Skeleton": (None, (F(GHOST, 3, gaps=.4), M(GHOST, 5), S("tip", GHOST))),
     "Lair Burst Trap": (None, ()),
     "Lair Blast Trap": (None, ()),
     "Lair Boomerang Trap": (None, ()),
@@ -686,9 +613,9 @@ WHAT = {
     "Lair Spiral Trap": (None, ()),
     "Lair Split Trap": (None, ()),
     # the Void
-    "Greater Void Shade": (None, (E("82105f", r=VOID, trail=2), F(VOID, 3, gaps=.4), M(VOID, 6), S("claws", VOID))),
+    "Greater Void Shade": (None, (E("82105f", r=VOID, trail=2), F(VOID, 3, gaps=.4), M(VOID, 6), S("tip", VOID))),
     "Void Fragment": (None, (C(VOID, 1.8), F(HEXES, 3, gaps=.35), M(VOID, 5), S("nova", VOID, .8))),
-    "Void Shade": (None, (E("82105f", r=VOID, trail=1), F(HEXES, 3, gaps=.35), M(VOID, 4), S("bolt", VOID))),
+    "Void Shade": (None, (E("82105f", r=VOID, trail=1), F(HEXES, 3, gaps=.35), M(VOID, 4), S("tip", VOID))),
 }
 WHAT["Ice Sprite"], WHAT["Magic Sprite"] = WHAT["Native Ice Sprite"], WHAT["Native Magic Sprite"]
 # how much taller than its own picture each stands: these keep to their square, or are walls to the fight

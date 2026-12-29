@@ -111,7 +111,7 @@ namespace Tests
             {
                 var resources = Path.Combine(AppContext.BaseDirectory, "resources");
                 _worlds = Path.Combine(resources, "worlds");
-                var res = new Resources(resources, true, false);
+                var res = new Resources(resources, true);
                 _data = res.GameData;
 
                 // BehaviorDb reads the game data through its GameServer; nothing else is needed
@@ -201,7 +201,7 @@ namespace Tests
                     foreach (var f in type.GetFields(BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public | BindingFlags.DeclaredOnly))
                     {
                         // the bosses that must be near for it to happen, not what it makes
-                        if (name == "EvolveOnDeath" && f.Name == "_under")
+                        if (name == "EvolveOnDeath" && f.Name == "_under" || name == "DropPortalOnDeath" && f.Name == "_lastOf")
                             continue;
                         var value = f.GetValue(node);
                         // an object type, or several (TossObject's children), by type or id

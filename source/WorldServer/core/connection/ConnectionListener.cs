@@ -12,16 +12,22 @@ namespace WorldServer.core.connection
 
     public sealed class SendToken
     {
-        public readonly int BufferOffset;
+        private const int Least = 1 << 16;
+        private const int Most = 1 << 20;
 
         public int BytesAvailable;
         public int BytesSent;
-        public byte[] Data;
+        // what is being written or sent: small until a client needs more (most never do), as each
+        // of the connections the server is ready for has one
+        public byte[] Data = new byte[Least];
 
-        public SendToken(int offset)
+        /// <summary>Makes room for more after what's written; false at the most a send may be.</summary>
+        public bool Grow()
         {
-            BufferOffset = offset;
-            Data = new byte[0x100000];
+            if (Data.Length >= Most)
+                return false;
+            Array.Resize(ref Data, Data.Length * 2);
+            return true;
         }
 
         public void Reset()
@@ -29,23 +35,33 @@ namespace WorldServer.core.connection
             BytesAvailable = 0;
             BytesSent = 0;
         }
+
+        /// <summary>For the next client on this connection: a buffer that grew is let go.</summary>
+        public void Renew()
+        {
+            Reset();
+            if (Data.Length > Least)
+                Data = new byte[Least];
+        }
     }
 
     public sealed class ReceiveToken
     {
         public const int PrefixLength = 5;
 
-        public readonly int BufferOffset;
+        private const int Least = 1 << 12;
 
         public int BytesRead;
-        public byte[] PacketBytes;
-        public int PacketLength;
+        // the message being put together, as long as the longest so far
+        public byte[] PacketBytes = new byte[Least];
+        public int PacketLength = PrefixLength;
 
-        public ReceiveToken(int offset)
+        /// <summary>The length the message's first bytes gave, with room for the rest of it.</summary>
+        public void Expect(int length)
         {
-            BufferOffset = offset;
-            PacketBytes = new byte[ConnectionListener.BUFFER_SIZE];
-            PacketLength = PrefixLength;
+            PacketLength = length;
+            if (length > PacketBytes.Length)
+                Array.Resize(ref PacketBytes, Math.Min(ConnectionListener.MAX_PACKET, Math.Max(length, PacketBytes.Length * 2)));
         }
 
         public byte[] GetPacketBody()
@@ -72,24 +88,18 @@ namespace WorldServer.core.connection
         }
     }
 
-    public enum SendState
-    {
-        Awaiting,
-        Ready,
-        Sending
-    }
-
     #endregion Tokens
 
     public sealed class ConnectionListener
     {
-        public const int BUFFER_SIZE = ushort.MaxValue * 3;
+        // the longest message a client may send
+        public const int MAX_PACKET = ushort.MaxValue * 3;
+        // read from a socket at a time
+        private const int RECEIVE_SIZE = 1 << 14;
         private const int BACKLOG = 100;
         private const int MAX_SIMULTANEOUS_ACCEPT_OPS = 10;
-        private const int OPS_TO_PRE_ALLOCATE = 2;
 
         private GameServer GameServer;
-        private BufferManager BuffManager;
         private ClientPool ClientPool;
         private SocketAsyncEventArgsPool EventArgsPoolAccept;
         private Semaphore MaxConnectionsEnforcer;
@@ -104,7 +114,6 @@ namespace WorldServer.core.connection
             Port = BehindProxy ? info.listenPort : info.port;
             MaxConnections = GameServer.Configuration.serverSettings.maxConnections;
 
-            BuffManager = new BufferManager((MaxConnections + 1) * BUFFER_SIZE * OPS_TO_PRE_ALLOCATE, BUFFER_SIZE);
             EventArgsPoolAccept = new SocketAsyncEventArgsPool(MAX_SIMULTANEOUS_ACCEPT_OPS);
             ClientPool = new ClientPool(MaxConnections + 1);
             MaxConnectionsEnforcer = new Semaphore(MaxConnections, MaxConnections);
@@ -117,8 +126,6 @@ namespace WorldServer.core.connection
 
         public void Initialize()
         {
-            BuffManager.InitBuffer();
-
             for (var i = 0; i < MAX_SIMULTANEOUS_ACCEPT_OPS; i++)
                 EventArgsPoolAccept.Push(CreateNewAcceptEventArgs());
 
@@ -151,24 +158,21 @@ namespace WorldServer.core.connection
 
         private SocketAsyncEventArgs CreateNewReceiveEventArgs()
         {
-            var eventArgs = new SocketAsyncEventArgs();
-            BuffManager.SetBuffer(eventArgs);
-            eventArgs.UserToken = new ReceiveToken(eventArgs.Offset);
+            var eventArgs = new SocketAsyncEventArgs { UserToken = new ReceiveToken() };
+            eventArgs.SetBuffer(new byte[RECEIVE_SIZE], 0, RECEIVE_SIZE);
             return eventArgs;
         }
 
-        private SocketAsyncEventArgs CreateNewSendEventArgs()
-        {
-            var eventArgs = new SocketAsyncEventArgs();
-            BuffManager.SetBuffer(eventArgs);
-            eventArgs.UserToken = new SendToken(eventArgs.Offset);
-            return eventArgs;
-        }
+        // (its buffer is the token's, set at each send)
+        private SocketAsyncEventArgs CreateNewSendEventArgs() => new SocketAsyncEventArgs { UserToken = new SendToken() };
 
         private void HandleBadAccept(SocketAsyncEventArgs acceptEventArgs)
         {
-            acceptEventArgs.AcceptSocket.Close();
+            acceptEventArgs.AcceptSocket?.Close();
+            acceptEventArgs.AcceptSocket = null;
             EventArgsPoolAccept.Push(acceptEventArgs);
+            // no client came of it, so its place is free again
+            MaxConnectionsEnforcer.Release();
         }
 
         public void Disable()
@@ -190,8 +194,8 @@ namespace WorldServer.core.connection
         {
             if (acceptEventArgs.SocketError != SocketError.Success)
             {
-                StartAccept();
                 HandleBadAccept(acceptEventArgs);
+                StartAccept();
                 return;
             }
 
@@ -228,8 +232,13 @@ namespace WorldServer.core.connection
                 if (!willRaiseEvent)
                     ProcessAccept(acceptEventArg);
             }
-            catch
+            catch (ObjectDisposedException)
             {
+                // the server is closing (Disable)
+            }
+            catch (Exception e)
+            {
+                StaticLogger.Instance.Error($"No longer accepting connections: {e}");
             }
         }
 

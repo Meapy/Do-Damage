@@ -17,7 +17,9 @@ namespace WorldServer.core.objects
     // At most `amount` stand at once: one more blows up the oldest.
     // Ferrogrim's Bastion Turret (RelicPower BastionTurret, the Crucible's white bag) is one too,
     // in its forge's colour and with his slam (Turret.Slam, the numbers in
-    // Player.CruciblePowers.cs), raised where it lands with the Crucible's look. A BuildTower
+    // Player.CruciblePowers.cs), raised where it lands with the Crucible's look. The Terrible Coil's
+    // (RelicPower LiveWire, Dr Terrible's raised form's item) have a current running between them
+    // (LiveWire). A BuildTower
     // without allyMs (none now) would be an ally of its own at the player's feet (SpawnAlly).
     public partial class Player
     {
@@ -58,6 +60,34 @@ namespace WorldServer.core.objects
         private Position TurretSpot(Position target, ActivateEffect eff) =>
             ClampAbilityTarget(target, eff.Range > 0 ? eff.Range : TurretRange);
 
+        public const int WireEveryMs = 500, WireDamage = 160;
+        public const float WireReach = 9, WireWidth = 0.9f;
+        private const uint CoilBlue = 0xFF7FD4FF;
+
+        // The Terrible Coil's current: between every two of its turrets within WireReach of each other,
+        // each enemy on one or more of the wires burnt once. The oldest standing beats for them all.
+        internal void LiveWire(Turret from, ref TickTime time)
+        {
+            var coils = _turrets.Where(t => t.Wired && !t.Gone && t.World == World).ToList();
+            if (coils.Count < 2 || coils[0] != from)
+                return;
+            var burnt = new HashSet<Enemy>();
+            for (var i = 0; i < coils.Count; i++)
+                for (var k = i + 1; k < coils.Count; k++)
+                {
+                    var (a, b) = (coils[i], coils[k]);
+                    var len = a.DistTo(b);
+                    if (len > WireReach)
+                        continue;
+                    RelicFx(Fx.Arc, b, PosOf(a), 1, CoilBlue);
+                    foreach (var e in EnemiesNear((a.X + b.X) / 2, (a.Y + b.Y) / 2, (float)len / 2 + WireWidth))
+                        if (TidePearl.OnWay(a.X, a.Y, b.X, b.Y, e.X, e.Y, WireWidth, out _))
+                            burnt.Add(e);
+                }
+            foreach (var e in burnt)
+                RelicDamage(e, WireDamage, ref time, true);
+        }
+
         private void AEBuildTower(TickTime time, Item item, Position target, ActivateEffect eff)
         {
             if (!IsMechanicTurret(eff))
@@ -75,7 +105,8 @@ namespace WorldServer.core.objects
 
             var spot = TurretSpot(target, eff);
             var bastion = item.RelicPower == "BastionTurret";
-            var color = bastion ? BastionIron : Turret.ColorOf(item);
+            var wired = item.RelicPower == "LiveWire";
+            var color = bastion ? BastionIron : wired ? CoilBlue : Turret.ColorOf(item);
 
             // one past the most that may stand: the oldest blows up
             _turrets.RemoveAll(t => t.Gone);
@@ -87,7 +118,7 @@ namespace WorldServer.core.objects
                 oldest.Detonate(ref time);
             }
 
-            var turret = new Turret(this, type, eff, color);
+            var turret = new Turret(this, type, eff, color) { Wired = wired };
             turret.AllyDamagePercent = WisAllyPercent(RealmAllyPercent(item));
             if (bastion)
                 turret.SetSlam(new Turret.Slam(BastionSlamRadius, BastionSlamDamage, BastionSlamMs, BastionBrokenMs,

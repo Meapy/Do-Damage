@@ -21,7 +21,6 @@ namespace WorldServer.logic
 
     public class State : IStateChildren
     {
-        public static readonly State NullState = new State();
 
         public State(params IStateChildren[] children) : this("", children)
         { }
@@ -126,12 +125,6 @@ namespace WorldServer.logic
             if (b.Is(current)) return current;
             else if (a.Parent == null) return null;
             else return _CommonParent(current.Parent, a, b);
-        }
-
-        private void ResolveTransition(Dictionary<string, State> states)
-        {
-            foreach (var i in Transitions)
-                i.Resolve(states);
         }
     }
 }

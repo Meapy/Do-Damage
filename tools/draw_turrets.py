@@ -2,8 +2,7 @@
 
     python tools/draw_turrets.py [--preview <png>]
 
-Writes two sheets into client/src/kabam/rotmg/assets/custom/images, which tools/gen_rs_manifest.py
-registers for the Rust client:
+Writes two sheets into assets/custom/images, listed in assets/manifest.json:
 
   MechanicTurrets16x16.png (`mechanicTurrets16x16`): row 0 the blueprints, row 1 the turrets'
       bases and row 2 their heads (which the client turns to aim), a column a tier (0 to 8), the
@@ -38,7 +37,7 @@ import sys
 from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-IMAGES = os.path.join(ROOT, "client", "src", "kabam", "rotmg", "assets", "custom", "images")
+IMAGES = os.path.join(ROOT, "assets", "custom", "images")
 OUT = os.path.join(IMAGES, "MechanicTurrets16x16.png")
 OUT_SHOTS = os.path.join(IMAGES, "MechanicShots8x8.png")
 CELL = 16

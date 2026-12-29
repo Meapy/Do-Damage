@@ -61,6 +61,19 @@
                 "end": "2026-12-06T00:00:00Z",
                 "crucibleClimbs": 2,
                 "crucibleWhiteChance": 2
+            },
+            {
+                "name": "Second Ascent",
+                "start": "2026-12-26T00:00:00Z",
+                "end": "2027-01-13T00:00:00Z",
+                "crucibleClimbs": 2
+            },
+            {
+                "name": "White Winter",
+                "start": "2026-12-27T00:00:00Z",
+                "end": "2027-01-13T00:00:00Z",
+                "whiteChance": 1.5,
+                "relicChance": 1.5
             }
         ]
     }

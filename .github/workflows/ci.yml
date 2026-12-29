@@ -1,5 +1,10 @@
 # Checks every pull request (and the release branches): the Rust client and gateway, the .NET
 # servers, the website and the Docker images. Nothing here needs a secret or touches the VPS.
+#
+# A release's commits are pushed to its branch, which checks them; its pull request then only adds
+# the Docker images, rather than running the rest again on the same commit. Every pull request
+# builds the images; a push to a release branch does when it touches what only they are made of
+# (the code in them is built by the other jobs).
 name: CI
 
 on:
@@ -20,7 +25,44 @@ defaults:
     shell: bash
 
 jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      code: ${{ steps.plan.outputs.code }}
+      docker: ${{ steps.plan.outputs.docker }}
+    steps:
+      - id: plan
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BEFORE: ${{ github.event.before }}
+          HEAD_REF: ${{ github.head_ref }}
+          HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
+        run: |
+          code=true
+          docker=true
+          if [ "$GITHUB_EVENT_NAME" = pull_request ]; then
+            if [ "$HEAD_REPO" = "$GITHUB_REPOSITORY" ] && [[ "$HEAD_REF" == release/* ]]; then
+              code=false
+              echo "The push to $HEAD_REF checks the code: only the Docker images here." >> "$GITHUB_STEP_SUMMARY"
+            fi
+          elif [ "$GITHUB_EVENT_NAME" = push ]; then
+            # a new or rewritten branch has nothing to compare with, and the list stops at 300
+            # files: the images are built then
+            if files=$(gh api "repos/$GITHUB_REPOSITORY/compare/$BEFORE...$GITHUB_SHA" \
+                         --jq 'if .status == "ahead" then .files[] | .filename, (.previous_filename // empty) else error("rewritten") end') \
+               && [ "$(wc -l <<< "$files")" -lt 300 ] \
+               && ! grep -qE '^(docker/|docker-compose\.yml$|\.dockerignore$|\.github/workflows/ci\.yml$|tools/discord/|tools/(build_client_rs|rolling_restart|world_proxy)\.py$|client-rs/Cargo\.lock$)|\.(csproj|props|targets)$|(^|/)(Cargo\.toml|build\.rs|nuget\.config|global\.json)$' <<< "$files"; then
+              docker=false
+              echo "Nothing only the Docker images are made of changed: they aren't built." >> "$GITHUB_STEP_SUMMARY"
+            fi
+          fi
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          echo "docker=$docker" >> "$GITHUB_OUTPUT"
+
   rust:
+    needs: plan
+    if: needs.plan.outputs.code == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
@@ -41,6 +83,8 @@ jobs:
         run: cargo check -p bsk-client --bin betterskillys --target wasm32-unknown-unknown --locked
 
   dotnet:
+    needs: plan
+    if: needs.plan.outputs.code == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
@@ -57,6 +101,8 @@ jobs:
         run: dotnet test source/Tests/Tests.csproj -c Debug --nologo
 
   site:
+    needs: plan
+    if: needs.plan.outputs.code == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
@@ -68,6 +114,8 @@ jobs:
         run: python tools/build_site.py --out build/site
 
   docker:
+    needs: plan
+    if: needs.plan.outputs.docker == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     strategy:

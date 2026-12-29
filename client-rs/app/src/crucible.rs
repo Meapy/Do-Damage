@@ -108,10 +108,11 @@ const JAWS_OUT: (i32, i32, i32) = (380, 800, 620);
 /// The first "floor" that is an encounter outside the Crucible (`CrucibleCues.IceTombFloor`).
 pub const ENCOUNTER: u8 = 10;
 /// Each encounter's name (its title card), kicker and colour, from `ENCOUNTER` on (the server's
-/// `CrucibleCues.IceTombFloor`, `DuatFloor`).
-const ENCOUNTERS: [(&str, &str, u32); 2] = [
+/// `CrucibleCues.IceTombFloor`, `DuatFloor`, `ElderIceTombFloor`).
+const ENCOUNTERS: [(&str, &str, u32); 3] = [
     (mark("The Frozen Court"), mark("THE ICE TOMB"), 0x9FE8FF),
     (mark("The Duat"), mark("THE BLACK BETWEEN · PART II"), 0xF2C14E),
+    (mark("The Elder Court"), mark("THE ELDER ICE TOMB"), 0x6E9CFF),
 ];
 
 fn encounter(floor: u8) -> Option<&'static (&'static str, &'static str, u32)> {
@@ -119,7 +120,7 @@ fn encounter(floor: u8) -> Option<&'static (&'static str, &'static str, u32)> {
 }
 
 /// The champions' phases (`CrucibleCues` on the server): never renumbered.
-const CUES: [&str; 95] = [
+const CUES: [&str; 99] = [
     "",
     mark("Hammerfall"),
     mark("Lockdown"),
@@ -222,6 +223,11 @@ const CUES: [&str; 95] = [
     mark("The Last Ascent"),
     mark("The Crown"),
     mark("Off Balance"),
+    // the Elder Ice Tomb's Court
+    mark("Avalanche Siege"),
+    mark("Stolen Dawn"),
+    mark("The Great Hunt"),
+    mark("The Long Night"),
 ];
 
 /// How far the sun is up over the Summit in each of its phases, from the first of `CUES`' (`Climb::dawn`).
@@ -707,8 +713,8 @@ pub fn draw_ask(ui: &mut Ui, lay: &Layout, mouse: (f64, f64)) {
 pub(crate) fn lines(ui: &mut Ui, text: &str, size: f32, max_w: f32) -> Vec<String> {
     let mut rows: Vec<String> = Vec::new();
     let mut row = String::new();
-    for word in text.split(' ') {
-        let next = if row.is_empty() { word.to_owned() } else { format!("{row} {word}") };
+    for (gap, word) in crate::text::words(text) {
+        let next = if row.is_empty() { word.to_owned() } else { format!("{row}{gap}{word}") };
         if !row.is_empty() && ui.measure(&next, size, false) > max_w {
             rows.push(std::mem::replace(&mut row, word.to_owned()));
         } else {

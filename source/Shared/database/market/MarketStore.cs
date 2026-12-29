@@ -89,10 +89,13 @@ local function news(acc, e)
   redis.call('RPUSH', 'market.news.' .. acc, e)
 end
 local function entry(kind, o, price, net, other, now)
-  return cjson.encode({kind = kind, itemType = o.itemType, itemData = o.itemData, price = price, net = net, other = other, time = now, currency = o.currency})
+  return cjson.encode({kind = kind, itemType = o.itemType, itemData = o.itemData, price = price, net = net, other = other, time = now, currency = o.currency, tax = o.tax})
 end
+-- (what a Hard Mode character listed and didn't sell stays its own; a buyer's is anyone's)
 local function box(acc, o, why, boxId, now)
-  redis.call('RPUSH', 'market.box.' .. acc, cjson.encode({boxId = boxId, itemType = o.itemType, itemData = o.itemData, why = why, time = now}))
+  local hardChar = nil
+  if why ~= 'bought' then hardChar = o.hardChar end
+  redis.call('RPUSH', 'market.box.' .. acc, cjson.encode({boxId = boxId, itemType = o.itemType, itemData = o.itemData, why = why, time = now, hardChar = hardChar}))
 end
 local function deliver(lockKey, token, charKey, items, datas)
   if items == '' then return false end
@@ -183,6 +186,8 @@ local function settle(o, buyerId, buyerName, price, now, day, ttl, taxFame, taxG
   local gold = o.currency == 0
   local field, total, taxPercent = 'fame', 'totalFame', tonumber(taxFame)
   if gold then field, total, taxPercent = 'credits', 'totalCredits', tonumber(taxGold) end
+  -- a listing with a tax of its own (a Hard Mode character's)
+  if (o.tax or 0) > 0 then taxPercent = o.tax end
   local tax = math.floor(price * taxPercent / 100)
   local net = price - tax
   local c = gold and 'gold' or 'fame'
@@ -749,6 +754,8 @@ return all
         // bought, cancelled, expired, or death (given back by one)
         [JsonProperty("why")] public string Why;
         [JsonProperty("time")] public int Time;
+        // the Hard Mode character that listed it, 0 for any other: only that one collects it while it lives
+        [JsonProperty("hardChar", DefaultValueHandling = DefaultValueHandling.Ignore)] public int HardChar;
     }
 
     // A new listing as the Discord bot posts it (market.feed).
@@ -787,6 +794,8 @@ return all
         // sold: the buyer; bought: the seller
         [JsonProperty("other")] public string Other;
         [JsonProperty("time")] public int Time;
+        // the listing's own tax in percent, 0 for the currency's (DbMarketData.Tax)
+        [JsonProperty("tax", DefaultValueHandling = DefaultValueHandling.Ignore)] public int Tax;
         // what the price was in (fame for every line from before gold listings)
         [JsonProperty("currency")] public resources.CurrencyType Currency = resources.CurrencyType.Fame;
     }

@@ -21,7 +21,21 @@ namespace WorldServer.logic.behaviors
     // (IceCourt.cs). The Court's phases are named across everyone's screen as the Crucible's are.
     internal static class IceTomb
     {
-        public const string World = "Ice Tomb";
+        public const string World = "Ice Tomb", ElderWorld = "Elder Ice Tomb";
+
+        public static bool Elder(World world) => world?.IdName == ElderWorld;
+
+        // the tomb's own thing of that name in this world: the Elder tomb's is "Elder " and the name,
+        // where it has one (tools/build_elder_ice_tomb.py)
+        public static string Id(World world, string id)
+        {
+            if (!Elder(world))
+                return id;
+            var data = world.GameServer.Resources.GameData;
+            var elder = "Elder " + id;
+            return data.IdToObjectType.ContainsKey(elder) || data.IdToTileType.ContainsKey(elder) ? elder : id;
+        }
+
         public static readonly string[] Bosses = { "Kaldrun, the Rime Warden", "Ysolde, the Aurora Oracle", "Hrimgar, the Frost Reaver" };
         public static readonly string[] Seals = { "Seal of the Warden", "Seal of the Oracle", "Seal of the Reaver" };
         public static readonly string[] Lanterns = { "Warden's Lantern", "Oracle's Lantern", "Reaver's Lantern" };
@@ -58,7 +72,7 @@ namespace WorldServer.logic.behaviors
             var m = new CrucibleMessage
             {
                 Kind = CrucibleMessage.Cue,
-                FloorNumber = CrucibleCues.IceTombFloor,
+                FloorNumber = Elder(world) ? CrucibleCues.ElderIceTombFloor : CrucibleCues.IceTombFloor,
                 CueId = cue,
                 Champion = champion,
                 Text = CrucibleCues.Name(cue),
@@ -71,7 +85,12 @@ namespace WorldServer.logic.behaviors
         {
             if (world == null)
                 return;
-            var m = new CrucibleMessage { Kind = CrucibleMessage.Floor, FloorNumber = CrucibleCues.IceTombFloor, Text = "The Frozen Court" };
+            var m = new CrucibleMessage
+            {
+                Kind = CrucibleMessage.Floor,
+                FloorNumber = Elder(world) ? CrucibleCues.ElderIceTombFloor : CrucibleCues.IceTombFloor,
+                Text = Elder(world) ? "The Elder Court" : "The Frozen Court",
+            };
             foreach (var p in world.Players.Values)
                 p.Client?.SendPacket(m);
         }
@@ -394,7 +413,7 @@ namespace WorldServer.logic.behaviors
             {
                 if (d.Lit[i])
                     continue;
-                var seal = IceTomb.Object(host, IceTomb.Seals[i]);
+                var seal = IceTomb.Object(host, IceTomb.Id(w, IceTomb.Seals[i]));
                 if (w.Enemies.Values.Any(e => e.ObjectType == seal && !e.Dead))
                     continue;
                 d.Lit[i] = true;
@@ -408,7 +427,7 @@ namespace WorldServer.logic.behaviors
             if (d.Lit.All(l => l) && !d.Gate)
             {
                 d.Gate = true;
-                var gate = Entity.Resolve(host.GameServer, IceTomb.CourtGate);
+                var gate = Entity.Resolve(host.GameServer, IceTomb.Id(w, IceTomb.CourtGate));
                 if (gate != null)
                 {
                     gate.Move(host.X, host.Y);
@@ -419,7 +438,7 @@ namespace WorldServer.logic.behaviors
             if (d.Lit.All(l => l) && w.Players.Values.Any(p => !p.Dead && p.DistTo(host) <= 14))
             {
                 d.Opened = true;
-                var gateType = IceTomb.Object(host, IceTomb.CourtGate);
+                var gateType = IceTomb.Object(host, IceTomb.Id(w, IceTomb.CourtGate));
                 foreach (var g in w.Enemies.Values.Where(e => e.ObjectType == gateType).ToList())
                 {
                     IceTomb.Fx(w, g.X, g.Y, EffectType.Diffuse, IceTomb.Ice, 4f);
@@ -433,8 +452,8 @@ namespace WorldServer.logic.behaviors
         private static void Light(Entity host, int i)
         {
             var w = host.World;
-            var unlit = IceTomb.Object(host, IceTomb.Lanterns[i]);
-            var lit = IceTomb.Object(host, IceTomb.Lanterns[i] + " Lit");
+            var unlit = IceTomb.Object(host, IceTomb.Id(w, IceTomb.Lanterns[i]));
+            var lit = IceTomb.Object(host, IceTomb.Id(w, IceTomb.Lanterns[i] + " Lit"));
             if (unlit == 0 || lit == 0)
                 return;
             int hx = (int)host.X, hy = (int)host.Y;
@@ -481,9 +500,12 @@ namespace WorldServer.logic.behaviors
             state = _everyMs;
             if (host.World == null || host.HasConditionEffect(ConditionEffectIndex.Stunned))
                 return;
-            foreach (var name in IceTomb.Bosses)
+            // (in the Elder tomb, one raised by a Necromantic Relic too)
+            foreach (var type in IceTomb.Bosses.Select(b => IceTomb.Id(host.World, b))
+                         .SelectMany(b => new[] { IceTomb.Object(host, b), IceTomb.Object(host, "Empowered " + b) }))
             {
-                var type = IceTomb.Object(host, name);
+                if (type == 0)
+                    continue;
                 foreach (var e in host.World.Enemies.Values.Where(e => e.ObjectType == type && !e.Dead && e.DistTo(host) <= 40))
                 {
                     var amount = (int)(e.MaxHealth * _share);

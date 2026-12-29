@@ -3,12 +3,14 @@
 /tools/download/
 /tools/*.log
 /build/
+/private/
 /dist/
 /deploy/*.local.json
 /source/Redis/data/
 *.local.txt
-/tools/__pycache__/
+__pycache__/
 .env
 *.local.env
-/tools/discord/__pycache__/
 /tools/discord/*-state.json
+# Windows' folder settings
+desktop.ini

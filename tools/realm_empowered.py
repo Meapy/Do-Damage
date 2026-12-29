@@ -21,14 +21,9 @@ import os
 import re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SERVER = os.path.join(ROOT, "source", "Shared", "resources", "xml", "prod")
-CLIENT = os.path.join(ROOT, "client", "src", "kabam", "rotmg", "assets", "prod", "xmls")
-# the realm's prod XMLs holding the hearts: the server's file and the client's copy
-FILES = [
-    (os.path.join(SERVER, "EmbeddedData_EncountersCXML.xml"), os.path.join(CLIENT, "Encounters.xml")),
-    (os.path.join(SERVER, "EmbeddedData_mountainTempleObjectCXML.xml"), os.path.join(CLIENT, "mountainTempleObject.xml")),
-    (os.path.join(SERVER, "EmbeddedData_epicHiveObjectsCXML.xml"), os.path.join(CLIENT, "epicHiveObjects.xml")),
-]
+XML = os.path.join(ROOT, "assets", "xml", "prod")
+# the XMLs holding the realm's hearts
+FILES = [os.path.join(XML, n) for n in ("Encounters.xml", "mountainTempleObject.xml", "epicHiveObjects.xml")]
 
 SOUL_BOLT = "Necromantic Soul Bolt"   # tools/build_resurrection.py's
 SOUL_ID = 90
@@ -140,21 +135,19 @@ def write(text, heart, source):
 
 def main():
     done = []
-    for server, client in FILES:
-        for path in (server, client):
-            data = open(path, "rb").read()
-            try:
-                enc, raw = "utf-8", data.decode("utf-8")
-            except UnicodeDecodeError:
-                enc, raw = "latin-1", data.decode("latin-1")
-            nl = "\r\n" if "\r\n" in raw else "\n"
-            text = raw.replace("\r\n", "\n")
-            here = [h for h in SIGNATURE if h not in REALM2 and re.search(r'\bid="%s"' % re.escape(h), text)]
-            for heart in here:
-                text = write(text, heart, SIGNATURE[heart][0])
-            open(path, "wb").write(text.replace("\n", nl).encode(enc))
-            if path == server:
-                done += here
+    for path in FILES:
+        data = open(path, "rb").read()
+        try:
+            enc, raw = "utf-8", data.decode("utf-8")
+        except UnicodeDecodeError:
+            enc, raw = "latin-1", data.decode("latin-1")
+        nl = "\r\n" if "\r\n" in raw else "\n"
+        text = raw.replace("\r\n", "\n")
+        here = [h for h in SIGNATURE if h not in REALM2 and re.search(r'\bid="%s"' % re.escape(h), text)]
+        for heart in here:
+            text = write(text, heart, SIGNATURE[heart][0])
+        open(path, "wb").write(text.replace("\n", nl).encode(enc))
+        done += here
     missing = set(SIGNATURE) - set(REALM2) - set(done)
     if missing:
         raise SystemExit("hearts not found: %s" % sorted(missing))

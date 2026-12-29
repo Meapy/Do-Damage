@@ -6,9 +6,9 @@ Their fights are in BehaviorDb.Ringborn.cs, which shoots by the projectile indic
 the rounds they come in are in ArenaRounds.cs.
 
 Outputs (generated, don't edit):
-- RingbornObjects.xml, in source/Shared/resources/xml/custom and the client's custom/xmls;
+- RingbornObjects.xml, in assets/xml/custom;
 - the sheets RingbornChars8x8.png and RingbornChars16x16.png in the client's custom/images (seven
-  frames a monster), registered for the Rust client by tools/gen_rs_manifest.py.
+  frames a monster), listed in assets/manifest.json.
 Type codes are in MOBS and never change. Drawn with build_realm2.py's helpers. Needs Pillow.
 """
 import os
@@ -22,8 +22,7 @@ import build_realm2 as r2  # noqa: E402
 from build_realm2 import Sheet, char_strip, picture, shot, sub, write_xml  # noqa: E402
 
 ROOT = r2.ROOT
-OUT_XML = [os.path.join(r2.XML_DIR, "custom", "RingbornObjects.xml"),
-           os.path.join(r2.CLIENT, "custom", "xmls", "RingbornObjects.xml")]
+OUT_XML = os.path.join(r2.XML_DIR, "custom", "RingbornObjects.xml")
 CHARS8 = ("ringbornChars8x8", "RingbornChars8x8.png")
 CHARS16 = ("ringbornChars16x16", "RingbornChars16x16.png")
 COLS = 4

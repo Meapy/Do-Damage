@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """The Elder dungeons' smaller monsters', scenery's and traps' looks: their own 8x8 and 16x16 pictures
 (originals_small.json says which) at twice the detail, with tools/elder/drawn/small.py's lights and strikes on
-them. Draws them into sheets, and points the objects' XML at them, in both copies of each file.
+them. Draws them into sheets, and points the objects' XML at them.
 
     python tools/elder/monsters.py            draw, and point the XML at them
     python tools/elder/monsters.py --xml      only point the XML at the sheets as they are
@@ -229,28 +229,27 @@ def patch(block, spec, where):
 
 
 def apply(files=FILES):
-    """Points the monsters in these files, in both copies, at the sheets."""
+    """Points the monsters in these files at the sheets."""
     where, _ = cells()
     left = wanted()
-    for d in bosses.XML_DIRS:
-        seen = set()
-        for name in files:
-            path = os.path.join(d, name)
-            with open(path, encoding="utf-8", newline="") as f:
-                text = f.read()
+    seen = set()
+    for name in files:
+        path = os.path.join(bosses.XML_DIR, name)
+        with open(path, encoding="utf-8", newline="") as f:
+            text = f.read()
 
-            def one(m):
-                spec = left.get(m.group(2))
-                if not spec:
-                    return m.group(0)
-                seen.add(m.group(2))
-                return patch(m.group(0), spec, where)
-            new = re.sub(r'<Object type="(\w+)" id="([^"]+)"[^>]*>.*?</Object>', one, text, flags=re.S)
-            if new != text:
-                with open(path, "w", encoding="utf-8", newline="") as f:
-                    f.write(new)
-        if set(files) == set(FILES) and set(left) - seen:
-            raise SystemExit("no such monster in %s: %s" % (d, sorted(set(left) - seen)))
+        def one(m):
+            spec = left.get(m.group(2))
+            if not spec:
+                return m.group(0)
+            seen.add(m.group(2))
+            return patch(m.group(0), spec, where)
+        new = re.sub(r'<Object type="(\w+)" id="([^"]+)"[^>]*>.*?</Object>', one, text, flags=re.S)
+        if new != text:
+            with open(path, "w", encoding="utf-8", newline="") as f:
+                f.write(new)
+    if set(files) == set(FILES) and set(left) - seen:
+        raise SystemExit("no such monster in %s: %s" % (d, sorted(set(left) - seen)))
     return len(left)
 
 

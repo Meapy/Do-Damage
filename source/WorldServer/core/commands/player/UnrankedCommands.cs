@@ -494,6 +494,13 @@ namespace WorldServer.core.commands.player
                     return false;
                 }
 
+                // a new player's own dungeon (First Steps)
+                if (world.OwnedBy != 0)
+                {
+                    player.SendError(Shared.VisitRules.OwnDungeon(world.GetDisplayName()));
+                    return false;
+                }
+
                 if (party.WorldId == player.World.Id)
                 {
                     player.SendError("Your party members are in the world already!");
@@ -818,22 +825,11 @@ namespace WorldServer.core.commands.player
                 .Keys.Where(_ => _.Account != null && _.Account.AccountId == targetAccId)
                 .FirstOrDefault();
 
-            var servers = player.GameServer.InterServerManager.GetServerList();
-            foreach (var server in servers)
-            {
-                foreach (PlayerInfo plr in server.playerList)
-                {
-                    if (plr.Hidden)
-                    {
-                        player.SendError("Could not find the player to invite.");
-                        return false;
-                    }
-                }
-            }
             if (targetClient != null)
             {
                 if (targetClient.Player == null ||
                     targetClient.Account == null ||
+                    targetClient.Account.Hidden ||
                     !targetClient.Account.Name.Equals(playerName))
                 {
                     player.SendError("Could not find the player to invite.");
@@ -1156,13 +1152,26 @@ namespace WorldServer.core.commands.player
         }
     }
 
-    // /realm: into the Nexus's Realm 2, as /realm2 from outside one.
+    // /realm: into the Nexus's Realm 2, as /realm2 from outside one. No portal leads to the classic
+    // realms any more, so /realm classic takes admins into one, to test there.
     internal class RealmCommand : Command
     {
         public override string CommandName => "realm";
 
-        protected override bool Process(Player player, TickTime time, string args) =>
-            Command.Realm2.EnterNexusRealm2(player);
+        protected override bool Process(Player player, TickTime time, string args)
+        {
+            if (!player.Client.Account.Admin || !args.Trim().Equals("classic", StringComparison.OrdinalIgnoreCase))
+                return Command.Realm2.EnterNexusRealm2(player);
+
+            var realm = player.GameServer.WorldManager.GetRandomRealm();
+            if (realm == null)
+            {
+                player.SendError("No classic realm is open: try again in a moment.");
+                return false;
+            }
+            player.Reconnect(realm);
+            return true;
+        }
     }
 
     internal class RestartWhen : Command
@@ -1194,17 +1203,7 @@ namespace WorldServer.core.commands.player
 
         protected override bool Process(Player player, TickTime time, string args)
         {
-            var servers = player.GameServer.InterServerManager.GetServerList();
-            int hidden = 0;
-            foreach (var server in servers)
-                foreach (PlayerInfo plr in server.playerList)
-                {
-                    if (plr.Hidden)
-                    {
-                        hidden++;
-                    }
-                }
-            var currentPlayersNotIncludingHide = player.World.Players.Count - hidden;
+            var currentPlayersNotIncludingHide = player.World.Players.Values.Count(p => p.Client?.Account?.Hidden != true);
             player.SendInfo($"[{player.World.Id}] {player.World.GetDisplayName()} ({currentPlayersNotIncludingHide} players)");
             return true;
         }
@@ -1261,30 +1260,16 @@ namespace WorldServer.core.commands.player
 
         protected override bool Process(Player player, TickTime time, string args)
         {
-            var servers = player.GameServer.InterServerManager.GetServerList();
-            string playerName = args.ToLower();
-            foreach (var server in servers)
+            if (player.Name.EqualsIgnoreCase(args))
             {
-                foreach (PlayerInfo plr in server.playerList)
-                {
-                    if (plr.Hidden)
-                    {
-                        player.SendError($"Unable to find player: {args}");
-                        return false;
-                    }
-
-                    if (player.Name.ToLower() == playerName.ToLower())
-                    {
-                        player.SendError("You cannot teleport to yourself.");
-                        return false;
-                    }
-                }
+                player.SendError("You cannot teleport to yourself.");
+                return false;
             }
 
             var targets = player.World.GetPlayers();
             foreach (var target in targets)
             {
-                if (!target.Name.EqualsIgnoreCase(args))
+                if (!target.Name.EqualsIgnoreCase(args) || target.Client?.Account?.Hidden == true)
                     continue;
                 player.Teleport(time, target.Id, player.Client.Account.Admin);
                 return true;
@@ -1376,20 +1361,6 @@ namespace WorldServer.core.commands.player
             {
                 player.SendError("You cannot trade.");
                 return false;
-            }
-
-            var servers = player.GameServer.InterServerManager.GetServerList();
-
-            foreach (var server in servers)
-            {
-                foreach (PlayerInfo plr in server.playerList)
-                {
-                    if (plr.Hidden)
-                    {
-                        player.SendError("Usage: /trade <player name>");
-                        return false;
-                    }
-                }
             }
 
             player.RequestTrade(args);
@@ -1553,13 +1524,11 @@ namespace WorldServer.core.commands.player
             }
 
             var acc = player.GameServer.Database.GetAccount(pId, "lastSeen");
-            foreach (var server in servers)
-                foreach (PlayerInfo plr in server.playerList)
-                    if (acc.LastSeen == 0 || plr.Hidden)
-                    {
-                        player.SendInfo($"{name} not online. Has not been seen since the dawn of time.");
-                        return true;
-                    }
+            if (acc.LastSeen == 0)
+            {
+                player.SendInfo($"{name} not online. Has not been seen since the dawn of time.");
+                return true;
+            }
 
             var dt = Utils.FromUnixTimestamp(acc.LastSeen);
             player.SendInfo($"{name} not online. Player last seen {Utils.TimeAgo(dt)}.");

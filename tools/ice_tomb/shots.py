@@ -220,23 +220,23 @@ SPIN = {"Tomb Snowflake": 200, "Frost Axe": 55, "Hailstone": 130, "Ice Boulder":
 
 
 def shots():
-    """name -> (frames, seconds a frame, copies drawn fading behind it); in this order on the sheet"""
+    """name -> (frames, seconds a frame); in this order on the sheet"""
     three = lambda fn: [fn(f) for f in range(3)]  # noqa: E731
     return {
-        "Rime Shard": (three(rime_shard), .07, 1),
-        "Frost Bolt": (three(frost_bolt), .08, 2),
-        "Tomb Snowflake": (three(snowflake), .12, 0),
-        "Glacial Lance": (three(glacial_lance), .06, 3),
-        "Frost Axe": (three(frost_axe), .08, 2),
-        "Aurora Ribbon": (three(aurora_ribbon), .08, 2),
-        "Violet Ribbon": (three(violet_ribbon), .08, 2),
-        "Aurora Spark": (three(aurora_spark), .1, 0),
-        "Hailstone": (three(hailstone), .12, 0),
-        "Frost Fang": (three(frost_fang), .06, 2),
-        "Wraith Wisp": (three(wraith_wisp), .09, 1),
-        "Ice Boulder": (three(ice_boulder), .12, 0),
-        "Frozen Soul": (three(frozen_soul), .11, 1),
-        "Steel Shard": (three(steel_shard), .08, 1),
+        "Rime Shard": (three(rime_shard), .07),
+        "Frost Bolt": (three(frost_bolt), .08),
+        "Tomb Snowflake": (three(snowflake), .12),
+        "Glacial Lance": (three(glacial_lance), .06),
+        "Frost Axe": (three(frost_axe), .08),
+        "Aurora Ribbon": (three(aurora_ribbon), .08),
+        "Violet Ribbon": (three(violet_ribbon), .08),
+        "Aurora Spark": (three(aurora_spark), .1),
+        "Hailstone": (three(hailstone), .12),
+        "Frost Fang": (three(frost_fang), .06),
+        "Wraith Wisp": (three(wraith_wisp), .09),
+        "Ice Boulder": (three(ice_boulder), .12),
+        "Frozen Soul": (three(frozen_soul), .11),
+        "Steel Shard": (three(steel_shard), .08),
     }
 
 

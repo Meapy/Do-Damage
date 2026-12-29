@@ -13,7 +13,6 @@ use bsk_proto::ShowEffect;
 use bsk_render::{AtlasRect, Quad, Renderer, Tint};
 use bsk_world::{Impact, World};
 use std::borrow::Cow;
-use std::collections::HashMap;
 use std::f64::consts::PI;
 
 pub(crate) mod cache;
@@ -153,8 +152,8 @@ pub struct Particles {
     list: Vec<Particle>,
     pending: Vec<Pending>,
     /// Texture colours by object type (`BloodComposition`), and by projectile look.
-    colors: HashMap<u16, Vec<u32>>,
-    flashes: HashMap<i32, Flash>,
+    colors: rustc_hash::FxHashMap<u16, Vec<u32>>,
+    flashes: rustc_hash::FxHashMap<i32, Flash>,
     /// `Camera.startJitter`: when the shaking started.
     jitter_since: Option<i32>,
     rng: u64,
@@ -176,7 +175,7 @@ pub struct Particles {
     /// A hidden pet's line (when, colour): the burst that follows it is hidden too.
     pet_line: Option<(i32, u32)>,
     /// Objects' own effects (`<Effect>`), by object id.
-    emitters: HashMap<i32, Emitter>,
+    emitters: rustc_hash::FxHashMap<i32, Emitter>,
     /// The Conductors standing (`storm.rs`): whose, where and until when.
     conductors: Vec<(i32, f64, f64, i32)>,
     /// Strokes of lightning (`storm.rs`).
@@ -226,7 +225,7 @@ pub struct Particles {
     dusk_on: Option<(i32, i32)>,
     /// The Father's wards on players, by player id (`relic`, looks 34 to 37), for the shell drawn
     /// round them (`ward.rs`).
-    wards: HashMap<i32, WardLook>,
+    wards: rustc_hash::FxHashMap<i32, WardLook>,
     /// The Crucible's ground as we last knew it, for what builds and falls round us
     /// (`relic::GroundWatch`, `crucible_ground`).
     crucible: relic::GroundWatch,

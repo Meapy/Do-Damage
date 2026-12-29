@@ -340,35 +340,6 @@ namespace WorldServer.utils
             }
         }
 
-        public static IEnumerable<Entity> GetNearestEntitiesBySquare(this Entity entity, double dist, ushort? objType, bool seeInvis = false)   //Null for entity
-        {
-            if (entity.World == null)
-                yield break;
-
-            if (objType == null)
-                foreach (var i in entity.World.PlayersCollision.HitTest(entity.X, entity.Y, dist))
-                {
-                    if (!(i is IPlayer ip) || !seeInvis && !ip.IsVisibleToEnemy()) // pets share the map
-                        continue;
-
-                    var d = i.DistTo(entity);
-
-                    if (d < dist)
-                        yield return i;
-                }
-            else
-                foreach (var i in entity.World.EnemiesCollision.HitTest(entity.X, entity.Y, dist))
-                {
-                    if (i.ObjectType != objType.Value)
-                        continue;
-
-                    var d = i.DistTo(entity);
-
-                    if (d < dist)
-                        yield return i;
-                }
-        }
-
         // What a monster aims at or chases: the nearest player within `dist` (GetNearestEntity), or
         // with none, the nearest of the Mechanic's turrets (Turret.NearestFor): players come first.
         // Only for aiming and chasing, never for a check that moves a fight on.
@@ -458,17 +429,6 @@ namespace WorldServer.utils
                 }
 
             return ret;
-        }
-
-        public static Entity GetNearestEntityByGroup(this Entity entity, double dist, string group)
-        {
-            // function speed might be a problem
-            var entities = entity.GetNearestEntitiesByGroup(dist, group).ToArray();
-
-            if (entities.Length <= 0)
-                return null;
-
-            return entities.Aggregate((curmin, x) => curmin == null || x.SqDistTo(entity) < curmin.SqDistTo(entity) ? x : curmin);
         }
 
         public static Entity GetNearestEntityByName(this Entity entity, double dist, string id)

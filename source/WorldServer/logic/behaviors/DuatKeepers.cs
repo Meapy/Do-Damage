@@ -160,22 +160,6 @@ namespace WorldServer.logic.behaviors
         protected static void Mark(Entity host, float x, float y, double r, int ms, uint color, int style = 0) =>
             Strike.Mark(host, new Position(x, y), r, ms, color, style);
 
-        // a steady ring with a wedge `part` (0 to 1) of the way round it filled from the top: how
-        // far a mark has charged (pos2.y -4 less the part; clients before it draw a ring)
-        protected static void ChargeMark(Entity host, float x, float y, double r, int ms, uint color, double part)
-        {
-            var at = new Position(x, y);
-            host.World.BroadcastIfVisible(new ShowEffect
-            {
-                EffectType = EffectType.GroundMark,
-                TargetObjectId = host.Id,
-                Pos1 = at,
-                Pos2 = new Position((float)r, -4 - (float)Math.Clamp(part, 0, 0.999)),
-                Color = new ARGB(color),
-                Duration = ms,
-            }, ref at);
-        }
-
         protected static Entity Make(Entity host, string id, float x, float y)
         {
             var e = host.World.CreateNewEntity(id, x, y, DuatLayout.Height(P(host).Floor));

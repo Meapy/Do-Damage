@@ -13,8 +13,7 @@ Usage:
 
     python tools/build_client_rs.py --account http://188.141.12.3:8080 --package
         As above with that account server built in, then dist/Do-Damage-<os>.zip (the
-        game and a short readme) to hand to other players, as build_client.py --package does
-        for the AIR client. With --web, the page's files go in the zip instead.
+        game and a short readme) to hand to other players. With --web, the page's files go in the zip instead.
 
     python tools/build_client_rs.py --account http://188.141.12.3:8080 --publish
         As above, then publish it to dist/client, which the account server serves at /client/:
@@ -26,7 +25,7 @@ Usage:
         the files the server already has (deploy/deploy.py writes it): only new blobs are written.
         Roll back with: cargo run -p bsk-publish -- rollback --to dist/client --version <x.y.z>
 
-Run tools/gen_rs_manifest.py first if the AIR client's asset lists changed.
+The game's art and data are in assets/, and what the client loads of them in assets/manifest.json.
 """
 
 import argparse
@@ -39,8 +38,8 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CRATE = os.path.join(ROOT, "client-rs")
-SRC = os.path.join(ROOT, "client", "src")
-MANIFEST = os.path.join(CRATE, "assets", "manifest.json")
+SRC = os.path.join(ROOT, "assets")
+MANIFEST = os.path.join(SRC, "manifest.json")
 BIN = "betterskillys"
 UPDATE_KEY = os.path.join(ROOT, "build", "client-update.key")
 
@@ -58,7 +57,9 @@ def manifest_files():
         files.update(p for p in (entry.get("file"), entry.get("mask")) if p)
     files.update(m["ground_xml"] + m["object_xml"] + m["region_xml"])
     files.update([m["particles"], m["fonts"]["regular"], m["fonts"]["bold"]])
+    files.update(f[w] for f in m["fonts"].get("others", []) for w in ("regular", "bold") if w in f)
     files.update(m.get("screens", {}).values())
+    files.update(m.get("texts", {}).values())
     return sorted(files)
 
 

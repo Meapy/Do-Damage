@@ -20,6 +20,7 @@ COPY source/WorldServer/WorldServer.csproj source/WorldServer/
 COPY source/Redis/Redis.csproj source/Redis/
 RUN dotnet restore source/App/App.csproj -r linux-x64 \
  && dotnet restore source/WorldServer/WorldServer.csproj -r linux-x64
+COPY assets/xml/ assets/xml/
 COPY source/ source/
 # Debug, as deploy/deploy.py builds for the VPS (Optimize is on for WorldServer and Shared)
 RUN dotnet publish source/App/App.csproj -c Debug -r linux-x64 --self-contained false --no-restore \
@@ -72,7 +73,7 @@ RUN v=$(tr -d '\r' < /tmp/Cargo.lock | grep -A1 '^name = "wasm-bindgen"$' | sed 
  && test -n "$v" && cargo install wasm-bindgen-cli --version "$v" --locked --root /usr/local
 WORKDIR /src
 COPY client-rs/ client-rs/
-COPY client/src/ client/src/
+COPY assets/ assets/
 COPY tools/build_client_rs.py tools/
 RUN --mount=type=cache,target=/src/client-rs/target,sharing=locked \
     --mount=type=cache,target=/usr/local/cargo/registry,sharing=locked \

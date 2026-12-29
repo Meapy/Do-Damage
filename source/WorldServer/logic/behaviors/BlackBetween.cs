@@ -166,6 +166,7 @@ namespace WorldServer.logic.behaviors
         private readonly bool _lightning;
         private readonly int _style;
         private readonly bool _twoTone;
+        private readonly object _turnKey = new object();
         private readonly byte _heard;
 
         public Starfall(Area area, double extent, double radius, int damage, Cooldown coolDown = new Cooldown(), int perVolley = 1,
@@ -243,11 +244,12 @@ namespace WorldServer.logic.behaviors
             }
         }
 
-        private int _turn;
-
         private void Drop(Entity host, Position at)
         {
-            var (color, trail) = _twoTone && (_turn++ & 1) == 1 ? (_throwColor, _color) : (_color, _throwColor);
+            var odd = false;
+            if (_twoTone)
+                host.StateStorage[_turnKey] = odd = host.StateStorage.TryGetValue(_turnKey, out var last) && last is false;
+            var (color, trail) = odd ? (_throwColor, _color) : (_color, _throwColor);
             Strike.Mark(host, at, _radius, _fillMs, color, _style);
             if (_area != Area.Host && !_lightning)
             {

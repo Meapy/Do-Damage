@@ -64,8 +64,8 @@ fn lines(ui: &mut Ui, size: f32, width: f32) -> Vec<Line> {
     ];
     for p in paragraphs {
         let mut line = String::new();
-        for word in p.split(' ') {
-            let candidate = if line.is_empty() { word.to_owned() } else { format!("{line} {word}") };
+        for (gap, word) in crate::text::words(p) {
+            let candidate = if line.is_empty() { word.to_owned() } else { format!("{line}{gap}{word}") };
             if !line.is_empty() && ui.measure(&candidate, size, true) > width {
                 out.push(Line::Body(std::mem::take(&mut line)));
                 line = word.to_owned();

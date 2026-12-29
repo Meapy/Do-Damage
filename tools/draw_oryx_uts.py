@@ -4,8 +4,7 @@ and helpers.
 
     python tools/draw_oryx_uts.py [--preview <png>]
 
-Writes `OryxUts8x8.png` (client/src/kabam/rotmg/assets/custom/images, `oryxUts8x8`, which
-tools/gen_rs_manifest.py registers for the Rust client), 8 by 8 pixels a cell in the order of CELLS:
+Writes `OryxUts8x8.png` (assets/custom/images, `oryxUts8x8`, listed in assets/manifest.json), 8 by 8 pixels a cell in the order of CELLS:
 
 - the Doom Dirk and the Flying Doom Daggers (DoomedRealms.xml): their old sprites, white and black kept and red put in the shades between (RED_GREYS maps
   each grey to a red; a two-colour sprite gets its red where its dark meets its white);
@@ -25,15 +24,15 @@ import sys
 from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SRC = os.path.join(ROOT, "client", "src")
-OUT = os.path.join(SRC, "kabam", "rotmg", "assets", "custom", "images", "OryxUts8x8.png")
-OUT16 = os.path.join(SRC, "kabam", "rotmg", "assets", "custom", "images", "OryxUts16x16.png")
-ELYSIUM16 = "kabam/rotmg/assets/custom/images/Elysium16x16.png"
+SRC = os.path.join(ROOT, "assets")
+OUT = os.path.join(SRC, "custom", "images", "OryxUts8x8.png")
+OUT16 = os.path.join(SRC, "custom", "images", "OryxUts16x16.png")
+ELYSIUM16 = "custom/images/Elysium16x16.png"
 CELL = 8
 
-DOOMED5 = "kabam/rotmg/assets/doomed/images/lofiObj5.png"
-DOOMED2 = "kabam/rotmg/assets/doomed/images/lofiObj2.png"
-D2 = "kabam/rotmg/assets/prod/images/d2LofiObj.png"
+DOOMED5 = "doomed/images/lofiObj5.png"
+DOOMED2 = "doomed/images/lofiObj2.png"
+D2 = "prod/images/d2LofiObj.png"
 
 # Oryx 5's colours (ElysiumOryx16x16.png, as tools/draw_t15_weapons.py has them)
 SILVER = [(40, 30, 86), (104, 112, 170), (152, 170, 216), (238, 242, 252), (255, 255, 255)]

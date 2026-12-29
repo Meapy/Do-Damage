@@ -6,8 +6,8 @@ import math
 from crucible.caedryn import along
 from crucible.forge import Figure, ramp
 from crucible.upper import pair
-from ice_tomb.court import (AURORA, DARK, DUSK, FROST, GOLD, HORN, ICE, ICE_DEEP, LEATHER, MIDNIGHT, NAVY, PELT, PELT_IN, RED, VIOLET,
-                            curtain, glint, spire, star, tufts)
+from ice_tomb.court import (AURORA, DARK, DUSK, FROST, GOLD, HORN, ICE, ICE_DEEP, LEATHER, MIDNIGHT, NAVY, PELT, PELT_IN, POSE, RED, VIOLET,
+                            curtain, foot, glint, readied, spire, star, tufts)
 
 STONE = ramp("#070b18", "#1a2642", "#33466c", "#566e98", "#8aa4c8", "#cfe0f2")
 LINEN = ramp("#1c1a26", "#645e6c", "#a49c9c", "#d8d0c2", "#f6f0e0", "#ffffff")
@@ -46,12 +46,12 @@ def colossus(f, strike=False):
     for x, a, ln, w in ((-13, -30, 25, 9), (13, 30, 25, 9), (-5, -10, 27, 10), (7, 13, 28, 10), (-20, -52, 19, 8), (20, 52, 19, 8)):
         spire(g, cx + x, 27 + t, a, ln, w, ICE, -.3)
     for d in (-1, 1):
-        x = cx + d * 12
-        g.part(g.limb([(cx + d * 9, 54), (x, 64)], [12, 11]), ICE_DEEP, "round", bias=.2)
-        rock(g, [(x - 9, 64), (x - 6, 60), (x + 6, 60), (x + 9, 64), (x + 10.4, 77.4), (x - 10.4, 77.4)], bevel=3.4)
-        g.crease([(x - 8, 70), (x, 71), (x + 9, 69.4)], -1, smooth=False)
-        g.crease([(x - 1, 71), (x - 2, 77)], -1, smooth=False)
-        spire(g, x + d * 9, 77, d * 34, 9, 5, ICE, .1)
+        x, u = cx + d * 12, foot(f, d, strike)
+        g.part(g.limb([(cx + d * 9, 54), (x, 64 - u)], [12, 11]), ICE_DEEP, "round", bias=.2)
+        rock(g, [(x - 9, 64 - u), (x - 6, 60 - u), (x + 6, 60 - u), (x + 9, 64 - u), (x + 10.4, 77.4 - u), (x - 10.4, 77.4 - u)], bevel=3.4)
+        g.crease([(x - 8, 70 - u), (x, 71 - u), (x + 9, 69.4 - u)], -1, smooth=False)
+        g.crease([(x - 1, 71 - u), (x - 2, 77 - u)], -1, smooth=False)
+        spire(g, x + d * 9, 77 - u, d * 34, 9, 5, ICE, .1)
     rock(g, [(cx - 15, 49), (cx + 15, 49), (cx + 16, 58), (cx + 7, 64), (cx - 7, 64), (cx - 16, 58)], bevel=3, bias=-.3, snow=False)
     g.part(g.poly([(cx - 22, 25 + t), (cx - 8, 20 + t), (cx + 8, 20 + t), (cx + 22, 25 + t), (cx + 25, 38 + t), (cx + 17, 52), (cx - 17, 52), (cx - 25, 38 + t)]), STONE, "bevel", bevel=6.4, bias=.1)
     for pts in (((-22, 33), (-13, 35), (-12, 27)), ((21, 32), (13, 36), (14, 44)), ((-19, 45), (-12, 43), (-11, 51)), ((11, 51), (10, 47)), ((-13, 35), (-11, 40)), ((14, 27), (13, 31))):
@@ -100,8 +100,12 @@ def colossus(f, strike=False):
             rock(g, [(x - q, y), (x, y - q), (x + q, y - q * .3), (x + q * .4, y + q), (x - q * .6, y + q * .8)], bevel=1.1, bias=.4, snow=False)
         ends = ((cx - 29, 57),)
     else:
-        ends = ((cx - 29, 59 + t), (cx + 29, 59 + t))
+        ends = ((cx - 29, 59 + t), (cx + 29, 59 + t if not POSE["ready"] else 14))
     for (x, y), d in zip(ends, (-1, 1)):
+        if y < 30:      # hauled up over its shoulder
+            g.part(g.limb([(cx + 23, 33), (cx + 32, 29), (x, y + 4)], [12, 10, 11]), ICE_DEEP, "round", bias=.3)
+            fist(x, y)
+            continue
         g.part(g.limb([(cx + d * 23, 33 + t), (cx + d * 29, 44 + t), (x, y - 4)], [12, 10, 11]), ICE_DEEP, "round", bias=.3)
         fist(x, y)
     for d in (-1, 1):
@@ -159,6 +163,7 @@ def matron(f, strike=False):
             g.px(x - .5, y - .5, "#ffffff")
 
     # what she holds: a light, cradled
+    ready = POSE["ready"]
     ox, oy = (cx, 53 + t) if not strike else (cx + 62, 34)
     if strike:
         for j, (amp, off, pal) in enumerate(((9, 0, DUSK), (8, 2.4, AURORA), (4, 4.4, AURORA))):
@@ -172,12 +177,18 @@ def matron(f, strike=False):
         hand([(cx - 14, 32), (cx - 24, 27), (cx - 29, 17)], -8)
     else:
         for d in (-1, 1):
-            hand([(cx + d * 15, 31 + t), (cx + d * 25, 35 + t), (cx + d * 30, 25 + t - s * d)], d * 14)
-    r = 9 if not strike else 15
+            if ready:   # her upper hands thrown up, the light between the lower ones swelling
+                hand([(cx + d * 15, 31), (cx + d * 25, 27), (cx + d * 27, 13)], -d * 6)
+            else:
+                hand([(cx + d * 15, 31 + t), (cx + d * 25, 35 + t), (cx + d * 30, 25 + t - s * d)], d * 14)
+    r = 15 if strike else 11.6 if ready else 9
     g.halo(ox - .5, oy - .5, r + 7, AURORA[3], 120)
     if strike:
         for k in range(8):
             star(g, ox + math.cos(k * .785 + .3) * 24, oy + math.sin(k * .785 + .3) * 24, 5.4, GREEN if k % 2 else DUSKY, k * 20, .7)
+    if ready:
+        for k in range(6):
+            star(g, ox + math.cos(k * 1.047) * 17, oy + math.sin(k * 1.047) * 17, 3.4, GREEN if k % 2 else DUSKY, k * 20, .7)
     g.part(g.ell(ox, oy, r), GREEN, "round", bias=-.2)
     g.part(g.ell(ox - 1, oy - 1, r * .66), GREEN, "round", bias=1, line=False, shadow=False)
     star(g, ox, oy, r * .8 + (f == 1), DUSKY, f * 15, 1.4)
@@ -197,7 +208,8 @@ def wolf(g, x, y, k, f, pelt, inner, eye, bite=False, mane=False):
     """A wolf in profile, facing right, head low and hackles up: (x, y) the middle of its back, k its
     size (1: 56 pixels long)."""
     q = lambda a, b: (x + a * k, y + b * k)  # noqa: E731
-    step = (0, 2.6, -2.4)[f] if not bite else 5
+    ready = POSE["ready"]       # crouched, its head down, its teeth showing
+    step = 5 if bite else -3 if ready else (0, 2.6, -2.4)[f]
     w = lambda *n: [v * k for v in n]  # noqa: E731
     # the brush, far legs
     tl = [q(-12, 0), q(-18, 2 - step * .3), q(-23, 7 - step * .4), q(-25.4, 13 - step * .4)]
@@ -229,7 +241,7 @@ def wolf(g, x, y, k, f, pelt, inner, eye, bite=False, mane=False):
         for c in (1.8, 3.8):
             g.px(*q(hx + s + c, by + 2.4), "#0a1226")
     # the ruff: three ragged rows round the neck
-    hx, hy = (20, -6.4) if not bite else (26, -3.6)
+    hx, hy = (26, -3.6) if bite else (18.6, -2.6) if ready else (20, -6.4)
     g.part(g.limb([q(8, -2), q((9 + hx) / 2 + 1, (hy - 3) / 2 - 1), q(hx - 2, hy)], w(17, 14, 9)), pelt, "round", bias=-.1)
     for row, (ox, bias) in enumerate(((6, -.3), (10.4, 0), (14.6 + (3 if bite else 0), .3))):
         for j in range(4):
@@ -239,9 +251,9 @@ def wolf(g, x, y, k, f, pelt, inner, eye, bite=False, mane=False):
     # ears laid back
     for a, m, bias in ((-4.4, inner, .2), (-1, pelt, .1)):
         g.part(g.poly([q(hx + a + 3.4, hy - 3), q(hx + a - .6, hy - 2.6), q(hx + a - 4.6, hy - 10.4)]), m, "bevel", bevel=1.2, bias=bias)
-    jaw = 5 if bite else 1
+    jaw = 5 if bite else 2.6 if ready else 1
     g.part(g.poly([q(hx - 3, hy + 2), q(hx + 4, hy + 3 + jaw * .5), q(hx + 10.6, hy + 2.4 + jaw), q(hx + 9, hy + 4.6 + jaw), q(hx + 1, hy + 6 + jaw * .5)]), inner, "bevel", bevel=1.1, bias=.6)
-    g.part(g.poly([q(hx, hy + 1.4), q(hx + 10.6, hy + 1.6), q(hx + 9.6, hy + 2.6 + jaw), q(hx + 2, hy + 3.6 + jaw * .4)]), RED if bite else DARK, "flat", bias=-1.4, line=False, shadow=False)
+    g.part(g.poly([q(hx, hy + 1.4), q(hx + 10.6, hy + 1.6), q(hx + 9.6, hy + 2.6 + jaw), q(hx + 2, hy + 3.6 + jaw * .4)]), RED if bite or ready else DARK, "flat", bias=-1.4, line=False, shadow=False)
     # the skull: a flat brow, a long muzzle wrinkled over the fangs
     g.part(g.poly([q(hx - 6, hy - .6), q(hx - 2.4, hy - 5.4), q(hx + 2.4, hy - 4.8), q(hx + 5.6, hy - 2.2), q(hx + 12.4, hy - 1.6), q(hx + 13, hy + 1), q(hx + 6, hy + 2.4), q(hx - 1.4, hy + 4.6)]), pelt, "bevel", bevel=2.2 * k, bias=.4)
     g.crease([q(hx + 5.6, hy - .6), q(hx + 8, hy + 1)], -1, smooth=False); g.crease([q(hx + 8, hy - .8), q(hx + 10, hy + .8)], -1, smooth=False)
@@ -264,7 +276,7 @@ def alpha(f, strike=False):
     """The Frostfang Alpha: as big as a horse, a ridge of ice for a mane, an old chain still on it."""
     g = Figure(160 if strike else 80, 80)
     g.shadow_on_floor(36 if not strike else 50, 74.6, 28, 2.4, 100)
-    y = 45.6 + (0, 1, 0)[f]
+    y = 45.6 + (0, 1, 0)[f] + POSE["ready"]
     x = 35 if not strike else 48
     if strike:
         for a, (r, w, m, b) in enumerate(((36, 12, ICE_DEEP, 0), (35, 7.4, ICE, .2), (35, 2.6, FROST, .8))):
@@ -323,7 +335,8 @@ def mummy(f, attack=False):
         g.part(g.poly([(x + k - 2.6, 42), (x + k + 2.4, 42), (x + k + 6, 45.4), (x + k - 2.6, 45.4)]), LINEN, "bevel", bevel=1.2, bias=b)
         g.crease([(x + k + 1, 42.6), (x + k + 2, 45)], -1, smooth=False)
     # the far arm, crossed on its breast as it was buried
-    ax, ay = (cx + 10, 25 + t) if not attack else (cx + 18, 24)
+    ready = POSE["ready"]
+    ax, ay = (cx + 18, 24) if attack else (cx + 12, 21) if ready else (cx + 10, 25 + t)
     wound(g, cx + 1, 18 + t, ax - 3, ay + 2, 5, 4, 3, 2, -.9)
     # the body, stooped forward
     wound(g, cx - 1.4, 32.6, cx + 1.4, 15.4 + t, 9.4, 13.4, 6, 0, .1)
@@ -334,13 +347,15 @@ def mummy(f, attack=False):
     # the near arm, reaching
     if attack:
         el, ha = (cx + 9, 16), (cx + 23, 14)
+    elif ready:     # drawn back over its head
+        el, ha = (cx + 12, 19), (cx + 18, 9)
     else:
         el, ha = (cx + 6, 24 + t), (cx + 17, 20 + t - s * .5)
     wound(g, cx - 3, 17 + t, *el, 6, 5, 3, 0, .2)
     wound(g, *el, *ha, 5, 3.8, 4, 1, .3)
     g.part(g.limb([(ha[0] - 3, ha[1] + 1), (ha[0] - 3, ha[1] + 8), (ha[0] - 5 + s * .5, ha[1] + 13)], [2.2, 2, .9]), LINEN, "flat", bias=-.3)
     for a in (58, 82, 106, 134):
-        P = along(*ha, a)
+        P = along(*ha, a - 62 * ready)
         g.part(g.limb([P(0, 0), P(3.4, 0), P(6, .8)], [1.9, 1.5, .7]), ICE_DEEP, "round", bias=1.2, shadow=False)
     # the head: wound over a skull, the jaw hanging in it
     hx, hy = cx + 5, 9 + t
@@ -381,11 +396,15 @@ def wraith(f, attack=False):
         g.part(g.poly([(x - 1.8, y - 3), (x + 1.8, y - 3), (x + .2, y + 2)]), FROST, "flat", bias=.2, line=False)
     for d in (-1, 1):
         far = 5 * attack * (d > 0)
-        ex, ey = cx + d * 13 + far, 25 + t - 6 * attack * (d > 0)
+        up = POSE["ready"] and d > 0      # one sleeve lifted, a light coming in it
+        ex, ey = cx + d * 13 + far, 25 + t - 6 * attack * (d > 0) - 9 * up
         g.part(g.poly([(cx + d * 6, 16 + t), (cx + d * 11 + far * .6, 18 + t), (ex + d * 3, ey - 3), (ex + d * 2, ey + 7), (ex - d * 3, ey + 3), (cx + d * 6, 26 + t)]), SHROUD, "bevel", bevel=2.4, bias=.4)
         for q in (-1, 0, 1):
-            P = along(ex + d * 2, ey, d * (100 + q * 24) if not far else d * (84 + q * 22))
+            P = along(ex + d * 2, ey, d * (84 + q * 22) if far else 30 + q * 26 if up else d * (100 + q * 24))
             g.part(g.limb([P(0, 0), P(6.4, 0)], [2, .7]), FROST, "round", bias=.4, shadow=False)
+        if up:
+            g.halo(ex + 5, ey - 8, 6, "#a05cff", 130)
+            star(g, ex + 5, ey - 8, 4, DUSKY, 0, .9)
     hy = 13 + t
     g.part(g.poly([(cx - 9, hy + 6), (cx - 8.6, hy - 3), (cx - 3, hy - 9.4), (cx + 5, hy - 10.4), (cx + 11 + s * .4, hy - 7), (cx + 8, hy - 4), (cx + 9.4, hy + 6), (cx, hy + 11)]), SHROUD, "bevel", bevel=3.4, bias=.5)
     g.part(g.poly([(cx - 5, hy + 4), (cx - 4.6, hy - 2), (cx + 1.4, hy - 5.4), (cx + 6.4, hy - 2), (cx + 6.6, hy + 4), (cx + 1, hy + 8)]), DARK, "flat", bias=-1.3)
@@ -403,7 +422,8 @@ def scarab(f, attack=False):
     """A burial scarab, its gold shell full of ice; it opens to bite."""
     g = small()
     g.shadow_on_floor(23, 41, 15, 2, 100)
-    y = 29 + (0, -1, 0)[f]
+    ready = POSE["ready"]       # down on its legs, the shell coming up, the jaws wide
+    y = 29 + (0, -1, 0)[f] + ready
     k = (0, 1.6, -1.6)[f]
     for i, x in enumerate((12, 20, 28)):   # legs
         w = k * (1 if i % 2 else -1)
@@ -414,7 +434,7 @@ def scarab(f, attack=False):
             P = along(20, y - 4, a)
             g.part(g.poly([P(0, -2), P(ln * .7, -4.6), P(ln, 0), P(ln * .7, 3), P(0, 2)]), FROST, "bevel", bevel=1.4, bias=-.2)
     g.part(g.poly([(6, y + 5), (7, y - 4), (14, y - 12), (24, y - 13), (32, y - 7), (34, y + 5)], smooth=False), CHITIN, "round", bias=-.1)
-    lift = 4 if attack else 0
+    lift = 4 if attack else 2 * ready
     g.part(g.poly([(4 - lift, y + 3 - lift * 1.6), (6 - lift, y - 5 - lift * 1.6), (13 - lift, y - 13 - lift), (22, y - 14 - lift * .4), (29, y - 9), (30, y + 2), (18, y + 4)]), SHELL, "round", bias=.1, gain=1.15)
     g.crease([(5 - lift, y + 1 - lift), (15, y - 4 - lift * .6), (29, y - 4)], -1)
     g.crease([(12 - lift, y - 11 - lift), (15, y - 4 - lift * .6), (14, y + 3)], -1)
@@ -424,7 +444,7 @@ def scarab(f, attack=False):
     g.part(g.ell(20 - lift * .5, y - 5 - lift * .4, 1.9), FROST, "round", bias=(.2, .9, .5)[f], shadow=False)
     g.part(g.poly([(29, y - 7), (35, y - 7), (39, y - 2), (39, y + 3), (34, y + 6), (29, y + 4)]), CHITIN, "round", bias=.4)
     for s2, o in ((-1, -2), (1, 3)):   # horned jaws
-        w = 2.4 * attack * s2
+        w = (2.4 * attack + 3.4 * ready) * s2
         g.part(g.limb([(37, y + o * .6), (42, y + o + w), (45.6, y + s2 * .6 + 1 + w * .5)], [3, 2.6, .8]), SHELL, "round", bias=.3)
     g.part(g.limb([(33, y - 6), (37, y - 12), (41, y - 13)], [3.4, 2.6, .8]), SHELL, "round", bias=.4)
     g.dots([(35, y - 2), (36, y - 2), (35, y - 1), (36, y - 1)], EYE); g.px(36, y - 2, "#ffffff")
@@ -434,7 +454,7 @@ def scarab(f, attack=False):
 def hound(f, attack=False):
     g = small(attack)
     g.shadow_on_floor(22 + 4 * attack, 45, 16, 1.8, 100)
-    q = wolf(g, 21.6 if not attack else 25, 28.6 + (0, .8, 0)[f], .8, f, PELT, PELT_IN, EYE, bite=attack)
+    q = wolf(g, 21.6 if not attack else 25, 28.6 + (0, .8, 0)[f] + .8 * POSE["ready"], .8, f, PELT, PELT_IN, EYE, bite=attack)
     for a, b, ln in ((-8, -4, 7), (-1, -4.6, 9)):
         spire(g, *q(a, b), -30, ln, 3.4, ICE, .2)
     if attack:
@@ -467,7 +487,7 @@ def golem(f, attack=False):
         pair(g, cx, k, hy + 1, c)
     tufts(g, [(cx + x, 13 + t) for x in (-11, 11)], 4, 7, PELT, .5)
     for d in (-1, 1):
-        up = 13 * attack
+        up = 13 * attack + 6 * POSE["ready"]
         hx, hy2 = cx + d * (17.4 - 2 * attack), 34 + t - up * 1.7
         g.part(g.limb([(cx + d * 13, 18 + t), (cx + d * 18, 25 + t - up * .6), (hx, hy2 - 3 + up * .4)], [8, 6.4, 7]), ICE_DEEP, "round", bias=.4)
         g.part(g.poly([(hx - 6, hy2 - 3), (hx - 3, hy2 - 6), (hx + 4, hy2 - 6), (hx + 6, hy2 - 1), (hx + 4, hy2 + 5), (hx - 4, hy2 + 5)]), ICE, "bevel", bevel=2.4, bias=.2)
@@ -482,10 +502,11 @@ GARGOYLE = ramp("#0a1020", "#2c3a5a", "#566c92", "#88a2c4", "#c0d4ea", "#ffffff"
 def gargoyle(f, attack=False):
     """An Icicle Gargoyle: grey stone crouched on its ledge, wings hung with ice, horns, a maw."""
     g = small()
-    cx, s = 24, (0, 1, .4)[f]
+    ready = POSE["ready"]
+    cx, s = 24, (0, 2.6, -1.8)[f] if POSE["lively"] else (0, 1, .4)[f]
     g.shadow_on_floor(24, 45.6, 15, 1.8, 100)
     for d in (-1, 1):
-        o = 3 * attack + s
+        o = 3 * attack + s - 4 * ready
         pts = [(cx + d * 5, 21), (cx + d * 12, 10 - o), (cx + d * 20, 5 - o), (cx + d * 22.6, 16 - o * .5), (cx + d * 21, 25), (cx + d * 17, 21), (cx + d * 15, 29), (cx + d * 11, 24), (cx + d * 7, 30)]
         g.part(g.poly(pts), GARGOYLE, "bevel", bevel=2.6, bias=-.4)
         for a, b in ((pts[2], pts[4]), (pts[2], pts[6]), (pts[1], pts[8])):
@@ -508,8 +529,8 @@ def gargoyle(f, attack=False):
         g.part(g.limb([(cx + d * 5, hy - 4), (cx + d * 9, hy - 7), (cx + d * 8.4, hy - 12)], [4, 3, .8]), HORN, "round", bias=.1)
         g.part(g.poly([(cx + d * 6, hy - 2), (cx + d * 12, hy - 5), (cx + d * 8, hy + 3)]), GARGOYLE, "bevel", bevel=1.2, bias=.2)
     g.part(g.poly([(cx - 7, hy - 4), (cx, hy - 7), (cx + 7, hy - 4), (cx + 7, hy + 4), (cx + 3.4, hy + 9), (cx - 3.4, hy + 9), (cx - 7, hy + 4)]), GARGOYLE, "round", bias=.5, gain=1.15)
-    pair(g, cx, 2, hy, "#0a1226"); pair(g, cx, 3, hy, EYE); pair(g, cx, 4, hy, "#ffffff" if attack or f == 1 else EYE); pair(g, cx, 5, hy - 1, "#0a1226"); pair(g, cx, 4, hy - 1, "#0a1226")
-    g.part(g.poly([(cx - 4.4, hy + 3.4), (cx + 4.4, hy + 3.4), (cx + 3, hy + 5.6 + 3 * attack), (cx - 3, hy + 5.6 + 3 * attack)]), FROST if attack else DARK, "flat", shadow=False, bias=.6 if attack else -1)
+    pair(g, cx, 2, hy, "#0a1226"); pair(g, cx, 3, hy, EYE); pair(g, cx, 4, hy, "#ffffff" if attack or ready or f == 1 else EYE); pair(g, cx, 5, hy - 1, "#0a1226"); pair(g, cx, 4, hy - 1, "#0a1226")
+    g.part(g.poly([(cx - 4.4, hy + 3.4), (cx + 4.4, hy + 3.4), (cx + 3, hy + 5.6 + 3 * attack + 1.6 * ready), (cx - 3, hy + 5.6 + 3 * attack + 1.6 * ready)]), FROST if attack else DARK, "flat", shadow=False, bias=.6 if attack else -1)
     for x in (-3, 3):
         g.part(g.poly([(cx + x - 1, hy + 3), (cx + x + 1, hy + 3), (cx + x, hy + 6)]), HORN, "flat", bias=1.4, line=False, shadow=False)
     if attack:
@@ -522,7 +543,8 @@ def wisp(f, attack=False):
     g = small()
     cx, y = 24, 25 + (0, -1.4, -2.6)[f]
     s = (0, 2, -1.6)[f]
-    k = 1.12 if attack else 1
+    ready = POSE["ready"]       # drawn in on itself, its sparks with it
+    k = 1.12 if attack else .82 if ready else 1
     g.shadow_on_floor(24, 45, 6, 1.4, 80)
     g.part(g.poly([(cx - 11 * k, y + 5), (cx - 12 * k, y - 4), (cx - 8 * k, y - 12), (cx - 8 + s, y - 20), (cx - 3, y - 13), (cx + 2 + s, y - 23), (cx + 6, y - 13), (cx + 11 + s, y - 17), (cx + 12 * k, y - 4), (cx + 11 * k, y + 6), (cx + 4, y + 13), (cx + 1 - s, y + 20), (cx - 4, y + 13)], smooth=True), DUSKY, "round", bias=-.3)
     g.part(g.poly([(cx - 8 * k, y + 4), (cx - 8.6 * k, y - 4), (cx - 5, y - 8), (cx - 4 + s * .7, y - 14), (cx, y - 9), (cx + 3 + s * .7, y - 15), (cx + 8, y - 6), (cx + 8 * k, y + 5), (cx + 1, y + 11)], smooth=True), GREEN, "round", bias=.1, line=False, shadow=False)
@@ -534,7 +556,11 @@ def wisp(f, attack=False):
         for a in range(0, 360, 60):
             q = math.radians(a + 20)
             star(g, cx + math.cos(q) * 18, y + math.sin(q) * 17, 3.6, GREEN if a % 120 else DUSKY, 0, .8)
-    for q in range(3):
+    if ready:
+        for a in range(0, 360, 60):
+            q = math.radians(a)
+            star(g, cx + math.cos(q) * 12, y + math.sin(q) * 12, 2.8, GREEN if a % 120 else DUSKY, 0, .9)
+    for q in range(3 * (not ready)):
         a = f * .7 + q * 2.1
         x2, y2 = cx + math.cos(a) * 16, y + 3 + math.sin(a) * 9
         g.part(g.ell(x2, y2, 1.6), GREEN if q % 2 else DUSKY, "round", bias=.9)
@@ -556,6 +582,8 @@ def revenant(f, attack=False):
         g.part(g.poly([(x - 2.6, 33), (x + 1, 31.4), (x + 3, 33.6), (x + .6, 38)]), GOLD, "bevel", bevel=1.1)
     if attack:
         P = along(cx + 14, 23, 82)
+    elif POSE["ready"]:     # the sword back over its shoulder
+        P = along(cx + 15, 20, -22)
     else:
         P = along(cx + 14.4, 28 + t, 14)
     g.part(g.limb([P(-4, 0), P(2, 0)], 2.2, smooth=False), NAVY, "round")
@@ -594,7 +622,8 @@ def serpent(f, attack=False):
     # the hole and the broken ice round it
     g.part(g.ell(22, 40.6, 18, 5.4), PELT, "bevel", bevel=1.6, bias=.2)
     g.part(g.ell(22, 40.4, 14.6, 3.8), NAVY, "flat", bias=-.6, shadow=False)
-    ax = 7 * attack
+    ready = POSE["ready"]       # reared back
+    ax = 7 * attack - 4 * ready
     path = [(18, 42), (13 + s, 34), (17 + s, 26), (25 + s, 21), (24 + ax * .4, 13), (29 + ax, 9 + ax * .5)]
     # the fin down its back, behind
     for x, y, a, ln in ((11 + s, 35, -96, 7), (12 + s, 29, -74, 9), (17 + s, 23, -46, 9), (20 + s, 17, -84, 9), (21 + ax * .4, 11, -50, 9)):
@@ -606,9 +635,9 @@ def serpent(f, attack=False):
     x, y = path[-1]
     for a, ln in ((-60, 9), (-84, 8), (-36, 8)):
         spire(g, x - 2, y - 2, a, ln, 4, FROST, 0)
-    j = 3.4 * attack
+    j = 3.4 * attack + 1.6 * ready
     g.part(g.poly([(x - 2, y + 2), (x + 5, y + 3 + j * .5), (x + 11, y + 3.6 + j), (x + 8, y + 6 + j), (x, y + 6.4)]), SCALE, "bevel", bevel=1.4, bias=-.3)
-    if attack:
+    if attack or ready:
         g.part(g.poly([(x + 2, y + 2), (x + 11, y + 1.6), (x + 9, y + 6), (x + 2, y + 5)]), RED, "flat", bias=-1.2, line=False, shadow=False)
     g.part(g.poly([(x - 5, y), (x - 2, y - 5), (x + 4, y - 5.4), (x + 8, y - 2), (x + 13, y - .4), (x + 12.4, y + 2.4), (x + 4, y + 3.4), (x - 3, y + 4)]), SCALE, "bevel", bevel=2.2, bias=.5)
     for q in (6, 9.4):
@@ -636,7 +665,7 @@ def serpent_below(f, attack=False):
 
 def relic(who, f, attack=False):
     g = small()
-    y = 23 + (0, -1.4, -2)[f]
+    y = 23 + (0, -1.4, -2)[f] - 3 * POSE["ready"]
     cx = 24
     g.shadow_on_floor(24, 45, 8, 1.6, 90)
     if who == "warden":   # a shard of the shield, bound in gold
@@ -669,7 +698,8 @@ def relic(who, f, attack=False):
 
 
 def _frames(fn):
-    return [fn(0), fn(1), fn(2)], fn(0, True)
+    """The idle frames, the strike and, `lively`, how it makes ready for that."""
+    return ([fn(0), fn(1), fn(2)], fn(0, True)) + ((readied(fn, 0),) if POSE["lively"] else ())
 
 
 KEEPERS = {"Rime Colossus": colossus, "Aurora Matron": matron, "Frostfang Alpha": alpha}
@@ -679,7 +709,7 @@ RELICS = {"Rime Relic": "warden", "Aurora Relic": "oracle", "Reaver Relic": "rea
 
 
 def keepers():
-    """name -> ([idle frames], the strike, two cells wide)"""
+    """name -> ([idle frames], the strike, two cells wide[, ready for it])"""
     return {name: _frames(fn) for name, fn in KEEPERS.items()}
 
 
@@ -694,4 +724,4 @@ def relics():
 def all_sprites(only=""):
     """For previews."""
     every = {**keepers(), **minions(), **relics()} if not only else keepers() if only == "keepers" else {**minions(), **relics()}
-    return {n: fr + [a] for n, (fr, a) in every.items()}
+    return {n: fr + a for n, (fr, *a) in every.items()}

@@ -3,7 +3,9 @@ title: Pets
 nav: 37
 section: The Nexus
 icon: The Pen Keeper
-summary: Pets in Do Damage: pet generators, where to get them, feeding and levels at the Pen Keeper, sizes, and every pet.
+summary: Every pet in Do Damage, a RotMG private server: where pet generators drop, how much each pet heals and hits, feeding, levels and sizes at the Pen Keeper.
+head: RotMG pets: every pet, feeding and levels
+shot: pet-keeper
 blurb: A pet follows you, fights for you and heals you.
 ---
 A **pet generator** is an item. Use it and that pet joins your character: it follows you, shoots at

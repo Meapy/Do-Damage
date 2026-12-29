@@ -170,26 +170,75 @@ namespace WorldServer.logic.loot
 
     public class LootTemplates : MobDrops
     {
+        // the Godlands' gods' gear, and the lands' monsters' (R2Mob)
         public static MobDrops[] MountainDrop()
         {
             return
             [
-                new TierLoot(6, ItemType.Weapon, .1),
-                new TierLoot(7, ItemType.Weapon, .06),
-                new TierLoot(8, ItemType.Weapon, .04),
-                new TierLoot(9, ItemType.Weapon, .02),
-                new TierLoot(6, ItemType.Armor, .1),
-                new TierLoot(7, ItemType.Armor, .06),
-                new TierLoot(8, ItemType.Armor, .04),
-                new TierLoot(9, ItemType.Armor, .04),
-                new TierLoot(10, ItemType.Armor, .02),
-                new TierLoot(2, ItemType.Ability, .06),
-                new TierLoot(3, ItemType.Ability, .04),
-                new TierLoot(4, ItemType.Ability, .04),
-                new TierLoot(3, ItemType.Ring, .06),
-                new TierLoot(4, ItemType.Ring, .04)
+                new TierLoot(6, ItemType.Weapon, 0.05),
+                new TierLoot(7, ItemType.Weapon, 0.03),
+                new TierLoot(8, ItemType.Weapon, 0.02),
+                new TierLoot(9, ItemType.Weapon, 0.01),
+                new TierLoot(6, ItemType.Armor, 0.05),
+                new TierLoot(7, ItemType.Armor, 0.03),
+                new TierLoot(8, ItemType.Armor, 0.02),
+                new TierLoot(9, ItemType.Armor, 0.02),
+                new TierLoot(10, ItemType.Armor, 0.01),
+                new TierLoot(2, ItemType.Ability, 0.03),
+                new TierLoot(3, ItemType.Ability, 0.02),
+                new TierLoot(4, ItemType.Ability, 0.02),
+                new TierLoot(3, ItemType.Ring, 0.03),
+                new TierLoot(4, ItemType.Ring, 0.02)
             ];
         }
+        // a realm event's gear (BasicDrop, a dungeon boss's, is twice that)
+        public static MobDrops[] EventDrop()
+        {
+            return
+            [
+                new TierLoot(10, ItemType.Weapon, .035),
+                new TierLoot(11, ItemType.Weapon, .035),
+                new TierLoot(4, ItemType.Ability, .035),
+                new TierLoot(5, ItemType.Ability, .035),
+                new TierLoot(11, ItemType.Armor, .035),
+                new TierLoot(12, ItemType.Armor, .035),
+                new TierLoot(4, ItemType.Ring, .035),
+                new TierLoot(5, ItemType.Ring, .035)
+            ];
+        }
+
+        // the same for each part of an event killed in parts, as EventPartPots
+        public static MobDrops[] EventPartDrop()
+        {
+            return
+            [
+                new TierLoot(10, ItemType.Weapon, .0175),
+                new TierLoot(11, ItemType.Weapon, .0175),
+                new TierLoot(4, ItemType.Ability, .0175),
+                new TierLoot(5, ItemType.Ability, .0175),
+                new TierLoot(11, ItemType.Armor, .0175),
+                new TierLoot(12, ItemType.Armor, .0175),
+                new TierLoot(4, ItemType.Ring, .0175),
+                new TierLoot(5, ItemType.Ring, .0175)
+            ];
+        }
+
+        // and for each of the Pentaract's five towers
+        public static MobDrops[] PentaractDrop()
+        {
+            return
+            [
+                new TierLoot(10, ItemType.Weapon, .01),
+                new TierLoot(11, ItemType.Weapon, .01),
+                new TierLoot(4, ItemType.Ability, .01),
+                new TierLoot(5, ItemType.Ability, .01),
+                new TierLoot(11, ItemType.Armor, .01),
+                new TierLoot(12, ItemType.Armor, .01),
+                new TierLoot(4, ItemType.Ring, .01),
+                new TierLoot(5, ItemType.Ring, .01)
+            ];
+        }
+
         public static MobDrops[] BasicDrop()
         {
             return
@@ -233,7 +282,8 @@ namespace WorldServer.logic.loot
             ];
         }
 
-        public static MobDrops[] PentaractPots()
+        // a realm event's potions: about half of one a kill (BasicPots, a dungeon boss's, is twice that)
+        public static MobDrops[] EventPots()
         {
             return
             [
@@ -246,18 +296,46 @@ namespace WorldServer.logic.loot
             ];
         }
 
+        // the same for an event killed in parts (the statues, the guardian bees, the Gilded Thief's
+        // coffers), for each of them; PentaractPots for each of the Pentaract's five towers
+        public static MobDrops[] EventPartPots()
+        {
+            return
+            [
+                new ItemLoot("Potion of Defense", .04),
+                new ItemLoot("Potion of Attack", .04),
+                new ItemLoot("Potion of Speed", .04),
+                new ItemLoot("Potion of Vitality", .04),
+                new ItemLoot("Potion of Wisdom", .04),
+                new ItemLoot("Potion of Dexterity", .04)
+            ];
+        }
+
+        public static MobDrops[] PentaractPots()
+        {
+            return
+            [
+                new ItemLoot("Potion of Defense", .025),
+                new ItemLoot("Potion of Attack", .025),
+                new ItemLoot("Potion of Speed", .025),
+                new ItemLoot("Potion of Vitality", .025),
+                new ItemLoot("Potion of Wisdom", .025),
+                new ItemLoot("Potion of Dexterity", .025)
+            ];
+        }
+
         public static MobDrops[] StrongerPots()
         {
             return
             [
-                new ItemLoot("Potion of Defense", .2),
-                new ItemLoot("Potion of Attack", .2),
-                new ItemLoot("Potion of Speed", .2),
-                new ItemLoot("Potion of Vitality", .2),
-                new ItemLoot("Potion of Wisdom", .2),
-                new ItemLoot("Potion of Dexterity", .2),
-                new ItemLoot("Potion of Life", .2),
-                new ItemLoot("Potion of Mana", .2)
+                new ItemLoot("Potion of Defense", .1),
+                new ItemLoot("Potion of Attack", .1),
+                new ItemLoot("Potion of Speed", .1),
+                new ItemLoot("Potion of Vitality", .1),
+                new ItemLoot("Potion of Wisdom", .1),
+                new ItemLoot("Potion of Dexterity", .1),
+                new ItemLoot("Potion of Life", .1),
+                new ItemLoot("Potion of Mana", .1)
             ];
         }
     }
@@ -276,18 +354,25 @@ namespace WorldServer.logic.loot
         // Every item a seasonal drop names, in season or not (the forge never makes them)
         public static readonly HashSet<string> Items = new HashSet<string>();
 
+        // its season (TimeOfYear.InSeason) and its drops, in season or not (Tests/LootTablesTests.cs
+        // writes them for the wiki's loot calculator)
+        public readonly string Season;
+        public readonly IReadOnlyList<LootDef> Drops;
+
         public SeasonalThreshold(string season, double threshold, params MobDrops[] children)
         {
-            var named = new List<LootDef>();
+            var drops = new List<LootDef>();
             foreach (var i in children)
-                i.Populate(named);
-            Items.UnionWith(named.Where(d => d.Item != null).Select(d => d.Item));
+                i.Populate(drops, new LootDef(null, -1, threshold));
+            Items.UnionWith(drops.Where(d => d.Item != null).Select(d => d.Item));
+            Season = season;
+            Drops = drops;
 
-            if(!TimeOfYear.InSeason(season)) 
+            if (!TimeOfYear.InSeason(season))
                 return;
 
-            foreach (var i in children)
-                i.Populate(LootDefs, new LootDef(null, -1, threshold));
+            foreach (var drop in drops)
+                LootDefs.Add(drop);
         }
     }
 }

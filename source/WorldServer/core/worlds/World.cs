@@ -116,10 +116,6 @@ namespace WorldServer.core.worlds
         public WorldBranch WorldBranch { get; private set; }
         public World ParentWorld { get; set; }
 
-        // used for behaviour system
-        // Hashset to have non duplicates
-        private readonly HashSet<string> Labels = new HashSet<string>();
-
         public World(GameServer gameServer, int id, WorldResource resource, World parent = null)
         {
             GameServer = gameServer;
@@ -162,10 +158,6 @@ namespace WorldServer.core.worlds
 
         // the least sight radius players get here (WorldResource.MinSightRadius)
         public int MinSightRadius { get; private set; }
-
-        public bool HasLabel(string labelName) => Labels.Contains(labelName.ToLower());
-        public bool SetLabel(string labelName) => Labels.Equals(labelName.ToLower());
-        public bool RemoveLabel(string labelName) => Labels.Remove(labelName.ToLower());
 
         public virtual bool AllowedAccess(Client client) => true;
 
@@ -234,7 +226,7 @@ namespace WorldServer.core.worlds
                 return false;
             var id = client.Account.AccountId;
             if (OwnedBy != 0 && OwnedBy != id)
-                return client.Account.Admin;
+                return client.Account.IsAdmin;
             if ((!Begun || _comped.ContainsKey(id)) && _invited.TryGetValue(id, out var until))
             {
                 if (DateTime.UtcNow < until)
@@ -243,6 +235,13 @@ namespace WorldServer.core.worlds
             }
             return AllowedAccess(client);
         }
+
+        // what somebody CanEnter turns away is told
+        public string WhyNoEntry() =>
+            SealedDungeons.WhyAdminsOnly(IdName)
+            ?? (OwnedBy != 0 ? $"That {GetDisplayName()} is another player's own: nobody else can go in." : NoEntry);
+
+        protected virtual string NoEntry => $"You can't go into {GetDisplayName()} right now.";
 
         public void Broadcast(OutgoingMessage outgoingMessage)
         {
@@ -332,23 +331,6 @@ namespace WorldServer.core.worlds
                     player.Client.SendPacket(outgoingMessage);
         }
 
-        public void BroadcastToPlayer(OutgoingMessage outgoingMessage, int playerId)
-        {
-            foreach (var player in Players.Values)
-                if (player.Id == playerId)
-                {
-                    player.Client.SendPacket(outgoingMessage);
-                    break;
-                }
-        }
-
-        public void BroadcastToPlayers(OutgoingMessage outgoingMessage, List<int> playerIds)
-        {
-            foreach (var player in Players.Values)
-                if (playerIds.Contains(player.Id))
-                    player.Client.SendPacket(outgoingMessage);
-        }
-
         // the Arena overrides this to hear "GO" (DoomedBattleArena)
         public virtual void ChatReceived(Player player, string text)
         {
@@ -419,16 +401,6 @@ namespace WorldServer.core.worlds
 
         public IEnumerable<Player> GetPlayers() => Players.Values;
 
-        public Position? GetRegionPosition(TileRegion region)
-        {
-            if (Map.Regions.All(t => t.Value != region))
-                return null;
-
-            var reg = Map.Regions.Single(t => t.Value == region);
-
-            return new Position() { X = reg.Key.X, Y = reg.Key.Y };
-        }
-
         // on stacked floors, those of the floor that has them (its height comes from where they are, AddToWorld)
         public virtual KeyValuePair<IntPoint, TileRegion>[] GetSpawnPoints() =>
             (Levels?.FirstOrDefault(l => l.Regions.Values.Contains(TileRegion.Spawn)) ?? Map).Regions.Where(t => t.Value == TileRegion.Spawn).ToArray();
@@ -468,8 +440,6 @@ namespace WorldServer.core.worlds
                 }
             return best;
         }
-
-        public virtual KeyValuePair<IntPoint, TileRegion>[] GetRegionPoints(TileRegion region) => Map.Regions.Where(t => t.Value == region).ToArray();
 
         /// <summary>The region's squares on every floor (Map's alone in a flat world), each with the
         /// height of the ground there (its floor's, plus a Lift).</summary>
@@ -850,6 +820,7 @@ namespace WorldServer.core.worlds
                 if (entity is Player p)
                     p.Client.SendPacket(Layers());
             }
+            HadTurret |= entity is Turret;
             if (entity is Player player)
             {
                 if (!player.IsAdmin)
@@ -949,24 +920,6 @@ namespace WorldServer.core.worlds
                 action?.Invoke(player);
         }
 
-        public void ObjsWithin(Entity host, double radius, List<Entity> enemies)
-        {
-            var radSqr = radius * radius;
-            foreach (var enemy in EnemiesCollision.HitTest(host.X, host.Y, radius))
-            {
-                if (enemy.SqDistTo(host.X, host.Y) >= radSqr)
-                    continue;
-                enemies.Add(enemy);
-            }
-        }
-
-        public void WorldAnnouncement(string message)
-        {
-            var announcement = string.Concat("<ANNOUNCMENT> ", message);
-            foreach (var player in Players.Values)
-                player.SendInfo(announcement);
-        }
-
         protected void FromWorldMap(Stream dat)
         {
             var now = DateTime.UtcNow;
@@ -1036,6 +989,8 @@ namespace WorldServer.core.worlds
         // monsters' shots followed against the Mechanic's turrets (TurretShots.cs), made with the
         // first shot fired in this world
         private TurretShots _turretShots;
+        /// <summary>Whether a Mechanic has put a turret up here: until one has, nothing looks for them.</summary>
+        public bool HadTurret { get; private set; }
         public TurretShots TurretShots => _turretShots ??= new TurretShots(this);
 
         // FindPlayerTarget, or with no player to go for, the nearest turret within `turretRange`
@@ -1121,9 +1076,40 @@ namespace WorldServer.core.worlds
             }
             catch (Exception e)
             {
-                Console.WriteLine($"World Tick: {e.Message} \n trace: {e.StackTrace}");
+                LogTickError("the world", e);
                 return false;
             }
+        }
+
+        // One entity's tick. An error in it is that entity's alone: the rest of the world goes on,
+        // or one broken monster would stop every other one's tick, and the players' updates.
+        private void TickEntity(Entity entity, ref TickTime time)
+        {
+            try
+            {
+                entity.Tick(ref time);
+            }
+            catch (Exception e)
+            {
+                LogTickError(entity.ObjectDesc?.IdName ?? entity.GetType().Name, e);
+            }
+            if (entity.Dead)
+                EntitiesToRemove.Add(entity);
+        }
+
+        // an error that comes back every tick is logged once in ten seconds, with how often it came
+        private const int TickErrorEvery = 10000;
+        private long _tickErrorAt = -TickErrorEvery;
+        private int _tickErrors;
+
+        private void LogTickError(string whose, Exception e)
+        {
+            _tickErrors++;
+            if (Environment.TickCount64 - _tickErrorAt < TickErrorEvery)
+                return;
+            StaticLogger.Instance.Error($"[{IdName} {Id}] Tick of {whose} failed ({_tickErrors} since the last of these): {e}");
+            _tickErrorAt = Environment.TickCount64;
+            _tickErrors = 0;
         }
 
         public WorldTimer StartNewTimer(int timeMs, Action<World, TickTime> callback)
@@ -1266,9 +1252,7 @@ namespace WorldServer.core.worlds
             foreach (var player in Players.Values)
             {
                 var started = Stopwatch.GetTimestamp();
-                player.Tick(ref time);
-                if (player.Dead)
-                    EntitiesToRemove.Add(player);
+                TickEntity(player, ref time);
                 // one player holding up everyone's tick: whose, and where
                 var ms = Stopwatch.GetElapsedTime(started).TotalMilliseconds;
                 if (ms > 200)
@@ -1277,41 +1261,21 @@ namespace WorldServer.core.worlds
             Profile.Mark(TickProfile.Phase.Players);
 
             foreach (var sellable in SellableObjects.Values)
-            {
-                sellable.Tick(ref time);
-                if (sellable.Dead)
-                    EntitiesToRemove.Add(sellable);
-            }
+                TickEntity(sellable, ref time);
 
             foreach (var stat in StaticObjects.Values)
-            {
-                stat.Tick(ref time);
-                if (stat.Dead)
-                    EntitiesToRemove.Add(stat);
-            }
+                TickEntity(stat, ref time);
             // monsters' shots against the Mechanic's turrets (TurretShots.cs)
             _turretShots?.Tick();
 
             foreach (var portal in Portals.Values)
-            {
-                portal.Tick(ref time);
-                if (portal.Dead)
-                    EntitiesToRemove.Add(portal);
-            }
+                TickEntity(portal, ref time);
 
             foreach (var container in Containers.Values)
-            {
-                container.Tick(ref time);
-                if (container.Dead)
-                    EntitiesToRemove.Add(container);
-            }
+                TickEntity(container, ref time);
 
             foreach (var pet in Pets.Values)
-            {
-                pet.Tick(ref time);
-                if (pet.Dead)
-                    EntitiesToRemove.Add(pet);
-            }
+                TickEntity(pet, ref time);
 
             Profile.Mark(TickProfile.Phase.Objects);
 
@@ -1324,20 +1288,14 @@ namespace WorldServer.core.worlds
                     // ticking them here too ran their behaviour timers twice as fast near players
                     if (entity is not Enemy)
                         continue;
-                    entity.Tick(ref time);
-                    if (entity.Dead)
-                        EntitiesToRemove.Add(entity);
+                    TickEntity(entity, ref time);
                 }
                 Profile.CountActive(active.Count);
             }
             else
             {
                 foreach (var entity in Enemies.Values)
-                {
-                    entity.Tick(ref time);
-                    if (entity.Dead)
-                        EntitiesToRemove.Add(entity);
-                }
+                    TickEntity(entity, ref time);
             }
 
             Profile.Mark(TickProfile.Phase.Enemies);
@@ -1367,7 +1325,14 @@ namespace WorldServer.core.worlds
             Profile.Mark(TickProfile.Phase.AddRemove);
 
             foreach (var player in Players.Values)
-                player.UpdateState(time.ElapsedMsDelta);
+                try
+                {
+                    player.UpdateState(time.ElapsedMsDelta);
+                }
+                catch (Exception e)
+                {
+                    LogTickError($"{player.Name}'s view", e);
+                }
             Profile.Mark(TickProfile.Phase.Updates);
         }
 

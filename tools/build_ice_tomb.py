@@ -32,10 +32,8 @@ rest: BehaviorDb.IceTomb.cs. The rooms stand on a grid joined by long narrow hal
 server can tell them apart.
 
 Outputs (generated, don't edit): the map, source/Shared/resources/worlds/Dungeons/Ice Tomb.jm;
-IceTombGrounds.xml and IceTombObjects.xml in source/Shared/resources/xml/custom and the client's
-custom/xmls; the sheets IceTomb8x8.png, 16x16 and 48x48, IceTombShots32x32.png and
-IceTombChars48x48.png and 80x80 in the client's custom/images (registered for the Rust client by
-tools/gen_rs_manifest.py). Art: tools/ice_tomb/ (art.py names what each file draws). Type codes stay in tools/ice_tomb/types.json.
+IceTombGrounds.xml and IceTombObjects.xml in assets/xml/custom; the sheets IceTomb8x8.png, 16x16 and 48x48, IceTombShots32x32.png and
+IceTombChars48x48.png and 80x80 in the client's custom/images (listed in assets/manifest.json). Art: tools/ice_tomb/ (art.py names what each file draws). Type codes stay in tools/ice_tomb/types.json.
 Needs Pillow.
 """
 import base64
@@ -57,15 +55,13 @@ from build_black_between import Grid, Chars, sub, texture, shot, foe, write_xml 
 import boss_pets  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-XML_DIR = os.path.join(ROOT, "source", "Shared", "resources", "xml")
-CLIENT = os.path.join(ROOT, "client", "src", "kabam", "rotmg", "assets")
+XML_DIR = os.path.join(ROOT, "assets", "xml")
+CLIENT = os.path.join(ROOT, "assets")
 IMAGES = os.path.join(CLIENT, "custom", "images")
 OUT_MAP = os.path.join(ROOT, "source", "Shared", "resources", "worlds", "Dungeons", "Ice Tomb.jm")
 OUT_XML = {
-    "grounds": [os.path.join(XML_DIR, "custom", "IceTombGrounds.xml"),
-                os.path.join(CLIENT, "custom", "xmls", "IceTombGrounds.xml")],
-    "objects": [os.path.join(XML_DIR, "custom", "IceTombObjects.xml"),
-                os.path.join(CLIENT, "custom", "xmls", "IceTombObjects.xml")],
+    "grounds": os.path.join(XML_DIR, "custom", "IceTombGrounds.xml"),
+    "objects": os.path.join(XML_DIR, "custom", "IceTombObjects.xml"),
 }
 TYPES = os.path.join(ROOT, "tools", "ice_tomb", "types.json")
 GROUND_TYPES = (0xCA00, 0xCA40)
@@ -77,8 +73,8 @@ SHEET48 = ("iceTomb48x48", "IceTomb48x48.png")
 CHARS48 = ("iceTombChars48x48", "IceTombChars48x48.png")
 CHARS80 = ("iceTombChars80x80", "IceTombChars80x80.png")
 # icons other XML names by their cell: the first on their sheets, so they never move
-PLATINUM_SWORD_CELL = 0x00  # on IceTomb8x8.png (DoomedRealms.xml, both copies)
-# the Court's white-bag treasures, on IceTomb16x16.png (CustomItems.xml, both copies)
+PLATINUM_SWORD_CELL = 0x00  # on IceTomb8x8.png (DoomedRealms.xml)
+# the Court's white-bag treasures, on IceTomb16x16.png (CustomItems.xml)
 EDICT_CELL, RIMEJAW_CELL = 0x00, 0x01
 # the tomb's walls stand this many tiles tall (<WallHeight>, the Rust client's draw_wall), their
 # frosted brow on top and plain blocks below (<WallBase>, cells after the sword's)
@@ -378,7 +374,7 @@ WALLS = []   # (the wall's element, a glacier wall?), for main() to give each it
 
 def objects(types, s8, s16, shots32, s48, c48, c80):
     out = []
-    for name, (frames, time, ghosts) in shot_art.shots().items():
+    for name, (frames, time) in shot_art.shots().items():
         e = ET.Element("Object", {"type": types.get(name, OBJECT_TYPES), "id": name})
         sub(e, "Class", "Projectile")
         cells = [shots32.add(f) for f in frames]
@@ -388,8 +384,6 @@ def objects(types, s8, s16, shots32, s48, c48, c80):
             texture(sub(anim, "Frame", time=time), SHOTS32[0], idx)
         if name in shot_art.SPIN:
             sub(e, "Rotation", shot_art.SPIN[name])
-        if ghosts:
-            sub(e, "Afterimage", ghosts)
         out.append(e)
 
     # the walls: blocks of old ice, frosted on top; some with a sconce of blue flame
@@ -499,7 +493,7 @@ def objects(types, s8, s16, shots32, s48, c48, c80):
         return e
 
     # the tomb's dead
-    rows48 = {name: c48.add(frames, attack) for name, (frames, attack) in dead.minions().items()}
+    rows48 = {name: c48.add(*frames) for name, frames in dead.minions().items()}
     for name, (hp, defense, size, flags, shots) in MINIONS.items():
         alts = [rows48["Rime Serpent Below"]] if name == "Rime Serpent" else []
         e = character(name, CHARS48[0], rows48[name], size, hp, defense, shots, flags, alts, sound=SOUNDS.get(name))
@@ -574,7 +568,7 @@ def objects(types, s8, s16, shots32, s48, c48, c80):
     def row(a):
         if a not in rows:
             fr = sprites[a]
-            rows[a] = c80.add(fr[:3], fr[3])
+            rows[a] = c80.add(fr[:3], *fr[3:])
         return rows[a]
 
     for name, (a, alts, hp, defense, display, shots) in COURT.items():

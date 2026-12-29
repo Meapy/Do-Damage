@@ -2,9 +2,9 @@
 
     python tools/draw_ability_fx.py [--preview <png>]
 
-Writes `AbilityFx8x8.png` (client/src/kabam/rotmg/assets/custom/images), 8 by 8 pixels a cell, a
+Writes `AbilityFx8x8.png` (assets/custom/images), 8 by 8 pixels a cell, a
 cell per entry of SOURCES; the projectiles in CustomProj.xml use it as `abilityFx8x8`
-(tools/gen_rs_manifest.py registers it for the Rust client). Needs Pillow.
+(listed in assets/manifest.json). Needs Pillow.
 """
 import colorsys
 import os
@@ -13,14 +13,14 @@ import sys
 from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SRC = os.path.join(ROOT, "client", "src")
-OUT = os.path.join(SRC, "kabam", "rotmg", "assets", "custom", "images", "AbilityFx8x8.png")
+SRC = os.path.join(ROOT, "assets")
+OUT = os.path.join(SRC, "custom", "images", "AbilityFx8x8.png")
 CELL = 8
 
-# (projectile, the sheet it's drawn from under client/src, its index there, recolour)
+# (projectile, the sheet it's drawn from under assets, its index there, recolour)
 SOURCES = [
     # the Thousand Suns Spell's shot: the Idol Wave with its orange turned bright yellow
-    ("Thousand Suns Wave", "kabam/rotmg/assets/prod/images/lofiObj3.png", 0x4e, "yellow"),
+    ("Thousand Suns Wave", "prod/images/lofiObj3.png", 0x4e, "yellow"),
 ]
 
 

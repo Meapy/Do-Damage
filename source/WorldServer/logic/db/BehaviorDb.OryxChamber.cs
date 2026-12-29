@@ -186,10 +186,10 @@ namespace WorldServer.logic
 
         // four Anti-Spectators, one every `gap` ms: they circle 12 tiles out, punishing anyone who
         // stands back to watch
-        private static State[] O1AntiSpectators(string p, int gap) => Enumerable.Range(0, 4).Select(i =>
+        private static IEnumerable<State> O1AntiSpectators(string p, int gap) => Enumerable.Range(0, 4).Select(i =>
             i < 3
                 ? new State(p + " Anti " + i, new Spawn("Anti-Spectator", 1, 1, 90000), new TimedTransition(gap, p + " Anti " + (i + 1)))
-                : new State(p + " Anti " + i, new Spawn("Anti-Spectator", 1, 1, 90000))).ToArray();
+                : new State(p + " Anti " + i, new Spawn("Anti-Spectator", 1, 1, 90000)));
 
         // White Planet's opening and returning volleys
         private static IStateChildren[] O1PlanetVolleys() => new IStateChildren[]

@@ -79,15 +79,38 @@ namespace Shared.crucible
         /// Who goes on the leaderboard for a climb, and for what: `banked` holds the last floor each
         /// climber was there to clear and the seconds into the climb it fell at. Those there for the
         /// climb's last floor share its entry unless they fell after it; from ExitFloor up a floor
-        /// cleared is kept whatever comes after, so whoever left by its portal, or fell further up,
-        /// has an entry of their own for it. Best first.
+        /// cleared is kept whatever comes after, so one that somebody left by its portal, or fell
+        /// above, has an entry too, with everyone who cleared it (those who climbed on as well).
+        /// Best first.
         public static List<CrucibleStanding> Standings(IReadOnlyDictionary<string, (int Floor, int Seconds)> banked,
             int cleared, ISet<string> fallen) =>
             banked.Where(b => b.Value.Floor >= ExitFloor || b.Value.Floor > 0 && b.Value.Floor == cleared && !fallen.Contains(b.Key))
                 .GroupBy(b => b.Value)
-                .Select(g => new CrucibleStanding(g.Key.Floor, g.Key.Seconds, g.Select(b => b.Key).OrderBy(n => n, StringComparer.OrdinalIgnoreCase).ToList()))
+                .Select(g => new CrucibleStanding(g.Key.Floor, g.Key.Seconds,
+                    (g.Key.Floor >= ExitFloor ? banked.Where(b => b.Value.Floor >= g.Key.Floor) : g)
+                        .Select(b => b.Key).OrderBy(n => n, StringComparer.OrdinalIgnoreCase).ToList()))
                 .OrderByDescending(s => s.Floor).ThenBy(s => s.Seconds)
                 .ToList();
+
+        /// The climbs that hold a place, of a board's climbs best first: each has to bring a player
+        /// no better one has. So a player's (or a group's) best climb is on the board and their
+        /// others don't fill it, and nobody's best climb is ever left out. The leaderboard
+        /// (DbCrucibleRuns) and the Hall of Champions (ChampionSweep) both go by it.
+        public static IEnumerable<T> Places<T, TKey>(IEnumerable<T> climbs, Func<T, IEnumerable<TKey>> players, IEqualityComparer<TKey> same = null)
+        {
+            var seen = new HashSet<TKey>(same);
+            foreach (var climb in climbs)
+            {
+                var before = seen.Count;
+                seen.UnionWith(players(climb));
+                if (seen.Count > before)
+                    yield return climb;
+            }
+        }
+
+        /// What a climb reached, in the server's words: "floor 5 of 10", or "conquered".
+        public static string Reached(int floors) =>
+            floors >= Floors.Count ? "conquered" : $"floor {floors} of {Floors.Count}";
 
         private static readonly HashSet<string> WhiteBagIds = new HashSet<string>(Floors.Select(f => f.WhiteBag));
 
@@ -193,6 +216,8 @@ namespace Shared.crucible
             // X. Caedryn (94: the first of his crafts to hit nobody)
             [89] = "The Duel", [90] = "Five Relics", [91] = "The Tower Remembers", [92] = "The Last Ascent", [93] = "The Crown",
             [94] = "Off Balance",
+            // the Elder Ice Tomb's Court (2.7.10), an encounter of its own (FloorNumber ElderIceTombFloor)
+            [95] = "Avalanche Siege", [96] = "Stolen Dawn", [97] = "The Great Hunt", [98] = "The Long Night",
         };
 
         /// The "floor" an Ice Tomb banner carries: clients from 2.6.9 show floors from 10 on as
@@ -203,6 +228,10 @@ namespace Shared.crucible
         /// The "floor" the Duat's banners carry (clients from 2.7.2 on).
         public const byte DuatFloor = 11;
         public const byte VeilFalls = 55;
+
+        /// The "floor" the Elder Ice Tomb's banners carry (clients from 2.7.10 on).
+        public const byte ElderIceTombFloor = 12;
+        public const byte AvalancheSiege = 95, StolenDawn = 96, GreatHunt = 97, LongNight = 98;
 
         public static string Name(byte cue) => Names.TryGetValue(cue, out var n) ? n : "";
     }

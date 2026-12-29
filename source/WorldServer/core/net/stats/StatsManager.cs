@@ -229,18 +229,6 @@ namespace WorldServer.core.net.stats
         private const double MIN_MOVE_SPEED = 0.004;
         private const double MAX_MOVE_SPEED = 0.0096;
 
-        public double MoveSpeed(double multiplier)
-        {
-            if (Owner.HasConditionEffect(ConditionEffectIndex.Slowed))
-                return MIN_MOVE_SPEED * multiplier;
-            var spdMult = MIN_MOVE_SPEED + this[4] / (double)75.0 * (MAX_MOVE_SPEED - MIN_MOVE_SPEED);
-            if (Owner.HasConditionEffect(ConditionEffectIndex.Speedy))
-                spdMult *= 1.35;
-            else if (Owner.HasConditionEffect(ConditionEffectIndex.Swift))
-                spdMult *= 1.175;
-            return spdMult * multiplier;
-        }
-
         public double GetAttackMult()
         {
             if (Owner.HasConditionEffect(ConditionEffectIndex.Weak))

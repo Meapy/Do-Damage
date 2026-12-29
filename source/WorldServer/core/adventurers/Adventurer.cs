@@ -8,7 +8,7 @@ using WorldServer.networking.packets.outgoing;
 namespace WorldServer.core.adventurers
 {
     /// <summary>
-    /// One of the Lantern Company (SETUP-LOCAL.md, "The Lantern Company"; drawn by
+    /// One of the Lantern Company (docs/changes/2026-12.md, "The Lantern Company"; drawn by
     /// tools/draw_company.py): an NPC who walks about the Nexus (NexusCompany) or Realm 2
     /// (RealmCompany). A static object that walks, not an Enemy as the Nexus's villagers are: in a
     /// realm a Scepter's lightning and poisons would find an Enemy, invincible or not. So nothing

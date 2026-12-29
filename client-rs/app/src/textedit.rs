@@ -22,6 +22,9 @@ pub mod boxes {
         /// It takes the keys now (the chat being typed, an NPC asking a name): the keyboard
         /// opens for it by itself; the others open it when tapped.
         pub typing: bool,
+        /// The keys go to it now, on a desktop: Korean, Japanese and Chinese are typed through the
+        /// system's input method while one of these shows (`App::input_method`).
+        pub keys: bool,
     }
 
     thread_local! {
@@ -40,7 +43,17 @@ pub mod boxes {
     pub fn shown(rect: [f32; 4], text: &str, masked: bool, typing: bool) {
         let dy = OFFSET.with(|o| o.get());
         let rect = [rect[0], rect[1] + dy, rect[2], rect[3]];
-        SHOWN.with(|s| s.borrow_mut().push(TextBox { rect, text: text.to_owned(), masked, typing }));
+        SHOWN.with(|s| s.borrow_mut().push(TextBox { rect, text: text.to_owned(), masked, typing, keys: typing }));
+    }
+
+    /// The box just drawn takes the keys whenever it shows, though a phone's keyboard waits for a
+    /// tap (the Scrying Glass's chat).
+    pub fn takes_keys() {
+        SHOWN.with(|s| {
+            if let Some(b) = s.borrow_mut().last_mut() {
+                b.keys = true;
+            }
+        });
     }
 
     /// The frame's text boxes, kept as the last frame's.
@@ -48,6 +61,18 @@ pub mod boxes {
         let boxes = SHOWN.with(|s| std::mem::take(&mut *s.borrow_mut()));
         LAST.with(|l| *l.borrow_mut() = boxes.clone());
         boxes
+    }
+
+    /// Where the box a finger tapped is among this frame's: `i` its place among the `last`
+    /// frame's, `at` where it was tapped. It's the same box while the same boxes show, wherever
+    /// they've moved to: Android's keyboard shrinks the page as it opens, which moves them out
+    /// from under the tap. With other boxes shown, the one now under the tap, if any.
+    #[cfg(any(test, target_arch = "wasm32"))]
+    pub fn follow(last: &[TextBox], now: &[TextBox], i: usize, at: (f32, f32)) -> Option<usize> {
+        if i < now.len() && last.len() == now.len() && last.iter().zip(now).all(|(a, b)| a.masked == b.masked) {
+            return Some(i);
+        }
+        now.iter().position(|b| at.0 >= b.rect[0] && at.1 >= b.rect[1] && at.0 < b.rect[0] + b.rect[2] && at.1 < b.rect[1] + b.rect[3])
     }
 
     /// Whether a point was on a text box last frame.
@@ -469,6 +494,22 @@ pub mod clipboard {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn the_tapped_box_is_followed_as_the_keyboard_moves_it() {
+        let form = |y: f32, h: f32| -> Vec<boxes::TextBox> {
+            (0..4).map(|i| boxes::TextBox { rect: [10.0, y + i as f32 * h * 2.0, 100.0, h], text: String::new(), masked: i > 1, typing: false, keys: false }).collect()
+        };
+        let (before, after) = (form(100.0, 30.0), form(20.0, 12.0));
+        // the Password box, tapped, then moved from under the finger by the shrunk page
+        let at = (50.0, 235.0);
+        assert_eq!(boxes::follow(&before, &before, 2, at), Some(2));
+        assert_eq!(boxes::follow(&before, &after, 2, at), Some(2));
+        // another screen: only a box that's under the tap
+        assert_eq!(boxes::follow(&before, &after[..1], 2, at), None);
+        assert_eq!(boxes::follow(&before, &before[2..3], 2, at), Some(0));
+        assert_eq!(boxes::follow(&before, &[], 2, at), None);
+    }
 
     #[test]
     fn editing() {

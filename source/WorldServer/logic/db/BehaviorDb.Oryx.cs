@@ -45,7 +45,7 @@ namespace WorldServer.logic
 
         private _ Oryx = () => Behav()
             // Stage 4 of the Oryx chain (castle guardians, Janus, Oryx 1, 2, 3, 4 and 5). BossStats puts
-            // every stage on one difficulty curve; SETUP-LOCAL.md has the table.
+            // every stage on one difficulty curve.
             .Init(O2,
                 new State(
                     new BossStats(60000, 40, 1.0, 0.3, arena: true),

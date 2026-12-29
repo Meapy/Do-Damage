@@ -33,7 +33,17 @@ pub struct Language {
     pub plural: fn(u64) -> usize,
     /// What goes between a number's thousands: "12,402", "12.402", "12 402".
     pub thousands: &'static str,
+    /// The font for the letters Myriad Pro lacks, by its name in the manifest (`fonts.others`).
+    pub font: Option<&'static str>,
+    /// All of its text is in that font, as Myriad Pro has only some of its letters.
+    pub whole_font: bool,
+    /// Its quotes, dots and dashes are that font's, as wide as a letter.
+    pub wide_marks: bool,
 }
+
+/// A language Myriad Pro has every letter of.
+const PLAIN: Language =
+    Language { code: "", native: "", english: "", table: "{}", plural: one_other, thousands: ",", font: None, whole_font: false, wide_marks: false };
 
 /// One form for 1, another for the rest (English, German, Spanish...).
 fn one_other(n: u64) -> usize {
@@ -63,23 +73,31 @@ fn polish(n: u64) -> usize {
     }
 }
 
-/// Turkish counts with the singular ("3 gün"); a table may give one form for every number.
+/// Turkish counts with the singular ("3 gün"), and Korean, Japanese, Chinese, Vietnamese,
+/// Thai and Indonesian have no plural: one form for every number.
 fn one_form(_: u64) -> usize {
     0
 }
 
-pub const LANGUAGES: [Language; 11] = [
-    Language { code: "en", native: "English", english: mark("English"), table: "{}", plural: one_other, thousands: "," },
-    Language { code: "de", native: "Deutsch", english: mark("German"), table: include_str!("../lang/de.json"), plural: one_other, thousands: "." },
-    Language { code: "es", native: "Español", english: mark("Spanish"), table: include_str!("../lang/es.json"), plural: one_other, thousands: "." },
-    Language { code: "fr", native: "Français", english: mark("French"), table: include_str!("../lang/fr.json"), plural: zero_one_other, thousands: "\u{a0}" },
-    Language { code: "it", native: "Italiano", english: mark("Italian"), table: include_str!("../lang/it.json"), plural: one_other, thousands: "." },
-    Language { code: "nl", native: "Nederlands", english: mark("Dutch"), table: include_str!("../lang/nl.json"), plural: one_other, thousands: "." },
-    Language { code: "pl", native: "Polski", english: mark("Polish"), table: include_str!("../lang/pl.json"), plural: polish, thousands: "\u{a0}" },
-    Language { code: "pt", native: "Português (Brasil)", english: mark("Portuguese (Brazil)"), table: include_str!("../lang/pt.json"), plural: zero_one_other, thousands: "." },
-    Language { code: "ru", native: "Русский", english: mark("Russian"), table: include_str!("../lang/ru.json"), plural: east_slavic, thousands: "\u{a0}" },
-    Language { code: "tr", native: "Türkçe", english: mark("Turkish"), table: include_str!("../lang/tr.json"), plural: one_form, thousands: "." },
-    Language { code: "uk", native: "Українська", english: mark("Ukrainian"), table: include_str!("../lang/uk.json"), plural: east_slavic, thousands: "\u{a0}" },
+pub const LANGUAGES: [Language; 18] = [
+    Language { code: "en", native: "English", english: mark("English"), table: "{}", plural: one_other, thousands: ",", ..PLAIN },
+    Language { code: "de", native: "Deutsch", english: mark("German"), table: include_str!("../lang/de.json"), plural: one_other, thousands: ".", ..PLAIN },
+    Language { code: "es", native: "Español", english: mark("Spanish"), table: include_str!("../lang/es.json"), plural: one_other, thousands: ".", ..PLAIN },
+    Language { code: "fr", native: "Français", english: mark("French"), table: include_str!("../lang/fr.json"), plural: zero_one_other, thousands: "\u{a0}", ..PLAIN },
+    Language { code: "id", native: "Bahasa Indonesia", english: mark("Indonesian"), table: include_str!("../lang/id.json"), plural: one_form, thousands: ".", ..PLAIN },
+    Language { code: "it", native: "Italiano", english: mark("Italian"), table: include_str!("../lang/it.json"), plural: one_other, thousands: ".", ..PLAIN },
+    Language { code: "ja", native: "日本語", english: mark("Japanese"), table: include_str!("../lang/ja.json"), plural: one_form, thousands: ",", font: Some("jp"), wide_marks: true, ..PLAIN },
+    Language { code: "ko", native: "한국어", english: mark("Korean"), table: include_str!("../lang/ko.json"), plural: one_form, thousands: ",", font: Some("kr"), ..PLAIN },
+    Language { code: "nl", native: "Nederlands", english: mark("Dutch"), table: include_str!("../lang/nl.json"), plural: one_other, thousands: ".", ..PLAIN },
+    Language { code: "pl", native: "Polski", english: mark("Polish"), table: include_str!("../lang/pl.json"), plural: polish, thousands: "\u{a0}", ..PLAIN },
+    Language { code: "pt", native: "Português (Brasil)", english: mark("Portuguese (Brazil)"), table: include_str!("../lang/pt.json"), plural: zero_one_other, thousands: ".", ..PLAIN },
+    Language { code: "ru", native: "Русский", english: mark("Russian"), table: include_str!("../lang/ru.json"), plural: east_slavic, thousands: "\u{a0}", ..PLAIN },
+    Language { code: "th", native: "ไทย", english: mark("Thai"), table: include_str!("../lang/th.json"), plural: one_form, thousands: ",", font: Some("thai"), ..PLAIN },
+    Language { code: "tr", native: "Türkçe", english: mark("Turkish"), table: include_str!("../lang/tr.json"), plural: one_form, thousands: ".", ..PLAIN },
+    Language { code: "uk", native: "Українська", english: mark("Ukrainian"), table: include_str!("../lang/uk.json"), plural: east_slavic, thousands: "\u{a0}", ..PLAIN },
+    Language { code: "vi", native: "Tiếng Việt", english: mark("Vietnamese"), table: include_str!("../lang/vi.json"), plural: one_form, thousands: ".", font: Some("latin"), whole_font: true, ..PLAIN },
+    Language { code: "zh", native: "简体中文", english: mark("Chinese (Simplified)"), table: include_str!("../lang/zh.json"), plural: one_form, thousands: ",", font: Some("sc"), wide_marks: true, ..PLAIN },
+    Language { code: "zh-tw", native: "繁體中文", english: mark("Chinese (Traditional)"), table: include_str!("../lang/zh-tw.json"), plural: one_form, thousands: ",", font: Some("tc"), wide_marks: true, ..PLAIN },
 ];
 
 /// The language in use, an index into `LANGUAGES`.
@@ -98,6 +116,11 @@ fn table(i: usize) -> &'static HashMap<&'static str, &'static str> {
     })
 }
 
+/// The language in use's place in `LANGUAGES`.
+pub fn index() -> usize {
+    CURRENT.load(Ordering::Relaxed)
+}
+
 pub fn current() -> &'static Language {
     &LANGUAGES[CURRENT.load(Ordering::Relaxed)]
 }
@@ -105,7 +128,14 @@ pub fn current() -> &'static Language {
 /// The language with this code ("de", or "de-AT", "de_DE.UTF-8" as systems write them).
 pub fn find(code: &str) -> Option<usize> {
     let lower = code.trim().to_ascii_lowercase();
-    let primary = lower.split(['-', '_', '.', '@']).next().unwrap_or("");
+    let mut parts = lower.split(['-', '_', '.', '@']);
+    let mut primary = parts.next().unwrap_or("");
+    // Chinese is written two ways: the script says which, else the place.
+    if primary == "zh" {
+        let parts: Vec<&str> = parts.collect();
+        let traditional = parts.contains(&"hant") || !parts.contains(&"hans") && parts.iter().any(|p| ["tw", "hk", "mo"].contains(p));
+        primary = if traditional { "zh-tw" } else { "zh" };
+    }
     LANGUAGES.iter().position(|l| l.code == primary)
 }
 
@@ -121,8 +151,7 @@ pub fn apply(picked: Option<&str>) {
 
 #[cfg(not(target_arch = "wasm32"))]
 fn arg() -> Option<usize> {
-    let args: Vec<String> = std::env::args().collect();
-    args.iter().position(|a| a == "--lang").and_then(|i| args.get(i + 1)).and_then(|c| find(c))
+    crate::args::value("--lang").and_then(find)
 }
 
 #[cfg(target_arch = "wasm32")]
@@ -150,20 +179,27 @@ pub fn system() -> Option<usize> {
 
 #[cfg(windows)]
 fn windows_language() -> Option<usize> {
+    let id = unsafe { windows_sys::Win32::Globalization::GetUserDefaultUILanguage() };
     // The primary language of Windows' display language (a LANGID's low 10 bits).
-    let id = unsafe { windows_sys::Win32::Globalization::GetUserDefaultUILanguage() } & 0x3FF;
-    let code = match id {
+    let code = match id & 0x3FF {
+        // Chinese: Taiwan, Hong Kong, Macao and "Traditional" itself; else Simplified
+        0x04 => if [0x0404, 0x0C04, 0x1404, 0x7C04].contains(&id) { "zh-tw" } else { "zh" },
         0x07 => "de",
         0x09 => "en",
         0x0A => "es",
         0x0C => "fr",
         0x10 => "it",
+        0x11 => "ja",
+        0x12 => "ko",
         0x13 => "nl",
         0x15 => "pl",
         0x16 => "pt",
         0x19 => "ru",
+        0x1E => "th",
         0x1F => "tr",
+        0x21 => "id",
         0x22 => "uk",
+        0x2A => "vi",
         _ => return None,
     };
     find(code)
@@ -339,15 +375,26 @@ mod tests {
     fn tables_are_complete() {
         let wanted = lines_in_code();
         assert!(wanted.len() > 100, "found only {} lines", wanted.len());
-        let root = concat!(env!("CARGO_MANIFEST_DIR"), "/../../client/src/com/company/ui/fonts/");
-        let fonts: Vec<ab_glyph::FontArc> = ["MyriadPro.otf", "MyriadProBold.otf"]
-            .iter()
-            .map(|f| ab_glyph::FontArc::try_from_vec(std::fs::read(format!("{root}{f}")).unwrap()).unwrap())
-            .collect();
+        let root = concat!(env!("CARGO_MANIFEST_DIR"), "/../../assets/");
+        let manifest = std::fs::read(concat!(env!("CARGO_MANIFEST_DIR"), "/../../assets/manifest.json")).unwrap();
+        let files = bsk_assets::Manifest::parse(&manifest).unwrap().fonts;
+        let font = |f: &str| ab_glyph::FontArc::try_from_vec(std::fs::read(format!("{root}{f}")).unwrap()).unwrap();
+        let myriad = [font(&files.regular), font(&files.bold)];
+        let other = |name: &str| {
+            let f = files.others.iter().find(|f| f.name == name).unwrap_or_else(|| panic!("no font {name}"));
+            [font(&f.regular), font(f.bold.as_ref().unwrap_or(&f.regular))]
+        };
+        let list = other("names");
+        let has = |f: &[ab_glyph::FontArc; 2], c: char| f.iter().all(|f| ab_glyph::Font::glyph_id(f, c).0 != 0);
         let mut problems = Vec::new();
         for (i, lang) in LANGUAGES.iter().enumerate().skip(1) {
             let t = table(i);
             assert!(!t.is_empty(), "{}.json didn't load", lang.code);
+            let own = lang.font.map(other);
+            // The list of languages shows each one's name before its font is loaded.
+            for c in lang.native.chars().filter(|&c| !has(&myriad, c) && !has(&list, c)) {
+                problems.push(format!("{}: its name has {c:?}, which tools/build_fonts.py should put in the names' font", lang.code));
+            }
             let forms = [7, 1, 2, 3, 4, 5, 11, 12, 21, 22, 25, 101].iter().map(|&n| (lang.plural)(n)).max().unwrap() + 1;
             for en in &wanted {
                 let Some(line) = t.get(en.as_str()) else {
@@ -369,8 +416,9 @@ mod tests {
                 if !plural && n != 1 {
                     problems.push(format!("{}: {en:?} has a `|`", lang.code));
                 }
-                for c in line.chars().filter(|c| !c.is_control() && *c != '|') {
-                    if fonts.iter().any(|f| ab_glyph::Font::glyph_id(f, c).0 == 0) {
+                for c in crate::text::shaped(line).chars().filter(|c| !c.is_control() && *c != '|') {
+                    let whole = own.as_ref().filter(|_| lang.whole_font);
+                    if !whole.map_or_else(|| has(&myriad, c) || own.as_ref().is_some_and(|f| has(f, c)), |f| has(f, c)) {
                         problems.push(format!("{}: {en:?} has {c:?}, which the fonts lack", lang.code));
                     }
                 }
@@ -382,6 +430,17 @@ mod tests {
             }
         }
         assert!(problems.is_empty(), "{} problems:\n{}", problems.len(), problems.join("\n"));
+    }
+
+    /// Thai has no spaces between words: its long lines have their breaks marked.
+    #[test]
+    fn thai_breaks_are_marked() {
+        let game = concat!(env!("CARGO_MANIFEST_DIR"), "/../../assets/lang/th.json");
+        let game: serde_json::Value = serde_json::from_slice(&std::fs::read(game).unwrap()).unwrap();
+        let game = game["lines"].as_object().unwrap().values().map(|v| v.as_str().unwrap());
+        let long = |l: &&str| l.split(|c: char| !('\u{E01}'..='\u{E5B}').contains(&c)).any(|run| run.chars().count() > 30);
+        let unmarked: Vec<&str> = table(find("th").unwrap()).values().copied().chain(game).filter(long).take(5).collect();
+        assert!(unmarked.is_empty(), "run tools/thai_breaks.py: {unmarked:?}");
     }
 
     #[test]
@@ -400,6 +459,9 @@ mod tests {
         assert_eq!(find("de_DE.UTF-8"), Some(1));
         assert_eq!(find("pt-BR"), find("pt"));
         assert_eq!(find("xx"), None);
+        for (code, want) in [("zh", "zh"), ("zh-CN", "zh"), ("zh_SG.UTF-8", "zh"), ("zh-Hans-HK", "zh"), ("zh-TW", "zh-tw"), ("zh_HK.UTF-8", "zh-tw"), ("zh-Hant", "zh-tw"), ("ko-KR", "ko"), ("ja", "ja")] {
+            assert_eq!(find(code).map(|i| LANGUAGES[i].code), Some(want), "{code}");
+        }
         assert_eq!(literal("\"a \\\"b\\\" \\u{2026}\" rest"), "a \"b\" \u{2026}");
         let level = 5;
         assert_eq!(tf!("Level {level}", level), "Level 5");

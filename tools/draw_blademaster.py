@@ -35,10 +35,8 @@ and half white for the Jacket of Balance.
 Outputs (generated, don't edit):
 - the Blademaster's block (index 19) in the client's doomed/images/players.png and playersMask.png;
 - BlademasterSkins8x8.png, BlademasterSkins16x16.png and their masks, and
-  BlademasterCoats16x16.png, in the client's custom/images, registered for the Rust client by
-  tools/gen_rs_manifest.py ("blademasterSkins8", "blademasterSkins16", "blademasterCoats16x16");
-- BlademasterSkins.xml in source/Shared/resources/xml/custom and the client's custom/xmls (the Rust
-  client's RS_ONLY_OBJECT_XML).
+  BlademasterCoats16x16.png, in the client's custom/images, listed in assets/manifest.json ("blademasterSkins8", "blademasterSkins16", "blademasterCoats16x16");
+- BlademasterSkins.xml in assets/xml/custom (listed in assets/manifest.json).
 Type codes 0xE290 on, fixed here (characters keep their skin by type: never renumber one). Needs
 Pillow. `--preview` also saves the sheets as the game draws them, each dyed red and blue, and the
 icons large.
@@ -62,8 +60,7 @@ OUT_8_MASK = os.path.join(IMAGES, "BlademasterSkinsMask8x8.png")
 OUT_16 = os.path.join(IMAGES, "BlademasterSkins16x16.png")
 OUT_16_MASK = os.path.join(IMAGES, "BlademasterSkinsMask16x16.png")
 OUT_ICONS = os.path.join(IMAGES, "BlademasterCoats16x16.png")
-OUT_XML = [os.path.join(ROOT, "source", "Shared", "resources", "xml", "custom", "BlademasterSkins.xml"),
-           os.path.join(ASSETS, "custom", "xmls", "BlademasterSkins.xml")]
+OUT_XML = os.path.join(ROOT, "assets", "xml", "custom", "BlademasterSkins.xml")
 BLADEMASTER = 0xD246
 FIRST_TYPE = 0xE290
 
@@ -362,19 +359,12 @@ for _way, _d in ASURA.items():
     assert len(_d["stand"]) == 16 and all(len(_r) == 16 for _r in _d["stand"]), [(_way, i, len(r)) for i, r in enumerate(_d["stand"]) if len(r) != 16]
 
 
-class Frame(star.Frame):
-    """The White Star's frame, whose crescents of light can be cut in any colours, and which leaves
-    the mask without them (`mask`)."""
-    mask = False
+Frame = star.Frame
 
-    def arc(self, *args, colors=((255, 255, 255), (206, 226, 255), (255, 92, 96)), **kw):
-        if Frame.mask:
-            return self
-        was, star.CUT = star.CUT, list(colors)
-        try:
-            return self.cut(*args, **kw)
-        finally:
-            star.CUT = was
+# a blade as he thrusts it, and the two together from the side: guard, steel, and crimson light
+# along the edges
+BLADE = [".rrrr.", "gssssx", ".rrrr."]
+BLADES = ["g.rrr..", "gsssssx", ".......", "gssssx.", "..rrr.."]
 
 
 def level(x, y, length, way=1):
@@ -406,11 +396,11 @@ def asura_right():
     up = Frame().draw([(2, 14, "rrrR"), (1, 15, "ddD"), (9, 14, "rrrR"), (11, 15, "ddD")]).draw(shifted(skirt, -1, 0))
     up.lay(body, dx=-1, dy=1, box=(0, 9, 12, 13)).lay(body, dx=-1, dy=1, box=head)
     up.draw([(11, 10, "mM"), (12, 9, "mM"), (13, 7, "m"), (13, 8, "m")]).draw(level(13, 6, 11, -1)).draw([(11, 11, "mM")]).draw(slant(13, 11, 5, -1, -1)[:2])
-    # through, two cells wide: the high blade across and the low one rising after it
-    cut = Frame(wide=True).arc(9, 10, 20, 11, -100).arc(10, 8, 15, 8, 100, 8, thick=0.3)
+    # and both thrust out together
+    cut = Frame(wide=True)
     cut.draw([(3, 14, "rrrR"), (1, 15, "ddD"), (11, 14, "rrrR"), (13, 15, "ddD")]).draw(shifted(skirt, 1, 0))
     cut.lay(body, dx=2, dy=1, box=(0, 9, 12, 13)).lay(body, dx=2, dy=1, box=head)
-    cut.draw([(12, 10, "mmM")]).draw(level(15, 10, 13)).draw([(11, 12, "mM")]).draw(level(13, 13, 10))
+    cut.draw([(12, 9, "mmMk"), (11, 11, "mmMMk")]).strike("right", 16, 10, BLADES)
     return [stand, one, two, None, up, cut]
 
 
@@ -434,15 +424,15 @@ def asura_front(way):
     up = Frame().draw(wide).lay(body, dy=1, box=(4, 9, 12, 13))
     up.draw([(1, 10, "ggm"), (1, 9, "mm"), (1, 8, "mm"), (12, 10, "gGM"), (13, 9, "mM"), (13, 8, "mM")]).lay(body, dy=1, box=head)
     up.draw(slant(1, 7, 7, 1, -1)).draw(slant(14, 7, 7, -1, -1))
-    # and out to both sides, the light of both cuts under him (over him from behind)
-    cut = Frame(wide=True)
+    # and thrust the way he faces: from the front one drives down as the other stays raised, from
+    # behind both go up
+    cut = Frame(wide=True).draw(wide).lay(body, dy=1, box=(4, 9, 12, 13)).lay(body, dy=1, box=head)
     if way == "down":
-        cut.arc(8, 6, 15, 9.5, 175, 20, thick=0.34)
+        cut.draw([(1, 10, "ggm"), (1, 11, "mm")]).draw(shifted(hand_l, 0, 1)).draw([(0, 12, "k"), (12, 8, "gGM"), (12, 9, "mmk")])
+        cut.strike(way, 14, 10, BLADE)
     else:
-        cut.arc(8, 11, 15, 10.5, -175, -12, thick=0.34)
-    cut.draw(wide).lay(body, dy=1, box=(4, 9, 12, 13)).lay(body, dy=1, box=head)
-    cut.draw([(1, 10, "ggm"), (1, 11, "mmm"), (12, 10, "gGM"), (12, 11, "mmM")])
-    cut.draw(level(15, 12, 9)).draw(slant(1, 12, 3, 1, 1))
+        cut.draw([(1, 10, "ggm"), (1, 9, "mm"), (1, 8, "k"), (12, 10, "gGM"), (13, 9, "mM"), (14, 8, "k")])
+        cut.strike(way, 1, 7, BLADE).strike(way, 14, 7, BLADE)
     return [stand, one, two, None, up, cut]
 
 
@@ -466,7 +456,6 @@ def asura_block(mask=False):
                 img.putpixel((x, y), tuple(to) + (255,))
         return img
 
-    Frame.mask = mask
     if mask:
         passkins.shade = mask_shade
     try:
@@ -477,7 +466,6 @@ def asura_block(mask=False):
                     out.paste(f.img, (i * passkins.CELL, r * passkins.CELL))
     finally:
         passkins.shade = shade
-        Frame.mask = False
     if mask:
         for y in range(out.height):
             for x in range(out.width):
@@ -622,9 +610,9 @@ def main():
     ET.indent(root, "\t")
     text = ("<!-- The Blademaster's skins sold at the Armoire: generated by tools/draw_blademaster.py, don't edit -->\n"
             + ET.tostring(root, encoding="unicode") + "\n")
-    for path in OUT_XML:
-        with open(path, "w", encoding="utf-8", newline="\n") as f:
-            f.write(text)
+    path = OUT_XML
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
+        f.write(text)
     print(f"Blademaster, {len(SKINS)} skins and {len(COATS) + 1} jackets")
     if "--preview" in sys.argv:
         root_, ext = os.path.splitext(sys.argv[sys.argv.index("--preview") + 1])

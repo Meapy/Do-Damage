@@ -12,7 +12,7 @@ namespace WorldServer.logic.behaviors
         private readonly int duration;
         private readonly float range;
         private readonly float speed;
-        private Cooldown coolDown;
+        private readonly Cooldown coolDown;
 
         public Follow(double speed, double acquireRange = 10, double range = 6, int duration = 0, Cooldown coolDown = new Cooldown())
         {

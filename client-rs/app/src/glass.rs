@@ -39,7 +39,7 @@ use bsk_data::GameData;
 use bsk_net::replay::{FeedEntry, ReplayId};
 use bsk_proto::ServerMessage;
 use bsk_render::{Renderer, Tint};
-use bsk_world::{GameObj, MoveInput, Projectile, World};
+use bsk_world::{GameObj, MoveInput, World};
 use winit::keyboard::KeyCode;
 
 /// How many tiles the picture shows from top to bottom: in the big view (at first: its + and −
@@ -106,43 +106,12 @@ impl Picture {
     fn apply(&mut self, msg: &ServerMessage, now: i32, data: &GameData) {
         let world = &mut self.world;
         match msg {
-            ServerMessage::Update(u) => world.apply_update(u, data, now),
-            ServerMessage::NewTick(t) => world.apply_new_tick(t, now),
-            ServerMessage::Layers(l) => world.set_layers(l.height as f64, &l.tiles),
-            ServerMessage::FloorTiles(f) => world.patch_floors(&f.tiles),
-            ServerMessage::Goto(g) => world.apply_goto(g.object_id, g.pos.x as f64, g.pos.y as f64, now, data),
-            ServerMessage::EnemyShoot(e) => {
-                let Some(owner) = world.objects.get(&e.owner_id).filter(|o| !o.dead) else { return };
-                let container = owner.object_type;
-                let (num, inc) = e.spread.map_or((1, 0.0), |s| (s.num_shots as i32, s.angle_inc as f64));
-                for i in 0..num {
-                    let angle = e.angle as f64 + inc * i as f64;
-                    let (x, y) = (e.starting_pos.x as f64, e.starting_pos.y as f64);
-                    world.add_projectile(Projectile::new(e.owner_id, e.bullet_id + i, container, e.bullet_type as i32, angle, now, x, y, 1.0, e.damage, true));
-                }
-                if let Some(owner) = world.objects.get_mut(&e.owner_id) {
-                    owner.note_attack(now, e.angle as f64 + inc * (num - 1) as f64 / 2.0);
-                }
-            }
-            ServerMessage::ServerPlayerShoot(s) => {
-                if world.objects.get(&s.owner_id).is_some_and(|o| !o.dead) {
-                    let (x, y) = (s.starting_pos.x as f64, s.starting_pos.y as f64);
-                    let p = Projectile::new(s.owner_id, s.bullet_id, s.container_type as u16, s.bullet_type.unwrap_or(0) as i32, s.angle as f64, now, x, y, 1.0, s.damage, false);
-                    world.add_projectile(p);
-                }
-            }
-            ServerMessage::AllyShoot(a) => {
-                let Some(owner) = world.objects.get_mut(&a.owner_id).filter(|o| !o.dead) else { return };
-                owner.note_attack(now, a.angle as f64);
-                let (x, y) = (owner.x, owner.y);
-                world.add_projectile(Projectile::new(a.owner_id, a.bullet_id, a.container_type as u16, 0, a.angle as f64, now, x, y, 1.0, 0, false));
-            }
             ServerMessage::QuestObjId(q) => self.quest = Some(q.object_id),
             ServerMessage::QuestDamageFull(d) => {
                 let (name, object_type) = world
                     .objects
                     .get(&d.object_id)
-                    .map(|o| (o.name().map(str::to_owned).or_else(|| data.objects.get(&o.object_type).map(|d| d.display_id.clone())).unwrap_or_default(), o.object_type))
+                    .map(|o| (o.name().map(crate::content::object_name).or_else(|| data.objects.get(&o.object_type).map(|d| d.display_id.clone())).unwrap_or_default(), o.object_type))
                     .unwrap_or_default();
                 let hitters = crate::game::full_hitters(d);
                 let mine_assist = d.mine_assist.unwrap_or(0);
@@ -150,7 +119,7 @@ impl Picture {
             }
             ServerMessage::ShowEffect(e) => self.particles.show_effect(e, world, now),
             ServerMessage::Aoe(a) => self.particles.aoe(a.pos.x as f64, a.pos.y as f64, a.radius as f64, a.color),
-            _ => {}
+            _ => world.apply(msg, now, data),
         }
     }
 
@@ -386,7 +355,10 @@ impl Glass {
             ServerMessage::SpectateFeed(f) => {
                 let Some(p) = self.picture.as_mut().filter(|p| p.serial == f.serial) else { return };
                 match ServerMessage::decode(f.kind, &f.body.0) {
-                    Ok(inner) => p.apply(&inner, now, data),
+                    Ok(mut inner) => {
+                        crate::content::localise(&mut inner);
+                        p.apply(&inner, now, data)
+                    }
                     Err(e) => log::warn!("scrying glass: message {} didn't read: {e}", f.kind),
                 }
             }
@@ -528,7 +500,7 @@ impl Glass {
         if let Some(p) = &self.picture {
             let size = (h * 0.09).clamp(9.0, 13.0).round();
             let mut ui = Ui { renderer: r, sprites, data, redrawer: rd, fonts, text };
-            let line = format!("{} · {}", p.name, p.world_name);
+            let line = format!("{} · {}", p.name, crate::content::object_name(&p.world_name));
             let lw = ui.measure(&line, size, true).min(screen[2] - 8.0 * px);
             let (lx, ly) = (screen[0] + (screen[2] - lw) / 2.0, screen[1] + screen[3] - size * 1.35 - px);
             ui.rect(lx - 3.0 * px, ly - px, lw + 6.0 * px, size * 1.3 + 2.0 * px, 0x000000, 0.55);
@@ -678,16 +650,11 @@ impl Glass {
             }
             ui.label(&p.name, x, (mid - ui.digit_middle(ns, true)).round(), ns, true, color::TEXT);
             x += ui.measure(&p.name, ns, true) + 10.0 * s;
-            let world = tf!("in {world}", world = p.world_name);
+            let world = tf!("in {world}", world = crate::content::object_name(&p.world_name));
             ui.label(&world, x, (mid - ui.digit_middle(ns, false)).round(), ns, false, color::TEXT_DIM);
         }
         let cb = [r[0] + r[2] - 42.0 * s, (mid - 14.0 * s).round(), 28.0 * s, 28.0 * s];
-        if inside(cb, mouse) {
-            theme::fill(ui.renderer, cb, 6.0 * s, 0xFFFFFF, 0.1);
-        }
-        let xs = font(16.0);
-        let xw = ui.measure("×", xs, true);
-        ui.label("×", cb[0] + (cb[2] - xw) / 2.0, cb[1] + (cb[3] - xs * 1.22) / 2.0, xs, true, color::TEXT_DIM);
+        ui.close_x(cb, inside(cb, mouse), font(16.0), s);
         self.hits.push((Hit::Close, cb));
         let ss = font(13.0);
         let mut right = cb[0] - 14.0 * s;
@@ -928,6 +895,7 @@ impl Glass {
         };
         crate::hud::draw_line_edit(ui, &self.input, inner, size, placeholder, now);
         crate::textedit::boxes::shown(field, &self.input.text, false, false);
+        crate::textedit::boxes::takes_keys();
 
         // the lines, wrapped to the column, newest first until the column and those scrolled
         // past are filled

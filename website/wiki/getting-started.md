@@ -3,7 +3,9 @@ title: Getting started
 nav: 1
 section: Start here
 icon: Wizard
-summary: Your first hour in Do Damage: an account, picking a class, free starter gear, and where to go first.
+summary: Your first hour in Do Damage, a free RotMG private server: play in your browser, pick a class, get free starter gear, and where to go first.
+head: How to start on a RotMG private server
+shot: main-menu
 blurb: Your first hour, from the main menu to your first dungeon.
 ---
 ## Play or register
@@ -45,9 +47,13 @@ wait until you register.
 
 Until level 20 your experience counts double. Kestrel hunts beside you and wears monsters down for
 you to finish. The Sprite World and the Elder Sprite World are your own, with nobody else in them;
-drink Dorrin's potion before the Elder one. Get back to the Nexus when your health runs low: that's
+drink Dorrin's potion before the Elder one. In your Elder Sprite World you can't die: a blow that
+would kill you puts you back at full health. When you raise Elder Limon with Morrow's Relic, the whole
+Company comes to fight him with you and hunts the souls and sprites that chase you. They can finish
+him themselves, but his loot goes by your own damage, so keep shooting. Anywhere else, get back to the Nexus when your health runs low: that's
 <kbd>R</kbd> unless you change it in Options, or the Nexus button on a phone. Sister Oda can pull you
-out of a death twice, but not in [Hard Mode](hard-mode.html).
+out of a death once in the realm and once more on the way to Elder Limon. None of this help is for
+[Hard Mode](hard-mode.html) characters.
 
 Click the box's header to fold it away. The quest log (<kbd>J</kbd>) lists every step. If you know
 your way, talk to your guide and choose **I know my way**; the log brings them back.

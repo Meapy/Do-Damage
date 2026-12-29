@@ -91,9 +91,9 @@ impl Forge {
         self.message = Some(if self.imp_pending {
             return None;
         } else if !imp.fits(slot_type) {
-            (tf!("{imprint} doesn't fit this item.", imprint = imp.name), true)
+            (tf!("{imprint} doesn't fit this item.", imprint = crate::content::line(imp.name)), true)
         } else if same {
-            (tf!("It already carries {imprint}.", imprint = imp.name), true)
+            (tf!("It already carries {imprint}.", imprint = crate::content::line(imp.name)), true)
         } else if guarded && imp.kind != Kind::Misc {
             (tr("Guardian Angel takes no other imprints.").to_owned(), true)
         } else if imp.kind == Kind::Apotheosis && matches!(pick, Pick::Vault(..)) {
@@ -285,10 +285,10 @@ impl Forge {
                 theme::fill(ui.renderer, tr, 8.0 * s, 0xFFFFFF, 0.06);
             }
             theme::fill(ui.renderer, [tr[0], tr[1], 6.0 * s, tr[3]], 3.0 * s, kind.color(), 1.0);
-            ui.label(crate::i18n::tr(kind.name()), tr[0] + 14.0 * s, tr[1] + 7.0 * s, font(12.5), true, kind.color());
+            ui.label(crate::hud::imprint_kind(kind), tr[0] + 14.0 * s, tr[1] + 7.0 * s, font(12.5), true, kind.color());
             // what the picked piece holds there, or how many imprints the colour has
             let holds = match slot_type {
-                Some(_) => imprint::get(held as i64).map_or(crate::i18n::tr("Empty").to_owned(), |i| i.name.to_owned()),
+                Some(_) => imprint::get(held as i64).map_or(crate::i18n::tr("Empty").to_owned(), |i| crate::content::line(i.name).to_owned()),
                 None => tn!(imprint::ALL.iter().filter(|i| i.kind == kind).count(), "{n} imprint|{n} imprints"),
             };
             ui.label(&holds, tr[0] + 14.0 * s, tr[1] + 27.0 * s, font(11.5), false, if held > 0 || slot_type.is_none() { color::TEXT } else { color::TEXT_MUTED });
@@ -331,7 +331,7 @@ impl Forge {
             me.zip(item).and_then(|(me, item)| crate::hud::apotheosis_change(data, me, item, value))
         };
         for imp in list.iter().skip(self.imp_scroll) {
-            let lines = crate::npc::wrap(ui, imp.description, font(11.5), text_w);
+            let lines = crate::npc::wrap(ui, crate::content::line(imp.description), font(11.5), text_w);
             let changes = change(imp);
             let h = (28.0 + 15.0 * lines.len() as f32 + if choosing(imp) { 30.0 } else { 0.0 } + if changes.is_some() { 18.0 } else { 0.0 }) * s;
             if top + used + h > foot {
@@ -349,8 +349,8 @@ impl Forge {
             let row = [x0, y, inner_w - 10.0 * s, h];
             theme::fill(ui.renderer, row, 6.0 * s, 0x000000, 0.22);
             theme::fill(ui.renderer, [row[0], row[1], 4.0 * s, row[3]], 2.0 * s, kind.color(), 1.0);
-            ui.label(imp.name, x0 + 12.0 * s, y + 6.0 * s, font(13.0), true, kind.color());
-            let fw = ui.measure(imp.name, font(13.0), true);
+            ui.label(crate::content::line(imp.name), x0 + 12.0 * s, y + 6.0 * s, font(13.0), true, kind.color());
+            let fw = ui.measure(crate::content::line(imp.name), font(13.0), true);
             // what it fits: each kind's outline (its name on hover), as the Collection shows them;
             // in words when it's any gear
             let fx = x0 + 18.0 * s + fw;

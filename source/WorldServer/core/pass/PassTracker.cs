@@ -77,6 +77,8 @@ namespace WorldServer.core.pass
         // when the season changed under a player in the game
         private DateTime _seasonChanged = DateTime.MinValue;
         private readonly Random _rng = new Random();
+        // whether staff's gift waits, asked as the player comes into a world
+        private System.Threading.Tasks.Task<bool> _gift;
 
         public PassTracker(Player player)
         {
@@ -87,6 +89,8 @@ namespace WorldServer.core.pass
             _player.Aura = Book.WornAura;
             _player.PetEffect = Book.WornPetEffect;
             Remind();
+            if (!Off)
+                _gift = PassGifts.AnyAsync(player.GameServer.Database.Conn, _account.AccountId);
         }
 
         private bool Connected => _player.Client?.Account == _account;
@@ -210,6 +214,31 @@ namespace WorldServer.core.pass
             if (g.Gained <= 0)
                 return;
             _dirty = true;
+            Gained(source, g);
+        }
+
+        // Puts on the pass the tiers and XP staff gave (PassGifts), if any wait. On the world's thread.
+        public void TakeGift()
+        {
+            if (Off)
+                return;
+            Refresh();
+            if (!Book.Active)
+                return;
+            var (tiers, xp) = PassGifts.Take(_player.GameServer.Database.Conn, _account.AccountId);
+            if (tiers <= 0 && xp <= 0)
+                return;
+            var g = Book.Give(tiers, xp);
+            Save();
+            StaticLogger.Instance.Info($"Realm Pass: {_player.Name} got {tiers} tiers and {xp} XP from staff: {g.Gained} XP, tier {g.TierBefore} to {g.TierAfter} of {Book.Season.Key}");
+            if (g.Gained <= 0)
+                return;
+            Gained(PassSource.Staff, g);
+            _player.SendInfo($"<Realm Pass> Staff gave you {g.Gained:N0} pass XP: you're on tier {g.TierAfter} of {Book.Data.Tiers} now.");
+        }
+
+        private void Gained(PassSource source, PassGain g)
+        {
             if (Subscribed)
                 _player.Client.SendPacket(new PassXp { Gained = g.Gained, Source = (byte)source, Xp = Book.State.Xp, Tier = (byte)Book.Tier, Momentum = g.Momentum });
             if (g.TierUp)
@@ -239,6 +268,13 @@ namespace WorldServer.core.pass
         {
             if (!Connected)
                 return;
+            if (_gift != null && _gift.IsCompleted)
+            {
+                var waits = _gift.IsCompletedSuccessfully && _gift.Result;
+                _gift = null;
+                if (waits)
+                    TakeGift();
+            }
             var dt = time.DeltaTime;
             _checkIn -= dt;
             if (_checkIn <= 0)

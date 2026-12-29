@@ -27,12 +27,13 @@ glow (`elysiumOryx16x16`, rows 0 and 1).
 
 Outputs (generated, don't edit):
 - the map, source/Shared/resources/worlds/Dungeons/Oryx's Elysium/Oryx's Elysium.jm;
-- ElysiumGrounds.xml and ElysiumObjects.xml, in source/Shared/resources/xml/custom and the client's
-  custom/xmls;
+- ElysiumGrounds.xml and ElysiumObjects.xml, in assets/xml/custom;
 - the sheets Elysium8x8.png, Elysium16x16.png, Elysium32x32.png, ElysiumChars16x16.png and
-  ElysiumOryx16x16.png in the client's custom/images (registered for the Rust client by
-  tools/gen_rs_manifest.py).
+  ElysiumOryx16x16.png in the client's custom/images (listed in assets/manifest.json).
 Type codes are kept stable in tools/elysium/types.json.
+
+How it all looks is then drawn by tools/oryx_worlds/looks.py, on sheets of its own (OryxWorlds*.png),
+from the ascended sprites made here; portals and incantations keep these.
 """
 import base64
 import copy
@@ -47,19 +48,18 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from make_elder import read_png, write_png  # noqa: E402
 from build_hash_cellar import load, luma, ramp, write_xml  # noqa: E402
 import draw_oryx_gates as gates  # noqa: E402
+from oryx_worlds import looks  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-XML_DIR = os.path.join(ROOT, "source", "Shared", "resources", "xml")
-CLIENT = os.path.join(ROOT, "client", "src", "kabam", "rotmg", "assets")
-MANIFEST = os.path.join(ROOT, "client-rs", "assets", "manifest.json")
+XML_DIR = os.path.join(ROOT, "assets", "xml")
+CLIENT = os.path.join(ROOT, "assets")
+MANIFEST = os.path.join(ROOT, "assets", "manifest.json")
 ORYX_SPRITE = (os.path.join(CLIENT, "doomed", "images", "chars16x16dEncounters2.png"), 37)
 IMAGES = os.path.join(CLIENT, "custom", "images")
 OUT_MAP = os.path.join(ROOT, "source", "Shared", "resources", "worlds", "Dungeons", "Oryx's Elysium", "Oryx's Elysium.jm")
 OUT_XML = {
-    "grounds": [os.path.join(XML_DIR, "custom", "ElysiumGrounds.xml"),
-                os.path.join(CLIENT, "custom", "xmls", "ElysiumGrounds.xml")],
-    "objects": [os.path.join(XML_DIR, "custom", "ElysiumObjects.xml"),
-                os.path.join(CLIENT, "custom", "xmls", "ElysiumObjects.xml")],
+    "grounds": os.path.join(XML_DIR, "custom", "ElysiumGrounds.xml"),
+    "objects": os.path.join(XML_DIR, "custom", "ElysiumObjects.xml"),
 }
 TYPES = os.path.join(ROOT, "tools", "elysium", "types.json")
 GROUND_TYPES = (0x5300, 0x5400)
@@ -142,10 +142,10 @@ def manifest_sets():
     out = {}
     for e in m["image_sets"]:
         if e["file"] and not e["name"].startswith("elysium"):
-            out[e["name"]] = (os.path.join(ROOT, "client", "src", e["file"]), e["w"], e["h"], e["w"], e["h"])
+            out[e["name"]] = (os.path.join(ROOT, "assets", e["file"]), e["w"], e["h"], e["w"], e["h"])
     for e in m["animated_chars"]:
         if not e["name"].startswith("elysium"):
-            out.setdefault(e["name"], (os.path.join(ROOT, "client", "src", e["file"]), e["w"], e["h"],
+            out.setdefault(e["name"], (os.path.join(ROOT, "assets", e["file"]), e["w"], e["h"],
                                        e["sheet_w"], e["sheet_h"]))
     return out
 
@@ -685,7 +685,7 @@ VOID_ENTITY = ("Elysian Void Entity", "LH Void Entity", 60000, [
     shot(4, "Void Shockwave", 200, 50, 3500, 120, effects=[("Slowed", 2)]),
 ])
 # the void floor, the Lost Halls' (walkable, harmless), and how far it seeps out round the Pyramid
-VOID = "LH Void Platform"
+VOID = "Elder LH Void Platform"
 VOID_LEAK = 7
 
 
@@ -825,9 +825,9 @@ ORYX_HEALTH = 320000
 # the Oryxes before him, in the order he falls back through them when he concedes
 PAST_FORMS = [
     ("Oryx the Mad God 4", os.path.join(XML_DIR, "custom", "DoomedRealms.xml")),
-    ("Oryx the Mad God 3", os.path.join(XML_DIR, "prod", "EmbeddedData_oryxSanctuaryObjectsCXML.xml")),
-    ("Oryx the Mad God 2", os.path.join(XML_DIR, "prod", "EmbeddedData_OryxWineCellarCXML.xml")),
-    ("Oryx the Mad God 1", os.path.join(XML_DIR, "prod", "EmbeddedData_OryxChamberCXML.xml")),
+    ("Oryx the Mad God 3", os.path.join(XML_DIR, "prod", "oryxSanctuaryObjects.xml")),
+    ("Oryx the Mad God 2", os.path.join(XML_DIR, "prod", "OryxWineCellar.xml")),
+    ("Oryx the Mad God 1", os.path.join(XML_DIR, "prod", "OryxChamber.xml")),
 ]
 ORYX_SHOTS = [
     # the Radiant Cross: twin lances along four lines, gold arrowheads along the four between
@@ -848,9 +848,15 @@ ORYX_SHOTS = [
 ]
 
 
+def stock_object(path, name):
+    """An object of a file's, with the looks it had before tools/oryx_worlds/looks.py."""
+    e = next(o for o in ET.parse(path).getroot() if o.get("id") == name)
+    return looks.stock({name: e})[name]
+
+
 def ascended_oryx(types):
     base_id, path = ORYX_BASE
-    e = copy.deepcopy(next(o for o in ET.parse(path).getroot() if o.get("id") == base_id))
+    e = copy.deepcopy(stock_object(path, base_id))
     e.set("type", types.get(ORYX_ID, OBJECT_TYPES))
     e.set("id", ORYX_ID)
     strip(e, "DisplayId", "Projectile", "AltTexture")
@@ -863,7 +869,7 @@ def ascended_oryx(types):
     e.insert(list(e).index(tex) + 1, alt)
     # his past selves, as he unravels when he concedes: AltTextures 2 to 5 are Oryx 4, 3, 2 and 1
     for k, (oid, path) in enumerate(PAST_FORMS, start=2):
-        past = next(o for o in ET.parse(path).getroot() if o.get("id") == oid)
+        past = stock_object(path, oid)
         holder = ET.Element("AltTexture", {"id": str(k)})
         holder.append(copy.deepcopy(next(c for c in past if c.tag in ("AnimatedTexture", "Texture"))))
         e.insert(list(e).index(alt) + k - 1, holder)
@@ -1095,14 +1101,16 @@ SURF = "Elysian Shallows"
 SAND = "Elysian Sand"
 WET_SAND = "Elysian Wet Sand"
 GOLD_SAND = "Elysian Gilded Sand"
-GRASS = "Light Grass"
+GRASS = "Elysian Grass"
 POOL = SURF
 SANDSTONE = "Sandstone Tile"
 GOLD_TILE = "Gold Tile"
 APEX = "Ancient Ruins Gold Tile"
-PALM = "Palm Tree"
-PILLAR = "Ancient Ruins Pillars"
-OWN = {GRASS, SANDSTONE, GOLD_TILE, APEX, PALM, PILLAR, VOID} | set(BANNERS)
+PALM = "Elysian Palm"
+PILLAR = "Elysian Pillar"
+# the island's own copies of the game's grass, palms and pillars, for looks of their own
+GRASS_BASE, SCENERY = "Light Grass", {PALM: "Palm Tree", PILLAR: "Ancient Ruins Pillars"}
+OWN = {SANDSTONE, GOLD_TILE, APEX, VOID} | set(BANNERS)
 
 
 def sdf(x, y):
@@ -1462,8 +1470,8 @@ def main():
     chars = Sheet(16, per_row=1)
     g = build_map()
 
-    o3_grounds = load("Ground", "EmbeddedData_oryxSanctuaryGroundCXML.xml")
-    o3_objects = load("Object", "EmbeddedData_oryxSanctuaryObjectsCXML.xml", "EmbeddedData_oryxSanctuaryUObjectsCXML.xml")
+    o3_grounds = load("Ground", "oryxSanctuaryGround.xml")
+    o3_objects = load("Object", "oryxSanctuaryObjects.xml", "oryxSanctuaryUObjects.xml")
     used_grounds = sorted({t for row in g.ground for t in row if t and t.startswith("O5")})
     used_objects = sorted({t for row in g.obj for t in row if t and t.startswith("O5") and t not in COPIES and t != EYE_WALL})
     grounds, objects = [], []
@@ -1478,6 +1486,10 @@ def main():
             colour.text = {T_RUG: "0x7A44C0", T_GILDED: "0xE2C070"}.get(tone, "0xDCE0EE")
         grounds.append(e)
     grounds += island_grounds(types, sheets[8])
+    e = copy.deepcopy(load("Ground", "Ground.xml")[GRASS_BASE])
+    e.set("type", types.get(GRASS, GROUND_TYPES))
+    e.set("id", GRASS)
+    grounds.append(e)
     painted = {WALL: "wall", ARCH[0]: "arch", ARCH[1]: "pilaster"}
     for name in used_objects:
         e = copy.deepcopy(o3_objects["O3" + name[2:]])
@@ -1510,6 +1522,11 @@ def main():
     # the teasers, after the rest so their cells don't move others'
     objects.append(void_entity(types, everything))
     objects.append(totem(types, sheets[32]))
+    for name, base in SCENERY.items():
+        e = copy.deepcopy(everything[base])
+        e.set("type", types.get(name, OBJECT_TYPES))
+        e.set("id", name)
+        objects.append(e)
 
     for tone in tones:
         tone.settle()
@@ -1526,6 +1543,7 @@ def main():
               "Ascended Host, guardians and divine projectiles. Do not edit.")
     save_map(g)
     types.save()
+    looks.main()
     unknown = sorted({t for row in g.obj for t in row if t} - {e.get("id") for e in objects} - OWN
                      - {"Tree of Doom", "Nexus Portal"})
     assert not unknown, unknown
@@ -1535,10 +1553,10 @@ def main():
         out = sys.argv[sys.argv.index("--preview") + 1]
         os.makedirs(out, exist_ok=True)
         table = {e.get("id"): e for e in grounds + objects}
-        table.update(load("Ground", "EmbeddedData_GroundCXML.xml", "EmbeddedData_ancientRuinsGroundCXML.xml",
-                          "EmbeddedData_lostHallsGroundCXML.xml"))
-        table.update(load("Object", "EmbeddedData_StaticObjectsCXML.xml", "EmbeddedData_ancientRuinsObjectsCXML.xml",
-                          "EmbeddedData_oryxSanctuaryObjectsCXML.xml"))
+        table.update(load("Ground", "Ground.xml", "ancientRuinsGround.xml",
+                          "lostHallsGround.xml"))
+        table.update(load("Object", "StaticObjects.xml", "ancientRuinsObjects.xml",
+                          "oryxSanctuaryObjects.xml"))
         table.update({e.get("id"): e for e in grounds + objects})
         preview(g, os.path.join(out, "elysium.png"), table)
         print("preview in", out)

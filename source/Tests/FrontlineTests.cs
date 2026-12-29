@@ -56,7 +56,7 @@ namespace Tests
         [Fact]
         public void TheSwordClassesAreFrontline()
         {
-            var players = XElement.Load(Xml("prod", "EmbeddedData_PlayersCXML.xml")).Elements("Object")
+            var players = XElement.Load(Xml("prod", "Players.xml")).Elements("Object")
                 .Concat(XElement.Load(Xml("custom", "DoomedRealms.xml")).Elements("Object"))
                 .Where(o => o.Element("Player") != null)
                 .Where(o => o.Element("SlotTypes").Value.Split(',')[0].Trim() == Player.SwordSlotType.ToString())

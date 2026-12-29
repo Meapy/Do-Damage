@@ -1,0 +1,66 @@
+# Addresses that moved: the old one, then the page that took its place. Search engines and links
+# elsewhere still have the old ones, so when a page is renamed or dropped, add it here.
+# deploy/deploy.py makes each a permanent redirect; tools/build_site.py checks every target exists
+# (and that no page is still at the old address).
+
+# the same page under its long name
+/index.html /
+/wiki/index.html /wiki/
+
+# the wiki before it was remade on 2026-12-11
+/wiki/community-goals.html /wiki/quests.html#community-goals
+/wiki/crucible.html /wiki/arena.html#the-crucible
+/wiki/faq.html /#faq
+/wiki/forge.html /wiki/crafting.html
+/wiki/gear-statistics.html /wiki/classes.html#damage-a-second
+/wiki/gear.html /wiki/equipment.html
+/wiki/imprints.html /wiki/crafting.html#the-enchanter
+/wiki/items.html /wiki/vault.html
+/wiki/loot-simulation.html /wiki/loot-calculator.html
+/wiki/necromantic-relic.html /wiki/endgame.html#raising-an-elder-boss
+/wiki/progression.html /wiki/how-to-play.html
+/wiki/realm-2.html /wiki/endgame.html#realm-2
+/wiki/gear/abilities.html /wiki/equipment.html
+/wiki/gear/armor.html /wiki/equipment.html
+/wiki/gear/bow.html /wiki/equipment/bows.html
+/wiki/gear/cannon.html /wiki/equipment/cannons.html
+/wiki/gear/censer.html /wiki/equipment/censers.html
+/wiki/gear/cloak.html /wiki/equipment/cloaks.html
+/wiki/gear/dagger.html /wiki/equipment/daggers.html
+/wiki/gear/dual-blades.html /wiki/equipment/dual-blades.html
+/wiki/gear/fountain.html /wiki/equipment/fountains.html
+/wiki/gear/halo.html /wiki/equipment/halos.html
+/wiki/gear/heavy-armor.html /wiki/equipment/heavy-armor.html
+/wiki/gear/helm.html /wiki/equipment/helms.html
+/wiki/gear/jacket.html /wiki/equipment/jackets.html
+/wiki/gear/katana.html /wiki/equipment/katanas.html
+/wiki/gear/leather-armor.html /wiki/equipment/leather-armor.html
+/wiki/gear/lute.html /wiki/equipment/lutes.html
+/wiki/gear/martial-art.html /wiki/equipment/martial-arts.html
+/wiki/gear/oceanic-spell.html /wiki/equipment/oceanic-spells.html
+/wiki/gear/orb.html /wiki/equipment/orbs.html
+/wiki/gear/pearl.html /wiki/equipment/pearls.html
+/wiki/gear/poison.html /wiki/equipment/poisons.html
+/wiki/gear/prism.html /wiki/equipment/prisms.html
+/wiki/gear/quiver.html /wiki/equipment/quivers.html
+/wiki/gear/rings.html /wiki/equipment/rings.html
+/wiki/gear/robe.html /wiki/equipment/robes.html
+/wiki/gear/scepter.html /wiki/equipment/scepters-sorcerer.html
+/wiki/gear/seal.html /wiki/equipment/seals.html
+/wiki/gear/shield.html /wiki/equipment/shields.html
+/wiki/gear/shuriken.html /wiki/equipment/shuriken.html
+/wiki/gear/skull.html /wiki/equipment/skulls.html
+/wiki/gear/spell.html /wiki/equipment/spells.html
+/wiki/gear/staff.html /wiki/equipment/staves.html
+/wiki/gear/summon-scroll.html /wiki/equipment/summon-scrolls.html
+/wiki/gear/sword.html /wiki/equipment/swords.html
+/wiki/gear/tome.html /wiki/equipment/tomes.html
+/wiki/gear/trap.html /wiki/equipment/traps.html
+/wiki/gear/turret.html /wiki/equipment/turrets.html
+/wiki/gear/wakizashi.html /wiki/equipment/wakizashi.html
+/wiki/gear/wand.html /wiki/equipment/wands.html
+/wiki/gear/weapons.html /wiki/equipment.html
+/wiki/gear/wings.html /wiki/equipment/wings.html
+
+# a misspelt page, until 2.7.9
+/wiki/equipment/wingss.html /wiki/equipment/wings.html

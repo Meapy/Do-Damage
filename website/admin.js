@@ -24,6 +24,49 @@
     var d = new Date(value);
     return isNaN(d.getTime()) ? "—" : d.toLocaleString([], { dateStyle: "medium", timeStyle: "short" });
   }
+  // The economy records' sources (AdminAnalytics.RecordCurrency) in words.
+  var SOURCES = {
+    "death": "Character deaths",
+    "questreward": "Quest rewards",
+    "earned.marketplace": "Marketplace sales",
+    "spent.marketplace": "Marketplace purchases",
+    "keypetstorage": "Key & Pet Storage",
+    "petfood": "Pet food",
+    "petpen": "Growing the pet pen",
+    "earned.doomedeconomy": "Sold at the Divine Forge",
+    "spent.doomedeconomy": "Forging at the Divine Forge",
+    "realmforge": "Realmforging",
+    "doomedworld": "Empowered bosses in the Arena",
+    "doomedshop": "Admin command",
+    "arena": "Arena",
+    "zombies": "Zombies minigame",
+    "sheepherding": "Sheep Herding minigame",
+    "shop": "Shops",
+    "realmpass": "Realm Pass",
+    "itembreakdown": "Items broken down",
+    "itemeffect": "Fame and gold items used",
+    "namechange": "Name changes",
+    "guildcreation": "Guilds founded",
+    "potionstorage": "Potion storage upgrades",
+    "vaultupgrade": "Vault chests",
+    "characterslots": "Character slots",
+    "skinpurchase": "Skins",
+    "goldstore": "Gold Store",
+    "goldstorerefund": "Gold Store refunds",
+    "hardmodeweek": "Hard Mode week prizes",
+    "other": "Other"
+  };
+  function sourceName(direction, source) {
+    return SOURCES[direction + "." + source] || SOURCES[source] || source.charAt(0).toUpperCase() + source.slice(1);
+  }
+  function flowName(flow) {
+    var parts = flow.split(".");
+    return parts[0].charAt(0).toUpperCase() + parts[0].slice(1) + " " + parts[1];
+  }
+  function sourceLabel(key) {
+    var parts = key.split(".");
+    return flowName(key) + " · " + sourceName(parts[1], parts[2] || "other");
+  }
   function setText(id, value) { el(id).textContent = value == null ? "—" : value; }
   function node(tag, cls, text) {
     var item = document.createElement(tag);
@@ -63,11 +106,20 @@
     login.hidden = true;
     workspace.hidden = false;
     setText("admin-who", name);
-    loadOverview();
-    timer = setInterval(function () { if (!document.hidden) loadOverview(); }, 60000);
+    // a server without the private part has no such list, and no tab for it
+    request("watch").then(function () { el("watch-tab").hidden = false; }, function () { el("watch-tab").hidden = true; });
+    showRoute();
+    if (timer) clearInterval(timer);
+    // a player's page stays as it is: somebody may be reviving a character on it
+    timer = setInterval(function () {
+      if (document.hidden || route.view === "player") return;
+      if (route.view === "online" || Date.now() - loadedAt > 55000) loadRoute();
+    }, 15000);
   }
   function failSession(error) {
     workspace.hidden = true;
+    ticket++;
+    hideTip();
     login.hidden = false;
     if (error) {
       loginError.textContent = error;
@@ -108,35 +160,102 @@
   el("admin-days").addEventListener("change", function () {
     selectedDays = Number(el("admin-days").value) || 7;
     setRangeLabels();
-    loadOverview();
+    loadRoute();
   });
-  el("admin-refresh").addEventListener("click", loadOverview);
+  el("admin-refresh").addEventListener("click", function () { loadRoute(); });
 
-  Array.prototype.forEach.call(document.querySelectorAll(".admin-tab"), function (tab) {
-    tab.addEventListener("click", function () {
-      Array.prototype.forEach.call(document.querySelectorAll(".admin-tab"), function (button) {
-        var active = button === tab;
-        button.classList.toggle("active", active);
-        button.setAttribute("aria-selected", String(active));
-      });
-      Array.prototype.forEach.call(document.querySelectorAll(".admin-view"), function (view) {
-        view.hidden = view.id !== "view-" + tab.dataset.view;
-      });
-    });
-  });
+  // Each view has an address (#economy, #guild/12, #player/345), so Back works and one can be sent on.
+  var TABS = { overview: "overview", online: "online", economy: "economy", guilds: "guilds", guild: "guilds", players: "players", player: "players", watch: "watch", watched: "watch" };
+  var route = { view: "overview", id: 0 };
+  var backTo = "#players";       // the list (everyone, or those online) or guild the last player was opened from
+  var loadedAt = 0;              // when anything was last asked for
+  var ticket = 0;                // answers to anything asked for before the latest are dropped
+  var overviewAt = 0, overviewDays = 0;
 
-  function loadOverview() {
+  function readRoute() {
+    var parts = /^#([a-z]+)(?:\/(\d+))?$/.exec(location.hash) || [];
+    var view = Object.prototype.hasOwnProperty.call(TABS, parts[1] || "") ? parts[1] : "overview";
+    var id = Number(parts[2]) || 0;
+    if ((view === "guild" || view === "player" || view === "watched") && !id) view = TABS[view];
+    return { view: view, id: id };
+  }
+  function showRoute() {
     if (workspace.hidden) return;
+    var before = route;
+    route = readRoute();
+    if (route.view === "player" && before.view === "guild") backTo = "#guild/" + before.id;
+    else if (route.view === "online") backTo = "#online";
+    else if (route.view === "players" || route.view === "guilds") backTo = "#players";
+    var tab = TABS[route.view];
+    Array.prototype.forEach.call(document.querySelectorAll(".admin-tab"), function (button) {
+      var active = button.dataset.view === tab;
+      button.classList.toggle("active", active);
+      button.setAttribute("aria-selected", String(active));
+    });
+    Array.prototype.forEach.call(document.querySelectorAll(".admin-view"), function (view) {
+      view.hidden = view.id !== "view-" + tab;
+    });
+    el("guilds-list").hidden = route.view !== "guilds";
+    el("guild-page").hidden = route.view !== "guild";
+    el("players-list").hidden = route.view !== "players";
+    el("player-page").hidden = route.view !== "player";
+    el("watch-list").hidden = route.view !== "watch";
+    el("watched-page").hidden = route.view !== "watched" || shownWatched !== route.id;
+    if (route.view === "guild" && shownGuild !== route.id) el("guild-result").hidden = true;
+    if (route.view === "player") {
+      el("player-result").hidden = true;
+      el("player-back").href = backTo;
+      el("player-back").textContent = backTo === "#players" ? "← All players" : backTo === "#online" ? "← Online" : "← Back to the guild";
+    }
+    hideTip();
+    dataError.hidden = true;
+    if (route.view !== before.view || route.id !== before.id) window.scrollTo({ top: 0, behavior: "instant" });
+    var overview = tab === "overview" || tab === "economy";
+    if (overview && overviewDays === selectedDays && Date.now() - overviewAt < 60000) {
+      ticket++;
+      el("admin-refresh").disabled = false;
+      loadEconomyPlayers();
+    } else loadRoute();
+  }
+  window.addEventListener("hashchange", showRoute);
+  Array.prototype.forEach.call(document.querySelectorAll(".admin-tab"), function (tab) {
+    tab.addEventListener("click", function () { location.hash = tab.dataset.view; });
+  });
+
+  function loadRoute() {
+    if (workspace.hidden) return;
+    var days = selectedDays;
+    if (route.view === "guilds") load("guilds", renderGuilds);
+    else if (route.view === "online") load("online", renderOnline);
+    else if (route.view === "guild") load("guild?id=" + route.id + "&days=" + days, renderGuild);
+    else if (route.view === "players") load(playersPath(), renderPlayers);
+    else if (route.view === "watch") load("watch", renderWatch);
+    else if (route.view === "watched") load("watched?id=" + route.id, renderWatched);
+    else if (route.view === "player") load("player?id=" + route.id, renderPlayer);
+    else load("overview?days=" + days, function (data) {
+      overviewAt = Date.now();
+      overviewDays = days;
+      renderOverview(data);
+    });
+  }
+  function load(path, render) {
+    var mine = ++ticket;
+    loadedAt = Date.now();
     dataError.hidden = true;
     el("admin-refresh").disabled = true;
-    request("overview?days=" + selectedDays)
-      .then(renderOverview)
+    request(path)
+      .then(function (data) {
+        if (mine !== ticket) return;
+        setText("admin-updated", "Updated " + new Date().toLocaleTimeString());
+        render(data);
+      })
       .catch(function (error) {
+        if (mine !== ticket) return;
         if (/session ended|sign-in required/i.test(error.message)) return failSession(error.message);
         dataError.textContent = error.message;
         dataError.hidden = false;
       })
-      .then(function () { el("admin-refresh").disabled = false; });
+      .then(function () { if (mine === ticket) el("admin-refresh").disabled = false; });
   }
 
   function renderOverview(data) {
@@ -157,7 +276,6 @@
     setText("kpi-realms", fmt(counts.realmsClosed) + " realm closures");
     setText("kpi-week", "resets " + date(weekly.reset));
     setText("week-reset", "resets " + date(weekly.reset));
-    setText("admin-updated", "Updated " + new Date(data.generatedAt).toLocaleTimeString());
     setRangeLabels();
 
     var worldStatus = el("world-status");
@@ -188,6 +306,8 @@
     renderRanks("dungeon-leaders", weekly.dungeonLeaders, "clears", " clears");
     renderRanks("top-monsters", weekly.topMonsters, "kills", " kills");
     renderWeeklyDays(weekly.days);
+    renderCountries(data.countries || []);
+    renderFoundUs(data.foundUs || {});
     renderGold(data.gold || {});
     renderEconomy(data.economy || {});
   }
@@ -217,6 +337,67 @@
     });
     if (!target.children.length)
       target.appendChild(node("p", "admin-empty", "No entries recorded."));
+  }
+
+  // The countries of those who played in the window: the first dozen, and the rest when asked for
+  var countries = [], allCountries = false, FIRST_COUNTRIES = 12;
+  function renderCountries(records) {
+    countries = records;
+    var listed = countries.filter(function (country) { return country.code; });
+    var target = el("countries");
+    clear(target);
+    var known = listed.length;
+    var players = countries.reduce(function (sum, country) { return sum + country.players; }, 0);
+    var unknown = players - listed.reduce(function (sum, country) { return sum + country.players; }, 0);
+    setText("countries-count", !players ? "" : (known === 1 ? "1 country" : fmt(known) + " countries") + " · " + (players === 1 ? "1 player" : fmt(players) + " players") +
+      (unknown ? ", " + fmt(unknown) + " unknown" : ""));
+    listed.slice(0, allCountries ? known : FIRST_COUNTRIES).forEach(function (country, index) {
+      var item = node("div", "admin-rank");
+      item.appendChild(node("span", "admin-rank-number", String(index + 1).padStart(2, "0")));
+      var name = node("span", "admin-rank-name", countryName(country.code));
+      if (country.online) name.appendChild(node("small", "admin-on", fmt(country.online) + " online"));
+      item.appendChild(name);
+      item.appendChild(node("strong", "admin-rank-value", country.players === 1 ? "1 player" : fmt(country.players) + " players"));
+      target.appendChild(item);
+    });
+    el("countries-empty").hidden = known > 0;
+    setText("countries-empty", players ? "No countries known yet: they need the country database on the game's server, and fill in as players sign in."
+      : "Nobody has played in this window yet.");
+    el("countries-more").hidden = known <= FIRST_COUNTRIES;
+    el("countries-more").setAttribute("aria-expanded", String(allCountries));
+    setText("countries-more", allCountries ? "Show fewer" : "Show all " + fmt(known) + " countries");
+  }
+  el("countries-more").addEventListener("click", function () {
+    allCountries = !allCountries;
+    renderCountries(countries);
+  });
+
+  // The Nexus poll: how each answer did, the most given first (FoundUsPoll)
+  function renderFoundUs(data) {
+    var answers = (data.answers || []).slice().sort(function (a, b) { return b.players - a.players; });
+    var total = answers.reduce(function (sum, answer) { return sum + answer.players; }, 0);
+    var most = Math.max(1, answers.length ? answers[0].players : 0);
+    var recent = answers.reduce(function (sum, answer) { return sum + answer.recent; }, 0);
+    var skipped = Number(data.skipped) || 0;
+    var target = el("found-us");
+    clear(target);
+    setText("found-count", (total === 1 ? "1 answer" : fmt(total) + " answers") + (recent ? " · +" + fmt(recent) + " in " + selectedDays + " days" : "") + (skipped ? " · " + fmt(skipped) + " closed it" : ""));
+    el("found-empty").hidden = total > 0;
+    target.hidden = !total;
+    if (!total) return;
+    answers.forEach(function (answer) {
+      var item = node("div", "admin-server");
+      var name = node("span", "admin-server-name", answer.name);
+      if (answer.recent) name.appendChild(node("small", "admin-on", "+" + fmt(answer.recent)));
+      item.appendChild(name);
+      item.appendChild(node("strong", "admin-server-load", fmt(answer.players) + " · " + Math.round(answer.players / total * 100) + "%"));
+      var meter = node("span", "admin-meter");
+      var fill = node("i", "admin-meter-fill");
+      fill.style.width = (answer.players / most * 100).toFixed(1) + "%";
+      meter.appendChild(fill);
+      item.appendChild(meter);
+      target.appendChild(item);
+    });
   }
 
   function renderWeekly(counts) {
@@ -298,20 +479,20 @@
 
   function renderEconomy(economy) {
     var totals = economy.totals || {};
+    hideTip();
+    playersStale = true;
+    loadEconomyPlayers();
     setText("economy-fame-earned", fmt(totals.fameEarned));
     setText("economy-fame-spent", fmt(totals.fameSpent));
     setText("economy-gold-earned", fmt(totals.goldEarned));
     setText("economy-gold-spent", fmt(totals.goldSpent));
-    renderEconomyChart(economy.days || []);
-    var target = el("economy-sources");
-    clear(target);
-    (economy.sources || []).forEach(function (entry) {
-      var parts = entry.source.split(".");
-      var item = node("div", "admin-source");
-      item.appendChild(node("span", "admin-source-label", parts[0] + " · " + parts[1] + " · " + parts[2]));
-      item.appendChild(node("strong", "", fmt(entry.amount)));
-      target.appendChild(item);
-    });
+    renderEconomyChart("economy-chart", economy.days || [], economyMovers);
+    [["economy-fame-earned", "fame.earned", totals.fameEarned], ["economy-fame-spent", "fame.spent", totals.fameSpent],
+      ["economy-gold-earned", "gold.earned", totals.goldEarned], ["economy-gold-spent", "gold.spent", totals.goldSpent]]
+      .forEach(function (card) {
+        explain(el(card[0]).parentNode, { flow: card[1], total: card[2] || 0, movers: economyMovers });
+      });
+    renderSources("economy-sources", economy.sources || [], "", economyMovers);
     el("economy-empty").hidden = !!(economy.sources || []).length;
     renderItemSpending("gold-item-spending", economy.itemSpending);
   }
@@ -326,8 +507,9 @@
       row(target, ["—", "No tracked item purchases", "—", "—", "—"]);
   }
 
-  function renderEconomyChart(days) {
-    var target = el("economy-chart");
+  // movers: gives who is behind the numbers, for the hover ({ data, error })
+  function renderEconomyChart(id, days, movers) {
+    var target = el(id);
     clear(target);
     var max = days.reduce(function (m, d) {
       return Math.max(m, d.fameEarned, d.fameSpent, d.goldEarned, d.goldSpent);
@@ -337,10 +519,13 @@
       var bars = node("div", "admin-flow-bars");
       [["fame-earned", day.fameEarned], ["fame-spent", day.fameSpent], ["gold-earned", day.goldEarned], ["gold-spent", day.goldSpent]]
         .forEach(function (data) {
+          // as tall as the chart, so a short bar is as easy to point at as a tall one
+          var slot = node("span", "admin-flow-slot");
           var bar = node("i", "admin-flow-bar " + data[0]);
           bar.style.height = Math.max(data[1] ? 3 : 0, data[1] / max * 100) + "%";
-          bar.title = data[0].replace("-", " ") + ": " + fmt(data[1]);
-          bars.appendChild(bar);
+          slot.appendChild(bar);
+          if (data[1]) explain(slot, { flow: data[0].replace("-", "."), day: day.date, total: data[1], movers: movers });
+          bars.appendChild(slot);
         });
       column.appendChild(bars);
       column.appendChild(node("span", "admin-flow-date", day.date.slice(5)));
@@ -348,18 +533,532 @@
     });
   }
 
+  // Who is behind the Economy tab's numbers (economy-players): asked for while the tab is open,
+  // and shown over whatever is pointed at, focused or tapped.
+  var tip = node("div", "admin-tip");
+  tip.id = "admin-tip";
+  tip.setAttribute("role", "tooltip");
+  tip.hidden = true;
+  document.body.appendChild(tip);
+  var tipOn = null;
+  var players = null;
+  var playersError = "";
+  var playersStale = true;
+  var playersAsked = 0;
+
+  function loadEconomyPlayers() {
+    if (!playersStale || el("view-economy").hidden || workspace.hidden) return;
+    var days = selectedDays;
+    var asked = ++playersAsked;
+    playersStale = false;
+    playersError = "";
+    if (players && players.historyDays !== days) players = null;
+    request("economy-players?days=" + days)
+      .then(function (data) { if (asked === playersAsked) players = data; })
+      .catch(function (error) {
+        if (asked !== playersAsked) return;
+        players = null;
+        playersError = "Couldn't load who: " + error.message;
+      })
+      .then(function () { if (tipOn && asked === playersAsked) showTip(tipOn); });
+  }
+
+  function economyMovers() { return { data: players, error: playersError }; }
+
+  // about: a flow ("fame.earned") or a source of one ("fame.earned.arena"), its total, a day for one
+  // day's, and movers, which gives who is behind it
+  function explain(target, about) {
+    target.bskAbout = about;
+    target.tabIndex = 0;
+    target.classList.add("admin-explains");
+    target.setAttribute("aria-describedby", "admin-tip");
+    if (about.day) {
+      target.setAttribute("role", "img");
+      target.setAttribute("aria-label", about.day + ", " + flowName(about.flow) + ": " + fmt(about.total));
+    }
+    if (target.bskExplained) return;
+    target.bskExplained = true;
+    target.addEventListener("mouseenter", function () { showTip(target); });
+    target.addEventListener("focus", function () { showTip(target); });
+    target.addEventListener("click", function () { showTip(target); });
+    target.addEventListener("mouseleave", hideTip);
+    target.addEventListener("blur", hideTip);
+  }
+  function hideTip() {
+    tipOn = null;
+    tip.hidden = true;
+  }
+  document.addEventListener("keydown", function (event) { if (event.key === "Escape") hideTip(); });
+  // reaching something with Tab can scroll the page: what's focused keeps its tip while it's in sight
+  window.addEventListener("scroll", function () {
+    if (!tipOn) return;
+    if (document.activeElement !== tipOn) return hideTip();
+    var at = tipOn.getBoundingClientRect();
+    if (at.bottom > 0 && at.top < window.innerHeight) showTip(tipOn);
+    else tip.hidden = true;
+  }, { passive: true });
+
+  function tipLine(cls, label, amount) {
+    var line = node("div", cls);
+    line.appendChild(node("span", "", label));
+    if (amount != null) line.appendChild(node("strong", "", fmt(amount)));
+    return line;
+  }
+  function deathLine(death) {
+    return death.class + (death.level ? ", level " + death.level : "") +
+      (death.killer ? ", killed by " + death.killer : "") + (death.world ? " in " + death.world : "");
+  }
+  function showTip(target) {
+    var about = target.bskAbout;
+    tipOn = target;
+    clear(tip);
+    var when = about.day
+      ? new Date(about.day + "T00:00:00Z").toLocaleDateString([], { timeZone: "UTC", weekday: "short", month: "short", day: "numeric" }) + " (UTC)"
+      : "Last " + selectedDays + " days";
+    tip.appendChild(node("p", "admin-tip-when", when));
+    tip.appendChild(tipLine("admin-tip-head", about.source ? sourceLabel(about.source) : flowName(about.flow), about.total));
+
+    var movers = about.movers();
+    var who = movers.data;
+    var flows = who && (about.day ? who.days[about.day] : who.window) || {};
+    var share = who && (about.source ? who.sources[about.source] : flows[about.flow]);
+    if (!who) {
+      tip.appendChild(node("p", "admin-tip-note", movers.error || "Loading who…"));
+    } else if (!share) {
+      tip.appendChild(node("p", "admin-tip-note", about.total ? "No player records for this." : "Nothing recorded."));
+    } else {
+      var direction = (about.source || about.flow).split(".")[1];
+      share.top.forEach(function (player) {
+        var block = node("div", "admin-tip-player");
+        block.appendChild(tipLine("admin-tip-name", player.name, player.amount));
+        (player.sources || []).forEach(function (entry) {
+          var died = entry.source === "death" && player.deathCount;
+          block.appendChild(tipLine("admin-tip-source", sourceName(direction, entry.source) + (died > 1 ? " (" + died + ")" : ""), entry.amount));
+          if (died)
+            player.deaths.forEach(function (death) {
+              block.appendChild(tipLine("admin-tip-death", deathLine(death), player.deathCount > 1 ? death.fame : null));
+            });
+        });
+        if (player.moreSources) block.appendChild(node("div", "admin-tip-source", "and " + player.moreSources + " more"));
+        tip.appendChild(block);
+      });
+      if (share.players > share.top.length) {
+        var shown = share.top.reduce(function (sum, player) { return sum + player.amount; }, 0);
+        var more = share.players - share.top.length;
+        tip.appendChild(tipLine("admin-tip-rest", more + (more === 1 ? " other player" : " other players"), share.total - shown));
+      }
+    }
+
+    // beside the target when there's room, else over or under it; always on the screen
+    tip.hidden = false;
+    var at = target.getBoundingClientRect();
+    var width = tip.offsetWidth, height = tip.offsetHeight, gap = 10;
+    var screenWidth = document.documentElement.clientWidth, screenHeight = window.innerHeight;
+    var left, top;
+    if (at.right + gap + width <= screenWidth - 8) {
+      left = at.right + gap;
+      top = at.top;
+    } else if (at.left - gap - width >= 8) {
+      left = at.left - gap - width;
+      top = at.top;
+    } else {
+      left = at.left;
+      top = at.bottom + gap + height <= screenHeight - 8 ? at.bottom + gap : at.top - gap - height;
+    }
+    tip.style.left = Math.max(8, Math.min(left, screenWidth - width - 8)) + "px";
+    tip.style.top = Math.max(8, Math.min(top, screenHeight - height - 8)) + "px";
+  }
+
+  function link(href, text) {
+    var a = node("a", "admin-link", text);
+    a.href = href;
+    return a;
+  }
+  function seen(entry) {
+    return entry.online ? node("span", "admin-on", "Online") : date(entry.lastSeen);
+  }
+  function named(href, entry) {
+    var cell = node("span", "admin-named");
+    cell.appendChild(link(href, entry.name));
+    if (entry.gilded) cell.appendChild(node("em", "", "Gilded"));
+    if (entry.admin) cell.appendChild(node("em", "", "Admin"));
+    if (entry.guest) cell.appendChild(node("em", "", "Guest"));
+    if (entry.hidden) cell.appendChild(node("em", "", "Hidden"));
+    if (entry.banned) cell.appendChild(node("em", "bad", "Banned"));
+    return cell;
+  }
+  function passTier(entry) { return entry.passTier ? "Tier " + entry.passTier : "—"; }
+  function fameOrNone(value) { return value == null ? "—" : fmt(value); }
+
+  // A table sorted by its headings. columns: [heading, sort key or "", what a cell shows, what it's
+  // sorted by when that isn't the row's own field of that name, whether it starts from A or the
+  // smallest]. onSort: sorts elsewhere (the server); without it the rows are sorted here.
+  function sortable(id, columns, sort, href, onSort) {
+    var table = el(id), body = table.tBodies[0], rows = [], empty = "";
+    var head = document.createElement("tr");
+    columns.forEach(function (column) {
+      var th = document.createElement("th");
+      th.scope = "col";
+      if (column[1]) {
+        var button = node("button", "admin-sort", column[0]);
+        button.type = "button";
+        button.addEventListener("click", function () {
+          if (sort.key === column[1]) sort.ascending = !sort.ascending;
+          else { sort.key = column[1]; sort.ascending = !!column[4]; }
+          draw();
+          if (onSort) onSort();
+        });
+        th.appendChild(button);
+        th.dataset.key = column[1];
+      } else th.textContent = column[0];
+      head.appendChild(th);
+    });
+    table.tHead.appendChild(head);
+
+    function compare(a, b) {
+      var column = columns.filter(function (c) { return c[1] === sort.key; })[0];
+      var x = column[3] ? column[3](a) : a[column[1]], y = column[3] ? column[3](b) : b[column[1]];
+      // what there's nothing for goes last either way
+      if (x == null || y == null) return x == null ? (y == null ? 0 : 1) : -1;
+      var by = typeof x === "string" ? x.localeCompare(y, undefined, { sensitivity: "base" }) : x - y;
+      return sort.ascending ? by : -by;
+    }
+    function draw() {
+      Array.prototype.forEach.call(head.children, function (th) {
+        if (th.dataset.key) th.setAttribute("aria-sort", th.dataset.key !== sort.key ? "none" : sort.ascending ? "ascending" : "descending");
+      });
+      clear(body);
+      (onSort ? rows : rows.slice().sort(compare)).forEach(function (entry) {
+        var tr = document.createElement("tr");
+        columns.forEach(function (column) {
+          var td = document.createElement("td");
+          var shown = column[2](entry);
+          if (shown instanceof Node) td.appendChild(shown);
+          else td.textContent = shown == null || shown === "" ? "—" : shown;
+          tr.appendChild(td);
+        });
+        tr.addEventListener("click", function (event) {
+          if (!event.target.closest("a") && !String(window.getSelection())) location.hash = href(entry);
+        });
+        body.appendChild(tr);
+      });
+      if (!rows.length) {
+        var td = node("td", "admin-none", empty);
+        td.colSpan = columns.length;
+        body.appendChild(document.createElement("tr")).appendChild(td);
+      }
+    }
+    return function (entries, emptyText) { rows = entries; empty = emptyText; draw(); };
+  }
+
+  function place(entry) { return entry ? "#" + entry.rank + " · " + fmt(entry.fame) : "—"; }
+  function lastSeenOrder(entry) { return entry.online ? Infinity : entry.lastSeen ? new Date(entry.lastSeen).getTime() : null; }
+
+  // The Guilds tab's list, searched and sorted here
+  var guilds = null;
+  var drawGuilds = sortable("guilds-table", [
+    ["Guild", "name", function (g) { return link("#guild/" + g.id, g.name || "Guild " + g.id); }, null, true],
+    ["Founder", "founder", function (g) { return g.founder; }, null, true],
+    ["Hall", "hall", function (g) { return g.hall; }],
+    ["Members", "members", function (g) { return fmt(g.members); }],
+    ["Online", "online", function (g) { return fmt(g.online); }],
+    ["Played in 14 days", "active", function (g) { return fmt(g.active); }],
+    ["Guild fame", "fame", function (g) { return fmt(g.fame); }],
+    ["All-time", "totalFame", function (g) { return fmt(g.totalFame); }],
+    ["Guild Living", "living", function (g) { return place(g.living); }, function (g) { return g.living ? g.living.fame : null; }],
+    ["Guild Dead", "dead", function (g) { return place(g.dead); }, function (g) { return g.dead ? g.dead.fame : null; }]
+  ], { key: "active", ascending: false }, function (g) { return "#guild/" + g.id; });
+
+  function renderGuilds(data) {
+    guilds = data;
+    showGuilds();
+  }
+  function showGuilds() {
+    if (!guilds) return;
+    var query = el("guild-query").value.trim().toLowerCase();
+    var found = guilds.guilds.filter(function (g) { return (g.name || "").toLowerCase().indexOf(query) >= 0; });
+    drawGuilds(found, query ? "No guild has that in its name." : "There are no guilds yet.");
+    setText("guilds-count", found.length === 1 ? "1 guild" : fmt(found.length) + " guilds");
+    el("guilds-unranked").hidden = guilds.ranked;
+  }
+  el("guild-query").addEventListener("input", showGuilds);
+
+  // One guild
+  var shownGuild = 0;
+  var guildMoves = null, guildMembers = {}, vaultLog = [];
+  function guildMovers() { return { data: guildMoves, error: "" }; }
+  var drawMembers = sortable("guild-members", [
+    ["Player", "name", function (m) { return named("#player/" + m.id, m); }, null, true],
+    ["Rank", "rankOrder", function (m) { return m.rank; }],
+    ["Last seen", "lastSeen", seen, lastSeenOrder],
+    ["Living fame", "living", function (m) { return fameOrNone(m.living); }],
+    ["Realm Pass", "passXp", passTier],
+    ["Given to guild", "guildFame", function (m) { return fmt(m.guildFame); }],
+    ["Earned", "earned", function (m) { return m.admin ? "—" : fmt(m.earned); }],
+    ["Spent", "spent", function (m) { return m.admin ? "—" : fmt(m.spent); }],
+    ["Dungeons", "dungeons", function (m) { return m.admin ? "—" : fmt(m.dungeons); }]
+  ], { key: "rankOrder", ascending: false }, function (m) { return "#player/" + m.id; });
+
+  function renderGuild(data) {
+    if (shownGuild !== data.id) el("vault-query").value = "";
+    shownGuild = data.id;
+    guildMoves = data.movers;
+    hideTip();
+    setRangeLabels();
+    el("guild-result").hidden = false;
+    setText("guild-id", "#" + data.id);
+    setText("guild-title", data.name || "Guild " + data.id);
+    setText("guild-meta", "Guild Hall " + data.hall + " of " + data.halls + " · every member gets " + data.buffs + " · founder: " + (data.founder || "none now"));
+    setText("guild-places", !data.ranked ? "Hall of Champions: not ranked yet, the server has just started"
+      : "Hall of Champions: Guild Living " + place(data.living) + " · Guild Dead " + place(data.dead));
+    var online = data.members.filter(function (m) { return m.online; }).length;
+    var badge = el("guild-online");
+    badge.textContent = online ? fmt(online) + " online" : "Nobody online";
+    badge.classList.toggle("down", !online);
+    el("guild-board").textContent = data.board || "Nothing on the board.";
+
+    var cards = el("guild-kpis");
+    clear(cards);
+    var totals = data.economy.totals;
+    var days = "last " + selectedDays + " days";
+    [
+      ["Members", fmt(data.members.length), fmt(online) + " online"],
+      ["Guild fame", fmt(data.fame), fmt(data.totalFame) + " all-time"],
+      ["Vault", fmt(data.vault.used) + " / " + fmt(data.vault.slots), "slots used"],
+      ["Fame earned by members", fmt(totals.fameEarned), days, "fame.earned", totals.fameEarned],
+      ["Fame spent by members", fmt(totals.fameSpent), days, "fame.spent", totals.fameSpent]
+    ].forEach(function (item) {
+      var card = node("article", "admin-kpi");
+      card.appendChild(node("span", "", item[0]));
+      card.appendChild(node("strong", "", item[1]));
+      card.appendChild(node("small", "", item[2]));
+      if (item[3]) explain(card, { flow: item[3], total: item[4], movers: guildMovers });
+      cards.appendChild(card);
+    });
+
+    drawMembers(data.members, "");
+    renderEconomyChart("guild-chart", data.economy.days, guildMovers);
+    renderSources("guild-sources", data.economy.sources, "Its members earned and spent nothing in this window.", guildMovers);
+    renderRanks("guild-dungeons", data.popularDungeons, "clears", " clears");
+
+    guildMembers = {};
+    data.members.forEach(function (m) { guildMembers[m.name.toLowerCase()] = m.id; });
+    vaultLog = data.vault.log;
+    renderVaultLog();
+    var items = el("vault-items");
+    clear(items);
+    data.vault.items.forEach(function (entry) {
+      var item = node("div", "admin-source");
+      var label = node("span", "admin-source-label", entry.name);
+      if (entry.shiny) label.appendChild(node("em", "admin-shiny", "Shiny"));
+      item.appendChild(label);
+      item.appendChild(node("strong", "", "× " + fmt(entry.count)));
+      items.appendChild(item);
+    });
+    if (!items.children.length) items.appendChild(node("p", "admin-empty", "The vault is empty."));
+  }
+
+  function renderVaultLog() {
+    var query = el("vault-query").value.trim().toLowerCase();
+    var body = el("vault-log");
+    clear(body);
+    vaultLog.forEach(function (move) {
+      if (query && (move.name + "\n" + move.item).toLowerCase().indexOf(query) < 0) return;
+      var tr = document.createElement("tr");
+      // the log keeps names: a member's is a link, a name from before a change or of somebody gone isn't
+      var id = guildMembers[move.name.toLowerCase()];
+      [date(move.at), id ? link("#player/" + id, move.name) : move.name, node("span", move.put ? "admin-put" : "admin-took", move.put ? "Put in" : "Took out"), move.item]
+        .forEach(function (value) {
+          var td = document.createElement("td");
+          if (value instanceof Node) td.appendChild(value);
+          else td.textContent = value;
+          tr.appendChild(td);
+        });
+      body.appendChild(tr);
+    });
+    if (!body.children.length) {
+      var none = node("td", "admin-none", vaultLog.length ? "No move matches that." : "Nothing has gone in or out yet.");
+      none.colSpan = 4;
+      body.appendChild(document.createElement("tr")).appendChild(none);
+    }
+  }
+  el("vault-query").addEventListener("input", renderVaultLog);
+
+  // The Online tab's list, searched and sorted here
+  var online = null;
+  function guildLink(p) { return p.guildId ? link("#guild/" + p.guildId, p.guild || "Guild " + p.guildId) : "—"; }
+  function duration(seconds) {
+    if (seconds == null) return "—";
+    var minutes = Math.floor(seconds / 60), hours = Math.floor(minutes / 60);
+    return minutes < 1 ? "Just now" : hours ? hours + " h " + minutes % 60 + " min" : minutes + " min";
+  }
+  var drawOnline = sortable("online-table", [
+    ["Player", "name", function (p) { return named("#player/" + p.id, p); }, null, true],
+    ["Playing", "class", function (p) { return p.class ? p.class + ", level " + p.level : "—"; }, null, true],
+    ["On for", "seconds", function (p) { return duration(p.seconds); }],
+    ["World", "world", function (p) { return p.world || "Coming in"; }, null, true],
+    ["Server", "server", function (p) { return p.server; }, null, true],
+    ["Guild", "guild", guildLink, null, true],
+    ["Living fame", "living", function (p) { return fameOrNone(p.living); }],
+    ["Realm Pass", "passXp", passTier],
+    ["Fame", "fame", function (p) { return fmt(p.fame); }],
+    ["Gold", "gold", function (p) { return fmt(p.gold); }]
+  ], { key: "name", ascending: true }, function (p) { return "#player/" + p.id; });
+
+  function renderOnline(data) {
+    online = data;
+    showOnline();
+  }
+  function showOnline() {
+    if (!online) return;
+    var query = el("online-query").value.trim().toLowerCase();
+    drawOnline(online.players.filter(function (p) {
+      return [p.name, p.class, p.guild, p.server, p.world].some(function (text) { return (text || "").toLowerCase().indexOf(query) >= 0; });
+    }), query && online.players.length ? "Nobody online matches that." : "Nobody is online.");
+    setText("online-count", (online.count === 1 ? "1 player" : fmt(online.count) + " players") +
+      (online.admins ? " and " + (online.admins === 1 ? "1 admin" : fmt(online.admins) + " admins") : ""));
+  }
+  el("online-query").addEventListener("input", showOnline);
+
+  // The Watch tab: what the server's private part has to show, all its words from there
+  var shownWatched = 0;
+  var drawWatch = sortable("watch-table", [
+    ["Player", "name", function (p) { return link("#watched/" + p.id, p.name); }, null, true],
+    ["Noticed", "", function (p) { return p.found.join(", "); }],
+    ["Times", "total", function (p) { return fmt(p.total); }],
+    ["Last", "last", function (p) { return date(p.last); }]
+  ], { key: "last", ascending: false }, function (p) { return "#watched/" + p.id; });
+
+  function setWatch(name, value, input, before) {
+    el("watch-error").hidden = true;
+    input.disabled = true;
+    return request("watchSet", {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams({ name: name, value: String(value) })
+    }).then(function () { return true; }, function (error) {
+      if (/session ended|sign-in required/i.test(error.message)) failSession(error.message);
+      if (input.type === "checkbox") input.checked = before;
+      else input.value = before;
+      el("watch-error").textContent = error.message;
+      el("watch-error").hidden = false;
+      return false;
+    }).then(function (done) { input.disabled = false; return done; });
+  }
+  function renderWatch(data) {
+    setText("watch-intro", data.intro);
+    setText("watch-count", data.players.length === 1 ? "1 player" : fmt(data.players.length) + " players");
+    drawWatch(data.players, "Nobody has been flagged.");
+    clear(el("watch-nearest"));
+    data.nearest.forEach(function (what) {
+      row(el("watch-nearest"), [what.title, what.players.map(function (p) { return p.name + " " + p.percent + "%"; }).join(", ")]);
+      el("watch-nearest").lastChild.title = what.words;
+    });
+    // somebody may be typing in one of these: they stay as they are
+    if (el("view-watch").contains(document.activeElement) && document.activeElement.tagName === "INPUT") return;
+    var switches = el("watch-switches"), numbers = el("watch-numbers");
+    clear(switches);
+    data.switches.forEach(function (s) {
+      var label = node("label", s.acts ? "acts" : ""), box = document.createElement("input");
+      box.type = "checkbox";
+      box.checked = s.on;
+      box.addEventListener("change", function () {
+        var on = box.checked;
+        if (s.acts && on && !window.confirm(s.words + "?\n\nThis changes what happens to people playing now. It can be switched off here again.")) {
+          box.checked = false;
+          return;
+        }
+        setWatch(s.name, on ? 1 : 0, box, !on);
+      });
+      label.appendChild(box);
+      label.appendChild(node("span", "", s.words));
+      switches.appendChild(label);
+    });
+    clear(numbers);
+    data.numbers.forEach(function (s) {
+      var label = node("label"), box = document.createElement("input"), before = s.value;
+      box.type = "number";
+      box.step = "any";
+      box.min = s.min;
+      box.max = s.max;
+      box.value = s.value;
+      box.addEventListener("change", function () {
+        setWatch(s.name, box.value, box, before).then(function (done) { if (done) before = box.value; });
+      });
+      label.appendChild(box);
+      label.appendChild(node("span", "", s.words + " (usually " + s.usual + ")"));
+      numbers.appendChild(label);
+    });
+  }
+  function renderWatched(data) {
+    shownWatched = data.id;
+    el("watched-page").hidden = false;
+    setText("watched-name", data.name);
+    el("watched-player").href = "#player/" + data.id;
+    clear(el("watched-found"));
+    data.found.forEach(function (f) { row(el("watched-found"), [f.title, fmt(f.times), date(f.last), f.worst + "% of the limit", f.words]); });
+    if (!data.found.length) row(el("watched-found"), ["Nothing noticed"]);
+    clear(el("watched-log"));
+    data.log.forEach(function (n) { row(el("watched-log"), [date(n.time), n.title, n.words, n.world, n.acted ? "Yes" : "No"]); });
+    el("watched-clear").hidden = !data.found.length;
+  }
+  el("watched-clear").addEventListener("click", function () {
+    var id = shownWatched;
+    if (!window.confirm("Clear everything noticed about " + el("watched-name").textContent + "? It can't be brought back.")) return;
+    request("watchClear", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: new URLSearchParams({ id: String(id) }) })
+      .then(function () { location.hash = "#watch"; }, function (error) {
+        dataError.textContent = error.message;
+        dataError.hidden = false;
+      });
+  });
+
+  // The Players tab's list, searched and sorted by the server, a page at a time
+  var playerSort = { key: "seen", ascending: false };
+  var playerPage = 1;
+  var typing = null;
+  function playersPath() {
+    return "players?q=" + encodeURIComponent(el("player-query").value.trim()) + "&show=" + el("player-show").value +
+      "&sort=" + playerSort.key + "&dir=" + (playerSort.ascending ? "asc" : "desc") + "&page=" + playerPage;
+  }
+  function findPlayers() {
+    if (typing) clearTimeout(typing);
+    typing = null;
+    playerPage = 1;
+    if (route.view === "players") loadRoute();
+  }
+  var drawPlayers = sortable("players-table", [
+    ["Player", "name", function (p) { return named("#player/" + p.id, p); }, null, true],
+    ["Guild", "", guildLink],
+    ["Last seen", "seen", seen],
+    ["Living fame", "living", function (p) { return fameOrNone(p.living); }],
+    ["Realm Pass", "pass", passTier],
+    ["Fame", "fame", function (p) { return fmt(p.fame); }],
+    ["Gold", "gold", function (p) { return fmt(p.gold); }],
+    ["Joined", "joined", function (p) { return date(p.joined); }]
+  ], playerSort, function (p) { return "#player/" + p.id; }, findPlayers);
+
+  function renderPlayers(data) {
+    playerPage = data.page;
+    drawPlayers(data.players, "Nobody matches that.");
+    var first = (data.page - 1) * data.pageSize;
+    setText("players-count", data.total ? fmt(first + 1) + "–" + fmt(first + data.players.length) + " of " + fmt(data.total) : "0 players");
+    el("players-before").disabled = data.page <= 1;
+    el("players-after").disabled = first + data.players.length >= data.total;
+  }
+  el("player-query").addEventListener("input", function () {
+    if (typing) clearTimeout(typing);
+    typing = setTimeout(findPlayers, 250);
+  });
   el("player-search").addEventListener("submit", function (event) {
     event.preventDefault();
-    var searchError = el("player-error");
-    searchError.hidden = true;
-    el("player-result").hidden = true;
-    request("player?name=" + encodeURIComponent(el("player-name").value.trim()))
-      .then(renderPlayer)
-      .catch(function (error) {
-        if (/session ended|sign-in required/i.test(error.message)) return failSession(error.message);
-        searchError.textContent = error.message;
-        searchError.hidden = false;
-      });
+    findPlayers();
+  });
+  el("player-show").addEventListener("change", findPlayers);
+  [["players-before", -1], ["players-after", 1]].forEach(function (turn) {
+    el(turn[0]).addEventListener("click", function () {
+      playerPage += turn[1];
+      loadRoute();
+    });
   });
 
   el("player-dead-characters").addEventListener("click", function (event) {
@@ -372,7 +1071,6 @@
     el("player-revive-error").hidden = true;
     el("player-revive-success").hidden = true;
     button.disabled = true;
-    var accountName = el("player-title").textContent;
     var revived = false;
     request("revive", {
       method: "POST",
@@ -380,8 +1078,9 @@
       body: new URLSearchParams({ accountId: accountId, charId: charId })
     }).then(function () {
       revived = true;
-      return request("player?name=" + encodeURIComponent(accountName));
+      return request("player?id=" + encodeURIComponent(accountId));
     }).then(function (data) {
+      if (route.view !== "player" || String(route.id) !== accountId) return;
       renderPlayer(data);
       el("player-revive-success").textContent = "Character revived.";
       el("player-revive-success").hidden = false;
@@ -396,6 +1095,84 @@
     });
   });
 
+  // The player's Realm Pass, and giving them tiers or XP
+  var passOf = null;
+  function amount(tiers, xp) {
+    var parts = [];
+    if (tiers) parts.push(fmt(tiers) + (tiers === 1 ? " tier" : " tiers"));
+    if (xp) parts.push(fmt(xp) + " XP");
+    return parts.join(" and ");
+  }
+  function renderPass(account, pass) {
+    if (!passOf || passOf.id !== account.id) el("pass-amount").value = "";
+    passOf = { id: account.id, name: account.name };
+    el("pass-error").hidden = true;
+    el("pass-success").hidden = true;
+    el("pass-body").hidden = !pass;
+    el("pass-none").hidden = !!pass;
+    el("pass-gilded").hidden = !pass;
+    setText("pass-season", pass ? pass.season + ", until " + date(pass.endsAt) : "This season");
+    if (!pass) {
+      setText("pass-none", account.guest ? "A guest has no Realm Pass." : "There's no season running.");
+      return;
+    }
+    var badge = el("pass-gilded");
+    badge.textContent = pass.gilded ? "Gilded" : "Not Gilded";
+    badge.className = "admin-status " + (pass.gilded ? "gilded" : "plain");
+    var last = pass.tier >= pass.tiers;
+    setText("pass-tier", "Tier " + pass.tier + " of " + pass.tiers);
+    setText("pass-xp", fmt(pass.xpIntoTier) + " of " + fmt(pass.xpForTier) + " XP to " + (last ? "the next Wayfarer's Cache" : "tier " + (pass.tier + 1)) +
+      " · " + fmt(pass.xp) + " in all · " + fmt(pass.xpPerTier) + " a tier");
+    el("pass-bar").style.width = Math.min(100, pass.tiers ? 100 * pass.xp / (pass.tiers * pass.xpPerTier) : 0) + "%";
+    var ready = [];
+    if (pass.tiersReady) ready.push(fmt(pass.tiersReady) + (pass.tiersReady === 1 ? " tier" : " tiers"));
+    if (pass.cachesReady) ready.push(fmt(pass.cachesReady) + (pass.cachesReady === 1 ? " cache" : " caches"));
+    setText("pass-ready", ready.length ? "Not claimed yet: " + ready.join(" and ") : "Nothing waits to be claimed");
+    setText("pass-past", pass.gildedSeasons.length ? "Seasons Gilded: " + pass.gildedSeasons.join(", ") : "Never had a Gilded pass");
+    el("pass-waiting").hidden = !pass.waiting;
+    if (pass.waiting) setText("pass-waiting", amount(pass.waiting.tiers, pass.waiting.xp) + " given and waiting until they next play: they'll be on tier " + pass.waiting.tier + ".");
+  }
+  el("pass-give").addEventListener("submit", function (event) {
+    event.preventDefault();
+    var button = el("pass-send");
+    if (!passOf || button.disabled) return;
+    var to = passOf, kind = el("pass-kind").value, n = Number(el("pass-amount").value);
+    var what = kind === "tiers" ? amount(n, 0) : amount(0, n);
+    el("pass-error").hidden = true;
+    el("pass-success").hidden = true;
+    if (!(n > 0 && n % 1 === 0)) {
+      el("pass-error").textContent = "Enter a whole number, 1 or more.";
+      el("pass-error").hidden = false;
+      return;
+    }
+    if (!window.confirm("Give " + to.name + " " + what + " on the Realm Pass? It can't be taken back.")) return;
+    button.disabled = true;
+    var given = false;
+    var body = new URLSearchParams({ accountId: String(to.id) });
+    body.set(kind, String(n));
+    request("pass", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: body })
+      .then(function () {
+        given = true;
+        // the world server puts it on the pass of somebody in the game: give it a moment
+        return new Promise(function (done) { setTimeout(done, 700); });
+      })
+      .then(function () { return request("player?id=" + to.id); })
+      .then(function (data) {
+        if (route.view !== "player" || route.id !== to.id) return;
+        renderPlayer(data);
+        el("pass-amount").value = "";
+        el("pass-success").textContent = what + (data.pass && data.pass.waiting ? " given: it waits until they next play." : " given.");
+        el("pass-success").hidden = false;
+      })
+      .catch(function (error) {
+        if (/session ended|sign-in required/i.test(error.message)) return failSession(error.message);
+        if (route.view !== "player" || route.id !== to.id) return;
+        el("pass-error").textContent = given ? what + " given, but the player's page couldn't be refreshed: " + error.message : error.message;
+        el("pass-error").hidden = false;
+      })
+      .then(function () { button.disabled = false; });
+  });
+
   function renderPlayer(data) {
     var account = data.account;
     el("player-result").hidden = false;
@@ -403,7 +1180,13 @@
     el("player-revive-success").hidden = true;
     setText("player-id", "#" + account.id);
     setText("player-title", account.name);
-    setText("player-meta", (account.guest ? "Guest" : "Registered") + " · Rank " + account.rank + (account.guildId ? " · Guild " + account.guildId : "") + " · Joined " + date(account.created) + " · Last seen " + date(account.lastSeen));
+    setText("player-meta", (account.guest ? "Guest" : "Registered") + " · Rank " + account.rank + " · Joined " + date(account.created) + " · Last seen " + date(account.lastSeen));
+    var inGuild = el("player-guild");
+    clear(inGuild);
+    if (account.guildId) {
+      inGuild.appendChild(document.createTextNode(account.guildRank + " of "));
+      inGuild.appendChild(link("#guild/" + account.guildId, account.guild || "Guild " + account.guildId));
+    } else inGuild.textContent = "In no guild";
     setText("player-countries", "Registered in " + countryName(account.registrationCountry) + " · Last game sign-in from " + countryName(account.lastSignInCountry));
     var online = el("player-online");
     online.textContent = account.online ? "Online / account locked" : "Offline";
@@ -422,6 +1205,7 @@
       cards.appendChild(card);
     });
 
+    renderPass(account, data.pass);
     renderSources("player-economy", data.economy.sources || [], "No tracked currency activity for this player in the last 30 days.");
     renderItemSpending("player-item-spending", data.economy.itemSpending);
     renderRanks("player-dungeons", data.popularDungeons, "clears", " clears");
@@ -460,17 +1244,16 @@
     if (!purchases.children.length) row(purchases, ["No gold purchases", "—", "—", "—", "—"]);
   }
 
-  function renderSources(id, sources, emptyText) {
+  function renderSources(id, sources, emptyText, movers) {
     var target = el(id);
     clear(target);
     sources.forEach(function (entry) {
       var item = node("div", "admin-source");
-      item.appendChild(node("span", "admin-source-label", entry.source.split(".").join(" · ")));
+      item.appendChild(node("span", "admin-source-label", sourceLabel(entry.source)));
       item.appendChild(node("strong", "", fmt(entry.amount)));
+      if (movers) explain(item, { source: entry.source, total: entry.amount, movers: movers });
       target.appendChild(item);
     });
-    if (!target.children.length) target.appendChild(node("p", "admin-empty", emptyText));
+    if (!target.children.length && emptyText) target.appendChild(node("p", "admin-empty", emptyText));
   }
-
-  window.bskAdmin = { renderEconomyChart: renderEconomyChart };
 })();

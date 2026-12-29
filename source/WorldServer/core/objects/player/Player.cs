@@ -227,8 +227,9 @@ namespace WorldServer.core.objects
         public int Mana
         {
             get => _mp.GetValue();
-            // the Scroll of the Ka's clones drink it, and nothing raises it while they're out
-			set => _mp.SetValue(KaHoldsMana(value));
+            // never below none: what drains it a tick at a time may ask for more than is left.
+            // The Scroll of the Ka's clones drink it, and nothing raises it while they're out
+			set => _mp.SetValue(KaHoldsMana(Math.Max(0, value)));
         }
 
         private StatTypeValue<bool> _nameChosen;
@@ -338,7 +339,7 @@ namespace WorldServer.core.objects
             _glow = new StatTypeValue<int>(this, StatDataType.Glow, 0);
             _aura = new StatTypeValue<int>(this, StatDataType.Aura, 0);
             _xpBoosted = new StatTypeValue<bool>(this, StatDataType.XPBoost, character.XPBoostTime != 0, true);
-            _mp = new StatTypeValue<int>(this, StatDataType.Mana, character.MP);
+            _mp = new StatTypeValue<int>(this, StatDataType.Mana, Math.Max(0, character.MP));
             _hasBackpack = new StatTypeValue<bool>(this, StatDataType.HasBackpack, character.HasBackpack, true);
             _oxygenBar = new StatTypeValue<int>(this, StatDataType.OxygenBar, -1, true);
             _baseStat = new StatTypeValue<int>(this, StatDataType.BaseStat, account.SetBaseStat, true);
@@ -494,6 +495,11 @@ namespace WorldServer.core.objects
             var playerDesc = GameServer.Resources.GameData.Classes[ObjectType];
             return playerDesc.Stats.Where((t, i) => Stats.Base[i] >= t.MaxValue).Count();
         }
+
+        // whether the stat of this index is at its class's highest, or past it
+        public bool IsStatMaxed(int idx) =>
+            Stats.Base[idx] >= GameServer.Resources.GameData.Classes[ObjectType].Stats[idx].MaxValue;
+
         public override void Init(World owner)
         {
             base.Init(owner);
@@ -557,6 +563,9 @@ namespace WorldServer.core.objects
                     SendInfo($"{sale.Name}: all gold is {sale.PercentOff}% off in the Gold Store (dodmg.com/gold.html) for the next " +
                              (hours > 1 ? $"{hours} hours." : $"{Math.Max(1, (int)Math.Ceiling(saleLeft.Value.TotalMinutes))} minutes."));
                 }
+                // how they found the game: a small card, until they answer or close it
+                if (Shared.database.FoundUsPoll.ToAsk(Client.GameServer.Database.Conn, AccountId))
+                    Client.SendPacket(GlobalNotificationMessage.AskFoundUs());
             }
 
             commands.Command.AutoAim.Resend(this);
@@ -631,7 +640,6 @@ namespace WorldServer.core.objects
             chr.LDBoostTime = LDBoostTime;
             chr.Datas = Inventory.Data.GetDatas();
 
-            Client.Account.TotalFame = Client.Account.Fame;
             Stats.ReCalculateValues();
         }
         public override void Tick(ref TickTime time)
@@ -685,8 +693,6 @@ namespace WorldServer.core.objects
             }
             base.Tick(ref time);
         }
-
-        public bool IsInMarket { get; private set; }
 
         // todo rename these damn things
         public bool CantApplySlotEffect(int slot)

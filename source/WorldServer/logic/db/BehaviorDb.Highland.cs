@@ -60,14 +60,14 @@ namespace WorldServer.logic
                     )
                 ),
             new Threshold(.01,
-                new TierLoot(5, ItemType.Weapon, 0.26),
-                new TierLoot(6, ItemType.Weapon, 0.18),
-                new TierLoot(7, ItemType.Weapon, 0.10),
-                new TierLoot(5, ItemType.Armor, 0.26),
-                new TierLoot(6, ItemType.Armor, 0.18),
-                new TierLoot(7, ItemType.Armor, 0.10),
-                new TierLoot(3, ItemType.Ring, 0.10),
-                new TierLoot(3, ItemType.Ability, 0.2)
+                new TierLoot(5, ItemType.Weapon, 0.13),
+                new TierLoot(6, ItemType.Weapon, 0.09),
+                new TierLoot(7, ItemType.Weapon, 0.05),
+                new TierLoot(5, ItemType.Armor, 0.13),
+                new TierLoot(6, ItemType.Armor, 0.09),
+                new TierLoot(7, ItemType.Armor, 0.05),
+                new TierLoot(3, ItemType.Ring, 0.05),
+                new TierLoot(3, ItemType.Ability, 0.1)
                 )
             )
         .Init("Ogre King",
@@ -120,13 +120,13 @@ namespace WorldServer.logic
                     )
                 ),
             new Threshold(.01,
-                new TierLoot(4, ItemType.Weapon, 0.2),
-                new TierLoot(5, ItemType.Weapon, 0.1),
-                new TierLoot(4, ItemType.Armor, 0.2),
-                new TierLoot(5, ItemType.Armor, 0.15),
-                new TierLoot(6, ItemType.Armor, 0.10),
-                new TierLoot(2, ItemType.Ring, 0.15),
-                new TierLoot(2, ItemType.Ability, 0.18)
+                new TierLoot(4, ItemType.Weapon, 0.1),
+                new TierLoot(5, ItemType.Weapon, 0.05),
+                new TierLoot(4, ItemType.Armor, 0.1),
+                new TierLoot(5, ItemType.Armor, 0.075),
+                new TierLoot(6, ItemType.Armor, 0.05),
+                new TierLoot(2, ItemType.Ring, 0.075),
+                new TierLoot(2, ItemType.Ability, 0.09)
                 ),
             new ItemLoot("Elephant Generator", 0.00125)
             )
@@ -190,14 +190,14 @@ namespace WorldServer.logic
                     )
                 ),
             new Threshold(.01,
-                new TierLoot(5, ItemType.Weapon, 0.28),
-                new TierLoot(6, ItemType.Weapon, 0.20),
-                new TierLoot(7, ItemType.Weapon, 0.10),
-                new TierLoot(5, ItemType.Armor, 0.26),
-                new TierLoot(6, ItemType.Armor, 0.18),
-                new TierLoot(7, ItemType.Armor, 0.10),
-                new TierLoot(3, ItemType.Ring, 0.15),
-                new TierLoot(3, ItemType.Ability, 0.15)
+                new TierLoot(5, ItemType.Weapon, 0.14),
+                new TierLoot(6, ItemType.Weapon, 0.1),
+                new TierLoot(7, ItemType.Weapon, 0.05),
+                new TierLoot(5, ItemType.Armor, 0.13),
+                new TierLoot(6, ItemType.Armor, 0.09),
+                new TierLoot(7, ItemType.Armor, 0.05),
+                new TierLoot(3, ItemType.Ring, 0.075),
+                new TierLoot(3, ItemType.Ability, 0.075)
                 ),
             new ItemLoot("Dino Generator", 0.00125)
             )
@@ -246,16 +246,16 @@ namespace WorldServer.logic
                     )
                 ),
             new Threshold(.01,
-                new TierLoot(6, ItemType.Weapon, 0.25),
-                new TierLoot(7, ItemType.Weapon, 0.15),
-                new TierLoot(8, ItemType.Weapon, 0.08),
-                new TierLoot(9, ItemType.Weapon, 0.04),
-                new TierLoot(6, ItemType.Armor, 0.25),
-                new TierLoot(7, ItemType.Armor, 0.15),
-                new TierLoot(8, ItemType.Armor, 0.08),
-                new TierLoot(9, ItemType.Armor, 0.04),
-                new TierLoot(3, ItemType.Ring, 0.15),
-                new TierLoot(3, ItemType.Ability, 0.15),
+                new TierLoot(6, ItemType.Weapon, 0.125),
+                new TierLoot(7, ItemType.Weapon, 0.075),
+                new TierLoot(8, ItemType.Weapon, 0.04),
+                new TierLoot(9, ItemType.Weapon, 0.02),
+                new TierLoot(6, ItemType.Armor, 0.125),
+                new TierLoot(7, ItemType.Armor, 0.075),
+                new TierLoot(8, ItemType.Armor, 0.04),
+                new TierLoot(9, ItemType.Armor, 0.02),
+                new TierLoot(3, ItemType.Ring, 0.075),
+                new TierLoot(3, ItemType.Ability, 0.075),
                 new ItemLoot("Mighty Stein", 0.025),
                 new ItemLoot("Mini Beer God Pet Stone", 0.02)
                 ),
@@ -328,14 +328,14 @@ namespace WorldServer.logic
                 new Shoot(10, projectileIndex: 1, predictive: 0.5, coolDown: 1200)
                 ),
             new Threshold(.01,
-                new TierLoot(5, ItemType.Weapon, 0.26),
-                new TierLoot(6, ItemType.Weapon, 0.18),
-                new TierLoot(7, ItemType.Weapon, 0.1),
-                new TierLoot(5, ItemType.Armor, 0.26),
-                new TierLoot(6, ItemType.Armor, 0.18),
-                new TierLoot(7, ItemType.Armor, 0.1),
-                new TierLoot(3, ItemType.Ring, 0.1),
-                new TierLoot(3, ItemType.Ability, 0.2)
+                new TierLoot(5, ItemType.Weapon, 0.13),
+                new TierLoot(6, ItemType.Weapon, 0.09),
+                new TierLoot(7, ItemType.Weapon, 0.05),
+                new TierLoot(5, ItemType.Armor, 0.13),
+                new TierLoot(6, ItemType.Armor, 0.09),
+                new TierLoot(7, ItemType.Armor, 0.05),
+                new TierLoot(3, ItemType.Ring, 0.05),
+                new TierLoot(3, ItemType.Ability, 0.1)
                 )
             )
         .Init("Undead Dwarf Warrior",
@@ -447,14 +447,14 @@ namespace WorldServer.logic
                 new Shoot(10, projectileIndex: 1, predictive: 1)
                 ),
             new Threshold(.01,
-                new TierLoot(5, ItemType.Weapon, 0.26),
-                new TierLoot(6, ItemType.Weapon, 0.18),
-                new TierLoot(7, ItemType.Weapon, 0.1),
-                new TierLoot(5, ItemType.Armor, 0.26),
-                new TierLoot(6, ItemType.Armor, 0.18),
-                new TierLoot(7, ItemType.Armor, 0.1),
-                new TierLoot(3, ItemType.Ring, 0.15),
-                new TierLoot(3, ItemType.Ability, 0.15)
+                new TierLoot(5, ItemType.Weapon, 0.13),
+                new TierLoot(6, ItemType.Weapon, 0.09),
+                new TierLoot(7, ItemType.Weapon, 0.05),
+                new TierLoot(5, ItemType.Armor, 0.13),
+                new TierLoot(6, ItemType.Armor, 0.09),
+                new TierLoot(7, ItemType.Armor, 0.05),
+                new TierLoot(3, ItemType.Ring, 0.075),
+                new TierLoot(3, ItemType.Ability, 0.075)
                 )
             )
         .Init("Flayer",
@@ -507,7 +507,7 @@ namespace WorldServer.logic
                     )
                 ),
 
-            new TierLoot(2, ItemType.Ring, 0.04)
+            new TierLoot(2, ItemType.Ring, 0.02)
             )
         .Init("Flamer",
             new State(
@@ -540,7 +540,7 @@ namespace WorldServer.logic
                     new Decay(0)
                     )
                 ),
-            new TierLoot(5, ItemType.Weapon, 0.04)
+            new TierLoot(5, ItemType.Weapon, 0.02)
             )
         .Init("Dragon Egg",
             new State(
@@ -569,9 +569,9 @@ namespace WorldServer.logic
                     )
                 ),
             new Threshold(.01,
-                new TierLoot(7, ItemType.Weapon, 0.01),
-                new TierLoot(7, ItemType.Armor, 0.02),
-                new TierLoot(6, ItemType.Armor, 0.07)
+                new TierLoot(7, ItemType.Weapon, 0.005),
+                new TierLoot(7, ItemType.Armor, 0.01),
+                new TierLoot(6, ItemType.Armor, 0.035)
                 ),
             new ItemLoot("Baby Dragon Generator", 0.00125)
             )
@@ -585,8 +585,8 @@ namespace WorldServer.logic
                     )
                 ),
             new Threshold(.01,
-                new TierLoot(7, ItemType.Armor, 0.05),
-                new ItemLoot("Seal of the Divine", 0.015),
+                new TierLoot(7, ItemType.Armor, 0.025),
+                new ItemLoot("Seal of the Divine", 0.0075),
                 new ItemLoot("White Drake Egg", 0.004)
                 )
             )
@@ -616,7 +616,7 @@ namespace WorldServer.logic
                 new State("Idling")
                 ),
 
-            new TierLoot(2, ItemType.Ring, 0.01)
+            new TierLoot(2, ItemType.Ring, 0.005)
             )
         .Init("Shield Orc Flooder",
             new State(
@@ -643,7 +643,7 @@ namespace WorldServer.logic
                 new State("Idling")
                 ),
 
-            new TierLoot(4, ItemType.Ability, 0.01)
+            new TierLoot(4, ItemType.Ability, 0.005)
             )
         .Init("Shield Orc Key",
             new State(
@@ -671,7 +671,7 @@ namespace WorldServer.logic
                     )
                 ),
 
-            new TierLoot(4, ItemType.Armor, 0.01)
+            new TierLoot(4, ItemType.Armor, 0.005)
             )
         .Init("Left Horizontal Trap",
             new State(
@@ -785,14 +785,14 @@ namespace WorldServer.logic
                     )
                 ),
             new Threshold(.01,
-                new TierLoot(5, ItemType.Weapon, 0.26),
-                new TierLoot(6, ItemType.Weapon, 0.18),
-                new TierLoot(7, ItemType.Weapon, 0.1),
-                new TierLoot(5, ItemType.Armor, 0.26),
-                new TierLoot(6, ItemType.Armor, 0.18),
-                new TierLoot(7, ItemType.Armor, 0.1),
-                new TierLoot(3, ItemType.Ring, 0.15),
-                new TierLoot(3, ItemType.Ability, 0.15)
+                new TierLoot(5, ItemType.Weapon, 0.13),
+                new TierLoot(6, ItemType.Weapon, 0.09),
+                new TierLoot(7, ItemType.Weapon, 0.05),
+                new TierLoot(5, ItemType.Armor, 0.13),
+                new TierLoot(6, ItemType.Armor, 0.09),
+                new TierLoot(7, ItemType.Armor, 0.05),
+                new TierLoot(3, ItemType.Ring, 0.075),
+                new TierLoot(3, ItemType.Ability, 0.075)
                 )
             )
         .Init("Kage Kami",
@@ -836,10 +836,10 @@ namespace WorldServer.logic
                    )
                 ),
             new Threshold(.01,
-                new ItemLoot("Potion of Vitality", 1),
-                new ItemLoot("Potion of Dexterity", 1),
-                new ItemLoot("Potion of Defense", 1),
-                new ItemLoot("Potion of Speed", 1)
+                new ItemLoot("Potion of Vitality", 0.25),
+                new ItemLoot("Potion of Dexterity", 0.25),
+                new ItemLoot("Potion of Defense", 0.25),
+                new ItemLoot("Potion of Speed", 0.25)
                 ),
             new ItemLoot("Karate Penguin Red Generator", 0.00125),
             new ItemLoot("Karate Penguin Blue Generator", 0.00125),

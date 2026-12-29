@@ -19,24 +19,6 @@ namespace Shared.database
     }
 
     [Flags]
-    public enum AddCharacterStatus
-    {
-        Ok,
-        ReachedLimit,
-        SkinUnavailable,
-        Locked,
-        Error
-    }
-
-    [Flags]
-    public enum LoginStatus
-    {
-        Ok,
-        AccountNotExists,
-        InvalidCredentials
-    }
-
-    [Flags]
     public enum DbCreateStatus
     {
         OK,
@@ -45,21 +27,4 @@ namespace Shared.database
         Locked
     }
 
-    [Flags]
-    public enum AccountRegisterStatus
-    {
-        Ok,
-        EmailInUse
-    }
-
-    [Flags]
-    public enum GuildMemberStatus
-    {
-        Ok,
-        NameNotChosen,
-        AlreadyIn,
-        InAnother,
-        AlreadyMember,
-        Full
-    }
 }

@@ -14,7 +14,7 @@ namespace WorldServer.logic.behaviors
     {
         private readonly int _index, _rows;
         private readonly double _spacing;
-        private Cooldown _coolDown;
+        private readonly Cooldown _coolDown;
         private const int Reach = 24;
 
         public Broadsides(int index, int rows, double spacing, Cooldown coolDown)

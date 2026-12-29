@@ -3,7 +3,8 @@ title: Hall of Champions
 nav: 39
 section: The Nexus
 icon: Champions Monument
-summary: The Do Damage Hall of Champions: the server's leaderboards and the rewards for their top ten, plus the Herald and the Scrying Glass.
+summary: The Hall of Champions in Do Damage, a RotMG private server: the leaderboards, the top ten's rewards, the Herald and the Scrying Glass.
+head: RotMG leaderboards: the Hall of Champions
 blurb: The server's leaderboards, with rewards for the top ten.
 ---
 ## The leaderboards
@@ -25,7 +26,7 @@ reward for as long as you keep it.
 | **Guild Living and Dead** | A guild's fame | +2% loot for every member | +1% | +0.5% |
 | **Hard Mode Week** | Fame earned this week on a [Hard Mode](hard-mode.html) character | 100 gold | 75 gold | 50 to 10 gold |
 
-The loot boosts from the boards add up to at most +4%. The weekly boards start again every Monday
+The loot boosts from the boards add up to at most +4%, which the [loot calculator](loot-calculator.html) can count. The weekly boards start again every Monday
 at midnight UTC. Hard Mode Week's gold is paid once, when the week ends, and a character that dies
 keeps its place.
 

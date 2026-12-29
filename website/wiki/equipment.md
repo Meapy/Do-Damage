@@ -3,7 +3,8 @@ title: Equipment
 nav: 20
 section: Equipment
 icon: Sword of Acclaim
-summary: Every weapon, ability, armor and ring in Do Damage that you can get, with its numbers and where it drops.
+summary: Every weapon, ability, armor and ring you can get in Do Damage, a RotMG private server, kind by kind, with stats and where each one drops.
+head: RotMG equipment: weapons, armor and rings
 blurb: Weapons, abilities, armor and rings, kind by kind.
 ---
 Each class wears one kind of weapon, ability and armor, and a ring. Pick a kind to see every item of

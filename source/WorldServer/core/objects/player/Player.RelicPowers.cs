@@ -37,6 +37,9 @@ namespace WorldServer.core.objects
         private int _graveFlames;                       // The Gravekeeper's Censer: flames left round its user,
         private long _graveFlamesUntil;                 // until when,
         private long _graveFlameReadyAt;                // and when the next may rush out
+        private int _stolenLight;                       // Quill of the Stolen Dawn: light its glyphs have taken
+        private long _overchargedUntil;                 // Hands of the Horrific Creation: until when its punches leap,
+        private int _leapShot = -1;                     // and the last shot that did
         private int _lifestealThisSecond;
         private long _lifestealSecond;
         private long _hitFxAt;                          // the next a hit's own look may show
@@ -437,6 +440,10 @@ namespace WorldServer.core.objects
                 case "Stormcall":
                     Stormcall(pos, ref time);
                     break;
+                // an avalanche after the star, the way it was thrown
+                case "Avalanche":
+                    Avalanche(MathF.Atan2(pos.Y - Y, pos.X - X));
+                    break;
                 // the undertow drags at everything round the target: slowed (its armour is the orb's
                 // ArmorShred's, as the other orbs', not broken)
                 case "Undertow":
@@ -487,6 +494,126 @@ namespace WorldServer.core.objects
                     break;
             }
         }
+
+        // the Star of the Rime Warden's avalanche: from half a second after the throw, five falls of
+        // ice one after another away from where it was thrown, each enemy caught by one of them once
+        private void Avalanche(float angle)
+        {
+            const float step = 1.6f, width = 1.3f;
+            const int falls = 5, delay = 500, gap = 110, damage = 350;
+            var from = Here;
+            var caught = new HashSet<int>();
+            for (var n = 1; n <= falls; n++)
+            {
+                var at = new Position(from.X + MathF.Cos(angle) * step * n, from.Y + MathF.Sin(angle) * step * n);
+                After(delay + n * gap, (w, t) =>
+                {
+                    Burst(at, width, AvalancheBlue);
+                    RelicFx(Fx.ThrallShatter, this, at, width, AvalancheBlue);
+                    foreach (var e in EnemiesNear(at.X, at.Y, width))
+                    {
+                        if (!caught.Add(e.Id))
+                            continue;
+                        e.ApplyConditionEffect(ConditionEffectIndex.Slowed, 2000);
+                        RelicDamage(e, damage, ref t, true);
+                    }
+                });
+            }
+        }
+
+        // a glyph of the Quill of the Stolen Dawn struck `struck` enemies (Player.Glyph.cs): it takes
+        // their light, and the Grand Glyph looses it, a ray for each at the enemies near, shared
+        // round them nearest first
+        public const int StolenLightDamage = 160;
+        private void GlyphStruck(int struck, bool grand)
+        {
+            const int most = 10;
+            const float reach = 8;
+            if (Power(1) != "StolenLight")
+                return;
+            _stolenLight = Math.Min(most, _stolenLight + struck);
+            if (!grand || _stolenLight == 0)
+                return;
+            var near = EnemiesNear(X, Y, reach).OrderBy(e => e.DistTo(this)).ToList();
+            if (near.Count == 0)
+                return;
+            RelicNote("Dawn", DawnGreen);
+            for (var n = 0; n < _stolenLight; n++)
+            {
+                var enemy = near[n % near.Count];
+                After(200 + n * 90, (w, t) =>
+                {
+                    if (enemy.Dead || enemy.World != w)
+                        return;
+                    RelicFx(Fx.SkyBolt, enemy, PosOf(enemy), 1, DawnGreen);
+                    RelicDamage(enemy, StolenLightDamage, ref t, true);
+                });
+            }
+            _stolenLight = 0;
+        }
+
+        // the Lute of the Great Hunt's Finale (Player.Ballad.cs): the strongest enemy near is the
+        // quarry, bitten twice a second by hounds nobody sees come
+        private void GreatHunt()
+        {
+            const float reach = 9;
+            const int ms = 5000, every = 500, bite = 110;
+            var quarry = EnemiesNear(X, Y, reach).OrderByDescending(e => e.Health).FirstOrDefault();
+            if (quarry == null)
+                return;
+            quarry.ApplyConditionEffect(ConditionEffectIndex.Exposed, ms);
+            quarry.DamageCounter?.DebuffedBy(this, ms);
+            RelicFx(Fx.Hellbrand, quarry, PosOf(quarry), 1.2f, HuntRed, ms);
+            RelicNote("The Great Hunt", HuntRed);
+            for (var at = every; at <= ms; at += every)
+                After(at, (w, t) =>
+                {
+                    if (quarry.Dead || quarry.World != w)
+                        return;
+                    RelicFx(Fx.ThrallShatter, quarry, PosOf(quarry), 0.7f, AvalancheBlue);
+                    RelicDamage(quarry, bite, ref t, true);
+                });
+        }
+
+        // the Hands of the Horrific Creation, after a Flowing Strike that spent all five Chi
+        // (Player.Flow.cs): a while of punches that leap
+        public const int OverchargedMs = 5000, LeapPercent = 35, Leaps = 2;
+        public const float LeapRange = 4;
+        private void Overcharge()
+        {
+            if (Power(0) != "Overcharged")
+                return;
+            _overchargedUntil = Now + OverchargedMs;
+            RelicFx(Fx.SkyBolt, this, Here, 1, CoilBlue);
+            RelicNote("Overcharged", CoilBlue);
+        }
+
+        // a punch (`bulletId`) landed: once a shot, it leaps on to the enemies nearest the one struck, or
+        // back into that one when it's alone
+        private void OverchargedHit(Enemy enemy, int dmg, int bulletId, ref TickTime time)
+        {
+            if (Now >= _overchargedUntil || bulletId == _leapShot || World == null || Power(0) != "Overcharged")
+                return;
+            _leapShot = bulletId;
+            var leap = Math.Max(1, dmg * LeapPercent / 100);
+            var next = EnemiesNear(enemy.X, enemy.Y, LeapRange).Where(e => e != enemy).OrderBy(e => e.DistTo(enemy)).Take(Leaps).ToList();
+            if (next.Count == 0)
+            {
+                if (HitFxDue(200))
+                    RelicFx(Fx.Arc, enemy, Here, 1, CoilBlue);
+                RelicDamage(enemy, leap, ref time, true);
+                return;
+            }
+            var shown = HitFxDue(120);
+            foreach (var e in next)
+            {
+                if (shown)
+                    RelicFx(Fx.Arc, e, PosOf(enemy), 1, CoilBlue);
+                RelicDamage(e, leap, ref time, true);
+            }
+        }
+
+        private const uint AvalancheBlue = 0xFF9FE8FF, DawnGreen = 0xFF8EFFC4, HuntRed = 0xFFFF5070;
 
         // shot for rawDamage (before defense)
         private void RelicHurt(int rawDamage)

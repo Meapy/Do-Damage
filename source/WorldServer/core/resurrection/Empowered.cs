@@ -65,6 +65,11 @@ namespace WorldServer.core.resurrection
             // once: at the default his Giga Ghost Xs hit for over 420. A little softer and slower
             // (his graveyard is built wider too: SkuldArena)
             ["Elder Ghost of Skuld"] = new Tuning(1.1f, 1.2f, 1.15f, 1.3f),
+            // the Elder Court's lances and axes hit for about 300 before any of this, and each fights
+            // its last stand over the whole floor: raised at Skuld's strength
+            ["Elder Kaldrun, the Rime Warden"] = new Tuning(1.1f, 1.2f, 1.15f, 1.3f),
+            ["Elder Ysolde, the Aurora Oracle"] = new Tuning(1.1f, 1.2f, 1.15f, 1.3f),
+            ["Elder Hrimgar, the Frost Reaver"] = new Tuning(1.1f, 1.2f, 1.15f, 1.3f),
         };
 
         public static Tuning TuningFor(string boss) =>

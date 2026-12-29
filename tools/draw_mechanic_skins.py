@@ -11,16 +11,13 @@ frames are put together as the classes' are: standing, two steps (one facing rig
 raised a pixel (`raise`, or the weapon one row up) and the strike (`strike`; facing right the
 frame is 16 wide and the weapon thrusts out ahead). Its colours are its own (`colors`).
 
-The 16 by 16 skin, the Titan Artificer, is drawn as the Realm Pass's skins are
-(tools/draw_pass_skins.py `block`, whose shading it uses: a letter a material, lit from above and
-the left, upper case its shadow, the GLOWS never shaded).
+The 16 by 16 skin, the Titan Artificer, is in tools/great_skins/dark.py: a walking engine, all brass
+helm with one porthole blazing cyan, a boiler smoking on its back, a wrench as tall as a man.
 
 Outputs (generated, don't edit):
 - MechanicSkins8x8.png and MechanicSkins16x16.png in the client's custom/images, the classes'
-  layout (per skin 7 frames by 3 rows: right, down, up), registered for the Rust client by
-  tools/gen_rs_manifest.py (RS_ONLY_CHARS, "mechanicSkins8" and "mechanicSkins16");
-- MechanicSkins.xml in source/Shared/resources/xml/custom and the client's custom/xmls (the Rust
-  client's RS_ONLY_OBJECT_XML): the skins, with their price in gold (`Cost`, which the Armoire
+  layout (per skin 7 frames by 3 rows: right, down, up), listed in assets/manifest.json ("mechanicSkins8" and "mechanicSkins16");
+- MechanicSkins.xml in assets/xml/custom (listed in assets/manifest.json): the skins, with their price in gold (`Cost`, which the Armoire
   sells them for: ReskinHandler, Database.PurchaseSkin).
 Type codes 0xE200 on, fixed here (characters keep their skin by type: never renumber one). Needs
 Pillow. `--preview` also saves the sheets as the game draws them (black outline, bigger).
@@ -33,13 +30,14 @@ from PIL import Image
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import draw_pass_skins as passkins  # noqa: E402
+from great_skins import pose  # noqa: E402
+from great_skins.dark import TITAN  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-ASSETS = os.path.join(ROOT, "client", "src", "kabam", "rotmg", "assets")
+ASSETS = os.path.join(ROOT, "assets")
 OUT_8 = os.path.join(ASSETS, "custom", "images", "MechanicSkins8x8.png")
 OUT_16 = os.path.join(ASSETS, "custom", "images", "MechanicSkins16x16.png")
-OUT_XML = [os.path.join(ROOT, "source", "Shared", "resources", "xml", "custom", "MechanicSkins.xml"),
-           os.path.join(ASSETS, "custom", "xmls", "MechanicSkins.xml")]
+OUT_XML = os.path.join(ROOT, "assets", "xml", "custom", "MechanicSkins.xml")
 MECHANIC = 0xD248
 WAYS = ("right", "down", "up")
 
@@ -265,148 +263,10 @@ def paint_small(skin):
     return out
 
 
-# --- the Titan Artificer, 16 by 16 ---------------------------------------------------------------
-# A Mechanic in a walking exo-frame: a brass diving helm with a porthole burning cyan, great brass
-# pauldrons over gunmetal, copper arms, a reactor glowing in the chest and a boiler on the back
-# (its core seen through a window), a red scarf, armoured legs and a great wrench.
-
-TITAN_MATERIALS = {
-    # gunmetal plate
-    "s": [(170, 188, 204), (104, 120, 138), (64, 76, 92), (34, 42, 54)],
-    # brass
-    "g": [(255, 240, 160), (232, 184, 76), (170, 120, 40), (104, 68, 22)],
-    # copper arms, pipes and the boiler
-    "c": [(250, 176, 120), (204, 110, 58), (142, 66, 34), (88, 36, 20)],
-    # the porthole's dark glass
-    "v": [(70, 84, 110), (36, 42, 60), (22, 24, 36), (12, 12, 20)],
-    # the red scarf
-    "r": [(255, 124, 104), (220, 56, 44), (152, 28, 30), (92, 16, 20)],
-    # leather gauntlets, belt and grip
-    "e": [(210, 160, 108), (166, 114, 74), (120, 80, 52), (80, 52, 34)],
-    # boots of dark steel
-    "b": [(110, 118, 140), (68, 74, 94), (44, 48, 64), (24, 26, 38)],
-    # the wrench's steel
-    "t": [(244, 248, 255), (190, 200, 218), (126, 136, 162), (78, 84, 108)],
-}
-TITAN_GLOWS = {
-    "x": (255, 255, 255),
-    "o": (90, 236, 255),
-    "y": (180, 250, 255),
-}
-
-
-def wrench(x, top, length):
-    """A great wrench standing jaw up at column x: the open jaw, the shaft, a grip of leather."""
-    parts = [(x - 1, top, "t.t"), (x - 1, top + 1, "ttt")]
-    for y in range(top + 2, top + length):
-        parts.append((x, y, "t"))
-    parts.append((x, top + length, "e"))
-    return parts
-
-
-def wrench_down(x, top, length):
-    """A great wrench swung jaw down at column x from its grip at row `top`."""
-    parts = [(x, top, "e")]
-    for y in range(top + 1, top + length):
-        parts.append((x, y, "t"))
-    return parts + [(x - 1, top + length, "ttt"), (x - 1, top + length + 1, "t.t")]
-
-
-TITAN = {
-    "right": {
-        "stand": [
-            ".......gggg.....",
-            "......gggggg....",
-            "......gggvvvg...",
-            "......ggvoxxv...",
-            "......gggvoov...",
-            ".......gGGgg....",
-            ".rr..cggrrrr....",
-            "r.rcccgggGgs....",
-            "..coyocgGGgss...",
-            "..cyxycsGsssc...",
-            "..coyocsssssc...",
-            "..ccccceeggee...",
-            ".....ssSsss.....",
-            ".....ss..ss.....",
-            ".....bs..sb.....",
-            "....bbb..bbb....",
-        ],
-        "hold": wrench(14, 3, 8) + [(13, 11, "e")],
-        "raise": wrench(14, 0, 8) + [(12, 9, "ee")],
-        "strike": [(11, 10, "ee")] + [(13 + i, 10, "t") for i in range(6)] + [
-            (19, 8, "tt"), (19, 9, "t"), (19, 11, "t"), (19, 12, "tt"), (20, 10, "y")],
-        "steps": [
-            ["....ss...ss.....", "...bs.....sb....", "..bbb.....bbb..."],
-            [".....sssss......", "......bsb.......", ".....bbbbb......"],
-        ],
-    },
-    "down": {
-        "stand": [
-            "......gggg......",
-            ".....gggggg.....",
-            ".....gvvvvg.....",
-            ".....voxxov.....",
-            ".....gvoovg.....",
-            "......gGGg......",
-            "..ggg.rrrr.ggg..",
-            ".gggGgsrrsgGggg.",
-            ".gGG.ssyyss.GGg.",
-            "..cc.syxxys.cc..",
-            "..cc.ssyyss.cc..",
-            "..ee.eeggee.ee..",
-            ".....ssSSss.....",
-            ".....ss..ss.....",
-            ".....bs..sb.....",
-            "....bbb..bbb....",
-        ],
-        "hold": wrench(14, 3, 8),
-        "raise": wrench(14, 0, 6) + [(13, 7, "e")],
-        "strike": wrench_down(13, 9, 5) + [(11, 15, "y"), (15, 15, "y"), (12, 11, "e")],
-        "steps": [
-            [".....ss..ss.....", ".....bs...sb....", "....bbb...bbb..."],
-            [".....ss..ss.....", "....bs...sb.....", "...bbb...bbb...."],
-        ],
-    },
-    "up": {
-        "stand": [
-            "......gggg......",
-            ".....gggggg.....",
-            ".....gggggg.....",
-            ".....gGggGg.....",
-            ".....gggggg.....",
-            "......cggc......",
-            "..ggg.crrc.ggg..",
-            ".gggGcrrrrcGggg.",
-            ".gGG.coyyoc.GGg.",
-            "..cc.cyxxyc.cc..",
-            "..cc.coyyoc.cc..",
-            "..ee.scccCs.ee..",
-            ".....ssSSss.....",
-            ".....ss..ss.....",
-            ".....bs..sb.....",
-            "....bbb..bbb....",
-        ],
-        "hold": wrench(1, 3, 8),
-        "raise": wrench(1, 0, 6) + [(2, 7, "e")],
-        "strike": wrench(2, 0, 5) + [(2, 6, "ee"), (1, 0, "y"), (3, 0, "y")],
-        "steps": [
-            [".....ss..ss.....", ".....bs...sb....", "....bbb...bbb..."],
-            [".....ss..ss.....", "....bs...sb.....", "...bbb...bbb...."],
-        ],
-    },
-}
-
 # name, gold, sheet, index, size
 SKINS = [(s["name"], 200, "mechanicSkins8", i, None) for i, s in enumerate(SMALL)] + [
     ("Titan Artificer", 800, "mechanicSkins16", 0, passkins.SIZE)]
 FIRST_TYPE = 0xE200
-
-
-def titan_block():
-    passkins.MATERIALS = TITAN_MATERIALS
-    passkins.GLOWS = TITAN_GLOWS
-    return passkins.block(TITAN)
 
 
 def sub(parent, tag, text=None):
@@ -421,7 +281,7 @@ def main():
     for i, skin in enumerate(SMALL):
         small.paste(paint_small(skin), (0, i * 24))
     small.save(OUT_8)
-    big = titan_block()
+    big = pose.sheet([TITAN])
     big.save(OUT_16)
     root = ET.Element("Objects")
     for i, (name, gold, sheet, index, size) in enumerate(SKINS):
@@ -440,9 +300,9 @@ def main():
     ET.indent(root, "\t")
     text = ("<!-- The Mechanic's skins sold at the Armoire: generated by tools/draw_mechanic_skins.py, don't edit -->\n"
             + ET.tostring(root, encoding="unicode") + "\n")
-    for path in OUT_XML:
-        with open(path, "w", encoding="utf-8", newline="\n") as f:
-            f.write(text)
+    path = OUT_XML
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
+        f.write(text)
     print(f"Mechanic skins: {len(SKINS)}")
     if "--preview" in sys.argv:
         path = sys.argv[sys.argv.index("--preview") + 1]

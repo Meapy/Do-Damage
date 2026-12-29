@@ -2,8 +2,8 @@
 
     python tools/draw_pearls.py [--preview <png>]
 
-Writes `DruidPearls16x16.png` (client/src/kabam/rotmg/assets/custom/images, `druidPearls16x16`,
-which tools/gen_rs_manifest.py registers for the Rust client), cell N being the tier N pearl, each
+Writes `DruidPearls16x16.png` (assets/custom/images, `druidPearls16x16`,
+listed in assets/manifest.json), cell N being the tier N pearl, each
 in the colour its tide pool is drawn in (the server's TidePearl.COLORS):
 
   0 Magic Pearl                    blue, a wisp of magic curling round inside it
@@ -27,7 +27,7 @@ import sys
 from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT = os.path.join(ROOT, "client", "src", "kabam", "rotmg", "assets", "custom", "images", "DruidPearls16x16.png")
+OUT = os.path.join(ROOT, "assets", "custom", "images", "DruidPearls16x16.png")
 CELL = 16
 TIERS = 9
 

@@ -247,6 +247,20 @@ fn quick_shots_still_show_both_attack_frames() {
 }
 
 #[test]
+fn an_enemy_turns_to_its_shots_unless_it_says_not_to() {
+    let mut d = data();
+    d.add_objects(r#"<Objects><Object type="0x30" id="Turner"><Class>Character</Class></Object><Object type="0x31" id="Steady"><Class>Character</Class><DontFaceAttacks/></Object></Objects>"#).unwrap();
+    let mut w = world(&d);
+    w.apply_update(&Update { tiles: Default::default(), new_objs: vec![obj(8, 0x30, 3.5, 3.5, 0), obj(9, 0x31, 4.5, 3.5, 0)].into(), drops: Default::default() }, &d, 0);
+    for id in [8, 9] {
+        w.objects.get_mut(&id).unwrap().facing = 1.0;
+        w.enemy_attacked(id, 1000, 3.0, &d);
+        assert_eq!(w.objects[&id].attack_phase(1000), Some(0.0));
+    }
+    assert_eq!((w.objects[&8].facing, w.objects[&9].facing), (3.0, 1.0));
+}
+
+#[test]
 fn others_glide_to_their_tick_position() {
     let d = data();
     let mut w = world(&d);
@@ -393,6 +407,42 @@ fn a_kill_the_server_never_confirms_is_taken_back() {
     // The server never removed it (it dealt less than we thought): it can be shot again.
     let hits = shoot(&mut w, 3, 1500);
     assert!(matches!(hits[..], [combat::Hit::Enemy { target_id: 3, .. }]), "{hits:?}");
+}
+
+#[test]
+fn a_shot_hits_the_nearest_it_can() {
+    let mut d = data();
+    d.add_objects(
+        r#"<Objects>
+            <Object type="0x30" id="Pirate"><Class>Character</Class><Enemy/></Object>
+            <Object type="0x31" id="Bush"><Class>GameObject</Class></Object>
+            <Object type="0x40" id="Slasher"><Projectile id="0"><ObjectId>Blade</ObjectId><Speed>100</Speed><LifetimeMS>1000</LifetimeMS><Damage>10</Damage></Projectile></Object>
+        </Objects>"#,
+    )
+    .unwrap();
+    let mut w = world(&d);
+    let hp = |id, x, y, conditions: i32| {
+        let mut o = obj(id, 0x30, x, y, 0);
+        o.status.stats = vec![StatData { id: 1, value: StatValue::Int(10) }, StatData { id: 29, value: StatValue::Int(conditions) }].into();
+        o
+    };
+    // north of us: a bush and an invincible pirate, which shots pass, then two pirates, the nearer
+    // a little to the side
+    let invincible = 1 << (condition::INVINCIBLE as u32 - 1);
+    let objs = vec![obj(6, 0x31, 5.5, 4.5, 0), hp(5, 5.5, 4.2, invincible), hp(3, 5.6, 3.0, 0), hp(4, 5.5, 2.95, 0)];
+    w.apply_update(&Update { new_objs: objs.into(), ..Default::default() }, &d, 0);
+    assert!(condition::has(w.objects[&5].conditions(), condition::INVINCIBLE));
+    // two shots abreast in one frame: the first's kill is no target for the second
+    for id in [1, 2] {
+        w.add_projectile(combat::Projectile::new(2, id, 0x40, 0, -std::f64::consts::FRAC_PI_2, 0, 5.5, 5.5, 1.0, 10, false));
+    }
+    let mut hits = Vec::new();
+    for t in (0..600).step_by(10) {
+        hits.extend(w.update_projectiles(t, &d));
+    }
+    let mut killed: Vec<i32> = hits.iter().filter_map(|h| if let combat::Hit::Enemy { target_id, kill: true, .. } = h { Some(*target_id) } else { None }).collect();
+    killed.sort();
+    assert_eq!((hits.len(), killed), (2, vec![3, 4]), "{hits:?}");
 }
 
 #[test]

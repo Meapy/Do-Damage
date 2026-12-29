@@ -64,7 +64,7 @@ namespace WorldServer.core.worlds.realm2
     }
 
     /// <summary>
-    /// Makes a new Realm 2's map (SETUP-LOCAL.md, "Realm 2"): one continent in the sea, crossed
+    /// Makes a new Realm 2's map (docs/changes/2026-12.md, "Realm 2"): one continent in the sea, crossed
     /// from one end to the other by the way out. At its back, the shore and lowlands where players
     /// arrive; then the midlands and highlands (with clearings for the Lucky gods); then the
     /// Godlands, filling the rest out to the far coast, cut by mountain lakes and the rivers that run

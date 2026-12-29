@@ -46,7 +46,7 @@ namespace Tests
         }
 
         private static readonly Lazy<Resources> Res = new Lazy<Resources>(() =>
-            new Resources(Path.Combine(AppContext.BaseDirectory, "resources"), true, false));
+            GameFiles.Resources);
 
         private static Item ItemNamed(string id) => Res.Value.GameData.Items[Res.Value.GameData.IdToObjectType[id]];
 
