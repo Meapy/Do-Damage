@@ -38,7 +38,8 @@ FILES = [os.path.join(ROOT, "assets", "xml", *n.split("/")) for n in (
     "custom/ElysiumObjects.xml")]
 OURS = "oryxWorlds"
 # how many of their pixels go to one of what they were, where it isn't two
-FINER = {"Oryx the Mad God 4": 4, "Knight of Doom": 4, "Tree of Doom": 4, "Oryx the Ascended God": 4}
+FINER = {"Oryx the Mad God 4": 4, "Knight of Doom": 4, "Tree of Doom": 4, "Oryx the Ascended God": 4,
+         **{"Lil' %s" % n: 4 for n in ("Oryx (Doomed)", "Wine Cellar Oryx", "Infernal Oryx", "Ascended Oryx", "Christmas Oryx")}}
 GROWN = 1.12
 # how much finer than its size counts on a picture is, where that isn't twice (a star's rays reach further than the
 # stock one's, but not as far as that)
@@ -50,8 +51,8 @@ RESTLESS = re.compile("Infernal|Brimstone|Cinder|Doom Cardinal|Oryx the|Ascended
 VOID, VOID_AS = "Elysian Void Entity", "Elder LH Void Entity"
 
 PICTURE = r"<(AnimatedTexture|RandomTexture|Texture)>.*?</\1>"
-MADE = re.compile(r"[ \t]*<(Mosaic|Detail|Restless|TopOnGround|Glow)\b[^>]*(?:/>|>[^<]*</\1>)\r?\n?"
-                  r"|[ \t]*<(Top|TopAnimate|ModelTexture)\b[^>]*>.*?</\2>\r?\n?", re.S)
+MADE = r"<(?:(Mosaic|Detail|Restless|TopOnGround|Glow)\b[^>]*(?:/>|>[^<]*</\1>)|(Top|TopAnimate|ModelTexture)\b[^>]*>.*?</\2>)"
+MADE = re.compile(r"^[ \t]*%s[ \t]*\r?\n|%s" % (MADE, MADE.replace("\\1", "\\3").replace("\\2", "\\4")), re.S | re.M)     # with its line, when it has one
 LOOKS = ("AnimatedTexture", "RandomTexture", "Texture", "Animation", "AltTexture", "Color")
 
 
@@ -163,7 +164,7 @@ def ground(s, body, name, pictures):
         at, w, h = s[16].run(over)
         own += '<Top>%s<Mosaic w="%d" h="%d" run="true"/></Top><TopOnGround/>%s' % (s[16].xml(at), w, h, moves)
     q = p[..., :3].reshape(-1, 3).mean(0)
-    body = re.sub(r"[ \t]*<Color>[^<]*</Color>\r?\n?", "", MADE.sub("", body))
+    body = re.sub(r"(?m)^[ \t]*<Color>[^<]*</Color>\r?\n|<Color>[^<]*</Color>", "", MADE.sub("", body))
     return re.sub(PICTURE, lambda _: own + "<Color>0x%02X%02X%02X</Color>" % tuple(int(round(v)) for v in q), body, count=1, flags=re.S)
 
 
@@ -227,7 +228,7 @@ def actor(s, body, name):
         else:
             im = actors.row(source, sheet, index, paint)
             looks[k] = s[kind].xml(s[kind].add(im), "AnimatedTexture")
-    fine = GROWN / FINER.get(name, 2)
+    fine = (1 if name.startswith("Lil' ") else GROWN) / FINER.get(name, 2)      # (a pet's as big as the others are)
 
     def swap(body):
         body = MADE.sub("", body)
@@ -283,6 +284,8 @@ def is_shot(name, body, old):
 def build(draw=True):
     from . import actors, floors, things, walls
     s, kept, seen = new_sheets(), read_stock(), set()
+    for look in actors.FIRST:
+        s["gods"].add(actors.row(source, *look))
     done = {}
     with ProcessPoolExecutor(min(6, os.cpu_count() or 1)) as pool:      # (they're most of the work)
         pictures = {n: (p, q) for n, p, q in pool.map(laid, floors.FLOORS, chunksize=4)}

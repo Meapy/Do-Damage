@@ -1,16 +1,16 @@
 """Who stands in Oryx's Sanctuary, Inferno and Elysium: whose pictures each is drawn from, and by what. The courts and
-the Protectors are in court.py, the Mad Gods in mad_god.py, infernal.py and celestial.py, the Inferno's lesser horrors
-in horde.py; each paints one pose of a figure by what each of its pixels is of.
+the Protectors are in court.py, the Mad Gods in mad_god.py, infernal.py and celestial.py, those before them in young.py, the
+Inferno's lesser horrors in horde.py; each paints one pose of a figure by what each of its pixels is of.
 
 GROUPS: the colours of each courtier's own picture, by material. ACTORS: an object's name -> its look and its
 AltTextures'."""
-import numpy as np
-from PIL import Image
-from scipy import ndimage
+import functools
 
-from . import celestial, court as people, horde, infernal, mad_god
+from PIL import Image
+
+from . import celestial, court as people, horde, infernal, mad_god, young
 from elder.drawn import lift
-from elder.drawn.lift import CELL, CLEAR, finer, lum
+from elder.drawn.lift import CELL, CLEAR
 
 GROUPS = {
     "Aristocrat": {"cloth": "84293e 490f37", "pale": "fcfcff b5b5ff", "gold": "e0b219 e06919", "black": "0a0000", "wood": "843e2d a57856"},
@@ -28,36 +28,16 @@ def court(who, world):
     return lambda src, p: people.courtier(src, p, who, world, GROUPS[who])
 
 
-def past(src, p):
-    """An Oryx of before these worlds, as big as the one he became: his own colours, each patch of them rounded."""
-    n = infernal.CELL
-    big = np.array(finer(finer(src.crop((0, 0, 16, 16)))))
-    a = np.zeros((n, n, 4), np.uint8)
-    a[infernal.OY:infernal.OY + 64, infernal.OX:infernal.OX + 64] = big
-    on = a[..., 3] > 0
-    code = a[..., 0].astype(int) << 16 | a[..., 1].astype(int) << 8 | a[..., 2]
-    h = np.zeros((n, n))
-    for c in np.unique(code[on]):
-        m = on & (code == c)
-        h += np.sqrt(np.minimum(ndimage.distance_transform_edt(m), 5)) * m + lum((c >> 16, c >> 8 & 255, c & 255)) / 120 * m
-    gy, gx = np.gradient(ndimage.gaussian_filter(h, .7))
-    t = np.clip(gx * .55 + gy * .85, -.75, 1) * .55 + .3 * (on & ~np.roll(on, 1, 0)) - .25 * (on & ~np.roll(on, -1, 0))
-    t = np.round(t * 6) / 6
-    rgb_ = a[..., :3].astype(float)
-    rgb_ = np.where(t[..., None] > 0, rgb_ + (255 - rgb_) * np.clip(t, 0, 1)[..., None] * .6 + 26 * np.clip(t, 0, 1)[..., None], rgb_ * (1 + np.clip(t, -1, 0)[..., None] * .8))
-    a[..., :3] = np.where(on[..., None], np.clip(rgb_, 0, 255), 0).astype(np.uint8)
-    im = Image.fromarray(a)
-    red = [(x, y) for y in range(8) for x in range(16) if src.getpixel((x, y))[3] and src.getpixel((x, y))[0] > 130 and max(src.getpixel((x, y))[1:3]) < 70]
-    if len(red) == 2:
-        out = np.array(im)
-        infernal.eyes_(out, sorted(red), sum(x for x, _ in red) / 2, p, ["#ffffff", "#ffd8c0", "#ff5c40", "#d81c1c", "#840c14", "#40060c"])
-        im = Image.fromarray(out)
-    return im
-
-
 # name -> {0: its own look, k: its AltTexture k}, each (which way it faces when still, or how it's kept; source sheet;
 # index; painter)
 C3 = "oryxSanctuaryChars16x16"
+ONE = "chars16x16dEncounters2", 36, young.paint(False)
+TWO = "chars16x16dEncounters2", 37, young.paint(True)
+THREE = "oryxSanctuaryChars32x32", 0, mad_god.oryx
+FOUR = "hashCellarOryx16x16", 0, infernal.paint
+FIVE = "elysiumOryx16x16", 0, celestial.paint(False)
+RISEN = "elysiumOryx16x16", 1, celestial.paint(True)
+FIRST = FOUR, FIVE, RISEN       # on their sheet (website/scene.js counts on Oryx 5's gold being in the row after his own)
 ROW = {"Aristocrat": 5, "Noble": 6, "Deacon": 8, "Cardinal": 9, "Sergeant": 10, "Officer": 11, "Major": 12, "Cleric": 13}
 IN_FOUR = {"Infernal Officer": "Officer", "Brimstone Major": "Major", "Cinder Cleric": "Cleric", "Doom Cardinal": "Cardinal"}
 ACTORS = {}
@@ -69,17 +49,25 @@ for _n, _w in IN_FOUR.items():
 ACTORS.update({
     "Infernal Minion of Oryx": {0: ("down", "chars16x16dEncounters2", 38, horde.minion), 1: ("right", "chars16x16rEncounters", 25, horde.minion)},
     "Infernal Assassin of Oryx": {0: ("right", "chars16x16rEncounters", 23, horde.assassin), 1: ("right", "chars16x16rEncounters", 24, horde.assassin)},
-    "Oryx the Mad God 3": {0: ("god", "oryxSanctuaryChars32x32", 0, mad_god.oryx)},
-    "Oryx the Mad God 4": {0: ("gods", "hashCellarOryx16x16", 0, infernal.paint)},
-    "Oryx the Ascended God": {0: ("gods", "elysiumOryx16x16", 0, celestial.paint(False)), 1: ("gods", "elysiumOryx16x16", 1, celestial.paint(True)),
+    "Oryx the Mad God 3": {0: ("god", *THREE)},
+    "Oryx the Mad God 4": {0: ("gods", *FOUR)},
+    "Oryx the Ascended God": {0: ("gods", *FIVE), 1: ("gods", *RISEN),
                               # his past selves, as he unravels
-                              2: ("gods", "hashCellarOryx16x16", 0, infernal.paint), 3: ("god", "oryxSanctuaryChars32x32", 0, mad_god.oryx),
-                              4: ("gods", "lofiChar16x16", 0x54, past), 5: ("gods", "chars16x16dEncounters2", 37, past)},
+                              2: ("gods", *FOUR), 3: ("god", *THREE),
+                              4: ("gods", *TWO), 5: ("gods", *ONE)},
     "Knight of Doom": {0: ("right", "drRemote_draw_9772594", 0, horde.knight)},
     "Tree of Doom": {0: ("still", "drRemote_draw_220164173", 0, horde.tree)},
+    # each Oryx's pet, looking as he does
+    "Lil' Oryx (Doomed)": {0: ("gods", *ONE)},
+    "Lil' Wine Cellar Oryx": {0: ("gods", *TWO)},
+    "Lil' Celestial Oryx": {0: ("god", *THREE)},
+    "Lil' Infernal Oryx": {0: ("gods", *FOUR)},
+    "Lil' Ascended Oryx": {0: ("gods", *FIVE)},
+    "Lil' Christmas Oryx": {0: ("gods", "drRemote_draw_5918944999243776", 0, young.christmas)},
 })
 
 
+@functools.lru_cache(None)
 def row(source, sheet, index, painter):
     """An actor's seven cells. `source(sheet, index)`: a picture as it was before any of this."""
     im = source(sheet, index)

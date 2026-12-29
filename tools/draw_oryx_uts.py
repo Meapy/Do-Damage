@@ -11,11 +11,12 @@ Writes `OryxUts8x8.png` (assets/custom/images, `oryxUts8x8`, listed in assets/ma
 - the Ascended Gem of Adoration and of Tenderness (CustomItems.xml): Oryx 4's Infernal gems in Oryx 5's
   silver, purple and gold (their RECOLOUR);
 - the Sword of Dark Enchantment's shot, a black blade with a red core and a purple glow, and its
-  small dark orb (CustomObjects.xml), drawn here (DRAWN);
-- the five Lil' Oryx generators (DoomedRealms.xml): the old Lil' Oryx head in each Oryx's colours (LIL_ORYX_HEADS).
+  small dark orb (CustomObjects.xml), drawn here (DRAWN).
+
 And `OryxUts16x16.png` (`oryxUts16x16`), 16 by 16 a cell in the order of CELLS16: the Elysian Staff's
 shots, Oryx 5's Celestial Bolt in his silver, purple and gold (its weaving pair) and in his staff's
-light blues (the one flying straight).
+light blues (the one flying straight); and the six Lil' Oryx generators (DoomedRealms.xml), each Oryx's head in his
+colours (LIL_ORYXES).
 Needs Pillow.
 """
 import os
@@ -31,7 +32,6 @@ ELYSIUM16 = "custom/images/Elysium16x16.png"
 CELL = 8
 
 DOOMED5 = "doomed/images/lofiObj5.png"
-DOOMED2 = "doomed/images/lofiObj2.png"
 D2 = "prod/images/d2LofiObj.png"
 
 # Oryx 5's colours (ElysiumOryx16x16.png, as tools/draw_t15_weapons.py has them)
@@ -58,27 +58,70 @@ CELLS = [
 ]
 
 
-def head(outline, dark, body, horn_shade, horn, eyes):
-    """The Lil' Oryx head's colours, from its own: black outline, dark and body, grey horn shade and
-    horns, red eyes."""
-    return {(0, 0, 0): outline, (35, 40, 42): dark, (23, 23, 23): body, (102, 102, 102): horn_shade,
-            (201, 201, 201): horn, (162, 33, 35): eyes}
+# Each Oryx's Lil' Oryx generator: his head, horned, in the colours it has always had. The left half; the right is the
+# same turned about and a shade darker. o outline, l b d the helm (light to dark), t its trim, h H j the horns, E e the
+# eyes, v the dark inside
+HEAD = ["..h.....",
+        ".hh.....",
+        ".hH..ooo",
+        "hH..ollt",
+        "hH.ollbt",
+        "hHHolbbt",
+        "jHHjbbbt",
+        ".jjotttt",
+        "...ovvvt",
+        "...oeEvt",
+        "...oveEt",
+        "...olvvt",
+        "...oblvt",
+        "....obvd",
+        "....oobv",
+        "......oo"]
+DARKER = {"l": "b", "b": "d", "h": "H", "H": "j", "t": "u"}
+# Christmas Oryx's, in his hat: r R s the red (mid, light, dark), f F the fur, k the dark
+CHRISTMAS = ["................",
+             ".....rrrrr......",
+             "...rRRRRrrrs.ff.",
+             "..rRRRrrrrrsffff",
+             "..RRrrrrrrrsffFF",
+             ".sRrrrrrrrss.FF.",
+             ".ffffffffffff...",
+             ".fFffFfffFfFF...",
+             "..kkkkkkkkkk....",
+             "..keEkkkkEek....",
+             ".fkkeEkkEekkF...",
+             ".ffkkkkkkkkfF...",
+             ".FffkkkkkkfFF...",
+             "..FffkkkkffF....",
+             "...FffffffF.....",
+             ".....FFFF......."]
 
 
-# Each Oryx's Lil' Oryx generator: the head as Oryx 2 has it, and in the other Oryxes' colours
-LIL_ORYX_HEADS = [
+def helm(o, l, b, d, t, u, h, H, j, E, e, v):
+    return dict(zip("olbdtuhHjEev", (o, l, b, d, t, u, h, H, j, E, e, v)))
+
+
+WHITE3 = (255, 255, 255)
+LIL_ORYXES = [
     # Oryx 1: a grey helm with red horns
-    ("Lil' Oryx Generator", head((0, 0, 0), (54, 54, 62), (88, 88, 98), (120, 18, 24), (200, 36, 40), (255, 255, 255))),
-    # Oryx 2: as it was drawn
-    ("Lil' Wine Cellar Oryx Generator", head((0, 0, 0), (35, 40, 42), (23, 23, 23), (102, 102, 102), (201, 201, 201), (162, 33, 35))),
-    # Oryx 3: black with white horns, his purple glow in the eyes
-    ("Lil' Celestial Oryx Generator", head((0, 0, 0), (40, 22, 60), (20, 12, 30), PURPLE[1], (255, 255, 255), PURPLE[2])),
+    ("Lil' Oryx Generator", HEAD, helm((20, 20, 28), (128, 128, 144), (92, 92, 106), (60, 60, 72), (188, 190, 206), (138, 140, 156),
+                                       (244, 84, 72), (200, 36, 40), (120, 18, 24), WHITE3, (255, 150, 130), (6, 6, 10))),
+    # Oryx 2: black, bound with gold
+    ("Lil' Wine Cellar Oryx Generator", HEAD, helm((4, 4, 8), (74, 78, 92), (44, 46, 56), (26, 27, 34), (244, 190, 68), (178, 120, 30),
+                                                   (240, 240, 240), (201, 201, 201), (116, 114, 122), (255, 190, 170), (214, 34, 34), (0, 0, 0))),
+    # Oryx 3: near black with white horns, his purple glow in the eyes
+    ("Lil' Celestial Oryx Generator", HEAD, helm((12, 6, 20), (92, 56, 132), (56, 32, 84), (34, 18, 52), (176, 124, 240), (124, 64, 196),
+                                                 WHITE3, (222, 214, 240), (140, 96, 200), WHITE3, (200, 150, 255), (8, 4, 14))),
     # Oryx 4: hellfire
-    ("Lil' Infernal Oryx Generator", head((40, 4, 8), RED[0], RED[1], (240, 120, 30), (255, 190, 60), GOLD[2])),
+    ("Lil' Infernal Oryx Generator", HEAD, helm((40, 4, 8), (214, 52, 36), (156, 18, 24), (104, 10, 18), (255, 150, 40), (226, 88, 24),
+                                                (255, 226, 120), (255, 170, 48), (224, 92, 24), WHITE3, (255, 232, 120), (34, 2, 6))),
     # Oryx 5: silver and gold
-    ("Lil' Ascended Oryx Generator", head(SILVER[0], SILVER[1], SILVER[2], GOLD[0], GOLD[1], PURPLE[1])),
+    ("Lil' Ascended Oryx Generator", HEAD, helm(SILVER[0], SILVER[3], SILVER[2], SILVER[1], GOLD[1], GOLD[0],
+                                                GOLD[2], GOLD[1], GOLD[0], WHITE3, (176, 124, 240), (30, 20, 66))),
+    ("Lil' Christmas Oryx Generator", CHRISTMAS, {
+        "r": (200, 26, 28), "R": (244, 80, 64), "s": (128, 10, 18), "f": WHITE3, "F": (186, 200, 228), "k": (14, 14, 22),
+        "E": (255, 220, 200), "e": (224, 36, 32)}),
 ]
-CELLS += [(item, DOOMED2, 0x5e, colours) for item, colours in LIL_ORYX_HEADS]
 # 16 by 16: (object, sheet, index, recolour)
 CELLS16 = [
     ("Elysian Bolt", ELYSIUM16, 9, {                     # Celestial Bolt
@@ -88,6 +131,7 @@ CELLS16 = [
     ("Elysian Ray", ELYSIUM16, 9, {
         (238, 216, 255): (196, 240, 255), (123, 70, 195): (255, 255, 255), (70, 33, 128): (60, 120, 200)}),
 ]
+CELLS16 += [(item, None, rows, colours) for item, rows, colours in LIL_ORYXES]
 # drawn cells: k black, R red, r dark red, v P p purples, W white
 INK = {"k": (22, 12, 32), "R": (214, 40, 36), "r": RED[0], "v": PURPLE[2], "P": PURPLE[1], "p": PURPLE[0],
        "W": (255, 255, 255)}
@@ -133,6 +177,18 @@ def recolour(cell, colours, what):
     return cell
 
 
+def drawn16(rows, colours):
+    """A 16 by 16 picture from its rows, or from its left half's."""
+    cell = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+    for y, row in enumerate(rows):
+        if len(row) == 8:
+            row += "".join(DARKER.get(c, c) for c in reversed(row))
+        for x, c in enumerate(row):
+            if c != ".":
+                cell.putpixel((x, y), colours[c] + (255,))
+    return cell
+
+
 def draw_cell(path, index, how):
     if how == "drawn":
         cell = Image.new("RGBA", (CELL, CELL), (0, 0, 0, 0))
@@ -168,12 +224,13 @@ def main():
     img.save(OUT)
     img16 = Image.new("RGBA", (16 * len(CELLS16), 16), (0, 0, 0, 0))
     for n, (what, path, index, colours) in enumerate(CELLS16):
-        img16.paste(recolour(source(path, index, 16), colours, what), (n * 16, 0))
+        img16.paste(recolour(source(path, index, 16), colours, what) if path else drawn16(index, colours), (n * 16, 0))
     img16.save(OUT16)
     if "--preview" in sys.argv:
-        bg = Image.new("RGBA", img.size, (30, 24, 48, 255))
+        bg = Image.new("RGBA", (max(img.width, img16.width), CELL + 16), (30, 24, 48, 255))
         bg.alpha_composite(img)
-        bg.resize((img.width * 16, img.height * 16), Image.NEAREST).save(sys.argv[sys.argv.index("--preview") + 1])
+        bg.alpha_composite(img16, (0, CELL))
+        bg.resize((bg.width * 8, bg.height * 8), Image.NEAREST).save(sys.argv[sys.argv.index("--preview") + 1])
     print(f"{len(CELLS)} sprites, {len(CELLS16)} at 16 by 16")
 
 

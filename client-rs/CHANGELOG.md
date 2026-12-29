@@ -23,6 +23,9 @@ details). Add to a group's line when a change adds to it, rather than adding ano
 ### Game
 - **The browser's loading screen tells the truth:** it said "Downloading" and 68 MB on every visit, though your browser keeps the game and only fetches what changed. Now it says how far it is, and how much it really downloaded, if anything.
 
+### Pets
+- **The Lil' Oryxes redrawn:** all six look like the Oryx they come from again. The Celestial, Infernal and Ascended ones are small copies of the new Oryx 3, 4 and 5; Lil' Oryx, the Wine Cellar one and Christmas Oryx are drawn as finely, and the Wine Cellar one moves now. Their generators have finer icons, and Christmas Oryx has his own. What they do hasn't changed.
+
 ## 2.7.10 (2026-12-29)
 
 ### Events

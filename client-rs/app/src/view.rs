@@ -1924,7 +1924,7 @@ pub fn draw(scene: &Scene, renderer: &mut Renderer, redrawer: &mut Redrawer, gro
         let size_pct = obj.stat_int(2).unwrap_or(100) as f32 / 100.0;
         let above = |head: f32| py - head * size_pct * k - 20.0 * k - h - 12.0 * k;
         // over a finer-drawn boss's head, not its face, but on the screen while the boss is
-        let by = match scene.data.objects.get(&obj.object_type).and_then(|d| head_of(scene.sprites, d)) {
+        let by = match scene.data.objects.get(&obj.object_type).and_then(|d| head_of(scene.sprites, d, 4)) {
             Some(head) => above(head.max(40.0)).max(4.0 * k).min(above(40.0)),
             None => above(40.0),
         };
@@ -2115,8 +2115,9 @@ fn pet_wearer(scene: &Scene, obj: &GameObj, desc: &ObjectDesc, k: f32) -> Option
     if alpha <= 0.0 {
         return None;
     }
-    // as tall as it's drawn: a 16-pixel pet (the boss pets, the Lil' Oryxes) twice an 8-pixel one
-    let px = scene.look(obj, desc).map_or(8.0, |l| l.src.w as f32);
+    // as tall as it's drawn: a 16-pixel pet (the boss pets) twice an 8-pixel one, a finer-drawn one (the
+    // Lil' Oryxes) by how high it stands
+    let px = pet_height(scene.sprites, desc).or_else(|| scene.look(obj, desc).map(|l| l.src.w as f32)).unwrap_or(8.0);
     let size = obj.stat_int(2).unwrap_or(desc.min_size) as f32 / 100.0 * (px / 8.0);
     let [x, y] = scene.stand(obj);
     Some(crate::petfx::PetWearer { id: obj.id, x, y, tile: crate::auras::TILE * k, size, fx: fx as u8, alpha })
@@ -2145,15 +2146,21 @@ fn expiry_flash(time: i32, remaining_ms: i32, warning_ms: i32) -> f32 {
     }
 }
 
+/// How many of the old pixels tall a finer-drawn pet is, to the tips of its horns.
+fn pet_height(sprites: &Sprites, desc: &ObjectDesc) -> Option<f32> {
+    Some(head_of(sprites, desc, 20)? / 5.0)
+}
+
 /// How high a finer-drawn creature (`<Detail>`) stands at size 100, in pixels at 1x: up to the first row
-/// of its picture that more than a wisp of it reaches (its fire and sparks go higher).
-fn head_of(sprites: &Sprites, desc: &ObjectDesc) -> Option<f32> {
+/// of its picture that more than a wisp of it reaches (its fire and sparks go higher), one part in
+/// `share` of the picture's width.
+fn head_of(sprites: &Sprites, desc: &ObjectDesc, share: u32) -> Option<f32> {
     let TextureRef::Animated { set, index } = &desc.texture.main else { return None };
     if desc.detail <= 1.0 {
         return None;
     }
     let im = sprites.pixels(sprites.char_src(set, *index, 0, 0)?);
-    let top = im.rows().position(|row| row.filter(|p| p[3] > 0).count() as u32 * 4 > im.width())?;
+    let top = im.rows().position(|row| row.filter(|p| p[3] > 0).count() as u32 * share > im.width())?;
     Some((im.height() - top as u32) as f32 * 5.0 / desc.detail)
 }
 

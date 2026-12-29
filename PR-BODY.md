@@ -1,4 +1,4 @@
-Release 2.7.11: Hard Mode characters get twice the vault with a Gilded Realm Pass, Log Slog and Sword Shield drop less and sell for less, the staff dashboard lists who gave each answer to "how did you find us", and more hooks for the servers' private part. Deploys the world server, the account server and the website, and publishes the client; nobody is disconnected.
+Release 2.7.11: Hard Mode characters get twice the vault with a Gilded Realm Pass, Log Slog and Sword Shield drop less and sell for less, the Lil' Oryx pets are redrawn to match the Oryxes, the staff dashboard lists who gave each answer to "how did you find us", and more hooks for the servers' private part. Deploys the world server, the account server and the website, and publishes the client; nobody is disconnected.
 
 ## For players
 
@@ -11,6 +11,9 @@ Release 2.7.11: Hard Mode characters get twice the vault with a Gilded Realm Pas
 ### Game
 - **The browser's loading screen tells the truth:** it said "Downloading" and 68 MB on every visit, though your browser keeps the game and only fetches what changed. Now it says how far it is, and how much it really downloaded, if anything.
 
+### Pets
+- **The Lil' Oryxes redrawn:** all six look like the Oryx they come from again: the Celestial, Infernal and Ascended ones are small copies of the new Oryx 3, 4 and 5, and Lil' Oryx, the Wine Cellar one and Christmas Oryx are drawn as finely. Their generators have finer icons, and Christmas Oryx has his own instead of Lil' Oryx's. What they do hasn't changed.
+
 ## Details
 
 ### Two vault spaces for a Hard Mode character with a Gilded pass
@@ -21,6 +24,13 @@ Release 2.7.11: Hard Mode characters get twice the vault with a Gilded Realm Pas
 - Files: `HardMode.cs`, `HardModeRules.cs`, `Command.HardMode.cs`, client `pass.rs` and `screens.rs`.
 - Redis: nothing new.
 - Redeploys: the world server, the client and the website for the wiki. Older clients work, but don't mention the 16.
+
+### The Lil' Oryxes redrawn
+- Since 2.7.10 redrew Oryx 3, 4 and 5, their pets still had the old pictures. They wear the bosses' now, and a new painter (`tools/oryx_worlds/young.py`) draws the other three at the same detail. Oryx 5's two oldest past selves use its pictures too. Looks only; each pet is as big as it was.
+- Icons: `tools/draw_oryx_uts.py`, 16 by 16.
+- Pet effects from the Realm Pass are sized by how high a finer-drawn pet stands (`view.rs`), or they'd be drawn several times too big.
+- Files, written by the scripts: `OryxWorldsGodsDown80x80.png`, `OryxUts16x16.png`, `OryxUts8x8.png`, `DoomedRealms.xml`, `ElysiumObjects.xml`.
+- Redeploys: the client and the website. Nothing in Redis; nobody is disconnected.
 
 ### Log Slog and Sword Shield: 10% drops, 100 fame
 - These two were 96% of the fame paid at the Divine Forge since 20 November (1,555,000 of 1,615,751). A player alone got both from every Elder Spider Queen, 1,000 fame a kill.
@@ -52,6 +62,7 @@ Release 2.7.11: Hard Mode characters get twice the vault with a Gilded Realm Pas
 ## Checks
 
 - **Two vault spaces:** all 1,164 server tests and the client's pass. On an isolated stack a bot was refused a 9th item without the pass, put in a 16th with it and was refused a 17th; with the pass gone and 15 kept, it could take one out and put none in. The perks tab (English, Russian) and the class page (English, German) looked at in the client.
+- **The Lil' Oryxes:** all 1,164 server tests and all client tests; no line missing in any language; the website built and its Pets page read. On an isolated stack: Lil' Oryx, the Infernal, Ascended and Christmas ones worn with a pet effect and shooting, and the icons in the bag. The Celestial and Wine Cellar ones, and Oryx 5's past selves, were only looked at as pictures.
 - **Log Slog and Sword Shield:** all 1,163 server tests pass, with the loot table written again. The wiki, built from it, gives 10% on the Elder Spider Den's page and 1 in 5 for a player alone in the loot calculator. Not tried in the game.
 
 - **Who gave each answer:** a new test for the list's order and that admins aren't in it; all 1,163 server tests passed when it was written, on 2.7.10 just before its merge. Clicked through in a browser against an isolated test server with made-up answers: the list, a player's page and back, an answer that doesn't exist, and a phone's width.
