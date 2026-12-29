@@ -164,8 +164,8 @@
   });
   el("admin-refresh").addEventListener("click", function () { loadRoute(); });
 
-  // Each view has an address (#economy, #guild/12, #player/345), so Back works and one can be sent on.
-  var TABS = { overview: "overview", online: "online", economy: "economy", guilds: "guilds", guild: "guilds", players: "players", player: "players", watch: "watch", watched: "watch" };
+  // Each view has an address (#economy, #guild/12, #player/345, #found/youtube), so Back works and one can be sent on.
+  var TABS = { overview: "overview", found: "overview", online: "online", economy: "economy", guilds: "guilds", guild: "guilds", players: "players", player: "players", watch: "watch", watched: "watch" };
   var route = { view: "overview", id: 0 };
   var backTo = "#players";       // the list (everyone, or those online) or guild the last player was opened from
   var loadedAt = 0;              // when anything was last asked for
@@ -173,17 +173,17 @@
   var overviewAt = 0, overviewDays = 0;
 
   function readRoute() {
-    var parts = /^#([a-z]+)(?:\/(\d+))?$/.exec(location.hash) || [];
+    var parts = /^#([a-z]+)(?:\/([a-z0-9-]+))?$/.exec(location.hash) || [];
     var view = Object.prototype.hasOwnProperty.call(TABS, parts[1] || "") ? parts[1] : "overview";
-    var id = Number(parts[2]) || 0;
-    if ((view === "guild" || view === "player" || view === "watched") && !id) view = TABS[view];
+    var id = view === "found" ? parts[2] : Number(parts[2]) || 0;   // an answer goes by its name (FoundUsPoll.Options)
+    if ((view === "found" || view === "guild" || view === "player" || view === "watched") && !id) view = TABS[view];
     return { view: view, id: id };
   }
   function showRoute() {
     if (workspace.hidden) return;
     var before = route;
     route = readRoute();
-    if (route.view === "player" && before.view === "guild") backTo = "#guild/" + before.id;
+    if (route.view === "player" && (before.view === "guild" || before.view === "found")) backTo = "#" + before.view + "/" + before.id;
     else if (route.view === "online") backTo = "#online";
     else if (route.view === "players" || route.view === "guilds") backTo = "#players";
     var tab = TABS[route.view];
@@ -193,8 +193,9 @@
       button.setAttribute("aria-selected", String(active));
     });
     Array.prototype.forEach.call(document.querySelectorAll(".admin-view"), function (view) {
-      view.hidden = view.id !== "view-" + tab;
+      view.hidden = view.id !== "view-" + (route.view === "found" ? "found" : tab);
     });
+    el("found-page").hidden = route.view !== "found" || shownFound !== route.id;
     el("guilds-list").hidden = route.view !== "guilds";
     el("guild-page").hidden = route.view !== "guild";
     el("players-list").hidden = route.view !== "players";
@@ -205,12 +206,13 @@
     if (route.view === "player") {
       el("player-result").hidden = true;
       el("player-back").href = backTo;
-      el("player-back").textContent = backTo === "#players" ? "← All players" : backTo === "#online" ? "← Online" : "← Back to the guild";
+      el("player-back").textContent = backTo === "#players" ? "← All players" : backTo === "#online" ? "← Online" :
+        backTo.indexOf("#found/") === 0 ? "← How they found us" : "← Back to the guild";
     }
     hideTip();
     dataError.hidden = true;
     if (route.view !== before.view || route.id !== before.id) window.scrollTo({ top: 0, behavior: "instant" });
-    var overview = tab === "overview" || tab === "economy";
+    var overview = route.view === "overview" || route.view === "economy";
     if (overview && overviewDays === selectedDays && Date.now() - overviewAt < 60000) {
       ticket++;
       el("admin-refresh").disabled = false;
@@ -226,6 +228,7 @@
     if (workspace.hidden) return;
     var days = selectedDays;
     if (route.view === "guilds") load("guilds", renderGuilds);
+    else if (route.view === "found") load("found-us?answer=" + route.id, renderFound);
     else if (route.view === "online") load("online", renderOnline);
     else if (route.view === "guild") load("guild?id=" + route.id + "&days=" + days, renderGuild);
     else if (route.view === "players") load(playersPath(), renderPlayers);
@@ -372,7 +375,7 @@
     renderCountries(countries);
   });
 
-  // The Nexus poll: how each answer did, the most given first (FoundUsPoll)
+  // The Nexus poll: how each answer did, the most given first (FoundUsPoll). Each opens who gave it.
   function renderFoundUs(data) {
     var answers = (data.answers || []).slice().sort(function (a, b) { return b.players - a.players; });
     var total = answers.reduce(function (sum, answer) { return sum + answer.players; }, 0);
@@ -386,7 +389,8 @@
     target.hidden = !total;
     if (!total) return;
     answers.forEach(function (answer) {
-      var item = node("div", "admin-server");
+      var item = node(answer.players ? "a" : "div", "admin-server");
+      if (answer.players) item.href = "#found/" + answer.id;
       var name = node("span", "admin-server-name", answer.name);
       if (answer.recent) name.appendChild(node("small", "admin-on", "+" + fmt(answer.recent)));
       item.appendChild(name);
@@ -768,6 +772,24 @@
     ["Guild Living", "living", function (g) { return place(g.living); }, function (g) { return g.living ? g.living.fame : null; }],
     ["Guild Dead", "dead", function (g) { return place(g.dead); }, function (g) { return g.dead ? g.dead.fame : null; }]
   ], { key: "active", ascending: false }, function (g) { return "#guild/" + g.id; });
+
+  // Who gave one of the poll's answers, from the Overview
+  var shownFound = "";
+  var drawFound = sortable("found-table", [
+    ["Player", "name", function (p) { return named("#player/" + p.id, p); }, null, true],
+    ["Answered", "answered", function (p) { return date(p.answered); }],
+    ["Joined", "joined", function (p) { return date(p.joined); }],
+    ["Last seen", "lastSeen", seen, lastSeenOrder],
+    ["Living fame", "living", function (p) { return fameOrNone(p.living); }]
+  ], { key: "answered", ascending: false }, function (p) { return "#player/" + p.id; });
+
+  function renderFound(data) {
+    shownFound = data.id;
+    el("found-page").hidden = false;
+    setText("found-name", data.name);
+    setText("found-players", data.players.length === 1 ? "1 player" : fmt(data.players.length) + " players");
+    drawFound(data.players, "Nobody has given this answer yet.");
+  }
 
   function renderGuilds(data) {
     guilds = data;

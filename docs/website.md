@@ -91,7 +91,7 @@ eight-hour, sliding, HttpOnly, Secure, SameSite=Strict cookie.
 
 | View | From | Shows |
 |---|---|---|
-| Overview | `StaffCountry`, `FoundUsPoll`, the weekly counters | health, players, the week's activity, dungeons, countries, how players found us, gold store totals |
+| Overview | `StaffCountry`, `FoundUsPoll`, the weekly counters | health, players, the week's activity, dungeons, countries, how players found us (an answer opens who gave it: `#found/<id>`, `found-us`), gold store totals |
 | Online | `online` (`StaffOnline`) | who's in the game now, refreshed every 15 s |
 | Economy | `economy-players` (`AdminAnalytics`) | fame and gold earned and spent by day, source and player |
 | Guilds, Players | `StaffDirectory` | members, characters, balances, activity, purchases, the Realm Pass |

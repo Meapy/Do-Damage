@@ -158,6 +158,44 @@ namespace App.Controllers
             });
         }
 
+        // Who gave one of the answers to "How did you find Do Damage?": those the Overview counts, so no admins.
+        [HttpGet("found-us")]
+        public IActionResult FoundUs([FromQuery] string answer = null)
+        {
+            NoStore();
+            if (CurrentAdmin() == null)
+                return Unauthorized(new { error = "Admin sign-in required." });
+            var option = FoundUsPoll.Options.FirstOrDefault(option => option.Id == answer);
+            if (option.Id == null)
+                return NotFound(new { error = "The card has no such answer." });
+
+            var db = _core.Database.Conn;
+            var living = LivingFame();
+            var who = FoundUsPoll.Who(db, option.Id, AdminAnalytics.AdminAccounts(db));
+            var accounts = StaffDirectory.Accounts(db, who.Select(entry => entry.AccountId)).ToDictionary(account => account.Id);
+            return Ok(new
+            {
+                id = option.Id,
+                name = option.Label,
+                players = who.Where(entry => accounts.ContainsKey(entry.AccountId)).Select(entry =>
+                {
+                    var account = accounts[entry.AccountId];
+                    return new
+                    {
+                        id = account.Id,
+                        name = account.Name,
+                        answered = entry.At,
+                        joined = account.Joined,
+                        online = account.Online,
+                        lastSeen = account.LastSeen,
+                        living = Living(living, account.Id),
+                        guest = account.Guest,
+                        banned = account.Banned
+                    };
+                })
+            });
+        }
+
         // Who is behind the Economy tab's numbers: the players who earned and spent most, a day at a
         // time and over the window, with what on. Apart from the overview, as it reads every
         // account's records: the page asks for it when the Economy tab is open.
