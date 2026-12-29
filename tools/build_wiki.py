@@ -391,7 +391,7 @@ DIFFICULTY_WORDS = ["Beginner", "Easy", "Medium", "Hard", "Very hard", "Endgame"
 
 # how a world opens that no dropped portal or key leads to: from another dungeon's own work (the
 # Elder Lost Halls' controller places the hideout's portal; the vial's ChangeObject works on the
-# Elder mark there, Player.UseItem.cs ChangeObjectTarget)
+# Elder mark there, Player.UseItem.Items.cs ChangeObjectTarget)
 OPENS_FROM = {
     "Elder Cultist Hideout": "One run in four the Elder Lost Halls' Colossus room opens it, in place of the Elder "
                              "Marble Colossus.",

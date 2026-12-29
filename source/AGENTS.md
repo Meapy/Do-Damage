@@ -347,7 +347,7 @@ dotnet test source\Tests                                                        
   The Rust client fades only players under `Invisible`, so an invisible monster is still drawn
   in full: to change how one looks for a while, give its object an `AltTexture` and set
   `AltTextureIndex` (as Kheperu's lone sun does in `DuatForms.cs`).
-- **The second behaviour engine:** some monsters run on `logic/doomed/DoomedRuntime.cs` (its own
+- **The second behaviour engine:** some monsters run on `logic/doomed/DoomedRuntime.cs` and the files beside it (its own
   composites, attacks, movement, spawning, events and loot), defined in
   `logic/doomed/DoomedMonsters.cs` and registered in `BehaviorDb.DoomedMonsters.cs` with
   `InitDoomed`, which steps aside for an `Init` of the same monster: write a regular behaviour to

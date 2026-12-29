@@ -883,7 +883,7 @@ namespace WorldServer.core.objects
             RealmFx(RealmLook.Frost, p, PosOf(p), 0.6f, RimeBlue, 3000);
         }
 
-        // ---- the Flask of the Last Cure (Player.UseItem.cs, AEPoisonGrenade) ----
+        // ---- the Flask of the Last Cure (Player.UseItem.Abilities.cs, AEPoisonGrenade) ----
 
         // the glass breaks where the flask landed, on either of the line's flasks, then the form's part
         private void RealmFlaskLands(Item item, Position at, float radius)

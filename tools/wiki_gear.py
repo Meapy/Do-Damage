@@ -481,7 +481,7 @@ class Gear:
         return ", ".join("%+d %s" % (stats[s], s) for s in STAT_ORDER if stats.get(s))
 
     # a tome's own buffs reach the players around the priest too, as far as its heal reaches
-    # (Player.UseItem.cs, ShareTomeCondition); its drawbacks stay on the priest
+    # (Player.UseItem.Abilities.cs, ShareTomeCondition); its drawbacks stay on the priest
     NEGATIVE = {"Slowed", "Paralyzed", "Weak", "Stunned", "Confused", "Blind", "Quiet", "ArmorBroken",
                 "Bleeding", "Dazed", "Sick", "Drunk", "Hallucinating", "Hexed", "Curse", "Unstable"}
 

@@ -325,7 +325,7 @@ namespace Tests
 
             // the Elder controller raises the Elder Colossus or opens the Elder hideout, and leaves
             // the Elder Void's mark, which the Vial of Pure Darkness turns into the Elder Void's
-            // portal (Player.UseItem.cs, ChangeObjectTarget)
+            // portal (Player.UseItem.Items.cs, ChangeObjectTarget)
             var spawns = All(a.States[data.IdToObjectType["Elder LH Monster Spawner"]]).SelectMany(s => s.Behaviors)
                 .Where(b => b.GetType().Name == "Spawn").Select(b => data.ObjectTypeToId[Field<ushort>(b, "_children")]).ToList();
             Assert.Equal(new[] { "Elder LH Cult Portal", "Elder LH Marble Colossus", "Elder LH Vial Effect" }, spawns.OrderBy(s => s));
