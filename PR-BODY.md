@@ -78,6 +78,14 @@ Release 2.7.11: players can track any dungeon, monster or land of the realm, who
 - Redis: nothing changes.
 - Redeploys: the world server, the client, and the website for the wiki.
 
+### A Chat tab on the staff dashboard
+- The game's chat live (Local, All, Guild, Party, PMs, Scrying Glass, help calls), PMs by conversation, search over the last 30 days, and writing to everyone, one's guild, a player or one world. For signed-in admins only.
+- The world servers queue each line in Redis; the account server files them under `/opt/bsk/app/logs/chat/`, 30 days, readable by its own user only. Not in Redis, whose backups are kept for good. PMs no longer go into the world servers' log files; the older files still have them.
+- A player staff wrote to can answer with `/tell` for 24 hours while they're out of the game.
+- Files: `ChatLog.cs`, `ChatArchive.cs`, `ChatService.cs`, `AdminDashboardController.Chat.cs`, `ChatManager.cs`, `SpectatorHub.cs`, `website/admin.html`, `admin.js`, `style.css`.
+- Redis: `chat.queue` (emptied each second), `chat.answer.<staff>.<player>` (24 hours), `chat.wait.<staff>` (a second).
+- Redeploys: account server, world server and website. Chat shows from the world servers that run the new build. Nobody is disconnected. No changelog line.
+
 ### Who gave each answer to "how did you find us", on the staff dashboard
 - The owner wants to see who came from where, not only how many. Clicking an answer in the Overview's "How they found us" opens `#found/<id>`: its players, with when they answered, joined and were last on, and their living fame. Each name opens the player's page.
 - Admins are left out, as in the count. An account deleted since is counted but not listed. How many closed the card is still only a number.
@@ -112,6 +120,7 @@ Release 2.7.11: players can track any dungeon, monster or land of the realm, who
 
 ## Checks
 
+- **The Chat tab:** all 1,228 server tests, 15 of them new (the queue, the files, paging, filters, 30 days, a line cut short); the archive run on Linux too. On an isolated stack with a bot in the game and the page in a browser: every way of writing, what's refused, an answer to staff out of the game, filters, older lines, a phone's width, and the account server killed and started again with the page open. Scrying Glass and help lines were only tried made up, and nothing with the real client or two world servers.
 - **Tracking and the lands:** all 1,213 server tests and the client's pass, new ones among them for the lands of many maps, for every dungeon of the realm having someone to track, and for the messages' bytes. No line is missing in any language, and the browser client compiles. On an isolated stack, in the client: the window, search, a dungeon's page, the box and arrow, the next monster once one dies, the way to an opened portal, Teleport to a waystone, the lands' names (English and German) and the phone layout. The wiki built, its links checked, all 258 copied commands matched with the server's names, and its pages looked at, at a phone's width too. Not tried in a browser, on a real phone, or with a realm carried over from the live server.
 - **Purple damage numbers:** a new test that a shot on an Armor Broken enemy counts as ignoring defense, and one on an enemy that's Armored too doesn't; all world and client tests pass. Not looked at in the game.
 - **The Elder Tomb's last god:** all 1,180 server tests pass. On an isolated stack, with all three gods dead and the anchor gone, a raised Geb opened the way, walked it and started its fight in the hall. Raised with `/empower`, which takes the relic's path from the rising on; not tried with a relic.

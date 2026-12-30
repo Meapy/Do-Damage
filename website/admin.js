@@ -110,9 +110,15 @@
     request("watch").then(function () { el("watch-tab").hidden = false; }, function () { el("watch-tab").hidden = true; });
     showRoute();
     if (timer) clearInterval(timer);
+    if (chatTimer) clearInterval(chatTimer);
+    chatTimer = setInterval(pollChat, 2000);
+    loadTalks();
     // a player's page stays as it is: somebody may be reviving a character on it
     timer = setInterval(function () {
-      if (document.hidden || route.view === "player") return;
+      if (document.hidden) return;
+      loadTalks();
+      if (onChat() && chat.last === null) openChat();      // it couldn't be loaded before
+      if (onChat() || route.view === "player") return;
       if (route.view === "online" || Date.now() - loadedAt > 55000) loadRoute();
     }, 15000);
   }
@@ -126,6 +132,7 @@
       loginError.hidden = false;
     }
     if (timer) clearInterval(timer);
+    if (chatTimer) clearInterval(chatTimer);
   }
 
   loginForm.addEventListener("submit", function (event) {
@@ -164,9 +171,9 @@
   });
   el("admin-refresh").addEventListener("click", function () { loadRoute(); });
 
-  // Each view has an address (#economy, #guild/12, #player/345, #found/youtube), so Back works and one can be sent on.
-  var TABS = { overview: "overview", found: "overview", online: "online", economy: "economy", guilds: "guilds", guild: "guilds", players: "players", player: "players", watch: "watch", watched: "watch" };
-  var route = { view: "overview", id: 0 };
+  // Each view has an address (#economy, #guild/12, #player/345, #found/youtube, #talk/12-345), so Back works and one can be sent on.
+  var TABS = { overview: "overview", found: "overview", online: "online", chat: "chat", talk: "chat", economy: "economy", guilds: "guilds", guild: "guilds", players: "players", player: "players", watch: "watch", watched: "watch" };
+  var route = { view: "overview", id: 0, other: 0 };
   var backTo = "#players";       // the list (everyone, or those online) or guild the last player was opened from
   var loadedAt = 0;              // when anything was last asked for
   var ticket = 0;                // answers to anything asked for before the latest are dropped
@@ -177,7 +184,9 @@
     var view = Object.prototype.hasOwnProperty.call(TABS, parts[1] || "") ? parts[1] : "overview";
     var id = view === "found" ? parts[2] : Number(parts[2]) || 0;   // an answer goes by its name (FoundUsPoll.Options)
     if ((view === "found" || view === "guild" || view === "player" || view === "watched") && !id) view = TABS[view];
-    return { view: view, id: id };
+    var pair = view === "talk" && /^(\d+)-(\d+)$/.exec(parts[2] || "");      // two accounts' PMs
+    if (pair) return { view: view, id: Number(pair[1]), other: Number(pair[2]) };
+    return { view: view === "talk" ? "chat" : view, id: id, other: 0 };
   }
   function showRoute() {
     if (workspace.hidden) return;
@@ -185,6 +194,8 @@
     route = readRoute();
     if (route.view === "player" && (before.view === "guild" || before.view === "found")) backTo = "#" + before.view + "/" + before.id;
     else if (route.view === "online") backTo = "#online";
+    else if (route.view === "chat") backTo = "#chat";
+    else if (route.view === "talk") backTo = "#talk/" + route.id + "-" + route.other;
     else if (route.view === "players" || route.view === "guilds") backTo = "#players";
     var tab = TABS[route.view];
     Array.prototype.forEach.call(document.querySelectorAll(".admin-tab"), function (button) {
@@ -206,12 +217,12 @@
     if (route.view === "player") {
       el("player-result").hidden = true;
       el("player-back").href = backTo;
-      el("player-back").textContent = backTo === "#players" ? "← All players" : backTo === "#online" ? "← Online" :
+      el("player-back").textContent = backTo === "#players" ? "← All players" : backTo === "#online" ? "← Online" : /^#(chat|talk)/.test(backTo) ? "← Chat" :
         backTo.indexOf("#found/") === 0 ? "← How they found us" : "← Back to the guild";
     }
     hideTip();
     dataError.hidden = true;
-    if (route.view !== before.view || route.id !== before.id) window.scrollTo({ top: 0, behavior: "instant" });
+    if (route.view !== before.view || route.id !== before.id || route.other !== before.other) window.scrollTo({ top: 0, behavior: "instant" });
     var overview = route.view === "overview" || route.view === "economy";
     if (overview && overviewDays === selectedDays && Date.now() - overviewAt < 60000) {
       ticket++;
@@ -230,6 +241,7 @@
     if (route.view === "guilds") load("guilds", renderGuilds);
     else if (route.view === "found") load("found-us?answer=" + route.id, renderFound);
     else if (route.view === "online") load("online", renderOnline);
+    else if (route.view === "chat" || route.view === "talk") openChat();
     else if (route.view === "guild") load("guild?id=" + route.id + "&days=" + days, renderGuild);
     else if (route.view === "players") load(playersPath(), renderPlayers);
     else if (route.view === "watch") load("watch", renderWatch);
@@ -941,6 +953,310 @@
       (online.admins ? " and " + (online.admins === 1 ? "1 admin" : fmt(online.admins) + " admins") : ""));
   }
   el("online-query").addEventListener("input", showOnline);
+
+  // The Chat tab: the game's chat as it's said, the PMs by who wrote to whom, and writing in the game.
+  var CHANNELS = [["local", "Local"], ["all", "All"], ["guild", "Guild"], ["party", "Party"], ["pm", "PMs"], ["glass", "Scrying Glass"], ["help", "Help calls"]];
+  var MOST_LINES = 1500;         // on the page at once
+  var chatTimer = null;
+  var chat = { last: null, oldest: 0, turn: 0, busy: false, follow: true };   // turn: answers for an earlier filter are dropped; follow: at the newest line
+  var chatOff = stored("chat.off", {});                         // the channels unticked
+  var chatSeen = stored("chat.seen", {});                       // the last line read of each talk of ours
+  var talks = null, talksBusy = false;
+
+  function stored(key, fallback) {
+    try { return JSON.parse(localStorage.getItem("bsk." + key)) || fallback; } catch (error) { return fallback; }
+  }
+  function store(key, value) {
+    try { localStorage.setItem("bsk." + key, JSON.stringify(value)); } catch (error) { /* private window */ }
+  }
+  function onChat() { return !workspace.hidden && TABS[route.view] === "chat"; }
+  function channelName(id) {
+    var found = CHANNELS.filter(function (c) { return c[0] === id; })[0];
+    return id === "pm" ? "PM" : id === "help" ? "Help" : id === "glass" ? "Glass" : found ? found[1] : id;
+  }
+  function chatPath() {
+    if (route.view === "talk") return "chat?a=" + route.id + "&b=" + route.other;
+    var shown = CHANNELS.map(function (c) { return c[0]; }).filter(function (id) { return !chatOff[id]; });
+    return "chat?channels=" + shown.join(",") + "&q=" + encodeURIComponent(el("chat-query").value.trim());
+  }
+  function atBottom() {
+    var box = el("chat-lines");
+    return box.scrollHeight - box.scrollTop - box.clientHeight < 40;
+  }
+  function toBottom() {
+    chat.follow = true;
+    el("chat-lines").scrollTop = el("chat-lines").scrollHeight;
+    el("chat-newer").hidden = true;
+  }
+
+  function openChat() {
+    var talk = route.view === "talk", turn = ++chat.turn;
+    // a line half written to one player never goes to another
+    if (chat.address !== location.hash) el("chat-text").value = "";
+    chat.address = location.hash;
+    chatError("");
+    chat.last = null;
+    chat.busy = false;
+    clear(el("chat-rows"));
+    el("chat-older").hidden = el("chat-newer").hidden = el("chat-empty").hidden = true;
+    el("chat-channels").hidden = el("chat-query").parentNode.hidden = talk;
+    el("chat-back").hidden = !talk;
+    setText("chat-eyebrow", talk ? "Private messages" : "Live from the game");
+    showTalkHead();
+    load(chatPath(), function (data) {
+      if (turn !== chat.turn) return;
+      chat.last = data.last;
+      chat.oldest = data.lines.length ? data.lines[0].id : 0;
+      data.lines.forEach(function (line) { el("chat-rows").appendChild(chatRow(line)); });
+      el("chat-older").hidden = !data.more;
+      chatEmpty();
+      toBottom();
+      readTalk(data.lines);
+    });
+    loadTalks();
+    loadWhere();
+  }
+  function chatEmpty() {
+    el("chat-empty").hidden = el("chat-rows").childNodes.length > 0;
+    setText("chat-empty", route.view === "talk" ? "No messages between them in the last 30 days."
+      : el("chat-query").value.trim() || Object.keys(chatOff).length ? "Nothing said matches that yet." : "Nobody has said anything yet.");
+  }
+  function pollChat() {
+    if (!onChat() || document.hidden || chat.busy || chat.last === null) return;
+    var turn = chat.turn;
+    chat.busy = true;
+    request(chatPath() + "&after=" + chat.last).then(function (data) {
+      if (turn !== chat.turn) return;
+      chat.busy = false;
+      var follow = chat.follow, more = data.last !== chat.last && data.lines.length > 0;
+      chat.last = data.last;
+      setText("admin-updated", "Updated " + new Date().toLocaleTimeString());
+      if (!more) return;
+      var rows = el("chat-rows");
+      if (!chat.oldest) chat.oldest = data.lines[0].id;
+      data.lines.forEach(function (line) { rows.appendChild(chatRow(line)); });
+      // not while somebody reads further up: the lines would move under them
+      while (follow && rows.childNodes.length > MOST_LINES) {
+        rows.removeChild(rows.firstChild);
+        chat.oldest = Number(rows.firstChild.dataset.id);
+        el("chat-older").hidden = false;
+      }
+      chatEmpty();
+      if (follow) toBottom(); else el("chat-newer").hidden = false;
+      readTalk(data.lines);
+      if (data.lines.some(function (line) { return line.channel === "pm"; })) loadTalks();
+    }).catch(function (error) {
+      if (turn !== chat.turn) return;
+      chat.busy = false;
+      if (/session ended|sign-in required/i.test(error.message)) return failSession(error.message);
+      setText("admin-updated", "Can't reach the server, trying again");
+    });
+  }
+
+  function chatRow(line) {
+    var item = node("div", "admin-chat-line " + line.channel);
+    item.dataset.id = line.id;
+    var when = new Date(line.at), today = when.toDateString() === new Date().toDateString();
+    var time = node("time", "", (today ? "" : when.toLocaleDateString([], { day: "numeric", month: "short" }) + " ") + when.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }));
+    time.title = when.toLocaleString();
+    item.appendChild(time);
+    item.appendChild(node("span", "admin-chat-tag", channelName(line.channel)));
+    var body = node("div", "admin-chat-body");
+    body.appendChild(link("#player/" + line.from, line.name || "Account " + line.from));
+    if (line.to) {
+      body.appendChild(node("span", "admin-chat-where", line.channel === "glass" ? " watching " : " to "));
+      body.appendChild(link("#player/" + line.to, line.toName || "Account " + line.to));
+    }
+    var where = [line.groupName || (line.channel === "party" ? "Party " + line.group : ""), line.world, line.dashboard ? "from the dashboard" : ""].filter(Boolean).join(" · ");
+    if (where && line.channel !== "help") body.appendChild(node("span", "admin-chat-where", " " + where));
+    body.appendChild(node("p", "", line.channel === "help" ? "calls for help in " + line.text : line.text));
+    item.appendChild(body);
+    if (route.view !== "talk" && !(talks && talks.me === line.from)) {
+      var write = node("button", "admin-chat-pm", "PM");
+      write.type = "button";
+      write.title = "Write to " + line.name;
+      write.addEventListener("click", function () {
+        el("chat-to").value = "pm";
+        el("chat-player").hidden = false;
+        el("chat-player").value = line.name;
+        el("chat-text").focus();
+      });
+      item.appendChild(write);
+    }
+    return item;
+  }
+
+  el("chat-older").addEventListener("click", function () {
+    var button = el("chat-older"), turn = chat.turn;
+    button.disabled = true;
+    request(chatPath() + "&before=" + chat.oldest).then(function (data) {
+      if (turn !== chat.turn) return;
+      var box = el("chat-lines"), rows = el("chat-rows"), before = box.scrollHeight - box.scrollTop, first = rows.firstChild;
+      data.lines.forEach(function (line) { rows.insertBefore(chatRow(line), first); });
+      if (data.lines.length) chat.oldest = data.lines[0].id;
+      button.hidden = !data.more;
+      box.scrollTop = box.scrollHeight - before;
+    }).catch(function (error) {
+      chatError(error.message);
+    }).then(function () { button.disabled = false; });
+  });
+  el("chat-newer").addEventListener("click", toBottom);
+  el("chat-lines").addEventListener("scroll", function () {
+    chat.follow = atBottom();
+    if (chat.follow) el("chat-newer").hidden = true;
+  });
+  // the window's size, or a phone's keyboard, moves the lines
+  if (window.ResizeObserver) new ResizeObserver(function () { if (onChat() && chat.follow) toBottom(); }).observe(el("chat-lines"));
+  CHANNELS.forEach(function (channel) {
+    var label = node("label", "admin-chat-pick " + channel[0]), box = node("input");
+    box.type = "checkbox";
+    box.checked = !chatOff[channel[0]];
+    box.addEventListener("change", function () {
+      if (box.checked) delete chatOff[channel[0]]; else chatOff[channel[0]] = 1;
+      store("chat.off", chatOff);
+      openChat();
+    });
+    label.appendChild(box);
+    label.appendChild(document.createTextNode(channel[1]));
+    el("chat-channels").appendChild(label);
+  });
+  var chatTyping = null;
+  el("chat-query").addEventListener("input", function () {
+    clearTimeout(chatTyping);
+    chatTyping = setTimeout(function () { if (route.view === "chat") openChat(); }, 300);
+  });
+
+  // The conversations: two players each, ours marked while there's a line in them we haven't seen here
+  function talkKey(line) { return Math.min(line.from, line.to) + "-" + Math.max(line.from, line.to); }
+  function unread(talk) {
+    return talks.me === talk.last.to && talk.last.id > (chatSeen[talkKey(talk.last)] || 0);
+  }
+  function readTalk(lines) {
+    if (route.view !== "talk" || !lines.length || document.hidden) return;
+    var last = lines[lines.length - 1];
+    chatSeen[talkKey(last)] = Math.max(chatSeen[talkKey(last)] || 0, last.id);
+    store("chat.seen", chatSeen);
+    showTalks();
+  }
+  function loadTalks() {
+    if (talksBusy || workspace.hidden) return;
+    talksBusy = true;
+    request("chat/conversations").then(function (data) {
+      talks = data;
+      showTalks();
+      showTalkHead();
+    }, function () { /* the page's own request says what's wrong */ }).then(function () { talksBusy = false; });
+  }
+  function talkNames(last) { return last.from === talks.me ? [last.toName] : last.to === talks.me ? [last.name] : [last.name, last.toName].sort(); }
+  function showTalks() {
+    if (!talks) return;
+    var news = talks.conversations.filter(unread).length;
+    el("chat-unread").hidden = !news;
+    setText("chat-unread", news);
+    el("chat-unread").title = news === 1 ? "1 conversation with a new message to you" : news + " conversations with new messages to you";
+    var query = el("talks-query").value.trim().toLowerCase(), list = el("talks");
+    var found = talks.conversations.filter(function (talk) {
+      return [talk.last.name, talk.last.toName].some(function (name) { return (name || "").toLowerCase().indexOf(query) >= 0; });
+    });
+    clear(list);
+    found.slice(0, 100).forEach(function (talk) {
+      var last = talk.last, mine = last.from === talks.me || last.to === talks.me, key = talkKey(last);
+      var item = link("#talk/" + key, "");
+      item.className = "admin-talk" + (mine ? " mine" : "") + (unread(talk) ? " new" : "") + (route.view === "talk" && key === Math.min(route.id, route.other) + "-" + Math.max(route.id, route.other) ? " open" : "");
+      item.appendChild(node("strong", "", talkNames(last).join(" and ")));
+      item.appendChild(node("small", "", date(last.at)));
+      item.appendChild(node("span", "", (last.from === talks.me ? "You" : last.name) + ": " + last.text));
+      list.appendChild(item);
+    });
+    setText("talks-count", fmt(talks.conversations.length));
+    el("talks-empty").hidden = found.length > 0;
+    setText("talks-empty", query ? "No conversation with a player like that." : "Nobody has sent a private message yet.");
+  }
+  el("talks-query").addEventListener("input", showTalks);
+
+  // the player we're in a conversation with, when it's one of ours
+  function talkingTo() {
+    if (route.view !== "talk" || !talks || (route.id !== talks.me && route.other !== talks.me)) return null;
+    var talk = talks.conversations.filter(function (t) { return talkKey(t.last) === Math.min(route.id, route.other) + "-" + Math.max(route.id, route.other); })[0];
+    return talk ? talkNames(talk.last)[0] : null;
+  }
+  function showTalkHead() {
+    if (!onChat()) return;
+    var talk = route.view === "talk", to = talkingTo();
+    var here = talk && talks && talks.conversations.filter(function (t) { return talkKey(t.last) === Math.min(route.id, route.other) + "-" + Math.max(route.id, route.other); })[0];
+    setText("chat-title", !talk ? "Chat" : here ? talkNames(here.last).join(" and ") : "Conversation");
+    // two other players' conversation is only for reading
+    el("chat-write").hidden = el("chat-note").hidden = talk && !to;
+    el("chat-to").hidden = talk;
+    el("chat-player").hidden = talk || el("chat-to").value !== "pm";
+    el("chat-text").placeholder = to ? "Write to " + to : "Write in the game";
+  }
+
+  function loadWhere() {
+    request("chat/worlds").then(function (data) {
+      var select = el("chat-to"), before = select.value || "all";
+      clear(select);
+      function add(to, value, text) {
+        var option = node("option", "", text);
+        option.value = value;
+        to.appendChild(option);
+      }
+      add(select, "all", "Everyone (/all)");
+      if (data.guild) add(select, "guild", "Your guild, " + data.guild);
+      add(select, "pm", "A player (PM)");
+      if (data.worlds.length) {
+        var group = node("optgroup");
+        group.label = "In one world";
+        var servers = data.worlds.map(function (w) { return w.serverName; }).filter(function (name, i, all) { return all.indexOf(name) === i; });
+        data.worlds.forEach(function (w) {
+          add(group, w.server + "|" + w.world, w.name + (servers.length > 1 ? ", " + w.serverName : "") + " (" + w.players + ")");
+        });
+        select.appendChild(group);
+      }
+      select.value = before;
+      // the world written to is empty now: never send its line to everyone instead
+      if (select.selectedIndex < 0) {
+        add(select, before, "That world is empty now");
+        select.value = before;
+      }
+      showTalkHead();
+    }, function () { /* the page's own request says what's wrong */ });
+  }
+  el("chat-to").addEventListener("focus", loadWhere);
+  el("chat-to").addEventListener("change", function () {
+    showTalkHead();
+    if (el("chat-to").value === "pm") el("chat-player").focus();
+  });
+  function chatError(text) {
+    setText("chat-error", text || "");
+    el("chat-error").hidden = !text;
+  }
+  el("chat-write").addEventListener("submit", function (event) {
+    event.preventDefault();
+    var text = el("chat-text").value.trim(), to = talkingTo(), where = to ? "pm" : el("chat-to").value;
+    if (!text) return;
+    var form = { text: text, channel: where };
+    if (where === "pm") {
+      form.to = to || el("chat-player").value.trim();
+      if (!form.to) { chatError("Whom to? Write the player's name."); el("chat-player").focus(); return; }
+    } else if (where.indexOf("|") > 0) {
+      form.channel = "local";
+      form.server = where.split("|")[0];
+      form.world = where.split("|")[1];
+    }
+    chatError("");
+    el("chat-send").disabled = true;
+    request("chat/send", { method: "POST", body: new URLSearchParams(form) }).then(function () {
+      if (el("chat-text").value.trim() === text) el("chat-text").value = "";
+      toBottom();
+    }).catch(function (error) {
+      if (/session ended|sign-in required/i.test(error.message)) return failSession(error.message);
+      chatError(error.message);
+    }).then(function () {
+      // the server takes a line a second
+      setTimeout(function () { el("chat-send").disabled = false; pollChat(); }, 1100);
+    });
+  });
 
   // The Watch tab: what the server's private part has to show, all its words from there
   var shownWatched = 0, watchedMark = null;

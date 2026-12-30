@@ -100,12 +100,23 @@ eight-hour, sliding, HttpOnly, Secure, SameSite=Strict cookie.
 |---|---|---|
 | Overview | `StaffCountry`, `FoundUsPoll`, the weekly counters | health, players, the week's activity, dungeons, countries, how players found us (an answer opens who gave it: `#found/<id>`, `found-us`), gold store totals |
 | Online | `online` (`StaffOnline`) | who's in the game now, refreshed every 15 s |
+| Chat | `chat`, `chat/conversations` (`ChatArchive`) | what's said in the game, PMs included, asked for every 2 s; writes in it too |
 | Economy | `economy-players` (`AdminAnalytics`) | fame and gold earned and spent by day, source and player |
 | Guilds, Players | `StaffDirectory` | members, characters, balances, activity, purchases, the Realm Pass |
 
-- **It changes only two things:** reviving a dead character while its account is offline, and giving pass
+- **It changes only three things:** what it writes in the chat (below), reviving a dead character while its account is offline, and giving pass
   tiers or XP (`POST admin-dashboard/pass`; it waits in `pass.given.<account>` until the world server puts
   it on, and can't be taken back). The account server's log names the admin for a pass, not for a revive.
+- **Chat:** the world servers put every line on the Redis list `chat.queue` (`ChatManager.Log`, `ChatLog`:
+  Local, All, Guild, Party, PMs, the Scrying Glass, help calls; no NPCs, market listings, commands or IPs).
+  The account server takes them off each second into `logs/chat/<yyyy-MM-dd>.jsonl` (`ChatService`,
+  `ChatArchive`), kept 30 days. Never keep chat in Redis: its backups' git history is for good. PMs aren't in
+  the world servers' log files either.
+  - `POST admin-dashboard/chat/send` says a line as the admin signed in, to All, their guild, a player in the
+    game or one world with players in it (`ChatType.Local`), one a second. It's marked in the archive.
+  - `/tell` refuses somebody out of the game, but a player staff wrote to from here can answer them for 24 hours
+    (`chat.answer.<staff>.<player>`). The Chat tab's number counts conversations with an answer not yet read in
+    that browser.
 - **It never shows** emails, IPs, notes, PayPal addresses or payment ids.
 - **Admins are left out** of its totals: their fame, gold and dungeon clears aren't logged, and the world
   servers leave them out of `WeeklyStats`. They're listed among players and those online, marked.

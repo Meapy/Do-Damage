@@ -162,7 +162,7 @@ redis-cli -p 6379 hget names MEAPY
 ```
 
 - **Logs:** `/opt/bsk/build/live/<slot>/logs/wServer/`, `/opt/bsk/build/live/proxy.log` and
-  `deploy.log`, `/opt/bsk/app/logs/`, and the journal.
+  `deploy.log`, `/opt/bsk/app/logs/` (`chat/` in it is the dashboard's, docs/website.md), and the journal.
 - **Deploys inside the service:** the world servers belong to `bsk-world`, so a deploy starts the new
   one through the proxy (`rolling_restart.py request update`, `deploy.request` in
   `/opt/bsk/build/live`).
