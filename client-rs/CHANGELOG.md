@@ -14,6 +14,12 @@ details). Add to a group's line when a change adds to it, rather than adding ano
 
 ## 2.7.11 (2026-12-29)
 
+### The realm
+- **Track what you want to find:** the new Track button by the map (or T) lists every dungeon, monster and land of the realm. Pick a dungeon to see who opens it, the best chance first, and whether they're in your realm now. Track it and an arrow leads you to the nearest, then to the portal once it's open, with a Teleport button when a waystone is closer. It goes with you from realm to realm, and `/track beachzone` in the chat does it too.
+- **Every land is there from the start:** all eighteen lands of Realm 2, with their monsters, quests and dungeons, before their events come. The island is bigger for it, and the Godlands still lie between them. Each event now comes to its own land.
+- **Lands have their names on:** you see a land's name and its dungeons as you walk in, and the map names them.
+- **The wiki says where to go:** a new Lands page has each land's event, quests, monsters and dungeons, every dungeon's page names the land of whoever drops it, and a Track button copies the command for you.
+
 ### Dungeons
 - **The Elder Tomb's last god goes to its hall:** a god raised with a Necromantic Relic once all three were dead stayed in the tomb. Now it opens the way to the Hall of Judgement as the others do.
 

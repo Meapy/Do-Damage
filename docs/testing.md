@@ -99,6 +99,7 @@ Desktop only. `client-rs/app/src/args.rs` lists them all.
 | `--mouse x,y` | Put the mouse there and ignore the real one |
 | `--mouse-script "down@ms:x,y;up@ms:x,y;right@ms:x,y"` | Mouse steps from the first world joined (also `move`, `middle`, `mdown`, `mup`); with `--stay`, on the character list, the main menu or a class's page |
 | `--say <text>` | Lines split by `;;`, each once another world is joined or 3 s after the last |
+| `--track <text>` | Open the Track window with that in its search (closed again by its X; the box stays under it) |
 | `--npc <class>` | Open that NPC's window in the game: `GuildBoard`, `PotionStorage`, `KeyPetStorage` and `Vault` (both in a vault), `ScryingGlass`, `CommunityGoals`, `Enchanter`, `PetPen`, `MarketNPC:<tab>` (`browse`, `wanted`, `sell`, `mine`, `offers`, `box`, `history`), `Forge:<tab>` (`shards`, `sell`, `realmforge`) |
 | `--champions <board>`, `--chat <channel>[:text]` | The Champions board; the chat box on `all`, `local`, `guild` or `party` |
 | `--quests <tab>` | `daily`, `weekly`, `monthly`, `login`, `achievements`, `first`, `customize` |
@@ -214,7 +215,7 @@ most health of anything), and Tester's Mechanic turrets and pet kill what you sp
 
 | Place | How |
 |---|---|
-| Realm 2 | `/realm` or `/godlands`. `/realm2 next <land> [empowered]`, then `/realm2 last` to stand by its arena; hold `d` 2.5 s, `w` 1.3 s to walk in. It closes after 11 lands: test at most 10 a run. `/realm2 camp <name>` stops at the camp's edge. `/realmevent ... here` does nothing there |
+| Realm 2 | `/realm` or `/godlands`. `/realm2 next <land> [empowered]`, then `/realm2 last` to stand by its arena; hold `d` 2.5 s, `w` 1.3 s to walk in. It closes after 11 lands: test at most 10 a run. `/realm2 camp <name>` stops at the camp's edge. `/realmevent ... here` does nothing there. `/killall <id>` is a real death from any distance, so it opens portals and sealed waystones (`/killall R2 Iron Marshal`): good for trying `/track` |
 | Classic realms | `/realm classic` (admins only) |
 | The Arena | Its portal is north-west of the spawn: `--walk-to "62.5,56;62.5,40;52,40;36,40;34.5,31.5"`, or `/arena`. Monsters come 60 s in. `/arenatest wave <n>;;GO` for a wave, `stage <name>` before the game starts (the shift takes 6.5 s), `probe 70 <names, by commas>` for fights (then read `ArenaProbe:` in the logs, about 25 s a boss). Players arrive outside the walls: `--walk-to 62.5,66.5` sees the middle, which the bot (and its `--shots`) doesn't |
 | The Crucible | `/crucible;;/god;;/crucible floor 6;;/nothing;;/nothing;;/smite 40 140000`: the champion comes about 8 s after `floor` and can't be hurt for 3 s. A whole climb: `/crucible;;/god;;GO;;/crucible up` and a `/smite 60 9999999` every line. An admin's climb never counts: for the leaderboard, build with `CrucibleWorld.Begin` leaving `_staff` alone |

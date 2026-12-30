@@ -88,6 +88,9 @@ What it does for players is in SETUP-LOCAL.md, "Updating the world server withou
   `BSK_TEST_HANG_NEXUS=<seconds>` tries it on an isolated rolling stack; never on the VPS.
 - **Realms carry over** in the Redis hash `realms` (SETUP-LOCAL.md, "Realm state across restarts"). New realm
   state worth keeping goes in the snapshot; what it can't redo leaves the realm as it was.
+- **Tracking** (`/track`, the Track window): `RealmFinder` lists what's in a realm from its own tables and the
+  behaviours' portals, `RealmManager.Track.cs` says where it is. A monster the realm brings from code of its own needs
+  a `Put` in `RealmFinder`, and the wiki's `tools/wiki_lands.py` the same.
 - **Client addresses:** the proxy and the gateway send message 250 (`PROXY_INFO`) before the Hello, taken only
   as a connection's first message.
 - **Testing:** `iso_stack.py --slot N start --rolling`, then `rolling_restart.py --iso N deploy` (front 2052+N,

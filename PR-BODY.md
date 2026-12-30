@@ -1,6 +1,12 @@
-Release 2.7.11: Hard Mode characters get twice the vault with a Gilded Realm Pass, Log Slog and Sword Shield drop less and sell for less, storage upgrades cost twice the fame, the Lil' Oryx pets are redrawn to match the Oryxes, six pets that never dropped now do (Cemetery and Toxic Sewers), the staff dashboard lists who gave each answer to "how did you find us", and more hooks for the servers' private part. Deploys the world server, the account server and the website, and publishes the client; nobody is disconnected.
+Release 2.7.11: players can track any dungeon, monster or land of the realm, whose lands are all there from the start, Hard Mode characters get twice the vault with a Gilded Realm Pass, Log Slog and Sword Shield drop less and sell for less, storage upgrades cost twice the fame, the Lil' Oryx pets are redrawn to match the Oryxes, six pets that never dropped now do (Cemetery and Toxic Sewers), the staff dashboard lists who gave each answer to "how did you find us", and more hooks for the servers' private part. Deploys the world server, the account server and the website, and publishes the client; nobody is disconnected.
 
 ## For players
+
+### The realm
+- **Track what you want to find:** a Track button by the map (or T) lists the realm's dungeons, monsters and lands, who opens each dungeon and whether they're there now. An arrow leads to the nearest, then to the open portal. `/track` does it from the chat.
+- **Every land is there from the start:** all eighteen lands of Realm 2, before their events come, on a bigger island that keeps its Godlands.
+- **Lands have their names on,** as you walk in and on the map.
+- **The wiki says where to go:** a Lands page, the land of everyone who drops a dungeon, and buttons that copy the `/track` command.
 
 ### Dungeons
 - **The Elder Tomb's last god goes to its hall:** a god raised with a Necromantic Relic once all three were dead stayed in the tomb. Now it opens the way to the Hall of Judgement as the others do.
@@ -24,6 +30,14 @@ Release 2.7.11: Hard Mode characters get twice the vault with a Gilded Realm Pas
 - **Storage upgrades cost twice the fame again:** 50 more of every potion in the Potion Storage costs 2,000 fame instead of 1,000. One more of every key, or of every pet, starts at 2,000 instead of 1,000, and still doubles after every five bought with fame. The price in gold stays at 100, and everything already bought stays.
 
 ## Details
+
+### Tracking in the realm, and every land from the start
+- Players looked up who drops a dungeon and then had no way to find it: a land only existed once its event came, and nothing named or pointed at it.
+- **Lands:** `Realm2Generator` spreads all eighteen over the Godlands when the map is made (856x640, was 640x480; generator version 4). A belt beyond the midlands, the stretches kept for camps and the ground between lands stay the Godlands. An event only brings its boss now. Thirteen events still close a realm.
+- **Server:** `RealmFinder` (what there is to track, read from the realm's own tables), `PortalSources` (who opens what, read from the behaviours), `RealmManager.Track.cs` (where it is now), `Command.Track.cs`, `TrackHandler`. An undiscovered camp gives away only its land. New messages: 192 to 194 from the server, 191 from the client; older clients ignore them.
+- **Client:** `app/src/track.rs` (window, box, arrow, map marks, land names), a rebindable key, touch and the browser too, in all 18 languages.
+- **Wiki:** `tools/wiki_lands.py`, `website/wiki/lands.md`; the loot calculator names the lands too.
+- Redis: a realm's snapshot keeps its Lost Sentry and no longer its lands. Realms open at the deploy get the new map and keep their count of events; their waystones and camps come afresh. Redeploys: the world server, the client and the website, together.
 
 ### The Elder Tomb's last god goes to its hall
 - The Hall of Judgement is laid out from the boss room, found by the tomb's boss anchor. The anchor goes once all three gods are dead (it leaves the exit portal), so a god raised after that found no room and fought where it rose, and so did any raised later in that visit. The room is now found from where the map put the anchor.
@@ -98,6 +112,7 @@ Release 2.7.11: Hard Mode characters get twice the vault with a Gilded Realm Pas
 
 ## Checks
 
+- **Tracking and the lands:** all 1,213 server tests and the client's pass, new ones among them for the lands of many maps, for every dungeon of the realm having someone to track, and for the messages' bytes. No line is missing in any language, and the browser client compiles. On an isolated stack, in the client: the window, search, a dungeon's page, the box and arrow, the next monster once one dies, the way to an opened portal, Teleport to a waystone, the lands' names (English and German) and the phone layout. The wiki built, its links checked, all 258 copied commands matched with the server's names, and its pages looked at, at a phone's width too. Not tried in a browser, on a real phone, or with a realm carried over from the live server.
 - **Purple damage numbers:** a new test that a shot on an Armor Broken enemy counts as ignoring defense, and one on an enemy that's Armored too doesn't; all world and client tests pass. Not looked at in the game.
 - **The Elder Tomb's last god:** all 1,180 server tests pass. On an isolated stack, with all three gods dead and the anchor gone, a raised Geb opened the way, walked it and started its fight in the hall. Raised with `/empower`, which takes the relic's path from the rising on; not tried with a relic.
 - **The Cemetery's Werewolves and the Master Rat:** all 1,180 server tests, new ones among them for both Cemeteries' spawners, waves and loot, the Rat's place in 40 layouts and his answers; the wiki built and its pages read. On an isolated stack: the Haunted Cemetery's first area through its four waves, with a Zombie Hulk's loot; the riddle answered (four turtles, their bags) and run out of. The Elder Cemetery wasn't played, and no pet dropped in the runs.

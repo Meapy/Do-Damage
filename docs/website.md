@@ -34,6 +34,10 @@ and installs it. To look at it here, `.claude/launch.json` has `site`, which ser
 - **Where pets drop** (`tools/wiki_pets.py`, on the dungeon pages and the Pets page) leaves out monsters that leave
   no loot: a `Spawn`'s own after the first ones, `KeepMinions` and `KeepChildren`. A dungeon whose code brings in a
   monster with a pet goes in its `CODE_PLACES`.
+- **Lands** (`tools/wiki_lands.py`): who lives where in the realm and what opens there, from the tables the server's
+  finder uses (`RealmFinder.cs`). It finds them by their shape in the C#, so after changing how `Realm2Themes`,
+  `Realm2Camps`, `Rares` or `LuckyEvents` are written, compare the Lands page with
+  `dotnet test source/Tests --filter FullyQualifiedName~RealmFinderTests.ListThem`.
 - **Fights and ways through** come from the behaviours (`tools/wiki_behave.py`): it parses each
   monster's `.Init` block, groups its states into phases and words what each does. So:
   - a boss whose fight is in its own C# class (`RuthvenFight`, the Duat's keepers) reads as nothing:

@@ -52,8 +52,8 @@ Each realm the Nexus opens keeps a snapshot in the Redis hash `realms`, a JSON f
 (`core/worlds/RealmSnapshots.cs`, `RealmManager.Snapshot.cs`, `RealmSnapshotsTests`):
 
 - **Kept:** the name, the events defeated, running (name and place, not health) and to come, and who
-  helped (`Helped`, for the close's caches). For Realm 2 also the map's seed and generator, every land
-  drawn, its waystones and the order of events.
+  helped (`Helped`, for the close's caches). For Realm 2 also the map's seed and generator, its
+  waystones, its Lost Sentry and the order of events.
 - **Written** within 2 s of a change and every 30 s, from the realm's own thread, without waiting for
   Redis.
 - **Read** at start-up (`WorldManager.Initialize`, `RealmManager.Restore`). One older than 10 minutes
