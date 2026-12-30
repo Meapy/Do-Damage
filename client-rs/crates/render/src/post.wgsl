@@ -3,6 +3,7 @@
 // ghost sees it, lingering at its grave. One triangle covers the screen.
 // The look (Options, Graphics) goes on top: a glow round bright light (`fs_bright` picks it out
 // at a quarter of the size, `fs_blur` spreads it, twice), and vivid colours with a vignette.
+// At low health, blood creeps in from the edges over all of that (`bleed`).
 // With HDR on, `fs_hdr` turns the finished frame into scRGB for the display, the glow brighter
 // than white.
 
@@ -22,7 +23,13 @@ struct Post {
     headroom: f32,
     // The world's brightness (1: as drawn).
     bright: f32,
-    _pad: f32,
+    // Low health (0: none, to 1), its heartbeat (0 to 1), the world's right edge in pixels (the
+    // HUD's bar covers the rest), the size of the blood's pixels, and seconds to move it by.
+    hurt: f32,
+    beat: f32,
+    right: f32,
+    cell: f32,
+    time: f32,
 };
 
 @group(0) @binding(0) var scene: texture_2d<f32>;
@@ -103,6 +110,57 @@ fn filtered(uv: vec2<f32>, px: vec2<f32>) -> vec3<f32> {
     return c;
 }
 
+fn hash(p: vec2<f32>) -> f32 {
+    var q = fract(vec3<f32>(p.x, p.y, p.x) * 0.1031);
+    q += dot(q, q.yzx + 33.33);
+    return fract((q.x + q.y) * q.z);
+}
+
+// Smooth noise, 0 to 1, a bump a unit.
+fn noise(p: vec2<f32>) -> f32 {
+    let i = floor(p);
+    let f = fract(p);
+    let u = f * f * (3.0 - 2.0 * f);
+    return mix(mix(hash(i), hash(i + vec2<f32>(1.0, 0.0)), u.x),
+        mix(hash(i + vec2<f32>(0.0, 1.0)), hash(i + vec2<f32>(1.0, 1.0)), u.x), u.y);
+}
+
+// A 2 × 2 ordered dither's threshold, and the 4 × 4 one made of two.
+fn dither2(p: vec2<f32>) -> f32 {
+    let a = floor(p);
+    return fract(a.x * 0.5 + a.y * a.y * 0.75);
+}
+
+fn dither4(p: vec2<f32>) -> f32 {
+    return dither2(p * 0.5) * 0.25 + dither2(p) + 0.03125;
+}
+
+// Low health: blood creeping in from the sides, pooled in the corners, in pixels the size of the
+// art's and five shades barely dithered into each other, its edge licking slowly inward and
+// swelling with the heart. The world shows through it, and what's bright and coloured (shots)
+// most of all, so nothing hides in it.
+fn bleed(c: vec3<f32>, px: vec2<f32>) -> vec3<f32> {
+    let at = floor(px / post.cell);
+    let p = (at + 0.5) * post.cell;
+    let size = vec2<f32>(post.right, 1.0 / post.texel.y);
+    let edge = max(min(p, size - p), vec2<f32>(0.0)) / min(size.x, size.y);
+    let t = post.time;
+    let n = 0.6 * noise(at * 0.13 + vec2<f32>(t * 0.25, t * -0.4)) + 0.4 * noise(at * 0.37 + vec2<f32>(t * -0.5, t * 0.6));
+    let reach = (0.07 + 0.075 * post.hurt) * (1.0 + 0.2 * post.beat);
+    let near = clamp(1.0 - edge / reach, vec2<f32>(0.0), vec2<f32>(1.0));
+    let corner = clamp(1.0 - edge / (reach * 2.4), vec2<f32>(0.0), vec2<f32>(1.0));
+    let deep = (1.0 - (1.0 - near.x) * (1.0 - near.y) + 0.55 * sqrt(corner.x * corner.y)) * (0.45 + n);
+    let shade = clamp(floor(deep * 5.0 + 0.35 + 0.3 * dither4(at)) / 5.0, 0.0, 1.0);
+    let hi = max(c.r, max(c.g, c.b));
+    let sat = (hi - min(c.r, min(c.g, c.b))) / max(hi, 0.001);
+    let keep = 0.6 * smoothstep(0.6, 0.9, hi) * smoothstep(0.35, 0.6, sat);
+    let much = shade * (0.6 + 0.2 * post.hurt + 0.08 * post.beat) * (1.0 - keep);
+    let light = dot(c, vec3<f32>(0.299, 0.587, 0.114));
+    // darker the deeper it is
+    let blood = (vec3<f32>(0.40 + 0.14 * post.beat, 0.0, 0.03) + vec3<f32>(0.5, 0.1, 0.12) * light) * (1.0 - 0.45 * shade);
+    return mix(c, blood, much);
+}
+
 @fragment
 fn fs_main(in: VertexOut) -> @location(0) vec4<f32> {
     var c = filtered(in.uv, in.position.xy);
@@ -126,6 +184,9 @@ fn fs_main(in: VertexOut) -> @location(0) vec4<f32> {
     // Not while blind: turning it up would show what blindness hides.
     if (post.mode < 1.5 || post.mode > 2.5 || post.bright < 1.0) {
         c = brighten(c);
+    }
+    if (post.hurt > 0.0) {
+        c = bleed(c, in.position.xy);
     }
     // With HDR the world leaves alpha 0, so `fs_hdr` knows where the interface covers it.
     return vec4<f32>(c, select(1.0, 0.0, post.paper > 0.0));

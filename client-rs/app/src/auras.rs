@@ -694,8 +694,9 @@ fn falling_star(p: &mut Pen, x: f32, y: f32, t: f32, (ph, c): (f32, u32)) {
     star(p, sx, sy, 0.13 * t, 0xFFFFFF, a);
 }
 
-/// Pyreheart's heart, a beat every 1.4 s: two quick thumps, then rest (0 to 1).
-fn heartbeat(ms: f32) -> f32 {
+/// Pyreheart's heart, a beat every 1.4 s: two quick thumps, then rest (0 to 1). (Ours too, at low
+/// health: `lowhp.rs`.)
+pub fn heartbeat(ms: f32) -> f32 {
     let k = (ms / 1400.0).fract();
     let thump = |at: f32, strength: f32| strength * (1.0 - ((k - at) / 0.09).abs()).max(0.0);
     thump(0.1, 1.0) + thump(0.3, 0.65)

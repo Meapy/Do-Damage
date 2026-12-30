@@ -38,6 +38,7 @@ mod i18n;
 mod islands;
 mod itemtip;
 mod login;
+mod lowhp;
 mod lute;
 mod forge;
 mod foundus;

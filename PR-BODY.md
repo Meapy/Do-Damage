@@ -27,6 +27,7 @@ Release 2.7.11: players can track any dungeon, monster or land of the realm, who
 
 ### Game
 - **The browser's loading screen tells the truth:** it said "Downloading" and 68 MB on every visit, though your browser keeps the game and only fetches what changed. Now it says how far it is, and how much it really downloaded, if anything.
+- **Low health shows round the screen:** below 40% health, blood creeps in from the sides and corners of the view, further and beating faster the less you have left. It draws back as you heal.
 - **Purple damage on broken armor:** every hit on an Armor Broken enemy shows its damage in purple, as armor piercing shots do, so you can see when its defense is gone.
 
 ### Pets
@@ -64,6 +65,12 @@ Release 2.7.11: players can track any dungeon, monster or land of the realm, who
 - Files: `HardMode.cs`, `HardModeRules.cs`, `Command.HardMode.cs`, client `pass.rs` and `screens.rs`.
 - Redis: nothing new.
 - Redeploys: the world server, the client and the website for the wiki. Older clients work, but don't mention the 16.
+
+### Blood round the view at low health
+- From 40% health down (worst at 10%) the world's sides and corners turn to blood: pixels the size of the art's, five shades, an edge that moves, and a heartbeat that quickens. It comes in a third of a second and goes in under one. The world shows through it, bright shots most of all, and the HUD is drawn over it. Not once we've died.
+- It's part of the world's last pass (`bleed` in `post.wgsl`), which now also runs with the glow and vivid colours off while health is low. There's no option to turn it off, and death replays don't show it.
+- Files: `lowhp.rs`, `frame.rs`, the renderer's `lib.rs` and `post.wgsl`.
+- Redeploys: the client only. Nothing in Redis; nobody is disconnected.
 
 ### Purple damage numbers on Armor Broken enemies
 - Damage numbers were purple only for hits that ignore defense themselves. Now every hit on an Armor Broken enemy is: shots, abilities, and other players' hits. An enemy that's Armored too keeps its defense, so its numbers stay red.
@@ -161,6 +168,7 @@ Release 2.7.11: players can track any dungeon, monster or land of the realm, who
 
 ## Checks
 
+- **Blood round the view:** a new test for when it comes and goes, all 257 client tests pass, and the browser client compiles. On an isolated stack: looked at in the Nexus (a first version) and at 14% health in the Godlands, and gone on dying. Not tried in a browser, on a phone or with HDR, and its heartbeat was only seen in still pictures.
 - **The Wayfarer's Cache:** the Realm Pass tests pass, which read the real `pass.json`. Not opened in the game.
 - **The Sharklord's healing:** all 1,251 server tests and the client's 256 pass, the language checks among them; the wiki built, and the Sharklord's and the oceanic spells' pages say nothing of healing. Not tried in the game.
 - **Oryx 3's and 4's sizes:** all 1,252 server tests pass (four failed in a first run, the one looked at on a Redis timeout, and passed in the next), and the client's 24 data tests. Their heights are worked out from their pictures and how the client scales them. Not looked at in the game.

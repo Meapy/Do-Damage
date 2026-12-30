@@ -1637,7 +1637,14 @@ impl App {
         let Now { now, lay, show, mouse, .. } = *f;
         let Some(loaded) = self.loaded.as_mut() else { return };
         let Loaded { renderer, sprites, data, redrawer, fonts, text, ground, .. } = &mut **loaded;
-        let Phase::Playing(game) = &self.phase else { return };
+        let Phase::Playing(game) = &mut self.phase else { return };
+        // low health: blood round the view, not once we've died
+        if let Some(world) = &game.world {
+            let stat = |id: u8| world.player().and_then(|p| p.stat_int(id)).unwrap_or(0);
+            let (hp, max) = if game.dying.is_some() || game.grave.is_some() { (0, 0) } else { (stat(hud::stat::HP), stat(hud::stat::MAX_HP)) };
+            game.low_hp.update(hp, max, now);
+        }
+        let game = &*game;
         let Some(world) = &game.world else { return };
         let conditions = world.player().map_or([0, 0], |p| p.conditions());
         let has = |e| bsk_world::condition::has(conditions, e);
@@ -1687,6 +1694,7 @@ impl App {
             None
         };
         renderer.world_done(filter);
+        renderer.set_hurt(game.low_hp.look(lay.column()[0], camera.scale as f32, now));
         let mut ui = hud::Ui { renderer: &mut *renderer, sprites, data, redrawer: &mut *redrawer, fonts, text: &mut *text };
         if let (None, Some(g)) = (&game.dying, &game.grave) {
             grave::draw_world(&mut ui, g, lay.camera_point(self.settings.centered(self.touch.on)), &lay, now);

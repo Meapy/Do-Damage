@@ -165,7 +165,8 @@ first) and saves its own window at each of those seconds after it joins, for a w
   it's for admins. Pad `--say` with `/nothing` to wait 3 s.
 - **`/empower <name> [health %]`** raises a boss as a relic does. Spawned Empowered bosses have no soul
   attacks. Raise one in a vault: with its helpers still standing its fight begins as if new.
-- **Health and mana:** `/hp <n>` raises your most health without healing; `/mp <n>` lowers your most mana,
+- **Health and mana:** `/hp <n>` (10000 at most) raises your most health without healing, so
+  a big one leaves you at low health; `/mp <n>` lowers your most mana,
   applied at the next recalculation.
 - **Attack pictures** are up for 150 ms: take frames 0.09 s apart. For a sprite's look alone, render the
   sheet with an outline (`outlined` in `tools/crucible/forge.py`).

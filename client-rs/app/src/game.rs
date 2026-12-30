@@ -184,6 +184,8 @@ pub struct Game {
     pub particles: crate::particles::Particles,
     /// Cherry blossom falling over the Nexus garden's forest (`<Petals/>` grounds).
     pub petals: crate::petals::Petals,
+    /// The blood round the view at low health.
+    pub low_hp: crate::lowhp::LowHp,
     /// The quest's object (`QuestObjId`), for the arrow and the boss bar.
     pub quest: Option<i32>,
     /// The maps seen of the last few worlds left (by game id, name and size; the squares known),
@@ -555,6 +557,7 @@ impl Game {
             show_displays: false,
             particles: Default::default(),
             petals: Default::default(),
+            low_hp: Default::default(),
             quest: None,
             seen_maps: Vec::new(),
             map_key: (0, String::new(), 0, 0),
