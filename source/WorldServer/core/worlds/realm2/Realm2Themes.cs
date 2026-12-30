@@ -4,7 +4,7 @@ namespace WorldServer.core.worlds.realm2
 {
     /// <summary>
     /// One of Realm 2's event lands: its grounds, scenery, walls, monsters and quests, and the realm
-    /// event at its heart, which brings the land with it. The small monsters (Cubelets, Eye
+    /// event that comes to its heart. The small monsters (Cubelets, Eye
     /// Swarmers, Scarabs, Worker Bees...) aren't in its tables: the bigger ones bring them. The art and the monsters' XML
     /// are tools/build_realm2.py's; their behaviours BehaviorDb.Realm2.cs.
     /// </summary>
@@ -241,8 +241,8 @@ namespace WorldServer.core.worlds.realm2
         };
 
         /// <summary>
-        /// The lands a Realm 2 needs defeated to close (with the two Lucky gods): eleven of the
-        /// eighteen, so each Realm 2 shows a different handful of them, in a random order.
+        /// The lands whose events a Realm 2 needs defeated to close (with the two Lucky gods): eleven of
+        /// the eighteen, a different handful each time.
         /// </summary>
         public const int LandsToClose = 11;
 

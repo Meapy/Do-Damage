@@ -7,7 +7,7 @@ using WorldServer.core.structures;
 
 namespace WorldServer.core.worlds.realm2
 {
-    /// <summary>One of a Realm 2's lands: its first three when it opens, an event's when the event comes.</summary>
+    /// <summary>One of a Realm 2's lands: the first three, then the eighteen events' (Realm2Themes), all there from the start.</summary>
     public sealed class Realm2Area
     {
         public int Index;
@@ -16,12 +16,10 @@ namespace WorldServer.core.worlds.realm2
         public IntPoint Center;
         public double Radius;
         public int Tiles;
-        public string Link;                 // an event land joined by a bridge or a pool (older maps')
-        public IntPoint? LinkTo;            // and where (RealmSnapshot)
         public List<IntPoint> Lairs = new List<IntPoint>();     // where its quests live (Realm2EventPainter)
         // its quests as they were last put there (RealmManager.Populate), wherever they've gone since
         public Dictionary<string, objects.Entity> Quests = new Dictionary<string, objects.Entity>();
-        public int PainterSeed;             // an event land's (RealmSnapshot draws it again from it)
+        public IntPoint? Shrine;            // the Lost Lands': where the Lost Sentry stands (RealmManager.WakeSentry)
         // the midlands' clearings for the Lucky gods; an event land's arena
         public List<(string Event, IntPoint At)> Events = new List<(string, IntPoint)>();
 
@@ -39,22 +37,22 @@ namespace WorldServer.core.worlds.realm2
         public int Width, Height;
         public int[,] AreaOf;
         public List<Realm2Area> Areas = new List<Realm2Area>();
-        // the way out from the shore: event lands come ever further along it
+        // the way out from the shore: the events come further and further along it
         public double AxisX, AxisY;
         public IntPoint Start;
         public double GodlandsFrom, GodlandsTo;     // how far along the way out the Godlands reach
-        // stretches of the Godlands no event land is drawn over, so some always stay as they were
+        // stretches of the Godlands no land lies on: room for the camps and the Mysterious Crystal
         public List<(IntPoint At, double R)> Untouched = new List<(IntPoint, double)>();
-        public const double UntouchedRadius = 34;
+        public const double UntouchedRadius = 30;
 
         public Realm2Area AreaAt(int x, int y) =>
             x >= 0 && y >= 0 && x < Width && y < Height && AreaOf[x, y] >= 0 ? Areas[AreaOf[x, y]] : null;
 
-        /// <summary>A land's lair for one of its quests; null without one, or once a later land has been drawn over it.</summary>
+        /// <summary>A land's lair for one of its quests; null without one.</summary>
         public IntPoint? LairOf(Realm2Area area, string quest)
         {
             var lair = Array.IndexOf(area.Theme.Quests, quest);
-            return lair >= 0 && lair < area.Lairs.Count && AreaAt(area.Lairs[lair].X, area.Lairs[lair].Y) == area ? area.Lairs[lair] : null;
+            return lair >= 0 && lair < area.Lairs.Count ? area.Lairs[lair] : null;
         }
 
         /// <summary>How far along the way out a point is.</summary>
@@ -69,8 +67,9 @@ namespace WorldServer.core.worlds.realm2
     /// arrive; then the midlands and highlands (with clearings for the Lucky gods); then the
     /// Godlands, filling the rest out to the far coast, cut by mountain lakes and the rivers that run
     /// from them to the sea, with snow thickening towards the far end and a few islands off the coast
-    /// joined by bridges and pools. The event lands aren't here: each is drawn into the Godlands when
-    /// its event comes (Realm2EventPainter), spilling out over the coast where it meets it.
+    /// joined by bridges and pools. All eighteen of the events' lands lie spread over the Godlands from
+    /// the start (Lands, Realm2EventPainter), which is where in random order, spilling out over the
+    /// coast where they meet it; each event comes to its own (RealmManager.Realm2.cs).
     /// </summary>
     public sealed class Realm2Generator
     {
@@ -78,9 +77,10 @@ namespace WorldServer.core.worlds.realm2
         /// Which map a seed makes: a snapshot written under another (RealmSnapshot.Map) has its
         /// lands somewhere this map doesn't, so they aren't drawn again.
         /// </summary>
-        public const int Version = 3;
+        public const int Version = 4;
 
-        public const int Width = 640, Height = 480;
+        public const int Width = 856, Height = 640;
+        public const double LandRadius = 46;    // an event's land, give or take 3 and its ragged edge
         private const int StarterDepth = 58;    // how far along the way out the lowlands reach from the spawn
         private const int MidlandsDepth = 150;  // and the midlands
         private const int HighlandsFrom = 108;
@@ -148,6 +148,8 @@ namespace WorldServer.core.worlds.realm2
                     }
             gods.Center = GodlandsPoint((_layout.GodlandsFrom + _layout.GodlandsTo) / 2) ?? gods.Center;
             KeepUntouched();
+            Lands(gods);
+            Count();
             return (_c, _layout);
         }
 
@@ -187,7 +189,7 @@ namespace WorldServer.core.worlds.realm2
             double ax = _layout.AxisX, ay = _layout.AxisY;
             var half = (Math.Abs(ax) * Width + Math.Abs(ay) * Height) / 2;
             double cx = Width / 2.0, cy = Height / 2.0;
-            double length = half - 24, breadth = 172;
+            double length = half - 24, breadth = 222;
             for (var x = 0; x < Width; x++)
                 for (var y = 0; y < Height; y++)
                 {
@@ -591,6 +593,127 @@ namespace WorldServer.core.worlds.realm2
                 if (GodlandsPoint(_layout.GodlandsFrom + span * share) is IntPoint at
                     && _layout.Untouched.All(u => Realm2Canvas.Dist(u.At, at.X, at.Y) > Realm2Layout.UntouchedRadius * 2))
                     _layout.Untouched.Add((at, Realm2Layout.UntouchedRadius));
+        }
+
+        // ---- the events' lands
+
+        private const double LandsApart = 92;       // their hearts, at the least
+        private const int GodsBelt = 64;            // from the midlands on, this deep, there's only the Godlands
+        private const int LandGap = 5;              // tiles of the Godlands left between two
+
+        // Every event's land, spread evenly over the Godlands whatever their shape: points that settle
+        // each in the middle of what's nearest it, any too close moved to the emptiest spot. None in the
+        // belt beyond the midlands, which is the Godlands' own from coast to coast, nor on the
+        // stretches kept as they are.
+        private void Lands(Realm2Area gods)
+        {
+            var themes = Realm2Themes.Events.OrderBy(_ => Rand.Next()).ToArray();
+            var room = new List<IntPoint>();
+            for (var x = 60; x < Width - 60; x += 4)
+                for (var y = 60; y < Height - 60; y += 4)
+                    if (_layout.AreaOf[x, y] == gods.Index && _layout.Along(x, y) > MidlandsDepth + GodsBelt + LandRadius
+                        && _layout.Untouched.All(u => Realm2Canvas.Dist(u.At, x, y) > u.R + LandRadius * 0.95))
+                        room.Add(new IntPoint(x, y));
+            var sites = Spread(room, themes.Length);
+            for (var i = 0; i < themes.Length; i++)
+                Land(themes[i], sites[i], gods);
+        }
+
+        private List<IntPoint> Spread(List<IntPoint> room, int count)
+        {
+            List<IntPoint> best = null;
+            var most = -1.0;
+            for (var tries = 0; tries < 12 && most < LandsApart; tries++)
+            {
+                var at = Enumerable.Range(0, count).Select(_ => room[Rand.Next(room.Count)]).Select(p => (X: (double)p.X, Y: (double)p.Y)).ToArray();
+                for (var step = 0; step < 40; step++)
+                {
+                    var sums = new (double X, double Y, int N)[count];
+                    foreach (var p in room)
+                    {
+                        var near = 0;
+                        var d = double.MaxValue;
+                        for (var i = 0; i < count; i++)
+                        {
+                            var e = (at[i].X - p.X) * (at[i].X - p.X) + (at[i].Y - p.Y) * (at[i].Y - p.Y);
+                            if (e < d)
+                                (near, d) = (i, e);
+                        }
+                        sums[near] = (sums[near].X + p.X, sums[near].Y + p.Y, sums[near].N + 1);
+                    }
+                    for (var i = 0; i < count; i++)
+                        if (sums[i].N > 0)
+                            at[i] = (sums[i].X / sums[i].N, sums[i].Y / sums[i].N);
+                        else
+                        {
+                            var p = room[Rand.Next(room.Count)];
+                            at[i] = (p.X, p.Y);
+                        }
+                }
+                // each on the nearest ground that will do (a middle may lie in a lake)
+                var sites = at.Select(a => room.MinBy(p => Realm2Canvas.Dist(p, a.X, a.Y))).ToList();
+                // then whichever has the nearest neighbour moves to the emptiest spot, while that helps
+                double Near(IntPoint p, int but)
+                {
+                    var d = double.MaxValue;
+                    for (var i = 0; i < count; i++)
+                        if (i != but)
+                            d = Math.Min(d, Realm2Canvas.Dist(sites[i], p.X, p.Y));
+                    return d;
+                }
+                var apart = 0.0;
+                for (var step = 0; step < 60; step++)
+                {
+                    var tight = Enumerable.Range(0, count).MinBy(i => Near(sites[i], i));
+                    apart = Near(sites[tight], tight);
+                    if (apart >= LandsApart)
+                        break;
+                    var to = room.MaxBy(p => Near(p, tight));
+                    if (Near(to, tight) <= apart)
+                        break;
+                    sites[tight] = to;
+                    apart = Near(to, tight);
+                }
+                if (apart > most)
+                    (best, most) = (sites, apart);
+            }
+            return best;
+        }
+
+        // Draws one in: over the Godlands and the water off them, never over another or the nearer lands.
+        private void Land(Realm2Theme theme, IntPoint at, Realm2Area gods)
+        {
+            bool Free(int x, int y)
+            {
+                if (!_c.Inside(x, y) || x < 4 || y < 4 || x >= Width - 4 || y >= Height - 4)
+                    return false;
+                foreach (var (dx, dy) in new[] { (0, 0), (LandGap, 0), (-LandGap, 0), (0, LandGap), (0, -LandGap) })
+                    if (_c.Inside(x + dx, y + dy) && _layout.AreaOf[x + dx, y + dy] is var a && a >= 0 && a != gods.Index)
+                        return false;
+                return true;
+            }
+            // again with another seed if its lairs didn't fit
+            var radius = LandRadius + Rand.Next(-3, 4);
+            Realm2EventPainter painter = null;
+            for (var tries = 0; tries < 12; tries++)
+            {
+                painter = new Realm2EventPainter(_data, Rand.Next(), theme, at, radius);
+                painter.Paint(Free);
+                if (painter.Lairs.Count == theme.Quests.Length && (theme.Key != "lost" || painter.Shrine != null))
+                    break;
+            }
+            var area = AddArea(theme.Key, at, radius);
+            area.Theme = theme;
+            area.Lairs = painter.Lairs;
+            area.Shrine = painter.Shrine;
+            area.Events.Add((theme.Event, at));
+            foreach (var p in painter.Tiles)
+                _layout.AreaOf[p.X, p.Y] = area.Index;
+            var c = painter.Canvas;
+            for (var x = c.X0; x < c.X0 + c.W; x++)
+                for (var y = c.Y0; y < c.Y0 + c.H; y++)
+                    if (_c.Inside(x, y) && c.IsSet(x, y))
+                        _c.At(x, y) = c.At(x, y);
         }
     }
 }

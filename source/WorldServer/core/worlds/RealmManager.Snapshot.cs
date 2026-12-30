@@ -10,8 +10,7 @@ namespace WorldServer.core.worlds
 {
     // A realm's state across world servers (RealmSnapshots; SETUP-LOCAL.md, "Realm state across
     // restarts"): its name, the events defeated toward closing, those running, who helped with
-    // them (the close's cache), and Realm 2's map,
-    // lands, waystones and the events still to come. Written when it changes and every 30 s;
+    // them (the close's cache), and Realm 2's map (its seed), waystones and the events still to come. Written when it changes and every 30 s;
     // the next world server opens the realm again from it (Restore). While a rolling deploy hands
     // over, the old server's realm and the new one's are the same realm: each takes up the other's
     // count when it's higher, and one closing closes the other.
@@ -125,12 +124,7 @@ namespace WorldServer.core.worlds
             s.Seed = (World as Realm2World)?.Seed ?? 0;
             s.Map = Realm2Generator.Version;
             s.Upcoming = _upcoming.ToList();
-            s.Lands = Layout.Areas.Where(a => a.Theme != null).Select(a => new RealmSnapshotLand
-            {
-                Key = a.Kind, X = a.Center.X, Y = a.Center.Y, Radius = a.Radius, Seed = a.PainterSeed,
-                LinkX = a.LinkTo?.X, LinkY = a.LinkTo?.Y, Pool = a.Link == "pool",
-                Sentry = _sideQuests.Any(e => !e.Dead && e.World == World && e.ObjectDesc.IdName == "LH Lost Sentry" && Layout.AreaAt((int)e.X, (int)e.Y) == a),
-            }).ToList();
+            s.Sentry = _sideQuests.Any(e => !e.Dead && e.World == World && e.ObjectDesc.IdName == SentryId);
             s.Waystones = Beacons().Select(b => new RealmSnapshotPoint { X = (int)b.X, Y = (int)b.Y, Name = b.Name }).ToList();
             if (_campsPlaced)
                 s.Camps = _camps.Where(c => c.Standing).Select(c => new RealmSnapshotCamp { Key = c.Kind.Key, X = c.At.X, Y = c.At.Y, Seed = c.Seed, Found = c.Found }).ToList();
@@ -181,7 +175,7 @@ namespace WorldServer.core.worlds
             }
             _lastEventChange = _now;
             Log.Info($"{World.DisplayName}: opened again from its snapshot, {_EventCount} events defeated, {s.Running?.Count ?? 0} running" +
-                (Layout != null ? $", {s.Lands?.Count ?? 0} lands, {s.Waystones?.Count ?? 0} waystones" : ""));
+                (Layout != null ? $", {s.Waystones?.Count ?? 0} waystones" : ""));
         }
 
         private static ISetPiece SetPieceFor(string name) => name switch
@@ -211,26 +205,15 @@ namespace WorldServer.core.worlds
             }
             if (s.Map != Realm2Generator.Version)
             {
-                // written over another map: its lands and waystones stood somewhere this one has
-                // sea or nothing, so the lands come again as events here instead
-                foreach (var land in s.Lands ?? new List<RealmSnapshotLand>())
-                    if (Realm2Themes.Events.FirstOrDefault(t => t.Key == land.Key) is Realm2Theme t && !_upcoming.Contains(t.Event))
-                        _upcoming.Enqueue(t.Event);
-                Log.Info($"{World.DisplayName}: its snapshot is from map {s.Map}, now {Realm2Generator.Version}: {s.Lands?.Count ?? 0} lands to come again");
-                s.Lands = null;
+                // written over another map: its waystones and camps stood somewhere this one has sea
+                // or another land. Its events go on, each in its own land here
+                Log.Info($"{World.DisplayName}: its snapshot is from map {s.Map}, now {Realm2Generator.Version}: its waystones and camps come afresh");
                 s.Waystones = null;
                 s.Camps = null;
                 s.Opened = null;
-                s.Running?.RemoveAll(e => Realm2Themes.Events.Any(t => t.Event == e.Name));
             }
-            foreach (var land in s.Lands ?? new List<RealmSnapshotLand>())
-            {
-                var theme = Realm2Themes.Events.FirstOrDefault(t => t.Key == land.Key);
-                if (theme == null || land.X < 0 || land.Y < 0 || land.X >= Layout.Width || land.Y >= Layout.Height)
-                    continue;
-                var link = land.LinkX is int lx && land.LinkY is int ly ? new IntPoint(lx, ly) : (IntPoint?)null;
-                DrawLand(theme, new IntPoint(land.X, land.Y), link, land.Pool, land.Radius, land.Seed, land.Sentry);
-            }
+            if (s.Sentry)
+                WakeSentry(false);
             foreach (var w in s.Waystones ?? new List<RealmSnapshotPoint>())
                 if (w.X >= 0 && w.Y >= 0 && w.X < Layout.Width && w.Y < Layout.Height)
                     PlaceBeacon(new IntPoint(w.X, w.Y), Layout.AreaAt(w.X, w.Y), false, w.Name);
