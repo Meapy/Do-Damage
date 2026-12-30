@@ -21,6 +21,8 @@ pub enum Win {
     Collection,
     PetPen,
     KeyPets,
+    /// What to track in the realm.
+    Track,
     /// An NPC's window or prompt.
     Npc,
     /// A death's replay, watched over the game.
@@ -30,26 +32,26 @@ pub enum Win {
 use Win::*;
 
 impl Win {
-    pub const ALL: [Win; 15] = [Menu, Options, Changelog, Market, Forge, Vault, Glass, Quests, Pass, Community, Collection, PetPen, KeyPets, Npc, Replay];
+    pub const ALL: [Win; 16] = [Menu, Options, Changelog, Market, Forge, Vault, Glass, Quests, Pass, Community, Collection, PetPen, KeyPets, Track, Npc, Replay];
 
     /// Who gets the keys when several are open, first to last, after the replay, the glass and the
     /// chat line.
-    pub const KEYS: [Win; 11] = [Market, Forge, Vault, Community, KeyPets, Collection, PetPen, Pass, Quests, Options, Npc];
+    pub const KEYS: [Win; 12] = [Market, Forge, Vault, Community, KeyPets, Track, Collection, PetPen, Pass, Quests, Options, Npc];
 
     /// Who gets the mouse wheel, before the realm's events list and the chat (the forge comes
     /// after those).
-    pub const WHEEL: [Win; 8] = [Pass, Quests, Market, Collection, KeyPets, Replay, Glass, Vault];
+    pub const WHEEL: [Win; 9] = [Pass, Quests, Market, Collection, KeyPets, Track, Replay, Glass, Vault];
 
     /// Those over the quest log's pop-ups, which take no clicks under them.
-    pub const OVER_TOASTS: [Win; 4] = [Quests, Pass, Options, Menu];
+    pub const OVER_TOASTS: [Win; 5] = [Quests, Pass, Track, Options, Menu];
 
     /// Those over the community goals' and the gold sale's banners.
-    pub const OVER_BANNERS: [Win; 5] = [Community, Quests, Pass, Options, Menu];
+    pub const OVER_BANNERS: [Win; 6] = [Community, Quests, Pass, Track, Options, Menu];
 
     /// Whether dying closes it.
     pub fn closes_at_death(self) -> bool {
         match self {
-            Menu | Options | Market | Forge | Vault | Quests | Pass | Community | Collection | PetPen | KeyPets | Npc => true,
+            Menu | Options | Market | Forge | Vault | Quests | Pass | Community | Collection | PetPen | KeyPets | Track | Npc => true,
             Changelog | Glass | Replay => false,
         }
     }
@@ -57,7 +59,7 @@ impl Win {
     /// Whether it's shut to a ghost at its grave: the server would refuse all it asks.
     pub fn closed_to_ghosts(self) -> bool {
         match self {
-            Market | Forge | Vault | Collection | PetPen | KeyPets | Npc => true,
+            Market | Forge | Vault | Collection | PetPen | KeyPets | Track | Npc => true,
             Menu | Options | Changelog | Glass | Quests | Pass | Community | Replay => false,
         }
     }
@@ -80,6 +82,7 @@ macro_rules! is_open {
             Win::Collection => $app.collection.open,
             Win::PetPen => $app.pet_pen.open,
             Win::KeyPets => $app.key_pets.open,
+            Win::Track => $app.track.open,
             Win::Npc => $app.npcs.window.is_some(),
             Win::Replay => $app.replay_over_game,
         }
@@ -113,6 +116,7 @@ macro_rules! close_window {
             Win::Collection => $app.collection.open = false,
             Win::PetPen => $app.pet_pen.open = false,
             Win::KeyPets => $app.key_pets.open = false,
+            Win::Track => $app.track.open = false,
             Win::Npc if $app.npcs.window.is_some() => $app.npcs.close(),
             Win::Npc => {}
             Win::Replay => $app.replay_over_game = false,

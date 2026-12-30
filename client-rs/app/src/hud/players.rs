@@ -91,6 +91,10 @@ pub fn draw_overlay(ui: &mut Ui, lay: &Layout, world: &World, panel: &Panel, sta
         draw_key_hint(ui, lay, tr("Quest log"), &state.quests_key, mouse);
         return;
     }
+    if let Some(Button::Track) = panel.button_at(mouse) {
+        draw_key_hint(ui, lay, tr("Track dungeons, monsters and lands"), &state.track_key, mouse);
+        return;
+    }
     if let (Some(Button::Pass), Some(p)) = (panel.button_at(mouse), state.pass) {
         let label = tf!("Realm Pass: tier {tier} of {tiers}", tier = p.tier, tiers = p.tiers);
         draw_key_hint(ui, lay, &label, &state.pass_key, mouse);

@@ -697,6 +697,10 @@ impl App {
                     self.quest_acts.extend(self.quests.show(Some(tab)));
                     self.keys.clear();
                 }
+                Some(Bind::Track) if !game.haunting() => {
+                    self.track.show(game.tracker.want);
+                    self.keys.clear();
+                }
                 Some(Bind::VaultView) if vault::is_vault(game.map_name()) => {
                     if let Some(act) = self.vault.show(now) {
                         game.vault(act, now);
@@ -755,6 +759,10 @@ impl App {
                     line.cursor = text.chars().count();
                     self.chat_input = Some(line);
                 }
+            }
+            if let Some(text) = self.track_test.take_if(|_| game.tracker.list.is_some() && self.say.is_empty()) {
+                self.track.show(None);
+                self.track.key(KeyCode::KeyA, Some(&text));
             }
             if let Some(board) = self.champions_test.take() {
                 self.npcs.open(npc::Window::Champions(Box::new(champions::View::at(Some(&board)))));
@@ -1028,6 +1036,18 @@ impl App {
                 self.keeper_acts.extend(self.key_pets.click(pos).map(KeeperAct::KeyPets));
             }
         }
+        if self.track.open {
+            for pos in windows::take_presses(&mut self.clicks, &mut self.mouse_down) {
+                self.track_acts.extend(self.track.click(pos));
+            }
+        }
+        self.track_acts.extend(self.track.due(now));
+        for act in std::mem::take(&mut self.track_acts) {
+            if act != track::Act::Ask {
+                log::info!("track: {act:?}");
+            }
+            game.track(act, now);
+        }
         if let Some(k) = game.key_pets.take() {
             self.key_pets.answer(k);
         }
@@ -1220,6 +1240,13 @@ impl App {
                         self.mouse_down = false;
                         continue;
                     }
+                    // what's tracked: stop, teleport nearer, or open the window at it
+                    let (taken, act) = self.track.click_box(pos, game.tracker.want);
+                    self.track_acts.extend(act);
+                    if taken {
+                        self.mouse_down = false;
+                        continue;
+                    }
                     // a new account's First Steps: fold, or do the step
                     if let Some(act) = self.first_steps.click(pos) {
                         match act {
@@ -1326,6 +1353,13 @@ impl App {
                     self.pass.close();
                     let tab = self.quests.best_tab();
                     self.quest_acts.extend(self.quests.show(Some(tab)));
+                    continue;
+                }
+                if let hud::Action::Button(hud::Button::Track) = action {
+                    if !game.haunting() {
+                        self.track.show(game.tracker.want);
+                        self.keys.clear();
+                    }
                     continue;
                 }
                 if let hud::Action::Button(hud::Button::Vault) = action {
@@ -1679,6 +1713,13 @@ impl App {
             }
             None => self.events.hide(),
         }
+        // what we track in the realm: its box, and the way to it
+        if game.tracker.state.is_some() && !game.haunting() {
+            y = self.track.draw_box(&mut ui, &lay, y, world, &game.tracker, mouse) + 4.0 * lay.s;
+            track::draw_way(&mut ui, &lay, world, camera, &game.tracker, now);
+        } else {
+            self.track.hide_box();
+        }
         // a new account's First Steps, only their header beside the quest's boss
         match self.quests.first_steps().filter(|_| !game.haunting()) {
             Some(steps) => {
@@ -1716,6 +1757,8 @@ impl App {
             let social = social(game, now);
             self.hud.nexus_key = if self.touch.on { String::new() } else { options::key_label(self.settings.key(options::Bind::Nexus)) };
             self.hud.quests_key = options::key_label(self.settings.key(options::Bind::Quests));
+            self.hud.track_key = if self.touch.on { String::new() } else { options::key_label(self.settings.key(options::Bind::Track)) };
+            self.hud.land = game.tracker.land_here();
             self.hud.quests_ready = self.quests.ready();
             self.hud.pass = self.pass.hud();
             self.hud.pass_key = options::key_label(self.settings.key(options::Bind::Pass));
@@ -1731,6 +1774,7 @@ impl App {
             prof::mark("pre-panel");
             hud::draw_panel(&mut ui, &lay, world, &mut self.map_colors, p, &self.hud, &social, mouse, game.ability_cooldown_remaining(now));
             if let Some(mini) = p.minimap() {
+                track::draw_minimap(&mut ui, lay.mini_s(), &mini, world, &game.tracker, mouse);
                 events::draw_minimap_marks(&mut ui, lay.mini_s(), &mini, game.realm_events.as_ref(), mouse);
                 events::draw_nexus_places(&mut ui, lay.mini_s(), &mini, &game.nexus_places, mouse);
                 hud::draw_minimap_top(&mut ui, &lay, world, p, game.camera_angle, &mini, game.quest);
@@ -1764,6 +1808,9 @@ impl App {
         // the round being fought, under the wave box while the votes are shut
         if let (Some(fight), false, Some(_)) = (&game.arena_fight, voting, game.arena) {
             hud::draw_arena_round(&mut ui, &lay, fight);
+        }
+        if open_window!(self).is_none() {
+            track::draw_land(&mut ui, &lay, &game.tracker, now);
         }
         if let Some(banner) = &game.arena_banner {
             hud::draw_arena_banner(&mut ui, &lay, banner, now);
@@ -1889,6 +1936,7 @@ impl App {
         self.collection.draw(&mut ui, &lay, world.player(), mouse, now);
         self.pet_pen.draw(&mut ui, &lay, world.player(), mouse);
         self.key_pets.draw(&mut ui, &lay, world.player(), mouse, now);
+        self.track.draw(&mut ui, &lay, &game.tracker, mouse, now);
         self.glass.draw_big(&mut ui, &lay, show, &game.chat, world.player().and_then(|p| p.name()).unwrap_or(""), world.player(), mouse, now);
         if game.dying.is_none() {
             let below = self.quests.toasts_end(&lay);

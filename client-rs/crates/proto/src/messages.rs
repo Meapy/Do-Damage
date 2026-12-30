@@ -410,6 +410,18 @@ messages! {
         // (empty for a plain ask), what each half holds and what one more costs, and every copy kept,
         // an item's together, in the order KeyPetsAct 2 counts them by.
         190 => KeyPets { ok: bool, message: String, keys: StorageHalf, pets: StorageHalf, items: List16<KeptItem> },
+        // Everything there is to track in the realm (after Track 0): its lands, the dungeons its
+        // monsters open, and the monsters, with how each stands here now.
+        192 => TrackList { in_realm: bool, lands: List8<TrackLand>, dungeons: List8<TrackDungeon>, sources: List16<TrackSource> },
+        // Where what we track is, when that changes (kind and id as Track's): 0 nothing's tracked, 1 a
+        // monster stands at x, y, 2 it's somewhere in `land` and nobody has found it, 3 its event comes
+        // to `land` after `wait` others, 4 none is here now, 5 we aren't in a realm, 6 the way to a
+        // land, 7 the dungeon's portal is open at x, y. `source`: the monster to go to (0 none), with
+        // the chance it opens the dungeon (tenths of a percent). x, y -1: nowhere in particular; land
+        // 255: none; `waystone`: one worth teleporting to first (0 none).
+        193 => TrackState { status: u8, kind: u8, id: u16, source: u16, object_id: i32, x: f32, y: f32, land: u8, chance: u16, wait: u8, waystone: i32 },
+        // The land we've walked into, by its place in TrackList.
+        194 => LandHere { land: u8 },
         // The answer to DeathFameAsk: what our death would pay now (the fame, the total, and every
         // bonus with what it would add, met or not).
         185 => DeathFame { base_fame: i32, total: i32, lines: List8<FameBonusLine> },
@@ -613,6 +625,11 @@ messages! {
         // more of each key or pet (`at`), for fame and for gold, at the price seen. Answered by
         // KeyPets. An older server doesn't know it (`keypets.rs` stops waiting).
         189 => KeyPetsAct { action: u8, item: u16, at: u16, price: i32 },
+        // Tracking in the realm (`track.rs`): 0 asks for TrackList and says we know what comes of it, 1
+        // tracks something from now on (kind 1 a dungeon by its portal, 2 a monster by its type, 3 a
+        // land by its place in the list), 2 no more. Sent anew in each world. An older server doesn't
+        // know it (one unknown message per world, and no answer).
+        191 => Track { action: u8, kind: u8, id: u16 },
         // Ask what our death would pay now (the Records' Death fame), answered by DeathFame. An
         // older server ignores it.
         185 => DeathFameAsk {},

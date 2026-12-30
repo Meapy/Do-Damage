@@ -194,6 +194,8 @@ pub struct Game {
     /// The realm's events, side quests and waystones with its count to close (`RealmEvents`), for
     /// the events list at the top left and the minimap; none outside a realm.
     pub realm_events: Option<bsk_proto::RealmEvents>,
+    /// What we track in the realm, and all there is to (`track.rs`).
+    pub tracker: crate::track::Tracker,
     /// The Nexus's places, for the minimap (`NexusPlaces`; none elsewhere).
     pub nexus_places: Vec<bsk_proto::NexusPlace>,
     /// The latest `NameResult` and `GuildResult`, for the window that asked.
@@ -557,6 +559,7 @@ impl Game {
             seen_maps: Vec::new(),
             map_key: (0, String::new(), 0, 0),
             realm_events: None,
+            tracker: Default::default(),
             nexus_places: Vec::new(),
             name_result: None,
             guild_result: None,
@@ -879,6 +882,12 @@ impl Game {
                 // a realm's events, for the events list (a world that isn't a realm sends none)
                 self.realm_events = None;
                 self.socket.send(&bsk_proto::RealmEventsSubscribe {}.into());
+                // what there is to track, and what we still want tracked (each world starts with nothing)
+                self.tracker.new_world();
+                self.socket.send(&bsk_proto::Track { action: 0, kind: 0, id: 0 }.into());
+                if let Some((kind, id)) = self.tracker.want {
+                    self.socket.send(&bsk_proto::Track { action: 1, kind, id }.into());
+                }
                 // the Nexus's places, for the minimap
                 self.nexus_places.clear();
                 if self.map_name() == "Nexus" {
@@ -1230,6 +1239,12 @@ impl Game {
             }
             ServerMessage::ImprintVault(v) => self.forge_events.push(crate::forge::Event::ImprintVault(v.items.0.clone())),
             ServerMessage::RealmEvents(r) => self.realm_events = Some(r.clone()),
+            ServerMessage::TrackList(l) => self.tracker.list = Some(l.clone()),
+            ServerMessage::TrackState(t) => {
+                log::debug!("track: {t:?}");
+                self.tracker.state(t.clone());
+            }
+            ServerMessage::LandHere(l) => self.tracker.walked_into(l.land, now),
             ServerMessage::NexusPlaces(n) => {
                 log::debug!("nexus places: {:?}", n.places.iter().map(|p| (p.name.as_str(), p.x as i32, p.y as i32, p.icon)).collect::<Vec<_>>());
                 self.nexus_places = n.places.0.clone();
@@ -2219,6 +2234,25 @@ impl Game {
         if self.realm_events.is_some() {
             self.send(bsk_proto::QuestPick { object_id }.into());
         }
+    }
+
+    /// Ask for what there is to track, track something, or stop (`Track`).
+    pub fn track(&mut self, act: crate::track::Act, now: i32) {
+        use crate::track::Act;
+        let (action, (kind, id)) = match act {
+            Act::Ask => (0, (0, 0)),
+            Act::Track(what) => {
+                self.tracker.want = Some(what);
+                (1, what)
+            }
+            Act::Stop => {
+                self.tracker.want = None;
+                self.tracker.state = None;
+                (2, (0, 0))
+            }
+            Act::Teleport(id) => return self.teleport(id, now),
+        };
+        self.send(bsk_proto::Track { action, kind, id }.into());
     }
 
     pub fn party_invite(&mut self, name: &str) {

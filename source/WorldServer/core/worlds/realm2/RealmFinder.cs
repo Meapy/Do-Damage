@@ -117,7 +117,9 @@ namespace WorldServer.core.worlds.realm2
                 Put(camp.Boss, Camp, true, camp.On);
             foreach (var (id, terrains) in RealmManager.RareMonsters)
                 Put(id, Rare, true, terrains.Select(LandOf).Distinct().ToArray());
-            Put(RealmManager.SentryId, Rare, true, "lost");
+            // it wakes with the Lord of the Lost Lands (RealmManager.WakeSentry)
+            if (Put(RealmManager.SentryId, Rare, true, "lost") is Source sentry)
+                sentry.EventId = Realm2Themes.Events.First(t => t.Key == "lost").Event;
             // it comes where an event fell
             Put(logic.behaviors.Glitch.Id, Rare, true, Lands.Skip(1).Select(l => l.Key).ToArray());
 

@@ -340,6 +340,12 @@ impl Layout {
         [[mb[0] + mb[2] - 2.0 * side - gap, y, side, side], [mb[0] + mb[2] - side, y, side, side]]
     }
 
+    /// The Track window's button, left of them.
+    pub fn track_under(&self) -> [f32; 4] {
+        let [out, into] = self.zoom_under();
+        [2.0 * out[0] - into[0], out[1], out[2], out[3]]
+    }
+
     /// The experience, HP and MP bars' box, under the minimap (the compact bar's top).
     pub fn bars_box(&self) -> [f32; 4] {
         if self.compact {

@@ -684,6 +684,33 @@ fn realm_event_messages_match_realm_events() {
 }
 
 #[test]
+fn track_messages_match_track_messages() {
+    // TrackHandler: act, kind, id
+    assert_eq!(ClientMessage::from(Track { action: 1, kind: 2, id: 0xb030 }).to_frame(), B::default().u8(1).u8(2).i16(0xb030u16 as i16).frame(191));
+    // TrackList.Write: in a realm, the lands, the dungeons, the monsters with their lands and drops
+    let body = B::default()
+        .u8(1)
+        .u8(1).utf("the Tidepools").i16(0x0d61).f32(300.0).f32(200.0).u8(1).u8(4)
+        .u8(1).i16(0x0717).utf("Beachzone")
+        .i16(1).i16(0x0d61).u8(2).u8(3).i16(4).i16(120).u8(1).u8(0).u8(1).i16(0x0717).i16(300)
+        .0;
+    let ServerMessage::TrackList(l) = ServerMessage::decode(192, &body).unwrap() else { panic!() };
+    assert!(l.in_realm);
+    assert_eq!((l.lands[0].name.as_str(), l.lands[0].event_type, l.lands[0].x, l.lands[0].event, l.lands[0].wait), ("the Tidepools", 0x0d61, 300.0, 1, 4));
+    assert_eq!((l.dungeons[0].portal, l.dungeons[0].name.as_str()), (0x0717, "Beachzone"));
+    let m = &l.sources[0];
+    assert_eq!((m.object_type, m.kind, m.state, m.count, m.distance), (0x0d61, 2, 3, 4, 120));
+    assert_eq!((m.lands[0], m.portals[0].portal, m.portals[0].chance), (0, 0x0717, 300));
+    // TrackState.Write
+    let body = B::default().u8(1).u8(1).i16(0x0717).i16(0x0d61).i32(77).f32(12.5).f32(-1.0).u8(255).i16(300).u8(2).i32(9).0;
+    let ServerMessage::TrackState(t) = ServerMessage::decode(193, &body).unwrap() else { panic!() };
+    assert_eq!((t.status, t.kind, t.id, t.source, t.object_id, t.x, t.y), (1, 1, 0x0717, 0x0d61, 77, 12.5, -1.0));
+    assert_eq!((t.land, t.chance, t.wait, t.waystone), (255, 300, 2, 9));
+    let ServerMessage::LandHere(h) = ServerMessage::decode(194, &[3]).unwrap() else { panic!() };
+    assert_eq!(h.land, 3);
+}
+
+#[test]
 fn community_messages_match_community_goals() {
     // CommunityRequestHandler reads nothing; CommunityClaimHandler the key, then the tier.
     assert_eq!(ClientMessage::from(CommunityRequest {}).to_frame(), B::default().frame(128));

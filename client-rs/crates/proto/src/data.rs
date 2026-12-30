@@ -130,6 +130,53 @@ wire_struct! {
 }
 
 wire_struct! {
+    /// A land of the realm (`TrackList`): its name ("the Tidepools"), the monster of its event (0:
+    /// none), its heart (-1 outside a realm), how its event stands (0 it has none, 1 to come, 2 here,
+    /// 3 over) and how many others come before it.
+    pub struct TrackLand {
+        pub name: String,
+        pub event_type: u16,
+        pub x: f32,
+        pub y: f32,
+        pub event: u8,
+        pub wait: u8,
+    }
+}
+
+wire_struct! {
+    /// A dungeon the realm's monsters open (`TrackList`): its portal, by which it's tracked.
+    pub struct TrackDungeon {
+        pub portal: u16,
+        pub name: String,
+    }
+}
+
+wire_struct! {
+    /// A dungeon a monster opens, and the chance in tenths of a percent.
+    pub struct TrackDrop {
+        pub portal: u16,
+        pub chance: u16,
+    }
+}
+
+wire_struct! {
+    /// A monster to track (`TrackList`): what it is (0 a common one, 1 a land's quest, 2 an event, 3
+    /// a camp's boss, 4 a rare one), how it stands in this realm (`TrackState`'s 1 to 4; 0 outside
+    /// one) with how many there are (to come: how many events come before its own) and how far the
+    /// nearest is, the lands it lives in (their places in the list) and the dungeons it opens, the
+    /// best chance first.
+    pub struct TrackSource {
+        pub object_type: u16,
+        pub kind: u8,
+        pub state: u8,
+        pub count: u16,
+        pub distance: u16,
+        pub lands: List8<u8>,
+        pub portals: List8<TrackDrop>,
+    }
+}
+
+wire_struct! {
     /// One round of an Arena fight (`ArenaRound`): its wave, its title (the encounter's name,
     /// as the server has it), its shape (0 standard, 1 horde, 2 clash, 3 boss rush, 4 showdown,
     /// 5 throwback) and twist (0 none, 1 elite, 2 swarm, 3 ironclad, 4 frenzy, 5 bounty, 6
