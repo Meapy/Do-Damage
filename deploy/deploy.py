@@ -632,7 +632,7 @@ def build_website(cfg, args):
     discord_env(cfg, SITE_STAGE, releases="https://%s/api/client/windows/latest.json" % game)
     for name in ("bot.py", "dodmg.py", "requirements.txt"):
         copy_lf(os.path.join(ROOT, "tools", "discord", name), os.path.join(SITE_STAGE, "tools", "discord", name))
-    for name in ("install-site.sh",):
+    for name in ("install-site.sh", "keys-only-ssh.sh"):
         copy_lf(os.path.join(HERE, "remote", name), os.path.join(SITE_STAGE, "deploy", name))
     units = ["bsk-discord.service"]
 

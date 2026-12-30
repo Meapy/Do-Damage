@@ -91,6 +91,8 @@ if [ ${#need[@]} -gt 0 ]; then
     apt-get -o DPkg::Lock::Timeout=600 install -y -q "${need[@]}"
 fi
 
+[ $TESTING_ONLY = 1 ] || bash $IN/deploy/keys-only-ssh.sh
+
 id bsk >/dev/null 2>&1 || { say "adding the bsk user"; useradd --system --home-dir $ROOT --shell /usr/sbin/nologin bsk; }
 mkdir -p $ROOT/build/live
 

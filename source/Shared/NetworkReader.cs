@@ -18,6 +18,11 @@ namespace Shared
         public override long ReadInt64() => IPAddress.NetworkToHostOrder(base.ReadInt64());
         public override ulong ReadUInt64() => (ulong)IPAddress.NetworkToHostOrder((long)base.ReadUInt64());
 
+        // never more than the message still holds, whatever length it claims: the claimed length would
+        // be set aside before any of it is read
+        public override byte[] ReadBytes(int count) =>
+            base.ReadBytes(BaseStream.CanSeek ? (int)Math.Min(count, Math.Max(0, BaseStream.Length - BaseStream.Position)) : count);
+
         public override float ReadSingle()
         {
             var arr = base.ReadBytes(sizeof(float));

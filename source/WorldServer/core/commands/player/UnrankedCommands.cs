@@ -1059,25 +1059,6 @@ namespace WorldServer.core.commands.player
         }
     }
 
-    internal class imNotGuest : Command
-    {
-        public override string CommandName => "imnotguest";
-        public override bool ListAsCommand => false;
-
-        protected override bool Process(Player player, TickTime time, string args)
-        {
-            if (!player.NameChosen)
-            {
-                player.SendError("Need to choose a name before!");
-                return false;
-            }
-
-            player.Client.Account.Guest = false;
-            player.SendInfo("You're no longer a guest!");
-            return true;
-        }
-    }
-
     internal class JoinGuildCommand : Command
     {
         public override string CommandName => "join";

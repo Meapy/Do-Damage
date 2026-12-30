@@ -172,13 +172,9 @@ namespace WorldServer.core.net.handlers
                 var hall = (GuildHallWorld)player.World;
                 var takes = vaultFrom != null && vaultTo == null && conFrom.Inventory[slotFrom] != null
                     || vaultTo != null && vaultFrom == null && conTo.Inventory[slotTo] != null;
-                string why = null;
-                if (!hall.MayPut(player))
-                    why = "Only the guild's members can use its vault.";
-                else if (takes && !hall.MayTake(player))
-                    why = "Initiates can put items into the guild vault, not take them out. Ask an officer to promote you.";
-                else if ((vaultFrom != null && !hall.Fresh(vaultFrom)) | (vaultTo != null && !hall.Fresh(vaultTo)))
-                    why = "The vault had just changed. Try again.";
+                var why = hall.Refusal(player, takes);
+                if (why == null && (vaultFrom != null && !hall.Fresh(vaultFrom)) | (vaultTo != null && !hall.Fresh(vaultTo)))
+                    why = GuildHallWorld.VaultChanged;
                 if (why != null)
                 {
                     player.SendError(why);

@@ -46,7 +46,8 @@
 //! `--vault <moves>` moves items to and from the first Vault Chest it has seen, the top one then
 //! the left (the guild vault's first in a guild hall), split by `;`: `put <inventory slot> <chest slot>` or
 //! `take <chest slot> <inventory slot>`. It walks up to the chest, swaps the two slots, logs the
-//! server's InvResult (0 done, 1 refused) and goes on to the next a second later. `upgrade` buys
+//! server's InvResult (0 done, 1 refused) and goes on to the next a second later. `usechest <chest slot>`
+//! uses the item where it lies in the chest. `upgrade` buys
 //! the Guild Hall Upgrade in the hall instead (and logs the BuyResult), `buychest` buys the
 //! nearest closed chest in the vault with fame (`buychest gold` with gold; the BuyResult and
 //! each closed chest's prices are logged), `goto <x> <y>` walks to a tile (to bring something out
@@ -106,6 +107,8 @@ enum VaultMove {
     Swap(u8, u8),
     /// use the item in one of our own slots
     Use(u8),
+    /// use the item in one of the chest's slots where it lies
+    UseChest(u8),
     /// move an empty chest (its number, from 0) to the Hard Mode section (1) or back (0)
     MoveChest(u8, u8),
     Upgrade,
@@ -181,6 +184,7 @@ fn parse_args() -> Result<Args, String> {
                         "hardtake" => VaultMove::HardTake(n(1)?, n(2)?),
                         "swap" => VaultMove::Swap(n(1)?, n(2)?),
                         "use" => VaultMove::Use(n(1)?),
+                        "usechest" => VaultMove::UseChest(n(1)?),
                         "movechest" => VaultMove::MoveChest(n(1)?, n(2)?),
                         "upgrade" => VaultMove::Upgrade,
                         "buychest" => VaultMove::BuyChest(if p.get(1) == Some(&"gold") { 0 } else { 1 }),
@@ -444,6 +448,11 @@ fn run(args: Args) -> Result<(), String> {
                         VaultMove::Use(slot_id) => {
                             log::info!("vault: using slot {slot_id}");
                             let slot_object = bsk_proto::SlotObject { object_id: me, slot_id, object_type: 0 };
+                            socket.send(&bsk_proto::UseItem { time: now(), slot_object, item_use_pos: p, use_type: 1 }.into());
+                        }
+                        VaultMove::UseChest(slot_id) => {
+                            log::info!("vault: using slot {slot_id} of chest {target}");
+                            let slot_object = bsk_proto::SlotObject { object_id: target, slot_id, object_type: 0 };
                             socket.send(&bsk_proto::UseItem { time: now(), slot_object, item_use_pos: p, use_type: 1 }.into());
                         }
                         VaultMove::Put(a, b) | VaultMove::Take(a, b) | VaultMove::HardPut(a, b) | VaultMove::HardTake(a, b) => {

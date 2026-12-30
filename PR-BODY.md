@@ -114,6 +114,12 @@ Release 2.7.11: players can track any dungeon, monster or land of the realm, who
 - Redis: nothing new. Answers given before this release are listed too.
 - Redeploys: account server and website.
 
+### Rules for chests, messages and ssh
+- An item used where it lies in a bag or chest goes by the same rules as taking it out (`IMessageHandler.TakeRefusal`), and one used up from the guild vault is in its log. `NetworkReader` reads no further than a message goes. `/imnotguest` is gone.
+- `deploy/remote/keys-only-ssh.sh` turns ssh passwords off on a new VPS's first deploy. Both machines have it already, so it does nothing there.
+- Tried in a guild hall and a vault on an isolated stack with the bot's new `usechest`, and the script in a sealed-off Linux namespace. Tests: `TakingRulesTests`.
+- Redeploys: the world server.
+
 ### More told to the servers' private part
 - Partial methods in `Player.Watch.cs` for ticks sent and answered, shots confirmed, ground damage, held keys, a boss's death (`Enemy.cs`) and a white bag (`ShinyDrops.cs`), and one that asks whether experience and the death records are counted (`Player.Earns`). Empty without the private part, and the one before still builds with them.
 - The staff dashboard's Watch page has a line and a button that show what the private part sends, hidden without it (`website/admin.html`, `admin.js`).
@@ -171,6 +177,6 @@ Release 2.7.11: players can track any dungeon, monster or land of the realm, who
 - **Log Slog and Sword Shield:** all 1,163 server tests pass, with the loot table written again. The wiki, built from it, gives 10% on the Elder Spider Den's page and 1 in 5 for a player alone in the loot calculator. Not tried in the game.
 
 - **Who gave each answer:** a new test for the list's order and that admins aren't in it; all 1,163 server tests passed when it was written, on 2.7.10 just before its merge. Clicked through in a browser against an isolated test server with made-up answers: the list, a player's page and back, an answer that doesn't exist, and a phone's width.
-- **The private part's hooks:** all 1,252 server tests pass with the new private part, and both servers build with it, with the one before and with none. Tried with bots on an isolated stack, and the Watch page's button in a browser against it. Not tried with the real client.
+- **The private part's hooks:** all 1,259 server tests pass with the new private part, and both servers build with it, with the one before and with none. Tried with bots on an isolated stack, and the Watch page's button in a browser against it. Not tried with the real client.
 - **The release:** all 408 client tests and all 1,163 server tests pass (without the new private part), and the browser client, both servers and the website build. No approved sprites are waiting, and no dated event starts or changes with it.
 - **The loading screen:** the page built with 2.7.10's wasm and loaded twice in a fresh headless browser: 934 files and 44.4 MB (served uncompressed) the first time, 4 files and 15 KB the second, where it named no download. Not tried in Firefox or Safari, or in another language.

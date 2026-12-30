@@ -64,7 +64,7 @@ the gaps between ticks every 10 s, and exits non-zero if disconnected.
 | `--death-fame`, `--linger` | Log the Records' Death fame every 3 s; stay as a ghost on dying |
 
 - **`--vault` moves**, split by `;`: `put <inv> <chest>`, `take <chest> <inv>`, `hardput`, `hardtake`,
-  `movechest <n> <1 Hard Mode, 0 garden>`, `swap <inv> <inv>`, `use <inv>`, `upgrade`, `buychest [gold]`,
+  `movechest <n> <1 Hard Mode, 0 garden>`, `swap <inv> <inv>`, `use <inv>`, `usechest <chest>` (used where it lies), `upgrade`, `buychest [gold]`,
   `goto x y`, `wait <s>`. `swap` (254 and 255 are the potion stacks) and `use` work in any world. Item moves
   log `InvResult` (0 done, 1 refused), `use` only when refused, `upgrade` and `buychest` a `BuyResult`. The
   chests are out of sight of the vault's spawn: start with `wait 5;goto 47 62;goto 47 50;goto 47 40`, or for
