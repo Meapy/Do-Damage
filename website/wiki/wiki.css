@@ -235,6 +235,20 @@
 .who { display: inline-flex; align-items: center; gap: 8px; padding: 3px 10px 3px 4px; background: var(--surface); border-radius: 4px; color: var(--text); font-size: .88rem; }
 .who small { color: var(--text-muted); }
 .rows dd > .who { margin-right: 6px; }
+.dw-prose a.who, .dw-prose .who a { color: inherit; text-decoration: none; }
+.dw-prose a.who:hover, .dw-prose .who a:hover { color: var(--ember); }
+.who-land::before { content: "in "; }
+.dw-prose .who-land a { text-decoration: underline; text-underline-offset: 2px; }
+.more { margin-top: 6px; }
+.more summary { cursor: pointer; color: var(--text-muted); font-size: .88rem; }
+.more .whos { margin-top: 6px; }
+.track { padding: 1px 8px; background: none; border: 1px solid var(--line-hi); border-radius: 3px; color: var(--text-dim); font: 500 .74rem var(--body); cursor: pointer; }
+.track:hover, .track:focus-visible { border-color: var(--ember); color: var(--text); }
+.foe h3 .track { margin-left: 8px; vertical-align: 1px; }
+.rows .track { padding: 5px 12px; font-size: .84rem; }
+.track code { padding: 0; background: none; border: 0; }
+.land { scroll-margin-top: 90px; }
+.land > .rows { margin-bottom: 14px; }
 
 .fx { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 0 !important; }
 .chip-fx { padding: 2px 8px; border: 1px solid color-mix(in srgb, var(--blood) 45%, transparent); border-radius: 3px; color: #ff8c9c; font-size: .74rem; }

@@ -49,6 +49,7 @@ COMMAND_HELP = {
     "realm2": "Into Realm 2, the one its Nexus portal leads to, from anywhere. See <a href=\"realm-2.html\">Realm 2</a>.",
     "godlands": "To the Godlands, the realm's richest and most dangerous part. Works from anywhere: outside a realm it takes you to Realm 2 first.",
     "vault": "To your vault.",
+    "track": "Shows you the way to a dungeon, monster or land in the realm: <code>/track beachzone</code>, <code>/track medusa</code>, <code>/track tidepools</code>, and <code>/track stop</code>. The Track button by the map lists them all. See <a href=\"lands.html#finding-what-you-want\">Lands</a>.",
     "hardmode": "The Hard Mode week: this week's ten most active Hard Mode characters and what each place pays, last week's winners, your place and your vault space. <code>/hardmode dye &lt;metal&gt; [clothing|accessory|both]</code> dyes the character you're on in a metal your Hard Mode marks have reached (<code>/hardmode dye</code> lists them). See <a href=\"hard-mode.html\">Hard Mode</a>.",
     "guildhall": "To your guild's hall, from anywhere (or <code>/ghall</code>). See <a href=\"guilds.html\">Guilds</a>.",
     "guildinfo": "Your guild at a glance: its hall, guild fame, places on the guild boards, vault and the next hall (or <code>/ginfo</code>).",

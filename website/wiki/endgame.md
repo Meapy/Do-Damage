@@ -36,7 +36,7 @@ fight of its own:
 
 Every so often an event appears and is announced to the realm: a boss, or a group of them, worth
 more than anything around it. [Enemies](enemies.html#realm-events) lists every event with the land
-it brings. Each one:
+it comes to. Each one:
 
 - **scales with the players** around it: 60% of its health for one or two, 20% more for each extra
   player, up to three times;
@@ -73,9 +73,12 @@ later everyone still inside is sent to **Oryx's Castle**, the start of the chain
 The Nexus always has a **Realm 2** open behind its realm portal (`/realm2` from anywhere), and the
 Realm Portal a dungeon's boss leaves takes you to Realm 2 too: the one you came from, or that. It's
 one long island, built new every time it opens: the shore at one end, the midlands, then the
-Godlands to the far coast. Its events come quicker than the realm's, and each brings a land of
-its own that stays once its event is beaten. Thirteen events close it. A **Realm 2 Key** opens one
-of your own.
+Godlands to the far coast. Its events come quicker than the realm's. All eighteen events' [lands](lands.html)
+lie round it from the start, with their monsters, quests and dungeons; each event comes to the middle of its
+own. Thirteen events close it. A **Realm 2 Key** opens one of your own.
+
+**Looking for something?** Press the **Track** button by the map (or **T**), pick a dungeon, a monster or a
+land, and an arrow leads you there. [Lands](lands.html#finding-what-you-want) says how.
 
 **Camps** stand between the lands from the start, each held by a small boss: a pirates' tavern, a
 werewolf pack, a dragon asleep on its gold and more ([all eight](enemies.html#realm-2-s-camps)). They

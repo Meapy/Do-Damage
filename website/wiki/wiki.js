@@ -187,6 +187,21 @@
     });
   });
 
+  // --- Copy: <button data-copy="text"> puts it on the clipboard, and says so ----------------------
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest ? e.target.closest("[data-copy]") : null;
+    if (!b || b.disabled) return;
+    var text = b.getAttribute("data-copy"), was = b.innerHTML;
+    function say(word) {
+      b.textContent = word;
+      b.disabled = true;
+      setTimeout(function () { b.innerHTML = was; b.disabled = false; }, 1400);
+    }
+    // (no clipboard to write to: the command itself, to copy by hand)
+    if (!navigator.clipboard) { window.prompt("Paste this in the game's chat", text); return; }
+    navigator.clipboard.writeText(text).then(function () { say("Copied"); }, function () { window.prompt("Paste this in the game's chat", text); });
+  });
+
   // a link to an item opens it
   function openTarget() {
     var id = decodeURIComponent(location.hash.slice(1));

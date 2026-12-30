@@ -98,12 +98,15 @@ class Calculator:
             out[b["empowered"]] = (out[b["boss"]][0] + ", raised with a Necromantic Relic", "endgame.html#raising-an-elder-boss")
         put(["Christmas Oryx"], "Oryx's Chamber, in December", None)
         realm, sets = wd.realm(), os.listdir(os.path.join(CORE, "setpieces"))
+        import wiki_lands
         import wiki_site
         for title, _, keys in wiki_site.REALM_BANDS:
             put([m for k in keys for m in realm["zones"].get(k, [])], title, "enemies.html#" + bw.slugify(title))
         put(realm["gods"], "The Godlands", "enemies.html#the-godlands")
         put(list(self.tables["realm"]) + realm["events"], "A realm event", "enemies.html")
         lands = enemies("worlds/realm2/Realm2Themes.cs") + enemies("worlds/realm2/Realm2Camps.cs")
+        for land in w.lands.lands[len(wiki_lands.BASE):]:
+            put([land["event"]] + land["quests"] + land["mobs"] + land["rare"], land["title"], land["href"])
         put(lands, "Realm 2", "endgame.html#realm-2")
         floors = wd._read(os.path.join(wd.SRC, "Shared", "crucible", "CrucibleRules.cs"))
         tower = re.findall(r'new CrucibleFloor\(\d+, "[^"]+", "[^"]+", "([^"]+)"', floors)
