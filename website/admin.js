@@ -1472,26 +1472,32 @@
     var accountId = button.dataset.accountId;
     var charId = button.dataset.reviveChar;
     var owed = Number(button.dataset.fameOwed);
+    var itemsOwed = JSON.parse(button.dataset.itemsOwed);
+    var takes = [];
+    if (owed > 0) takes.push("The " + fmt(owed) + " fame its last death paid comes off the account.");
+    if (itemsOwed.length) takes.push("The items that death gave back are taken: " + itemsOwed.join(", ") +
+      ". One that's no longer in the Gift Chest or the Marketplace box comes off the character.");
     if (!window.confirm(button.getAttribute("aria-label") + "? Its saved progress and equipment will be kept." +
-      (owed > 0 ? " It has been revived before, so the " + fmt(owed) + " fame its last death paid comes off the account." : ""))) return;
+      (takes.length ? "\n\nIt has been revived before. " + takes.join(" ") : ""))) return;
 
     el("player-revive-error").hidden = true;
     el("player-revive-success").hidden = true;
     button.disabled = true;
     var revived = false;
-    var taken = 0;
+    var taken = [];
     request("revive", {
       method: "POST",
       headers: { "Content-Type": "application/x-www-form-urlencoded" },
       body: new URLSearchParams({ accountId: accountId, charId: charId })
     }).then(function (result) {
       revived = true;
-      taken = result.fameTaken || 0;
+      if (result.fameTaken > 0) taken.push(fmt(result.fameTaken) + " fame");
+      taken = taken.concat(result.itemsTaken || []);
       return request("player?id=" + encodeURIComponent(accountId));
     }).then(function (data) {
       if (route.view !== "player" || String(route.id) !== accountId) return;
       renderPlayer(data);
-      el("player-revive-success").textContent = "Character revived." + (taken > 0 ? " " + fmt(taken) + " fame taken off the account." : "");
+      el("player-revive-success").textContent = "Character revived." + (taken.length ? " Taken back: " + taken.join(", ") + "." : "");
       el("player-revive-success").hidden = false;
     }).catch(function (error) {
       if (/session ended|sign-in required/i.test(error.message)) return failSession(error.message);
@@ -1640,6 +1646,7 @@
       revive.dataset.accountId = String(account.id);
       revive.dataset.reviveChar = String(character.charId);
       revive.dataset.fameOwed = String(character.fameOwed || 0);
+      revive.dataset.itemsOwed = JSON.stringify(character.itemsOwed || []);
       revive.setAttribute("aria-label", "Revive " + character.class + " for " + account.name);
       action.appendChild(revive);
       tr.appendChild(action);

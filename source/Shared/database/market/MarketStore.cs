@@ -639,12 +639,16 @@ return all
             _db.ListRange(BoxKey(accountId)).Select(v => (string)v).Select(s => (Parse<MarketBoxItem>(s), s)).Where(e => e.Item1 != null).ToList();
 
         // Puts an item in the account's box, with its data (what a death gives back: the gift chest keeps
-        // only an item's type).
-        public void PutInBox(int accountId, ushort itemType, ItemData data, string why, int now) =>
+        // only an item's type). Returns the entry's id.
+        public int PutInBox(int accountId, ushort itemType, ItemData data, string why, int now)
+        {
+            var id = NextId();
             _db.ListRightPush(BoxKey(accountId), JsonConvert.SerializeObject(new MarketBoxItem
             {
-                BoxId = NextId(), ItemType = itemType, ItemData = data?.GetData(), Why = why, Time = now
+                BoxId = id, ItemType = itemType, ItemData = data?.GetData(), Why = why, Time = now
             }));
+            return id;
+        }
 
         public long BoxCount(int accountId) => _db.ListLength(BoxKey(accountId));
 

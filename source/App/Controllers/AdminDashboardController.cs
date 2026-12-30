@@ -659,7 +659,8 @@ namespace App.Controllers
         public IActionResult Revive([FromForm] int accountId, [FromForm] int charId)
         {
             NoStore();
-            if (CurrentAdmin() == null)
+            var admin = CurrentAdmin();
+            if (admin == null)
                 return Unauthorized(new { error = "Admin sign-in required." });
             if (accountId <= 0 || charId <= 0)
                 return BadRequest(new { error = "Choose a valid character." });
@@ -668,7 +669,7 @@ namespace App.Controllers
             if (account == null)
                 return NotFound(new { error = "That account no longer exists." });
 
-            int fameTaken;
+            RevivalTaken taken;
             using (var accountLock = _core.Database.LockAccount(account))
             {
                 if (!accountLock.HasLock)
@@ -677,11 +678,13 @@ namespace App.Controllers
                 var character = _core.Database.LoadCharacter(account, charId);
                 if (character == null || !character.Dead)
                     return Conflict(new { error = "That character is no longer dead. Refresh the player record." });
-                if (!_core.Database.ReviveCharacter(account, character, out fameTaken))
+                if (!_core.Database.ReviveCharacter(account, character, out taken))
                     return Conflict(new { error = "The character could not be revived. Refresh the player record and try again." });
             }
 
-            return Ok(new { ok = true, fameTaken });
+            var itemsTaken = taken.Items.Select(type => GoldItemName("item", type)).ToArray();
+            _core.Logger.Info($"Revival: <{admin.Name}> revived <{account.Name}>'s character {charId} on the dashboard; taken back: {taken.Fame} fame, {(itemsTaken.Length > 0 ? string.Join(", ", itemsTaken) : "no items")}");
+            return Ok(new { ok = true, fameTaken = taken.Fame, itemsTaken });
         }
 
         private string ClassName(ushort type) => _core.Resources.GameData.ObjectDescs.TryGetValue(type, out var desc)
@@ -719,7 +722,8 @@ namespace App.Controllers
                 character.Level,
                 fame = character.Fame,
                 // what reviving it takes off the account (nothing the first time)
-                fameOwed = CharacterRevival.FameOwed(character)
+                fameOwed = CharacterRevival.FameOwed(character),
+                itemsOwed = CharacterRevival.ItemsOwed(character).Select(type => GoldItemName("item", type)).ToArray()
             };
         }
 

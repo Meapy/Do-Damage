@@ -1,18 +1,27 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using Shared.database.account;
+using Shared.database.character.inventory;
 using Shared.database.leaderboard;
+using Shared.database.market;
 using Shared.resources;
 using StackExchange.Redis;
 
 namespace Shared.database.character
 {
+    /// <summary>What a revival took back: fame off the account, and the types of the items the death gave back.</summary>
+    public sealed record RevivalTaken(int Fame, ushort[] Items)
+    {
+        public static readonly RevivalTaken Nothing = new(0, Array.Empty<ushort>());
+    }
+
     /// <summary>
     /// Brings a dead character back to its account's living ones. Its death goes from the graveyard
     /// (<c>dead.&lt;account&gt;</c>) and the Legends: every board and Recent Deaths, which the
     /// Scrying Glass's Replays tab lists too. The death's own record (<see cref="DbDeath"/>) and
     /// its replay stay in Redis, listed nowhere. The first revival leaves the account the fame the
-    /// death paid; every later one takes it back.
+    /// death paid and the items it gave back; every later one takes both back (not the death spin's prize).
     /// </summary>
     public static class CharacterRevival
     {
@@ -22,13 +31,17 @@ namespace Shared.database.character
         /// <summary>The fame reviving this dead character takes back: its last death's, but for its first revival.</summary>
         public static int FameOwed(DbChar character) => character.Revivals > 0 ? Math.Max(0, character.FinalFame) : 0;
 
+        /// <summary>The items reviving this dead character takes back, by type: those its last death gave back, but for its first revival.</summary>
+        public static ushort[] ItemsOwed(DbChar character) =>
+            character.Revivals > 0 ? new DbDeath(character.Account, character.CharId).KeptTypes : Array.Empty<ushort>();
+
         public static bool TryRevive(IDatabase db, DbAccount account, DbChar character, string lockToken) =>
             TryRevive(db, account, character, lockToken, out _);
 
-        /// <param name="fameTaken">What came off the account's fame: less than owed when it has spent it, as fame doesn't go below 0.</param>
-        public static bool TryRevive(IDatabase db, DbAccount account, DbChar character, string lockToken, out int fameTaken)
+        /// <param name="taken">What was taken back. Less fame than owed when the account has spent it, as fame doesn't go below 0.</param>
+        public static bool TryRevive(IDatabase db, DbAccount account, DbChar character, string lockToken, out RevivalTaken taken)
         {
-            fameTaken = 0;
+            taken = RevivalTaken.Nothing;
             if (db == null || account == null || account.IsNull || character == null || character.IsNull ||
                 character.Account.AccountId != account.AccountId || !character.Dead || string.IsNullOrEmpty(lockToken))
                 return false;
@@ -39,6 +52,7 @@ namespace Shared.database.character
                 return false;
 
             var owed = FameOwed(character);
+            var again = character.Revivals > 0;
             var stats = character.Stats;
             character.Dead = false;
             character.Revivals++;
@@ -47,15 +61,83 @@ namespace Shared.database.character
 
             var transaction = db.CreateTransaction();
             transaction.AddCondition(Condition.StringEqual($"lock:{account.AccountId}", lockToken));
+            var items = again ? TakeItems(db, transaction, account, character) : Array.Empty<ushort>();
             character.FlushAsync(transaction);
             transaction.SetAddAsync(aliveKey, charId);
             transaction.ListRemoveAsync("dead." + account.AccountId, charId);
             ForgetDeath(db, transaction, account.AccountId, character.CharId);
-            var taken = owed > 0 ? TakeFame(db, transaction, account, owed) : 0;
+            var fame = owed > 0 ? TakeFame(db, transaction, account, owed) : 0;
             if (!transaction.Execute())
                 return false;
-            fameTaken = taken;
+            taken = new RevivalTaken(fame, items);
             return true;
+        }
+
+        // The items the death gave back, each from where it was put: its own entry in the Marketplace box, or
+        // the Gift Chest. The character still has the ones it died with, so when a copy has left there (kept,
+        // used, sold), the character's goes instead.
+        private static ushort[] TakeItems(IDatabase db, ITransaction transaction, DbAccount account, DbChar character)
+        {
+            var death = new DbDeath(account, character.CharId);
+            var plain = death.KeptTypes.ToList();
+            if (plain.Count == 0)
+                return Array.Empty<ushort>();
+
+            var taken = new List<ushort>();
+            var items = character.Items ?? Array.Empty<ushort>();
+            var datas = character.Datas ?? Array.Empty<ItemData>();
+            void OffCharacter(ushort type, bool own)
+            {
+                // the last such slot: what's worn goes after what's carried
+                var slot = items.Length - 1;
+                while (slot >= 0 && (items[slot] != type || (slot < datas.Length && datas[slot]?.HasOwn == true) != own))
+                    slot--;
+                if (slot < 0)
+                    return;
+                items[slot] = 0xffff;
+                if (slot < datas.Length)
+                    datas[slot] = null;
+                taken.Add(type);
+            }
+
+            var box = new MarketStore(db).Box(account.AccountId);
+            foreach (var (type, boxId) in death.KeptBoxIds)
+            {
+                plain.Remove(type);
+                if (box.FirstOrDefault(e => e.Item.BoxId == boxId).Raw is { } entry)
+                {
+                    transaction.ListRemoveAsync(MarketStore.BoxKey(account.AccountId), entry);
+                    taken.Add(type);
+                }
+                else
+                    OffCharacter(type, true);
+            }
+
+            var had = db.HashGet(account.Key, "gifts");
+            var gifts = ((byte[])had ?? Array.Empty<byte>()).Chunk(2).Select(b => BitConverter.ToUInt16(b)).ToList();
+            var fromGifts = 0;
+            foreach (var type in plain)
+                if (gifts.Remove(type))
+                {
+                    fromGifts++;
+                    taken.Add(type);
+                }
+                else
+                    OffCharacter(type, false);
+            if (fromGifts > 0)
+            {
+                transaction.AddCondition(Condition.HashEqual(account.Key, "gifts", had));
+                if (gifts.Count == 0)
+                    transaction.HashDeleteAsync(account.Key, "gifts");
+                else
+                    transaction.HashSetAsync(account.Key, "gifts", gifts.SelectMany(BitConverter.GetBytes).ToArray());
+            }
+
+            if (character.Items != null)
+                character.Items = items;
+            if (character.Datas != null)
+                character.Datas = datas;
+            return taken.ToArray();
         }
 
         // Off the fame to spend and the lifetime total, neither below 0: refused if either changes meanwhile.

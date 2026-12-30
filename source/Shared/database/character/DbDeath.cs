@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Linq;
 using Shared.database.account;
 
 namespace Shared.database.character
@@ -34,5 +35,19 @@ namespace Shared.database.character
         public string SpinReel { get => GetValue<string>("spinReel"); set => SetValue("spinReel", value); }
         // the item types it got back from what it died with, comma-separated
         public string Kept { get => GetValue<string>("kept"); set => SetValue("kept", value); }
+        // those of them that went to the Marketplace box, not the Gift Chest: "type:box entry's id", comma-separated
+        public string KeptBoxed { get => GetValue<string>("keptBoxed"); set => SetValue("keptBoxed", value); }
+
+        public ushort[] KeptTypes => (Kept ?? "").Split(',', StringSplitOptions.RemoveEmptyEntries).Select(ushort.Parse).ToArray();
+
+        public (ushort Type, int BoxId)[] KeptBoxIds => (KeptBoxed ?? "").Split(',', StringSplitOptions.RemoveEmptyEntries)
+            .Select(e => e.Split(':')).Select(e => (ushort.Parse(e[0]), int.Parse(e[1]))).ToArray();
+
+        // no spin and nothing back: a character revived and dead again has its last death's here
+        public void ClearRewards()
+        {
+            SpinTier = SpinRarity = SpinPrize = 0;
+            SpinReel = Kept = KeptBoxed = "";
+        }
     }
 }

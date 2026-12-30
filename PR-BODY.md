@@ -30,7 +30,7 @@ Release 2.7.11: players can track any dungeon, monster or land of the realm, who
 - **Guests can always register:** once the game had updated itself, a guest had no Register button and was offered Link Discord, which refuses guests. Register now stays. A guest who starts the game with no connection no longer loses their characters either.
 - **Low health shows round the screen:** below 40% health, blood creeps in from the sides and corners of the view, further and beating faster the less you have left. It draws back as you heal.
 - **Purple damage on broken armor:** every hit on an Armor Broken enemy shows its damage in purple, as armor piercing shots do, so you can see when its defense is gone.
-- **Fame goes back when a character is revived again:** the first time staff bring a character back, you keep the fame its death paid. From the second time on, that fame is taken back.
+- **Fame and items go back when a character is revived again:** the first time staff bring a character back, you keep the fame its death paid and the items it gave back. From the second time on, both are taken back.
 
 ### Pets
 - **The Lil' Oryxes redrawn:** all six look like the Oryx they come from again: the Celestial, Infernal and Ascended ones are small copies of the new Oryx 3, 4 and 5, and Lil' Oryx, the Wine Cellar one and Christmas Oryx are drawn as finely. Their generators have finer icons, and Christmas Oryx has his own instead of Lil' Oryx's. What they do hasn't changed.
@@ -42,13 +42,15 @@ Release 2.7.11: players can track any dungeon, monster or land of the realm, who
 
 ## Details
 
-### Reviving a character again takes its death's fame back
+### Reviving a character again takes its death's fame and items back
 - Every death pays its fame to the account, and a revival from the staff dashboard never took any back: a character revived again and again paid each time. Now the first revival leaves it, and every later one takes back what the last death paid, off the fame to spend and the lifetime total, in the revival's own transaction.
 - Fame doesn't go below 0: when some is spent already, only what's left goes. The guild keeps the fame a death brought it.
-- The dashboard says before a revive how much would come off, and after it how much did. The Economy page lists it as "Taken back by a revival".
-- Files: `CharacterRevival.cs`, `DbChar.cs`, `Database.cs`, `AdminDashboardController.cs`, `website/admin.js`.
-- Redis: a character's new `revivals` field counts them from now on. Earlier revivals weren't recorded, so a character revived before this release keeps the fame once more.
-- Redeploys: the account server and the website. Nobody is disconnected.
+- The items a death gave back go the same way: a revived character still has everything it died with, so they were second copies. Each is taken from where it was put, the Gift Chest or its own entry in the Marketplace box. If it has left there, the character's own one goes instead. The death spin's prize stays with the player.
+- A death that gives nothing back no longer keeps the last one's items and spin in its record, which the death screen would have shown again.
+- The dashboard says before a revive what would be taken, and after it what was. The Economy page lists the fame as "Taken back by a revival", and the account server's log names the admin.
+- Files: `CharacterRevival.cs`, `DbChar.cs`, `DbDeath.cs`, `Database.cs`, `MarketStore.cs`, `Player.DeathSpin.cs`, `AdminDashboardController.cs`, `website/admin.js`.
+- Redis: a death's new `keptBoxed` names its Marketplace box entries. A character's new `revivals` field counts them from now on. Earlier revivals weren't recorded, so a character revived before this release keeps the fame and items once more.
+- Redeploys: the world server, the account server and the website.
 
 ### A guest stays a guest through an update
 - The desktop client that takes over after an update (`--resume`) got the login but not that it was a guest's: no Register or Save progress, and a Link Discord that always answered "Register first". It lasted until the game was restarted. It now tells by the login (`login::is_guest`), so guests handed over by 2.7.10 are right too.
@@ -184,7 +186,7 @@ Release 2.7.11: players can track any dungeon, monster or land of the realm, who
 
 ## Checks
 
-- **Fame on a repeat revival:** a new test for the first revival, the ones after it, fame already spent and a refused revival; all 1,259 server tests pass and the account server builds. The dashboard's messages weren't tried in a browser.
+- **Fame and items on a repeat revival:** new tests for the first revival, the ones after it, fame already spent, items still in the Gift Chest and the box, items already taken out, and a refused revival; all 1,263 server tests pass and the account server builds. Not tried in the game, nor the dashboard's messages in a browser.
 - **Guests through an update:** new tests for telling a guest's login from an email and for which failures forget one; all 259 client tests pass and the browser client compiles. On an isolated stack a new guest was handed over as 2.7.10 does: Register on the character list and Save progress on the main menu. Not tried through a real update, in the middle of a game, or with a remembered login.
 - **Blood round the view:** a new test for when it comes and goes, all 257 client tests pass, and the browser client compiles. On an isolated stack: looked at in the Nexus (a first version) and at 14% health in the Godlands, and gone on dying. Not tried in a browser, on a phone or with HDR, and its heartbeat was only seen in still pictures.
 - **The Wayfarer's Cache:** the Realm Pass tests pass, which read the real `pass.json`. Not opened in the game.

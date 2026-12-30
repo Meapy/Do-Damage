@@ -42,7 +42,7 @@ details). Add to a group's line when a change adds to it, rather than adding ano
 - **Guests can always register:** once the game had updated itself, a guest had no Register button and was offered Link Discord, which refuses guests. Register now stays. A guest who starts the game with no connection no longer loses their characters either.
 - **Low health shows round the screen:** below 40% health, blood creeps in from the sides and corners of the view, further and beating faster the less you have left. It draws back as you heal.
 - **Purple damage on broken armor:** every hit on an Armor Broken enemy shows its damage in purple, as armor piercing shots do, so you can see when its defense is gone.
-- **Fame goes back when a character is revived again:** the first time staff bring a character back, you keep the fame its death paid. From the second time on, that fame is taken back.
+- **Fame and items go back when a character is revived again:** the first time staff bring a character back, you keep the fame its death paid and the items it gave back. From the second time on, both are taken back.
 
 ### Pets
 - **The Lil' Oryxes redrawn:** all six look like the Oryx they come from again. The Celestial, Infernal and Ascended ones are small copies of the new Oryx 3, 4 and 5; Lil' Oryx, the Wine Cellar one and Christmas Oryx are drawn as finely, and the Wine Cellar one moves now. Their generators have finer icons, and Christmas Oryx has his own. What they do hasn't changed.

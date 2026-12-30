@@ -5,7 +5,9 @@ using System.Threading.Tasks;
 using Shared.database;
 using Shared.database.character;
 using Shared.database.account;
+using Shared.database.character.inventory;
 using Shared.database.leaderboard;
+using Shared.database.market;
 using StackExchange.Redis;
 using Xunit;
 
@@ -14,10 +16,12 @@ namespace Tests
     public class CharacterRevivalTests : IClassFixture<MarketRedis>
     {
         private readonly IDatabase _db;
+        private readonly Action _redisFlush;
 
         public CharacterRevivalTests(MarketRedis redis)
         {
-            redis.Conn.GetServer(redis.Conn.GetEndPoints()[0]).FlushDatabase();
+            _redisFlush = () => redis.Conn.GetServer(redis.Conn.GetEndPoints()[0]).FlushDatabase();
+            _redisFlush();
             _db = redis.Db;
         }
 
@@ -128,10 +132,10 @@ namespace Tests
                 var account = new DbAccount(_db, 17);
                 // refused: nothing is taken or counted
                 Assert.False(CharacterRevival.TryRevive(_db, account, new DbChar(account, 4), "different-lock", out var refused));
-                Assert.Equal(0, refused);
+                Assert.Equal(0, refused.Fame);
                 Assert.Equal(account.Fame, new DbAccount(_db, 17).Fame);
                 Assert.True(CharacterRevival.TryRevive(_db, account, new DbChar(account, 4), "admin-revival", out var taken));
-                return taken;
+                return taken.Fame;
             }
 
             void AssertFame(int fame, int total, int revivals)
@@ -155,6 +159,96 @@ namespace Tests
             AssertFame(0, 9000, 4);
 
             Assert.Equal(5200 + 5300 + 1400, AdminAnalytics.ReadEconomy(_db, DateTime.UtcNow, 17)["fame.spent." + CharacterRevival.FameSource]);
+        }
+
+        private const ushort Sword = 0xa00, Robe = 0xa01, Ring = 0xa02, Gift = 0xa03, None = 0xffff;
+
+        // A dead character with two Swords, the first imprinted, a Robe and a Ring. Its death gave back the
+        // imprinted Sword (in the Marketplace box), the other one and the Ring (in the Gift Chest, among other things).
+        private async Task<int> DieWithItems(int revivals)
+        {
+            var account = new DbAccount(_db, 17) { Name = "Player", Gifts = new[] { Gift, Sword, Ring, Gift } };
+            await account.FlushAsync();
+            _db.StringSet("lock:17", "admin-revival");
+            var own = new ItemData { ObjectId = "Sword", Imprints = new[] { 1, 0, 21, 0 } };
+            await new DbChar(account, 4)
+            {
+                Dead = true, Revivals = revivals, Stats = new[] { 850, 420 },
+                Items = new[] { Sword, Robe, None, Sword, Ring },
+                Datas = new[] { own, null, null, new ItemData { ObjectId = "Sword" }, null }
+            }.FlushAsync();
+            var store = new MarketStore(_db);
+            store.PutInBox(17, Sword, own, "death", 1); // an earlier death's, which stays
+            var boxId = store.PutInBox(17, Sword, own, "death", 2);
+            await new DbDeath(account, 4) { Kept = $"{Sword},{Sword},{Ring}", KeptBoxed = $"{Sword}:{boxId}" }.FlushAsync();
+            return boxId;
+        }
+
+        private RevivalTaken Revive(string token = "admin-revival")
+        {
+            var account = new DbAccount(_db, 17);
+            Assert.Equal(token == "admin-revival", CharacterRevival.TryRevive(_db, account, new DbChar(account, 4), token, out var taken));
+            return taken;
+        }
+
+        private void AssertItems(ushort[] gifts, int boxed, params ushort[] character)
+        {
+            var account = new DbAccount(_db, 17);
+            Assert.Equal(gifts, account.Gifts);
+            Assert.Equal(boxed, new MarketStore(_db).BoxCount(17));
+            Assert.Equal(character, new DbChar(account, 4).Items);
+        }
+
+        [Fact]
+        public async Task TheFirstRevivalLeavesTheItemsTheDeathGaveBack()
+        {
+            await DieWithItems(revivals: 0);
+            Assert.Empty(Revive().Items);
+            AssertItems(new[] { Gift, Sword, Ring, Gift }, 2, Sword, Robe, None, Sword, Ring);
+        }
+
+        [Fact]
+        public async Task ALaterRevivalTakesTheItemsBackFromWhereTheyWerePut()
+        {
+            var boxId = await DieWithItems(revivals: 1);
+            Assert.Empty(Revive("different-lock").Items);
+            AssertItems(new[] { Gift, Sword, Ring, Gift }, 2, Sword, Robe, None, Sword, Ring);
+
+            Assert.Equal(new[] { Sword, Sword, Ring }, Revive().Items);
+            AssertItems(new[] { Gift, Gift }, 1, Sword, Robe, None, Sword, Ring);
+            Assert.DoesNotContain(new MarketStore(_db).Box(17), e => e.Item.BoxId == boxId);
+        }
+
+        [Fact]
+        public async Task ItemsAlreadyTakenOutComeOffTheCharacterInstead()
+        {
+            await DieWithItems(revivals: 1);
+            _db.KeyDelete(MarketStore.BoxKey(17));
+            _db.HashDelete("account.17", "gifts");
+
+            // the imprinted Sword for the imprinted one, the plain for the plain; the Robe never came back
+            Assert.Equal(new[] { Sword, Sword, Ring }, Revive().Items);
+            AssertItems(Array.Empty<ushort>(), 0, None, Robe, None, None, None);
+            Assert.All(new DbChar(new DbAccount(_db, 17), 4).Datas, Assert.Null);
+
+            // and only the one whose copy is gone
+            _redisFlush();
+            await DieWithItems(revivals: 1);
+            _db.HashSet("account.17", "gifts", new byte[] { 0x02, 0x0a });
+            Revive();
+            AssertItems(Array.Empty<ushort>(), 1, Sword, Robe, None, None, Ring);
+            Assert.False(_db.HashExists("account.17", "gifts"));
+        }
+
+        [Fact]
+        public async Task ADeathWithoutRewardsForgetsTheOnesBefore()
+        {
+            await DieWithItems(revivals: 1);
+            var death = new DbDeath(new DbAccount(_db, 17), 4);
+            death.ClearRewards();
+            await death.FlushAsync();
+            Assert.Empty(Revive().Items);
+            AssertItems(new[] { Gift, Sword, Ring, Gift }, 2, Sword, Robe, None, Sword, Ring);
         }
 
         [Fact]

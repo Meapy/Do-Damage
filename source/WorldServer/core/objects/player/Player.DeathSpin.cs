@@ -311,12 +311,13 @@ namespace WorldServer.core.objects
                 gifts.Add(spin.Value.Prize.ObjectType);
             if (gifts.Count == 0 && own.Count == 0)
                 return null;
+            var boxed = new List<string>();
             try
             {
                 if (gifts.Count > 0)
                     GameServer.Database.AddGifts(Client.Account, gifts);
                 foreach (var (item, data) in own)
-                    GameServer.Marketplace.Store.PutInBox(AccountId, item.ObjectType, data, "death", (int)DateTimeOffset.UtcNow.ToUnixTimeSeconds());
+                    boxed.Add($"{(int)item.ObjectType}:{GameServer.Marketplace.Store.PutInBox(AccountId, item.ObjectType, data, "death", (int)DateTimeOffset.UtcNow.ToUnixTimeSeconds())}");
             }
             catch (Exception e)
             {
@@ -341,6 +342,7 @@ namespace WorldServer.core.objects
             return death =>
             {
                 death.Kept = keptText;
+                death.KeptBoxed = string.Join(",", boxed); // a revival may take them back (CharacterRevival)
                 if (spin is not { } won)
                     return;
                 death.SpinTier = won.Tier;

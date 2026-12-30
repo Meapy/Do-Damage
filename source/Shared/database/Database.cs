@@ -425,6 +425,7 @@ namespace Shared.database
                 World = world,
                 DeathTime = DateTime.UtcNow
             };
+            death.ClearRewards();
             fill?.Invoke(death);
             death.FlushAsync();
 
@@ -1081,8 +1082,8 @@ namespace Shared.database
             return trans.Execute();
         }
 
-        public bool ReviveCharacter(DbAccount acc, DbChar character, out int fameTaken) =>
-            CharacterRevival.TryRevive(_db, acc, character, acc?.LockToken, out fameTaken);
+        public bool ReviveCharacter(DbAccount acc, DbChar character, out RevivalTaken taken) =>
+            CharacterRevival.TryRevive(_db, acc, character, acc?.LockToken, out taken);
 
         public int ForgetRevivedDeaths() => CharacterRevival.ForgetRevived(_db);
 
