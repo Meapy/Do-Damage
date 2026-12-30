@@ -8,7 +8,7 @@ CONF=/etc/ssh/sshd_config.d/10-dodmg-hardening.conf
 [ -d /etc/ssh/sshd_config.d ] && command -v sshd >/dev/null && [ ! -e $CONF ] || exit 0
 home=$(getent passwd "${SUDO_USER:-root}" | cut -d: -f6)
 if ! grep -qE '^[^#]*(ssh-|ecdsa-|sk-)' "$home/.ssh/authorized_keys" 2>/dev/null; then
-    echo "== ssh still takes passwords: ${SUDO_USER:-root} has no key here to sign in with instead" >&2
+    echo "== ${SUDO_USER:-root} has no key here to sign in with, so ssh still takes passwords" >&2
     exit 0
 fi
 cat > $CONF <<'SSH'
@@ -20,7 +20,7 @@ SSH
 chmod 644 $CONF
 if ! sshd -t; then
     rm -f $CONF
-    echo "== ssh still takes passwords: sshd refused the setting" >&2
+    echo "== sshd refused the setting, so ssh still takes passwords" >&2
     exit 0
 fi
 # (those signed in stay signed in; a socket-activated sshd that isn't running reads it when it starts)
