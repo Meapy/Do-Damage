@@ -27,6 +27,7 @@ Release 2.7.11: players can track any dungeon, monster or land of the realm, who
 
 ### Game
 - **The browser's loading screen tells the truth:** it said "Downloading" and 68 MB on every visit, though your browser keeps the game and only fetches what changed. Now it says how far it is, and how much it really downloaded, if anything.
+- **Guests can always register:** once the game had updated itself, a guest had no Register button and was offered Link Discord, which refuses guests. Register now stays. A guest who starts the game with no connection no longer loses their characters either.
 - **Low health shows round the screen:** below 40% health, blood creeps in from the sides and corners of the view, further and beating faster the less you have left. It draws back as you heal.
 - **Purple damage on broken armor:** every hit on an Armor Broken enemy shows its damage in purple, as armor piercing shots do, so you can see when its defense is gone.
 
@@ -39,6 +40,12 @@ Release 2.7.11: players can track any dungeon, monster or land of the realm, who
 - **Storage upgrades cost twice the fame again:** 50 more of every potion in the Potion Storage costs 2,000 fame instead of 1,000. One more of every key, or of every pet, starts at 2,000 instead of 1,000, and still doubles after every five bought with fame. The price in gold stays at 100, and everything already bought stays.
 
 ## Details
+
+### A guest stays a guest through an update
+- The desktop client that takes over after an update (`--resume`) got the login but not that it was a guest's: no Register or Save progress, and a Link Discord that always answered "Register first". It lasted until the game was restarted. It now tells by the login (`login::is_guest`), so guests handed over by 2.7.10 are right too.
+- An update taken on the character list signs in with what was handed over. It used the sign-in form, which has no password for a remembered login's token.
+- A guest's login, their only way to their characters, was deleted when the first character list failed for any reason, no connection included. Now only when the server doesn't know it (`login::is_unknown_login`).
+- Files: `main.rs`, `login.rs`. Redeploys: the client only. Nothing in Redis; nobody is disconnected.
 
 ### Tracking in the realm, and every land from the start
 - Players looked up who drops a dungeon and then had no way to find it: a land only existed once its event came, and nothing named or pointed at it.
@@ -168,6 +175,7 @@ Release 2.7.11: players can track any dungeon, monster or land of the realm, who
 
 ## Checks
 
+- **Guests through an update:** new tests for telling a guest's login from an email and for which failures forget one; all 259 client tests pass and the browser client compiles. On an isolated stack a new guest was handed over as 2.7.10 does: Register on the character list and Save progress on the main menu. Not tried through a real update, in the middle of a game, or with a remembered login.
 - **Blood round the view:** a new test for when it comes and goes, all 257 client tests pass, and the browser client compiles. On an isolated stack: looked at in the Nexus (a first version) and at 14% health in the Godlands, and gone on dying. Not tried in a browser, on a phone or with HDR, and its heartbeat was only seen in still pictures.
 - **The Wayfarer's Cache:** the Realm Pass tests pass, which read the real `pass.json`. Not opened in the game.
 - **The Sharklord's healing:** all 1,251 server tests and the client's 256 pass, the language checks among them; the wiki built, and the Sharklord's and the oceanic spells' pages say nothing of healing. Not tried in the game.

@@ -123,6 +123,8 @@ first) and saves its own window at each of those seconds after it joins, for a w
   sent, and `music:` and `sound:` what played.
 - **What a language lacks:** `BSK_UNTRANSLATED=<file>` with `--lang` writes each line no table has there.
 - **An unknown flag** leaves the run on the main menu, with nothing in the log.
+- **An update's hand-over** without publishing one: `--resume --account <url> --no-update --shot ...` with one line
+  of JSON (`update::Resume`; `game` null for the menu) on its input.
 - **No server is needed** for the menus (`--account http://127.0.0.1:1 --shot ...`) or a replay (start
   `--shot-after` at 20 or later).
 - **Run a worktree's client from the worktree's root:** its XML and art come from the checkout it's started

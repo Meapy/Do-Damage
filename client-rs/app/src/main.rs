@@ -1429,6 +1429,8 @@ impl App {
                 self.front.set_field(screens::PASSWORD, r.password.clone());
             }
             self.account = Some((r.email.clone(), r.password.clone()));
+            // Still a guest, who has registering to do before anything an account can.
+            self.guest = login::is_guest(&r.email);
             // The remembered login is the old version's business: left as it is.
             self.test_login = true;
         }
@@ -1472,7 +1474,12 @@ impl App {
                 // The character list behind the game, for the screens and the NPCs.
                 self.refresh();
             }
-            (_, _, Some(_)) => self.sign_in(false),
+            // With what was handed over: the form has no password for a sign-in token.
+            (_, _, Some(_)) => {
+                self.refresh();
+                self.front.busy = tr("Signing in…").into();
+                self.front.show(screens::Screen::Busy);
+            }
             _ => self.front.show(screens::Screen::Home),
         }
     }
@@ -2324,9 +2331,12 @@ impl App {
                 }
                 Err(mut e) => {
                     // A guest login the server no longer knows (its data was reset): forget it,
-                    // and Play makes a new one.
+                    // and Play makes a new one. Any other failure (no connection, a restart) keeps
+                    // it: it's the only way back to the guest's characters.
                     if self.guest && self.front.list.is_none() {
-                        login::keep_guest(None);
+                        if login::is_unknown_login(&e) {
+                            login::keep_guest(None);
+                        }
                         self.guest = false;
                     }
                     if self.front.list.is_none() {
@@ -2353,6 +2363,8 @@ impl App {
                     // A guest's progress is the new account's now.
                     if self.guest {
                         login::keep_guest(None);
+                        // a guest from before an update (`resume_from`) is remembered from here on
+                        self.test_login = false;
                     }
                     self.sign_in(false);
                 }
