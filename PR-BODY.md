@@ -86,6 +86,14 @@ Release 2.7.11: players can track any dungeon, monster or land of the realm, who
 - Redis: `chat.queue` (emptied each second), `chat.answer.<staff>.<player>` (24 hours), `chat.wait.<staff>` (a second).
 - Redeploys: account server, world server and website. Chat shows from the world servers that run the new build. Nobody is disconnected. No changelog line.
 
+### /mute repaired, and a Mute button on the Chat tab
+- `/mute` refused every admin with the admin flag ("Cannot mute other admins"), didn't protect admins without it, and failed with two players at one address. A mute of some minutes never ended while the player stayed in the game.
+- Now `/mute <name> [minutes]` and `/unmute <name>` work on every world server at once, end by themselves, and leave admins alone. The Chat tab has the same beside each line: 10 minutes to 30 days, or until lifted.
+- As before it goes by address, so everyone playing from there is muted. The player is told who did it and for how long, in their language.
+- Files: `Mutes.cs`, `MuteNews.cs`, `MuteMsg.cs`, `Command.Mute.cs`, `Command.UnMute.cs`, `Player.cs`, `AdminDashboardController.Chat.cs`, `website/admin.*`, `assets/lang/*.json`. `DbEvents.cs` is gone.
+- Redis: `mutes:<ip>` as before; mutes already given still hold.
+- Redeploys: world server, account server, website, and the client for the translations. Nobody is disconnected. No changelog line: the command is for staff.
+
 ### Who gave each answer to "how did you find us", on the staff dashboard
 - The owner wants to see who came from where, not only how many. Clicking an answer in the Overview's "How they found us" opens `#found/<id>`: its players, with when they answered, joined and were last on, and their living fame. Each name opens the player's page.
 - Admins are left out, as in the count. An account deleted since is counted but not listed. How many closed the card is still only a number.
@@ -120,6 +128,7 @@ Release 2.7.11: players can track any dungeon, monster or land of the realm, who
 
 ## Checks
 
+- **Muting:** all 1,252 server tests pass, 24 of them new; no line missing in any language, and the client's language tests. On an isolated stack with bots: muted from the page and by the command, told and stopped at once, still muted after coming in again, free after a minute by itself, unmuted both ways, an admin at the same address still talking, and admins refused. The page at a phone's width too. Not tried on two world servers at once, with the real client, or with a comment on the website.
 - **The Chat tab:** all 1,228 server tests, 15 of them new (the queue, the files, paging, filters, 30 days, a line cut short); the archive run on Linux too. On an isolated stack with a bot in the game and the page in a browser: every way of writing, what's refused, an answer to staff out of the game, filters, older lines, a phone's width, and the account server killed and started again with the page open. Scrying Glass and help lines were only tried made up, and nothing with the real client or two world servers.
 - **Tracking and the lands:** all 1,213 server tests and the client's pass, new ones among them for the lands of many maps, for every dungeon of the realm having someone to track, and for the messages' bytes. No line is missing in any language, and the browser client compiles. On an isolated stack, in the client: the window, search, a dungeon's page, the box and arrow, the next monster once one dies, the way to an opened portal, Teleport to a waystone, the lands' names (English and German) and the phone layout. The wiki built, its links checked, all 258 copied commands matched with the server's names, and its pages looked at, at a phone's width too. Not tried in a browser, on a real phone, or with a realm carried over from the live server.
 - **Purple damage numbers:** a new test that a shot on an Armor Broken enemy counts as ignoring defense, and one on an enemy that's Armored too doesn't; all world and client tests pass. Not looked at in the game.

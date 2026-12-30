@@ -618,8 +618,6 @@ namespace Shared.database
 
         public Task<bool> IsLegend(int accId) => _db.HashExistsAsync("legend", accId);
 
-        public Task<bool> IsMuted(string ip) => _db.KeyExistsAsync($"mutes:{ip}");
-
         public int LastLegendsUpdateTime()
         {
             var time = _db.StringGet("legends:updateTime");
@@ -708,8 +706,6 @@ namespace Shared.database
             abi.Accounts = (accounts ?? new List<int>()).Append(accountId).Distinct().ToList();
             abi.Flush();
         }
-
-        public void Mute(string ip, TimeSpan? timeSpan = null) => _db.StringSetAsync($"mutes:{ip}", "", timeSpan);
 
         // Takes the gold (spent, so totalCredits stays) and adds the skin; false when the account
         // has too little gold. The caller checks the skin may be sold and isn't owned already.

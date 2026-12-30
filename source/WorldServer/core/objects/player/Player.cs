@@ -77,7 +77,9 @@ namespace WorldServer.core.objects
 
         public StatsManager Stats { get; private set; }
 
-        public bool Muted { get; set; }
+        /// <summary>Until when they can't talk, by their address (Mutes, MuteNews); null: they can.</summary>
+        internal DateTime? MutedUntil { get; set; }
+        public bool Muted => MutedUntil > DateTime.UtcNow && Client.Account is { IsAdmin: false };
 
 
         // an admin's /god: invincible whatever else gives or takes it (ConditionEffectManager.Held);
@@ -392,10 +394,8 @@ namespace WorldServer.core.objects
 
             Stats = new StatsManager(this);
 
-            _ = GameServer.Database.IsMuted(client.IpAddress).ContinueWith(t =>
-            {
-                Muted = !Client.Account.Admin && t.IsCompleted && t.Result;
-            });
+            var address = client.IpAddress;
+            _ = Task.Run(() => MutedUntil = Mutes.Until(GameServer.Database.Conn, address, DateTime.UtcNow));
 
             _ = GameServer.Database.IsLegend(AccountId).ContinueWith(t =>
             {

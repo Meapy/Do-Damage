@@ -36,6 +36,7 @@ namespace WorldServer.core
         public core.market.Marketplace Marketplace { get; private set; }
         public GoldNews GoldNews { get; private set; }
         public pass.PassGiftNews PassGiftNews { get; private set; }
+        public MuteNews MuteNews { get; private set; }
         public ConnectionManager ConnectionManager { get; private set; }
         public ConnectionListener ConnectionListener { get; private set; }
         public ChatManager ChatManager { get; private set; }
@@ -44,7 +45,6 @@ namespace WorldServer.core
         /// <summary>What there is to track in a realm (Player.Track): read from the behaviours once.</summary>
         public core.worlds.realm2.RealmFinder RealmFinder => _finder.Value;
         public CommandManager CommandManager { get; private set; }
-        public DbEvents DbEvents { get; private set; }
         public ISManager InterServerManager { get; private set; }
         public WorldManager WorldManager { get; private set; }
         public SignalListener SignalListener { get; private set; }
@@ -88,6 +88,7 @@ namespace WorldServer.core
             Marketplace = new core.market.Marketplace(this);
             GoldNews = new GoldNews(this);
             PassGiftNews = new pass.PassGiftNews(this);
+            MuteNews = new MuteNews(this);
             MarketSweeper = new MarketSweeper(Marketplace);
             ConnectionManager = new ConnectionManager(this);
             ConnectionListener = new ConnectionListener(this);
@@ -97,7 +98,6 @@ namespace WorldServer.core
             _finder = new(() => new core.worlds.realm2.RealmFinder(Resources.GameData, new logic.PortalSources(BehaviorDb, Resources.GameData, Resources.ResourcePath)));
             Company = new core.adventurers.Company(this);
             CommandManager = new CommandManager();
-            DbEvents = new DbEvents(this);
             core.champions.ChampionCache.Start(this);
 
             InstanceId = Configuration.serverInfo.instanceId = Guid.NewGuid().ToString();
@@ -128,6 +128,7 @@ namespace WorldServer.core
             Marketplace.Init();
             GoldNews.Init();
             PassGiftNews.Init();
+            MuteNews.Init();
             core.worlds.impl.crucible.CrucibleAccess.Listen(this);
             WeeklyStats.Start(Database.Conn);
             Watching.Start(this);

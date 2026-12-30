@@ -958,7 +958,7 @@
   var CHANNELS = [["local", "Local"], ["all", "All"], ["guild", "Guild"], ["party", "Party"], ["pm", "PMs"], ["glass", "Scrying Glass"], ["help", "Help calls"]];
   var MOST_LINES = 1500;         // on the page at once
   var chatTimer = null;
-  var chat = { last: null, oldest: 0, turn: 0, busy: false, follow: true };   // turn: answers for an earlier filter are dropped; follow: at the newest line
+  var chat = { me: 0, last: null, oldest: 0, turn: 0, busy: false, follow: true };   // turn: answers for an earlier filter are dropped; follow: at the newest line
   var chatOff = stored("chat.off", {});                         // the channels unticked
   var chatSeen = stored("chat.seen", {});                       // the last line read of each talk of ours
   var talks = null, talksBusy = false;
@@ -992,7 +992,10 @@
   function openChat() {
     var talk = route.view === "talk", turn = ++chat.turn;
     // a line half written to one player never goes to another
-    if (chat.address !== location.hash) el("chat-text").value = "";
+    if (chat.address !== location.hash) {
+      el("chat-text").value = "";
+      closeMute();
+    }
     chat.address = location.hash;
     chatError("");
     chat.last = null;
@@ -1006,6 +1009,7 @@
     load(chatPath(), function (data) {
       if (turn !== chat.turn) return;
       chat.last = data.last;
+      chat.me = data.me;
       chat.oldest = data.lines.length ? data.lines[0].id : 0;
       data.lines.forEach(function (line) { el("chat-rows").appendChild(chatRow(line)); });
       el("chat-older").hidden = !data.more;
@@ -1071,20 +1075,66 @@
     if (where && line.channel !== "help") body.appendChild(node("span", "admin-chat-where", " " + where));
     body.appendChild(node("p", "", line.channel === "help" ? "calls for help in " + line.text : line.text));
     item.appendChild(body);
-    if (route.view !== "talk" && !(talks && talks.me === line.from)) {
-      var write = node("button", "admin-chat-pm", "PM");
-      write.type = "button";
-      write.title = "Write to " + line.name;
-      write.addEventListener("click", function () {
+    if (chat.me !== line.from) {
+      var acts = node("span", "admin-chat-acts");
+      if (route.view !== "talk") acts.appendChild(chatAct("PM", "Write to " + line.name, function () {
         el("chat-to").value = "pm";
         el("chat-player").hidden = false;
         el("chat-player").value = line.name;
         el("chat-text").focus();
-      });
-      item.appendChild(write);
+      }));
+      acts.appendChild(chatAct("Mute", "Mute or unmute " + line.name, function () { openMute(line.from, line.name); }));
+      item.appendChild(acts);
     }
     return item;
   }
+  function chatAct(text, title, act) {
+    var button = node("button", "admin-chat-act", text);
+    button.type = "button";
+    button.title = title;
+    button.addEventListener("click", act);
+    return button;
+  }
+
+  // Muting the player a line is from: how they stand now, then for how long or not any more
+  var muting = 0;                // their account; an answer about another one is dropped
+  function openMute(id, name) {
+    muting = id;
+    setText("mute-who", name);
+    setText("mute-state", "");
+    el("chat-mute").hidden = false;
+    el("mute-set").disabled = el("mute-lift").disabled = true;
+    el("mute-for").focus();
+    askMute(id, request("chat/mute?accountId=" + id));
+  }
+  function closeMute() {
+    muting = 0;
+    el("chat-mute").hidden = true;
+  }
+  function askMute(id, asked) {
+    asked.then(function (data) {
+      if (muting !== id) return;
+      setText("mute-state", data.refusal || (data.forever ? "is muted until it's lifted." : data.muted ? "is muted until " + date(data.until) + "." : "can chat."));
+      setText("mute-set", data.muted ? "Change" : "Mute");
+      el("mute-set").disabled = !!data.refusal;
+      el("mute-lift").disabled = !data.muted;
+    }).catch(function (error) {
+      if (/session ended|sign-in required/i.test(error.message)) return failSession(error.message);
+      if (muting !== id) return;
+      setText("mute-state", error.message);
+      el("mute-set").disabled = el("mute-lift").disabled = false;
+    });
+  }
+  function sendMute(path, form) {
+    el("mute-set").disabled = el("mute-lift").disabled = true;
+    askMute(muting, request(path, { method: "POST", body: new URLSearchParams(form) }));
+  }
+  el("chat-mute").addEventListener("submit", function (event) {
+    event.preventDefault();
+    if (muting) sendMute("chat/mute", { accountId: muting, minutes: el("mute-for").value });
+  });
+  el("mute-lift").addEventListener("click", function () { if (muting) sendMute("chat/unmute", { accountId: muting }); });
+  el("mute-close").addEventListener("click", closeMute);
 
   el("chat-older").addEventListener("click", function () {
     var button = el("chat-older"), turn = chat.turn;

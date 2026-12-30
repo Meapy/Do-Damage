@@ -25,7 +25,8 @@ namespace App.Controllers
             [FromQuery] string q = null, [FromQuery] int a = 0, [FromQuery] int b = 0)
         {
             NoStore();
-            if (CurrentAdmin() == null)
+            var admin = CurrentAdmin();
+            if (admin == null)
                 return Unauthorized(new { error = "Admin sign-in required." });
             if (q?.Length > 64)
                 return BadRequest(new { error = "Search for something shorter." });
@@ -40,10 +41,10 @@ namespace App.Controllers
             if (after is { } id)
             {
                 var (next, last) = _core.Chat.Archive.After(id, filter);
-                return Ok(new { lines = next.Select(ChatRow), more = false, last });
+                return Ok(new { lines = next.Select(ChatRow), more = false, last, me = admin.AccountId });
             }
             var page = _core.Chat.Archive.Before(before, filter, ChatPage);
-            return Ok(new { lines = page.Lines.Select(ChatRow), more = page.More, last = page.Last });
+            return Ok(new { lines = page.Lines.Select(ChatRow), more = page.More, last = page.Last, me = admin.AccountId });
         }
 
         // Every two players who wrote PMs to each other in the days kept, the latest first.
@@ -165,6 +166,68 @@ namespace App.Controllers
             _core.ISManager.Publish(Shared.isc.Channel.Chat, message, target);
             ChatLog.Add(db, line);
             return Ok(new { ok = true });
+        }
+
+        // Whether a player can talk: until when they're muted ("forever" when it has no end), and why
+        // they can't be when they can't.
+        [HttpGet("chat/mute")]
+        public IActionResult ChatMuted([FromQuery] int accountId)
+        {
+            NoStore();
+            if (CurrentAdmin() == null)
+                return Unauthorized(new { error = "Admin sign-in required." });
+            return Ok(MuteState(accountId > 0 ? _core.Database.GetAccount(accountId) : null));
+        }
+
+        // Mutes a player for so many minutes, or with 0 until it's lifted: everyone at their address
+        // but admins, as /mute in the game.
+        [HttpPost("chat/mute")]
+        public IActionResult ChatMute([FromForm] int accountId, [FromForm] int minutes = -1)
+        {
+            NoStore();
+            var admin = CurrentAdmin();
+            if (admin == null)
+                return Unauthorized(new { error = "Admin sign-in required." });
+            if (minutes < 0 || minutes > Mutes.MaxMinutes)
+                return BadRequest(new { error = "Choose for how long." });
+            var account = accountId > 0 ? _core.Database.GetAccount(accountId) : null;
+            if (Mutes.Refusal(account) is { } refusal)
+                return Conflict(new { error = refusal });
+
+            _core.ISManager.Publish(Shared.isc.Channel.Mute, new MuteMsg
+            {
+                Ip = account.IP,
+                Until = Mutes.Set(_core.Database.Conn, account.IP, minutes, DateTime.UtcNow),
+                By = admin.Name,
+                Minutes = minutes
+            });
+            _core.Logger.Info($"Mute: <{admin.Name}> muted <{account.Name}> {Mutes.InWords(minutes)} on the dashboard");
+            return Ok(MuteState(account));
+        }
+
+        [HttpPost("chat/unmute")]
+        public IActionResult ChatUnmute([FromForm] int accountId)
+        {
+            NoStore();
+            var admin = CurrentAdmin();
+            if (admin == null)
+                return Unauthorized(new { error = "Admin sign-in required." });
+            var account = accountId > 0 ? _core.Database.GetAccount(accountId) : null;
+            if (account == null || account.IsNull)
+                return NotFound(new { error = "That account no longer exists." });
+            if (Mutes.Lift(_core.Database.Conn, account.IP))
+            {
+                _core.ISManager.Publish(Shared.isc.Channel.Mute, new MuteMsg { Ip = account.IP, By = admin.Name });
+                _core.Logger.Info($"Mute: <{admin.Name}> unmuted <{account.Name}> on the dashboard");
+            }
+            return Ok(MuteState(account));
+        }
+
+        private object MuteState(Shared.database.account.DbAccount account)
+        {
+            var refusal = Mutes.Refusal(account);
+            var until = refusal == null ? Mutes.Until(_core.Database.Conn, account.IP, DateTime.UtcNow) : null;
+            return new { name = account?.Name, refusal, muted = until != null, forever = until == Mutes.Forever, until = until == Mutes.Forever ? null : until };
         }
 
         private static object ChatRow(ChatLine line) => new

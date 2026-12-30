@@ -1358,8 +1358,14 @@ a.admin-kpi:hover, a.admin-kpi:focus-visible { border-color: var(--good); }
 .admin-chat-tag { overflow: hidden; color: var(--chat, var(--text-dim)); font-size: .7rem; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
 .admin-chat-where { color: var(--text-muted); font-size: .7rem; }
 .admin-chat-body p { margin: 1px 0 0; color: var(--text); line-height: 1.45; overflow-wrap: anywhere; }
-.admin-chat-pm { padding: 2px 8px; border: 1px solid var(--line-hi); background: none; color: var(--text-muted); font: 600 .68rem var(--body); cursor: pointer; }
-.admin-chat-pm:hover, .admin-chat-pm:focus-visible { border-color: #00f0ff; color: #00f0ff; }
+.admin-chat-acts { display: flex; gap: 5px; }
+.admin-chat-act { padding: 2px 8px; border: 1px solid var(--line-hi); background: none; color: var(--text-muted); font: 600 .68rem var(--body); cursor: pointer; }
+.admin-chat-act:hover, .admin-chat-act:focus-visible { border-color: #00f0ff; color: #00f0ff; }
+.admin-chat-mute { margin-top: 10px; padding: 12px 14px; border: 1px solid rgba(255, 61, 90, .35); background: rgba(255, 61, 90, .06); color: var(--text-dim); font-size: .84rem; }
+.admin-chat-mute[hidden] { display: none; }
+.admin-chat-mute p { margin: 0; }
+.admin-chat-mute strong { color: var(--text); }
+.admin-chat-mute small { display: block; margin-top: 9px; color: var(--text-muted); font-size: .72rem; line-height: 1.5; }
 .admin-chat-write { display: flex; gap: 8px; margin-top: 10px; }
 .admin-chat-write[hidden], .admin-chat-write [hidden] { display: none; }
 .admin-chat-write input, .admin-chat-write select { padding: 10px 12px; font-size: .86rem; }

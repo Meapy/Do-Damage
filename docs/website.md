@@ -104,7 +104,7 @@ eight-hour, sliding, HttpOnly, Secure, SameSite=Strict cookie.
 | Economy | `economy-players` (`AdminAnalytics`) | fame and gold earned and spent by day, source and player |
 | Guilds, Players | `StaffDirectory` | members, characters, balances, activity, purchases, the Realm Pass |
 
-- **It changes only three things:** what it writes in the chat (below), reviving a dead character while its account is offline, and giving pass
+- **It changes only four things:** what it writes in the chat and who is muted (below), reviving a dead character while its account is offline, and giving pass
   tiers or XP (`POST admin-dashboard/pass`; it waits in `pass.given.<account>` until the world server puts
   it on, and can't be taken back). The account server's log names the admin for a pass, not for a revive.
 - **Chat:** the world servers put every line on the Redis list `chat.queue` (`ChatManager.Log`, `ChatLog`:
@@ -117,6 +117,9 @@ eight-hour, sliding, HttpOnly, Secure, SameSite=Strict cookie.
   - `/tell` refuses somebody out of the game, but a player staff wrote to from here can answer them for 24 hours
     (`chat.answer.<staff>.<player>`). The Chat tab's number counts conversations with an answer not yet read in
     that browser.
+  - **Mute** beside a line (`chat/mute`, `chat/unmute`, as `/mute` and `/unmute` in the game; `Mutes`): the key
+    `mutes:<ip>`, for up to a year or until it's lifted, for everyone at that address but admins. `Channel.Mute`
+    tells the world servers (`MuteNews`). Both ends' logs name the admin.
 - **It never shows** emails, IPs, notes, PayPal addresses or payment ids.
 - **Admins are left out** of its totals: their fame, gold and dungeon clears aren't logged, and the world
   servers leave them out of `WeeklyStats`. They're listed among players and those online, marked.
