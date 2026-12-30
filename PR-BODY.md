@@ -10,6 +10,7 @@ Release 2.7.11: players can track any dungeon, monster or land of the realm, who
 
 ### Dungeons
 - **The Elder Tomb's last god goes to its hall:** a god raised with a Necromantic Relic once all three were dead stayed in the tomb. Now it opens the way to the Hall of Judgement as the others do.
+- **The Nightmare Colony can always be beaten:** in the Parasite Chambers a trap or a summon could destroy a barrel as it came back, and with both of the boss's barrels gone its shield never opened again. Barrels now always return. The boss flashes blue whenever it takes a barrel to hurt it, and no hit skips a phase.
 - **Bigger Oryxes in the Sanctuary and the Inferno:** Oryx the Celestial Mad God and Oryx the Infernal Mad God stand a fifth larger. Their fights are the same.
 
 ### Sharklord
@@ -49,6 +50,11 @@ Release 2.7.11: players can track any dungeon, monster or land of the realm, who
 ### The Elder Tomb's last god goes to its hall
 - The Hall of Judgement is laid out from the boss room, found by the tomb's boss anchor. The anchor goes once all three gods are dead (it leaves the exit portal), so a god raised after that found no room and fought where it rose, and so did any raised later in that visit. The room is now found from where the map put the anchor.
 - Files: `TombCourt.cs`, `Wmap.cs` (`PlacesOf`). Redis: nothing. Redeploys: the world server.
+
+### The Nightmare Colony can always be beaten
+- A group was stuck at its 50% shield on 2026-12-30: both barrels of its room were gone. A barrel has no health and became Invincible only on its first tick, after traps, turrets and players have had theirs, so an area hit on the tick it came back killed it, and only a barrel that burst was replaced.
+- It's Invincible as it's made, and one that dies some other way comes back too. The colonies' barrels are the same ones. The boss's phases hold by `HpFloor` (one big hit could kill it from 40%), and it flashes behind each shield, as it did asleep.
+- Files: `ParasiteFights.cs`. Redis: nothing. Redeploys: the world server.
 
 ### Two vault spaces for a Hard Mode character with a Gilded pass
 - 16 items sealed at once instead of 8 (one chest's worth), for each Hard Mode character of an account whose pass is Gilded.

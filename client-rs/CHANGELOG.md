@@ -22,6 +22,7 @@ details). Add to a group's line when a change adds to it, rather than adding ano
 
 ### Dungeons
 - **The Elder Tomb's last god goes to its hall:** a god raised with a Necromantic Relic once all three were dead stayed in the tomb. Now it opens the way to the Hall of Judgement as the others do.
+- **The Nightmare Colony can always be beaten:** in the Parasite Chambers a trap or a summon could destroy a barrel as it came back, and with both of the boss's barrels gone its shield never opened again. Barrels now always return. The boss flashes blue whenever it takes a barrel to hurt it, and no hit skips a phase.
 - **Bigger Oryxes in the Sanctuary and the Inferno:** Oryx the Celestial Mad God and Oryx the Infernal Mad God stand a fifth larger. Their fights are the same.
 
 ### Sharklord

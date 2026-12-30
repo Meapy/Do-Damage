@@ -228,7 +228,7 @@ most health of anything), and Tester's Mechanic turrets and pet kill what you sp
 | Candyland | `/killall Unicorn` and the other kin call bosses quickly. Logs `[Candyland <id>]` |
 | Cursed Library | `/tq Library Corruption Trigger` again and again presses every switch in turn; `/tq Library Avalon the Archivist`. Logs `[Cursed Library <id>]` |
 | Docks, Theatre | Log `[Docks <id>]` and `[Theatre <id>]`. Not every Theatre has an Oryx Puppet: `/spawn` one in a vault |
-| Parasite Chambers | `/spawn pD Boss` then `/spawn pD Barrel` on the bot, which touches the barrel; it wakes the boss and breaks each new shield |
+| Parasite Chambers | `/spawn pD Boss` then `/spawn pD Barrel` on the bot, which touches the barrel; it wakes the boss and breaks each new shield. For the real room, pin `seed` in `ParasiteWorld` to one from a log (`[Parasite <id>] seed`) while testing: its barrels stand 3 tiles to each side of the boss and 6 below, and `/tppos` a tile below one rolls it into the wall beside the boss |
 | Son of Arachna | Smiting it also breaks her egg sacs, which moves her fight on; `/tppos 27 45` stands by her |
 | Horrific Creation | Hurt only as a pet, by its leap into a green vat: a smite "hits" it for nothing |
 | Black Between | `/spawn the black between portal` |
