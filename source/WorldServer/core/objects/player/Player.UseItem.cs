@@ -680,7 +680,7 @@ namespace WorldServer.core.objects
             }
 
             // OBSŁUGA NOWEGO POLA EXP
-            if (item.Exp > 0)
+            if (item.Exp > 0 && Earns)
             {
                 Experience += item.Exp;
                 // Pętla sprawdzająca, czy obecne XP pozwala na awans (maksymalnie do 20 poziomu)

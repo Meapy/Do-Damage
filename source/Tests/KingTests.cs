@@ -201,6 +201,7 @@ namespace Tests
             Put(player, "_tribute", new StatTypeValue<int>(player, StatDataType.Tribute, 0));
             var fame = Bare<FameCounter>();
             Put(fame, "Stats", new FameStats());
+            Put(fame, "Host", player);
             Put(player, "FameCounter", fame);
             return player;
         }

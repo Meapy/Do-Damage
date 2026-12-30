@@ -38,6 +38,8 @@ namespace WorldServer.core.objects
         // a boss we hurt has fallen; and a white bag's item has dropped for us
         partial void OnBossFell(Enemy boss);
         partial void OnWhiteBag(Item item);
+        // whether a kill's experience and the records a death pays for are counted
+        partial void OnEarn(ref bool counts);
 
         internal bool TakesMove(int time, float x, float y)
         {
@@ -51,6 +53,16 @@ namespace WorldServer.core.objects
             var take = true;
             OnShot(time, item, slot, from, angle, ref take);
             return take;
+        }
+
+        internal bool Earns
+        {
+            get
+            {
+                var counts = true;
+                OnEarn(ref counts);
+                return counts;
+            }
         }
 
         internal void EscapeAsked() => OnEscape();

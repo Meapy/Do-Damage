@@ -114,7 +114,7 @@ namespace WorldServer.core.objects
                 Quest = null;
             }
 
-            if (exp != 0)
+            if (exp != 0 && Earns)
             {
                 Experience += exp;
             }
