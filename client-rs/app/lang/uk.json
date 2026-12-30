@@ -1703,8 +1703,6 @@
 "{n} damage to each enemy in its way": "{n} шкоди кожному ворогу на шляху",
 "Bite": "Укус",
 "Twice as much to the Bloodied (under half health)": "Удвічі більше Скривавленим (менше половини здоров'я)",
-"Feeds": "Насичення",
-"{n} HP for each enemy bitten, up to {k}": "{n} ОЗ за кожного вкушеного ворога, до {k}",
 "+{n} Speed and Dexterity a stack, up to {k}": "+{n} до Швидкості та Спритності за заряд, до {k}",
 "Bites, kills and every fourth shot on the Bloodied add stacks": "Укуси, вбивства й кожен четвертий постріл по Скривавленому дають заряди",
 "At full Frenzy it's a Megalodon: half again as big, and its bite bleeds": "За повного Шаленства це Мегалодон: у півтора раза більший, і його укус спричиняє кровотечу",

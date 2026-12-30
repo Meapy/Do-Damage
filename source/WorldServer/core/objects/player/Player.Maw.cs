@@ -21,17 +21,16 @@ namespace WorldServer.core.objects
     // every FrenzyFadeStepMs. The count is the Frenzy stat, sent to everyone: the Rust client draws
     // the fins circling the Sharklord (particles/maw.rs).
     //
-    // The Maw of the Deep (<Activate maxDistance radius totalDamage impactDamage amount>DeepMaw</Activate>,
+    // The Maw of the Deep (<Activate maxDistance radius totalDamage impactDamage>DeepMaw</Activate>,
     // the Sharklord's oceanic spells): a fin cuts through the ground from the Sharklord to where
     // they aim (at most `maxDistance` tiles), striking every enemy within FinPathWidth of its way
     // for `totalDamage`; where it ends a shark bursts up out of a whirlpool and bites everything
-    // within `radius` for `impactDamage`, twice that to the Bloodied. The Sharklord feeds: `amount`
-    // health for each enemy bitten, at most FeedMax of them, and a stack of Frenzy for each, at
-    // most BiteFrenzyMax.
+    // within `radius` for `impactDamage`, twice that to the Bloodied. Each enemy bitten is a
+    // stack of Frenzy, at most BiteFrenzyMax. It heals nobody.
     //
     // The Megalodon: cast with a full Frenzy, it's all spent and the shark that rises is a
-    // Megalodon: MegalodonPercent of the radius and the bite, twice the feeding, and everything
-    // bitten Bleeds (MegalodonBleedPercent of the bite more over MegalodonBleedMs) and is Slowed.
+    // Megalodon: MegalodonPercent of the radius and the bite, and everything bitten Bleeds
+    // (MegalodonBleedPercent of the bite more over MegalodonBleedMs) and is Slowed.
     // Keep the Frenzy and its speed, or spend it on the Megalodon.
     //
     // Its looks are the Rust client's (particles/maw.rs): a ShowEffect Relic with the look in
@@ -41,7 +40,6 @@ namespace WorldServer.core.objects
     {
         public const ushort SharklordType = 0xD24E;
         public const int LOOK_MAW = 70;    // the fin from the target (the Sharklord) to pos1 over Duration, the bite there pos2.x across
-        public const int LOOK_FEED = 71;   // the Sharklord (the target) feeding on pos2.x enemies bitten round pos1
         public const int FrenzyMax = 5;
         public const int FrenzySpeed = 4, FrenzyDex = 4;
         public const int FrenzyBloodHits = 4;
@@ -49,7 +47,7 @@ namespace WorldServer.core.objects
         public const int BloodiedPercent = 20;
         public const float FinPathWidth = 1.0f, FinSpeed = 24f;   // tiles a second
         public const int FinMinMs = 120, FinMaxMs = 420;
-        public const int FeedMax = 3, BiteFrenzyMax = 2;
+        public const int BiteFrenzyMax = 2;
         public const int MegalodonPercent = 150, MegalodonBleedPercent = 50, MegalodonBleedMs = 3000, MegalodonSlowMs = 2500;
 
         // the spells' colours by tier, the water the shark rises from: the reef's green, the
@@ -140,10 +138,6 @@ namespace WorldServer.core.objects
         // The bite on one enemy: `bite`, twice it on the Bloodied.
         public static int BiteDamage(int bite, int health, int maxHealth) => Bloodied(health, maxHealth) ? bite * 2 : bite;
 
-        // How much a bite of `bitten` enemies feeds the Sharklord (`amount` each, at most FeedMax; twice for a Megalodon).
-        public static int FeedHeal(int amount, int bitten, bool megalodon) =>
-            Math.Max(0, amount) * Math.Clamp(bitten, 0, FeedMax) * (megalodon ? 2 : 1);
-
         // The look's ObjectType: the tier, 16 more for a Megalodon.
         public static ushort MawLookCode(int tier, bool megalodon) => (ushort)(Math.Clamp(tier, 0, 15) + (megalodon ? 16 : 0));
 
@@ -196,7 +190,6 @@ namespace WorldServer.core.objects
                 }
 
             // the bite
-            var amount = eff.Amount;
             // the Ice Tomb's Maw (Rimejaw): all it bites are Slowed (condEffect, condDuration),
             // the Bloodied frozen solid (Paralyzed `frostbite` ms), all of them by a Megalodon
             var slowMs = eff.EffectDuration > 0 ? (int)(eff.EffectDuration * 1000) : 0;
@@ -222,19 +215,6 @@ namespace WorldServer.core.objects
                         e.ApplyConditionEffect(ConditionEffectIndex.Slowed, MegalodonSlowMs);
                     }
                 }
-                if (bitten == 0)
-                    return;
-                w.BroadcastIfVisible(new ShowEffect
-                {
-                    EffectType = EffectType.Relic,
-                    TargetObjectId = Id,
-                    Pos1 = spot,
-                    Pos2 = new Position(Math.Min(bitten, FeedMax), LOOK_FEED),
-                    Color = new ARGB(color),
-                    ObjectType = MawLookCode(tier, megalodon),
-                    SourceId = Id,
-                }, ref spot);
-                ActivateHealHp(this, FeedHeal(amount, bitten, megalodon));
                 GainFrenzy(Math.Min(bitten, BiteFrenzyMax));
             });
         }

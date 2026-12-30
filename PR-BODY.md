@@ -12,6 +12,9 @@ Release 2.7.11: players can track any dungeon, monster or land of the realm, who
 - **The Elder Tomb's last god goes to its hall:** a god raised with a Necromantic Relic once all three were dead stayed in the tomb. Now it opens the way to the Hall of Judgement as the others do.
 - **Bigger Oryxes in the Sanctuary and the Inferno:** Oryx the Celestial Mad God and Oryx the Infernal Mad God stand a fifth larger. Their fights are the same.
 
+### Sharklord
+- **The Sharklord's spells no longer heal:** the Maw of the Deep, the Megalodon and Rimejaw give no health for what they bite. Their damage and Frenzy are the same.
+
 ### Items
 - **Log Slog and Sword Shield:** the Elder Spider Queen drops each a fifth as often, and the Divine Forge pays 100 fame for one instead of 500.
 
@@ -131,8 +134,15 @@ Release 2.7.11: players can track any dungeon, monster or land of the realm, who
 - Oryx 3's `<Size>` is 120 instead of 100 (`oryxSanctuaryObjects.xml`) and Oryx 4's 205 instead of 170 (`DoomedRealms.xml`), so they stand about 39 and 41 pixels tall at 1x instead of 32 and 34, still under Oryx 5 (48). At half his health Oryx 4 grows to 235, as he grew to 195 (`BehaviorDb.OryxDoomed.cs`). Looks only: health, shots and what hits them are as they were. Oryx 5's past selves and the Lil' Oryx pets keep their sizes.
 - Redeploys: the world server, which tells clients their sizes, with the client and the website for their copy of the XML. Nothing in Redis.
 
+### The Sharklord's spells don't heal
+- Asked for by the owner. All ten oceanic spells (T0 to T8 and Rimejaw) healed 15 to 60 HP for each enemy bitten, up to three, and twice that as a Megalodon. Now none do. Damage, Frenzy, bleeding, slowing and MP costs are the same.
+- The tooltip's "Feeds" row, the blood motes flying back to the Sharklord (relic look 71, now retired) and the wiki's text are gone too.
+- Files: `Player.Maw.cs`, `CustomItems.xml`, `DoomedRealms.xml`, client `itemtip.rs`, `particles/maw.rs`, `particles/relic.rs`, `app/lang/*.json`, `tools/wiki_gear.py`.
+- Redis: nothing. Redeploys: the world server, the client, and the website for the wiki. An older client still shows the healing in its tooltip until it updates.
+
 ## Checks
 
+- **The Sharklord's healing:** all 1,251 server tests and the client's 256 pass, the language checks among them; the wiki built, and the Sharklord's and the oceanic spells' pages say nothing of healing. Not tried in the game.
 - **Oryx 3's and 4's sizes:** all 1,252 server tests pass (four failed in a first run, the one looked at on a Redis timeout, and passed in the next), and the client's 24 data tests. Their heights are worked out from their pictures and how the client scales them. Not looked at in the game.
 - **Muting:** all 1,252 server tests pass, 24 of them new; no line missing in any language, and the client's language tests. On an isolated stack with bots: muted from the page and by the command, told and stopped at once, still muted after coming in again, free after a minute by itself, unmuted both ways, an admin at the same address still talking, and admins refused. The page at a phone's width too. Not tried on two world servers at once, with the real client, or with a comment on the website.
 - **The Chat tab:** all 1,228 server tests, 15 of them new (the queue, the files, paging, filters, 30 days, a line cut short); the archive run on Linux too. On an isolated stack with a bot in the game and the page in a browser: every way of writing, what's refused, an answer to staff out of the game, filters, older lines, a phone's width, and the account server killed and started again with the page open. Scrying Glass and help lines were only tried made up, and nothing with the real client or two world servers.

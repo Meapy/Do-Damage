@@ -1703,8 +1703,6 @@
 "{n} damage to each enemy in its way": "{n} ดา​เม​จ​ต่อ​ศัตรู​ทุก​ตัว​ที่​ขวาง​ทาง",
 "Bite": "กัด",
 "Twice as much to the Bloodied (under half health)": "สอง​เท่า​ต่อ​เป้า​หมาย​โชก​เลือด (พลัง​ชีวิต​ต่ำ​กว่า​ครึ่ง)",
-"Feeds": "เขมือบ",
-"{n} HP for each enemy bitten, up to {k}": "{n} HP ต่อ​ศัตรู​แต่ละ​ตัว​ที่​ถูก​กัด สูงสุด {k} ตัว",
 "+{n} Speed and Dexterity a stack, up to {k}": "+{n} ความเร็ว​และ​ความ​คล่องแคล่ว​ต่อ​ชั้น สูงสุด {k} ชั้น",
 "Bites, kills and every fourth shot on the Bloodied add stacks": "การกัด การฆ่า และ​กระสุน​ทุก​นัด​ที่​สี่​ใส่​เป้า​หมาย​โชก​เลือด​เพิ่ม​ชั้น",
 "At full Frenzy it's a Megalodon: half again as big, and its bite bleeds": "เมื่อ​คลั่ง​เต็ม​ที่​จะ​กลาย​เป็น​เม​กา​โลด​อน: ใหญ่​ขึ้น​ครึ่ง​เท่า และ​รอย​กัด​ทำให้​เลือด​ไหล",

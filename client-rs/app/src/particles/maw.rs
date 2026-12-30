@@ -1,13 +1,11 @@
-//! The Sharklord's Maw of the Deep (the server's `Player.Maw.cs`): `ShowEffect` 41 looks 70 and
-//! 71 (`relic::look`), each with the spell's tier in `object_type` (16 more for a Megalodon), its
+//! The Sharklord's Maw of the Deep (the server's `Player.Maw.cs`): `ShowEffect` 41 look 70
+//! (`relic::look`), with the spell's tier in `object_type` (16 more for a Megalodon), its
 //! colour (`Player.MawColors`) and the Sharklord in `source_id`.
 //!
 //! - 70, the Maw: from the Sharklord (the target) a fin cuts through the floor to `pos1` over
 //!   `duration` ms, a wake of foam spreading behind it and a whirlpool opening ahead; there a
 //!   shark's jaws, `pos2.x` across, burst up out of the water and snap shut, throwing up a column
 //!   of spray. A Megalodon's are bigger, the gums red, the fin taller, and blood in the water.
-//! - 71, the feeding: the Sharklord bit `pos2.x` enemies round `pos1`: motes of their blood fly
-//!   to them.
 //!
 //! The Frenzy stat (0 to 5) is drawn round a Sharklord's feet as fins circling them
 //! (`draw_frenzy`, from `view.rs`), and to a Sharklord every Bloodied enemy (under half its
@@ -66,15 +64,11 @@ fn ease(t: f64) -> f64 {
 }
 
 impl Particles {
-    /// Looks 70 and 71 (`relic` hands them here).
-    pub(super) fn maw_look(&mut self, e: &ShowEffect, which: u8, world: &World, now: i32) {
+    /// Look 70 (`relic` hands it here).
+    pub(super) fn maw_look(&mut self, e: &ShowEffect, world: &World, now: i32) {
         let to = (e.pos1.x as f64, e.pos1.y as f64);
         let color = e.color & 0xFF_FFFF;
         let megalodon = e.object_type >= 16;
-        if which == look::FEED {
-            self.feed(to, e.target_object_id, (e.pos2.x as usize).clamp(1, 3), megalodon, world);
-            return;
-        }
         let radius = (e.pos2.x as f64).clamp(0.5, 8.0);
         let ms = e.duration.clamp(40, 1000);
         let from = world.objects.get(&e.target_object_id).map_or((to.0 - 2.0, to.1), |o| (o.x, o.y));
@@ -146,22 +140,6 @@ impl Particles {
         }
     }
 
-    /// The Sharklord (`to`) feeding on `n` enemies bitten round `at`: a faint thread of red motes
-    /// drawn back to them.
-    fn feed(&mut self, at: (f64, f64), to: i32, n: usize, megalodon: bool, world: &World) {
-        let mut p = Particle::new(at.0, at.1, 0.4, BLOOD_LIGHT, 90.0, 220, Motion::Spark);
-        p.opacity = 0.6;
-        self.add(p);
-        let Some((tx, ty)) = world.objects.get(&to).map(|o| (o.x, o.y)) else { return };
-        let speed = ((tx - at.0).hypot(ty - at.1) / 420.0).max(0.008);
-        for i in 0..n * if megalodon { 3 } else { 2 } {
-            let (ox, oy) = (self.pm(0.5), self.pm(0.5));
-            let mut p = Particle::new(at.0 + ox, at.1 + oy, 0.5, if i % 2 == 0 { BLOOD_LIGHT } else { 0xFFD0D8 }, 55.0, 1400, Motion::Seek { id: to, tx, ty, speed });
-            p.delay = 60 * i as i32;
-            p.alpha = 0.85;
-            self.add(p);
-        }
-    }
     pub(super) fn maw_update(&mut self, now: i32) {
         self.maws.retain(|m| now < m.until());
     }
@@ -335,26 +313,20 @@ pub fn draw_blood(r: &mut Renderer, cx: f32, top: f32, tile: f32, id: i32, now: 
 }
 
 impl Particles {
-    /// `--effect 270` and `271` (tests): a Megalodon Tooth's Maw from us to four tiles right of us
-    /// (270 as a Megalodon, its feeding after), or only the feeding (271).
-    pub(super) fn test_maw(&mut self, which: u8, world: &World, now: i32) {
+    /// `--effect 270` (tests): a Megalodon Tooth's Maw, a Megalodon's, from us to four tiles right of us.
+    pub(super) fn test_maw(&mut self, world: &World, now: i32) {
         let Some(me) = world.player() else { return };
         let pos1 = bsk_proto::WorldPos { x: me.x as f32 + 4.0, y: me.y as f32 };
-        let e = |look: u8, x: f32, duration: i32| ShowEffect {
+        let e = ShowEffect {
             effect_type: 41,
             target_object_id: me.id,
             pos1,
-            pos2: bsk_proto::WorldPos { x, y: look as f32 },
+            pos2: bsk_proto::WorldPos { x: 5.25, y: look::MAW as f32 },
             color: 0xFFFF3C50,
-            duration,
+            duration: 220,
             object_type: 8 + 16,
             source_id: Some(me.id),
         };
-        if which == look::MAW {
-            self.relic(&e(look::MAW, 5.25, 220), world, now);
-            self.delayed.push((now + 220, e(look::FEED, 3.0, 0)));
-        } else {
-            self.relic(&e(look::FEED, 3.0, 0), world, now);
-        }
+        self.relic(&e, world, now);
     }
 }

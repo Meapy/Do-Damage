@@ -1197,8 +1197,8 @@ pub(crate) fn activate_rows(a: &Element, share: f64, dmg: f64, wis: Option<i32>)
                 finale,
             ]
         }
-        // a Sharklord's oceanic spell (the server's `Player.Maw.cs`: `FeedMax`, `FrenzyMax`,
-        // `FrenzySpeed`, `FrenzyBloodHits`, `MegalodonPercent`)
+        // a Sharklord's oceanic spell (the server's `Player.Maw.cs`: `FrenzyMax`, `FrenzySpeed`,
+        // `FrenzyBloodHits`, `MegalodonPercent`)
         "DeepMaw" => {
             let (way, c1, b1) = hurt("totalDamage");
             let (bite, c2, b2) = hurt("impactDamage");
@@ -1207,7 +1207,6 @@ pub(crate) fn activate_rows(a: &Element, share: f64, dmg: f64, wis: Option<i32>)
                 Row { label: tr("On the way").to_owned(), value: tf!("{n} damage to each enemy in its way", n = way), changed: c1, base: b1 },
                 Row { label: tr("Bite").to_owned(), value: tf!("{n} damage within {range}", n = bite, range = tiles(num_of("radius"))), changed: c2, base: b2 },
                 row("", tr("Twice as much to the Bloodied (under half health)").to_owned()),
-                row(tr("Feeds"), tf!("{n} HP for each enemy bitten, up to {k}", n = num_of("amount"), k = 3)),
                 row(tr("Frenzy"), tf!("+{n} Speed and Dexterity a stack, up to {k}", n = 4, k = crate::particles::maw::FRENZY_MAX)),
                 row("", tr("Bites, kills and every fourth shot on the Bloodied add stacks").to_owned()),
                 row("", tr("At full Frenzy it's a Megalodon: half again as big, and its bite bleeds").to_owned()),

@@ -241,7 +241,7 @@ pub struct Particles {
     /// 67 to 69).
     seals: Vec<decree::SealLook>,
     crowns: Vec<decree::Crown>,
-    /// The Sharklords' Maws of the Deep: their fins and jaws (`maw.rs`, looks 70 and 71).
+    /// The Sharklords' Maws of the Deep: their fins and jaws (`maw.rs`, look 70).
     maws: Vec<maw::MawLook>,
     /// The Vaelith's Wings of Judgement (`judgement.rs`, looks 74 to 76): when each one's wings
     /// began to fold, and the stars where they opened.
@@ -1833,8 +1833,9 @@ mod tests {
     fn relic_looks_show_then_go() {
         let world = World::new(10, 10, "test", 1);
         let mut p = Particles::default();
-        // (118 to 121: the Arena's pickups, drawn by `arenapowers.rs`, not here; 126 only fades a line)
-        for look in (1..=relic::look::LAST).filter(|l| !(118..=121).contains(l) && *l != relic::look::GLYPH_FADE) {
+        // (118 to 121: the Arena's pickups, drawn by `arenapowers.rs`, not here; 126 only fades a line;
+        // 71 is retired)
+        for look in (1..=relic::look::LAST).filter(|l| !(118..=121).contains(l) && *l != relic::look::GLYPH_FADE && *l != relic::look::RETIRED_FEED) {
             let mut e = effect(41, 99, (5.0, 5.0), (2.0, look as f32));
             e.duration = 1500;
             p.show_effect(&e, &world, 0);

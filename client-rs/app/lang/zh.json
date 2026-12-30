@@ -1703,8 +1703,6 @@
 "{n} damage to each enemy in its way": "对途经的每个敌人造成 {n} 伤害",
 "Bite": "撕咬",
 "Twice as much to the Bloodied (under half health)": "对残血敌人（生命低于一半）伤害翻倍",
-"Feeds": "进食",
-"{n} HP for each enemy bitten, up to {k}": "每咬中一个敌人恢复 {n} HP，最多 {k} 个",
 "+{n} Speed and Dexterity a stack, up to {k}": "每层速度和敏捷 +{n}，最多 {k} 层",
 "Bites, kills and every fourth shot on the Bloodied add stacks": "撕咬、击杀以及对残血敌人的每第四次命中会叠加层数",
 "At full Frenzy it's a Megalodon: half again as big, and its bite bleeds": "狂热叠满后化身巨齿鲨：体型增大一半，撕咬附带流血",

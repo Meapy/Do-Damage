@@ -1703,8 +1703,6 @@
 "{n} damage to each enemy in its way": "경로의 적마다 {n} 피해",
 "Bite": "물어뜯기",
 "Twice as much to the Bloodied (under half health)": "상처 입은 적(체력 절반 미만)에게 두 배",
-"Feeds": "포식",
-"{n} HP for each enemy bitten, up to {k}": "물어뜯은 적마다 {n} HP, 최대 {k}마리",
 "+{n} Speed and Dexterity a stack, up to {k}": "중첩당 속도·민첩 +{n}, 최대 {k}중첩",
 "Bites, kills and every fourth shot on the Bloodied add stacks": "물어뜯기, 처치, 상처 입은 적에게 네 번째 적중마다 중첩 증가",
 "At full Frenzy it's a Megalodon: half again as big, and its bite bleeds": "광폭화 최대 중첩 시 메갈로돈으로 변신: 크기 1.5배, 물어뜯기에 출혈 추가",

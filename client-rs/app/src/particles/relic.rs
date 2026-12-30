@@ -169,8 +169,9 @@ pub mod look {
     /// Sharklord) a fin to pos1 over `duration` ms, and jaws there pos2.x across;
     /// `object_type` the spell's tier, 16 more for a Megalodon.
     pub const MAW: u8 = 70;
-    /// The Sharklord (the target) feeding on pos2.x enemies bitten round pos1.
-    pub const FEED: u8 = 71;
+    /// Retired: the Sharklord healing off its bites. It draws nothing; the number isn't used again.
+    #[cfg(test)]
+    pub const RETIRED_FEED: u8 = 71;
     /// The Scroll of the Unwilling (`Player.Unwilling.cs`): an enemy that fell near a Summoner's
     /// summons rising at pos1 as a frozen thrall (the target) for `duration` ms: frost spreading,
     /// ice climbing up out of the ground, its soul pulled back in; mist round it while it lasts.
@@ -1008,8 +1009,8 @@ impl Particles {
             return;
         }
         // and the Sharklord's Maw of the Deep
-        if (look::MAW..=look::FEED).contains(&look) {
-            self.maw_look(e, look, world, now);
+        if look == look::MAW {
+            self.maw_look(e, world, now);
             return;
         }
         // and the Vaelith's Descent
@@ -2534,8 +2535,8 @@ impl Particles {
                 self.test_decree(which, world, now);
                 return;
             }
-            look::MAW..=look::FEED => {
-                self.test_maw(which, world, now);
+            look::MAW => {
+                self.test_maw(world, now);
                 return;
             }
             look::FOLD..=look::LANCES => {

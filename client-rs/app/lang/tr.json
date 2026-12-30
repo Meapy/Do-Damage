@@ -1703,8 +1703,6 @@
 "{n} damage to each enemy in its way": "Yolundaki her düşmana {n} hasar",
 "Bite": "Isırık",
 "Twice as much to the Bloodied (under half health)": "Yaralılara iki katı (canı yarının altında)",
-"Feeds": "Beslenme",
-"{n} HP for each enemy bitten, up to {k}": "Isırılan her düşman için {n} HP, en fazla {k}",
 "+{n} Speed and Dexterity a stack, up to {k}": "Yük başına +{n} Hız ve Çeviklik, en fazla {k}",
 "Bites, kills and every fourth shot on the Bloodied add stacks": "Isırıklar, öldürmeler ve Yaralılara her dördüncü atış yük ekler",
 "At full Frenzy it's a Megalodon: half again as big, and its bite bleeds": "Çılgınlık doluyken bir Megalodon: bir buçuk kat büyük ve ısırığı kanatır",

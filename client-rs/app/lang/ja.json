@@ -1703,8 +1703,6 @@
 "{n} damage to each enemy in its way": "進路上の敵それぞれに{n}ダメージ",
 "Bite": "噛みつき",
 "Twice as much to the Bloodied (under half health)": "手負い（HP半分未満）の敵には2倍",
-"Feeds": "捕食",
-"{n} HP for each enemy bitten, up to {k}": "噛んだ敵1体につきHP {n}、最大{k}体",
 "+{n} Speed and Dexterity a stack, up to {k}": "1スタックごとに速度と器用さ+{n}、最大{k}",
 "Bites, kills and every fourth shot on the Bloodied add stacks": "噛みつき、撃破、手負いの敵への4発目ごとにスタック増加",
 "At full Frenzy it's a Megalodon: half again as big, and its bite bleeds": "狂乱が最大でメガロドンに：大きさ1.5倍、噛みつきが出血を付与",
