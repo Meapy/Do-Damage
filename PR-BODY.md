@@ -18,6 +18,9 @@ Release 2.7.11: players can track any dungeon, monster or land of the realm, who
 ### Items
 - **Log Slog and Sword Shield:** the Elder Spider Queen drops each a fifth as often, and the Divine Forge pays 100 fame for one instead of 500.
 
+### Realm Pass
+- **No more gold in the Wayfarer's Cache:** its 50 gold is gone, and everything else in it comes a little more often.
+
 ### Hard Mode
 - **Twice the vault with a Gilded Realm Pass:** each Hard Mode character can keep 16 items in the vault instead of 8 while the pass is Gilded.
 
@@ -140,8 +143,13 @@ Release 2.7.11: players can track any dungeon, monster or land of the realm, who
 - Files: `Player.Maw.cs`, `CustomItems.xml`, `DoomedRealms.xml`, client `itemtip.rs`, `particles/maw.rs`, `particles/relic.rs`, `app/lang/*.json`, `tools/wiki_gear.py`.
 - Redis: nothing. Redeploys: the world server, the client, and the website for the wiki. An older client still shows the healing in its tooltip until it updates.
 
+### No gold in the Wayfarer's Cache
+- Asked for by the owner. The 50 gold (weight 6 of 117, about 1 cache in 20) is out of the cache's table and not replaced. The other 13 rewards keep their weights, now of 111. The pass tiers' gold is the same.
+- File: `pass.json`. Redis: nothing. Redeploys: the world server.
+
 ## Checks
 
+- **The Wayfarer's Cache:** the Realm Pass tests pass, which read the real `pass.json`. Not opened in the game.
 - **The Sharklord's healing:** all 1,251 server tests and the client's 256 pass, the language checks among them; the wiki built, and the Sharklord's and the oceanic spells' pages say nothing of healing. Not tried in the game.
 - **Oryx 3's and 4's sizes:** all 1,252 server tests pass (four failed in a first run, the one looked at on a Redis timeout, and passed in the next), and the client's 24 data tests. Their heights are worked out from their pictures and how the client scales them. Not looked at in the game.
 - **Muting:** all 1,252 server tests pass, 24 of them new; no line missing in any language, and the client's language tests. On an isolated stack with bots: muted from the page and by the command, told and stopped at once, still muted after coming in again, free after a minute by itself, unmuted both ways, an admin at the same address still talking, and admins refused. The page at a phone's width too. Not tried on two world servers at once, with the real client, or with a comment on the website.
