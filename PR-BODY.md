@@ -10,6 +10,7 @@ Release 2.7.11: players can track any dungeon, monster or land of the realm, who
 
 ### Dungeons
 - **The Elder Tomb's last god goes to its hall:** a god raised with a Necromantic Relic once all three were dead stayed in the tomb. Now it opens the way to the Hall of Judgement as the others do.
+- **A bigger Oryx in his Sanctuary:** Oryx the Celestial Mad God stands a fifth larger. His fight is the same.
 
 ### Items
 - **Log Slog and Sword Shield:** the Elder Spider Queen drops each a fifth as often, and the Divine Forge pays 100 fame for one instead of 500.
@@ -126,8 +127,13 @@ Release 2.7.11: players can track any dungeon, monster or land of the realm, who
 - It leaves out monsters nobody meets or that leave no loot, so four pets (Chick, Turkey, Sheepdog, Golden Sheepdog) name no monster but say how else to get them.
 - Files: `tools/wiki_pets.py` (new), `wiki_site.py`, `wiki_loot.py`, `website/wiki/pets.md`, `wiki.css`. Redis: nothing. Redeploys: the website.
 
+### Oryx 3 a fifth larger
+- His `<Size>` is 120 instead of 100 (`oryxSanctuaryObjects.xml`), so he stands about 39 pixels tall at 1x instead of 32: a little over Oryx 4 (34), under Oryx 5. Looks only: health, shots and what hits him are as they were. Oryx 5's past self and Lil' Celestial Oryx keep their sizes.
+- Redeploys: the world server, which tells clients his size, with the client and the website for their copy of the XML. Nothing in Redis.
+
 ## Checks
 
+- **Oryx 3's size:** all 1,252 server tests pass (four failed in a first run, the one looked at on a Redis timeout, and passed in the next), and the client's 24 data tests. His height is worked out from his picture and how the client scales it. Not looked at in the game.
 - **Muting:** all 1,252 server tests pass, 24 of them new; no line missing in any language, and the client's language tests. On an isolated stack with bots: muted from the page and by the command, told and stopped at once, still muted after coming in again, free after a minute by itself, unmuted both ways, an admin at the same address still talking, and admins refused. The page at a phone's width too. Not tried on two world servers at once, with the real client, or with a comment on the website.
 - **The Chat tab:** all 1,228 server tests, 15 of them new (the queue, the files, paging, filters, 30 days, a line cut short); the archive run on Linux too. On an isolated stack with a bot in the game and the page in a browser: every way of writing, what's refused, an answer to staff out of the game, filters, older lines, a phone's width, and the account server killed and started again with the page open. Scrying Glass and help lines were only tried made up, and nothing with the real client or two world servers.
 - **Tracking and the lands:** all 1,213 server tests and the client's pass, new ones among them for the lands of many maps, for every dungeon of the realm having someone to track, and for the messages' bytes. No line is missing in any language, and the browser client compiles. On an isolated stack, in the client: the window, search, a dungeon's page, the box and arrow, the next monster once one dies, the way to an opened portal, Teleport to a waystone, the lands' names (English and German) and the phone layout. The wiki built, its links checked, all 258 copied commands matched with the server's names, and its pages looked at, at a phone's width too. Not tried in a browser, on a real phone, or with a realm carried over from the live server.

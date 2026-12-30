@@ -676,7 +676,7 @@
       </AltTexture>
       <HitSound>monster/oryx_hit</HitSound>
       <DeathSound>monster/oryx_death</DeathSound>
-      <Size>100</Size>
+      <Size>120</Size>
       <MaxHitPoints>750000</MaxHitPoints>
       <Defense>75</Defense>
       <Exp>200000</Exp>
