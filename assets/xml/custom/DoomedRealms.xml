@@ -13687,7 +13687,7 @@
 		<Oryx />
 		<StasisImmune />
 		<NoArticle />
-		<Size>170</Size>
+		<Size>205</Size>
 		<MaxHitPoints>150000</MaxHitPoints>
 		<Defense>65</Defense>
 		<XpMult>0.65</XpMult>

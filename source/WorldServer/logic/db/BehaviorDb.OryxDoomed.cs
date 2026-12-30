@@ -207,7 +207,7 @@ namespace WorldServer.logic
                 new ReturnToSpawn(1.5),
                 new Flash(0xFFFF4400, 0.25, 16),
                 new Taunt(true, "ENOUGH! Witness the true fire of the Inferno!") { Bubble = false },
-                new ChangeSize(15, 195),
+                new ChangeSize(15, 235),
                 new Shoot(0, 24, 15, projectileIndex: 16, fixedAngle: 0, coolDownOffset: 1500, coolDown: 90000),
                 new Shoot(0, 24, 15, projectileIndex: 2, fixedAngle: 7.5, coolDownOffset: 2100, coolDown: 90000),
                 new Shoot(0, 24, 15, projectileIndex: 4, fixedAngle: 0, coolDownOffset: 2700, coolDown: 90000),
