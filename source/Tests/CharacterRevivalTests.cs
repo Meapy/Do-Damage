@@ -240,6 +240,36 @@ namespace Tests
             Assert.False(_db.HashExists("account.17", "gifts"));
         }
 
+        [Theory]
+        // the first revival leaves it; a later one takes it, one of the two there
+        [InlineData(0, Gift, new[] { Gift, Sword, Ring, Gift }, false)]
+        [InlineData(1, Gift, new[] { Gift }, true)]
+        // gone from the chest: nothing else goes for it, not even the character's own of its kind
+        [InlineData(1, Robe, new[] { Gift, Gift }, false)]
+        // the one Ring there is the one given back
+        [InlineData(1, Ring, new[] { Gift, Gift }, false)]
+        public async Task ALaterRevivalTakesTheSpinsPrizeOnlyFromTheGiftChest(int revivals, ushort prize, ushort[] gifts, bool takenBack)
+        {
+            await DieWithItems(revivals);
+            await new DbDeath(new DbAccount(_db, 17), 4) { SpinPrize = prize }.FlushAsync();
+
+            var items = revivals == 0 ? Array.Empty<ushort>() : new[] { Sword, Sword, Ring };
+            Assert.Equal(takenBack ? items.Append(prize) : items, Revive().Items);
+            AssertItems(gifts, revivals == 0 ? 2 : 1, Sword, Robe, None, Sword, Ring);
+        }
+
+        [Fact]
+        public async Task APrizeIsTakenWhenTheDeathGaveNothingElse()
+        {
+            await DieWithItems(revivals: 1);
+            var death = new DbDeath(new DbAccount(_db, 17), 4);
+            death.ClearRewards();
+            death.SpinPrize = Gift;
+            await death.FlushAsync();
+            Assert.Equal(new[] { Gift }, Revive().Items);
+            AssertItems(new[] { Sword, Ring, Gift }, 2, Sword, Robe, None, Sword, Ring);
+        }
+
         [Fact]
         public async Task ADeathWithoutRewardsForgetsTheOnesBefore()
         {

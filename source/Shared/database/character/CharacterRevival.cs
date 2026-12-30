@@ -10,7 +10,7 @@ using StackExchange.Redis;
 
 namespace Shared.database.character
 {
-    /// <summary>What a revival took back: fame off the account, and the types of the items the death gave back.</summary>
+    /// <summary>What a revival took back: fame off the account, and the types of the items the death gave back and of its spin's prize.</summary>
     public sealed record RevivalTaken(int Fame, ushort[] Items)
     {
         public static readonly RevivalTaken Nothing = new(0, Array.Empty<ushort>());
@@ -21,7 +21,8 @@ namespace Shared.database.character
     /// (<c>dead.&lt;account&gt;</c>) and the Legends: every board and Recent Deaths, which the
     /// Scrying Glass's Replays tab lists too. The death's own record (<see cref="DbDeath"/>) and
     /// its replay stay in Redis, listed nowhere. The first revival leaves the account the fame the
-    /// death paid and the items it gave back; every later one takes both back (not the death spin's prize).
+    /// death paid and the items it gave back; every later one takes both back, and
+    /// the death spin's prize while it's still in the Gift Chest.
     /// </summary>
     public static class CharacterRevival
     {
@@ -34,6 +35,10 @@ namespace Shared.database.character
         /// <summary>The items reviving this dead character takes back, by type: those its last death gave back, but for its first revival.</summary>
         public static ushort[] ItemsOwed(DbChar character) =>
             character.Revivals > 0 ? new DbDeath(character.Account, character.CharId).KeptTypes : Array.Empty<ushort>();
+
+        /// <summary>The death spin's prize reviving this dead character takes back if the Gift Chest still has it (0 none).</summary>
+        public static ushort PrizeOwed(DbChar character) =>
+            character.Revivals > 0 ? (ushort)new DbDeath(character.Account, character.CharId).SpinPrize : (ushort)0;
 
         public static bool TryRevive(IDatabase db, DbAccount account, DbChar character, string lockToken) =>
             TryRevive(db, account, character, lockToken, out _);
@@ -75,12 +80,13 @@ namespace Shared.database.character
 
         // The items the death gave back, each from where it was put: its own entry in the Marketplace box, or
         // the Gift Chest. The character still has the ones it died with, so when a copy has left there (kept,
-        // used, sold), the character's goes instead.
+        // used, sold), the character's goes instead. The spin's prize was never the character's: it goes only
+        // while it's in the Gift Chest.
         private static ushort[] TakeItems(IDatabase db, ITransaction transaction, DbAccount account, DbChar character)
         {
             var death = new DbDeath(account, character.CharId);
             var plain = death.KeptTypes.ToList();
-            if (plain.Count == 0)
+            if (plain.Count == 0 && death.SpinPrize == 0)
                 return Array.Empty<ushort>();
 
             var taken = new List<ushort>();
@@ -124,6 +130,12 @@ namespace Shared.database.character
                 }
                 else
                     OffCharacter(type, false);
+            var prize = (ushort)death.SpinPrize;
+            if (prize != 0 && gifts.Remove(prize))
+            {
+                fromGifts++;
+                taken.Add(prize);
+            }
             if (fromGifts > 0)
             {
                 transaction.AddCondition(Condition.HashEqual(account.Key, "gifts", had));

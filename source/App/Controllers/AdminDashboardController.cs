@@ -723,7 +723,8 @@ namespace App.Controllers
                 fame = character.Fame,
                 // what reviving it takes off the account (nothing the first time)
                 fameOwed = CharacterRevival.FameOwed(character),
-                itemsOwed = CharacterRevival.ItemsOwed(character).Select(type => GoldItemName("item", type)).ToArray()
+                itemsOwed = CharacterRevival.ItemsOwed(character).Select(type => GoldItemName("item", type)).ToArray(),
+                prizeOwed = CharacterRevival.PrizeOwed(character) is > 0 and var prize ? GoldItemName("item", prize) : null
             };
         }
 

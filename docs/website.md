@@ -109,7 +109,7 @@ eight-hour, sliding, HttpOnly, Secure, SameSite=Strict cookie.
   it on, and can't be taken back). The account server's log names the admin for a pass and for a revive.
 - **What a revive takes back:** a character's first revival leaves the account the fame its death paid and the items it
   gave back; every later one takes the last death's back: fame as far as the account still has it, items from the Gift
-  Chest or the Marketplace box, else off the character (`CharacterRevival`; the page says what first).
+  Chest or the Marketplace box, else off the character, and the spin's prize if the chest still has it (`CharacterRevival`; the page says what first).
 - **Chat:** the world servers put every line on the Redis list `chat.queue` (`ChatManager.Log`, `ChatLog`:
   Local, All, Guild, Party, PMs, the Scrying Glass, help calls; no NPCs, market listings, commands or IPs).
   The account server takes them off each second into `logs/chat/<yyyy-MM-dd>.jsonl` (`ChatService`,

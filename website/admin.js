@@ -1477,6 +1477,7 @@
     if (owed > 0) takes.push("The " + fmt(owed) + " fame its last death paid comes off the account.");
     if (itemsOwed.length) takes.push("The items that death gave back are taken: " + itemsOwed.join(", ") +
       ". One that's no longer in the Gift Chest or the Marketplace box comes off the character.");
+    if (button.dataset.prizeOwed) takes.push("Its death spin's prize, " + button.dataset.prizeOwed + ", is taken if it's still in the Gift Chest.");
     if (!window.confirm(button.getAttribute("aria-label") + "? Its saved progress and equipment will be kept." +
       (takes.length ? "\n\nIt has been revived before. " + takes.join(" ") : ""))) return;
 
@@ -1647,6 +1648,7 @@
       revive.dataset.reviveChar = String(character.charId);
       revive.dataset.fameOwed = String(character.fameOwed || 0);
       revive.dataset.itemsOwed = JSON.stringify(character.itemsOwed || []);
+      revive.dataset.prizeOwed = character.prizeOwed || "";
       revive.setAttribute("aria-label", "Revive " + character.class + " for " + account.name);
       action.appendChild(revive);
       tr.appendChild(action);
