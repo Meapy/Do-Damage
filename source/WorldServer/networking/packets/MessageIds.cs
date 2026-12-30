@@ -298,6 +298,14 @@ public enum MessageId : byte
     // kept in it, its limits and what the next ones cost, with what the act came to (KEY_PETS).
     KEY_PETS_ACT = 189,
     KEY_PETS = 190,
+    // Tracking in the realm (the Rust client 2.7.11's Track window; RealmManager.Track.cs): the client
+    // asks for the list of what there is, or has something tracked or no more (TRACK), and gets the
+    // list (TRACK_LIST), where what it tracks is as that changes (TRACK_STATE), and from then on in
+    // that world each land it walks into (LAND_HERE). An older server ignores the ask.
+    TRACK = 191,
+    TRACK_LIST = 192,
+    TRACK_STATE = 193,
+    LAND_HERE = 194,
     // The Crucible's climb (Rust client 2.6.4, CrucibleWorld.cs): lobby countdowns, ascents,
     // champions arriving, their phases, floors cleared and the victory, for its banners and sky.
     CRUCIBLE = 175,

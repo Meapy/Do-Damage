@@ -574,7 +574,7 @@ namespace WorldServer.core.worlds
 
         private const int SentryHealth = 45000;     // before the players near it scale it (EventHealthShare)
 
-        private const string SentryId = "LH Lost Sentry";
+        internal const string SentryId = "LH Lost Sentry";
 
         private void WakeSentry(bool announce)
         {

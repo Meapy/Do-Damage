@@ -11,6 +11,7 @@ using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Threading;
+using System.Threading.Tasks;
 using WorldServer.core.commands;
 using WorldServer.core.connection;
 using WorldServer.core.miscfile;
@@ -39,6 +40,9 @@ namespace WorldServer.core
         public ConnectionListener ConnectionListener { get; private set; }
         public ChatManager ChatManager { get; private set; }
         public BehaviorDb BehaviorDb { get; private set; }
+        private readonly Lazy<core.worlds.realm2.RealmFinder> _finder;
+        /// <summary>What there is to track in a realm (Player.Track): read from the behaviours once.</summary>
+        public core.worlds.realm2.RealmFinder RealmFinder => _finder.Value;
         public CommandManager CommandManager { get; private set; }
         public DbEvents DbEvents { get; private set; }
         public ISManager InterServerManager { get; private set; }
@@ -90,6 +94,7 @@ namespace WorldServer.core
             ChatManager = new ChatManager(this);
             Spectators = new core.spectate.SpectatorHub(this);
             BehaviorDb = new BehaviorDb(this);
+            _finder = new(() => new core.worlds.realm2.RealmFinder(Resources.GameData, new logic.PortalSources(BehaviorDb, Resources.GameData, Resources.ResourcePath)));
             Company = new core.adventurers.Company(this);
             CommandManager = new CommandManager();
             DbEvents = new DbEvents(this);
@@ -113,6 +118,7 @@ namespace WorldServer.core
             MobDrops.Initialize(this);
             BehaviorDb.Initialize();
             Loot.InitializeUntieredPool(this);
+            _ = Task.Run(() => RealmFinder.Sources.Count);     // read before anyone asks
             MerchantLists.Initialize(this);
             WorldManager.Initialize();
             InterServerManager.Initialize();
