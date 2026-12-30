@@ -23,8 +23,6 @@ dotnet test source\Tests                                                       #
   changes them reads its own.
 - **A dozen failures together** with builds running beside them are often a test's own Redis not starting in
   time: run it again alone before believing them.
-- **Several `dotnet test` at once** (parts by `--filter`) can cost a whole class its test Redis (each picks a free
-  port, and two may pick the same): `ConnectionReset`, then timeouts. Run that part again on its own.
 - **`dotnet test --no-build` that prints nothing** and exits 0 ran no tests: build `Tests` first.
 - **Tests in parts at once** (`--filter`): keep every class that uses `MarketRedis` in one process, or two may
   end up on one Redis. Many blocking Redis calls at once need `TaskCreationOptions.LongRunning`.
