@@ -107,6 +107,8 @@ eight-hour, sliding, HttpOnly, Secure, SameSite=Strict cookie.
 - **It changes only four things:** what it writes in the chat and who is muted (below), reviving a dead character while its account is offline, and giving pass
   tiers or XP (`POST admin-dashboard/pass`; it waits in `pass.given.<account>` until the world server puts
   it on, and can't be taken back). The account server's log names the admin for a pass, not for a revive.
+- **A revive and fame:** a character's first revival leaves the account the fame its death paid; every later one takes
+  back the last death's, as far as the account still has it (`CharacterRevival`; the page says how much first).
 - **Chat:** the world servers put every line on the Redis list `chat.queue` (`ChatManager.Log`, `ChatLog`:
   Local, All, Guild, Party, PMs, the Scrying Glass, help calls; no NPCs, market listings, commands or IPs).
   The account server takes them off each second into `logs/chat/<yyyy-MM-dd>.jsonl` (`ChatService`,

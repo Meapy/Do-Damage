@@ -1081,8 +1081,8 @@ namespace Shared.database
             return trans.Execute();
         }
 
-        public bool ReviveCharacter(DbAccount acc, DbChar character) =>
-            CharacterRevival.TryRevive(_db, acc, character, acc?.LockToken);
+        public bool ReviveCharacter(DbAccount acc, DbChar character, out int fameTaken) =>
+            CharacterRevival.TryRevive(_db, acc, character, acc?.LockToken, out fameTaken);
 
         public int ForgetRevivedDeaths() => CharacterRevival.ForgetRevived(_db);
 

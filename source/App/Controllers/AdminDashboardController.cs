@@ -668,6 +668,7 @@ namespace App.Controllers
             if (account == null)
                 return NotFound(new { error = "That account no longer exists." });
 
+            int fameTaken;
             using (var accountLock = _core.Database.LockAccount(account))
             {
                 if (!accountLock.HasLock)
@@ -676,11 +677,11 @@ namespace App.Controllers
                 var character = _core.Database.LoadCharacter(account, charId);
                 if (character == null || !character.Dead)
                     return Conflict(new { error = "That character is no longer dead. Refresh the player record." });
-                if (!_core.Database.ReviveCharacter(account, character))
+                if (!_core.Database.ReviveCharacter(account, character, out fameTaken))
                     return Conflict(new { error = "The character could not be revived. Refresh the player record and try again." });
             }
 
-            return Ok(new { ok = true });
+            return Ok(new { ok = true, fameTaken });
         }
 
         private string ClassName(ushort type) => _core.Resources.GameData.ObjectDescs.TryGetValue(type, out var desc)
@@ -716,7 +717,9 @@ namespace App.Controllers
                 character.CharId,
                 @class = className,
                 character.Level,
-                fame = character.Fame
+                fame = character.Fame,
+                // what reviving it takes off the account (nothing the first time)
+                fameOwed = CharacterRevival.FameOwed(character)
             };
         }
 

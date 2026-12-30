@@ -51,6 +51,7 @@
     "vaultupgrade": "Vault chests",
     "characterslots": "Character slots",
     "skinpurchase": "Skins",
+    "revival": "Taken back by a revival",
     "goldstore": "Gold Store",
     "goldstorerefund": "Gold Store refunds",
     "hardmodeweek": "Hard Mode week prizes",
@@ -1470,23 +1471,27 @@
     if (!button || button.disabled) return;
     var accountId = button.dataset.accountId;
     var charId = button.dataset.reviveChar;
-    if (!window.confirm(button.getAttribute("aria-label") + "? Its saved progress and equipment will be kept.")) return;
+    var owed = Number(button.dataset.fameOwed);
+    if (!window.confirm(button.getAttribute("aria-label") + "? Its saved progress and equipment will be kept." +
+      (owed > 0 ? " It has been revived before, so the " + fmt(owed) + " fame its last death paid comes off the account." : ""))) return;
 
     el("player-revive-error").hidden = true;
     el("player-revive-success").hidden = true;
     button.disabled = true;
     var revived = false;
+    var taken = 0;
     request("revive", {
       method: "POST",
       headers: { "Content-Type": "application/x-www-form-urlencoded" },
       body: new URLSearchParams({ accountId: accountId, charId: charId })
-    }).then(function () {
+    }).then(function (result) {
       revived = true;
+      taken = result.fameTaken || 0;
       return request("player?id=" + encodeURIComponent(accountId));
     }).then(function (data) {
       if (route.view !== "player" || String(route.id) !== accountId) return;
       renderPlayer(data);
-      el("player-revive-success").textContent = "Character revived.";
+      el("player-revive-success").textContent = "Character revived." + (taken > 0 ? " " + fmt(taken) + " fame taken off the account." : "");
       el("player-revive-success").hidden = false;
     }).catch(function (error) {
       if (/session ended|sign-in required/i.test(error.message)) return failSession(error.message);
@@ -1634,6 +1639,7 @@
       revive.type = "button";
       revive.dataset.accountId = String(account.id);
       revive.dataset.reviveChar = String(character.charId);
+      revive.dataset.fameOwed = String(character.fameOwed || 0);
       revive.setAttribute("aria-label", "Revive " + character.class + " for " + account.name);
       action.appendChild(revive);
       tr.appendChild(action);

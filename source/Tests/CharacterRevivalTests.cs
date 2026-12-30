@@ -2,6 +2,7 @@ using System;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
+using Shared.database;
 using Shared.database.character;
 using Shared.database.account;
 using Shared.database.leaderboard;
@@ -106,6 +107,54 @@ namespace Tests
             Assert.Equal(1, CharacterRevival.ForgetRevived(_db));
             AssertListed((17, 5));
             Assert.Equal(0, CharacterRevival.ForgetRevived(_db));
+        }
+
+        [Fact]
+        public async Task EveryRevivalAfterTheFirstTakesTheDeathsFameBack()
+        {
+            await new DbAccount(_db, 17) { Name = "Player", Fame = 1000, TotalFame = 4000 }.FlushAsync();
+            _db.StringSet("lock:17", "admin-revival");
+            await new DbChar(new DbAccount(_db, 17), 4) { Stats = new[] { 850, 420 } }.FlushAsync();
+
+            // dies for this much fame, may spend some, and is revived
+            async Task<int> DieAndRevive(int fame, int spent = 0)
+            {
+                _db.SetRemove("alive.17", BitConverter.GetBytes(4));
+                _db.ListLeftPush("dead.17", BitConverter.GetBytes(4));
+                await new DbChar(new DbAccount(_db, 17), 4) { Dead = true, FinalFame = fame }.FlushAsync();
+                _db.HashIncrement("account.17", "fame", fame - spent);
+                _db.HashIncrement("account.17", "totalFame", fame);
+
+                var account = new DbAccount(_db, 17);
+                // refused: nothing is taken or counted
+                Assert.False(CharacterRevival.TryRevive(_db, account, new DbChar(account, 4), "different-lock", out var refused));
+                Assert.Equal(0, refused);
+                Assert.Equal(account.Fame, new DbAccount(_db, 17).Fame);
+                Assert.True(CharacterRevival.TryRevive(_db, account, new DbChar(account, 4), "admin-revival", out var taken));
+                return taken;
+            }
+
+            void AssertFame(int fame, int total, int revivals)
+            {
+                var account = new DbAccount(_db, 17);
+                Assert.Equal((fame, total, revivals), (account.Fame, account.TotalFame, new DbChar(account, 4).Revivals));
+            }
+
+            // the first keeps it
+            Assert.Equal(0, await DieAndRevive(5000));
+            AssertFame(6000, 9000, 1);
+
+            Assert.Equal(5200, await DieAndRevive(5200));
+            AssertFame(6000, 9000, 2);
+
+            Assert.Equal(5300, await DieAndRevive(5300));
+            AssertFame(6000, 9000, 3);
+
+            // spent already: what's left goes, and never below 0
+            Assert.Equal(1400, await DieAndRevive(5400, spent: 10000));
+            AssertFame(0, 9000, 4);
+
+            Assert.Equal(5200 + 5300 + 1400, AdminAnalytics.ReadEconomy(_db, DateTime.UtcNow, 17)["fame.spent." + CharacterRevival.FameSource]);
         }
 
         [Fact]

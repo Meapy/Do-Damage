@@ -14,6 +14,8 @@ namespace Shared.database.character
         public int Experience { get => GetValue<int>("exp"); set => SetValue("exp", value); }
         public int Fame { get => GetValue<int>("fame"); set => SetValue("fame", value); }
         public byte[] FameStats { get => GetValue<byte[]>("fameStats"); set => SetValue("fameStats", value); }
+        // how often staff have brought it back (CharacterRevival), counted since 2.7.11
+        public int Revivals { get => GetValue<int>("revivals"); set => SetValue("revivals", value); }
         public int FinalFame { get => GetValue<int>("finalFame"); set => SetValue("finalFame", value); }
         public bool HasBackpack { get => GetValue<bool>("hasBackpack"); set => SetValue("hasBackpack", value); }
         public int HealthStackCount { get => GetValue<int>("hpPotCount"); set => SetValue("hpPotCount", value); }
