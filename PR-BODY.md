@@ -1,4 +1,4 @@
-Release 2.7.11: players can track any dungeon, monster or land of the realm, whose lands are all there from the start, Hard Mode characters get twice the vault with a Gilded Realm Pass, Log Slog and Sword Shield drop less and sell for less, storage upgrades cost twice the fame, the Lil' Oryx pets are redrawn to match the Oryxes, six pets that never dropped now do (Cemetery and Toxic Sewers), the staff dashboard lists who gave each answer to "how did you find us", and more hooks for the servers' private part. Deploys the world server, the account server and the website, and publishes the client; nobody is disconnected.
+Release 2.7.11: players can track any dungeon, monster or land of the realm, whose lands are all there from the start, Hard Mode characters get rewards of their own for the quests and community goals they do themselves and twice the vault with a Gilded Realm Pass, Log Slog and Sword Shield drop less and sell for less, storage upgrades cost twice the fame, the Lil' Oryx pets are redrawn to match the Oryxes, six pets that never dropped now do (Cemetery and Toxic Sewers), the staff dashboard lists who gave each answer to "how did you find us", and more hooks for the servers' private part. Deploys the world server, the account server and the website, and publishes the client; nobody is disconnected.
 
 ## For players
 
@@ -26,6 +26,7 @@ Release 2.7.11: players can track any dungeon, monster or land of the realm, who
 
 ### Hard Mode
 - **Twice the vault with a Gilded Realm Pass:** each Hard Mode character can keep 16 items in the vault instead of 8 while the pass is Gilded.
+- **Rewards it can use:** what a Hard Mode character earns all by itself is its own: quests, First Steps, period bonuses and the Warcaller's community goals. Claim it on that character and the items wait in its own **reward chest**, in the Hard Mode court of your vault. The rest goes to your gift chest as before.
 - **Clearer about resurrection:** the rules shown when you make a Hard Mode character now say that resurrection rings and amulets don't work.
 
 ### Game
@@ -44,6 +45,14 @@ Release 2.7.11: players can track any dungeon, monster or land of the realm, who
 - **Storage upgrades cost twice the fame again:** 50 more of every potion in the Potion Storage costs 2,000 fame instead of 1,000. One more of every key, or of every pet, starts at 2,000 instead of 1,000, and still doubles after every five bought with fame. The price in gold stays at 100, and everything already bought stays.
 
 ## Details
+
+### Rewards a Hard Mode character earns are its own
+- Asked for by the owner. Quest and Warcaller items went to the gift chest, which a Hard Mode character can't take from. Now each quest and goal also counts what each Hard Mode character did itself. If that alone meets it (the whole quest, every quest of the period for its bonus, a goal's minimum share, or a top 3 place by its own part) and it does the claiming, the items go to its reward chest. Else they go to the gift chest as before. One claim an account; fame goes to the account either way.
+- The reward chest stands first in the Hard Mode court, gives only, and closes when empty; what doesn't fit its 8 slots waits. On the character's death or deletion the rest goes to the gift chest. Login rewards, gifts, achievements, the Realm Pass and the death spin are unchanged: they aren't one character's doing.
+- The client shows the character's own part in both windows and asks for a second click before a reward goes where that character can't use it. "Claim all" on a Hard Mode character takes only what it earned.
+- Files: `QuestBook.cs`, `QuestState.cs`, `HardGifts.cs`, `Database.cs`, `QuestTracker.cs`, `CommunityData.cs`, `CommunityGoals.cs`, `GiftChest.cs`, `HardModeRules.cs`, `VaultWorld.cs`, `Vault Garden.jm`, `quests.rs`, `community.rs`, `vault.rs`.
+- Redis: a new `hardGifts` field on characters, `community:<run>:hard`, and new optional fields in the quest progress. Nothing to migrate: a Hard Mode character's own count starts at zero, so quests under way at the deploy pay the account unless it does the whole goal after it. A world server of before that saves an account's quests drops the new fields.
+- Redeploys: the world server, the account server (deleting a character), the client and the website. An older client plays on without the new labels. Nobody is disconnected.
 
 ### Hard Mode's rules say resurrection items don't work
 - "Death is final" on the class page left players thinking a resurrection ring would still save them. It's two lines now: resurrection rings and amulets don't work, and it dies for good in the Arena and Crucible too. The rules themselves are the same.
@@ -209,6 +218,7 @@ Release 2.7.11: players can track any dungeon, monster or land of the realm, who
 
 ## Checks
 
+- **A Hard Mode character's own rewards:** all 2,284 server tests, new ones among them for who earned what, claims, the reward chest's list, death and deletion, and the client's 262 and the protocol's 36; no line missing in any language; the wiki's three pages built and read. On an isolated stack: First Steps, weekly quests, their bonus and two community goal tiers claimed into the reward chest, nine rewards taken in one visit with the chest refilling and closing, and what was left moved to the gift chest on death. Both windows and the vault looked at in the client, also in German, Russian and Japanese, and a normal character's vault. Not tried: the top 3's prize, deleting a character with rewards waiting, a real week of play, or an older client.
 - **Hard Mode's rules:** all client tests pass, the language checks among them, and the wiki's page is built and read. Looked at on the class page in English, German, Vietnamese and Thai: every line fits.
 - **The Tome of the Mushroom Tribes:** all 1,278 server tests, two of them new, and the client's pass; no line missing in any language; the wiki's tome page read. On an isolated stack a Priest with 75 Wisdom got +82 three times a cast, a second apart, and the mushroom went; planted too far off it healed nothing. Not tried with other players, more than ten or a turret.
 - **The Orb of Aether, the Perennial Cranium and Hanagasaku:** all 1,290 server tests pass, and no line is missing in any language. Each cast at a Pirate on an isolated stack: held for 4 seconds and then free, hit for 125 with 25 healed again and again, and hit for 900 a second and a half after the throw. The flower drew a second ring then, taken out since and not looked at again. Not tried on a boss or in a party.

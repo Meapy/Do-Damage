@@ -102,6 +102,8 @@
         // climb gets to them (CrucibleWorld)
         Crucible_Way,
         // the vault's Hard Mode court: where its chests stand (VaultWorld, HardVault)
-        Hard_Vault
+        Hard_Vault,
+        // and at the end of its path: the reward chest of the Hard Mode character visiting
+        Hard_Reward
     }
 }

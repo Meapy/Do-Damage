@@ -121,10 +121,10 @@ namespace WorldServer.core.net.handlers
 
                         if (item == null) // success
                         {
-                            if (from is GiftChest && stackTrans[slotFrom] != null)
+                            if (from is GiftChest gifts && stackTrans[slotFrom] != null)
                             {
                                 var trans = player.GameServer.Database.Conn.CreateTransaction();
-                                player.GameServer.Database.RemoveGift(player.Client.Account, stackTrans[slotFrom].ObjectType, trans);
+                                gifts.Release(player, stackTrans[slotFrom], trans);
                                 trans.Execute();
                             }
                             stackTrans[slotFrom] = null;
@@ -281,10 +281,10 @@ namespace WorldServer.core.net.handlers
                 var db = player.GameServer.Database;
                 var trans = db.Conn.CreateTransaction();
 
-                if (from is GiftChest && itemFrom != null) db.RemoveGift(player.Client.Account, itemFrom.ObjectType, trans);
-                if (to is GiftChest && itemTo != null) db.RemoveGift(player.Client.Account, itemTo.ObjectType, trans);
+                var released = (from is not GiftChest giftsFrom || itemFrom == null || giftsFrom.Release(player, itemFrom, trans))
+                    && (to is not GiftChest giftsTo || itemTo == null || giftsTo.Release(player, itemTo, trans));
 
-                if (trans.Execute())
+                if (released && trans.Execute())
                 {
                     while (queue.Count > 0)
                         queue.Dequeue()();
@@ -449,14 +449,14 @@ namespace WorldServer.core.net.handlers
 
         // The vault window (VaultContentsHandler): in their own vault, a player can move items
         // between their inventory and their vault chests, or between the chests, and take gifts out
-        // of its gift chests (ValidateEntities still allows a gift chest only with the player),
+        // of its gift chests and the Hard Mode reward chest (ValidateEntities still allows a gift chest only with the player),
         // from anywhere in it. Only the chests the vault made for its owner count; never another
         // account's vault.
         private static bool OwnVaultSwap(Player player, Entity from, Entity to)
         {
             if (player.World is not VaultWorld v || v.AccountId != player.AccountId)
                 return false;
-            bool ok(Entity e) => e == player || e is Container c && (v.VaultChests.Contains(c) || v.GiftChests.Contains(c));
+            bool ok(Entity e) => e == player || e is Container c && (v.VaultChests.Contains(c) || v.GiftChests.Contains(c) || v.RewardChest == c);
             return ok(from) && ok(to);
         }
 

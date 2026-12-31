@@ -11437,6 +11437,11 @@
 "−10 MP a second while they're out, none regained": "它們在場時每秒 −10 MP，且不回復",
 "−10 Wisdom for 3s.": "智慧 −10，持續 3 秒。",
 "−15 Speed for 4s.": "速度 −15，持續 4 秒。",
-"−20 Speed for 5s.": "速度 −20，持續 5 秒。"
+"−20 Speed for 5s.": "速度 −20，持續 5 秒。",
+"{0}: claim it in the quest log, and the reward is this character's own.": "{0}：在任務日誌領取，獎勵就歸這個角色所有。",
+"Hard Mode: this character earned none of these itself. Claim them one at a time to send them to your account's gift chest.": "困難模式：這些都不是這個角色自己贏得的。請逐一領取，送到你帳號的禮物箱。",
+"Your reward went to this character's reward chest, in the Hard Mode court of your vault: {0}.": "你的獎勵已送到這個角色的獎勵箱，在倉庫的困難模式庭院裡：{0}。",
+"Your {0} rewards went to this character's reward chest, in the Hard Mode court of your vault: {1}.": "你的 {0} 份獎勵已送到這個角色的獎勵箱，在倉庫的困難模式庭院裡：{1}。",
+"Hard Mode: this character takes out of the vault only what it put in and the rewards it earned itself.": "困難模式：這個角色只能從倉庫取出自己放入的物品和自己贏得的獎勵。"
 }
 }

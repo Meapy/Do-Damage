@@ -51,6 +51,9 @@ namespace Shared.database.character
         public int XPBoostTime { get => GetValue<int>("xpBoost"); set => SetValue("xpBoost", value); }
         // Hard Mode (Shared.resources.HardMode): chosen at creation, never changed
         public bool HardMode { get => GetValue<bool>("hard"); set => SetValue("hard", value); }
+        // the rewards a Hard Mode character earned itself and hasn't taken yet, by item type, for its
+        // reward chest in the vault: read only, changed through HardGifts
+        public ushort[] HardGifts => GetValue<ushort[]>("hardGifts") ?? Array.Empty<ushort>();
         public bool CompletedTrialOfSouls { get => GetValue<bool>("completedTrialOfSouls"); set => SetValue("completedTrialOfSouls", value); }
 
         public DbChar(DbAccount account, int charId, bool isAsync = false)

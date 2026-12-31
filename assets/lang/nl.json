@@ -11437,6 +11437,11 @@
 "−10 MP a second while they're out, none regained": "−10 MP per seconde zolang ze er zijn, zonder herstel",
 "−10 Wisdom for 3s.": "−10 Wijsheid voor 3s.",
 "−15 Speed for 4s.": "−15 Snelheid voor 4s.",
-"−20 Speed for 5s.": "−20 Snelheid voor 5s."
+"−20 Speed for 5s.": "−20 Snelheid voor 5s.",
+"{0}: claim it in the quest log, and the reward is this character's own.": "{0}: haal hem op in het missielogboek, en de beloning is van dit personage.",
+"Hard Mode: this character earned none of these itself. Claim them one at a time to send them to your account's gift chest.": "Harde Modus: dit personage heeft hier zelf niets van verdiend. Haal ze een voor een op om ze naar de cadeaukist van je account te sturen.",
+"Your reward went to this character's reward chest, in the Hard Mode court of your vault: {0}.": "Je beloning is naar de beloningskist van dit personage gegaan, op de binnenplaats van de Harde Modus in je kluis: {0}.",
+"Your {0} rewards went to this character's reward chest, in the Hard Mode court of your vault: {1}.": "Je {0} beloningen zijn naar de beloningskist van dit personage gegaan, op de binnenplaats van de Harde Modus in je kluis: {1}.",
+"Hard Mode: this character takes out of the vault only what it put in and the rewards it earned itself.": "Harde Modus: dit personage haalt alleen uit de kluis wat het er zelf in legde en de beloningen die het zelf verdiende."
 }
 }

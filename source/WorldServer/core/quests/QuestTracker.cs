@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Shared.champions;
+using Shared.database.character;
 using Shared.quests;
 using Shared.resources;
 using WorldServer.core.objects;
@@ -80,6 +81,7 @@ namespace WorldServer.core.quests
             Book = new QuestBook(Data(player.GameServer), QuestState.FromJson(acc.Progress), acc.AccountId);
             var hardMarks = player.GetHardModeStat(out _) >> 4;
             Book.HardMode = player.IsHardMode || hardMarks > 0;
+            Book.HardChar = HardCharOf(player);
             if (!Book.State.Seeded)
                 Seed();
             if (Book.Refresh(Now))
@@ -100,6 +102,9 @@ namespace WorldServer.core.quests
             if (Book.StartNewcomer(classes == 0))
                 _dirty = true;
         }
+
+        // The Hard Mode character playing, which keeps what it earns itself (QuestBook.HardChar).
+        public static int? HardCharOf(Player player) => player.IsHardMode ? player.Client.Character.CharId : null;
 
         // The player's connection still holds the account: false once they've left (a kill or a
         // level-up can still reach them before the world lets them go).
@@ -200,8 +205,8 @@ namespace WorldServer.core.quests
                     break;
             }
             var done = Book.FinishNewcomerStep();
-            var rewards = Book.TakeNewcomerRewards(_account.Guest);
-            if (done == null && rewards.Count == 0)
+            var rewards = Book.TakeNewcomerRewards(_account.Guest, out var own);
+            if (done == null && rewards.Count == 0 && own.Count == 0)
                 return;
             _pending.Remove((QuestChange.Newcomer, QuestChange.NewcomerIndex));
             // recorded before anything is paid, so a step is never paid twice (marked changed, or a
@@ -216,14 +221,17 @@ namespace WorldServer.core.quests
                 if (next != null && _player.Guides?.Knows != true)
                     _player.SendInfo($"Next: {next.Describe()}");
                 _player.Guides?.Done(done);
-                StaticLogger.Instance.Info($"Quests: {_player.Name} did first step {done.Id}{(next == null ? ", the last" : "")}: {string.Join(", ", rewards)}");
+                StaticLogger.Instance.Info($"Quests: {_player.Name} did first step {done.Id}{(next == null ? ", the last" : "")}: {string.Join(", ", rewards.Concat(own))}");
             }
             // what can't be passed on goes straight into the bag, as the Company hands it over; the
             // rest, or without room for it, to the gift chest
             var data = _player.GameServer.Resources.GameData;
-            rewards.RemoveAll(r => r.Item != null && data.IdToObjectType.TryGetValue(r.Item, out var type) && data.Items.TryGetValue(type, out var item)
-                && item.Untradeable && _player.Guides?.Hand(type) == true);
+            bool Handed(RewardDef r) => r.Item != null && data.IdToObjectType.TryGetValue(r.Item, out var type) && data.Items.TryGetValue(type, out var item)
+                && item.Untradeable && _player.Guides?.Hand(type) == true;
+            rewards.RemoveAll(Handed);
+            own.RemoveAll(Handed);
             Pay(rewards);
+            Pay(own, true);
             if (done != null && Book.State.Newcomer.Over && !_account.Guest)
                 _player.SendInfo("Your lantern is a pet: use it, and it follows you.");
             if (Subscribed)
@@ -322,7 +330,7 @@ namespace WorldServer.core.quests
         // Staff testing (/questadmin reset): everything afresh, achievements not seeded again.
         public void ResetState()
         {
-            Book = new QuestBook(Book.Data, new QuestState { Seeded = true }, _account.AccountId) { HardMode = Book.HardMode };
+            Book = new QuestBook(Book.Data, new QuestState { Seeded = true }, _account.AccountId) { HardMode = Book.HardMode, HardChar = Book.HardChar };
             Book.Refresh(Now);
             Book.StartNewcomer(true);
             _pending.Clear();
@@ -385,7 +393,7 @@ namespace WorldServer.core.quests
                     _player.UpdateGlow();
                 // recorded before anything is paid, so a claim is never paid twice
                 Save();
-                Pay(result.Rewards);
+                Pay(result.Rewards, result.ForHard);
                 // the Realm Pass's XP for the claim: the quest's period, the bonus's, or the daily reward
                 var period = kind == CLAIM_QUEST ? Book.Current().Where(q => q.Slot.Id == id).Select(q => q.Period).FirstOrDefault()
                     : Enum.TryParse<QuestPeriod>(id, true, out var bp) ? bp : QuestPeriod.Daily;
@@ -398,7 +406,7 @@ namespace WorldServer.core.quests
                     community.CommunityGoals.Count(_player, new QuestEvent(QuestEvents.Quest));
                 else if (kind == CLAIM_LOGIN)
                     community.CommunityGoals.Count(_player, new QuestEvent(QuestEvents.Login));
-                StaticLogger.Instance.Info($"Quests: {_player.Name} {Describe(kind)} {id}: {string.Join(", ", result.Rewards)}");
+                StaticLogger.Instance.Info($"Quests: {_player.Name} {Describe(kind)} {id}{(result.ForHard ? " for its Hard Mode character" : "")}: {string.Join(", ", result.Rewards)}");
             }
             _player.Client.SendPacket(new QuestResult() { Success = result.Ok, Message = result.Message });
             foreach (var n in result.Notices)
@@ -468,11 +476,12 @@ namespace WorldServer.core.quests
             return new ClaimResult { Ok = true, Message = message };
         }
 
-        private void Pay(List<RewardDef> rewards) => PayRewards(_player, _account, rewards);
+        private void Pay(List<RewardDef> rewards, bool forHard = false) => PayRewards(_player, _account, rewards, forHard);
 
         // Fame to the account; items to the gift chest in the vault, so a reward never fills the
-        // inventory or drops on the ground (community goals pay this way too).
-        public static void PayRewards(Player player, Shared.database.account.DbAccount account, List<RewardDef> rewards)
+        // inventory or drops on the ground (community goals pay this way too). forHard: the Hard Mode
+        // character playing earned them itself, so they go to its own reward chest there.
+        public static void PayRewards(Player player, Shared.database.account.DbAccount account, List<RewardDef> rewards, bool forHard = false)
         {
             var fame = rewards.Sum(r => r.Fame);
             if (fame > 0)
@@ -491,7 +500,16 @@ namespace WorldServer.core.quests
             }
             if (gifts.Count > 0)
             {
-                player.GameServer.Database.AddGifts(account, gifts);
+                var db = player.GameServer.Database;
+                forHard &= player.IsHardMode;
+                if (forHard && db.AddHardGifts(account, player.Client.Character, gifts))
+                {
+                    (player.World as VaultWorld)?.ShowRewards(player);
+                    player.SendInfo($"{(gifts.Count == 1 ? "Your reward went" : $"Your {gifts.Count} rewards went")} to this character's reward chest, in the Hard Mode court of your vault: {ItemList(player, rewards)}.");
+                    return;
+                }
+                if (!forHard)
+                    db.AddGifts(account, gifts);
                 // name what was paid, so nobody has to look through the gift chest to find out
                 player.SendInfo($"{(gifts.Count == 1 ? "Your reward went" : $"Your {gifts.Count} rewards went")} to the gift chest in your vault: {ItemList(player, rewards)}.");
             }
@@ -547,7 +565,10 @@ namespace WorldServer.core.quests
                     Bonus = Rewards(data.BonusOf(p)),
                 });
             }
+            msg.Hard = Book.HardChar != null;
             foreach (var (p, slot, def) in Book.Current())
+            {
+                msg.HardQuests.Add((Book.HardChar is int hard ? slot.DoneBy(hard) : 0, Book.IsHards(slot, def), ClassOf(Book.WaitsFor(slot, def, Lives))));
                 msg.Quests.Add(new QuestInfo
                 {
                     Period = (byte)p,
@@ -559,6 +580,7 @@ namespace WorldServer.core.quests
                     Claimed = slot.Claimed,
                     Rewards = Rewards(def.Rewards),
                 });
+            }
             var login = Book.State.Login;
             msg.LoginDay = (byte)(data.Login.Count == 0 ? 0 : login.Step % data.Login.Count);
             msg.LoginReady = Book.LoginReady(now);
@@ -626,6 +648,11 @@ namespace WorldServer.core.quests
             }
             _player.Client.SendPacket(msg);
         }
+
+        // Whether this character of the account is alive, and its class (0 for no character).
+        private bool Lives(int charId) => _player.GameServer.Database.Conn.SetContains("alive." + _account.AccountId, BitConverter.GetBytes(charId));
+
+        private ushort ClassOf(int? charId) => charId is int id ? new DbChar(_account, id).ObjectType : (ushort)0;
 
         // Whether a monster's death counts: not in the Nexus, vaults or minigames (the Arena has
         // its own wave quests; its kills give half loot), not one staff spawned, and only monsters

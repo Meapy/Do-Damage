@@ -137,6 +137,14 @@ namespace WorldServer.networking.packets.outgoing.quests
         public int NewcomerProgress;
         public bool NewcomerHeld;
 
+        // after them (older clients stop before it): whether we play a Hard Mode character, then
+        // for each quest, in order: what that character did of it itself (QUEST_PROGRESS kind 3
+        // updates it), whether claiming it pays, or paid, that character (QuestBook.IsHards), and
+        // the class of another living Hard Mode character of the account that did all of it and
+        // could claim it as its own (0: none)
+        public bool Hard;
+        public List<(int Own, bool Ours, ushort Other)> HardQuests = new List<(int, bool, ushort)>();
+
         public override MessageId MessageId => MessageId.QUESTS_DATA;
 
         public override void Write(NetworkWriter wtr)
@@ -235,6 +243,14 @@ namespace WorldServer.networking.packets.outgoing.quests
             wtr.Write(NewcomerAt);
             wtr.Write(NewcomerProgress);
             wtr.Write(NewcomerHeld);
+            wtr.Write(Hard);
+            wtr.Write((byte)HardQuests.Count);
+            foreach (var (own, ours, other) in HardQuests)
+            {
+                wtr.Write(own);
+                wtr.Write(ours);
+                wtr.Write(other);
+            }
         }
     }
 }

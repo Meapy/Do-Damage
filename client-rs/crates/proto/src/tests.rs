@@ -540,6 +540,12 @@ fn quest_messages_match_quest_handlers() {
     let step = &d.first_steps.as_ref().unwrap()[0];
     assert_eq!((step.id.as_str(), step.title.as_str(), step.goal, step.rewards[0].amount), ("gear", "Gear up", 1, 50));
     assert_eq!((d.first_step_at, d.first_step_progress, d.first_steps_held), (Some(0), Some(7), Some(true)));
+    assert_eq!((d.hard, d.hard_quests.as_ref()), (None, None));
+    // then whether we play a Hard Mode character, and for each quest what it did itself, whether
+    // it's its own, and the class of another that could claim it
+    let b = b.u8(1).u8(1).i32(9).u8(1).u16(0x030e);
+    let ServerMessage::QuestsData(d) = ServerMessage::decode(104, &b.0).unwrap() else { panic!() };
+    assert_eq!((d.hard, d.hard_quests.as_ref().unwrap()[0]), (Some(true), HardQuest { own: 9, ours: true, other: 0x030e }));
     assert_eq!((d.now, d.rank, d.points, d.color_rank), (1_800_000_000, 1, 120, 255));
     assert_eq!((d.ranks[0].name.as_str(), d.ranks[0].color), ("Adventurer", 0xCD8A4E));
     assert_eq!((d.periods[0].rerolls_left, d.periods[0].bonus[0].item), (1, 0x0c69));
@@ -778,7 +784,12 @@ fn rally_and_guide_match_server() {
     let mut spent = body;
     spent.push(1);
     let ServerMessage::CommunityData(d) = ServerMessage::decode(129, &spent).unwrap() else { panic!() };
-    assert_eq!(d.rally_spent, Some(true));
+    assert_eq!((d.rally_spent, d.hard), (Some(true), None));
+    // then whether we play a Hard Mode character, and its own part of each goal: how much, and
+    // whether that places
+    let hard = B(spent).u8(1).u8(1).i32(40).u8(1).0;
+    let ServerMessage::CommunityData(d) = ServerMessage::decode(129, &hard).unwrap() else { panic!() };
+    assert_eq!((d.hard, d.hard_shares.as_ref().unwrap()[0]), (Some(true), HardShare { own: 40, top: true }));
     // a server before the rally stops after the goals
     let old = B::default().i32(1_800_000_000).i32(1_800_300_000).u8(0).utf("Overdrive").u8(0).u8(0).0;
     let ServerMessage::CommunityData(d) = ServerMessage::decode(129, &old).unwrap() else { panic!() };

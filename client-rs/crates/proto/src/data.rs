@@ -646,8 +646,30 @@ wire_struct! {
 }
 
 wire_struct! {
+    /// A quest beside our Hard Mode characters (`QuestsData::hard_quests`): how much of it the one
+    /// we play did itself, whether claiming it pays that character (or paid it), and the class of
+    /// another that did all of it and lives (0: none).
+    #[derive(Copy, Eq)]
+    pub struct HardQuest {
+        pub own: i32,
+        pub ours: bool,
+        pub other: u16,
+    }
+}
+
+wire_struct! {
+    /// The Hard Mode character we play's own part of our share of a community goal
+    /// (`CommunityData::hard_shares`), and whether that alone would place among the top.
+    #[derive(Copy, Eq)]
+    pub struct HardShare {
+        pub own: i32,
+        pub top: bool,
+    }
+}
+
+wire_struct! {
     /// Progress that changed (`QuestProgress`): a quest (kind 0) or an achievement (1) by its
-    /// place in `QuestsData`'s lists.
+    /// place in `QuestsData`'s lists, or (3) our Hard Mode character's own at a quest's place.
     #[derive(Copy)]
     pub struct QuestChange {
         pub kind: u8,

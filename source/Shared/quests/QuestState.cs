@@ -67,6 +67,10 @@ namespace Shared.quests
         [JsonProperty("given")] public List<string> Given { get; set; } = new List<string>();
         // the current step's progress
         [JsonProperty("p")] public int Progress { get; set; }
+        // what each Hard Mode character did of it itself, as a quest's (QuestSlot.Hard)
+        [JsonProperty("h", NullValueHandling = NullValueHandling.Ignore)] public Dictionary<int, int> Hard { get; set; }
+        // of the steps owed, those a Hard Mode character did itself: its rewards
+        [JsonProperty("owedTo", NullValueHandling = NullValueHandling.Ignore)] public Dictionary<string, int> OwedTo { get; set; }
 
         // ---- their guide (WorldServer/core/adventurers/Guides.cs)
         // sent away with "I know my way": the steps go on without
@@ -98,6 +102,26 @@ namespace Shared.quests
         [JsonProperty("id")] public string Id { get; set; }
         [JsonProperty("p")] public int Progress { get; set; }
         [JsonProperty("c")] public bool Claimed { get; set; }
+        // what each Hard Mode character of the account did of it itself, by character id: with the
+        // whole goal its own, the rewards are its own too (QuestBook.HardChar)
+        [JsonProperty("h", NullValueHandling = NullValueHandling.Ignore)] public Dictionary<int, int> Hard { get; set; }
+        // the Hard Mode character it was claimed for; null: for the account
+        [JsonProperty("cf", NullValueHandling = NullValueHandling.Ignore)] public int? ClaimedFor { get; set; }
+
+        public int DoneBy(int charId) => HardCounts.Of(Hard, charId);
+    }
+
+    // Progress by Hard Mode character id; no dictionary when there's none.
+    public static class HardCounts
+    {
+        public static int Of(Dictionary<int, int> counts, int charId) => counts != null && counts.TryGetValue(charId, out var n) ? n : 0;
+
+        public static Dictionary<int, int> With(Dictionary<int, int> counts, int charId, int n)
+        {
+            counts ??= new Dictionary<int, int>();
+            counts[charId] = n;
+            return counts;
+        }
     }
 
     public sealed class LoginState

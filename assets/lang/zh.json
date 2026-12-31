@@ -11437,6 +11437,11 @@
 "−10 MP a second while they're out, none regained": "召唤物在场时每秒−10 MP，且不回复法力",
 "−10 Wisdom for 3s.": "智慧−10，持续3秒。",
 "−15 Speed for 4s.": "速度−15，持续4秒。",
-"−20 Speed for 5s.": "速度−20，持续5秒。"
+"−20 Speed for 5s.": "速度−20，持续5秒。",
+"{0}: claim it in the quest log, and the reward is this character's own.": "{0}：在任务日志中领取，奖励就归此角色所有。",
+"Hard Mode: this character earned none of these itself. Claim them one at a time to send them to your account's gift chest.": "困难模式：这些都不是此角色自己赢得的。请逐个领取，送到你账号的礼物箱。",
+"Your reward went to this character's reward chest, in the Hard Mode court of your vault: {0}.": "你的奖励已放入此角色的奖励箱，在仓库的困难模式庭院中：{0}。",
+"Your {0} rewards went to this character's reward chest, in the Hard Mode court of your vault: {1}.": "你的 {0} 项奖励已放入此角色的奖励箱，在仓库的困难模式庭院中：{1}。",
+"Hard Mode: this character takes out of the vault only what it put in and the rewards it earned itself.": "困难模式：此角色只能从仓库取出自己存入的物品和自己赢得的奖励。"
 }
 }

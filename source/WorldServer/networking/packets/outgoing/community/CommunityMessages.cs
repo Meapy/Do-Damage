@@ -84,6 +84,11 @@ namespace WorldServer.networking.packets.outgoing.community
         public List<CommunityRallyInfo> Rallies = new List<CommunityRallyInfo>();
         // we have spent the week's one rally (the next comes at WeekEndsAt)
         public bool RallySpent;
+        // after it (older clients stop before it): whether we play a Hard Mode character, then for
+        // each goal, in order: that character's own part of our share, and whether it alone would
+        // place among the top (CommunityData.HardEarned)
+        public bool Hard;
+        public List<(int Own, bool Top)> HardShares = new List<(int, bool)>();
 
         public override MessageId MessageId => MessageId.COMMUNITY_DATA;
 
@@ -150,6 +155,13 @@ namespace WorldServer.networking.packets.outgoing.community
                 wtr.Write(r.Count);
             }
             wtr.Write(RallySpent);
+            wtr.Write(Hard);
+            wtr.Write((byte)HardShares.Count);
+            foreach (var (own, top) in HardShares)
+            {
+                wtr.Write(own);
+                wtr.Write(top);
+            }
         }
 
         private static void WriteTiers(NetworkWriter wtr, List<CommunityTierInfo> tiers)

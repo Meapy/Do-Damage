@@ -11437,6 +11437,11 @@
 "−10 MP a second while they're out, none regained": "−10 MP por segundo enquanto eles estiverem fora, sem recuperação",
 "−10 Wisdom for 3s.": "−10 de Sabedoria por 3 s.",
 "−15 Speed for 4s.": "−15 de Velocidade por 4 s.",
-"−20 Speed for 5s.": "−20 de Velocidade por 5 s."
+"−20 Speed for 5s.": "−20 de Velocidade por 5 s.",
+"{0}: claim it in the quest log, and the reward is this character's own.": "{0}: resgate no diário de missões e a recompensa é deste personagem.",
+"Hard Mode: this character earned none of these itself. Claim them one at a time to send them to your account's gift chest.": "Modo Difícil: este personagem não ganhou nada disto sozinho. Resgate uma de cada vez para enviá-las ao baú de presentes da sua conta.",
+"Your reward went to this character's reward chest, in the Hard Mode court of your vault: {0}.": "Sua recompensa foi para o baú de recompensas deste personagem, no pátio do Modo Difícil do seu cofre: {0}.",
+"Your {0} rewards went to this character's reward chest, in the Hard Mode court of your vault: {1}.": "Suas {0} recompensas foram para o baú de recompensas deste personagem, no pátio do Modo Difícil do seu cofre: {1}.",
+"Hard Mode: this character takes out of the vault only what it put in and the rewards it earned itself.": "Modo Difícil: este personagem só tira do cofre o que ele mesmo guardou e as recompensas que ele mesmo ganhou."
 }
 }

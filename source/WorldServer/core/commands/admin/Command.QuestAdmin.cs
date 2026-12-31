@@ -24,7 +24,7 @@ namespace WorldServer.core.commands
                 var parts = (args ?? "").Split(' ', StringSplitOptions.RemoveEmptyEntries);
                 if (tracker == null || parts.Length == 0)
                 {
-                    player.SendInfo("Usage: /questadmin time <hours> | add <event> [amount] [god boss oryx cube realmEvent elder group d=<difficulty> value=<n> name=<name>] | done | step | reset");
+                    player.SendInfo("Usage: /questadmin time <hours> | add <event> [amount] [god boss oryx cube realmEvent elder group d=<difficulty> value=<n> name=<name>] | done [others] | step [others] | reset");
                     return true;
                 }
                 switch (parts[0].ToLowerInvariant())
@@ -66,9 +66,14 @@ namespace WorldServer.core.commands
                         player.SendInfo($"Counted {parts[1]} x{amount}.");
                         break;
                     case "done":
+                        // (others: as if the account's other characters had done them, for Hard Mode)
                         foreach (var (_, slot, def) in tracker.Book.Current())
                             if (!slot.Claimed)
+                            {
                                 slot.Progress = def.Goal;
+                                if (tracker.Book.HardChar is int hard && !parts.Contains("others"))
+                                    slot.Hard = HardCounts.With(slot.Hard, hard, def.Goal);
+                            }
                         tracker.Save();
                         if (tracker.Subscribed)
                             tracker.SendData();
@@ -81,7 +86,10 @@ namespace WorldServer.core.commands
                             player.SendInfo("You have no First Steps left: /questadmin reset starts them again.");
                             break;
                         }
-                        tracker.Book.State.Newcomer.Progress = step.Goal;
+                        var first = tracker.Book.State.Newcomer;
+                        first.Progress = step.Goal;
+                        if (tracker.Book.HardChar is int charId && !parts.Contains("others"))
+                            first.Hard = HardCounts.With(first.Hard, charId, step.Goal);
                         break;
                     case "reset":
                         tracker.ResetState();

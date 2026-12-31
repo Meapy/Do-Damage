@@ -11437,6 +11437,11 @@
 "−10 MP a second while they're out, none regained": "나와 있는 동안 초당 MP −10, MP 회복 없음",
 "−10 Wisdom for 3s.": "3초간 지혜 −10.",
 "−15 Speed for 4s.": "4초간 속도 −15.",
-"−20 Speed for 5s.": "5초간 속도 −20."
+"−20 Speed for 5s.": "5초간 속도 −20.",
+"{0}: claim it in the quest log, and the reward is this character's own.": "{0}: 퀘스트 목록에서 받으면 보상은 이 캐릭터의 것이 됩니다.",
+"Hard Mode: this character earned none of these itself. Claim them one at a time to send them to your account's gift chest.": "하드 모드: 이 캐릭터가 직접 얻은 것이 없습니다. 하나씩 받으면 계정의 선물 상자로 보내집니다.",
+"Your reward went to this character's reward chest, in the Hard Mode court of your vault: {0}.": "보상이 금고의 하드 모드 안뜰에 있는 이 캐릭터의 보상 상자로 보내졌습니다: {0}.",
+"Your {0} rewards went to this character's reward chest, in the Hard Mode court of your vault: {1}.": "보상 {0}개가 금고의 하드 모드 안뜰에 있는 이 캐릭터의 보상 상자로 보내졌습니다: {1}.",
+"Hard Mode: this character takes out of the vault only what it put in and the rewards it earned itself.": "하드 모드: 이 캐릭터는 직접 넣은 아이템과 직접 얻은 보상만 금고에서 꺼낼 수 있습니다."
 }
 }

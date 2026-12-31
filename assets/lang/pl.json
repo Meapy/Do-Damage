@@ -11437,6 +11437,11 @@
 "−10 MP a second while they're out, none regained": "−10 MP na sekundę, gdy są na polu, bez regeneracji",
 "−10 Wisdom for 3s.": "−10 do mądrości na 3 s.",
 "−15 Speed for 4s.": "−15 do szybkości na 4 s.",
-"−20 Speed for 5s.": "−20 do szybkości na 5 s."
+"−20 Speed for 5s.": "−20 do szybkości na 5 s.",
+"{0}: claim it in the quest log, and the reward is this character's own.": "{0}: odbierz w dzienniku zadań, a nagroda będzie należeć do tej postaci.",
+"Hard Mode: this character earned none of these itself. Claim them one at a time to send them to your account's gift chest.": "Tryb Trudny: ta postać nie zdobyła sama żadnej z tych nagród. Odbierz je pojedynczo, by wysłać je do skrzyni z prezentami na koncie.",
+"Your reward went to this character's reward chest, in the Hard Mode court of your vault: {0}.": "Twoja nagroda trafiła do skrzyni z nagrodami tej postaci, na dziedzińcu Trybu Trudnego w skarbcu: {0}.",
+"Your {0} rewards went to this character's reward chest, in the Hard Mode court of your vault: {1}.": "Twoje nagrody ({0}) trafiły do skrzyni z nagrodami tej postaci, na dziedzińcu Trybu Trudnego w skarbcu: {1}.",
+"Hard Mode: this character takes out of the vault only what it put in and the rewards it earned itself.": "Tryb Trudny: ta postać wyjmuje ze skarbca tylko to, co sama włożyła, i nagrody, które sama zdobyła."
 }
 }

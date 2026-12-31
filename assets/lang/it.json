@@ -11437,6 +11437,11 @@
 "−10 MP a second while they're out, none regained": "−10 PM al secondo finché sono fuori, senza recupero",
 "−10 Wisdom for 3s.": "−10 Saggezza per 3 s.",
 "−15 Speed for 4s.": "−15 Velocità per 4 s.",
-"−20 Speed for 5s.": "−20 Velocità per 5 s."
+"−20 Speed for 5s.": "−20 Velocità per 5 s.",
+"{0}: claim it in the quest log, and the reward is this character's own.": "{0}: riscuotila nel diario missioni e la ricompensa è di questo personaggio.",
+"Hard Mode: this character earned none of these itself. Claim them one at a time to send them to your account's gift chest.": "Modalità Difficile: questo personaggio non ha guadagnato nulla di tutto ciò da sé. Riscuotile una alla volta per mandarle nel Forziere dei doni del tuo account.",
+"Your reward went to this character's reward chest, in the Hard Mode court of your vault: {0}.": "La tua ricompensa è finita nel forziere delle ricompense di questo personaggio, nel cortile della Modalità Difficile del tuo caveau: {0}.",
+"Your {0} rewards went to this character's reward chest, in the Hard Mode court of your vault: {1}.": "Le tue {0} ricompense sono finite nel forziere delle ricompense di questo personaggio, nel cortile della Modalità Difficile del tuo caveau: {1}.",
+"Hard Mode: this character takes out of the vault only what it put in and the rewards it earned itself.": "Modalità Difficile: questo personaggio riprende dal caveau solo ciò che ci ha messo e le ricompense che ha guadagnato da sé."
 }
 }

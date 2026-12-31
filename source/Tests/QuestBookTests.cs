@@ -90,6 +90,140 @@ namespace Tests
             Assert.Equal(7, book.AchievementOf("hm_marks").Progress);
         }
 
+        // A Hard Mode character's own progress: what it did itself pays it, what the account's others
+        // did never does, and nobody is paid twice.
+        [Fact]
+        public void AHardModeCharacterKeepsWhatItEarnsItself()
+        {
+            var kills = Data.Quest("d_monsters");
+            var notices = new List<QuestNotice>();
+            QuestSlot Slot(QuestBook b) => b.State.Of(QuestPeriod.Daily).Quests[0];
+
+            // all its own: one notice, and it's paid
+            var book = WithDaily("d_monsters");
+            book.HardChar = 4;
+            var changes = book.Apply(Kill(), notices).Where(c => c.Kind != QuestChange.Achievement && c.Index is 0 or QuestChange.HardIndex).ToList();
+            Assert.Equal(new[] { (QuestChange.HardQuest, QuestChange.HardIndex, 1), (QuestChange.Quest, 0, 1) }, changes.Select(c => (c.Kind, c.Index, c.Progress)));
+            for (var i = 1; i < kills.Goal; i++)
+                book.Apply(Kill(), notices);
+            Assert.Contains("this character's own", Assert.Single(notices, n => n.Kind == QuestNotice.QuestDone && n.Text.StartsWith(kills.Title)).Text);
+            var paid = book.ClaimQuest("d_monsters", Wed);
+            Assert.True(paid.Ok && paid.ForHard);
+            Assert.Equal(4, Slot(book).ClaimedFor);
+            Assert.False(book.ClaimQuest("d_monsters", Wed).Ok);
+
+            // most of it by another: the account's, though the Hard Mode character finished and claims it
+            book = WithDaily("d_monsters");
+            for (var i = 1; i < kills.Goal; i++)
+                book.Apply(Kill(), null);
+            book.HardChar = 4;
+            notices.Clear();
+            book.Apply(Kill(), notices);
+            Assert.DoesNotContain("this character's own", Assert.Single(notices, n => n.Kind == QuestNotice.QuestDone && n.Text.StartsWith(kills.Title)).Text);
+            Assert.False(book.IsHards(Slot(book), kills));
+            // left unclaimed, its own count goes on until it has done the whole goal
+            for (var i = 1; i < kills.Goal - 1; i++)
+                book.Apply(Kill(), null);
+            Assert.Equal((kills.Goal, kills.Goal - 1), (Slot(book).Progress, Slot(book).DoneBy(4)));
+            Assert.False(book.IsHards(Slot(book), kills));
+            notices.Clear();
+            changes = book.Apply(Kill(), notices).Where(c => c.Kind != QuestChange.Achievement && c.Index is 0 or QuestChange.HardIndex).ToList();
+            Assert.Equal(QuestChange.HardQuest, Assert.Single(changes).Kind);
+            Assert.Single(notices, n => n.Kind == QuestNotice.QuestDone && n.Text.StartsWith(kills.Title));
+            Assert.True(book.IsHards(Slot(book), kills));
+
+            // the others hear it waits for it while it lives; claimed on another, it's the account's
+            book.HardChar = null;
+            Assert.Equal(4, book.WaitsFor(Slot(book), kills, id => id == 4));
+            Assert.Null(book.WaitsFor(Slot(book), kills, _ => false));
+            book.HardChar = 9;
+            Assert.False(book.IsHards(Slot(book), kills));
+            Assert.Equal(4, book.WaitsFor(Slot(book), kills, _ => true));
+            paid = book.ClaimQuest("d_monsters", Wed);
+            Assert.True(paid.Ok);
+            Assert.False(paid.ForHard);
+            Assert.Null(Slot(book).ClaimedFor);
+        }
+
+        [Fact]
+        public void TwoHardModeCharactersDontAddUp()
+        {
+            var fame = Data.Quest("d_fame");
+            var book = WithDaily("d_fame");
+            book.HardChar = 4;
+            book.Apply(new QuestEvent(QuestEvents.Fame, fame.Goal - 1) { HardMode = true }, null);
+            book.HardChar = 5;
+            book.Apply(new QuestEvent(QuestEvents.Fame, fame.Goal - 1) { HardMode = true }, null);
+            var slot = book.State.Of(QuestPeriod.Daily).Quests[0];
+            Assert.Equal((fame.Goal, fame.Goal - 1, fame.Goal - 1), (slot.Progress, slot.DoneBy(4), slot.DoneBy(5)));
+            Assert.False(book.IsHards(slot, fame));
+        }
+
+        // An Arena quest takes the best wave: another's better one doesn't stand in for its own.
+        [Fact]
+        public void ABestValueIsTheCharactersOwn()
+        {
+            var def = Data.Quest("w_arena");
+            var book = NewBook();
+            book.Refresh(Wed);
+            var slot = new QuestSlot { Id = "w_arena" };
+            book.State.Of(QuestPeriod.Weekly).Quests = new List<QuestSlot> { slot };
+            book.Apply(new QuestEvent(QuestEvents.ArenaWave) { Value = def.Goal }, null);
+            book.HardChar = 4;
+            book.Apply(new QuestEvent(QuestEvents.ArenaWave) { Value = def.Goal - 1 }, null);
+            Assert.Equal((def.Goal, def.Goal - 1), (slot.Progress, slot.DoneBy(4)));
+            Assert.False(book.IsHards(slot, def));
+            book.Apply(new QuestEvent(QuestEvents.ArenaWave) { Value = def.Goal + 5 }, null);
+            Assert.Equal(def.Goal, slot.DoneBy(4));
+            Assert.True(book.IsHards(slot, def));
+        }
+
+        [Fact]
+        public void TheBonusIsItsOwnWhenEveryClaimWas()
+        {
+            foreach (var mixed in new[] { false, true })
+            {
+                var book = WithDaily("d_monsters", "d_fame", "d_levels");
+                foreach (var id in new[] { "d_monsters", "d_fame", "d_levels" })
+                {
+                    book.HardChar = mixed && id == "d_fame" ? null : 4;
+                    book.Apply(new QuestEvent(Data.Quest(id).Event, Data.Quest(id).Goal), null);
+                    Assert.Equal(book.HardChar == 4, book.ClaimQuest(id, Wed).ForHard);
+                }
+                // the claims survive the account's saving, and the counts go with the claim
+                book = new QuestBook(Data, QuestState.FromJson(book.State.ToJson()), 7) { HardChar = 4 };
+                Assert.All(book.State.Of(QuestPeriod.Daily).Quests, s => Assert.Null(s.Hard));
+                var bonus = book.ClaimBonus(QuestPeriod.Daily, Wed);
+                Assert.True(bonus.Ok);
+                Assert.Equal(!mixed, bonus.ForHard);
+            }
+        }
+
+        [Fact]
+        public void FirstStepsPayTheHardModeCharacterThatDidThem()
+        {
+            var book = NewBook();
+            book.StartNewcomer(true);
+            var first = book.NewcomerStep;
+            book.HardChar = 4;
+            Assert.True(book.CountNewcomer(new QuestEvent(first.Event, first.Goal)));
+            book.FinishNewcomerStep();
+            Assert.Empty(book.TakeNewcomerRewards(false, out var own));
+            Assert.Equal(first.Rewards.Count, own.Count);
+            Assert.Empty(book.TakeNewcomerRewards(false, out own));
+            Assert.Empty(own);
+
+            // a level reached by another character isn't its own
+            var level = book.NewcomerStep;
+            Assert.True(level.IsMax);
+            book.HardChar = null;
+            book.CountNewcomer(new QuestEvent(level.Event) { Value = level.Goal });
+            book.HardChar = 4;
+            book.FinishNewcomerStep();
+            Assert.Equal(level.Rewards.Count, book.TakeNewcomerRewards(false, out own).Count);
+            Assert.Empty(own);
+        }
+
         [Fact]
         public void PeriodsResetAtUtcMidnightMondayAndTheFirst()
         {

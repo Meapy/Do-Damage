@@ -5150,7 +5150,7 @@
 "Usage: /track <dungeon, monster or land>, or /track stop. The Track button by the map lists them all.": "วิธีใช้: /track <ดันเจี้ยน มอนสเตอร์ หรือดินแดน> หรือ /track stop ปุ่ม​ติดตาม​ข้าง​แผนที่​แสดง​ทั้งหมด",
 "Tracking stopped.": "หยุด​ติดตาม​แล้ว",
 "Nothing called \"{0}\" can be tracked in the realm.": "ไม่มี \"{0}\" ให้​ติด​ตาม​ใน​เรล์ม",
-"You are no longer muted. Please do not spam. Thank you.": "เลิกปิดแชทคุณแล้ว ห้ามสแปม ขอบคุณ",
+"You are no longer muted. Please do not spam. Thank you.": "เลิก​ปิด​แชท​คุณ​แล้ว ห้ามสแปม ขอบคุณ",
 "You have been muted by {0} for {1} days.": "คุณถูก {0} ปิดแชท {1} วัน",
 "You have been muted by {0} for {1} hours.": "คุณถูก {0} ปิดแชท {1} ชั่วโมง",
 "You have been muted by {0} for {1} min.": "คุณถูก {0} ปิดแชท {1} นาที",
@@ -11437,6 +11437,11 @@
 "−10 MP a second while they're out, none regained": "−10 MP ต่อ​วินาที​ขณะ​ที่​พวก​มัน​ยัง​อยู่ และไม่ฟื้น MP",
 "−10 Wisdom for 3s.": "−10 ปัญญา นาน 3 วิ",
 "−15 Speed for 4s.": "−15 ความเร็ว นาน 4 วิ",
-"−20 Speed for 5s.": "−20 ความเร็ว นาน 5 วิ"
+"−20 Speed for 5s.": "−20 ความเร็ว นาน 5 วิ",
+"{0}: claim it in the quest log, and the reward is this character's own.": "{0}: รับ​ใน​สมุด​เควสต์ แล้ว​รางวัล​จะ​เป็น​ของ​ตัว​ละคร​นี้",
+"Hard Mode: this character earned none of these itself. Claim them one at a time to send them to your account's gift chest.": "โหมดยาก: ตัว​ละคร​นี้​ไม่​ได้​รางวัล​เหล่า​นี้​มา​ด้วย​ตัว​เอง​เลย รับ​ที​ละ​รางวัล​เพื่อ​ส่ง​เข้า​หีบ​ของ​ขวัญ​ของ​บัญชี​คุณ",
+"Your reward went to this character's reward chest, in the Hard Mode court of your vault: {0}.": "รางวัล​ของ​คุณ​เข้า​หีบ​รางวัล​ของ​ตัว​ละคร​นี้​แล้ว ใน​ลาน​โหมด​ยาก​ของ​คลัง: {0}",
+"Your {0} rewards went to this character's reward chest, in the Hard Mode court of your vault: {1}.": "รางวัล {0} ชิ้น​ของ​คุณ​เข้า​หีบ​รางวัล​ของ​ตัว​ละคร​นี้​แล้ว ใน​ลาน​โหมด​ยาก​ของ​คลัง: {1}",
+"Hard Mode: this character takes out of the vault only what it put in and the rewards it earned itself.": "โหมดยาก: ตัว​ละคร​นี้​หยิบ​จาก​คลัง​ได้​เฉพาะ​ของ​ที่​ตัว​เอง​ใส่​ไว้​และ​รางวัล​ที่​ได้​มา​ด้วย​ตัว​เอง"
 }
 }

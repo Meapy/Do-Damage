@@ -1,6 +1,8 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using Shared;
+using Shared.database.character;
 using Shared.database.character.inventory;
 using WorldServer.core.commands.doomed;
 using WorldServer.core.objects;
@@ -65,9 +67,23 @@ namespace WorldServer.core.net.handlers
             // only take from them, InvSwapHandler.ValidateEntities), then the gifts waiting for room
             // in them, which come out as gift chests are emptied (VaultWorld.Refill); elsewhere the
             // account's gifts. Gifts without a chest go eight to a chest with no object id.
-            ushort[] waiting;
+            // A Hard Mode character's own rewards the same way, first of each kind and marked as its
+            // section's (Hard).
+            ushort[] waiting, waitingHard;
+            var hardGifts = new HashSet<int>();
             if (player.World is VaultWorld own && own.AccountId == player.AccountId)
             {
+                own.ShowRewards(player);
+                var reward = own.RewardChest;
+                if (reward?.World == own && reward.Inventory.Any(i => i != null))
+                {
+                    hardGifts.Add(chests.Count);
+                    chests.Add((reward.Id, reward.X, reward.Y, true));
+                    for (var s = 0; s < reward.Inventory.Length && s < 8; s++)
+                        if (reward.Inventory[s] != null)
+                            items.Add(((ushort)(chests.Count - 1), (byte)s, reward.Inventory[s].ObjectType, null));
+                }
+                waitingHard = own.WaitingRewards(player).ToArray();
                 // a chest just emptied takes its next gifts now, not at the next tick
                 foreach (var g in own.GiftChests.Where(g => g.World == own && g.Inventory.All(i => i == null)))
                     own.Refill(g);
@@ -85,19 +101,34 @@ namespace WorldServer.core.net.handlers
             {
                 player.Client.Account.Reload("gifts");
                 waiting = player.Client.Account.Gifts;
+                waitingHard = Array.Empty<ushort>();
+                if (player.IsHardMode)
+                {
+                    player.Client.Character.Reload(HardGifts.Field);
+                    waitingHard = player.Client.Character.HardGifts;
+                }
             }
-            for (var i = 0; i < waiting.Length; i++)
+            void Waiting(ushort[] gifts, bool own)
             {
-                if (i % 8 == 0)
-                    chests.Add((-1, -1f, -1f, true));
-                items.Add(((ushort)(chests.Count - 1), (byte)(i % 8), waiting[i], null));
+                for (var i = 0; i < gifts.Length; i++)
+                {
+                    if (i % 8 == 0)
+                    {
+                        if (own)
+                            hardGifts.Add(chests.Count);
+                        chests.Add((-1, -1f, -1f, true));
+                    }
+                    items.Add(((ushort)(chests.Count - 1), (byte)(i % 8), gifts[i], null));
+                }
             }
+            Waiting(waitingHard, true);
+            Waiting(waiting, false);
             var hard = player.Client.Account.HardVaults;
             player.Client.SendPacket(new VaultContents()
             {
                 Chests = chests.ToArray(),
                 Items = items.ToArray(),
-                Hard = chests.Select((_, i) => i < count && hard.Contains(i)).ToArray(),
+                Hard = chests.Select((_, i) => i < count ? hard.Contains(i) : hardGifts.Contains(i)).ToArray(),
                 Seals = seals.ToArray(),
                 Shiny = shiny.ToArray()
             });

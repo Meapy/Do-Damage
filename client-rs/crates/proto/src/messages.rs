@@ -200,7 +200,8 @@ messages! {
         // account came first in an ended Arena season, the hot pink glow (which older servers
         // leave out). Then (a server from before them leaves it out) a new account's First Steps
         // (none once they're done), which one it's at, that one's progress, and whether the
-        // rewards wait until we register.
+        // rewards wait until we register. Then (a 2.7.10 server leaves it out) whether we play a
+        // Hard Mode character, and what's its own of each quest, in the quests' order.
         104 => QuestsData {
             now: i32, rank: u8, points: i32, color_rank: u8, ranks: List8<QuestRankInfo>,
             periods: List8<QuestPeriodInfo>, quests: List8<QuestInfo>, login_day: u8, login_ready: bool,
@@ -208,14 +209,15 @@ messages! {
             achievements: List8<AchievementInfo>, gifts: Option<List8<QuestGiftInfo>>,
             looks: Option<QuestLooks>, arena_first: Option<bool>, arena_glows: Option<List8<ArenaGlowInfo>>,
             first_steps: Option<List8<FirstStepInfo>>, first_step_at: Option<u8>, first_step_progress: Option<i32>,
-            first_steps_held: Option<bool>,
+            first_steps_held: Option<bool>, hard: Option<bool>, hard_quests: Option<List8<HardQuest>>,
         },
         // The answer to QuestClaim.
         106 => QuestResult { success: bool, message: String },
         // A popup: a quest done (0), an achievement earned (1), a new rank (3), a bonus (4).
         107 => QuestNotice { kind: u8, title: String, text: String },
         // Progress that changed since QuestsData, by place in its lists: a quest's (0), an
-        // achievement's (1) or the current First Step's (2, at 65535).
+        // achievement's (1), the current First Step's (2, at 65535) or what our Hard Mode
+        // character did of a quest itself (3, the quests' places from 0x8000).
         108 => QuestProgress { changes: List16<QuestChange> },
         // The answer to Imprint: whether it worked, the inventory slot, what went wrong.
         111 => ImprintResult { success: bool, slot: u8, message: String },
@@ -300,11 +302,12 @@ messages! {
         // After the goals (a server before the Gilded rally leaves them out): whether we hold a
         // Gilded pass and can rally a goal, how long a rally lasts (minutes) and what it
         // multiplies by, and each goal's rally. Then (a 2.7.2 server leaves it out) whether we
-        // have spent the week's one rally: the next comes at `week_ends_at`.
+        // have spent the week's one rally: the next comes at `week_ends_at`. Then (a 2.7.10 server
+        // leaves it out) whether we play a Hard Mode character, and its own part of each goal.
         129 => CommunityData {
             now: i32, week_ends_at: i32, tier_names: List8<String>, bonus_name: String, rarities: List8<String>, goals: List8<CommunityGoal>,
             can_rally: Option<bool>, rally_minutes: Option<u8>, rally_multiplier: Option<u8>, rallies: Option<List8<CommunityRally>>,
-            rally_spent: Option<bool>,
+            rally_spent: Option<bool>, hard: Option<bool>, hard_shares: Option<List8<HardShare>>,
         },
         // A claim's answer (kind 0 paid, 1 refused) or a popup: a tier or Overdrive level the
         // server reached (2), a goal completed (3), the week's new goals (4), someone's rare loot

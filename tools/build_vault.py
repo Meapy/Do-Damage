@@ -6,7 +6,8 @@ Writes `Exalt/Vault Garden.jm` (Worlds.xml's Vault). Built from the Nexus garden
 (tools/build_nexus.py's grid and preview, build_guild_halls.py's fenced yards and planting).
 `VaultWorld` places the chests on the region tiles nearest the spawn first, so only their number
 matters: 120 `Vault` tiles (as many chests as any account can have; 60 until 2026-11-19, when the
-garden grew 12 rows north), 28 `Hard Vault` ones (the Hard Mode section's chests: HardVault.cs) and 42 `Gifting Chest` ones (26 until 2026-11-22, when the
+garden grew 12 rows north), 28 `Hard Vault` ones (the Hard Mode section's chests: HardVault.cs), one
+`Hard Reward` (the reward chest of the Hard Mode character visiting) and 42 `Gifting Chest` ones (26 until 2026-11-22, when the
 gift yards took a third row).
 In the Rust client blossom falls all over the vault (`petals::map_strength`).
 
@@ -19,7 +20,7 @@ From the south up:
 - under a torii, the chest garden: raked gravel, the chests in eight rows on stone pads either side
   of the path, lanterns down it and storehouses at its head.
 - east of the garden, through a gate in its fence: the Hard Mode court, its chests on iron-dark
-  pads round a path (2026-12-12).
+  pads round a path (2026-12-12), and at the path's end the character's reward chest.
 All round it, SEA_MARGIN squares of open sea (from 2026-12-07; it had two, and the void showed
 past them from the island's edges).
 """
@@ -49,6 +50,7 @@ HARD_COURT = (46, 19, 66, 36)
 HARD_PATH = 30
 HARD_ROWS = (21, 24, 27, 33)
 HARD_XS = list(range(50, 63, 2))
+HARD_REWARD = (64, HARD_PATH)
 GIFT_ROWS = (23 + D, 25 + D, 27 + D)
 GIFT_XS = list(range(5, 18, 2)) + list(range(29, 42, 2))
 PATH_X = (22, 24)                       # the path up the middle, from the deck to the storehouses
@@ -148,6 +150,7 @@ def build():
     for y in HARD_ROWS:
         for x in HARD_XS:
             g.put(x, y, SLAB, region="Hard Vault", keep=True)
+    g.put(*HARD_REWARD, SLAB, region="Hard Reward", keep=True)
     for dy, lamp in ((-2, PAPER), (2, PAPER)):
         g.place(x0 + 1, HARD_PATH + dy, lamp, slot=nx.FLAME)
     for x, y in ((x0 + 1, y0 + 1), (x1 - 1, y0 + 1), (x0 + 1, y1 - 1), (x1 - 1, y1 - 1)):
@@ -178,9 +181,9 @@ def check(g):
             if t["region"]:
                 regions[t["region"]] = regions.get(t["region"], 0) + 1
     assert regions == {"Spawn": 1, "Vault": VAULT_CHESTS, "Hard Vault": len(HARD_ROWS) * len(HARD_XS),
-                       "Gifting Chest": GIFT_CHESTS}, regions
+                       "Hard Reward": 1, "Gifting Chest": GIFT_CHESTS}, regions
     spawn = (SPAWN[0] + SEA_MARGIN, SPAWN[1] + SEA_MARGIN)
-    tiles = [(x, y) for y in range(g.h) for x in range(g.w) if g[x, y]["region"] in ("Vault", "Hard Vault", "Gifting Chest")]
+    tiles = [(x, y) for y in range(g.h) for x in range(g.w) if g[x, y]["region"] in ("Vault", "Hard Vault", "Hard Reward", "Gifting Chest")]
     npcs = gh.all_of(g, {"Potion Storage", "NG Armoire", "Guild Chronicle", "Guild Hall Portal", "Glowing Portal of Cowardice",
                          "Daily Quest Portal", "Training Dummy", "Key and Pet Storage"})
     assert len(npcs) == 7, npcs

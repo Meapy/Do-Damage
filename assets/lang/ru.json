@@ -11437,6 +11437,11 @@
 "−10 MP a second while they're out, none regained": "−10 ОМ в секунду, пока они вызваны, мана не восстанавливается",
 "−10 Wisdom for 3s.": "−10 к мудрости на 3 с.",
 "−15 Speed for 4s.": "−15 СКР на 4 с.",
-"−20 Speed for 5s.": "−20 СКР на 5 с."
+"−20 Speed for 5s.": "−20 СКР на 5 с.",
+"{0}: claim it in the quest log, and the reward is this character's own.": "{0}: заберите в журнале заданий, и награда достанется этому персонажу.",
+"Hard Mode: this character earned none of these itself. Claim them one at a time to send them to your account's gift chest.": "Хардкор: этот персонаж ничего из этого не заслужил сам. Забирайте по одной, чтобы отправить их в сундук с подарками аккаунта.",
+"Your reward went to this character's reward chest, in the Hard Mode court of your vault: {0}.": "Ваша награда отправлена в сундук с наградами этого персонажа, в дворике Хардкора в хранилище: {0}.",
+"Your {0} rewards went to this character's reward chest, in the Hard Mode court of your vault: {1}.": "Ваши награды ({0}) отправлены в сундук с наградами этого персонажа, в дворике Хардкора в хранилище: {1}.",
+"Hard Mode: this character takes out of the vault only what it put in and the rewards it earned itself.": "Хардкор: этот персонаж берёт из хранилища только то, что положил сам, и награды, которые заслужил сам."
 }
 }

@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using Shared.database.character;
 using Shared.database.vault;
 using Shared.resources;
 using WorldServer.core.miscfile;
@@ -52,6 +53,80 @@ namespace WorldServer.core.worlds.impl
             for (var s = 0; s < 8; s++)
                 chest.ForceUpdate(s);
             return true;
+        }
+
+        // The Hard Mode character visiting has a reward chest of its own at the end of the court's
+        // path (the map's `Hard Reward` tile): open with what it earned itself (DbChar.HardGifts),
+        // eight at a time as a gift chest, else a closed one. Null while it's closed.
+        public Container RewardChest { get; private set; }
+        private Entity _rewardClosed;
+        private IntPoint? _rewardAt;
+
+        // Its rewards not in the chest here, in the order given. Reads them from Redis.
+        public List<ushort> WaitingRewards(Player player)
+        {
+            if (!player.IsHardMode || player.Client?.Character == null)
+                return new List<ushort>();
+            player.Client.Character.Reload(HardGifts.Field);
+            var waiting = player.Client.Character.HardGifts.ToList();
+            if (RewardChest != null)
+                foreach (var i in RewardChest.Inventory)
+                    if (i != null)
+                        waiting.Remove(i.ObjectType);
+            return waiting;
+        }
+
+        // Puts them in its free slots, opening it if it's closed: as the character comes in, when a
+        // reward is given here, and once it's emptied (with none left, it goes and leaves a closed
+        // one: LeaveWorld).
+        public void ShowRewards(Player player)
+        {
+            if (_rewardAt is not { } at || !player.IsHardMode || player.AccountId != AccountId)
+                return;
+            var waiting = WaitingRewards(player);
+            var chest = RewardChest?.Dead == false ? RewardChest : null;
+            if (waiting.Count == 0)
+            {
+                if (chest == null)
+                    CloseRewards();
+                return;
+            }
+            if (chest == null)
+                chest = new HardGiftChest(GameServer)
+                {
+                    BagOwners = new int[] { AccountId },
+                    BagChar = HardModeRules.BagCharFor(player)
+                };
+            var types = chest.Inventory.GetItemTypes();
+            for (var s = 0; s < 8 && waiting.Count > 0; s++)
+                if (chest.Inventory[s] == null)
+                {
+                    types[s] = waiting[0];
+                    waiting.RemoveAt(0);
+                }
+            chest.Inventory.SetItems(chest.Inventory.ConvertTypeToItemArray(types));
+            if (chest == RewardChest)
+            {
+                for (var s = 0; s < 8; s++)
+                    chest.ForceUpdate(s);
+                return;
+            }
+            if (_rewardClosed != null)
+                LeaveWorld(_rewardClosed);
+            _rewardClosed = null;
+            chest.Move(at.X + 0.5f, at.Y + 0.5f);
+            EnterWorld(chest);
+            RewardChest = chest;
+        }
+
+        private void CloseRewards()
+        {
+            RewardChest = null;
+            if (_rewardClosed != null || _rewardAt is not { } at)
+                return;
+            _rewardClosed = new StaticObject(GameServer, HardGiftChest.ClosedType, null, true, false, false);
+            _rewardClosed.Move(at.X + 0.5f, at.Y + 0.5f);
+            EnterWorld(_rewardClosed);
         }
 
         public VaultWorld(GameServer gameServer, int id, WorldResource resource, World parent) : base(gameServer, id, resource, parent)
@@ -134,6 +209,7 @@ namespace WorldServer.core.worlds.impl
         // A Hard Mode character's first visit: the Hard Mode section's first chest, free.
         public void OnPlayerEntered(Player player)
         {
+            ShowRewards(player);
             var acc = Client.Account;
             if (!player.IsHardMode || player.AccountId != AccountId || acc.HardVaults.Length > 0
                 || _hardFree.Count == 0 || VaultChests.Count != acc.VaultCount)
@@ -180,6 +256,8 @@ namespace WorldServer.core.worlds.impl
 
             if (entity is Player)
                 FlagForClose();
+            if (entity == RewardChest)
+                CloseRewards();
 
             if (entity.ObjectType != 0x0744 && entity.ObjectType != 0xa011)
                 return;
@@ -226,6 +304,10 @@ namespace WorldServer.core.worlds.impl
 
                         case TileRegion.Hard_Vault:
                             hardChestPosition.Add(pos);
+                            break;
+
+                        case TileRegion.Hard_Reward:
+                            _rewardAt = pos;
                             break;
 
                         case TileRegion.Gifting_Chest:

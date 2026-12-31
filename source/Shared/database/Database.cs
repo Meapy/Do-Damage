@@ -165,6 +165,20 @@ namespace Shared.database
             return SetGifts(acc, giftBytes, transaction);
         }
 
+        // Rewards a Hard Mode character earned itself: to its own reward chest (HardGifts), or to the
+        // account's gift chest if it has just died. True: to its own.
+        public bool AddHardGifts(DbAccount acc, DbChar character, IReadOnlyCollection<ushort> items)
+        {
+            if (HardGifts.Add(_db, character, items))
+                return true;
+            AddGifts(acc, items);
+            return false;
+        }
+
+        // Takes one out of it, in the transaction that puts it in the character's inventory.
+        public bool RemoveHardGift(DbChar character, ushort item, ITransaction transaction) =>
+            HardGifts.Remove(_db, transaction, character, item);
+
         public DbAddGuildMemberStatus AddGuildMember(DbGuild guild, DbAccount acc, bool founder = false)
         {
             if (acc == null)
@@ -434,6 +448,9 @@ namespace Shared.database
             _db.SetRemoveAsync("alive." + acc.AccountId, idBuff, CommandFlags.FireAndForget);
             _db.ListLeftPushAsync("dead." + acc.AccountId, idBuff, When.Always, CommandFlags.FireAndForget);
 
+            // what it earned and never took is freed, as what it sealed in the vault is
+            HardGifts.Free(_db, acc, character.CharId);
+
             UpdateFame(acc, finalFame, source: AdminAnalytics.DeathSource);
 
             var guild = new DbGuild(acc);
@@ -470,6 +487,8 @@ namespace Shared.database
 
         public void DeleteCharacter(DbAccount acc, int charId)
         {
+            HardGifts.Free(_db, acc, charId);
+
             _db.KeyDeleteAsync("char." + acc.AccountId + "." + charId);
 
             var buff = BitConverter.GetBytes(charId);

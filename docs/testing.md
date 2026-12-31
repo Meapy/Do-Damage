@@ -64,11 +64,15 @@ the gaps between ticks every 10 s, and exits non-zero if disconnected.
 | `--death-fame`, `--linger` | Log the Records' Death fame every 3 s; stay as a ghost on dying |
 
 - **`--vault` moves**, split by `;`: `put <inv> <chest>`, `take <chest> <inv>`, `hardput`, `hardtake`,
-  `movechest <n> <1 Hard Mode, 0 garden>`, `swap <inv> <inv>`, `use <inv>`, `usechest <chest>` (used where it lies), `upgrade`, `buychest [gold]`,
+  `movechest <n> <1 Hard Mode, 0 garden>`, `rewardtake <chest> <inv>` and `rewardput <inv> <chest>` (the reward chest;
+  `<inv>` counts the four equipment slots, so the bag starts at 4, and Tester, an admin, isn't refused a wrong slot), `swap <inv> <inv>`, `use <inv>`, `usechest <chest>` (used where it lies), `upgrade`, `buychest [gold]`,
   `goto x y`, `wait <s>`. `swap` (254 and 255 are the potion stacks) and `use` work in any world. Item moves
   log `InvResult` (0 done, 1 refused), `use` only when refused, `upgrade` and `buychest` a `BuyResult`. The
   chests are out of sight of the vault's spawn: start with `wait 5;goto 47 62;goto 47 50;goto 47 40`, or for
-  the Hard Mode court `goto 47 62;goto 47 54;goto 72 54`.
+  the Hard Mode court `goto 47 62;goto 47 54;goto 72 54` and, for the reward chest, `goto 86 54`
+  (whole tiles only).
+- **Quests and community goals** through `--say`: `!quests` lists them, `!quest <n>` claims one, `!bonus <daily|weekly|monthly>`,
+  `!goal <tier> [run]` (254 for all), `!vault` lists the reward chest.
 - **The Marketplace** through `--say`: `!browse`, `!buy <id>`, `!takeback <id>`, `!collect`,
   `!sellvault <chest> <slot> <price>`; `/sell` lists from the inventory.
 - **To fight with a given item**, write it into the character's `items` while it's offline: `/give` drops a
@@ -278,6 +282,7 @@ joining leaves an empty replay. The amulet is used up each time.
   `/smite` does nothing to him while he rises (about 20 s). Try such a fight with a player who never shoots
   too: a kill nobody had a hand in counts for no quest.
 - **Quests and the pass:** `/questadmin time <hours>`, `add <event> [n] [flags]`, `done`, `reset`, `step`;
+  on a Hard Mode character `done` and `step` count as its own doing, with `others` as another character's;
   `/passadmin xp <n>`, `tier <n>`, `gilded`, `reset [all]`, `time <hours>`, `look <aura> [skin]`,
   `petfx <id>`. `time` moves the clock for the whole server until it restarts.
 - **Shiny items:** `/shiny weapon` (or `ability`, `armor`, `ring`, a slot 1-16) rolls the one there,

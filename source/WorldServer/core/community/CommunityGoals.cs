@@ -35,7 +35,9 @@ namespace WorldServer.core.community
     // Redis, for a run (CommunityRun.Key, "<goal>@<yyyyMMdd>"): `community:<run>` holds its total,
     // its goal and whether it's settled,
     // `community:<run>:who` each account's share (a sorted set), `community:<run>:claimed` the
-    // claims ("<account>:<tier>", 255 the top's prize). `community:week:<yyyyMMdd>` keeps the
+    // claims ("<account>:<tier>", 255 the top's prize), `community:<run>:hard` what each Hard Mode
+    // character did of its account's share itself (a sorted set, "<account>:<character>"): claimed on
+    // it, what that earns goes to its own reward chest (CommunityData.HardEarned). `community:week:<yyyyMMdd>` keeps the
     // week's goals as they were drawn, so changing the pool only changes the weeks to come.
     //
     // A week's goal that reaches its last Overdrive level finishes early (CommunityEarly): the
@@ -64,6 +66,8 @@ namespace WorldServer.core.community
         // counted since the last refresh: each run's total, and each account's share
         private static readonly ConcurrentDictionary<string, long> PendingTotals = new ConcurrentDictionary<string, long>();
         private static readonly ConcurrentDictionary<(string Run, int Account), long> PendingShares = new ConcurrentDictionary<(string, int), long>();
+        // and of those, each Hard Mode character's own
+        private static readonly ConcurrentDictionary<(string Run, int Account, int Char), long> PendingHard = new ConcurrentDictionary<(string, int, int), long>();
         // the shared events (QuestEvent.Occurrence) each run has counted since the last refresh:
         // everyone a kill counts for is handed it in the same pass, so that's long enough
         private static readonly ConcurrentDictionary<(string, long), byte> Seen = new ConcurrentDictionary<(string, long), byte>();
@@ -140,6 +144,8 @@ namespace WorldServer.core.community
         private static string TotalKey(string run) => $"community:{run}";
         private static string WhoKey(string run) => $"community:{run}:who";
         private static string ClaimedKey(string run) => $"community:{run}:claimed";
+        private static string HardKey(string run) => $"community:{run}:hard";
+        private static string HardId(int account, int charId) => $"{account}:{charId}";
         // the accounts that rallied the run (each may once)
         private static string RalliedKey(string run) => $"community:{run}:rallied";
         // the accounts that have spent the community week's one rally (Rally), by the week's start
@@ -167,6 +173,7 @@ namespace WorldServer.core.community
             if (running.Length == 0 || e.Amount <= 0)
                 return;
             var account = player.AccountId;
+            var hard = QuestTracker.HardCharOf(player);
             var now = QuestPeriods.Unix(QuestTracker.Now);
             foreach (var rs in running)
             {
@@ -175,10 +182,17 @@ namespace WorldServer.core.community
                 var key = rs.Run.Key;
                 // a rallied goal counts every contribution again (Rally)
                 var amount = (long)e.Amount * (Rallies.TryGetValue(key, out var until) && until > now ? RallyMultiplier : 1);
-                PendingShares.AddOrUpdate((key, account), amount, (_, v) => v + amount);
+                AddShare(key, account, hard, amount);
                 if (e.Occurrence == 0 || Seen.TryAdd((key, e.Occurrence), 0))
                     PendingTotals.AddOrUpdate(key, amount, (_, v) => v + amount);
             }
+        }
+
+        private static void AddShare(string run, int account, int? hard, long amount)
+        {
+            PendingShares.AddOrUpdate((run, account), amount, (_, v) => v + amount);
+            if (hard is int charId)
+                PendingHard.AddOrUpdate((run, account, charId), amount, (_, v) => v + amount);
         }
 
         // What a rally multiplies contributions by (pass.json's community); it lasts the run out.
@@ -188,7 +202,7 @@ namespace WorldServer.core.community
         public static void Add(Player player, RunState rs, long amount)
         {
             var key = rs.Run.Key;
-            PendingShares.AddOrUpdate((key, player.AccountId), amount, (_, v) => v + amount);
+            AddShare(key, player.AccountId, QuestTracker.HardCharOf(player), amount);
             PendingTotals.AddOrUpdate(key, amount, (_, v) => v + amount);
         }
 
@@ -200,7 +214,9 @@ namespace WorldServer.core.community
             PendingTotals.TryRemove(key, out _);
             foreach (var k in PendingShares.Keys.Where(k => k.Run == key).ToList())
                 PendingShares.TryRemove(k, out _);
-            _db.KeyDelete(new RedisKey[] { TotalKey(key), WhoKey(key), ClaimedKey(key), RalliedKey(key) });
+            foreach (var k in PendingHard.Keys.Where(k => k.Run == key).ToList())
+                PendingHard.TryRemove(k, out _);
+            _db.KeyDelete(new RedisKey[] { TotalKey(key), WhoKey(key), HardKey(key), ClaimedKey(key), RalliedKey(key) });
             Rallies.TryRemove(key, out _);
             RunGoals.TryRemove(key, out _);
             Settled.TryRemove(key, out _);
@@ -355,6 +371,7 @@ namespace WorldServer.core.community
                 Seen.Clear();
                 var totals = Take(PendingTotals);
                 var shares = Take(PendingShares);
+                var hards = Take(PendingHard);
                 // runs not seen yet: their goal is fixed now, at the goal's scale, unless another
                 // server (or an earlier run of this one) already did
                 var unfixed = runs.Where(r => !RunGoals.ContainsKey(r.Key)).ToList();
@@ -390,6 +407,13 @@ namespace WorldServer.core.community
                         continue;
                     tasks.Add(batch.SortedSetIncrementAsync(WhoKey(key), account, n));
                     tasks.Add(batch.KeyExpireAsync(WhoKey(key), KeepFor(run)));
+                }
+                foreach (var ((key, account, charId), n) in hards)
+                {
+                    if (!byKey.TryGetValue(key, out var run))
+                        continue;
+                    tasks.Add(batch.SortedSetIncrementAsync(HardKey(key), HardId(account, charId), n));
+                    tasks.Add(batch.KeyExpireAsync(HardKey(key), KeepFor(run)));
                 }
                 var reads = runs.Select(r => (
                     Run: r,
@@ -609,11 +633,24 @@ namespace WorldServer.core.community
 
         public static RunState Find(string key) => _runs.FirstOrDefault(r => r.Run.Key == key);
 
-        // A player's place in each run: their share (with what's not sent yet), their rank (0 for
-        // none) and the claims they've made. One trip to Redis for them all.
+        // A player's place in a run: their share (with what's not sent yet), their rank (0 for
+        // none) and the claims they've made.
         // `Rallied`: the account rallied this run (Rally), so it shares the top's prize.
-        private static Dictionary<string, (long Share, int Rank, HashSet<int> Claimed, bool Rallied)> Mine(int account, IReadOnlyList<RunState> runs)
+        // `Own`: what the Hard Mode character playing did of the share itself (0 on any other), and
+        // `OwnTop` whether that alone would place among the best contributors.
+        private sealed record Place(long Share, int Rank, HashSet<int> Claimed, bool Rallied, long Own = 0, bool OwnTop = false)
         {
+            public static readonly Place None = new Place(0, 0, new HashSet<int>(), false);
+
+            // whether a claim now is the Hard Mode character's own
+            public bool IsHards(CommunityGoalDef def, int tier) => CommunityData.HardEarned(def, tier, Own, OwnTop);
+        }
+
+        // The player's place in each run: one trip to Redis for them all.
+        private static Dictionary<string, Place> Mine(Player player, IReadOnlyList<RunState> runs)
+        {
+            var account = player.AccountId;
+            var hard = QuestTracker.HardCharOf(player);
             var batch = _db.CreateBatch();
             var reads = runs.Select(rs =>
             {
@@ -622,19 +659,26 @@ namespace WorldServer.core.community
                     .Concat(Enumerable.Range(CommunityData.BONUS_TIER, Data.BonusLevels(rs.Run.Def)))
                     .Append(CommunityData.TOP_TIER)
                     .Select(t => (Tier: t, Task: batch.SetContainsAsync(ClaimedKey(key), ClaimId(account, t)))).ToList();
-                return (Key: key, Score: batch.SortedSetScoreAsync(WhoKey(key), account), Rank: batch.SortedSetRankAsync(WhoKey(key), account, Order.Descending), Tiers: tiers,
+                // the best contributors, and one more in case the account is among them
+                var own = hard is int charId ? batch.SortedSetScoreAsync(HardKey(key), HardId(account, charId)) : Task.FromResult<double?>(null);
+                var best = hard != null ? batch.SortedSetRangeByRankWithScoresAsync(WhoKey(key), 0, Data.TopCount, Order.Descending) : Task.FromResult(Array.Empty<SortedSetEntry>());
+                return (Key: key, Own: own, Best: best, Score: batch.SortedSetScoreAsync(WhoKey(key), account), Rank: batch.SortedSetRankAsync(WhoKey(key), account, Order.Descending), Tiers: tiers,
                     Rallied: batch.SetContainsAsync(RalliedKey(key), account));
             }).ToList();
             batch.Execute();
-            var all = reads.SelectMany(r => new Task[] { r.Score, r.Rank, r.Rallied }.Concat(r.Tiers.Select(t => (Task)t.Task))).ToArray();
+            var all = reads.SelectMany(r => new Task[] { r.Score, r.Rank, r.Rallied, r.Own, r.Best }.Concat(r.Tiers.Select(t => (Task)t.Task))).ToArray();
             Task.WaitAll(all, TimeSpan.FromSeconds(5));
-            var mine = new Dictionary<string, (long, int, HashSet<int>, bool)>();
+            var mine = new Dictionary<string, Place>();
             foreach (var r in reads)
             {
                 var share = (long)(r.Score.IsCompletedSuccessfully ? r.Score.Result ?? 0 : 0) + Pending(r.Key, account);
                 var rank = r.Rank.IsCompletedSuccessfully && r.Rank.Result.HasValue ? (int)r.Rank.Result.Value + 1 : 0;
                 var claimed = r.Tiers.Where(t => t.Task.IsCompletedSuccessfully && t.Task.Result).Select(t => t.Tier).ToHashSet();
-                mine[r.Key] = (share, share > 0 ? rank : 0, claimed, r.Rallied.IsCompletedSuccessfully && r.Rallied.Result);
+                var own = hard is not int charId ? 0 : (long)(r.Own.IsCompletedSuccessfully ? r.Own.Result ?? 0 : 0)
+                    + (PendingHard.TryGetValue((r.Key, account, charId), out var waiting) ? waiting : 0);
+                var ownTop = own > 0 && r.Best.IsCompletedSuccessfully
+                    && CommunityData.WouldPlace(own, r.Best.Result.Where(e => e.Element != account).Select(e => (long)e.Score), Data.TopCount);
+                mine[r.Key] = new Place(share, share > 0 ? rank : 0, claimed, r.Rallied.IsCompletedSuccessfully && r.Rallied.Result, own, ownTop);
             }
             return mine;
         }
@@ -654,7 +698,7 @@ namespace WorldServer.core.community
 
         // Rewards waiting for the player: tiers reached that they've added enough to and not
         // claimed, and the top's prize of an ended goal they placed in.
-        private static List<(RunState Run, int Tier)> Claimable(RunState rs, (long Share, int Rank, HashSet<int> Claimed, bool Rallied) me, DateTime now)
+        private static List<(RunState Run, int Tier)> Claimable(RunState rs, Place me, DateTime now)
         {
             var list = new List<(RunState, int)>();
             var def = rs.Run.Def;
@@ -684,7 +728,7 @@ namespace WorldServer.core.community
                 return 0;
             try
             {
-                var mine = Mine(player.AccountId, runs);
+                var mine = Mine(player, runs);
                 var now = QuestTracker.Now;
                 return runs.Sum(rs => Claimable(rs, mine[rs.Run.Key], now).Count);
             }
@@ -702,10 +746,10 @@ namespace WorldServer.core.community
             var now = QuestTracker.Now;
             var runs = _runs;
             var types = player.GameServer.Resources.GameData.IdToObjectType;
-            Dictionary<string, (long Share, int Rank, HashSet<int> Claimed, bool Rallied)> mine;
+            Dictionary<string, Place> mine;
             try
             {
-                mine = client.Account.Guest ? new Dictionary<string, (long, int, HashSet<int>, bool)>() : Mine(player.AccountId, runs);
+                mine = client.Account.Guest ? new Dictionary<string, Place>() : Mine(player, runs);
             }
             catch (Exception e)
             {
@@ -723,7 +767,7 @@ namespace WorldServer.core.community
             foreach (var rs in runs)
             {
                 var def = rs.Run.Def;
-                var me = mine.TryGetValue(rs.Run.Key, out var m) ? m : (0, 0, new HashSet<int>(), false);
+                var me = mine.TryGetValue(rs.Run.Key, out var m) ? m : Place.None;
                 var total = TotalOf(rs);
                 var info = new CommunityGoalInfo
                 {
@@ -764,6 +808,7 @@ namespace WorldServer.core.community
                             Best = PerTenThousand(best.TryGetValue(e, out var b) ? b : chance),
                         });
                 msg.Goals.Add(info);
+                msg.HardShares.Add(((int)Math.Min(me.Own, int.MaxValue), me.OwnTop));
                 var (until, by, rallied) = RallyOf(rs, me.Rallied);
                 msg.Rallies.Add(new CommunityRallyInfo
                 {
@@ -774,6 +819,7 @@ namespace WorldServer.core.community
                     Count = (byte)Math.Clamp(rallied, 0, 255),
                 });
             }
+            msg.Hard = QuestTracker.HardCharOf(player) != null;
             msg.CanRally = player.Pass?.IsGilded == true;
             // the week's one rally spent (newer clients; older ones hear it when they try)
             msg.RallySpent = msg.CanRally && !client.Account.Guest && RalliedThisWeek(player.AccountId, now);
@@ -921,6 +967,9 @@ namespace WorldServer.core.community
         // CLAIM_BONUS), its top's prize, or everything waiting (CLAIM_ALL, with no run for every
         // goal). Each is recorded in Redis
         // before it's paid; loot is rolled as it's paid, and a rare enough roll is told to all.
+        // On a Hard Mode character, what it earned itself goes to its own reward chest, and what
+        // it didn't to the account's gift chest, only when that is claimed by itself: "claim all"
+        // leaves it, so nothing it can't use is taken by mistake.
         public static void Claim(Player player, string key, byte tier)
         {
             var client = player.Client;
@@ -947,7 +996,7 @@ namespace WorldServer.core.community
                 SendData(player);
                 return;
             }
-            var mine = Mine(player.AccountId, runs);
+            var mine = Mine(player, runs);
             var wanted = runs.SelectMany(rs => Claimable(rs, mine[rs.Run.Key], now))
                 .Where(c => tier == CLAIM_ALL || c.Tier == tier || tier == CLAIM_BONUS && c.Tier >= CommunityData.BONUS_TIER && c.Tier < CommunityData.TOP_TIER)
                 .ToList();
@@ -961,7 +1010,16 @@ namespace WorldServer.core.community
                 SendData(player);
                 return;
             }
+            if (tier == CLAIM_ALL && player.IsHardMode && wanted.RemoveAll(c => !mine[c.Run.Run.Key].IsHards(c.Run.Run.Def, c.Tier)) > 0 && wanted.Count == 0)
+            {
+                Answer(false, "Hard Mode: this character earned none of these itself. Claim them one at a time to send them to your account's gift chest.");
+                SendData(player);
+                return;
+            }
             var rewards = new List<RewardDef>();
+            // of those, the Hard Mode character's own, and the account's
+            var own = new List<RewardDef>();
+            var others = new List<RewardDef>();
             var names = new List<string>();
             var rolled = new List<(CommunityGoalDef Def, LootEntry Entry, int Level)>();
             // a Gilded Realm Pass: luckier rolls, and more of them
@@ -982,14 +1040,19 @@ namespace WorldServer.core.community
                     boosted = true;
                 }
                 var rolls = new List<LootEntry>();
-                rewards.AddRange(Data.Resolve(def, defs, level, Random.Shared, rolls));
+                var paidNow = Data.Resolve(def, defs, level, Random.Shared, rolls);
+                rewards.AddRange(paidNow);
+                (mine[rs.Run.Key].IsHards(def, t) ? own : others).AddRange(paidNow);
                 rolled.AddRange(rolls.Select(e => (def, e, level)));
                 names.Add(ClaimName(def, t));
             }
             if (names.Count > 0)
             {
-                QuestTracker.PayRewards(player, account, rewards);
-                Log.Info($"Community goals: {player.Name} claimed {string.Join(", ", names)}: {string.Join(", ", rewards)}");
+                if (own.Count > 0)
+                    QuestTracker.PayRewards(player, account, own, true);
+                if (others.Count > 0)
+                    QuestTracker.PayRewards(player, account, others);
+                Log.Info($"Community goals: {player.Name} claimed {string.Join(", ", names)}{(own.Count > 0 ? $" ({own.Count} of {rewards.Count} for its Hard Mode character)" : "")}: {string.Join(", ", rewards)}");
                 var fame = rewards.Sum(r => r.Fame);
                 var items = QuestTracker.ItemList(player, rewards);
                 var paid = string.Join(" and ", new[] { fame > 0 ? $"{fame:N0} fame" : null, items.Length > 0 ? items : null }.Where(p => p != null));

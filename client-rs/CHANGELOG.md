@@ -38,6 +38,7 @@ details). Add to a group's line when a change adds to it, rather than adding ano
 
 ### Hard Mode
 - **Twice the vault with a Gilded Realm Pass:** while your pass is Gilded, each of your Hard Mode characters can keep 16 items in your vault instead of 8. When the season ends they keep what's there, and can put more in once they're back under 8. A second chest's worth needs a second Hard Mode chest: turn any empty one into it from the vault window.
+- **Rewards it can use:** what a Hard Mode character earns all by itself is its own: quests, First Steps, period bonuses and the Warcaller's community goals. Claim it on that character and the items wait in its own **reward chest**, in the Hard Mode court of your vault. The rest goes to your gift chest as before. The quest log and the Warcaller show what this character did itself, and ask before a reward goes where it can't use it. If it dies, what's left in its reward chest goes to your gift chest. Its own count starts with this version.
 - **Clearer about resurrection:** the rules shown when you make a Hard Mode character now say that resurrection rings and amulets don't work.
 
 ### Game

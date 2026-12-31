@@ -11437,6 +11437,11 @@
 "−10 MP a second while they're out, none regained": "−10 MP per detik selama mereka ada, tak ada yang pulih",
 "−10 Wisdom for 3s.": "−10 Wisdom selama 3 dtk.",
 "−15 Speed for 4s.": "−15 Speed selama 4 dtk.",
-"−20 Speed for 5s.": "−20 Speed selama 5 dtk."
+"−20 Speed for 5s.": "−20 Speed selama 5 dtk.",
+"{0}: claim it in the quest log, and the reward is this character's own.": "{0}: klaim di log quest, dan hadiahnya jadi milik karakter ini.",
+"Hard Mode: this character earned none of these itself. Claim them one at a time to send them to your account's gift chest.": "Hard Mode: karakter ini tidak meraih satu pun sendiri. Klaim satu per satu untuk mengirimnya ke peti kado akunmu.",
+"Your reward went to this character's reward chest, in the Hard Mode court of your vault: {0}.": "Hadiahmu masuk ke peti imbalan karakter ini, di pelataran Hard Mode vault-mu: {0}.",
+"Your {0} rewards went to this character's reward chest, in the Hard Mode court of your vault: {1}.": "{0} hadiahmu masuk ke peti imbalan karakter ini, di pelataran Hard Mode vault-mu: {1}.",
+"Hard Mode: this character takes out of the vault only what it put in and the rewards it earned itself.": "Hard Mode: karakter ini hanya bisa mengambil dari vault yang ia taruh sendiri dan hadiah yang ia raih sendiri."
 }
 }

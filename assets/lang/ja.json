@@ -11437,6 +11437,11 @@
 "−10 MP a second while they're out, none regained": "出ている間は毎秒MP−10、MPは回復しない",
 "−10 Wisdom for 3s.": "3秒間、知力−10。",
 "−15 Speed for 4s.": "4秒間、速度−15。",
-"−20 Speed for 5s.": "5秒間、速度−20。"
+"−20 Speed for 5s.": "5秒間、速度−20。",
+"{0}: claim it in the quest log, and the reward is this character's own.": "{0}：クエストログで受け取ると、報酬はこのキャラクターのものになります。",
+"Hard Mode: this character earned none of these itself. Claim them one at a time to send them to your account's gift chest.": "ハードモード：このキャラクターが自分で得たものはありません。1つずつ受け取ると、アカウントの贈り物の宝箱に送られます。",
+"Your reward went to this character's reward chest, in the Hard Mode court of your vault: {0}.": "報酬は倉庫のハードモードの中庭にある、このキャラクターの報酬チェストに送られました：{0}。",
+"Your {0} rewards went to this character's reward chest, in the Hard Mode court of your vault: {1}.": "{0}件の報酬は倉庫のハードモードの中庭にある、このキャラクターの報酬チェストに送られました：{1}。",
+"Hard Mode: this character takes out of the vault only what it put in and the rewards it earned itself.": "ハードモード：このキャラクターが倉庫から取り出せるのは、自分で入れたものと、自分で得た報酬だけです。"
 }
 }

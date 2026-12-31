@@ -11437,6 +11437,11 @@
 "−10 MP a second while they're out, none regained": "Onlar dışarıdayken saniyede −10 MP, MP yenilenmez",
 "−10 Wisdom for 3s.": "3 sn boyunca −10 Bilgelik.",
 "−15 Speed for 4s.": "4 sn boyunca −15 Hız.",
-"−20 Speed for 5s.": "5 sn boyunca −20 Hız."
+"−20 Speed for 5s.": "5 sn boyunca −20 Hız.",
+"{0}: claim it in the quest log, and the reward is this character's own.": "{0}: görev günlüğünden al, ödül bu karakterin olsun.",
+"Hard Mode: this character earned none of these itself. Claim them one at a time to send them to your account's gift chest.": "Zor Mod: bu karakter bunların hiçbirini kendi kazanmadı. Hesabının hediye sandığına göndermek için tek tek al.",
+"Your reward went to this character's reward chest, in the Hard Mode court of your vault: {0}.": "Ödülün bu karakterin ödül sandığına gitti, kasandaki Zor Mod avlusunda: {0}.",
+"Your {0} rewards went to this character's reward chest, in the Hard Mode court of your vault: {1}.": "{0} ödülün bu karakterin ödül sandığına gitti, kasandaki Zor Mod avlusunda: {1}.",
+"Hard Mode: this character takes out of the vault only what it put in and the rewards it earned itself.": "Zor Mod: bu karakter kasadan yalnızca kendi koyduğunu ve kendi kazandığı ödülleri alır."
 }
 }
