@@ -153,7 +153,8 @@ first) and saves its own window at each of those seconds after it joins, for a w
 - **Abilities:** `--hold space:<ms>` doesn't always send one, and it's one cast however long it's held: look
   for `UseItem` under `sent:`. The server refuses inside a halo's, ward's, wings' or turret's cooldown
   without a word, across item swaps too. Test an ability's logic in a unit test, and its look with
-  `--effect` (which overlaps itself: judge how heavy it is from a real cast). To use an inventory item, put
+  `--effect` (which overlaps itself: judge how heavy it is from a real cast). One that lands at the mouse can be
+  out of its own reach of you: at `--size 1280x720` 316 pixels off was past 6.5 tiles. To use an inventory item, put
   it in slot 2 and `--hold 2:100`: the owner's settings leave slot 1 unbound.
 - **`/smite <radius> <damage>`** hits everything in its radius, a boss's shields and parts included, but not
   breakable objects or `Static` things. One big enough to cross two marks at once skips the phase between,

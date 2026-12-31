@@ -603,7 +603,7 @@
       <ShadowColor>0xFFC300</ShadowColor>
    </Object>
    <Object type="0x0480" id="Healing Shroom">
-      <Class>Character</Class>
+      <Class>GameObject</Class>
       <Texture>
          <File>d2LofiObjEmbed</File>
          <Index>0x142</Index>

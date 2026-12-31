@@ -18,6 +18,7 @@ Release 2.7.11: players can track any dungeon, monster or land of the realm, who
 
 ### Items
 - **Log Slog and Sword Shield:** the Elder Spider Queen drops each a fifth as often, and the Divine Forge pays 100 fame for one instead of 500.
+- **The Tome of the Mushroom Tribes works:** its Healing Mushroom only stood there and never healed anyone. Now it heals up to 10 players within 6.5 tiles, the most hurt first, for 55 health at once and twice more over the next two seconds. The Priest's Wisdom raises it, as with other tomes. Plant it where your party needs it.
 
 ### Realm Pass
 - **No more gold in the Wayfarer's Cache:** its 50 gold is gone, and everything else in it comes a little more often.
@@ -41,6 +42,13 @@ Release 2.7.11: players can track any dungeon, monster or land of the realm, who
 - **Storage upgrades cost twice the fame again:** 50 more of every potion in the Potion Storage costs 2,000 fame instead of 1,000. One more of every key, or of every pet, starts at 2,000 instead of 1,000, and still doubles after every five bought with fame. The price in gold stays at 100, and everything already bought stays.
 
 ## Details
+
+### The Tome of the Mushroom Tribes heals
+- The Fungal Cavern's Priest tome never worked: its Healing Mushroom had no behaviour on the server. It healed nobody, and stayed where it was planted, unhurt, until the world closed.
+- It now does what its tooltip always said: 3 seconds, up to 10 players (the most hurt first) within 6.5 tiles, 165 health in three heals of 55. Wisdom raises them as it does other tomes', which the tooltip says now, in every language. Mechanics' turrets are healed too, and the Priest gets assist credit.
+- A test finds any other thrown helper without a behaviour. It lists 13 left as they are, of 11 items. Three of those items drop: the Orb of Aether, the Perennial Cranium and Hanagasaku.
+- Files: `AllyHeal.cs`, `Player.UseItem.Abilities.cs` (`HealAround`), `BehaviorDb.Allies.cs`, `Allies.xml`, `Equip.xml`, `assets/lang/*.json`; `wiki_site.py`, which left out the Details lines of every item's tooltip.
+- Redis: nothing. Redeploys: the world server, the client for the tooltip, and the website for the wiki. Older clients see it heal too.
 
 ### Reviving a character again takes its death's fame and items back
 - Every death pays its fame to the account, and a revival from the staff dashboard never took any back: a character revived again and again paid each time. Now the first revival leaves it, and every later one takes back what the last death paid, off the fame to spend and the lifetime total, in the revival's own transaction.
@@ -186,6 +194,7 @@ Release 2.7.11: players can track any dungeon, monster or land of the realm, who
 
 ## Checks
 
+- **The Tome of the Mushroom Tribes:** all 1,278 server tests, two of them new, and the client's pass; no line missing in any language; the wiki's tome page read. On an isolated stack a Priest with 75 Wisdom got +82 three times a cast, a second apart, and the mushroom went; planted too far off it healed nothing. Not tried with other players, more than ten or a turret.
 - **Fame and items on a repeat revival:** new tests for the first revival, the ones after it, fame already spent, items still in the Gift Chest and the box, items already taken out, the spin's prize there and gone, and a refused revival; all 1,268 server tests pass and the account server builds. Not tried in the game, nor the dashboard's messages in a browser.
 - **Guests through an update:** new tests for telling a guest's login from an email and for which failures forget one; all 259 client tests pass and the browser client compiles. On an isolated stack a new guest was handed over as 2.7.10 does: Register on the character list and Save progress on the main menu. Not tried through a real update, in the middle of a game, or with a remembered login.
 - **Blood round the view:** a new test for when it comes and goes, all 257 client tests pass, and the browser client compiles. On an isolated stack: looked at in the Nexus (a first version) and at 14% health in the Godlands, and gone on dying. Not tried in a browser, on a phone or with HDR, and its heartbeat was only seen in still pictures.

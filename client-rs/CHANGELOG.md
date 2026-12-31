@@ -30,6 +30,7 @@ details). Add to a group's line when a change adds to it, rather than adding ano
 
 ### Items
 - **Log Slog and Sword Shield:** the Elder Spider Queen drops each a fifth as often, and the Divine Forge pays 100 fame for one instead of 500.
+- **The Tome of the Mushroom Tribes works:** its Healing Mushroom only stood there and never healed anyone. Now it heals up to 10 players within 6.5 tiles, the most hurt first, for 55 health at once and twice more over the next two seconds. The Priest's Wisdom raises it, as with other tomes. Plant it where your party needs it.
 
 ### Realm Pass
 - **No more gold in the Wayfarer's Cache:** the 50 gold is out of it, so everything else in it comes a little more often.

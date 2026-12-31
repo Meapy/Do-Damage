@@ -435,6 +435,30 @@ namespace WorldServer.core.objects
             }, this);
         }
 
+        // A heal from something this player planted (AllyHeal): the `most` most hurt players within range
+        // of it, raised by our Wisdom and credited to us as our tome's own would be.
+        public void HealAround(Entity planted, float range, int amount, int most)
+        {
+            amount = (int)UseWisMod(amount, 0);
+            var hurt = new List<Player>();
+            planted.AOE(range, true, e =>
+            {
+                if (e is Player p && !p.Dead && p.Health < p.Stats[0] && !p.HasConditionEffect(ConditionEffectIndex.Sick))
+                    hurt.Add(p);
+            });
+            foreach (var p in hurt.OrderBy(p => (float)p.Health / p.Stats[0]).Take(most))
+                ActivateHealHp(p, amount, from: this);
+            HealTurrets(planted.X, planted.Y, range, amount);
+
+            World.BroadcastIfVisible(new ShowEffect()
+            {
+                EffectType = EffectType.AreaBlast,
+                TargetObjectId = planted.Id,
+                Color = new ARGB(0xffffffff),
+                Pos1 = new Position() { X = range }
+            }, planted);
+        }
+
         private void AELightning(TickTime time, Item item, Position target, ActivateEffect eff)
         {
             const double coneRange = Math.PI / 4;

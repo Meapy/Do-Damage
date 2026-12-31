@@ -22536,6 +22536,7 @@
 		<Sound>spell/fire_spray</Sound>
 		<ExtraTooltipData>
 			<EffectInfo name="On Use" description="Grows a Healing Mushroom for 3s that heals up to 10 allies within 6.5 tiles, up to 165 HP."/>
+			<EffectInfo name="Details" description="Wisdom raises its heal."/>
 		</ExtraTooltipData>
 		<Usable/>
 		<BagType>6</BagType>

@@ -144,6 +144,14 @@ namespace WorldServer.logic
                     )
                 )
             )
+        // the Tome of the Mushroom Tribes' mushroom: for 3 s it heals the players within 6.5 tiles, the ten
+        // most hurt, 55 at once and 55 more each second after (165 in all, before Wisdom)
+        .Init("Healing Shroom",
+            new State(
+                new AllyHeal(6.5f, 55, 10, 3, 1000),
+                new Decay(3000)
+                )
+            )
         .Init("Killer Shroom",
             new State(
                 new Decay(4800),

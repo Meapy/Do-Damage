@@ -432,8 +432,11 @@ class Wiki:
         if fx:
             more.append('<p><span class="lab">On use</span>%s</p>' % esc(fx[0].upper() + fx[1:]))
         # its powers, as the tooltip leads them: "On Use · Stormcall" and what it does
-        for trigger, when, what in wiki_gear.tooltip_rows(it["el"])["powers"]:
+        tip = wiki_gear.tooltip_rows(it["el"])
+        for trigger, when, what in tip["powers"]:
             more.append('<p><span class="lab">%s</span>%s</p>' % (esc(wiki_gear.power_head(trigger, when)), esc(what)))
+        for line in tip["details"]:
+            more.append('<p><span class="lab">Details</span>%s</p>' % esc(line))
         eq = g.on_equip(it)
         if eq:
             more.append('<p class="good"><span class="lab">On equip</span>%s</p>' % esc(eq))
