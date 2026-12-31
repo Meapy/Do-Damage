@@ -207,7 +207,7 @@ namespace WorldServer.core.objects
             dmg = FrontlineDamage(dmg);
             dmg = WingsGuard(dmg);
             dmg = WardAbsorb(dmg);
-            dmg = VowedDamage(dmg);
+            dmg = Taken(VowedDamage(dmg));
             Health -= dmg;
             OnShotHurt(dmg);
             EnterCombat();
@@ -280,7 +280,7 @@ namespace WorldServer.core.objects
 
             var take = true;
             OnHit(projectile, e, time, ref take);
-            if (!take)
+            if (!take || !Deals)
                 return;
 
             if (e is Enemy)

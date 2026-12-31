@@ -123,6 +123,8 @@ eight-hour, sliding, HttpOnly, Secure, SameSite=Strict cookie.
   - **Mute** beside a line (`chat/mute`, `chat/unmute`, as `/mute` and `/unmute` in the game; `Mutes`): the key
     `mutes:<ip>`, for up to a year or until it's lifted, for everyone at that address but admins. `Channel.Mute`
     tells the world servers (`MuteNews`). Both ends' logs name the admin.
+- **The Watch tab** (`watch`, `watched`, `watchSet`, `watchOwn`, `watchMark`, `watchClear`) shows only when the
+  account server has the private part, which sends all its words and controls: `admin.js` draws them by kind.
 - **It never shows** emails, IPs, notes, PayPal addresses or payment ids.
 - **Admins are left out** of its totals: their fame, gold and dungeon clears aren't logged, and the world
   servers leave them out of `WeeklyStats`. They're listed among players and those online, marked.

@@ -160,8 +160,9 @@ Release 2.7.11: players can track any dungeon, monster or land of the realm, who
 
 ### More told to the servers' private part
 - Partial methods in `Player.Watch.cs` for ticks sent and answered, shots confirmed, ground damage, held keys, a boss's death (`Enemy.cs`) and a white bag (`ShinyDrops.cs`), and one that asks whether experience and the death records are counted (`Player.Earns`). Empty without the private part, and the one before still builds with them.
-- The staff dashboard's Watch page has a line and a button that show what the private part sends, hidden without it (`website/admin.html`, `admin.js`).
-- **For the owner, before merging:** the private repository's branch `no-xp-for-bots` goes into its `main` and is pushed. It needs these hooks, so not before this release is ready to merge. Without it this release works as before.
+- Two more ask how much damage a player takes and whether what they do hurts monsters (`Player.Taken`, `Player.Deals`).
+- The staff dashboard's Watch tab is redrawn: players with filters and a search, the settings as cards grouped by what they belong to, a page a player with their own settings (also from their player record), and who changed what. All its words and controls come from the private part; without it the tab stays hidden (`website/admin.html`, `admin.js`, `style.css`).
+- **For the owner, before merging:** the private repository's branches `no-xp-for-bots` and `messed-with` go into its `main` together and are pushed. They need these hooks, so not before this release is ready to merge. The new Watch tab needs `messed-with`: with an older private part it shows an error.
 - **It takes effect once `bsk-world` runs the new build.**
 - Players notice nothing, so there's no changelog line.
 - Redeploys: the world server, and the account server and website for the staff dashboard's Watch tab.
@@ -221,5 +222,6 @@ Release 2.7.11: players can track any dungeon, monster or land of the realm, who
 
 - **Who gave each answer:** a new test for the list's order and that admins aren't in it; all 1,163 server tests passed when it was written, on 2.7.10 just before its merge. Clicked through in a browser against an isolated test server with made-up answers: the list, a player's page and back, an answer that doesn't exist, and a phone's width.
 - **The private part's hooks:** all 1,259 server tests pass with the new private part, and both servers build with it, with the one before and with none. Tried with bots on an isolated stack, and the Watch page's button in a browser against it. Not tried with the real client.
+- **The Watch tab and the two damage hooks:** all 1,290 server tests pass with the new private part, and both servers build with it, with the one before and with none. On an isolated stack: bots for a minute and this version's desktop client filmed for half a minute, and the tab clicked through in a browser (a player's own settings, a refused number, recent changes, a phone's width). The exact amounts `Taken` leaves weren't measured in the game.
 - **The release:** all 408 client tests and all 1,163 server tests pass (without the new private part), and the browser client, both servers and the website build. No approved sprites are waiting, and no dated event starts or changes with it.
 - **The loading screen:** the page built with 2.7.10's wasm and loaded twice in a fresh headless browser: 934 files and 44.4 MB (served uncompressed) the first time, 4 files and 15 KB the second, where it named no download. Not tried in Firefox or Safari, or in another language.

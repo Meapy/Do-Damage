@@ -312,6 +312,9 @@ namespace WorldServer.core.objects
 
         public int Damage(Player from, ref TickTime time, int dmg, bool noDef, bool itsPoison = false, params ConditionEffect[] effs)
         {
+            if (from is { Deals: false })
+                return 0;
+
             // the Empowered Forgotten King can always be hurt: his Elder fight's hiding and crystal
             // phases (Invincible, Stasis) and the phases' shields don't hold against players
             var open = Empowered?.AlwaysVulnerable ?? false;

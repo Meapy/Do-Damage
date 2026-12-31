@@ -1194,7 +1194,7 @@ body.gold-celebrating { overflow: hidden; }
 .admin-live-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--good); box-shadow: 0 0 12px rgba(91, 227, 160, .8); }
 .admin-account { display: flex; align-items: center; gap: 12px; color: var(--text-dim); font-weight: 600; }
 .admin-signout, .admin-refresh { padding: .8em 1em; font-size: .82rem; }
-.admin-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 10px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.admin-toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; padding: 10px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .admin-tabs, .admin-tools { display: flex; align-items: center; gap: 7px; }
 .admin-tab { padding: 10px 15px; border: 1px solid transparent; background: transparent; color: var(--text-muted); font: 600 .85rem var(--body); cursor: pointer; }
 .admin-tab:hover { color: var(--text); }
@@ -1277,12 +1277,50 @@ a.admin-kpi:hover, a.admin-kpi:focus-visible { border-color: var(--good); }
 .admin-store-stat strong { display: block; color: var(--gold); font: 600 1rem var(--pixel); font-variant-numeric: tabular-nums; }
 .admin-store-stat span { color: var(--text-muted); font-size: .7rem; }
 .admin-table-wrap { width: 100%; overflow-x: auto; }
-.admin-watch-limits { margin-top: 12px; }
-#watch-nearest td, #watched-found td:last-child, #watched-log td:nth-child(3) { white-space: normal; }
-.admin-watch-set { display: grid; gap: 9px; color: var(--text-dim); font-size: .8rem; }
-.admin-watch-set label { display: flex; align-items: center; gap: 10px; }
-.admin-watch-set label.acts { padding-left: 24px; color: var(--gold); }
-.admin-watch-set input[type="number"] { width: 84px; flex: none; padding: 5px 8px; border: 1px solid var(--line-hi); background: var(--surface); color: var(--text); font: inherit; }
+#view-watch .admin-panel { margin-bottom: 12px; }
+#watched-found td:last-child, #watched-log td:nth-child(3), #watch-changed td:nth-child(3), #watch-table td:nth-child(-n+3) { white-space: normal; }
+.admin-parts { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
+.admin-choice { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--line-hi); background: var(--bg-deep); }
+.admin-choice button { padding: 7px 12px; border: 0; border-right: 1px solid var(--line-hi); background: none; color: var(--text-dim); font: 600 .74rem var(--body); cursor: pointer; }
+.admin-choice button:last-child { border-right: 0; }
+.admin-choice button:hover { color: var(--text); background: rgba(139, 92, 246, .12); }
+.admin-choice button:focus-visible { outline: 2px solid var(--violet); outline-offset: -2px; }
+.admin-choice button[aria-pressed="true"] { background: var(--violet); color: #fff; cursor: default; }
+.admin-choice button:disabled { opacity: .55; cursor: wait; }
+.admin-choice.tabs button { padding: 10px 16px; font-size: .82rem; }
+.admin-tags .admin-more { margin: 0 6px 0 0; }
+.admin-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 7px; margin: 0; }
+.admin-tag { padding: 2px 7px; border: 1px solid var(--line-hi); color: var(--text-dim); font-size: .68rem; font-style: normal; font-weight: 600; white-space: nowrap; }
+.admin-tag.bad { border-color: rgba(255, 61, 90, .45); background: rgba(255, 61, 90, .1); color: #ff8fa0; }
+.admin-tag.warn { border-color: rgba(255, 198, 92, .45); color: var(--gold); }
+.admin-watch-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 10px; margin-top: 14px; }
+.admin-watch-card { padding: 14px 16px; background: var(--bg-deep); border: 1px solid var(--line); border-left: 3px solid var(--line-hi); }
+.admin-watch-card.on { border-left-color: var(--blood); }
+.admin-watch-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.admin-watch-head h3 { margin: 0; font-size: .95rem; }
+.admin-watch-card p { margin: 7px 0 12px; color: var(--text-dim); font-size: .78rem; line-height: 1.5; }
+.admin-watch-card .admin-watch-near { margin: 12px 0 0; color: var(--text-muted); font-size: .72rem; }
+.admin-watch-card details { margin-top: 12px; border-top: 1px solid var(--line); padding-top: 9px; }
+.admin-watch-card summary { color: var(--text-muted); font-size: .74rem; font-weight: 600; cursor: pointer; }
+.admin-control { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px 10px; margin-top: 9px; color: var(--text-dim); font-size: .8rem; }
+.admin-control label { display: flex; flex: 1 1 220px; align-items: center; gap: 10px; }
+.admin-control input[type="number"] { width: 78px; flex: none; padding: 5px 8px; border: 1px solid var(--line-hi); background: var(--surface); color: var(--text); font: inherit; }
+.admin-control input[role="switch"] { position: relative; flex: none; width: 36px; height: 20px; margin: 0; border-radius: 10px; background: var(--line-hi); appearance: none; cursor: pointer; transition: background .14s ease; }
+.admin-control input[role="switch"]::after { content: ""; position: absolute; top: 3px; left: 3px; width: 14px; height: 14px; border-radius: 50%; background: var(--text); transition: transform .14s ease; }
+.admin-control input[role="switch"]:checked { background: var(--violet); }
+.admin-control input[role="switch"]:checked::after { transform: translateX(16px); }
+.admin-control input:focus-visible { outline: 2px solid var(--violet); outline-offset: 2px; }
+.admin-usual { padding: 3px 8px; border: 1px solid var(--line-hi); background: none; color: var(--gold); font: 600 .68rem var(--body); cursor: pointer; }
+.admin-watch-mark { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px 20px; margin: 14px 0; padding: 12px 14px; background: var(--bg-deep); border: 1px solid var(--line); }
+.admin-watch-mark[hidden] { display: none; }
+.admin-watch-mark p { flex: 1 1 320px; margin: 0; color: var(--text-dim); font-size: .82rem; line-height: 1.5; }
+.admin-watch-part { margin: 20px 0 4px; font-size: .92rem; }
+.admin-watch-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px 20px; padding: 11px 0 11px 12px; border-top: 1px solid var(--line); border-left: 3px solid transparent; }
+.admin-watch-row.on { border-left-color: var(--blood); }
+.admin-watch-row > div:first-child { flex: 1 1 320px; }
+.admin-watch-row strong { margin-right: 9px; color: var(--text); font-size: .86rem; }
+.admin-watch-row p { margin: 4px 0 2px; color: var(--text-dim); font-size: .77rem; line-height: 1.45; }
+.admin-watch-row small { color: var(--text-muted); font-size: .7rem; }
 .admin-table { width: 100%; border-collapse: collapse; font-size: .79rem; text-align: left; }
 .admin-table th { padding: 8px 10px; color: var(--text-muted); font-size: .66rem; font-weight: 600; white-space: nowrap; }
 .admin-table td { padding: 10px; color: var(--text-dim); border-top: 1px solid var(--line); white-space: nowrap; }

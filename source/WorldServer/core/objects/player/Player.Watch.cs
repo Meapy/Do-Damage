@@ -33,6 +33,10 @@ namespace WorldServer.core.objects
         partial void OnHit(ValidatedProjectile shot, Entity target, int time, ref bool take);
         // hurt by a monster's shot, after the damage is off our health
         partial void OnShotHurt(int damage);
+        // damage about to come off our health, after all that lessens it
+        partial void OnTake(ref int damage);
+        // whether what we do hurts monsters
+        partial void OnDeal(ref bool counts);
         // asked for the Nexus
         partial void OnEscape();
         // a boss we hurt has fallen; and a white bag's item has dropped for us
@@ -61,6 +65,22 @@ namespace WorldServer.core.objects
             {
                 var counts = true;
                 OnEarn(ref counts);
+                return counts;
+            }
+        }
+
+        internal int Taken(int damage)
+        {
+            OnTake(ref damage);
+            return damage;
+        }
+
+        internal bool Deals
+        {
+            get
+            {
+                var counts = true;
+                OnDeal(ref counts);
                 return counts;
             }
         }

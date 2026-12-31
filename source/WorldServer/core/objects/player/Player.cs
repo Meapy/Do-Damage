@@ -458,7 +458,7 @@ namespace WorldServer.core.objects
             if (!HasConditionEffect(ConditionEffectIndex.Invulnerable))
             {
                 dmg = WardAbsorb(dmg);
-                dmg = VowedDamage(dmg);
+                dmg = Taken(VowedDamage(dmg));
                 Health -= dmg;
                 if (dmg > 0)
                     ClimbSlip();

@@ -1310,110 +1310,253 @@
   });
 
   // The Watch tab: what the server's private part has to show, all its words from there
-  var shownWatched = 0, watchedMark = null;
+  var shownWatched = 0, watchedMark = null, watchedLog = [];
+  var watched = { data: null, part: 0, filter: "", open: {} };
   var drawWatch = sortable("watch-table", [
-    ["Player", "name", function (p) { return link("#watched/" + p.id, p.name); }, null, true],
-    ["Noticed", "", function (p) { return p.found.join(", "); }],
+    ["Player", "name", function (p) {
+      var cell = node("span", "admin-tags");
+      cell.appendChild(link("#watched/" + p.id, p.name));
+      if (p.online) cell.appendChild(node("span", "admin-on", "Online"));
+      tags(cell, p.tags);
+      return cell;
+    }, null, true],
+    ["Happening to them", "", function (p) { return p.now.length ? tags(node("span", "admin-tags"), p.now.map(function (t) { return { text: t, tone: "bad" }; })) : "Nothing"; }],
+    ["Noticed", "", function (p) { return tags(node("span", "admin-tags"), p.noticed.map(function (n) { return { text: n.title + " ×" + fmt(n.times) }; })); }],
     ["Times", "total", function (p) { return fmt(p.total); }],
     ["Last", "last", function (p) { return date(p.last); }]
   ], { key: "last", ascending: false }, function (p) { return "#watched/" + p.id; });
 
-  function setWatch(name, value, input, before) {
+  function tags(target, list) {
+    list.forEach(function (tag) { target.appendChild(node("em", "admin-tag" + (tag.tone ? " " + tag.tone : ""), tag.text)); });
+    return target;
+  }
+  // buttons of which one is chosen; pick(value) says whether to go ahead
+  function choice(options, value, label, pick, cls) {
+    var group = node("div", "admin-choice" + (cls ? " " + cls : ""));
+    group.setAttribute("role", "group");
+    group.setAttribute("aria-label", label);
+    options.forEach(function (option) {
+      var button = node("button", "", option.title);
+      button.type = "button";
+      button.setAttribute("aria-pressed", String(String(option.value) === String(value)));
+      button.addEventListener("click", function () {
+        if (button.getAttribute("aria-pressed") !== "true") pick(option.value, group);
+      });
+      group.appendChild(button);
+    });
+    return group;
+  }
+  // sends a change and shows the page as it is then; what's wrong goes in the line of that id
+  function sendWatch(path, body, box, errorId, again) {
+    el(errorId).hidden = true;
+    Array.prototype.forEach.call(box.querySelectorAll("button, input"), function (b) { b.disabled = true; });
+    return request(path, { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: new URLSearchParams(body) }).then(function () {
+      again(function () { setText("admin-updated", watched.saved); });
+    }, function (error) {
+      if (/session ended|sign-in required/i.test(error.message)) return failSession(error.message);
+      again(function () {
+        el(errorId).textContent = error.message;
+        el(errorId).hidden = false;
+      });
+    });
+  }
+  function setWatch(control, value, box) {
+    if (control.ask && Number(value) > Number(control.value) && !window.confirm(control.ask + "\n\nThis changes what happens to people playing now. It can be switched off here again.")) {
+      if (control.kind === "switch") box.querySelector("input").checked = false;
+      return;
+    }
+    sendWatch("watchSet", { name: control.name, value: String(value) }, box, "watch-error", function (then) {
+      load("watch", function (data) { renderWatch(data, true); then(); });
+    });
+  }
+  function watchControl(control) {
+    var box = node("div", "admin-control " + control.kind), input, changed = Number(control.value) !== Number(control.usual);
+    if (control.kind === "choice") {
+      box.appendChild(choice(control.options, control.value, control.label, function (value) { setWatch(control, value, box); }));
+      return box;
+    }
+    var label = node("label");
+    input = document.createElement("input");
+    if (control.kind === "switch") {
+      input.type = "checkbox";
+      input.setAttribute("role", "switch");
+      input.checked = control.value > 0;
+      input.addEventListener("change", function () { setWatch(control, input.checked ? 1 : 0, box); });
+    } else {
+      input.type = "number";
+      input.step = "any";
+      input.min = control.min;
+      input.max = control.max;
+      input.value = control.value;
+      input.addEventListener("change", function () {
+        if (input.value === "" || !input.checkValidity()) {
+          el("watch-error").textContent = control.label + ": from " + control.min + " to " + control.max + ".";
+          el("watch-error").hidden = false;
+          input.value = control.value;
+        } else setWatch(control, input.value, box);
+      });
+    }
+    label.appendChild(input);
+    label.appendChild(node("span", "", control.label));
+    box.appendChild(label);
+    if (control.kind === "number" && changed) {
+      var back = node("button", "admin-usual", "Back to " + control.usual);
+      back.type = "button";
+      back.addEventListener("click", function () { setWatch(control, control.usual, box); });
+      box.appendChild(back);
+    }
+    return box;
+  }
+  function watchCard(card) {
+    var box = node("article", "admin-watch-card" + (card.on ? " on" : "")), head = node("div", "admin-watch-head");
+    head.appendChild(node("h3", "", card.title));
+    head.appendChild(node("em", "admin-tag" + (card.on ? " bad" : ""), card.state));
+    box.appendChild(head);
+    box.appendChild(node("p", "", card.words));
+    card.controls.forEach(function (control) { box.appendChild(watchControl(control)); });
+    if (card.nearest.length) {
+      var near = node("p", "admin-watch-near", "Nearest the limit: ");
+      card.nearest.forEach(function (p, i) {
+        if (i) near.appendChild(document.createTextNode(", "));
+        near.appendChild(link("#watched/" + p.id, p.name));
+        near.appendChild(document.createTextNode(" " + p.percent + "%"));
+      });
+      box.appendChild(near);
+    }
+    if (card.more.length) {
+      var more = document.createElement("details");
+      more.open = !!watched.open[card.key];
+      more.addEventListener("toggle", function () { watched.open[card.key] = more.open; });
+      more.appendChild(node("summary", "", "Limits and notices"));
+      card.more.forEach(function (control) { more.appendChild(watchControl(control)); });
+      box.appendChild(more);
+    }
+    return box;
+  }
+  function showWatchPart() {
+    var data = watched.data, last = data.sections.length + 1;
+    var parts = [{ value: 0, title: "Players" }].concat(data.sections.map(function (s, i) { return { value: i + 1, title: s.title }; }), { value: last, title: "Recent changes" });
+    clear(el("watch-parts"));
+    el("watch-parts").appendChild(choice(parts, watched.part, "Parts of the Watch tab", function (value) { watched.part = value; el("watch-error").hidden = true; showWatchPart(); }, "tabs"));
+    el("watch-players").hidden = watched.part !== 0;
+    el("watch-changes").hidden = watched.part !== last;
+    Array.prototype.forEach.call(el("watch-sections").children, function (section, i) { section.hidden = watched.part !== i + 1; });
+  }
+  function showWatchPlayers() {
+    var data = watched.data, query = el("watch-query").value.trim().toLowerCase();
+    function within(key) { return data.players.filter(function (p) { return !key || p.groups.indexOf(key) >= 0; }); }
+    clear(el("watch-filters"));
+    el("watch-filters").appendChild(choice(data.filters.map(function (f) { return { value: f.key, title: f.title + " " + fmt(within(f.key).length) }; }), watched.filter, "Which players",
+      function (value) { watched.filter = value; showWatchPlayers(); }));
+    var shown = within(watched.filter).filter(function (p) { return p.name.toLowerCase().indexOf(query) >= 0; });
+    setText("watch-count", shown.length === 1 ? "1 player" : fmt(shown.length) + " players");
+    drawWatch(shown, data.players.length ? "Nobody here." : "Nobody has been flagged.");
+  }
+  el("watch-query").addEventListener("input", function () { if (watched.data) showWatchPlayers(); });
+  function renderWatch(data, now) {
+    watched.data = data;
+    watched.saved = data.saved;
     el("watch-error").hidden = true;
-    input.disabled = true;
-    return request("watchSet", {
-      method: "POST",
-      headers: { "Content-Type": "application/x-www-form-urlencoded" },
-      body: new URLSearchParams({ name: name, value: String(value) })
-    }).then(function () { return true; }, function (error) {
-      if (/session ended|sign-in required/i.test(error.message)) failSession(error.message);
-      if (input.type === "checkbox") input.checked = before;
-      else input.value = before;
-      el("watch-error").textContent = error.message;
-      el("watch-error").hidden = false;
-      return false;
-    }).then(function (done) { input.disabled = false; return done; });
-  }
-  function renderWatch(data) {
     setText("watch-intro", data.intro);
-    setText("watch-count", data.players.length === 1 ? "1 player" : fmt(data.players.length) + " players");
-    drawWatch(data.players, "Nobody has been flagged.");
-    clear(el("watch-nearest"));
-    data.nearest.forEach(function (what) {
-      row(el("watch-nearest"), [what.title, what.players.map(function (p) { return p.name + " " + p.percent + "%"; }).join(", ")]);
-      el("watch-nearest").lastChild.title = what.words;
-    });
+    showWatchPlayers();
+    clear(el("watch-changed"));
+    data.changes.forEach(function (c) { row(el("watch-changed"), [date(c.time), c.by, c.words]); });
+    if (!data.changes.length) row(el("watch-changed"), ["Nothing yet"]);
     // somebody may be typing in one of these: they stay as they are
-    if (el("view-watch").contains(document.activeElement) && document.activeElement.tagName === "INPUT") return;
-    var switches = el("watch-switches"), numbers = el("watch-numbers");
-    clear(switches);
-    data.switches.forEach(function (s) {
-      var label = node("label", s.acts ? "acts" : ""), box = document.createElement("input");
-      box.type = "checkbox";
-      box.checked = s.on;
-      box.addEventListener("change", function () {
-        var on = box.checked;
-        if (s.acts && on && !window.confirm(s.words + "?\n\nThis changes what happens to people playing now. It can be switched off here again.")) {
-          box.checked = false;
-          return;
-        }
-        setWatch(s.name, on ? 1 : 0, box, !on);
+    var sections = el("watch-sections");
+    if (now || !sections.contains(document.activeElement) || document.activeElement.type !== "number") {
+      clear(sections);
+      data.sections.forEach(function (s) {
+        var panel = node("section", "admin-panel"), head = node("div", "admin-panel-head"), cards = node("div", "admin-watch-cards");
+        head.appendChild(node("h2", "", s.title));
+        panel.appendChild(head);
+        if (s.words) panel.appendChild(node("p", "admin-empty", s.words));
+        s.controls.forEach(function (control) { panel.appendChild(watchControl(control)); });
+        s.cards.forEach(function (card) { cards.appendChild(watchCard(card)); });
+        if (s.cards.length) panel.appendChild(cards);
+        sections.appendChild(panel);
       });
-      label.appendChild(box);
-      label.appendChild(node("span", "", s.words));
-      switches.appendChild(label);
-    });
-    clear(numbers);
-    data.numbers.forEach(function (s) {
-      var label = node("label"), box = document.createElement("input"), before = s.value;
-      box.type = "number";
-      box.step = "any";
-      box.min = s.min;
-      box.max = s.max;
-      box.value = s.value;
-      box.addEventListener("change", function () {
-        setWatch(s.name, box.value, box, before).then(function (done) { if (done) before = box.value; });
-      });
-      label.appendChild(box);
-      label.appendChild(node("span", "", s.words + " (usually " + s.usual + ")"));
-      numbers.appendChild(label);
+    }
+    showWatchPart();
+  }
+
+  function setWatched(body, box) {
+    var id = shownWatched;
+    sendWatch("watchOwn", { id: String(id), key: body.key, value: body.value }, box, "watched-error", function (then) {
+      load("watched?id=" + id, function (data) { renderWatched(data); then(); });
     });
   }
+  function drawWatchedLog() {
+    var kind = el("watched-kind").value;
+    clear(el("watched-log"));
+    watchedLog.forEach(function (n) { if (!kind || n.title === kind) row(el("watched-log"), [date(n.time), n.title, n.words, n.world, n.acted ? "Yes" : "No"]); });
+    if (!watchedLog.length) row(el("watched-log"), ["Nothing yet"]);
+  }
+  el("watched-kind").addEventListener("change", drawWatchedLog);
   function renderWatched(data) {
     shownWatched = data.id;
+    watched.saved = data.saved;
     el("watched-page").hidden = false;
+    el("watched-error").hidden = true;
     setText("watched-name", data.name);
     el("watched-player").href = "#player/" + data.id;
+    clear(el("watched-tags"));
+    if (data.online) el("watched-tags").appendChild(node("span", "admin-on", "Online"));
+    tags(el("watched-tags"), data.tags);
+    watchedMark = data.mark;
+    el("watched-mark").hidden = false;
+    setText("watched-mark-words", watchedMark.words);
+    setText("watched-mark-set", watchedMark.button);
+    clear(el("watched-all"));
+    data.all.forEach(function (all) {
+      var button = node("button", "btn btn-ghost admin-more", all.title);
+      button.type = "button";
+      button.addEventListener("click", function () {
+        if (all.value !== "1" || window.confirm(all.title + ": " + data.name + "?")) setWatched({ key: "tricks", value: all.value }, el("watched-all"));
+      });
+      el("watched-all").appendChild(button);
+    });
+    clear(el("watched-treatment"));
+    data.treatment.forEach(function (part) {
+      el("watched-treatment").appendChild(node("h3", "admin-watch-part", part.title));
+      part.rows.forEach(function (r) {
+        var line = node("div", "admin-watch-row" + (r.now ? " on" : "")), words = node("div"), name = node("strong", "", r.title);
+        words.appendChild(name);
+        words.appendChild(node("em", "admin-tag" + (r.now ? " bad" : ""), r.now ? "On now" : "Not now"));
+        words.appendChild(node("p", "", r.words + "."));
+        words.appendChild(node("small", "", "Set for all: " + r.general));
+        line.appendChild(words);
+        line.appendChild(choice(data.choices, r.own, r.title, function (value) { setWatched({ key: r.key, value: value }, line); }));
+        el("watched-treatment").appendChild(line);
+      });
+    });
     clear(el("watched-found"));
     data.found.forEach(function (f) { row(el("watched-found"), [f.title, fmt(f.times), date(f.last), f.worst + "% of the limit", f.words]); });
     if (!data.found.length) row(el("watched-found"), ["Nothing noticed"]);
-    clear(el("watched-log"));
-    data.log.forEach(function (n) { row(el("watched-log"), [date(n.time), n.title, n.words, n.world, n.acted ? "Yes" : "No"]); });
-    el("watched-clear").hidden = !data.found.length;
-    watchedMark = data.mark || null;
-    el("watched-mark").hidden = !watchedMark;
-    if (watchedMark) {
-      setText("watched-mark-words", watchedMark.words);
-      setText("watched-mark-set", watchedMark.button);
-    }
+    watchedLog = data.log;
+    var kind = el("watched-kind"), chosen = kind.value;
+    clear(kind);
+    kind.appendChild(new Option("Everything", ""));
+    data.log.map(function (n) { return n.title; }).filter(function (t, i, all) { return all.indexOf(t) === i; }).forEach(function (t) { kind.appendChild(new Option(t, t)); });
+    kind.value = chosen;
+    if (kind.selectedIndex < 0) kind.value = "";
+    drawWatchedLog();
   }
   el("watched-mark-set").addEventListener("click", function () {
-    var button = el("watched-mark-set"), id = shownWatched;
+    var id = shownWatched;
     if (!watchedMark || !window.confirm(watchedMark.button + ": " + el("watched-name").textContent + "?\n\n" + watchedMark.ask)) return;
-    button.disabled = true;
-    request("watchMark", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: new URLSearchParams({ id: String(id), on: String(!watchedMark.on) }) })
-      .then(function () { load("watched?id=" + id, renderWatched); }, function (error) {
-        dataError.textContent = error.message;
-        dataError.hidden = false;
-      }).then(function () { button.disabled = false; });
+    sendWatch("watchMark", { id: String(id), on: String(!watchedMark.on) }, el("watched-mark"), "watched-error", function (then) {
+      el("watched-mark-set").disabled = false;
+      load("watched?id=" + id, function (data) { renderWatched(data); then(); });
+    });
   });
   el("watched-clear").addEventListener("click", function () {
     var id = shownWatched;
-    if (!window.confirm("Clear everything noticed about " + el("watched-name").textContent + "? It can't be brought back.")) return;
+    if (!window.confirm("Clear everything noticed about " + el("watched-name").textContent + ", their mark and what's set for them? It can't be brought back.")) return;
     request("watchClear", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: new URLSearchParams({ id: String(id) }) })
       .then(function () { location.hash = "#watch"; }, function (error) {
-        dataError.textContent = error.message;
-        dataError.hidden = false;
+        el("watched-error").textContent = error.message;
+        el("watched-error").hidden = false;
       });
   });
 
@@ -1595,6 +1738,8 @@
     el("player-revive-error").hidden = true;
     el("player-revive-success").hidden = true;
     setText("player-id", "#" + account.id);
+    el("player-watch").hidden = el("watch-tab").hidden;
+    el("player-watch").href = "#watched/" + account.id;
     setText("player-title", account.name);
     setText("player-meta", (account.guest ? "Guest" : "Registered") + " · Rank " + account.rank + " · Joined " + date(account.created) + " · Last seen " + date(account.lastSeen));
     var inGuild = el("player-guild");
