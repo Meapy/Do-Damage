@@ -189,8 +189,9 @@ slots full. Never change Meapy's (account 2) or its characters.
 
 - **Binary values** go in whole, through `redis-cli -x` (the last argument from stdin) or a socket from
   Python. A quoted `"\x01"` argument doesn't match, and reading with `--raw` and writing back shifts every
-  slot, as Windows turns each 0x0A byte into CR LF. The old Redis takes one field per `hset`. Edit a
-  character only while it's offline, or its next save puts it back.
+  slot, as Windows turns each 0x0A byte into CR LF. `-x` stops at a 0x1A byte, an end of file there: a
+  bow's 0xA1A left `items` empty, so use the socket for those. The old Redis takes one field per `hset`.
+  Edit a character only while it's offline, or its next save puts it back.
 - **Items:** `items` is 28 little-endian ushorts (0xFFFF empty), slots 0-3 weapon, ability, armour, ring:
   `python -c "import sys,struct; sys.stdout.buffer.write(b''.join(struct.pack('<H', i & 0xffff) for i in
   [0x5810, 0x581b] + [-1] * 26))" | redis-cli -p <port> -x hset char.1.<id> items`.

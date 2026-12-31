@@ -15,7 +15,9 @@ namespace WorldServer.logic.behaviors
     // the player who summoned it, every cooldown. Optionally each enemy hit gets a condition (with a
     // chance), and beam draws a bolt falling from the sky onto the host instead of the area ring.
     // fx names a look of its own (ShowEffect Relic, pos2.y) that the Rust client draws instead, from
-    // 2.5.8; the lightning and ring still go out for clients before it.
+    // 2.5.8; the lightning and ring still go out for clients before it. ring: false draws nothing, for one
+    // that strikes too often to flash each time (the Oryxmas trees). The first comes after coolDownOffset,
+    // each next one a tick later than its cooldown says.
     internal class AllyAOE : CycleBehavior
     {
         private readonly uint _color;
@@ -29,9 +31,10 @@ namespace WorldServer.logic.behaviors
         private readonly double _effectChance;
         private readonly bool _beam;
         private readonly byte _fx;
+        private readonly bool _ring;
 
         public AllyAOE(int minDamage, int maxDamage, float radius, uint color = 0, Cooldown cooldown = new Cooldown(), int coolDownOffset = 0,
-            ConditionEffectIndex? effect = null, int effectMs = 0, double effectChance = 1, bool beam = false, byte fx = 0)
+            ConditionEffectIndex? effect = null, int effectMs = 0, double effectChance = 1, bool beam = false, byte fx = 0, bool ring = true)
         {
             _minDamage = minDamage;
             _maxDamage = maxDamage;
@@ -44,6 +47,7 @@ namespace WorldServer.logic.behaviors
             _effectChance = effectChance;
             _beam = beam;
             _fx = fx;
+            _ring = ring;
         }
         protected override void OnStateEntry(Entity host, TickTime time, ref object state)
         {
@@ -87,14 +91,15 @@ namespace WorldServer.logic.behaviors
                     Pos1 = new Position() { X = host.X, Y = host.Y - 6 },
                     Pos2 = new Position() { X = 450 }
                 }, host);
-            world.BroadcastIfVisible(new ShowEffect()
-            {
-                EffectType = EffectType.AreaBlast,
-                Color = color,
-                TargetObjectId = host.Id,
-                Pos1 = new Position() { X = _radius },
-                Pos2 = new Position() { X = host.Id, Y = 255 }
-            }, host);
+            if (_ring)
+                world.BroadcastIfVisible(new ShowEffect()
+                {
+                    EffectType = EffectType.AreaBlast,
+                    Color = color,
+                    TargetObjectId = host.Id,
+                    Pos1 = new Position() { X = _radius },
+                    Pos2 = new Position() { X = host.Id, Y = 255 }
+                }, host);
 
             var player = host.World.Players.GetValueOrDefault(host.AllyOwnerId);
             if (player == null)

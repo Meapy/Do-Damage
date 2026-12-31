@@ -7,8 +7,14 @@ using WorldServer.utils;
 
 namespace WorldServer.logic.behaviors
 {
+    // An ally monsters go for: an unseen decoy stands where it does, for `ms` or until it dies. (What
+    // leaves by Decay doesn't die, so give its decoy a time.)
     public class ActAsDecoy : Behavior
     {
+        private readonly int _ms;
+
+        public ActAsDecoy(int ms = 999999) => _ms = ms;
+
         // the decoy put up for each monster is its state
         protected override void TickCore(Entity host, TickTime time, ref object state)
         {
@@ -17,7 +23,7 @@ namespace WorldServer.logic.behaviors
             var player = host.World.Players.GetValueOrDefault(host.AllyOwnerId);
             if (player == null)
                 return;
-            var decoy = new Decoy(player, 999999, 0, host.Position,
+            var decoy = new Decoy(player, _ms, 0, host.Position,
                 0, null, 0x4972);
             decoy.Move(host.X, host.Y);
             decoy.Z = host.Z;

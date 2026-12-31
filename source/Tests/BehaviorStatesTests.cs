@@ -196,26 +196,95 @@ namespace Tests
             Assert.True(found.Count == 0, string.Join("\n", found));
         }
 
-        // What an ability throws down (ObjectToss) does its work, and goes again, by its behaviour alone:
-        // without one it stands there for as long as the world does, doing nothing. The Tome of the
-        // Mushroom Tribes' Healing Mushroom did. These still have none: take one out as it gets its
-        // own. No monster drops their items by name, but Christmas Oryx may drop any untiered one, and the
-        // Mystery ST Crate has the Slurpian Sea Scroll (2WizardST1).
-        private static readonly HashSet<string> Unfinished = new HashSet<string>
+        // What an item throws or puts down (ObjectToss, Pet), by its ability or a proc, does its work, and goes
+        // again, by its behaviour alone: without one it does nothing (and stood there as long as the world
+        // did, until Player.LeavesInTime). The Tome of the Mushroom Tribes' Healing Mushroom was one of many.
+        // These are toys of old events that nothing gives: take one out as it gets its own.
+        private static readonly HashSet<string> Toys = new HashSet<string>
         {
-            "EH Trap Helper", "Mimicry Decoy", "ST Huntress Trap", "Painbow Bomb", "Slurp Spell Explosion",
-            "Concertina Big Parrot", "AoO Beacon Of Blight", "AoOPoison Cluster 1", "AoOPoison Cluster 2", "AoOPoison Cluster 3",
+            "New Abilities", "Small Firecracker", "Large Firecracker", "Old Firecracker", "Sand Pail 1", "Sand Pail 2", "Sand Pail 3",
+            "Sand Pail 4", "Sand Pail 5", "Ice Castle 1", "Ice Castle 2", "Ice Castle 3", "Ice Castle 4", "Ice Castle 5", "Wooden Box",
+            "Fame", "Dragon Buddies", "Dasher's Reins", "Dancer's Reins", "Prancer's Reins", "Vixen's Reins", "Cupid's Reins",
+            "Comet's Reins", "Donner's Reins", "Rudolph's Reins", "Veteran of 2017", "Paddy's Flying Hat", "Rainbow Clover",
+            "Trick Orange Bag", "Exalt Trophy", "Gift", "Pet Rock Item", "Heart Item", "Snowflake Generator", "Snowflake Item",
         };
 
+        private static IEnumerable<ActivateEffect> Procs(Item i) => i.OnPlayerHitActivateEffects.Concat(i.OnPlayerShootActivateEffects)
+            .Concat(i.OnPlayerAbilityActivateEffects).Concat(i.OnPlayerPassiveActivateEffects).Concat(i.OnEnemyHitActivateEffects);
+
         [Fact]
-        public void EveryThrownHelperHasABehaviour()
+        public void EveryHelperAnItemPutsDownHasABehaviour()
         {
             var data = Db.Value.GameServer.Resources.GameData;
             var found = data.Items.Values
-                .SelectMany(i => i.ActivateEffects.Where(e => e.Effect == ActivateEffects.ObjectToss).Select(e => (i.ObjectId, Helper: e.Id ?? e.ObjectId)))
-                .Where(t => !Unfinished.Contains(t.Helper))
+                .Where(i => !Toys.Contains(i.ObjectId))
+                .SelectMany(i => i.ActivateEffects.Concat(Procs(i))
+                    .Where(e => e.Effect is ActivateEffects.ObjectToss or ActivateEffects.Pet)
+                    .Select(e => (i.ObjectId, Helper: e.Id ?? e.ObjectId)))
                 .Where(t => !data.IdToObjectType.TryGetValue(t.Helper, out var type) || !Db.Value.Definitions.ContainsKey(type))
                 .Select(t => $"{t.ObjectId}: {t.Helper}")
+                .ToList();
+            Assert.True(found.Count == 0, string.Join("\n", found));
+        }
+
+        // What each deals to one enemy that stays in its reach, from its first tick to its last: its tooltip's
+        // numbers. A pulse too many as it leaves, or one too few, shows here.
+        [Theory]
+        [InlineData("EH Trap Helper", 6 * 125, 6 * 125)]
+        [InlineData("Painbow Bomb", 12 * 70, 12 * 130)]
+        [InlineData("Slurp Spell Explosion", 2 * 650, 2 * 950)]
+        [InlineData("Concertina Big Parrot", 3 * 450, 3 * 450)]
+        [InlineData("Concertina Small Parrot", 3 * 450, 3 * 450)]
+        [InlineData("AoO Beacon Of Blight", 1500, 1500)]
+        [InlineData("AoOPoison Cluster 1", 550, 550)]
+        [InlineData("AoOPoison Cluster 2", 550, 550)]
+        [InlineData("AoOPoison Cluster 3", 550, 550)]
+        [InlineData("AoO Skull Minion", 15 * 250, 15 * 250)]
+        [InlineData("AoOTomeHelperTwo", 4 * 350, 4 * 350)]
+        [InlineData("Genesis Spell Portal Rand", 10 * 125, 10 * 125)]
+        [InlineData("Friendly Neighborhood Gemstone", 7 * 350, 7 * 350)]
+        [InlineData("Magic Dove", 10 * 200, 10 * 200)]
+        [InlineData("Energized Tree", 20 * 50, 20 * 50)]
+        [InlineData("Weak Tree", 20 * 50, 20 * 50)]
+        [InlineData("Exposed Tree", 20 * 50, 20 * 50)]
+        [InlineData("Combined Tree", 20 * 50, 20 * 50)]
+        [InlineData("Rock Candy Grenade", 350, 350)]
+        [InlineData("Perennial Cranium Flower", 7 * 125, 7 * 125)]
+        public void AHelperDealsWhatItsItemSays(string id, int least, int most)
+        {
+            const int tick = 100;
+            var data = Db.Value.GameServer.Resources.GameData;
+            var state = Db.Value.Definitions[data.IdToObjectType[id]].Item1;
+            var decay = state.Behaviors.Single(b => b.GetType().Name == "Decay");
+            // (it leaves on the tick after its time runs out, before or after what's listed round it)
+            var last = Field<int>(decay, "time") / tick;
+            int min = 0, max = 0;
+            foreach (var b in state.Behaviors.Where(b => b.GetType().Name is "AllyAOE" or "AllyZap"))
+            {
+                var aoe = b.GetType().Name == "AllyAOE";
+                Assert.True(state.Behaviors.ToList().IndexOf(b) < state.Behaviors.ToList().IndexOf(decay), $"{id}: Decay goes last");
+                var first = aoe ? Field<int>(b, "_coolDownOffset") / tick : 0;
+                var every = Field<Cooldown>(b, "_coolDown").CoolDown / tick + (aoe ? 1 : 0);
+                var hits = last < first ? 0 : (last - first) / every + 1;
+                min += hits * Field<int>(b, "_minDamage");
+                max += hits * Field<int>(b, "_maxDamage");
+            }
+            Assert.Equal((least, most), (min, max));
+        }
+
+        // A proc's effect is one Player.OnOtherActivate knows: it warned in the log and did nothing for the
+        // Alien Cores' decoy and poison, the Performer's Hat's rabbit and an Assassin's flask.
+        [Fact]
+        public void EveryProcIsOneTheServerDoes()
+        {
+            var dir = new System.IO.DirectoryInfo(AppContext.BaseDirectory);
+            while (dir != null && !System.IO.File.Exists(System.IO.Path.Combine(dir.FullName, "source", "WorldServer", "WorldServer.csproj")))
+                dir = dir.Parent;
+            var code = System.IO.File.ReadAllText(System.IO.Path.Combine(dir.FullName, "source", "WorldServer", "core", "objects", "player", "Player.UseItem.cs"));
+            var from = code.IndexOf("private void OnOtherActivate", StringComparison.Ordinal);
+            code = code.Substring(from, code.IndexOf("private void Activate(", from, StringComparison.Ordinal) - from);
+            var found = Db.Value.GameServer.Resources.GameData.Items.Values
+                .SelectMany(i => Procs(i).Where(e => !code.Contains($"case ActivateEffects.{e.Effect}:")).Select(e => $"{i.ObjectId}: {e.Effect}"))
                 .ToList();
             Assert.True(found.Count == 0, string.Join("\n", found));
         }

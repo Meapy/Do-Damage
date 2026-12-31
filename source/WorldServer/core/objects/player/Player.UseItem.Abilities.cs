@@ -108,6 +108,7 @@ namespace WorldServer.core.objects
                     // on the thrower's floor, on stacked floors (else the ground's, under them)
                     entity.Z = Z;
                     World.EnterWorld(entity);
+                    LeavesInTime(entity, eff);
                 }
             });
         }
@@ -567,7 +568,7 @@ namespace WorldServer.core.objects
             }, this);
         }
 
-        private void AEPoisonGrenade(TickTime time, Item item, Position target, ActivateEffect eff)
+        private void AEPoisonGrenade(Item item, Position target, ActivateEffect eff)
         {
             // an assassin's poison may carry further (throwRange)
             target = ClampAbilityTarget(target, eff.ThrowRange > 0 ? eff.ThrowRange : MAX_ABILITY_DIST);
@@ -608,7 +609,7 @@ namespace WorldServer.core.objects
                 {
                     // the impact first, then the poison; a poison without one sends no 0-damage hit
                     if (impDamage > 0)
-                        ((Enemy)entity).Damage(this, ref time, impDamage, true);
+                        ((Enemy)entity).Damage(this, ref t, impDamage, true);
                     if (poison > 0)
                         PoisonEnemy(world, (Enemy)entity, poison, eff.DurationMS, eff.Radius, plague);
                     // and its condEffect, for condDuration (the Infernal Brimstone Poison's Curse)
@@ -843,6 +844,10 @@ namespace WorldServer.core.objects
 
         // plague: an enemy that dies while poisoned spreads it (Contagion, Player.RelicPowers.cs),
         // from a cloud of `radius`
+        // what something this player summoned poisons (AllyPoison)
+        internal void PoisonFrom(Enemy enemy, int totalDmg, int durationMs) =>
+            PoisonEnemy(World, enemy, totalDmg, durationMs, 0, null);
+
         private void PoisonEnemy(World world, Enemy enemy, int totalDmg, int durationMs, float radius, Plague plague)
         {
             // Poison ignores defense, as in the original game, and is spread evenly over its

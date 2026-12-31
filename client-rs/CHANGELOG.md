@@ -32,6 +32,11 @@ details). Add to a group's line when a change adds to it, rather than adding ano
 - **Log Slog and Sword Shield:** the Elder Spider Queen drops each a fifth as often, and the Divine Forge pays 100 fame for one instead of 500.
 - **The Tome of the Mushroom Tribes works:** its Healing Mushroom only stood there and never healed anyone. Now it heals up to 10 players within 6.5 tiles, the most hurt first, for 55 health at once and twice more over the next two seconds. The Priest's Wisdom raises it, as with other tomes. Plant it where your party needs it.
 - **Three more items work:** what each of these throws never did anything. The **Orb of Aether** opens a rift for 4 seconds that paralyzes enemies near its middle and slows those further out. The **Perennial Cranium** grows a flower that hurts enemies and heals your party for 5 seconds. **Hanagasaku**'s star plants a bud that bursts for 900 after a second and a half.
+- **Many more items do what they say:** what these threw or summoned only stood there, or never came.
+  - **Traps:** the Honeytomb Snare, Mimicry Trap (its decoy lasts 3 seconds), Lifebringing Lotus, Painbow (much stronger: 70 to 130 damage twelve times) and Blacklight Artifice, which now lands where you aim and reaches 6 tiles.
+  - **Other abilities:** the Slurpian Sea Scroll (it bursts twice), Wavecrest Concertina, Pharaoh's Requiem (its mask rises where you aim), Chief's War Horn, Orb of Conquest, Tyrant's Toxin, Demon Lord's Skull, Tome of the Tarnished Gods and Fractured Gemstone Wakizashi.
+  - **Worn:** Soul's Guidance, the Tiara of Eggscellent Sturdiness, the Oryxmas Ornaments and Ornaments of Unity, the Performer's Hat, the Diplomatic Robe (125 damage a zap, not 250), the decoys and poisons of the Alien Cores and the Entropy Reactor, and Toxic Terror.
+  - **Used up:** a Drake Egg's drake fights by you for 30 seconds, one of each colour at a time, and Rock Candy explodes.
 
 ### Realm Pass
 - **No more gold in the Wayfarer's Cache:** the 50 gold is out of it, so everything else in it comes a little more often.

@@ -20,6 +20,11 @@ Release 2.7.11: players can track any dungeon, monster or land of the realm, who
 - **Log Slog and Sword Shield:** the Elder Spider Queen drops each a fifth as often, and the Divine Forge pays 100 fame for one instead of 500.
 - **The Tome of the Mushroom Tribes works:** its Healing Mushroom only stood there and never healed anyone. Now it heals up to 10 players within 6.5 tiles, the most hurt first, for 55 health at once and twice more over the next two seconds. The Priest's Wisdom raises it, as with other tomes. Plant it where your party needs it.
 - **Three more items work:** what each of these throws never did anything. The **Orb of Aether** opens a rift for 4 seconds that paralyzes enemies near its middle and slows those further out. The **Perennial Cranium** grows a flower that hurts enemies and heals your party for 5 seconds. **Hanagasaku**'s star plants a bud that bursts for 900 after a second and a half.
+- **Many more items do what they say:** what these threw or summoned only stood there, or never came.
+  - **Traps:** the Honeytomb Snare, Mimicry Trap (its decoy lasts 3 seconds), Lifebringing Lotus, Painbow (much stronger: 70 to 130 damage twelve times) and Blacklight Artifice, which now lands where you aim and reaches 6 tiles.
+  - **Other abilities:** the Slurpian Sea Scroll (it bursts twice), Wavecrest Concertina, Pharaoh's Requiem (its mask rises where you aim), Chief's War Horn, Orb of Conquest, Tyrant's Toxin, Demon Lord's Skull, Tome of the Tarnished Gods and Fractured Gemstone Wakizashi.
+  - **Worn:** Soul's Guidance, the Tiara of Eggscellent Sturdiness, the Oryxmas Ornaments and Ornaments of Unity, the Performer's Hat, the Diplomatic Robe (125 damage a zap, not 250), the decoys and poisons of the Alien Cores and the Entropy Reactor, and Toxic Terror.
+  - **Used up:** a Drake Egg's drake fights by you for 30 seconds, one of each colour at a time, and Rock Candy explodes.
 
 ### Realm Pass
 - **No more gold in the Wayfarer's Cache:** its 50 gold is gone, and everything else in it comes a little more often.
@@ -61,7 +66,7 @@ Release 2.7.11: players can track any dungeon, monster or land of the realm, who
 ### The Tome of the Mushroom Tribes heals
 - The Fungal Cavern's Priest tome never worked: its Healing Mushroom had no behaviour on the server. It healed nobody, and stayed where it was planted, unhurt, until the world closed.
 - It now does what its tooltip always said: 3 seconds, up to 10 players (the most hurt first) within 6.5 tiles, 165 health in three heals of 55. Wisdom raises them as it does other tomes', which the tooltip says now, in every language. Mechanics' turrets are healed too, and the Priest gets assist credit.
-- A test finds any other thrown helper without a behaviour. Three more of them are done here too, below. It lists 10 left as they are, of 8 items no monster drops by name: Christmas Oryx may drop any untiered item, and the Mystery ST Crate has one of them, the Slurpian Sea Scroll.
+- A test finds any other helper without a behaviour; those it found are done here too, below.
 - Files: `AllyHeal.cs`, `Player.UseItem.Abilities.cs` (`HealAround`), `BehaviorDb.Allies.cs`, `Allies.xml`, `Equip.xml`, `assets/lang/*.json`; `wiki_site.py`, which left out the Details lines of every item's tooltip.
 - Redis: nothing. Redeploys: the world server, the client for the tooltip, and the website for the wiki. Older clients see it heal too.
 
@@ -72,6 +77,22 @@ Release 2.7.11: players can track any dungeon, monster or land of the realm, who
 - **Hanagasaku:** a bud that grows for 1.5 seconds and bursts for 900 within 3 tiles.
 - Files: `AllyAura.cs`, `AllyHeal.cs`, `BehaviorDb.Allies.cs`, `Allies.xml`, `Equip.xml`, `assets/lang/*.json`.
 - Redis: nothing. Redeploys: the world server, and the client for the tooltip.
+
+### Every other item whose helper or proc did nothing
+- The mushroom's fault again, in about 30 more items: a helper (`ObjectToss` or `Pet`, by the ability or a proc) with no behaviour did nothing and stayed until the world closed. Each has one now.
+- **Procs the server skipped:** `Decoy` and `PoisonGrenade` as a proc only logged a warning (Alien Cores, Entropy Reactor, Performer's Hat, Toxic Terror). A proc's poison goes to the nearest enemy.
+- **Numbers** are the tooltips', but for these, set against gear of the same cost:
+  - Painbow 10-60 to 70-130 a burst: it dealt a third of a T6 trap for the same mana.
+  - Diplomatic Robe 250 to 125 a zap: 625 a second for being shot at.
+  - Slurpian Sea Scroll bursts twice, as one was under a T6 spell for half as much mana again.
+  - Mimicry Trap's decoy 1 s to 3 s, as the T0 prism's.
+  - Blacklight Artifice said 700 within 4 tiles where you stand, and did 700 within 8 where you aimed, as a proc. It's an ordinary trap now, 6 tiles.
+  - Toxic Terror 780, as it says; its proc's data also had 650 of poison.
+- What said no number (drakes, Rock Candy, bunny, orbs, trees) got a modest one, and the tooltip where it has a line for it.
+- A helper with no behaviour (some toys nothing gives) leaves after its duration or 30 s: `Player.LeavesInTime`.
+- Tests: every helper and proc of every item but a list of those toys, and what 20 helpers deal over their time.
+- Files: `BehaviorDb.Allies.cs`, `AllyPoison.cs`, `AllyRing.cs`, `Player.UseItem*.cs`, `Allies.xml`, `Equip.xml`, `assets/lang/*.json`.
+- Redis: nothing. Redeploys: the world server, and the client for the tooltips and pictures.
 
 ### Reviving a character again takes its death's fame and items back
 - Every death pays its fame to the account, and a revival from the staff dashboard never took any back: a character revived again and again paid each time. Now the first revival leaves it, and every later one takes back what the last death paid, off the fame to spend and the lifetime total, in the revival's own transaction.
@@ -222,6 +243,7 @@ Release 2.7.11: players can track any dungeon, monster or land of the realm, who
 - **Hard Mode's rules:** all client tests pass, the language checks among them, and the wiki's page is built and read. Looked at on the class page in English, German, Vietnamese and Thai: every line fits.
 - **The Tome of the Mushroom Tribes:** all 1,278 server tests, two of them new, and the client's pass; no line missing in any language; the wiki's tome page read. On an isolated stack a Priest with 75 Wisdom got +82 three times a cast, a second apart, and the mushroom went; planted too far off it healed nothing. Not tried with other players, more than ten or a turret.
 - **The Orb of Aether, the Perennial Cranium and Hanagasaku:** all 1,290 server tests pass, and no line is missing in any language. Each cast at a Pirate on an isolated stack: held for 4 seconds and then free, hit for 125 with 25 healed again and again, and hit for 900 a second and a half after the throw. The flower drew a second ring then, taken out since and not looked at again. Not tried on a boss or in a party.
+- **Every other item whose helper or proc did nothing:** all 1,322 server tests, 21 of them new, and the client's pass; no line missing in any language; the changed tooltips read. The fourteen abilities were each cast at a Pirate on an isolated stack. Not seen in game, only in the tests: the drakes, Rock Candy, Soul's Guidance, the Easter Bunny, the ornaments' trees, the Diplomatic Robe's portal, the Concertina's small parrot, the Holy Orb, and the poisons of Alien Core: Corrosion and Toxic Terror.
 - **Fame and items on a repeat revival:** new tests for the first revival, the ones after it, fame already spent, items still in the Gift Chest and the box, items already taken out, the spin's prize there and gone, and a refused revival; all 1,268 server tests pass and the account server builds. Not tried in the game, nor the dashboard's messages in a browser.
 - **Guests through an update:** new tests for telling a guest's login from an email and for which failures forget one; all 259 client tests pass and the browser client compiles. On an isolated stack a new guest was handed over as 2.7.10 does: Register on the character list and Save progress on the main menu. Not tried through a real update, in the middle of a game, or with a remembered login.
 - **Blood round the view:** a new test for when it comes and goes, all 257 client tests pass, and the browser client compiles. On an isolated stack: looked at in the Nexus (a first version) and at 14% health in the Godlands, and gone on dying. Not tried in a browser, on a phone or with HDR, and its heartbeat was only seen in still pictures.

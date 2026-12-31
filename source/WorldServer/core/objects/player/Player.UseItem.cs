@@ -670,6 +670,14 @@ namespace WorldServer.core.objects
                 case ActivateEffects.BulletCreate:
                     AEBulletCreate(item, target, eff);
                     break;
+                case ActivateEffects.Decoy:
+                    AEDecoy(item, target, eff);
+                    break;
+                // at the nearest enemy: a proc has nowhere it's aimed
+                case ActivateEffects.PoisonGrenade:
+                    var near = this.GetNearestEntity(MAX_ABILITY_DIST, false, logic.behaviors.AllyTargets.Hostile);
+                    AEPoisonGrenade(item, near == null ? target : new Position(near.X, near.Y), eff);
+                    break;
                 default:
                     StaticLogger.Instance.Warn("Activate effect {0} not implemented.", eff.Effect);
                     break;
@@ -794,7 +802,7 @@ namespace WorldServer.core.objects
                         AETeleport(time, item, target, eff);
                         break;
                     case ActivateEffects.PoisonGrenade:
-                        AEPoisonGrenade(time, item, target, eff);
+                        AEPoisonGrenade(item, target, eff);
                         break;
                     case ActivateEffects.VampireBlast:
                         AEVampireBlast(time, item, target, eff);
