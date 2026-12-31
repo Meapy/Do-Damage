@@ -436,10 +436,12 @@ namespace WorldServer.core.objects
         }
 
         // A heal from something this player planted (AllyHeal): the `most` most hurt players within range
-        // of it, raised by our Wisdom and credited to us as our tome's own would be.
-        public void HealAround(Entity planted, float range, int amount, int most)
+        // of it, credited to us as our own would be, and raised by our Wisdom (`wisdom`) as a tome's is.
+        // `ring` draws how far it reaches, for a planted thing that doesn't draw that itself.
+        public void HealAround(Entity planted, float range, int amount, int most, bool wisdom, bool ring)
         {
-            amount = (int)UseWisMod(amount, 0);
+            if (wisdom)
+                amount = (int)UseWisMod(amount, 0);
             var hurt = new List<Player>();
             planted.AOE(range, true, e =>
             {
@@ -449,6 +451,8 @@ namespace WorldServer.core.objects
             foreach (var p in hurt.OrderBy(p => (float)p.Health / p.Stats[0]).Take(most))
                 ActivateHealHp(p, amount, from: this);
             HealTurrets(planted.X, planted.Y, range, amount);
+            if (!ring)
+                return;
 
             World.BroadcastIfVisible(new ShowEffect()
             {

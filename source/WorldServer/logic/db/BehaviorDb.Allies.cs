@@ -152,6 +152,48 @@ namespace WorldServer.logic
                 new Decay(3000)
                 )
             )
+        // the Orb of Aether's rift: for 4 s it holds the enemies within 2.5 tiles Paralyzed and those within
+        // 4.5 Slowed. It and what it leaves on them end before the orb's 5 s cooldown does, so one Mystic
+        // can't hold them for good.
+        .Init("Aether Trap",
+            new State(
+                new AllyAura(4.5f, ConditionEffectIndex.Slowed, 1200, 1000, 0xffb36bff),
+                new AllyAura(2.5f, ConditionEffectIndex.Paralyzed, 700, 500),
+                new Decay(4000),
+                new State("open",
+                    new SetAltTexture(1, 3, 100),
+                    new TimedTransition(500, "held")
+                    ),
+                new State("held",
+                    new SetAltTexture(4, 5, 200, true)
+                    )
+                )
+            )
+        // the Perennial Cranium's flower: for 5 s, 125 to every enemy within 3.5 tiles every 0.8 s, and 25
+        // health each time to the 5 most hurt players there; it opens and shuts as it feeds.
+        // (AllyAOE waits a tick longer than it's told.)
+        .Init("Perennial Cranium Flower",
+            new State(
+                new AllyAOE(125, 125, 3.5f, 0xffff7fa0, 700),
+                new AllyHeal(3.5f, 25, 5, 7, 800, wisdom: false, ring: false),
+                new SetAltTexture(1, 2, 300, true),
+                new Decay(5000)
+                )
+            )
+        // Hanagasaku's bud: grows through its six pictures and bursts 1.5 s after it's planted (the
+        // transition and the state after it take a tick each) for 900 within 3 tiles
+        .Init("Hanagasaku Bud Bomb",
+            new State(
+                new State("grow",
+                    new SetAltTexture(1, 6, 100),
+                    new TimedTransition(1300, "burst")
+                    ),
+                new State("burst",
+                    new AllyAOE(900, 900, 3, 0xffff7fa0, 1000000),
+                    new Decay(200)
+                    )
+                )
+            )
         .Init("Killer Shroom",
             new State(
                 new Decay(4800),

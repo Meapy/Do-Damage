@@ -18938,6 +18938,7 @@
 		<ExtraTooltipData>
 			<EffectInfo name="Slows" description="within 4.5 tiles"/>
 			<EffectInfo name="Paralyzes" description="within 2.5 tiles"/>
+			<EffectInfo name="Duration" description="4s"/>
 		</ExtraTooltipData>
 		<Usable/>
 		<BagType>6</BagType>

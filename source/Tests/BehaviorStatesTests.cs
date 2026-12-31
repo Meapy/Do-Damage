@@ -198,12 +198,11 @@ namespace Tests
 
         // What an ability throws down (ObjectToss) does its work, and goes again, by its behaviour alone:
         // without one it stands there for as long as the world does, doing nothing. The Tome of the
-        // Mushroom Tribes' Healing Mushroom did. These still have none: take one out as it gets its own.
+        // Mushroom Tribes' Healing Mushroom did. These still have none: take one out as it gets its
+        // own. No monster drops their items by name, but Christmas Oryx may drop any untiered one, and the
+        // Mystery ST Crate has the Slurpian Sea Scroll (2WizardST1).
         private static readonly HashSet<string> Unfinished = new HashSet<string>
         {
-            // dropped: the Orb of Aether, the Perennial Cranium, Hanagasaku
-            "Aether Trap", "Perennial Cranium Flower", "Hanagasaku Bud Bomb",
-            // of items nothing drops
             "EH Trap Helper", "Mimicry Decoy", "ST Huntress Trap", "Painbow Bomb", "Slurp Spell Explosion",
             "Concertina Big Parrot", "AoO Beacon Of Blight", "AoOPoison Cluster 1", "AoOPoison Cluster 2", "AoOPoison Cluster 3",
         };
