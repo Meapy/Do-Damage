@@ -3003,7 +3003,7 @@ pub const HARD_RED: u32 = 0xE0434B;
 fn hard_rules(ui: &mut Ui, r: [f32; 4], s: f32, best: i32, class: &str) {
     theme::frame(ui.renderer, r, 8.0 * s, s.max(1.0), (HARD_RED, 0.9), ((0x2A1416, 0.96), (0x1A0D0E, 0.97)));
     let size = (13.0 * s).round();
-    let line_h = size * 1.45;
+    let line_h = size * 1.35;
     let (x, y) = (r[0] + 14.0 * s, r[1] + 10.0 * s);
     ui.label(tr("Hard Mode"), x, y, (17.0 * s).round(), true, HARD_RED);
     let col = (r[2] - 28.0 * s) / 2.0;
@@ -3014,7 +3014,8 @@ fn hard_rules(ui: &mut Ui, r: [f32; 4], s: f32, best: i32, class: &str) {
         tr("What it puts in the vault is sealed until it dies"),
         tr("Vault space for 8 items, 16 with a Gilded pass"),
         tr("Pets do half as much"),
-        tr("Death is final, in the Arena and Crucible too"),
+        tr("Resurrection rings and amulets don't work"),
+        tr("Dies for good in the Arena and Crucible too"),
     ];
     let gains = [
         tr("Fame at death x1.5"),

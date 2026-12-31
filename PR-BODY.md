@@ -25,6 +25,7 @@ Release 2.7.11: players can track any dungeon, monster or land of the realm, who
 
 ### Hard Mode
 - **Twice the vault with a Gilded Realm Pass:** each Hard Mode character can keep 16 items in the vault instead of 8 while the pass is Gilded.
+- **Clearer about resurrection:** the rules shown when you make a Hard Mode character now say that resurrection rings and amulets don't work.
 
 ### Game
 - **The browser's loading screen tells the truth:** it said "Downloading" and 68 MB on every visit, though your browser keeps the game and only fetches what changed. Now it says how far it is, and how much it really downloaded, if anything.
@@ -42,6 +43,10 @@ Release 2.7.11: players can track any dungeon, monster or land of the realm, who
 - **Storage upgrades cost twice the fame again:** 50 more of every potion in the Potion Storage costs 2,000 fame instead of 1,000. One more of every key, or of every pet, starts at 2,000 instead of 1,000, and still doubles after every five bought with fame. The price in gold stays at 100, and everything already bought stays.
 
 ## Details
+
+### Hard Mode's rules say resurrection items don't work
+- "Death is final" on the class page left players thinking a resurrection ring would still save them. It's two lines now: resurrection rings and amulets don't work, and it dies for good in the Arena and Crucible too. The rules themselves are the same.
+- Files: `screens.rs` (`hard_rules`), `client-rs/app/lang/`, `website/wiki/hard-mode.md`. Redeploys: the client and the website. Nothing in Redis; nobody is disconnected.
 
 ### The Tome of the Mushroom Tribes heals
 - The Fungal Cavern's Priest tome never worked: its Healing Mushroom had no behaviour on the server. It healed nobody, and stayed where it was planted, unhurt, until the world closed.
@@ -194,6 +199,7 @@ Release 2.7.11: players can track any dungeon, monster or land of the realm, who
 
 ## Checks
 
+- **Hard Mode's rules:** all client tests pass, the language checks among them, and the wiki's page is built and read. Looked at on the class page in English, German, Vietnamese and Thai: every line fits.
 - **The Tome of the Mushroom Tribes:** all 1,278 server tests, two of them new, and the client's pass; no line missing in any language; the wiki's tome page read. On an isolated stack a Priest with 75 Wisdom got +82 three times a cast, a second apart, and the mushroom went; planted too far off it healed nothing. Not tried with other players, more than ten or a turret.
 - **Fame and items on a repeat revival:** new tests for the first revival, the ones after it, fame already spent, items still in the Gift Chest and the box, items already taken out, the spin's prize there and gone, and a refused revival; all 1,268 server tests pass and the account server builds. Not tried in the game, nor the dashboard's messages in a browser.
 - **Guests through an update:** new tests for telling a guest's login from an email and for which failures forget one; all 259 client tests pass and the browser client compiles. On an isolated stack a new guest was handed over as 2.7.10 does: Register on the character list and Save progress on the main menu. Not tried through a real update, in the middle of a game, or with a remembered login.

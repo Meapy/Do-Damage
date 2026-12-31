@@ -37,6 +37,7 @@ details). Add to a group's line when a change adds to it, rather than adding ano
 
 ### Hard Mode
 - **Twice the vault with a Gilded Realm Pass:** while your pass is Gilded, each of your Hard Mode characters can keep 16 items in your vault instead of 8. When the season ends they keep what's there, and can put more in once they're back under 8. A second chest's worth needs a second Hard Mode chest: turn any empty one into it from the vault window.
+- **Clearer about resurrection:** the rules shown when you make a Hard Mode character now say that resurrection rings and amulets don't work.
 
 ### Game
 - **The browser's loading screen tells the truth:** it said "Downloading" and 68 MB on every visit, though your browser keeps the game and only fetches what changed. Now it says how far it is, and how much it really downloaded, if anything.
