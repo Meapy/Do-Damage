@@ -2399,5 +2399,17 @@
 "Your others earned it.": "Это заслужили другие ваши персонажи.",
 "Your pet waits in your vault: type /vault.": "Ваш питомец ждёт в хранилище: введите /vault.",
 "{n} more on this character and the items are its own. Click again to send them to your gift chest.": "Ещё {n} этим персонажем, и предметы будут его. Нажмите ещё раз, чтобы отправить их в сундук с подарками.",
-"{n} more to earn it.": "Ещё {n}, чтобы заслужить."
+"{n} more to earn it.": "Ещё {n}, чтобы заслужить.",
+"Graft": "Мёртвая рука",
+"Hand": "Рука",
+"{n} damage to an enemy up to {range} away": "{n} урона врагу на расстоянии до {range}",
+"Its soul": "Его душа",
+"dragged out {range} towards you for {time}": "вытянута к вам на {range} на {time}",
+"Anyone's shots at it hurt the body, against half its defense": "Выстрелы любого игрока по ней ранят тело, а его защита считается наполовину",
+"Tears": "Рвётся",
+"after {k} damage: {n} within {range} of the body, ignoring defense": "после {k} урона: {n} в радиусе {range} от тела без учёта защиты",
+"Use it on them again to drag the soul to you and start its time over": "Примените к нему ещё раз, чтобы подтянуть душу к себе и начать её время заново",
+"Moves on": "Идёт дальше",
+"when the body dies, to the nearest enemy's soul, up to {n} times": "когда тело погибает, к душе ближайшего врага, до {n} раз",
+"{n} MP for each soul torn": "{n} MP за каждую разорванную душу"
 }

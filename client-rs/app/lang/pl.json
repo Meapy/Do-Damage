@@ -2399,5 +2399,17 @@
 "Your others earned it.": "Zapracowały na to inne twoje postacie.",
 "Your pet waits in your vault: type /vault.": "Twój zwierzak czeka w skarbcu: wpisz /vault.",
 "{n} more on this character and the items are its own. Click again to send them to your gift chest.": "Jeszcze {n} tą postacią, a przedmioty będą jej. Kliknij jeszcze raz, by wysłać je do skrzyni z prezentami.",
-"{n} more to earn it.": "Jeszcze {n}, by na to zapracować."
+"{n} more to earn it.": "Jeszcze {n}, by na to zapracować.",
+"Graft": "Martwa dłoń",
+"Hand": "Dłoń",
+"{n} damage to an enemy up to {range} away": "{n} obrażeń wrogowi w odległości do {range}",
+"Its soul": "Jego dusza",
+"dragged out {range} towards you for {time}": "wywleczona o {range} w twoją stronę na {time}",
+"Anyone's shots at it hurt the body, against half its defense": "Strzały każdego w duszę ranią ciało, przy połowie jego obrony",
+"Tears": "Rozdziera się",
+"after {k} damage: {n} within {range} of the body, ignoring defense": "po {k} obrażeniach: {n} w zasięgu {range} od ciała, ignorując obronę",
+"Use it on them again to drag the soul to you and start its time over": "Użyj na nim ponownie, by przyciągnąć duszę do siebie i odnowić jej czas",
+"Moves on": "Idzie dalej",
+"when the body dies, to the nearest enemy's soul, up to {n} times": "gdy ciało umrze, do duszy najbliższego wroga, do {n} razy",
+"{n} MP for each soul torn": "{n} MP za każdą rozdartą duszę"
 }

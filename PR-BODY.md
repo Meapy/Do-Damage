@@ -13,6 +13,11 @@ Release 2.7.11: players can track any dungeon, monster or land of the realm, who
 - **The Nightmare Colony can always be beaten:** in the Parasite Chambers a trap or a summon could destroy a barrel as it came back, and with both of the boss's barrels gone its shield never opened again. Barrels now always return. The boss flashes blue whenever it takes a barrel to hurt it, and no hit skips a phase.
 - **Bigger Oryxes in the Sanctuary and the Inferno:** Oryx the Celestial Mad God and Oryx the Infernal Mad God stand a fifth larger. Their fights are the same.
 
+### Palemaster
+- **A class of its own:** it no longer plays like the Necromancer. In place of a skull it wears a **Graft**, a dead hand: aim at an enemy up to 9 tiles away and the hand drags its soul out, towards you. Everyone's shots at the soul hurt the body, against only half its defense. Hurt it enough in time and it tears, bursting on the body and all around it. If the body dies first, the hand goes on to the next enemy's soul. There's no cooldown, only the MP cost, and it doesn't heal.
+- **Twelve Grafts:** nine tiers, and three untiered ones from Septavius the Ghost God, Davy Jones and the Void. The skull your Palemaster wears moves to its inventory, and it gets a Graft of the same tier.
+- **A new look, and five skins in the Armoire:** the Plague Physician, the Pale Bride, the Old Gravedigger and the Moonmoth Priest, and the larger Soulreaver.
+
 ### Sharklord
 - **The Sharklord's spells no longer heal:** the Maw of the Deep, the Megalodon and Rimejaw give no health for what they bite. Their damage and Frenzy are the same.
 
@@ -50,6 +55,15 @@ Release 2.7.11: players can track any dungeon, monster or land of the realm, who
 - **Storage upgrades cost twice the fame again:** 50 more of every potion in the Potion Storage costs 2,000 fame instead of 1,000. One more of every key, or of every pet, starts at 2,000 instead of 1,000, and still doubles after every five bought with fame. The price in gold stays at 100, and everything already bought stays.
 
 ## Details
+
+### The Palemaster rips souls
+- Asked for by the owner: it was a second Necromancer. Its ability slot is now 140, Graft, and `RipSoul` does the work: a strike, then the enemy's soul stands up to 4 tiles nearer the Palemaster for 3 to 6 seconds. A shot at it hurts the body with half its defense, so loot, phases and kills count as if the body was hit. `brim` damage tears it for a burst past defense. No cooldown: casting again strikes, drags the soul on and starts its time over.
+- Limits: nothing invulnerable, no walls and no parts of a boss; one soul an enemy; only shots hurt it, and a piercing one counts on the soul or the body, not both.
+- Nine tiered Grafts drop where the other classes' abilities do. The Ghost God's Grasp, Dead Man's Handshake and Hand of the Unborn drop from Septavius, Davy Jones and the Void Entity.
+- Old characters: a worn skull goes to the inventory as the character loads and a Graft of its tier takes its place (T6 for an untiered skull).
+- New class sprite, 12 icons, four 8x8 skins (200 gold) and the 16x16 Soulreaver (800 gold), with their own auras.
+- Files: `Player.PaleHand.cs`, `PaleSoul.cs`, `ActivateEffects.cs`, `Enemy.cs`, `Player.Projectiles.cs`, `Player.Inventory.cs`, `CustomItems.xml`, `CustomObjects.xml`, `DoomedRealms.xml`, `PalemasterSkins.xml`; client `particles/soul.rs`, `view.rs`, `auras.rs`, `combat.rs`, `itemtip.rs`; `tools/draw_palemaster.py`, the languages, `tools/wiki_*.py`.
+- Redeploys: the world server, the client and the website, together. An older client doesn't know the Grafts or draw the soul. Restarting the world server disconnects everyone. Redis: no new keys; characters change as they load.
 
 ### Rewards a Hard Mode character earns are its own
 - Asked for by the owner. Quest and Warcaller items went to the gift chest, which a Hard Mode character can't take from. Now each quest and goal also counts what each Hard Mode character did itself. If that alone meets it (the whole quest, every quest of the period for its bonus, a goal's minimum share, or a top 3 place by its own part) and it does the claiming, the items go to its reward chest. Else they go to the gift chest as before. One claim an account; fame goes to the account either way.
@@ -239,6 +253,7 @@ Release 2.7.11: players can track any dungeon, monster or land of the realm, who
 
 ## Checks
 
+- **The Palemaster:** all 1,334 server tests, new ones among them for the hand's pick, where a soul stands, half defense, a piercing shot counting once, tearing and swapping old skulls, and all client tests pass; the browser client compiles; no line missing in any language, and the fonts have every new letter; the wiki's Palemaster and Graft pages read. On an isolated stack: souls ripped, dragged, shot and torn on the Training Dummy, a Red Demon and a Cube God, Septavius refusing while invulnerable, and all five skins walking about. Damage a second on the dummy sits between the Adept's and the Vaelith's. Not tried in the game: another player shooting a soul, two Palemasters on one enemy, the hand going on to a next soul (no test covers it either, nor a soul snapping back), an old character's skull swapped, the untiered Grafts' drops, a browser, or an older client.
 - **A Hard Mode character's own rewards:** all 2,284 server tests, new ones among them for who earned what, claims, the reward chest's list and freeing it to the account, and the client's 262 and the protocol's 36; no line missing in any language; the wiki's three pages built and read. On an isolated stack: First Steps, weekly quests, their bonus and two community goal tiers claimed into the reward chest, nine rewards taken in one visit with the chest refilling and closing, and what was left moved to the gift chest on death. Both windows and the vault looked at in the client, also in German, Russian and Japanese, and a normal character's vault. Not tried: the top 3's prize, deleting a character with rewards waiting, a real week of play, or an older client.
 - **Hard Mode's rules:** all client tests pass, the language checks among them, and the wiki's page is built and read. Looked at on the class page in English, German, Vietnamese and Thai: every line fits.
 - **The Tome of the Mushroom Tribes:** all 1,278 server tests, two of them new, and the client's pass; no line missing in any language; the wiki's tome page read. On an isolated stack a Priest with 75 Wisdom got +82 three times a cast, a second apart, and the mushroom went; planted too far off it healed nothing. Not tried with other players, more than ten or a turret.

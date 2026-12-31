@@ -3012,6 +3012,264 @@
 		<Soulbound/>
 	</Object>
 	<!-- END the Vaelith's wings -->
+	<!-- BEGIN the Palemaster's grafts (Player.PaleHand.cs; icons tools/draw_palemaster.py) -->
+	<Object type="0x58C5" id="Withered Graft">
+		<Class>Equipment</Class>
+		<Item/>
+		<Texture>
+			<File>palemasterGrafts16x16</File>
+			<Index>0</Index>
+		</Texture>
+		<SlotType>140</SlotType>
+		<Tier>0</Tier>
+		<Description>A dead hand on a leather strap. It still closes on whatever is put in it.</Description>
+		<Sound>spell/magic_nova</Sound>
+		<Activate maxDistance="9" impactDamage="80" duration="3" brim="200" pull="4" totalDamage="120" radius="3" hops="2">RipSoul</Activate>
+		<Usable/>
+		<BagType>1</BagType>
+		<MpCost>50</MpCost>
+		<feedPower>10</feedPower>
+		<DropTradable/>
+	</Object>
+	<Object type="0x58C6" id="Bone Graft">
+		<Class>Equipment</Class>
+		<Item/>
+		<Texture>
+			<File>palemasterGrafts16x16</File>
+			<Index>1</Index>
+		</Texture>
+		<SlotType>140</SlotType>
+		<Tier>1</Tier>
+		<Description>Boiled clean and wired at the knuckles. It points at people when nobody is looking.</Description>
+		<Sound>spell/magic_nova</Sound>
+		<Activate maxDistance="9" impactDamage="95" duration="3" brim="350" pull="4" totalDamage="165" radius="3" hops="2">RipSoul</Activate>
+		<Usable/>
+		<BagType>1</BagType>
+		<MpCost>55</MpCost>
+		<feedPower>20</feedPower>
+		<DropTradable/>
+	</Object>
+	<Object type="0x58C7" id="Ivory Graft">
+		<Class>Equipment</Class>
+		<Item/>
+		<Texture>
+			<File>palemasterGrafts16x16</File>
+			<Index>2</Index>
+		</Texture>
+		<SlotType>140</SlotType>
+		<Tier>2</Tier>
+		<Description>Carved, not grown. The souls it takes do not seem to mind the difference.</Description>
+		<Sound>spell/magic_nova</Sound>
+		<Activate maxDistance="9" impactDamage="110" duration="3.25" brim="550" pull="4" totalDamage="215" radius="3" hops="2">RipSoul</Activate>
+		<Usable/>
+		<BagType>1</BagType>
+		<FameBonus>1</FameBonus>
+		<MpCost>60</MpCost>
+		<feedPower>40</feedPower>
+		<DropTradable/>
+	</Object>
+	<Object type="0x58C8" id="Grave-Cold Graft">
+		<Class>Equipment</Class>
+		<Item/>
+		<Texture>
+			<File>palemasterGrafts16x16</File>
+			<Index>3</Index>
+		</Texture>
+		<SlotType>140</SlotType>
+		<Tier>3</Tier>
+		<Description>It was buried for a hundred winters and kept all of them.</Description>
+		<Sound>spell/magic_nova</Sound>
+		<Activate maxDistance="9" impactDamage="130" duration="3.25" brim="850" pull="4" totalDamage="270" radius="3" hops="2">RipSoul</Activate>
+		<Usable/>
+		<BagType>2</BagType>
+		<FameBonus>2</FameBonus>
+		<MpCost>65</MpCost>
+		<feedPower>60</feedPower>
+		<DropTradable/>
+	</Object>
+	<Object type="0x58C9" id="Gilded Graft">
+		<Class>Equipment</Class>
+		<Item/>
+		<Texture>
+			<File>palemasterGrafts16x16</File>
+			<Index>4</Index>
+		</Texture>
+		<SlotType>140</SlotType>
+		<Tier>4</Tier>
+		<Description>A pale master's first vanity: gold leaf over somebody else's fingers.</Description>
+		<Sound>spell/magic_nova</Sound>
+		<Activate maxDistance="9" impactDamage="150" duration="3.5" brim="1200" pull="4" totalDamage="330" radius="3" hops="2">RipSoul</Activate>
+		<Usable/>
+		<BagType>2</BagType>
+		<FameBonus>2</FameBonus>
+		<MpCost>70</MpCost>
+		<feedPower>90</feedPower>
+		<DropTradable/>
+	</Object>
+	<Object type="0x58CA" id="Graft of the Hollow Saint">
+		<Class>Equipment</Class>
+		<Item/>
+		<Texture>
+			<File>palemasterGrafts16x16</File>
+			<Index>5</Index>
+		</Texture>
+		<SlotType>140</SlotType>
+		<Tier>5</Tier>
+		<Description>They opened the reliquary and it took hold of the bishop.</Description>
+		<Sound>spell/magic_nova</Sound>
+		<Activate maxDistance="9" impactDamage="175" duration="3.5" brim="1750" pull="4" totalDamage="395" radius="3" hops="2">RipSoul</Activate>
+		<Usable/>
+		<BagType>4</BagType>
+		<FameBonus>3</FameBonus>
+		<MpCost>75</MpCost>
+		<feedPower>185</feedPower>
+		<DropTradable/>
+	</Object>
+	<Object type="0x58CB" id="Graft of the Drowned Choir">
+		<Class>Equipment</Class>
+		<Item/>
+		<Texture>
+			<File>palemasterGrafts16x16</File>
+			<Index>6</Index>
+		</Texture>
+		<SlotType>140</SlotType>
+		<Tier>6</Tier>
+		<Description>Every finger belonged to a different singer. It hums when a soul comes loose.</Description>
+		<Sound>spell/magic_nova</Sound>
+		<Activate maxDistance="9" impactDamage="200" duration="3.75" brim="2400" pull="4" totalDamage="460" radius="3" hops="2">RipSoul</Activate>
+		<ActivateOnEquip stat="27" amount="2">IncrementStat</ActivateOnEquip>
+		<ActivateOnEquip stat="20" amount="2">IncrementStat</ActivateOnEquip>
+		<ActivateOnEquip stat="0" amount="20">IncrementStat</ActivateOnEquip>
+		<ActivateOnEquip stat="3" amount="20">IncrementStat</ActivateOnEquip>
+		<Usable/>
+		<BagType>4</BagType>
+		<FameBonus>4</FameBonus>
+		<MpCost>80</MpCost>
+		<feedPower>380</feedPower>
+		<DropTradable/>
+	</Object>
+	<Object type="0x58CC" id="Graft of the Pale Court">
+		<Class>Equipment</Class>
+		<Item/>
+		<Texture>
+			<File>palemasterGrafts16x16</File>
+			<Index>7</Index>
+		</Texture>
+		<SlotType>140</SlotType>
+		<Tier>7</Tier>
+		<Description>The Court shook hands on every treaty with it. None of them were broken twice.</Description>
+		<Sound>spell/magic_nova</Sound>
+		<Activate maxDistance="9" impactDamage="225" duration="3.75" brim="3150" pull="4" totalDamage="530" radius="3" hops="2">RipSoul</Activate>
+		<ActivateOnEquip stat="27" amount="3">IncrementStat</ActivateOnEquip>
+		<ActivateOnEquip stat="20" amount="3">IncrementStat</ActivateOnEquip>
+		<ActivateOnEquip stat="0" amount="40">IncrementStat</ActivateOnEquip>
+		<ActivateOnEquip stat="3" amount="40">IncrementStat</ActivateOnEquip>
+		<Usable/>
+		<BagType>9</BagType>
+		<FameBonus>5</FameBonus>
+		<MpCost>85</MpCost>
+		<feedPower>600</feedPower>
+		<Soulbound/>
+	</Object>
+	<Object type="0x58CD" id="Graft of the Last Breath">
+		<Class>Equipment</Class>
+		<Item/>
+		<Texture>
+			<File>palemasterGrafts16x16</File>
+			<Index>8</Index>
+		</Texture>
+		<SlotType>140</SlotType>
+		<Tier>8</Tier>
+		<Description>It reaches out at the very end and is always gentle. This once, it can be hurried.</Description>
+		<Sound>spell/magic_nova</Sound>
+		<Activate maxDistance="9" impactDamage="250" duration="4" brim="4000" pull="4" totalDamage="600" radius="3" hops="2">RipSoul</Activate>
+		<ActivateOnEquip stat="27" amount="4">IncrementStat</ActivateOnEquip>
+		<ActivateOnEquip stat="20" amount="4">IncrementStat</ActivateOnEquip>
+		<ActivateOnEquip stat="0" amount="60">IncrementStat</ActivateOnEquip>
+		<ActivateOnEquip stat="3" amount="60">IncrementStat</ActivateOnEquip>
+		<Usable/>
+		<BagType>9</BagType>
+		<FameBonus>6</FameBonus>
+		<MpCost>95</MpCost>
+		<feedPower>855</feedPower>
+		<Soulbound/>
+	</Object>
+	<Object type="0x58CE" id="The Ghost God's Grasp">
+		<Class>Equipment</Class>
+		<Item/>
+		<Texture>
+			<File>palemasterGrafts16x16</File>
+			<Index>9</Index>
+		</Texture>
+		<SlotType>140</SlotType>
+		<Description>Septavius let go of his body long ago. His hand never let go of anything.</Description>
+		<Sound>spell/magic_nova</Sound>
+		<Activate maxDistance="9" impactDamage="220" duration="4" brim="3000" pull="4" totalDamage="450" radius="3" hops="4" onward="true" color="0x7CFFB0">RipSoul</Activate>
+		<ExtraTooltipData>
+			<EffectInfo name="On Use" when="Never Lets Go" description="When a soul tears, the hand goes straight on to the nearest enemy's, up to 4 times a cast, as it does when a body dies."/>
+		</ExtraTooltipData>
+		<ActivateOnEquip stat="20" amount="5">IncrementStat</ActivateOnEquip>
+		<ActivateOnEquip stat="28" amount="3">IncrementStat</ActivateOnEquip>
+		<ActivateOnEquip stat="0" amount="60">IncrementStat</ActivateOnEquip>
+		<ActivateOnEquip stat="3" amount="60">IncrementStat</ActivateOnEquip>
+		<Usable/>
+		<BagType>6</BagType>
+		<FameBonus>6</FameBonus>
+		<MpCost>95</MpCost>
+		<feedPower>900</feedPower>
+		<Soulbound/>
+	</Object>
+	<Object type="0x58CF" id="Dead Man's Handshake">
+		<Class>Equipment</Class>
+		<Item/>
+		<Texture>
+			<File>palemasterGrafts16x16</File>
+			<Index>10</Index>
+		</Texture>
+		<SlotType>140</SlotType>
+		<Description>Davy Jones offers it to every sailor. The terms are always the same, and always kept.</Description>
+		<Sound>spell/magic_nova</Sound>
+		<Activate maxDistance="9" impactDamage="220" duration="4" brim="3600" pull="4" totalDamage="500" radius="3" hops="2" tearMp="40" color="0x3CC8E0">RipSoul</Activate>
+		<ExtraTooltipData>
+			<EffectInfo name="On Use" when="A Deal's a Deal" description="Each soul torn gives you back 40 MP."/>
+		</ExtraTooltipData>
+		<ActivateOnEquip stat="27" amount="5">IncrementStat</ActivateOnEquip>
+		<ActivateOnEquip stat="28" amount="3">IncrementStat</ActivateOnEquip>
+		<ActivateOnEquip stat="0" amount="60">IncrementStat</ActivateOnEquip>
+		<ActivateOnEquip stat="3" amount="60">IncrementStat</ActivateOnEquip>
+		<Usable/>
+		<BagType>6</BagType>
+		<FameBonus>6</FameBonus>
+		<MpCost>95</MpCost>
+		<feedPower>900</feedPower>
+		<Soulbound/>
+	</Object>
+	<Object type="0x58D0" id="Hand of the Unborn">
+		<Class>Equipment</Class>
+		<Item/>
+		<Texture>
+			<File>palemasterGrafts16x16</File>
+			<Index>11</Index>
+		</Texture>
+		<SlotType>140</SlotType>
+		<Description>The Void reached for the world once. This is as far as it got.</Description>
+		<Sound>spell/magic_nova</Sound>
+		<Activate maxDistance="10" impactDamage="300" duration="6" brim="7000" pull="6" totalDamage="1100" radius="4.5" hops="2" color="0xB04CFF">RipSoul</Activate>
+		<ExtraTooltipData>
+			<EffectInfo name="On Use" when="From Further Out" description="Drags a soul 6 tiles and holds it for 6s. It takes far more to tear, and bursts over 4.5 tiles when it does."/>
+		</ExtraTooltipData>
+		<ActivateOnEquip stat="20" amount="6">IncrementStat</ActivateOnEquip>
+		<ActivateOnEquip stat="27" amount="4">IncrementStat</ActivateOnEquip>
+		<ActivateOnEquip stat="0" amount="80">IncrementStat</ActivateOnEquip>
+		<ActivateOnEquip stat="3" amount="80">IncrementStat</ActivateOnEquip>
+		<Usable/>
+		<BagType>6</BagType>
+		<FameBonus>6</FameBonus>
+		<MpCost>110</MpCost>
+		<feedPower>1000</feedPower>
+		<Soulbound/>
+	</Object>
+	<!-- END the Palemaster's grafts -->
 	<!-- BEGIN the Adept's quills (Player.Glyph.cs; icons tools/draw_adept.py) -->
 	<Object type="0x582C" id="Goose Quill">
 		<Class>Equipment</Class>

@@ -27,7 +27,7 @@ namespace WorldServer.logic.behaviors
         public static Craft Of(int ability) => ability switch
         {
             15 or 20 or 32 => Craft.Bow,                       // quivers, traps, the Mechanic's tools
-            11 or 19 or 21 or 23 or 128 or 5000 => Craft.Arcane, // spells, skulls, orbs, scepters, summons, the maw
+            11 or 19 or 21 or 23 or 128 or 140 or 5000 => Craft.Arcane, // spells, skulls, orbs, scepters, summons, grafts, the maw
             13 or 18 or 22 or 25 or 130 or 138 => Craft.Shadow,  // cloaks, poisons, prisms, stars, the Monk's and Adept's
             4 or 12 or 28 or 30 or 126 or 132 => Craft.Faith,    // tomes, seals, lutes, pearls, fields, censers
             _ => Craft.Blade,                                    // shields, helms, wakizashis, and whoever comes next

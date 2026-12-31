@@ -39,7 +39,8 @@ namespace WorldServer.logic
                     new ItemLoot("Spirit Dagger", 0.006),
                     new ItemLoot("Spectral Cloth Armor", 0.01),
                     new ItemLoot("Captain's Ring", 0.01),
-                    new ItemLoot("Ghostly Prism", 0.01)
+                    new ItemLoot("Ghostly Prism", 0.01),
+                    new ItemLoot("Dead Man's Handshake", elder ? 0.006 : 0.004)
                     ),
                 new Threshold(0.005,
                     LootTemplates.BasicDrop()

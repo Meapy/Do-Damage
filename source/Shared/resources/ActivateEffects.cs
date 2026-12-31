@@ -54,6 +54,7 @@
         BladeArts,
         Ballad,
         DeepMaw,
+        RipSoul,
         MonsterToss,
         PartyAOE,
         MiniPot,

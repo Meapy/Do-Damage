@@ -894,6 +894,9 @@ namespace WorldServer.core.objects
                     case ActivateEffects.DeepMaw:
                         AEDeepMaw(time, item, target, eff);
                         break;
+                    case ActivateEffects.RipSoul:
+                        AERipSoul(time, item, target, eff);
+                        break;
                     case ActivateEffects.FlowStrike:
                         AEFlowStrike(time, item, target, eff);
                         break;

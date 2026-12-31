@@ -2399,5 +2399,17 @@
 "Your others earned it.": "ตัว​ละคร​อื่น​ของ​คุณ​ได้​มา",
 "Your pet waits in your vault: type /vault.": "สัตว์​เลี้ยง​ของ​คุณ​รอ​อยู่​ใน​คลัง: พิมพ์ /vault",
 "{n} more on this character and the items are its own. Click again to send them to your gift chest.": "อีก {n} ด้วย​ตัว​ละคร​นี้ แล้ว​ไอ​เทม​จะ​เป็น​ของ​มัน คลิก​อีก​ครั้ง​เพื่อ​ส่ง​เข้า​หีบ​ของ​ขวัญ​ของ​คุณ",
-"{n} more to earn it.": "อีก {n} เพื่อให้ได้มา"
+"{n} more to earn it.": "อีก {n} เพื่อให้ได้มา",
+"Graft": "มือคนตาย",
+"Hand": "มือ",
+"{n} damage to an enemy up to {range} away": "{n} ดา​เม​จ​ต่อ​ศัตรู​หนึ่ง​ตัว​ที่​ห่าง​ไม่​เกิน {range}",
+"Its soul": "วิญญาณของมัน",
+"dragged out {range} towards you for {time}": "ถูกลากออกมา {range} เข้าหาคุณนาน {time}",
+"Anyone's shots at it hurt the body, against half its defense": "กระสุน​ของ​ใคร​ก็ตาม​ที่​โดน​วิญญาณ​จะ​ทำร้าย​ร่าง โดย​คิด​พลัง​ป้องกัน​เพียง​ครึ่ง​เดียว",
+"Tears": "ฉีกขาด",
+"after {k} damage: {n} within {range} of the body, ignoring defense": "หลังรับ {k} ดาเมจ: {n} ภายใน {range} จากร่าง ไม่​สน​พลัง​ป้องกัน",
+"Use it on them again to drag the soul to you and start its time over": "ใช้​กับ​ศัตรู​ตัว​เดิม​อีก​ครั้ง​เพื่อ​ลาก​วิญญาณ​มา​หา​คุณ​และ​เริ่ม​นับ​เวลา​ใหม่",
+"Moves on": "ไปต่อ",
+"when the body dies, to the nearest enemy's soul, up to {n} times": "เมื่อร่างตาย จะ​ไป​หา​วิญญาณ​ของ​ศัตรู​ที่​ใกล้​ที่สุด สูงสุด {n} ครั้ง",
+"{n} MP for each soul torn": "{n} MP ต่อ​วิญญาณ​ที่​ฉีก​ขาด​แต่ละ​ดวง"
 }

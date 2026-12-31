@@ -2399,5 +2399,17 @@
 "Your others earned it.": "你的其他角色贏得了它。",
 "Your pet waits in your vault: type /vault.": "你的寵物在倉庫裡等你：輸入 /vault。",
 "{n} more on this character and the items are its own. Click again to send them to your gift chest.": "這個角色再貢獻 {n}，物品就歸它所有。再點一次，物品會送到你的禮物箱。",
-"{n} more to earn it.": "再貢獻 {n} 即可贏得。"
+"{n} more to earn it.": "再貢獻 {n} 即可贏得。",
+"Graft": "亡者之手",
+"Hand": "手",
+"{n} damage to an enemy up to {range} away": "對最遠 {range}外的一個敵人造成 {n} 傷害",
+"Its soul": "它的靈魂",
+"dragged out {range} towards you for {time}": "朝你拖出 {range}，停留 {time}",
+"Anyone's shots at it hurt the body, against half its defense": "任何人射中靈魂都會傷及本體，且只計一半防禦",
+"Tears": "撕裂",
+"after {k} damage: {n} within {range} of the body, ignoring defense": "承受 {k} 傷害後：本體周圍 {range}內 {n} 傷害，無視防禦",
+"Use it on them again to drag the soul to you and start its time over": "對同一敵人再次使用，可把靈魂拖到你身邊並重新計時",
+"Moves on": "轉移",
+"when the body dies, to the nearest enemy's soul, up to {n} times": "本體死亡時，轉向最近敵人的靈魂，最多 {n} 次",
+"{n} MP for each soul torn": "每撕裂一個靈魂回復 {n} MP"
 }

@@ -20,7 +20,7 @@ namespace WorldServer.core.objects
             var ability = items[1];
             MoveMisfits(gameData.Classes[ObjectType].SlotTypes, items, datas, character.HasBackpack);
             if (items[1] == null)
-                items[1] = QuillForSpell(gameData, gameData.Classes[ObjectType].SlotTypes, ability);
+                items[1] = AbilityForOld(gameData, gameData.Classes[ObjectType].SlotTypes, ability);
             Inventory = new Inventory(this, items, datas);
             Inventory.InventoryChanged += (sender, e) =>
             {
@@ -33,15 +33,19 @@ namespace WorldServer.core.objects
                 SlotTypes[InventoryConstants.SWAP_FIRST + i] = SlotTypes[i];
         }
 
-        // An Adept from before the quills (Player.Glyph.cs), whose spell MoveMisfits just took out of
-        // the ability slot: the quill of its tier in its place, T6's for an untiered spell; null for
-        // anything else. Spells can't go back in the slot, so it happens once a character.
-        public static Item QuillForSpell(XmlData gameData, int[] classSlots, Item spell)
+        // An Adept from before the quills (Player.Glyph.cs), or a Palemaster from before the grafts
+        // (Player.PaleHand.cs), whose spell or skull MoveMisfits just took out of the ability slot: the
+        // quill or graft of its tier in its place, T6's for an untiered one; null for anything else.
+        // The old one can't go back in the slot, so it happens once a character.
+        public static Item AbilityForOld(XmlData gameData, int[] classSlots, Item old)
         {
-            if (spell == null || spell.SlotType != 11 || classSlots == null || classSlots[1] != QuillSlotType)
+            if (old == null || classSlots == null)
                 return null;
-            var tier = spell.Tier < 0 ? 6 : System.Math.Min(spell.Tier, 8);
-            return gameData.Items.Values.FirstOrDefault(i => i.SlotType == QuillSlotType && i.Tier == tier);
+            var slot = classSlots[1];
+            if (!(old.SlotType == 11 && slot == QuillSlotType || old.SlotType == 19 && slot == GraftSlotType))
+                return null;
+            var tier = old.Tier < 0 ? 6 : System.Math.Min(old.Tier, 8);
+            return gameData.Items.Values.FirstOrDefault(i => i.SlotType == slot && i.Tier == tier);
         }
 
         // An item in an equipment slot (or the swap-out row) its class no longer takes, as a Father's

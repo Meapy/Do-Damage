@@ -2399,5 +2399,17 @@
 "Your others earned it.": "Các nhân vật khác của bạn đã giành được.",
 "Your pet waits in your vault: type /vault.": "Thú cưng của bạn đang chờ trong kho đồ: gõ /vault.",
 "{n} more on this character and the items are its own. Click again to send them to your gift chest.": "Thêm {n} bằng nhân vật này và vật phẩm là của nó. Nhấp lần nữa để gửi vào rương quà của bạn.",
-"{n} more to earn it.": "Thêm {n} để giành được."
+"{n} more to earn it.": "Thêm {n} để giành được.",
+"Graft": "Bàn tay chết",
+"Hand": "Bàn tay",
+"{n} damage to an enemy up to {range} away": "{n} sát thương lên một kẻ địch cách tối đa {range}",
+"Its soul": "Linh hồn của nó",
+"dragged out {range} towards you for {time}": "bị kéo ra {range} về phía bạn trong {time}",
+"Anyone's shots at it hurt the body, against half its defense": "Đạn của bất kỳ ai trúng linh hồn đều làm bị thương thân xác, chỉ tính nửa phòng thủ",
+"Tears": "Xé rách",
+"after {k} damage: {n} within {range} of the body, ignoring defense": "sau {k} sát thương: {n} trong phạm vi {range} quanh thân xác, bỏ qua phòng thủ",
+"Use it on them again to drag the soul to you and start its time over": "Dùng lại lên kẻ địch đó để kéo linh hồn về phía bạn và tính lại thời gian",
+"Moves on": "Đi tiếp",
+"when the body dies, to the nearest enemy's soul, up to {n} times": "khi thân xác chết, đến linh hồn của kẻ địch gần nhất, tối đa {n} lần",
+"{n} MP for each soul torn": "{n} MP cho mỗi linh hồn bị xé"
 }

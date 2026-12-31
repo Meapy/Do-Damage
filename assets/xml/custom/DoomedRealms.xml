@@ -11763,7 +11763,7 @@
 	</Object>
 	<Object type="0xD24C" id="Palemaster">
 		<Class>Player</Class>
-		<Description>Arcane casters can become pale masters, who draw on necromantic lore that provides a macabre power all its own.</Description>
+		<Description>A caster who traded a living hand for a dead one. It reaches into an enemy and drags the soul out, and every shot that strikes the soul wounds the body, against half its defense. Hurt it enough before it slips back and it tears, bursting on its body.</Description>
 		<AnimatedTexture>
 			<File>drPlayers</File>
 			<Index>25</Index>
@@ -11772,8 +11772,8 @@
 		<DeathSound>player/wizard_death</DeathSound>
 		<Player />
 		<BloodProb>1.0</BloodProb>
-		<SlotTypes>17, 19, 14, 9, 0, 0, 0, 0, 0, 0, 0, 0</SlotTypes>
-		<Equipment>0xa97, 0xaaa, -1, -1, 0xa22, -1, -1, -1, -1, -1, -1, -1</Equipment>
+		<SlotTypes>17, 140, 14, 9, 0, 0, 0, 0, 0, 0, 0, 0</SlotTypes>
+		<Equipment>0xa97, 0x58C5, -1, -1, 0xa22, -1, -1, -1, -1, -1, -1, -1</Equipment>
 		<MaxHitPoints max="670">100</MaxHitPoints>
 		<MaxMagicPoints max="385">100</MaxMagicPoints>
 		<Attack max="70">12</Attack>

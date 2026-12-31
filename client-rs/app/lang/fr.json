@@ -2399,5 +2399,17 @@
 "Your others earned it.": "Vos autres personnages l'ont mérité.",
 "Your pet waits in your vault: type /vault.": "Votre familier vous attend dans votre coffre-fort : tapez /vault.",
 "{n} more on this character and the items are its own. Click again to send them to your gift chest.": "Encore {n} avec ce personnage et les objets sont à lui. Cliquez encore pour les envoyer dans votre coffre à cadeaux.",
-"{n} more to earn it.": "Encore {n} pour le mériter."
+"{n} more to earn it.": "Encore {n} pour le mériter.",
+"Graft": "Main morte",
+"Hand": "Main",
+"{n} damage to an enemy up to {range} away": "{n} dégâts à un ennemi jusqu'à {range} de distance",
+"Its soul": "Son âme",
+"dragged out {range} towards you for {time}": "arrachée sur {range} vers vous pendant {time}",
+"Anyone's shots at it hurt the body, against half its defense": "Les tirs de tous sur elle blessent le corps, contre la moitié de sa défense",
+"Tears": "Se déchire",
+"after {k} damage: {n} within {range} of the body, ignoring defense": "après {k} dégâts : {n} dans un rayon de {range} autour du corps, ignorant la défense",
+"Use it on them again to drag the soul to you and start its time over": "Utilisez-la encore sur lui pour tirer l'âme vers vous et relancer sa durée",
+"Moves on": "Passe au suivant",
+"when the body dies, to the nearest enemy's soul, up to {n} times": "quand le corps meurt, à l'âme de l'ennemi le plus proche, jusqu'à {n} fois",
+"{n} MP for each soul torn": "{n} MP par âme déchirée"
 }

@@ -155,6 +155,7 @@ namespace WorldServer.logic
                     new ItemLoot("Quiver of the Shadows", elder ? 0.009 : 0.006),
                     new ItemLoot("Armor of Nil", elder ? 0.009 : 0.006),
                     new ItemLoot("Sourcestone", elder ? 0.009 : 0.006),
+                    new ItemLoot("Hand of the Unborn", elder ? 0.009 : 0.006),
                     new ItemLoot("Omnipotence Ring", elder ? 0.006 : 0.003)
                     ),
                 ElderLoot(0.02,

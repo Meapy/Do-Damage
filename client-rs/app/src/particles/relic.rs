@@ -294,8 +294,10 @@ pub mod look {
     /// The Crucible's first five champions heard, with nothing to see (`ChampionSounds.cs`;
     /// `bosssound.rs`).
     pub const HEARD: u8 = 137;
+    /// A Palemaster's pale hand and the souls it drags out (`Player.PaleHand.cs`; drawn by `soul.rs`).
+    pub const SOUL: u8 = 138;
     /// (the last that's drawn)
-    pub const LAST: u8 = 136;
+    pub const LAST: u8 = 138;
 }
 
 /// Falling, tiles a millisecond each millisecond (12 tiles a second each second).
@@ -1006,6 +1008,11 @@ impl Particles {
         // and the King's Royal Decree
         if (look::SEAL..=look::TRIBUTE).contains(&look) {
             self.decree_look(e, look, world, now);
+            return;
+        }
+        // and the Palemaster's hand
+        if look == look::SOUL {
+            self.soul_look(e, world, now);
             return;
         }
         // and the Sharklord's Maw of the Deep
@@ -2537,6 +2544,10 @@ impl Particles {
             }
             look::MAW => {
                 self.test_maw(world, now);
+                return;
+            }
+            look::SOUL => {
+                self.test_soul(world, now);
                 return;
             }
             look::FOLD..=look::LANCES => {

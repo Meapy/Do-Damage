@@ -2399,5 +2399,17 @@
 "Your others earned it.": "다른 캐릭터가 얻어 냈습니다.",
 "Your pet waits in your vault: type /vault.": "펫이 금고에서 기다리고 있습니다. /vault를 입력하세요.",
 "{n} more on this character and the items are its own. Click again to send them to your gift chest.": "이 캐릭터로 {n} 더 하면 아이템이 이 캐릭터의 것이 됩니다. 다시 클릭하면 선물 상자로 보냅니다.",
-"{n} more to earn it.": "얻기까지 {n} 더"
+"{n} more to earn it.": "얻기까지 {n} 더",
+"Graft": "망자의 손",
+"Hand": "손",
+"{n} damage to an enemy up to {range} away": "최대 {range} 거리의 적 하나에게 {n} 피해",
+"Its soul": "적의 영혼",
+"dragged out {range} towards you for {time}": "당신 쪽으로 {range} 끌려 나와 {time} 동안 머무름",
+"Anyone's shots at it hurt the body, against half its defense": "누구의 탄환이든 영혼에 맞으면 몸이 다치며, 방어력은 절반만 적용",
+"Tears": "찢어짐",
+"after {k} damage: {n} within {range} of the body, ignoring defense": "{k} 피해 후: 몸 주위 {range} 이내에 {n} 피해 (방어력 무시)",
+"Use it on them again to drag the soul to you and start its time over": "같은 적에게 다시 쓰면 영혼을 당신 쪽으로 끌어오고 시간이 다시 시작됨",
+"Moves on": "옮겨 감",
+"when the body dies, to the nearest enemy's soul, up to {n} times": "몸이 죽으면 가장 가까운 적의 영혼으로, 최대 {n}번",
+"{n} MP for each soul torn": "영혼을 찢을 때마다 {n} MP"
 }

@@ -2399,5 +2399,17 @@
 "Your others earned it.": "Karaktermu yang lain meraihnya.",
 "Your pet waits in your vault: type /vault.": "Pet-mu menunggu di vault-mu: ketik /vault.",
 "{n} more on this character and the items are its own. Click again to send them to your gift chest.": "{n} lagi dengan karakter ini dan item-nya jadi miliknya. Klik lagi untuk mengirimnya ke peti hadiahmu.",
-"{n} more to earn it.": "{n} lagi untuk meraihnya."
+"{n} more to earn it.": "{n} lagi untuk meraihnya.",
+"Graft": "Tangan Mati",
+"Hand": "Tangan",
+"{n} damage to an enemy up to {range} away": "{n} damage ke satu musuh sejauh hingga {range}",
+"Its soul": "Jiwanya",
+"dragged out {range} towards you for {time}": "diseret keluar {range} ke arahmu selama {time}",
+"Anyone's shots at it hurt the body, against half its defense": "Tembakan siapa pun ke jiwanya melukai tubuhnya, melawan setengah defense-nya",
+"Tears": "Robek",
+"after {k} damage: {n} within {range} of the body, ignoring defense": "setelah {k} damage: {n} dalam {range} dari tubuhnya, mengabaikan defense",
+"Use it on them again to drag the soul to you and start its time over": "Pakai lagi ke musuh itu untuk menyeret jiwanya kepadamu dan mengulang waktunya",
+"Moves on": "Berpindah",
+"when the body dies, to the nearest enemy's soul, up to {n} times": "saat tubuhnya mati, ke jiwa musuh terdekat, hingga {n} kali",
+"{n} MP for each soul torn": "{n} MP untuk tiap jiwa yang robek"
 }

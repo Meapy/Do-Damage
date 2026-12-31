@@ -218,7 +218,9 @@ slots full. Never change Meapy's (account 2) or its characters.
 
 **In a vault:** `/vault`, `/god`, `/spawn <boss>` and its helpers a step away, then `/smite` lines through its
 phases. A spawned monster stays there across runs. The bot may fight the Training Dummy instead (it has the
-most health of anything), and Tester's Mechanic turrets and pet kill what you spawn within seconds.
+most health of anything), and Tester's Mechanic turrets and pet kill what you spawn within seconds. Say
+`/god` after `/vault`: a spawned god kills a character in seconds, for good, and the next run plays another
+one, of another class. Septavius comes in invulnerable, so try what needs a hit on a Cube God.
 
 **Commands that jump ahead** can hide a phase that never ends: let phases end by themselves once.
 

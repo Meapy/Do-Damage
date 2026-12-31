@@ -880,6 +880,16 @@ pub mod stat {
     /// A Blademaster's chain of arts: a bit for each in it, the jacket's look and the time left, 0 with
     /// none (the server's `Player.BladesStat`; the app's `particles/blades.rs`).
     pub const BLADES: u8 = 236;
+    /// An enemy's soul out of its body (the server's `PaleSoul.cs`): the body's object id. Our shots
+    /// at it wound the body, against `soul_defense`; its own health is what it takes to tear it.
+    pub const SOUL_OF: u8 = 237;
+    /// The colour of the graft that took it (the app's `particles/soul.rs`).
+    pub const SOUL_LOOK: u8 = 238;
+
+    /// The defense a body has through its soul: half its own (the server's `PaleSoul.DefenseOf`).
+    pub fn soul_defense(body: i32) -> i32 {
+        body / 2
+    }
     pub const fn equipment_cooldown(slot: u8) -> u8 {
         EQUIPMENT_COOLDOWN_BASE + slot
     }

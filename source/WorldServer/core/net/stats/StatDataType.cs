@@ -183,6 +183,12 @@
         // a Blademaster's chain of arts (Player.BladesStat: the arts in it, the jacket's look, the time
         // left), 0 with none; sent to everyone, the Rust client draws it over them
         Blades = 236,
+        // an enemy's soul out of its body (PaleSoul.cs): the body's id, sent to everyone. The Rust
+        // client draws the body's own sprite for it, pale (particles/soul.rs), and has our shots at
+        // it wound the body (combat.rs); an older client shows nothing there
+        SoulOf = 237,
+        // and the colour of the graft that took it (Player.GraftColors)
+        SoulLook = 238,
         None = 255
     }
 }

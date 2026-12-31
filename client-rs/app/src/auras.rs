@@ -102,6 +102,14 @@
 //! - The Asura of a Thousand Cuts: three pale blades floating behind him, stirring one after
 //!   another, over a thin crimson ring.
 //!
+//! The Palemaster's skins from the Armoire (`<SkinLook>`, tools/draw_palemaster.py):
+//! - The Plague Physician: green fumes curling up from under the robe.
+//! - The Pale Bride: a cold light under her, rose petals falling.
+//! - The Old Gravedigger: the lantern's warm light pooled on the ground, flickering.
+//! - The Moonmoth Priest: silver dust shaken off its wings, a little moth circling.
+//! - The Soulreaver: a green fire in a cracked ring under it, three souls circling with their tails
+//!   behind them, more rising out of the ground, its eyes burning.
+//!
 //! The First White Star (the Paladin's, given to the first white star, tools/draw_white_star_skin.py):
 //! the white star turning on the ground under him in a ring of gold on pale light, small stars
 //! rising off him, and stars left glinting where he stepped.
@@ -172,6 +180,11 @@ pub enum SkinLook {
     Kitsune,
     Viper,
     Asura,
+    Plague,
+    Bride,
+    Gravedigger,
+    Moonmoth,
+    Soulreaver,
     WhiteStar,
 }
 
@@ -227,6 +240,11 @@ impl SkinLook {
             "kitsune" => SkinLook::Kitsune,
             "viper" => SkinLook::Viper,
             "asura" => SkinLook::Asura,
+            "plague" => SkinLook::Plague,
+            "bride" => SkinLook::Bride,
+            "gravedigger" => SkinLook::Gravedigger,
+            "moonmoth" => SkinLook::Moonmoth,
+            "soulreaver" => SkinLook::Soulreaver,
             "whitestar" => SkinLook::WhiteStar,
             _ => return None,
         })
@@ -265,6 +283,10 @@ impl SkinLook {
                 | SkinLook::Oni
                 | SkinLook::Kitsune
                 | SkinLook::Viper
+                | SkinLook::Plague
+                | SkinLook::Bride
+                | SkinLook::Gravedigger
+                | SkinLook::Moonmoth
         )
     }
 }
@@ -1103,6 +1125,34 @@ pub fn ground(r: &mut Renderer, w: &Wearer, trails: &Trails, to_screen: &dyn Fn(
             let ph = (ms / 2400.0).fract();
             p.band(x, y, (0.3 + 0.25 * ph) * t, (0.13 + 0.1 * ph) * t, 0.85, 1.0, 0.0, TAU, 0xE8F6FF, 0.22 * (1.0 - ph));
         }
+        SkinLook::Plague => {
+            p.glow(x, y, 0.46 * t, 0.19 * t, 0x40C050, 0.12 + 0.03 * (ms * 0.0017).sin());
+        }
+        SkinLook::Bride => {
+            p.glow(x, y, 0.48 * t, 0.2 * t, 0xB0BCF8, 0.13 + 0.03 * (ms * 0.0013).sin());
+        }
+        SkinLook::Gravedigger => {
+            // the lantern's light on the ground, never quite still
+            let f = 0.16 + 0.025 * (ms * 0.007).sin() + 0.02 * (ms * 0.0173).sin();
+            p.glow(x, y, 0.62 * t, 0.26 * t, 0xFFC050, f);
+        }
+        SkinLook::Moonmoth => {
+            p.glow(x, y, 0.48 * t, 0.2 * t, 0xA0F0C0, 0.1 + 0.04 * (ms * 0.0015).sin());
+        }
+        SkinLook::Soulreaver => {
+            // the ground split in a ring round it, green fire breathing in the cracks
+            let breath = 0.5 + 0.5 * (ms * 0.0022).sin();
+            p.glow(x, y, 0.72 * t, 0.3 * t, 0x20B080, 0.16 + 0.06 * breath);
+            for i in 0..7u32 {
+                let a = i as f32 * TAU / 7.0 + 0.4;
+                let (r0, r1) = (0.3 + 0.06 * h(i, 3), 0.52 + 0.1 * h(i, 5));
+                let bend = a + 0.22 * (h(i, 7) - 0.5) * 2.0;
+                let at = |r: f32, a: f32| [x + r * t * a.cos(), y + 0.42 * r * t * a.sin()];
+                let mid = at((r0 + r1) / 2.0, bend);
+                p.line(at(r0, a), mid, 0.028 * t, 0x78FFC8, 0.3 + 0.25 * breath);
+                p.line(mid, at(r1, a), 0.016 * t, 0x30D098, 0.25 + 0.25 * breath);
+            }
+        }
         SkinLook::Megalodon => {
             // dark water churning under it, and a great fin's shadow circling through it
             p.glow(x, y, 0.75 * t, 0.32 * t, 0x08182C, 0.35);
@@ -1788,6 +1838,81 @@ pub fn air(r: &mut Renderer, w: &Wearer, now: i32) {
                 p.dot(cx + d * a.cos(), cy + d * a.sin(), 0.02 * t, 0xFFF4D8, 0.6 * (ph * PI).sin());
             }
         }
+        SkinLook::Plague => {
+            // fumes curling up from the hem, thinning as they go
+            for i in 0..4u32 {
+                let (ph, c) = cycle(now, i, 2600);
+                let fx = x + (h(i, c) - 0.5) * 0.7 * t + 0.08 * t * (ph * 5.0 + i as f32).sin();
+                let r = (0.05 + 0.09 * ph) * t;
+                p.glow(fx, y - (0.05 + 0.75 * ph) * t, r, r, 0x60E060, 0.3 * (ph * PI).sin());
+            }
+        }
+        SkinLook::Bride => {
+            // a rose petal now and then falling, turning over
+            for i in 0..3u32 {
+                let (ph, c) = cycle(now, i * 3 + 2, 3200);
+                let turn = (ph * 8.0 + i as f32 * 2.0).sin();
+                let fx = x + (h(i, c) - 0.5) * 1.0 * t + 0.1 * t * turn;
+                let fy = y - (1.1 - 1.08 * ph) * t;
+                let (w, k) = (0.045 * t, 0.03 * t * (0.35 + 0.65 * turn.abs()));
+                let al = 0.9 * (ph * PI).sin();
+                p.tri([[fx - w, fy], [fx, fy - k], [fx + w, fy]], 0xE83058, al);
+                p.tri([[fx - w, fy], [fx, fy + k], [fx + w, fy]], 0xA01838, al);
+            }
+        }
+        SkinLook::Gravedigger => {
+            // the lantern itself, and dust turning in its light
+            let f = 0.3 + 0.05 * (ms * 0.007).sin();
+            p.glow(x + 0.18 * t, y - 0.25 * t, 0.16 * t, 0.16 * t, 0xFFD070, f);
+            for i in 0..3u32 {
+                let (ph, c) = cycle(now, i, 3400);
+                let mx = x + (h(i, c) - 0.5) * 0.9 * t;
+                p.dot(mx + 0.05 * t * (ph * 4.0).sin(), y - (0.2 + 0.6 * ph) * t, 0.013 * t, 0xFFE8B0, 0.6 * (ph * PI).sin());
+            }
+        }
+        SkinLook::Moonmoth => {
+            // silver dust coming down off the wings
+            for i in 0..5u32 {
+                let (ph, c) = cycle(now, i, 2400);
+                let mx = x + (h(i, c) - 0.5) * 1.0 * t;
+                p.dot(mx + 0.04 * t * (ph * 6.0).sin(), y - (0.8 - 0.75 * ph) * t, 0.016 * t, 0xF0FFF4, 0.75 * (ph * PI).sin());
+            }
+            // and a little moth of its own kind, beating round it
+            let a = ms * 0.0014;
+            let (bx, by) = (x + 0.55 * t * a.cos(), y - 0.65 * t + 0.16 * t * a.sin() + 0.04 * t * (ms * 0.006).sin());
+            let beat = 0.35 + 0.65 * (ms * 0.02).sin().abs();
+            let near = if a.sin() > 0.0 { 0.95 } else { 0.5 };
+            let (w, k) = (0.075 * t * beat, 0.055 * t);
+            for s in [-1.0, 1.0] {
+                p.tri([[bx, by], [bx + s * w, by - k], [bx + s * w * 0.8, by + k * 0.4]], 0xA8F0C0, near);
+                p.tri([[bx, by], [bx + s * w * 0.8, by + k * 0.4], [bx + s * w * 0.45, by + k]], 0x60C098, near);
+            }
+            p.dot(bx, by, 0.014 * t, 0xFFFFFF, near);
+        }
+        SkinLook::Soulreaver => {
+            // souls rising out of the cracks
+            for i in 0..4u32 {
+                let (ph, c) = cycle(now, i, 2600);
+                let sx = x + (h(i, c) - 0.5) * 1.1 * t + 0.05 * t * (ph * 6.0 + i as f32).sin();
+                let sy = y - 0.95 * ph * t;
+                let al = (ph * PI).sin();
+                p.glow(sx, sy, 0.06 * t, 0.09 * t, 0x50F0B0, 0.45 * al);
+                p.dot(sx, sy, 0.018 * t, 0xE0FFF0, 0.8 * al);
+            }
+            // three it has taken, circling it with their tails behind them
+            for i in 0..3u32 {
+                let a = ms * 0.0016 + i as f32 * TAU / 3.0;
+                let at = |a: f32| [x + 0.62 * t * a.cos(), y - 0.5 * t + 0.2 * t * a.sin()];
+                let near = if a.sin() > 0.0 { 1.0 } else { 0.45 };
+                for k in (0..5).rev() {
+                    let [tx, ty] = at(a - 0.13 * k as f32);
+                    let fade = 1.0 - k as f32 / 5.0;
+                    p.dot(tx, ty, (0.018 + 0.026 * fade) * t, if k == 0 { 0xE8FFF4 } else { 0x58F0B4 }, 0.85 * near * fade);
+                }
+                let [hx, hy] = at(a);
+                p.glow(hx, hy, 0.12 * t, 0.12 * t, 0x40E0A0, 0.4 * near);
+            }
+        }
         SkinLook::Hammerhead => {}
         SkinLook::Tiger | SkinLook::Megalodon => {
             // bubbles rising off it, wobbling, bursting at the top
@@ -2073,6 +2198,8 @@ mod tests {
         }
         assert_eq!(SkinLook::named("asura"), Some(SkinLook::Asura));
         assert!(SkinLook::Asura.sixteen());
+        assert_eq!(SkinLook::named("soulreaver"), Some(SkinLook::Soulreaver));
+        assert!(SkinLook::Soulreaver.sixteen() && !SkinLook::Plague.sixteen() && !SkinLook::Moonmoth.sixteen());
         assert_eq!(SkinLook::named("whitestar"), Some(SkinLook::WhiteStar));
         assert!(SkinLook::WhiteStar.sixteen());
         // Emberwake's and Starfall's: 16-pixel skins all

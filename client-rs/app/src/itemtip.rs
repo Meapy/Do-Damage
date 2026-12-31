@@ -1213,6 +1213,23 @@ pub(crate) fn activate_rows(a: &Element, share: f64, dmg: f64, wis: Option<i32>)
                 row("", tf!("Your shots do {p}% more to the Bloodied", p = bsk_proto::stat::BLOODIED_PERCENT)),
             ]
         }
+        // a Palemaster's graft (the server's `Player.PaleHand.cs` and `PaleSoul.cs`)
+        "RipSoul" => {
+            let (strike, c1, b1) = hurt("impactDamage");
+            let (burst, c2, b2) = hurt("totalDamage");
+            let mut r = vec![
+                Row { label: tr("Hand").to_owned(), value: tf!("{n} damage to an enemy up to {range} away", n = strike, range = tiles(num_of("maxDistance"))), changed: c1, base: b1 },
+                row(tr("Its soul"), tf!("dragged out {range} towards you for {time}", range = tiles(num_of("pull")), time = secs(num_of("duration")))),
+                row("", tr("Anyone's shots at it hurt the body, against half its defense").to_owned()),
+                Row { label: tr("Tears").to_owned(), value: tf!("after {k} damage: {n} within {range} of the body, ignoring defense", k = num(num_of("brim")), n = burst, range = tiles(num_of("radius"))), changed: c2, base: b2 },
+                row("", tr("Use it on them again to drag the soul to you and start its time over").to_owned()),
+                row(tr("Moves on"), tf!("when the body dies, to the nearest enemy's soul, up to {n} times", n = num(num_of("hops")))),
+            ];
+            if num_of("tearMp") > 0.0 {
+                r.push(row(tr("Restores"), tf!("{n} MP for each soul torn", n = num(num_of("tearMp")))));
+            }
+            r
+        }
         "Summon" => {
             let mut r = vec![row(tr("Summons"), tf!("{effect} for {time}", effect = crate::content::name(&text("objectId")), time = secs(num_of("duration"))))];
             r.extend(ally_shot_rows(a).unwrap_or_default());

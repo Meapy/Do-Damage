@@ -114,6 +114,14 @@ namespace Shared.resources
         public readonly int GuardMs;
         // the Ice Tomb's Maw (Player.Maw.cs): the Bloodied it bites are frozen solid this long (ms)
         public readonly int Frostbite;
+        // a Palemaster's graft (Player.PaleHand.cs): the damage through a soul that tears it, how far
+        // it's dragged out, how many more souls the hand goes on to when a body dies; the untiered
+        // ones': whether it goes on when a soul tears too, and the mana each soul torn pays
+        public readonly int Brim;
+        public readonly float Pull;
+        public readonly int Hops;
+        public readonly bool Onward;
+        public readonly int TearMp;
         // the Vaelith's wings (Player.Judgement.cs): the lances the wings open with, the share off
         // each hit while folded, what each lance does, how long nothing hurts them at first (ms)
         // and the share of each blow caught they throw back
@@ -241,6 +249,11 @@ namespace Shared.resources
             Spread = e.GetAttribute<float>("spread");
             GuardMs = (int)(e.GetAttribute<float>("guard") * 1000);
             Frostbite = e.GetAttribute<int>("frostbite");
+            Brim = e.GetAttribute<int>("brim");
+            Pull = e.GetAttribute<float>("pull");
+            Hops = e.GetAttribute<int>("hops");
+            Onward = e.Attribute("onward")?.Value == "true";
+            TearMp = e.GetAttribute<int>("tearMp");
             Blades = e.GetAttribute<int>("blades");
             GuardPercent = e.GetAttribute<int>("guardPercent");
             LanceDamage = e.GetAttribute<int>("lanceDamage");

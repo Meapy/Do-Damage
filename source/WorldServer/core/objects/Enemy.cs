@@ -307,6 +307,9 @@ namespace WorldServer.core.objects
         /// <summary>Whose loot this drops, when it isn't its own.</summary>
         public Enemy PaysFor { get; private set; }
 
+        // its soul, while a Palemaster has it out of its body (PaleSoul.cs)
+        public PaleSoul Soul { get; set; }
+
         // how many times it's been hurt by a player (Mirabel's Blackjack counts them: Wager.cs)
         public int HitsTaken { get; private set; }
 

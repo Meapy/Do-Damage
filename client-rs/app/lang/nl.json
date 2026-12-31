@@ -2399,5 +2399,17 @@
 "Your others earned it.": "Je andere personages verdienden het.",
 "Your pet waits in your vault: type /vault.": "Je huisdier wacht in je kluis: typ /vault.",
 "{n} more on this character and the items are its own. Click again to send them to your gift chest.": "Nog {n} met dit personage en de voorwerpen zijn van hem. Klik nog eens om ze naar je cadeaukist te sturen.",
-"{n} more to earn it.": "Nog {n} om het te verdienen."
+"{n} more to earn it.": "Nog {n} om het te verdienen.",
+"Graft": "Dodenhand",
+"Hand": "Hand",
+"{n} damage to an enemy up to {range} away": "{n} schade aan een vijand tot {range} ver",
+"Its soul": "Zijn ziel",
+"dragged out {range} towards you for {time}": "{range} naar je toe gesleurd, {time} lang",
+"Anyone's shots at it hurt the body, against half its defense": "Ieders schoten erop verwonden het lichaam, tegen zijn halve verdediging",
+"Tears": "Scheurt",
+"after {k} damage: {n} within {range} of the body, ignoring defense": "na {k} schade: {n} binnen {range} van het lichaam, negeert verdediging",
+"Use it on them again to drag the soul to you and start its time over": "Gebruik hem opnieuw op dezelfde vijand om de ziel naar je toe te slepen en zijn tijd opnieuw te laten lopen",
+"Moves on": "Gaat verder",
+"when the body dies, to the nearest enemy's soul, up to {n} times": "als het lichaam sterft, naar de ziel van de dichtstbijzijnde vijand, tot {n} keer",
+"{n} MP for each soul torn": "{n} MP voor elke gescheurde ziel"
 }

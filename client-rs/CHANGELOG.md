@@ -25,6 +25,11 @@ details). Add to a group's line when a change adds to it, rather than adding ano
 - **The Nightmare Colony can always be beaten:** in the Parasite Chambers a trap or a summon could destroy a barrel as it came back, and with both of the boss's barrels gone its shield never opened again. Barrels now always return. The boss flashes blue whenever it takes a barrel to hurt it, and no hit skips a phase.
 - **Bigger Oryxes in the Sanctuary and the Inferno:** Oryx the Celestial Mad God and Oryx the Infernal Mad God stand a fifth larger. Their fights are the same.
 
+### Palemaster
+- **A class of its own:** it no longer plays like the Necromancer. In place of a skull it wears a **Graft**, a dead hand: aim at an enemy up to 9 tiles away and the hand drags its soul out, towards you. Everyone's shots at the soul hurt the body, against only half its defense. Hurt it enough in time and it tears, bursting on the body and all around it. If the body dies first, the hand goes on to the next enemy's soul. There's no cooldown, only the MP cost, and it doesn't heal.
+- **Twelve Grafts:** nine tiers, and three untiered ones from Septavius the Ghost God, Davy Jones and the Void. The skull your Palemaster wears moves to its inventory, and it gets a Graft of the same tier.
+- **A new look, and five skins in the Armoire:** the Plague Physician, the Pale Bride, the Old Gravedigger and the Moonmoth Priest, and the larger Soulreaver.
+
 ### Sharklord
 - **The Sharklord's spells no longer heal:** the Maw of the Deep, the Megalodon and Rimejaw give no health for what they bite. Their damage and Frenzy are the same.
 

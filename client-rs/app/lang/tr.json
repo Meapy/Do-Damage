@@ -2399,5 +2399,17 @@
 "Your others earned it.": "Bunu diğer karakterlerin kazandı.",
 "Your pet waits in your vault: type /vault.": "Evcilin kasanda bekliyor: /vault yaz.",
 "{n} more on this character and the items are its own. Click again to send them to your gift chest.": "Bu karakterle {n} daha, eşyalar onun olur. Hediye sandığına göndermek için yeniden tıkla.",
-"{n} more to earn it.": "Kazanmak için {n} daha."
+"{n} more to earn it.": "Kazanmak için {n} daha.",
+"Graft": "Ölü eli",
+"Hand": "El",
+"{n} damage to an enemy up to {range} away": "{range} uzağa kadar bir düşmana {n} hasar",
+"Its soul": "Ruhu",
+"dragged out {range} towards you for {time}": "sana doğru {range} çekilir, {time} kalır",
+"Anyone's shots at it hurt the body, against half its defense": "Herkesin ona atışları, savunmasının yarısına karşı bedeni yaralar",
+"Tears": "Yırtılır",
+"after {k} damage: {n} within {range} of the body, ignoring defense": "{k} hasardan sonra: bedenin {range} çevresinde savunmayı yok sayan {n} hasar",
+"Use it on them again to drag the soul to you and start its time over": "Aynı düşmana yeniden kullanınca ruhu sana çeker ve süresini baştan başlatır",
+"Moves on": "Devam eder",
+"when the body dies, to the nearest enemy's soul, up to {n} times": "beden ölünce en yakın düşmanın ruhuna, en fazla {n} kez",
+"{n} MP for each soul torn": "Yırtılan her ruh için {n} MP"
 }

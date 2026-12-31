@@ -191,10 +191,10 @@ namespace Tests
         {
             var data = Data.Value;
             var item = data.Items[data.IdToObjectType[spell]];
-            Assert.Equal(tier, Player.QuillForSpell(data, Adept.SlotTypes, item).Tier);
+            Assert.Equal(tier, Player.AbilityForOld(data, Adept.SlotTypes, item).Tier);
             var wizard = (PlayerDesc)data.ObjectDescs[data.IdToObjectType["Wizard"]];
-            Assert.Null(Player.QuillForSpell(data, wizard.SlotTypes, item));
-            Assert.Null(Player.QuillForSpell(data, Adept.SlotTypes, null));
+            Assert.Null(Player.AbilityForOld(data, wizard.SlotTypes, item));
+            Assert.Null(Player.AbilityForOld(data, Adept.SlotTypes, null));
         }
     }
 }

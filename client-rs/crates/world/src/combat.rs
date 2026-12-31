@@ -2,7 +2,7 @@
 //! with AS3's arithmetic. The world reports what the client must tell the server as [`Hit`]s.
 
 use crate::condition::{self, has};
-use crate::{World, LEVEL_REACH, NO_TILE};
+use crate::{GameObj, World, LEVEL_REACH, NO_TILE};
 use bsk_data::{imprint, realm, shiny, wisdom};
 use bsk_data::{GameData, ObjectClass, ProjectileDesc};
 use std::collections::HashSet;
@@ -326,9 +326,17 @@ impl Projectile {
     }
 }
 
+/// The id of the body this is the soul of, if it's one (`stat::SOUL_OF`).
+pub fn soul_of(o: &GameObj) -> Option<i32> {
+    o.stat_int(bsk_proto::stat::SOUL_OF).filter(|&id| id != 0)
+}
+
 /// Something shots can hit, as it stands this frame (`World::targets`).
 struct Target {
     id: i32,
+    /// Whose health a hit on it takes: its own id, or a soul's body's (`World::soul_body`). A shot
+    /// that pierces strikes only one of the two.
+    flesh: i32,
     x: f64,
     y: f64,
     z: f64,
@@ -657,14 +665,20 @@ impl World {
         let impact = Impact { x, y, target: Some(target_id), kill: false, look: desc.object_id.clone(), angle: p.angle, speed: desc.speed, pet_owner, others };
         self.impacts.push(impact);
         if send {
-            let defense = target.stat_int(STAT_DEFENSE).unwrap_or_else(|| tdesc.map_or(0, |d| d.xml.int("Defense", 0)));
+            let defense_of = |o: &GameObj| o.stat_int(STAT_DEFENSE).unwrap_or_else(|| data.objects.get(&o.object_type).map_or(0, |d| d.xml.int("Defense", 0)));
+            // an enemy's soul out of its body (`PaleSoul.cs`): the hit is its body's, against half its
+            // defense; with the body out of sight, by what the soul says of it
+            let soul = soul_of(target).is_some();
+            let body = self.soul_body(target);
+            let defense = body.map_or_else(|| defense_of(target), |b| bsk_proto::stat::soul_defense(defense_of(b)));
+            let struck = body.unwrap_or(target);
             // a Mechanic's turret's shot weakens over its reach (the server's `Turret.Falloff`)
             let damage = if data.objects.get(&p.container_type).is_some_and(|d| d.turret_head.is_some()) {
                 turret_falloff(p.damage, (x - p.start_x).hypot(y - p.start_y), desc.speed as f64 * desc.lifetime as f64 / 10000.0)
             } else {
                 p.damage
             };
-            let dmg = damage_with_defense(damage, defense, desc.armor_piercing, target.conditions(), tdesc.is_some_and(|d| d.player));
+            let dmg = damage_with_defense(damage, defense, desc.armor_piercing, struck.conditions(), tdesc.is_some_and(|d| d.player));
             if Some(target_id) == me {
                 let (damage, stacked) = self.unstacked_damage(p, desc, dmg, time, data);
                 hits.push(Hit::Player { bullet_id: p.bullet_id, owner_id: p.owner_id, damage, pierced: desc.armor_piercing, stacked });
@@ -672,21 +686,25 @@ impl World {
                 // a King's Tribute on us: more on every shot, armour or no (`Player.Decree.cs`)
                 let tribute = me.and_then(|m| self.objects.get(&m)).and_then(|m| m.stat_int(bsk_proto::stat::TRIBUTE)).unwrap_or(0).clamp(0, 10);
                 // Condemned by a King's decree: a little more from every hit (`StatsManager`)
-                let condemned = target.stat_int(bsk_proto::stat::CONDEMNED).unwrap_or(0) > 0;
+                let condemned = struck.stat_int(bsk_proto::stat::CONDEMNED).unwrap_or(0) > 0;
                 let dmg = if condemned { (dmg as f64 * (1.0 + bsk_proto::stat::CONDEMNED_PERCENT as f64 / 100.0)) as i32 } else { dmg };
                 // a Sharklord's Blood in the Water: more on a Bloodied enemy (`Player.Maw.cs`)
                 let sharklord = me.and_then(|m| self.objects.get(&m)).is_some_and(|m| m.object_type == bsk_proto::stat::SHARKLORD);
-                let (hp, max_hp) = (target.stat_int(STAT_HP).unwrap_or(0), target.stat_int(0).unwrap_or(0));
-                let dmg = if sharklord && dmg > 0 && bsk_proto::stat::bloodied(hp, max_hp) { dmg * (100 + bsk_proto::stat::BLOODIED_PERCENT) / 100 } else { dmg };
+                let (hp, max_hp) = (struck.stat_int(STAT_HP).unwrap_or(0), struck.stat_int(0).unwrap_or(0));
+                let dmg = if sharklord && (!soul || body.is_some()) && dmg > 0 && bsk_proto::stat::bloodied(hp, max_hp) { dmg * (100 + bsk_proto::stat::BLOODIED_PERCENT) / 100 } else { dmg };
                 let dmg = if dmg > 0 { dmg + tribute * bsk_proto::stat::TRIBUTE_DAMAGE } else { dmg };
-                let dead = target.stat_int(STAT_HP).is_some_and(|hp| hp <= dmg);
-                let pierced = desc.armor_piercing || armor_broken(target.conditions());
+                let spent = |o: &GameObj| o.stat_int(STAT_HP).is_some_and(|hp| hp <= dmg);
+                let dead = (!soul || body.is_some()) && spent(struck);
+                // wounded enough, a soul tears: nothing more strikes it
+                let torn = soul && dmg > 0 && spent(target);
+                let struck_id = struck.id;
+                let pierced = desc.armor_piercing || armor_broken(struck.conditions());
                 hits.push(Hit::Enemy { time, bullet_id: p.bullet_id, target_id, kill: dead, damage: dmg, pierced });
                 if let Some(i) = self.impacts.last_mut() {
                     i.kill = dead;
                 }
-                if dead {
-                    if let Some(t) = self.objects.get_mut(&target_id) {
+                for id in [dead.then_some(struck_id), (torn || (dead && soul)).then_some(target_id)].into_iter().flatten() {
+                    if let Some(t) = self.objects.get_mut(&id) {
                         t.dead = true;
                         t.dead_at = time;
                     }
@@ -696,11 +714,17 @@ impl World {
             }
         }
         if desc.multi_hit && !p.no_pierce {
-            p.hit.insert(target_id);
+            p.hit.insert(soul_of(&self.objects[&target_id]).unwrap_or(target_id));
             true
         } else {
             false
         }
+    }
+
+    /// The body an enemy's soul is out of, if we can see it (a Palemaster's hand; the server's
+    /// `PaleSoul.cs`).
+    pub fn soul_body(&self, o: &GameObj) -> Option<&GameObj> {
+        self.objects.get(&soul_of(o)?)
     }
 
     /// What shots can hit this frame, in the order of `objects`: scenery, and what nothing hits
@@ -713,11 +737,12 @@ impl World {
                 let gd = data.objects.get(&go.object_type)?;
                 // a monster's shot stops on a Mechanic's turret too: the server works out the hit
                 // (`TurretShots.cs`) and sends it as a Damage message
-                let target = Target { id: go.id, x: go.x, y: go.y, z: go.z, enemy: gd.enemy, ours: gd.player || gd.turret_head.is_some() };
+                let target = Target { id: go.id, flesh: soul_of(go).unwrap_or(go.id), x: go.x, y: go.y, z: go.z, enemy: gd.enemy, ours: gd.player || gd.turret_head.is_some() };
                 if !(target.enemy || target.ours) {
                     return None;
                 }
-                let c = go.conditions();
+                // a soul is out of reach while its body is
+                let c = self.soul_body(go).unwrap_or(go).conditions();
                 let untouched = has(c, condition::INVINCIBLE) || has(c, condition::PAUSED) || has(c, condition::STASIS);
                 // shots pass through ghosts, ours too
                 (!untouched && !go.is_ghost() && !(self.ghost && Some(go.id) == self.me)).then_some(target)
@@ -733,7 +758,7 @@ impl World {
             if dx > HIT_RADIUS || dy > HIT_RADIUS || !(if p.damages_players { t.ours } else { t.enemy }) {
                 continue;
             }
-            if desc.multi_hit && p.hit.contains(&t.id) {
+            if desc.multi_hit && p.hit.contains(&t.flesh) {
                 continue;
             }
             // on another floor

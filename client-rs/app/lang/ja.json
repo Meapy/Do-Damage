@@ -2399,5 +2399,17 @@
 "Your others earned it.": "ほかのキャラクターが達成しました。",
 "Your pet waits in your vault: type /vault.": "ペットは倉庫で待っています。/vault と入力しましょう。",
 "{n} more on this character and the items are its own. Click again to send them to your gift chest.": "このキャラクターであと{n}でアイテムはこのキャラクターのものになります。もう一度クリックするとギフトチェストに送ります。",
-"{n} more to earn it.": "あと{n}で達成です。"
+"{n} more to earn it.": "あと{n}で達成です。",
+"Graft": "死者の手",
+"Hand": "手",
+"{n} damage to an enemy up to {range} away": "{range}先までの敵1体に{n}ダメージ",
+"Its soul": "その魂",
+"dragged out {range} towards you for {time}": "あなたの方へ{range}引きずり出す（{time}）",
+"Anyone's shots at it hurt the body, against half its defense": "誰の弾でも魂に当たれば本体が傷つく（防御力は半分）",
+"Tears": "引き裂く",
+"after {k} damage: {n} within {range} of the body, ignoring defense": "{k}ダメージで裂け、本体から{range}以内に{n}ダメージ（防御力無視）",
+"Use it on them again to drag the soul to you and start its time over": "同じ敵にもう一度使うと、魂を手元へ引き寄せて時間をやり直す",
+"Moves on": "次へ移る",
+"when the body dies, to the nearest enemy's soul, up to {n} times": "本体が死ぬと最も近い敵の魂へ、最大{n}回",
+"{n} MP for each soul torn": "魂を引き裂くたびに{n} MP"
 }

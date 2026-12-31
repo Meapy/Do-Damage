@@ -283,6 +283,18 @@ namespace WorldServer.core.objects
             if (!take || !Deals)
                 return;
 
+            // a soul a Palemaster has out (PaleSoul.cs): the shot wounds its body, against half its
+            // defense; the Rust client works out the same, combat.rs
+            var soul = e as PaleSoul;
+            if (soul != null)
+            {
+                if (!soul.Holds || PaleSoul.Shut(soul.Body))
+                    return;
+                e = soul.Body;
+            }
+            if (e is Enemy && projectile.MultiHit && !projectile.Wounds(e.Id, soul != null))
+                return;
+
             if (e is Enemy)
             {
                 var entity = e as Enemy;
@@ -294,7 +306,7 @@ namespace WorldServer.core.objects
                     : projectile.Damage;
                 // (a Realmforged weapon's form may take its armour piercing away: Player.Realmforged.cs)
                 var pierces = projectile.FromWeapon ? RealmPierces(projectileDesc.ArmorPiercing) : projectileDesc.ArmorPiercing;
-                var dmg = StatsManager.DamageWithDefense(entity, damage, pierces, entity.Defense);
+                var dmg = StatsManager.DamageWithDefense(entity, damage, pierces, soul == null ? entity.Defense : PaleSoul.DefenseOf(entity.Defense));
                 // a Sharklord's Blood in the Water: more on a Bloodied enemy (Player.Maw.cs; the
                 // Rust client works out the same, combat.rs)
                 var bloodied = IsSharklord && Bloodied(entity.Health, entity.MaxHealth);
@@ -317,7 +329,8 @@ namespace WorldServer.core.objects
 
                 World.BroadcastIfVisibleExclude(new DamageMessage()
                 {
-                    TargetId = entity.Id,
+                    // shown on the soul it struck, but for the one that kills
+                    TargetId = soul == null || entity.Health <= 0 ? entity.Id : soul.Id,
                     Effects = 0,
                     DamageAmount = dmg,
                     Kill = entity.Health <= 0,
@@ -365,6 +378,9 @@ namespace WorldServer.core.objects
                             p.UpdateTiles();
                     }
                 }
+                // enough of them tear the soul
+                else if (soul != null && soul.Wound(dmg))
+                    soul.Owner.TearSoul(soul, ref tickTime);
             }
 
             // a Mechanic's turret is an ally: no player's shot hurts it

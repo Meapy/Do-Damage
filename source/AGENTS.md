@@ -182,9 +182,10 @@ What it does for players is in SETUP-LOCAL.md, "Updating the world server withou
 - **Classes:** Mechanic, Ascendant, Summoner, Druid, Sharklord, Blademaster, King, Palemaster, Father, Adept,
   Monk, Pirate, Snowman (ids "Pirate (Doomed)", "Snowman (Doomed)") and the Vaelith (`Players.xml`). Abilities
   are in `Player.UseItem.Doomed.cs`, but for `Player.Judgement.cs` (Vaelith), `Player.Glyph.cs` (Adept),
-  `Player.Ballad.cs` (Bard), `Player.Ward.cs` (Father), `Player.Flow.cs` (Monk), `Player.Turrets.cs` and
-  `Turret.cs` (Mechanic), `Forcefield.cs`. Summons are in `BehaviorDb.DoomedAllies.cs`, sprites in
-  `tools/draw_<class>.py`. Slot types 126 and 128 are 26 and 28 elsewhere (pet eggs and lutes here).
+  `Player.Ballad.cs` (Bard), `Player.Ward.cs` (Father), `Player.PaleHand.cs` (Palemaster),
+  `Player.Flow.cs` (Monk), `Player.Turrets.cs` and `Turret.cs` (Mechanic), `Forcefield.cs`. Summons are in
+  `BehaviorDb.DoomedAllies.cs`, sprites in `tools/draw_<class>.py`. Slot types 126 and 128 are 26 and 28
+  elsewhere (pet eggs and lutes here).
 - **Pets:** `BehaviorDb.DoomedPets.cs`. A pet's size sets its healing (`Player.PetPen.cs`) and its `<Size>`; the
   generator's `PermaPet` carries what the tooltip and the wiki show (`petSize`, `petDps`, `petHp`...): change
   them with its attacks.
