@@ -1604,6 +1604,7 @@
    </Object>
    <Object type="0xb160" id="LH Spawn Pillar">
       <Class>Character</Class>
+      <DisplayId>Marble Pillar</DisplayId>
       <Enemy/>
       <Size>140</Size>
       <ShadowSize>80</ShadowSize>

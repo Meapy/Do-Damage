@@ -1,11 +1,11 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using WorldServer.core.net.datas;
 using WorldServer.core.objects;
 using WorldServer.core.structures;
 using WorldServer.core.worlds;
+using WorldServer.core.worlds.impl;
 using WorldServer.logic.behaviors;
 using WorldServer.networking.packets.outgoing;
 using WorldServer.utils;
@@ -17,10 +17,10 @@ namespace WorldServer.core.resurrection
     /// hole open where it stands and drags the sea of Pure Evil back: the platform surfaces outwards
     /// ring by ring from its old rim (16 tiles) to 23, the evil, the deep and the depths rolling
     /// back before it, violet dust bursting along the front and streams of the void pouring out of
-    /// the Entity to it; lightning marks the four new spots its projections will hold, and a
-    /// shockwave rolls out to the new rim when it's done. The Entity's middle becomes the
-    /// platform's, so it goes back there for its splits, and its projections land on the new
-    /// landmarks, 25.5 tiles out (<see cref="ProjectionRange"/>). Tiles and the effects every client
+    /// the Entity to it; lightning marks where its copies will reach the new rim, and a
+    /// shockwave rolls out to the new rim when it's done. The Entity fights over the platform as it
+    /// then lies (VoidWorld.Begin): it and its copies circle further out, and the rivers it cuts
+    /// and the rings that go under are the wider one's. Tiles and the effects every client
     /// draws (the black hole is the Bow of the Event Horizon's look), so only the world server
     /// redeploys; the platform stays as wide for the rest of the visit.
     /// </summary>
@@ -40,22 +40,15 @@ namespace WorldServer.core.resurrection
         // the new rim and the bands beyond it, in tiles from the middle (the map is 65 across)
         public const double NewRim = 23.5;
         private static readonly double[] SeaEnds = { 26.5, 28.5, 30.5, 31.6 };
-        /// <summary>The projections' distance on the regular platform (BehaviorDb.Void.cs) and the widened one.</summary>
-        public const double RegularRange = 18.5, WidenedRange = 25.5;
+        /// <summary>How far out it and its copies circle then (VoidWorld.Orbit).</summary>
+        public const double WidenedRange = 24.5;
 
         // the show, in ms from the rising (Empowered.RiseMs is 2500)
         private const int MarkMs = 300, FrontFrom = 700, FrontMs = 2300, FinaleMs = 3300, Bucket = 80;
 
         private const uint VoidPurple = 0xFF6A2BD9, VoidDeep = 0xFF2A0B5E, VoidPale = 0xFFB98CFF, VoidBlack = 0xFF120626;
 
-        // the worlds whose platform has widened: their projections' range
-        private static readonly ConditionalWeakTable<World, object> Widened = new ConditionalWeakTable<World, object>();
-
         public static bool Grows(BossInfo info) => info?.Boss == Boss;
-
-        /// <summary>How far out the Void Entity throws its projections in its world.</summary>
-        public static double ProjectionRange(Entity host) =>
-            host?.World != null && Widened.TryGetValue(host.World, out _) ? WidenedRange : RegularRange;
 
         /// <summary>The platform widens round the Entity rising on it.</summary>
         public static void Grow(Enemy boss)
@@ -63,6 +56,8 @@ namespace WorldServer.core.resurrection
             var world = boss.World;
             if (world == null)
                 return;
+            // (its floors, rivers and drowned rings from the last fight go first)
+            (world as VoidWorld)?.Restore();
             var data = world.GameServer.Resources.GameData;
             if (!data.IdToTileType.TryGetValue(Platform, out var platform))
                 return;
@@ -138,8 +133,7 @@ namespace WorldServer.core.resurrection
             if (changes.Count == 0)
                 return;
 
-            Widened.AddOrUpdate(world, new object());
-            // its splits and projections are thrown from the platform's middle
+            // its middle is the platform's
             boss.SetSpawnPoint(new Position(cx, cy));
 
             StaticLogger.Instance.Info($"The Empowered Void Entity's platform widens in {world.IdName}: {changes.Count(c => c.Ground == platform)} " +

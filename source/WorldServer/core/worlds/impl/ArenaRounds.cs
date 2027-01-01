@@ -349,18 +349,10 @@ namespace WorldServer.core.worlds.impl
 
         private static IEnumerable<ArenaEncounter> Everything => Encounters.Concat(Showdowns).Append(CrownShowdown);
 
-        // Monsters that wait in their dungeon until another orders them awake (Malus's
-        // lieutenants): the Arena wakes them into this state as they spawn.
+        // Monsters that wait in their dungeon until something there wakes them: the Arena
+        // wakes them into this state as they spawn.
         public static readonly Dictionary<string, string> Wakes = new Dictionary<string, string>
         {
-            ["LH Argus"] = "Awake",
-            ["LH Gaius"] = "Awake",
-            ["LH Basaran"] = "Awake",
-            ["LH Dirge"] = "Awake",
-            ["Elder LH Argus"] = "Awake",
-            ["Elder LH Gaius"] = "Awake",
-            ["Elder LH Basaran"] = "Awake",
-            ["Elder LH Dirge"] = "Awake",
             // (Tezcacoatl waits ten seconds in his clearing before he stirs)
             ["Tezcacoatl the Great Basilisk"] = "wake",
         };

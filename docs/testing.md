@@ -41,6 +41,7 @@ Lil' Oryx.
   connection. Take the next slot.
 - **"The connection dropped" again and again,** with `!AcquireLock(acc)` in `ws.out`: two clients are signed
   in to one account. Run them one after another, or move to a slot far from the low ones.
+- **Start stacks one at a time** when they build: two builds at once fail over the same files in `obj`.
 - **Logs:** `build/iso<N>/ws/ws.out` and `build/iso<N>/ws/logs/`.
 - **Git Bash:** `MSYS_NO_PATHCONV=1` before any slash command, and `C:/Users/...` paths for
   `--credentials` and `--shot`: a `/c/Users/...` one stays on the sign-in screen or saves nothing.
@@ -235,6 +236,9 @@ one, of another class. Septavius comes in invulnerable, so try what needs a hit 
 | Ice Tomb | In the tomb, `/spawn` the (Elder) Court Heart, which turns the floor, and any of the three. The real way in: `/tq` each seal, `/smite 40 300000` twice 6 s apart, then `/tq Court Gate`; the hall rises only with somebody at the Sealed Door, and `/tq Court Heart` works some 15 s later |
 | Tomb | `/tq Inactive Sarcophagus`, `/smite 15 99999` (its priests), `/smite 6 99999` once it opens, three times. Logs `[Tomb <id>]` |
 | Elder Tomb | `/killall Elder` kills all three gods and their sarcophagi; the anchor goes with them (`/tq Elder Tomb Boss Anchor` finds none). Then `/empower Elder Tomb Attacker`: the hall is up in 8 s, the god there in about 20 |
+| Lost Halls | `/killall LH Pot 3` (and 4, 5) breaks flame pots; `/tq LH Agonized Titan`, who fights 50 s after the third. `/tq LH Marble Defender`, and only once he is dead `/tq LH Marble Colossus`. Logs `[Halls <id>]`, each phase named |
+| Cultist Hideout | `/tq LH Malus` starts it (in the Elder one each id starts with `Elder `, or nothing happens); each smite stops at the round's mark. Logs `[Hideout <id>]` |
+| The Void | `/dungeon The Void`: the Entity rises 33 s in. `/smite 40 30000` every 3 s takes it to its death in about 5 minutes. Logs `[Void <id>]` |
 | The Nest | `/nest` gives its spots, `/nest lab` opens the laboratory, `/nest seals` breaks the seals. Logs `[Nest <id>]` |
 | Candyland | `/killall Unicorn` and the other kin call bosses quickly. Logs `[Candyland <id>]` |
 | Cursed Library | `/tq Library Corruption Trigger` again and again presses every switch in turn; `/tq Library Avalon the Archivist`. Logs `[Cursed Library <id>]` |

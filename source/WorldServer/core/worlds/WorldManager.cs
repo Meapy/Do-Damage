@@ -293,6 +293,15 @@ namespace WorldServer.core.worlds
                 case WorldResourceInstanceType.Dungeon when worldResource.IdName is BeachzoneWorld.Name or BeachzoneWorld.ElderName:
                     world = new BeachzoneWorld(GameServer, nextId, worldResource, parent);
                     break;
+                case WorldResourceInstanceType.Dungeon when worldResource.IdName is LostHallsWorld.Name or LostHallsWorld.ElderName:
+                    world = new LostHallsWorld(GameServer, nextId, worldResource, parent);
+                    break;
+                case WorldResourceInstanceType.Dungeon when worldResource.IdName is CultistHideoutWorld.Name or CultistHideoutWorld.ElderName:
+                    world = new CultistHideoutWorld(GameServer, nextId, worldResource, parent);
+                    break;
+                case WorldResourceInstanceType.Dungeon when worldResource.IdName is VoidWorld.Name or VoidWorld.ElderName:
+                    world = new VoidWorld(GameServer, nextId, worldResource, parent);
+                    break;
                 case WorldResourceInstanceType.Dungeon when worldResource.IdName == CursedLibraryWorld.Name:
                     world = new CursedLibraryWorld(GameServer, nextId, worldResource, parent);
                     break;

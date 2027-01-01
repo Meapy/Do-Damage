@@ -131,7 +131,7 @@ namespace Shared.terrain
 
         // ---- the Elder versions -----------------------------------------------------------------
 
-        private const string Brazier = "Elder Brazier";
+        public const string Brazier = "Elder Brazier";
         private const int BrazierSpacing = 9;
         private static readonly double[] LightReach = { 10, 8.5, 7, 5.5, 4, 2.5 };
 

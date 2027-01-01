@@ -559,6 +559,62 @@
 	<Ground type="0xEB1D" id="Elder Cracked Purple Stone Lit 6">
 		<Texture><File>elderTiles16x16</File><Index>1296</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.450,1.305,1.000</Light><Color>0x3B3246</Color>
 	</Ground>
+	<Ground type="0xEB9F" id="Elder Grey Dirt">
+		<Texture>
+			<File>elderAssets8x8</File>
+			<Index>0x92</Index>
+		</Texture>
+		<BlendPriority>1</BlendPriority>
+		<RandomOffset />
+	</Ground>
+	<Ground type="0xEBA0" id="Elder Grey Dirt Lit 1">
+		<Texture>
+			<File>elderAssets8x8</File>
+			<Index>0x93</Index>
+		</Texture>
+		<BlendPriority>1</BlendPriority>
+		<RandomOffset />
+	</Ground>
+	<Ground type="0xEBA1" id="Elder Grey Dirt Lit 2">
+		<Texture>
+			<File>elderAssets8x8</File>
+			<Index>0x94</Index>
+		</Texture>
+		<BlendPriority>1</BlendPriority>
+		<RandomOffset />
+	</Ground>
+	<Ground type="0xEBA2" id="Elder Grey Dirt Lit 3">
+		<Texture>
+			<File>elderAssets8x8</File>
+			<Index>0x95</Index>
+		</Texture>
+		<BlendPriority>1</BlendPriority>
+		<RandomOffset />
+	</Ground>
+	<Ground type="0xEBA3" id="Elder Grey Dirt Lit 4">
+		<Texture>
+			<File>elderAssets8x8</File>
+			<Index>0x96</Index>
+		</Texture>
+		<BlendPriority>1</BlendPriority>
+		<RandomOffset />
+	</Ground>
+	<Ground type="0xEBA4" id="Elder Grey Dirt Lit 5">
+		<Texture>
+			<File>elderAssets8x8</File>
+			<Index>0x97</Index>
+		</Texture>
+		<BlendPriority>1</BlendPriority>
+		<RandomOffset />
+	</Ground>
+	<Ground type="0xEBA5" id="Elder Grey Dirt Lit 6">
+		<Texture>
+			<File>elderAssets8x8</File>
+			<Index>0x98</Index>
+		</Texture>
+		<BlendPriority>1</BlendPriority>
+		<RandomOffset />
+	</Ground>
 	<Ground type="0xEA33" id="Elder LH Cult Bloody Tile">
 		<Texture><File>elderTiles16x16</File><Index>1360</Index></Texture><Mosaic w="8" h="8" run="true"/><Color>0x471823</Color>
 	</Ground>
@@ -800,7 +856,7 @@
 	<Ground type="0xE943" id="Elder Space">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0xf6</Index>
+			<Index>0xfe</Index>
 		</Texture>
 		<NoWalk />
 		<CompositePriority>-1</CompositePriority>
@@ -994,49 +1050,49 @@
 	<Ground type="0xE82A" id="Elder Composite">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0xf6</Index>
+			<Index>0xfe</Index>
 		</Texture>
 		<CompositePriority>-1</CompositePriority>
 	</Ground>
 	<Ground type="0xE82B" id="Elder Composite Lit 1">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x1a0</Index>
+			<Index>0x1a8</Index>
 		</Texture>
 		<CompositePriority>-1</CompositePriority>
 	</Ground>
 	<Ground type="0xE82C" id="Elder Composite Lit 2">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x1a1</Index>
+			<Index>0x1a9</Index>
 		</Texture>
 		<CompositePriority>-1</CompositePriority>
 	</Ground>
 	<Ground type="0xE82D" id="Elder Composite Lit 3">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x1a2</Index>
+			<Index>0x1aa</Index>
 		</Texture>
 		<CompositePriority>-1</CompositePriority>
 	</Ground>
 	<Ground type="0xE82E" id="Elder Composite Lit 4">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x1a3</Index>
+			<Index>0x1ab</Index>
 		</Texture>
 		<CompositePriority>-1</CompositePriority>
 	</Ground>
 	<Ground type="0xE82F" id="Elder Composite Lit 5">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x1a4</Index>
+			<Index>0x1ac</Index>
 		</Texture>
 		<CompositePriority>-1</CompositePriority>
 	</Ground>
 	<Ground type="0xE830" id="Elder Composite Lit 6">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x1a5</Index>
+			<Index>0x1ad</Index>
 		</Texture>
 		<CompositePriority>-1</CompositePriority>
 	</Ground>
@@ -1474,12 +1530,215 @@
 	<Ground type="0xEA5C" id="Elder LH Hall Tile Lit 6">
 		<Texture><File>elderTiles16x16</File><Index>2806</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.450,1.305,1.000</Light><Color>0x3D3C46</Color>
 	</Ground>
+	<Ground type="0xEB81" id="Elder LH Hall Tile Bloody">
+		<RandomTexture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x2b6</Index>
+			</Texture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x2b7</Index>
+			</Texture>
+		</RandomTexture>
+	</Ground>
+	<Ground type="0xEB82" id="Elder LH Hall Tile Bloody Lit 1">
+		<RandomTexture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x2b8</Index>
+			</Texture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x2b9</Index>
+			</Texture>
+		</RandomTexture>
+	</Ground>
+	<Ground type="0xEB83" id="Elder LH Hall Tile Bloody Lit 2">
+		<RandomTexture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x2ba</Index>
+			</Texture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x2bb</Index>
+			</Texture>
+		</RandomTexture>
+	</Ground>
+	<Ground type="0xEB84" id="Elder LH Hall Tile Bloody Lit 3">
+		<RandomTexture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x2bc</Index>
+			</Texture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x2bd</Index>
+			</Texture>
+		</RandomTexture>
+	</Ground>
+	<Ground type="0xEB85" id="Elder LH Hall Tile Bloody Lit 4">
+		<RandomTexture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x2be</Index>
+			</Texture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x2bf</Index>
+			</Texture>
+		</RandomTexture>
+	</Ground>
+	<Ground type="0xEB86" id="Elder LH Hall Tile Bloody Lit 5">
+		<RandomTexture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x2c0</Index>
+			</Texture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x2c1</Index>
+			</Texture>
+		</RandomTexture>
+	</Ground>
+	<Ground type="0xEB87" id="Elder LH Hall Tile Bloody Lit 6">
+		<RandomTexture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x2c2</Index>
+			</Texture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x2c3</Index>
+			</Texture>
+		</RandomTexture>
+	</Ground>
 	<Ground type="0xEA5D" id="Elder LH Hole Tile">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x2ae</Index>
+			<Index>0x2c4</Index>
 		</Texture>
 		<NoWalk />
+	</Ground>
+	<Ground type="0xEB88" id="Elder LH Hole Tile B">
+		<Texture>
+			<File>elderAssets8x8</File>
+			<Index>0x2c5</Index>
+		</Texture>
+		<NoWalk />
+	</Ground>
+	<Ground type="0xEB89" id="Elder LH Hole Tile BL">
+		<Texture>
+			<File>elderAssets8x8</File>
+			<Index>0x2c6</Index>
+		</Texture>
+		<NoWalk />
+	</Ground>
+	<Ground type="0xEB8A" id="Elder LH Hole Tile BR">
+		<Texture>
+			<File>elderAssets8x8</File>
+			<Index>0x2c7</Index>
+		</Texture>
+		<NoWalk />
+	</Ground>
+	<Ground type="0xEB8B" id="Elder LH Hole Tile C">
+		<Texture>
+			<File>elderAssets8x8</File>
+			<Index>0x2c8</Index>
+		</Texture>
+		<NoWalk />
+	</Ground>
+	<Ground type="0xEB8C" id="Elder LH Hole Tile L">
+		<Texture>
+			<File>elderAssets8x8</File>
+			<Index>0x2c9</Index>
+		</Texture>
+		<NoWalk />
+	</Ground>
+	<Ground type="0xEB8D" id="Elder LH Hole Tile R">
+		<Texture>
+			<File>elderAssets8x8</File>
+			<Index>0x2ca</Index>
+		</Texture>
+		<NoWalk />
+	</Ground>
+	<Ground type="0xEB8E" id="Elder LH Hole Tile U">
+		<Texture>
+			<File>elderAssets8x8</File>
+			<Index>0x2cb</Index>
+		</Texture>
+		<NoWalk />
+	</Ground>
+	<Ground type="0xEB8F" id="Elder LH Hole Tile UL">
+		<Texture>
+			<File>elderAssets8x8</File>
+			<Index>0x2cc</Index>
+		</Texture>
+		<NoWalk />
+	</Ground>
+	<Ground type="0xEB90" id="Elder LH Hole Tile UR">
+		<Texture>
+			<File>elderAssets8x8</File>
+			<Index>0x2cd</Index>
+		</Texture>
+		<NoWalk />
+	</Ground>
+	<Ground type="0xEB91" id="Elder LH Ice Tile">
+		<Texture>
+			<File>elderAssets8x8</File>
+			<Index>0x2ce</Index>
+		</Texture>
+		<Speed>1</Speed>
+		<SlideAmount>0.95</SlideAmount>
+	</Ground>
+	<Ground type="0xEB92" id="Elder LH Ice Tile Lit 1">
+		<Texture>
+			<File>elderAssets8x8</File>
+			<Index>0x2cf</Index>
+		</Texture>
+		<Speed>1</Speed>
+		<SlideAmount>0.95</SlideAmount>
+	</Ground>
+	<Ground type="0xEB93" id="Elder LH Ice Tile Lit 2">
+		<Texture>
+			<File>elderAssets8x8</File>
+			<Index>0x2d0</Index>
+		</Texture>
+		<Speed>1</Speed>
+		<SlideAmount>0.95</SlideAmount>
+	</Ground>
+	<Ground type="0xEB94" id="Elder LH Ice Tile Lit 3">
+		<Texture>
+			<File>elderAssets8x8</File>
+			<Index>0x2d1</Index>
+		</Texture>
+		<Speed>1</Speed>
+		<SlideAmount>0.95</SlideAmount>
+	</Ground>
+	<Ground type="0xEB95" id="Elder LH Ice Tile Lit 4">
+		<Texture>
+			<File>elderAssets8x8</File>
+			<Index>0x2d2</Index>
+		</Texture>
+		<Speed>1</Speed>
+		<SlideAmount>0.95</SlideAmount>
+	</Ground>
+	<Ground type="0xEB96" id="Elder LH Ice Tile Lit 5">
+		<Texture>
+			<File>elderAssets8x8</File>
+			<Index>0x2d3</Index>
+		</Texture>
+		<Speed>1</Speed>
+		<SlideAmount>0.95</SlideAmount>
+	</Ground>
+	<Ground type="0xEB97" id="Elder LH Ice Tile Lit 6">
+		<Texture>
+			<File>elderAssets8x8</File>
+			<Index>0x2d4</Index>
+		</Texture>
+		<Speed>1</Speed>
+		<SlideAmount>0.95</SlideAmount>
 	</Ground>
 	<Ground type="0xEA5E" id="Elder LH Main Tile">
 		<Texture><File>elderTiles16x16</File><Index>2870</Index></Texture><Mosaic w="8" h="8" run="true"/><Color>0x5A5862</Color>
@@ -1564,6 +1823,90 @@
 	</Ground>
 	<Ground type="0xEA79" id="Elder LH Main Tile BR Lit 6">
 		<Texture><File>elderTiles16x16</File><Index>3062</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.450,1.305,1.000</Light><Color>0x685D51</Color>
+	</Ground>
+	<Ground type="0xEB98" id="Elder LH Main Tile Bloody">
+		<RandomTexture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x330</Index>
+			</Texture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x331</Index>
+			</Texture>
+		</RandomTexture>
+	</Ground>
+	<Ground type="0xEB99" id="Elder LH Main Tile Bloody Lit 1">
+		<RandomTexture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x332</Index>
+			</Texture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x333</Index>
+			</Texture>
+		</RandomTexture>
+	</Ground>
+	<Ground type="0xEB9A" id="Elder LH Main Tile Bloody Lit 2">
+		<RandomTexture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x334</Index>
+			</Texture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x335</Index>
+			</Texture>
+		</RandomTexture>
+	</Ground>
+	<Ground type="0xEB9B" id="Elder LH Main Tile Bloody Lit 3">
+		<RandomTexture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x336</Index>
+			</Texture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x337</Index>
+			</Texture>
+		</RandomTexture>
+	</Ground>
+	<Ground type="0xEB9C" id="Elder LH Main Tile Bloody Lit 4">
+		<RandomTexture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x338</Index>
+			</Texture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x339</Index>
+			</Texture>
+		</RandomTexture>
+	</Ground>
+	<Ground type="0xEB9D" id="Elder LH Main Tile Bloody Lit 5">
+		<RandomTexture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x33a</Index>
+			</Texture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x33b</Index>
+			</Texture>
+		</RandomTexture>
+	</Ground>
+	<Ground type="0xEB9E" id="Elder LH Main Tile Bloody Lit 6">
+		<RandomTexture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x33c</Index>
+			</Texture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x33d</Index>
+			</Texture>
+		</RandomTexture>
 	</Ground>
 	<Ground type="0xEA7A" id="Elder LH Main Tile L">
 		<Texture><File>elderTiles16x16</File><Index>3126</Index></Texture><Mosaic w="8" h="8" run="true"/><Color>0x625A56</Color>
@@ -1691,54 +2034,75 @@
 	<Ground type="0xEAA3" id="Elder LH Titan Tile Lit 6">
 		<Texture><File>elderTiles16x16</File><Index>3446</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.450,1.305,1.000</Light><Color>0x755C49</Color>
 	</Ground>
-	<Ground type="0xEAA4" id="Elder LH Water Tile">
-		<Texture><File>elderTiles16x16</File><Index>3510</Index></Texture><Mosaic w="8" h="8" run="true"/><Top><Texture><File>elderTiles16x16</File><Index>3574</Index></Texture><Mosaic w="8" h="8" run="true"/></Top><TopOnGround/><TopAnimate dx="-0.14" dy="0.182">Wave</TopAnimate><Color>0x3C5479</Color>
-		<Animate dx=".5" dy=".5">Flow</Animate>
-		<BlendPriority>1</BlendPriority>
+	<Ground type="0xEAE3" id="Elder Pure Evil">
+		<Texture><File>elderTiles16x16</File><Index>3510</Index></Texture><Mosaic w="8" h="8" run="true"/><Top><Texture><File>elderTiles16x16</File><Index>3574</Index></Texture><Mosaic w="8" h="8" run="true"/></Top><TopOnGround/><TopAnimate dx="-0.112" dy="0.07">Flow</TopAnimate><Color>0x230E4A</Color>
+		<MinDamage>75</MinDamage>
+		<MaxDamage>75</MaxDamage>
+		<Animate dx=".35">Flow</Animate>
 		<Sink />
-		<Speed>.5</Speed>
+		<RandomOffset />
+		<Speed>.333</Speed>
+		<BlendPriority>1</BlendPriority>
 	</Ground>
-	<Ground type="0xEAA5" id="Elder LH Water Tile Lit 1">
-		<Texture><File>elderTiles16x16</File><Index>3510</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.075,1.057,1.019</Light><Top><Texture><File>elderTiles16x16</File><Index>3574</Index></Texture><Mosaic w="8" h="8" run="true"/></Top><TopOnGround/><TopAnimate dx="-0.14" dy="0.182">Wave</TopAnimate><Color>0x3C5479</Color>
-		<Animate dx=".5" dy=".5">Flow</Animate>
-		<BlendPriority>1</BlendPriority>
+	<Ground type="0xEAE4" id="Elder Pure Evil Lit 1">
+		<Texture><File>elderTiles16x16</File><Index>3510</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.075,1.057,1.019</Light><Top><Texture><File>elderTiles16x16</File><Index>3574</Index></Texture><Mosaic w="8" h="8" run="true"/></Top><TopOnGround/><TopAnimate dx="-0.112" dy="0.07">Flow</TopAnimate><Color>0x230E4A</Color>
+		<MinDamage>75</MinDamage>
+		<MaxDamage>75</MaxDamage>
+		<Animate dx=".35">Flow</Animate>
 		<Sink />
-		<Speed>.5</Speed>
+		<RandomOffset />
+		<Speed>.333</Speed>
+		<BlendPriority>1</BlendPriority>
 	</Ground>
-	<Ground type="0xEAA6" id="Elder LH Water Tile Lit 2">
-		<Texture><File>elderTiles16x16</File><Index>3510</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.150,1.112,1.031</Light><Top><Texture><File>elderTiles16x16</File><Index>3574</Index></Texture><Mosaic w="8" h="8" run="true"/></Top><TopOnGround/><TopAnimate dx="-0.14" dy="0.182">Wave</TopAnimate><Color>0x3C5479</Color>
-		<Animate dx=".5" dy=".5">Flow</Animate>
-		<BlendPriority>1</BlendPriority>
+	<Ground type="0xEAE5" id="Elder Pure Evil Lit 2">
+		<Texture><File>elderTiles16x16</File><Index>3510</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.150,1.112,1.031</Light><Top><Texture><File>elderTiles16x16</File><Index>3574</Index></Texture><Mosaic w="8" h="8" run="true"/></Top><TopOnGround/><TopAnimate dx="-0.112" dy="0.07">Flow</TopAnimate><Color>0x230E4A</Color>
+		<MinDamage>75</MinDamage>
+		<MaxDamage>75</MaxDamage>
+		<Animate dx=".35">Flow</Animate>
 		<Sink />
-		<Speed>.5</Speed>
+		<RandomOffset />
+		<Speed>.333</Speed>
+		<BlendPriority>1</BlendPriority>
 	</Ground>
-	<Ground type="0xEAA7" id="Elder LH Water Tile Lit 3">
-		<Texture><File>elderTiles16x16</File><Index>3510</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.225,1.164,1.035</Light><Top><Texture><File>elderTiles16x16</File><Index>3574</Index></Texture><Mosaic w="8" h="8" run="true"/></Top><TopOnGround/><TopAnimate dx="-0.14" dy="0.182">Wave</TopAnimate><Color>0x3C5479</Color>
-		<Animate dx=".5" dy=".5">Flow</Animate>
-		<BlendPriority>1</BlendPriority>
+	<Ground type="0xEAE6" id="Elder Pure Evil Lit 3">
+		<Texture><File>elderTiles16x16</File><Index>3510</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.225,1.164,1.035</Light><Top><Texture><File>elderTiles16x16</File><Index>3574</Index></Texture><Mosaic w="8" h="8" run="true"/></Top><TopOnGround/><TopAnimate dx="-0.112" dy="0.07">Flow</TopAnimate><Color>0x230E4A</Color>
+		<MinDamage>75</MinDamage>
+		<MaxDamage>75</MaxDamage>
+		<Animate dx=".35">Flow</Animate>
 		<Sink />
-		<Speed>.5</Speed>
+		<RandomOffset />
+		<Speed>.333</Speed>
+		<BlendPriority>1</BlendPriority>
 	</Ground>
-	<Ground type="0xEAA8" id="Elder LH Water Tile Lit 4">
-		<Texture><File>elderTiles16x16</File><Index>3510</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.300,1.213,1.031</Light><Top><Texture><File>elderTiles16x16</File><Index>3574</Index></Texture><Mosaic w="8" h="8" run="true"/></Top><TopOnGround/><TopAnimate dx="-0.14" dy="0.182">Wave</TopAnimate><Color>0x3C5479</Color>
-		<Animate dx=".5" dy=".5">Flow</Animate>
-		<BlendPriority>1</BlendPriority>
+	<Ground type="0xEAE7" id="Elder Pure Evil Lit 4">
+		<Texture><File>elderTiles16x16</File><Index>3510</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.300,1.213,1.031</Light><Top><Texture><File>elderTiles16x16</File><Index>3574</Index></Texture><Mosaic w="8" h="8" run="true"/></Top><TopOnGround/><TopAnimate dx="-0.112" dy="0.07">Flow</TopAnimate><Color>0x230E4A</Color>
+		<MinDamage>75</MinDamage>
+		<MaxDamage>75</MaxDamage>
+		<Animate dx=".35">Flow</Animate>
 		<Sink />
-		<Speed>.5</Speed>
+		<RandomOffset />
+		<Speed>.333</Speed>
+		<BlendPriority>1</BlendPriority>
 	</Ground>
-	<Ground type="0xEAA9" id="Elder LH Water Tile Lit 5">
-		<Texture><File>elderTiles16x16</File><Index>3510</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.375,1.260,1.019</Light><Top><Texture><File>elderTiles16x16</File><Index>3574</Index></Texture><Mosaic w="8" h="8" run="true"/></Top><TopOnGround/><TopAnimate dx="-0.14" dy="0.182">Wave</TopAnimate><Color>0x3C5479</Color>
-		<Animate dx=".5" dy=".5">Flow</Animate>
-		<BlendPriority>1</BlendPriority>
+	<Ground type="0xEAE8" id="Elder Pure Evil Lit 5">
+		<Texture><File>elderTiles16x16</File><Index>3510</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.375,1.260,1.019</Light><Top><Texture><File>elderTiles16x16</File><Index>3574</Index></Texture><Mosaic w="8" h="8" run="true"/></Top><TopOnGround/><TopAnimate dx="-0.112" dy="0.07">Flow</TopAnimate><Color>0x230E4A</Color>
+		<MinDamage>75</MinDamage>
+		<MaxDamage>75</MaxDamage>
+		<Animate dx=".35">Flow</Animate>
 		<Sink />
-		<Speed>.5</Speed>
+		<RandomOffset />
+		<Speed>.333</Speed>
+		<BlendPriority>1</BlendPriority>
 	</Ground>
-	<Ground type="0xEAAA" id="Elder LH Water Tile Lit 6">
-		<Texture><File>elderTiles16x16</File><Index>3510</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.450,1.305,1.000</Light><Top><Texture><File>elderTiles16x16</File><Index>3574</Index></Texture><Mosaic w="8" h="8" run="true"/></Top><TopOnGround/><TopAnimate dx="-0.14" dy="0.182">Wave</TopAnimate><Color>0x3C5479</Color>
-		<Animate dx=".5" dy=".5">Flow</Animate>
-		<BlendPriority>1</BlendPriority>
+	<Ground type="0xEAE9" id="Elder Pure Evil Lit 6">
+		<Texture><File>elderTiles16x16</File><Index>3510</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.450,1.305,1.000</Light><Top><Texture><File>elderTiles16x16</File><Index>3574</Index></Texture><Mosaic w="8" h="8" run="true"/></Top><TopOnGround/><TopAnimate dx="-0.112" dy="0.07">Flow</TopAnimate><Color>0x230E4A</Color>
+		<MinDamage>75</MinDamage>
+		<MaxDamage>75</MaxDamage>
+		<Animate dx=".35">Flow</Animate>
 		<Sink />
-		<Speed>.5</Speed>
+		<RandomOffset />
+		<Speed>.333</Speed>
+		<BlendPriority>1</BlendPriority>
 	</Ground>
 	<Ground type="0xEB60" id="Elder Lab Bad Vat No Slow">
 		<Texture><File>elderTiles16x16</File><Index>3638</Index></Texture><Mosaic w="8" h="8" run="true"/><Top><Texture><File>elderTiles16x16</File><Index>3702</Index></Texture><Mosaic w="8" h="8" run="true"/></Top><TopOnGround/><TopAnimate dx="-0.14" dy="0.182">Wave</TopAnimate><Color>0x277D20</Color>
@@ -2545,357 +2909,357 @@
 		<BlendPriority>1</BlendPriority>
 	</Ground>
 	<Ground type="0xE9EC" id="Elder shtrs Pure Evil">
-		<Texture><File>elderTiles16x16</File><Index>5354</Index></Texture><Mosaic w="8" h="8" run="true"/><Top><Texture><File>elderTiles16x16</File><Index>5418</Index></Texture><Mosaic w="8" h="8" run="true"/></Top><TopOnGround/><TopAnimate dx="-0.112" dy="0.07">Flow</TopAnimate><Color>0x230E4A</Color>
+		<Texture><File>elderTiles16x16</File><Index>3510</Index></Texture><Mosaic w="8" h="8" run="true"/><Top><Texture><File>elderTiles16x16</File><Index>3574</Index></Texture><Mosaic w="8" h="8" run="true"/></Top><TopOnGround/><TopAnimate dx="-0.112" dy="0.07">Flow</TopAnimate><Color>0x230E4A</Color>
 		<Animate dx=".35">Flow</Animate>
 		<RandomOffset />
 		<NoWalk />
 		<BlendPriority>1</BlendPriority>
 	</Ground>
 	<Ground type="0xE9ED" id="Elder shtrs Shattered Floor">
-		<Texture><File>elderTiles16x16</File><Index>5482</Index></Texture><Mosaic w="8" h="8" run="true"/><Color>0x333441</Color>
+		<Texture><File>elderTiles16x16</File><Index>5354</Index></Texture><Mosaic w="8" h="8" run="true"/><Color>0x333441</Color>
 		<BlendPriority>1</BlendPriority>
 	</Ground>
 	<Ground type="0xE9EE" id="Elder shtrs Shattered Floor Lit 1">
-		<Texture><File>elderTiles16x16</File><Index>5482</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.075,1.057,1.019</Light><Color>0x333441</Color>
+		<Texture><File>elderTiles16x16</File><Index>5354</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.075,1.057,1.019</Light><Color>0x333441</Color>
 		<BlendPriority>1</BlendPriority>
 	</Ground>
 	<Ground type="0xE9EF" id="Elder shtrs Shattered Floor Lit 2">
-		<Texture><File>elderTiles16x16</File><Index>5482</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.150,1.112,1.031</Light><Color>0x333441</Color>
+		<Texture><File>elderTiles16x16</File><Index>5354</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.150,1.112,1.031</Light><Color>0x333441</Color>
 		<BlendPriority>1</BlendPriority>
 	</Ground>
 	<Ground type="0xE9F0" id="Elder shtrs Shattered Floor Lit 3">
-		<Texture><File>elderTiles16x16</File><Index>5482</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.225,1.164,1.035</Light><Color>0x333441</Color>
+		<Texture><File>elderTiles16x16</File><Index>5354</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.225,1.164,1.035</Light><Color>0x333441</Color>
 		<BlendPriority>1</BlendPriority>
 	</Ground>
 	<Ground type="0xE9F1" id="Elder shtrs Shattered Floor Lit 4">
-		<Texture><File>elderTiles16x16</File><Index>5482</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.300,1.213,1.031</Light><Color>0x333441</Color>
+		<Texture><File>elderTiles16x16</File><Index>5354</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.300,1.213,1.031</Light><Color>0x333441</Color>
 		<BlendPriority>1</BlendPriority>
 	</Ground>
 	<Ground type="0xE9F2" id="Elder shtrs Shattered Floor Lit 5">
-		<Texture><File>elderTiles16x16</File><Index>5482</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.375,1.260,1.019</Light><Color>0x333441</Color>
+		<Texture><File>elderTiles16x16</File><Index>5354</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.375,1.260,1.019</Light><Color>0x333441</Color>
 		<BlendPriority>1</BlendPriority>
 	</Ground>
 	<Ground type="0xE9F3" id="Elder shtrs Shattered Floor Lit 6">
-		<Texture><File>elderTiles16x16</File><Index>5482</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.450,1.305,1.000</Light><Color>0x333441</Color>
+		<Texture><File>elderTiles16x16</File><Index>5354</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.450,1.305,1.000</Light><Color>0x333441</Color>
 		<BlendPriority>1</BlendPriority>
 	</Ground>
 	<Ground type="0xE9F4" id="Elder shtrs broken stair 1">
-		<Texture><File>elderTiles16x16</File><Index>5546</Index></Texture><Color>0x40232D</Color>
+		<Texture><File>elderTiles16x16</File><Index>5418</Index></Texture><Color>0x40232D</Color>
 	</Ground>
 	<Ground type="0xE9F5" id="Elder shtrs broken stair 1 Lit 1">
-		<Texture><File>elderTiles16x16</File><Index>5546</Index></Texture><Light>1.075,1.057,1.019</Light><Color>0x40232D</Color>
+		<Texture><File>elderTiles16x16</File><Index>5418</Index></Texture><Light>1.075,1.057,1.019</Light><Color>0x40232D</Color>
 	</Ground>
 	<Ground type="0xE9F6" id="Elder shtrs broken stair 1 Lit 2">
-		<Texture><File>elderTiles16x16</File><Index>5546</Index></Texture><Light>1.150,1.112,1.031</Light><Color>0x40232D</Color>
+		<Texture><File>elderTiles16x16</File><Index>5418</Index></Texture><Light>1.150,1.112,1.031</Light><Color>0x40232D</Color>
 	</Ground>
 	<Ground type="0xE9F7" id="Elder shtrs broken stair 1 Lit 3">
-		<Texture><File>elderTiles16x16</File><Index>5546</Index></Texture><Light>1.225,1.164,1.035</Light><Color>0x40232D</Color>
+		<Texture><File>elderTiles16x16</File><Index>5418</Index></Texture><Light>1.225,1.164,1.035</Light><Color>0x40232D</Color>
 	</Ground>
 	<Ground type="0xE9F8" id="Elder shtrs broken stair 1 Lit 4">
-		<Texture><File>elderTiles16x16</File><Index>5546</Index></Texture><Light>1.300,1.213,1.031</Light><Color>0x40232D</Color>
+		<Texture><File>elderTiles16x16</File><Index>5418</Index></Texture><Light>1.300,1.213,1.031</Light><Color>0x40232D</Color>
 	</Ground>
 	<Ground type="0xE9F9" id="Elder shtrs broken stair 1 Lit 5">
-		<Texture><File>elderTiles16x16</File><Index>5546</Index></Texture><Light>1.375,1.260,1.019</Light><Color>0x40232D</Color>
+		<Texture><File>elderTiles16x16</File><Index>5418</Index></Texture><Light>1.375,1.260,1.019</Light><Color>0x40232D</Color>
 	</Ground>
 	<Ground type="0xE9FA" id="Elder shtrs broken stair 1 Lit 6">
-		<Texture><File>elderTiles16x16</File><Index>5546</Index></Texture><Light>1.450,1.305,1.000</Light><Color>0x40232D</Color>
+		<Texture><File>elderTiles16x16</File><Index>5418</Index></Texture><Light>1.450,1.305,1.000</Light><Color>0x40232D</Color>
 	</Ground>
 	<Ground type="0xE9FB" id="Elder shtrs broken stair 2">
-		<Texture><File>elderTiles16x16</File><Index>5547</Index></Texture><Color>0x4C1C27</Color>
+		<Texture><File>elderTiles16x16</File><Index>5419</Index></Texture><Color>0x4C1C27</Color>
 	</Ground>
 	<Ground type="0xE9FC" id="Elder shtrs broken stair 2 Lit 1">
-		<Texture><File>elderTiles16x16</File><Index>5547</Index></Texture><Light>1.075,1.057,1.019</Light><Color>0x4C1C27</Color>
+		<Texture><File>elderTiles16x16</File><Index>5419</Index></Texture><Light>1.075,1.057,1.019</Light><Color>0x4C1C27</Color>
 	</Ground>
 	<Ground type="0xE9FD" id="Elder shtrs broken stair 2 Lit 2">
-		<Texture><File>elderTiles16x16</File><Index>5547</Index></Texture><Light>1.150,1.112,1.031</Light><Color>0x4C1C27</Color>
+		<Texture><File>elderTiles16x16</File><Index>5419</Index></Texture><Light>1.150,1.112,1.031</Light><Color>0x4C1C27</Color>
 	</Ground>
 	<Ground type="0xE9FE" id="Elder shtrs broken stair 2 Lit 3">
-		<Texture><File>elderTiles16x16</File><Index>5547</Index></Texture><Light>1.225,1.164,1.035</Light><Color>0x4C1C27</Color>
+		<Texture><File>elderTiles16x16</File><Index>5419</Index></Texture><Light>1.225,1.164,1.035</Light><Color>0x4C1C27</Color>
 	</Ground>
 	<Ground type="0xE9FF" id="Elder shtrs broken stair 2 Lit 4">
-		<Texture><File>elderTiles16x16</File><Index>5547</Index></Texture><Light>1.300,1.213,1.031</Light><Color>0x4C1C27</Color>
+		<Texture><File>elderTiles16x16</File><Index>5419</Index></Texture><Light>1.300,1.213,1.031</Light><Color>0x4C1C27</Color>
 	</Ground>
 	<Ground type="0xEA00" id="Elder shtrs broken stair 2 Lit 5">
-		<Texture><File>elderTiles16x16</File><Index>5547</Index></Texture><Light>1.375,1.260,1.019</Light><Color>0x4C1C27</Color>
+		<Texture><File>elderTiles16x16</File><Index>5419</Index></Texture><Light>1.375,1.260,1.019</Light><Color>0x4C1C27</Color>
 	</Ground>
 	<Ground type="0xEA01" id="Elder shtrs broken stair 2 Lit 6">
-		<Texture><File>elderTiles16x16</File><Index>5547</Index></Texture><Light>1.450,1.305,1.000</Light><Color>0x4C1C27</Color>
+		<Texture><File>elderTiles16x16</File><Index>5419</Index></Texture><Light>1.450,1.305,1.000</Light><Color>0x4C1C27</Color>
 	</Ground>
 	<Ground type="0xEA02" id="Elder shtrs broken stair 3">
-		<Texture><File>elderTiles16x16</File><Index>5548</Index></Texture><Color>0x501A24</Color>
+		<Texture><File>elderTiles16x16</File><Index>5420</Index></Texture><Color>0x501A24</Color>
 	</Ground>
 	<Ground type="0xEA03" id="Elder shtrs broken stair 3 Lit 1">
-		<Texture><File>elderTiles16x16</File><Index>5548</Index></Texture><Light>1.075,1.057,1.019</Light><Color>0x501A24</Color>
+		<Texture><File>elderTiles16x16</File><Index>5420</Index></Texture><Light>1.075,1.057,1.019</Light><Color>0x501A24</Color>
 	</Ground>
 	<Ground type="0xEA04" id="Elder shtrs broken stair 3 Lit 2">
-		<Texture><File>elderTiles16x16</File><Index>5548</Index></Texture><Light>1.150,1.112,1.031</Light><Color>0x501A24</Color>
+		<Texture><File>elderTiles16x16</File><Index>5420</Index></Texture><Light>1.150,1.112,1.031</Light><Color>0x501A24</Color>
 	</Ground>
 	<Ground type="0xEA05" id="Elder shtrs broken stair 3 Lit 3">
-		<Texture><File>elderTiles16x16</File><Index>5548</Index></Texture><Light>1.225,1.164,1.035</Light><Color>0x501A24</Color>
+		<Texture><File>elderTiles16x16</File><Index>5420</Index></Texture><Light>1.225,1.164,1.035</Light><Color>0x501A24</Color>
 	</Ground>
 	<Ground type="0xEA06" id="Elder shtrs broken stair 3 Lit 4">
-		<Texture><File>elderTiles16x16</File><Index>5548</Index></Texture><Light>1.300,1.213,1.031</Light><Color>0x501A24</Color>
+		<Texture><File>elderTiles16x16</File><Index>5420</Index></Texture><Light>1.300,1.213,1.031</Light><Color>0x501A24</Color>
 	</Ground>
 	<Ground type="0xEA07" id="Elder shtrs broken stair 3 Lit 5">
-		<Texture><File>elderTiles16x16</File><Index>5548</Index></Texture><Light>1.375,1.260,1.019</Light><Color>0x501A24</Color>
+		<Texture><File>elderTiles16x16</File><Index>5420</Index></Texture><Light>1.375,1.260,1.019</Light><Color>0x501A24</Color>
 	</Ground>
 	<Ground type="0xEA08" id="Elder shtrs broken stair 3 Lit 6">
-		<Texture><File>elderTiles16x16</File><Index>5548</Index></Texture><Light>1.450,1.305,1.000</Light><Color>0x501A24</Color>
+		<Texture><File>elderTiles16x16</File><Index>5420</Index></Texture><Light>1.450,1.305,1.000</Light><Color>0x501A24</Color>
 	</Ground>
 	<Ground type="0xEA09" id="Elder shtrs broken stair 4">
-		<Texture><File>elderTiles16x16</File><Index>5549</Index></Texture><Color>0x5E1421</Color>
+		<Texture><File>elderTiles16x16</File><Index>5421</Index></Texture><Color>0x5E1421</Color>
 	</Ground>
 	<Ground type="0xEA0A" id="Elder shtrs broken stair 4 Lit 1">
-		<Texture><File>elderTiles16x16</File><Index>5549</Index></Texture><Light>1.075,1.057,1.019</Light><Color>0x5E1421</Color>
+		<Texture><File>elderTiles16x16</File><Index>5421</Index></Texture><Light>1.075,1.057,1.019</Light><Color>0x5E1421</Color>
 	</Ground>
 	<Ground type="0xEA0B" id="Elder shtrs broken stair 4 Lit 2">
-		<Texture><File>elderTiles16x16</File><Index>5549</Index></Texture><Light>1.150,1.112,1.031</Light><Color>0x5E1421</Color>
+		<Texture><File>elderTiles16x16</File><Index>5421</Index></Texture><Light>1.150,1.112,1.031</Light><Color>0x5E1421</Color>
 	</Ground>
 	<Ground type="0xEA0C" id="Elder shtrs broken stair 4 Lit 3">
-		<Texture><File>elderTiles16x16</File><Index>5549</Index></Texture><Light>1.225,1.164,1.035</Light><Color>0x5E1421</Color>
+		<Texture><File>elderTiles16x16</File><Index>5421</Index></Texture><Light>1.225,1.164,1.035</Light><Color>0x5E1421</Color>
 	</Ground>
 	<Ground type="0xEA0D" id="Elder shtrs broken stair 4 Lit 4">
-		<Texture><File>elderTiles16x16</File><Index>5549</Index></Texture><Light>1.300,1.213,1.031</Light><Color>0x5E1421</Color>
+		<Texture><File>elderTiles16x16</File><Index>5421</Index></Texture><Light>1.300,1.213,1.031</Light><Color>0x5E1421</Color>
 	</Ground>
 	<Ground type="0xEA0E" id="Elder shtrs broken stair 4 Lit 5">
-		<Texture><File>elderTiles16x16</File><Index>5549</Index></Texture><Light>1.375,1.260,1.019</Light><Color>0x5E1421</Color>
+		<Texture><File>elderTiles16x16</File><Index>5421</Index></Texture><Light>1.375,1.260,1.019</Light><Color>0x5E1421</Color>
 	</Ground>
 	<Ground type="0xEA0F" id="Elder shtrs broken stair 4 Lit 6">
-		<Texture><File>elderTiles16x16</File><Index>5549</Index></Texture><Light>1.450,1.305,1.000</Light><Color>0x5E1421</Color>
+		<Texture><File>elderTiles16x16</File><Index>5421</Index></Texture><Light>1.450,1.305,1.000</Light><Color>0x5E1421</Color>
 	</Ground>
 	<Ground type="0xEA10" id="Elder shtrs broken stair 5">
-		<Texture><File>elderTiles16x16</File><Index>5550</Index></Texture><Color>0x591421</Color>
+		<Texture><File>elderTiles16x16</File><Index>5422</Index></Texture><Color>0x591421</Color>
 	</Ground>
 	<Ground type="0xEA11" id="Elder shtrs broken stair 5 Lit 1">
-		<Texture><File>elderTiles16x16</File><Index>5550</Index></Texture><Light>1.075,1.057,1.019</Light><Color>0x591421</Color>
+		<Texture><File>elderTiles16x16</File><Index>5422</Index></Texture><Light>1.075,1.057,1.019</Light><Color>0x591421</Color>
 	</Ground>
 	<Ground type="0xEA12" id="Elder shtrs broken stair 5 Lit 2">
-		<Texture><File>elderTiles16x16</File><Index>5550</Index></Texture><Light>1.150,1.112,1.031</Light><Color>0x591421</Color>
+		<Texture><File>elderTiles16x16</File><Index>5422</Index></Texture><Light>1.150,1.112,1.031</Light><Color>0x591421</Color>
 	</Ground>
 	<Ground type="0xEA13" id="Elder shtrs broken stair 5 Lit 3">
-		<Texture><File>elderTiles16x16</File><Index>5550</Index></Texture><Light>1.225,1.164,1.035</Light><Color>0x591421</Color>
+		<Texture><File>elderTiles16x16</File><Index>5422</Index></Texture><Light>1.225,1.164,1.035</Light><Color>0x591421</Color>
 	</Ground>
 	<Ground type="0xEA14" id="Elder shtrs broken stair 5 Lit 4">
-		<Texture><File>elderTiles16x16</File><Index>5550</Index></Texture><Light>1.300,1.213,1.031</Light><Color>0x591421</Color>
+		<Texture><File>elderTiles16x16</File><Index>5422</Index></Texture><Light>1.300,1.213,1.031</Light><Color>0x591421</Color>
 	</Ground>
 	<Ground type="0xEA15" id="Elder shtrs broken stair 5 Lit 5">
-		<Texture><File>elderTiles16x16</File><Index>5550</Index></Texture><Light>1.375,1.260,1.019</Light><Color>0x591421</Color>
+		<Texture><File>elderTiles16x16</File><Index>5422</Index></Texture><Light>1.375,1.260,1.019</Light><Color>0x591421</Color>
 	</Ground>
 	<Ground type="0xEA16" id="Elder shtrs broken stair 5 Lit 6">
-		<Texture><File>elderTiles16x16</File><Index>5550</Index></Texture><Light>1.450,1.305,1.000</Light><Color>0x591421</Color>
+		<Texture><File>elderTiles16x16</File><Index>5422</Index></Texture><Light>1.450,1.305,1.000</Light><Color>0x591421</Color>
 	</Ground>
 	<Ground type="0xEA17" id="Elder shtrs broken stair 6">
-		<Texture><File>elderTiles16x16</File><Index>5551</Index></Texture><Color>0x591724</Color>
+		<Texture><File>elderTiles16x16</File><Index>5423</Index></Texture><Color>0x591724</Color>
 	</Ground>
 	<Ground type="0xEA18" id="Elder shtrs broken stair 6 Lit 1">
-		<Texture><File>elderTiles16x16</File><Index>5551</Index></Texture><Light>1.075,1.057,1.019</Light><Color>0x591724</Color>
+		<Texture><File>elderTiles16x16</File><Index>5423</Index></Texture><Light>1.075,1.057,1.019</Light><Color>0x591724</Color>
 	</Ground>
 	<Ground type="0xEA19" id="Elder shtrs broken stair 6 Lit 2">
-		<Texture><File>elderTiles16x16</File><Index>5551</Index></Texture><Light>1.150,1.112,1.031</Light><Color>0x591724</Color>
+		<Texture><File>elderTiles16x16</File><Index>5423</Index></Texture><Light>1.150,1.112,1.031</Light><Color>0x591724</Color>
 	</Ground>
 	<Ground type="0xEA1A" id="Elder shtrs broken stair 6 Lit 3">
-		<Texture><File>elderTiles16x16</File><Index>5551</Index></Texture><Light>1.225,1.164,1.035</Light><Color>0x591724</Color>
+		<Texture><File>elderTiles16x16</File><Index>5423</Index></Texture><Light>1.225,1.164,1.035</Light><Color>0x591724</Color>
 	</Ground>
 	<Ground type="0xEA1B" id="Elder shtrs broken stair 6 Lit 4">
-		<Texture><File>elderTiles16x16</File><Index>5551</Index></Texture><Light>1.300,1.213,1.031</Light><Color>0x591724</Color>
+		<Texture><File>elderTiles16x16</File><Index>5423</Index></Texture><Light>1.300,1.213,1.031</Light><Color>0x591724</Color>
 	</Ground>
 	<Ground type="0xEA1C" id="Elder shtrs broken stair 6 Lit 5">
-		<Texture><File>elderTiles16x16</File><Index>5551</Index></Texture><Light>1.375,1.260,1.019</Light><Color>0x591724</Color>
+		<Texture><File>elderTiles16x16</File><Index>5423</Index></Texture><Light>1.375,1.260,1.019</Light><Color>0x591724</Color>
 	</Ground>
 	<Ground type="0xEA1D" id="Elder shtrs broken stair 6 Lit 6">
-		<Texture><File>elderTiles16x16</File><Index>5551</Index></Texture><Light>1.450,1.305,1.000</Light><Color>0x591724</Color>
+		<Texture><File>elderTiles16x16</File><Index>5423</Index></Texture><Light>1.450,1.305,1.000</Light><Color>0x591724</Color>
 	</Ground>
 	<Ground type="0xEA1E" id="Elder shtrs broken stair 7">
-		<Texture><File>elderTiles16x16</File><Index>5552</Index></Texture><Color>0x591A21</Color>
+		<Texture><File>elderTiles16x16</File><Index>5424</Index></Texture><Color>0x591A21</Color>
 	</Ground>
 	<Ground type="0xEA1F" id="Elder shtrs broken stair 7 Lit 1">
-		<Texture><File>elderTiles16x16</File><Index>5552</Index></Texture><Light>1.075,1.057,1.019</Light><Color>0x591A21</Color>
+		<Texture><File>elderTiles16x16</File><Index>5424</Index></Texture><Light>1.075,1.057,1.019</Light><Color>0x591A21</Color>
 	</Ground>
 	<Ground type="0xEA20" id="Elder shtrs broken stair 7 Lit 2">
-		<Texture><File>elderTiles16x16</File><Index>5552</Index></Texture><Light>1.150,1.112,1.031</Light><Color>0x591A21</Color>
+		<Texture><File>elderTiles16x16</File><Index>5424</Index></Texture><Light>1.150,1.112,1.031</Light><Color>0x591A21</Color>
 	</Ground>
 	<Ground type="0xEA21" id="Elder shtrs broken stair 7 Lit 3">
-		<Texture><File>elderTiles16x16</File><Index>5552</Index></Texture><Light>1.225,1.164,1.035</Light><Color>0x591A21</Color>
+		<Texture><File>elderTiles16x16</File><Index>5424</Index></Texture><Light>1.225,1.164,1.035</Light><Color>0x591A21</Color>
 	</Ground>
 	<Ground type="0xEA22" id="Elder shtrs broken stair 7 Lit 4">
-		<Texture><File>elderTiles16x16</File><Index>5552</Index></Texture><Light>1.300,1.213,1.031</Light><Color>0x591A21</Color>
+		<Texture><File>elderTiles16x16</File><Index>5424</Index></Texture><Light>1.300,1.213,1.031</Light><Color>0x591A21</Color>
 	</Ground>
 	<Ground type="0xEA23" id="Elder shtrs broken stair 7 Lit 5">
-		<Texture><File>elderTiles16x16</File><Index>5552</Index></Texture><Light>1.375,1.260,1.019</Light><Color>0x591A21</Color>
+		<Texture><File>elderTiles16x16</File><Index>5424</Index></Texture><Light>1.375,1.260,1.019</Light><Color>0x591A21</Color>
 	</Ground>
 	<Ground type="0xEA24" id="Elder shtrs broken stair 7 Lit 6">
-		<Texture><File>elderTiles16x16</File><Index>5552</Index></Texture><Light>1.450,1.305,1.000</Light><Color>0x591A21</Color>
+		<Texture><File>elderTiles16x16</File><Index>5424</Index></Texture><Light>1.450,1.305,1.000</Light><Color>0x591A21</Color>
 	</Ground>
 	<Ground type="0xEA25" id="Elder shtrs broken stair 8">
-		<Texture><File>elderTiles16x16</File><Index>5553</Index></Texture><Color>0x45212C</Color>
+		<Texture><File>elderTiles16x16</File><Index>5425</Index></Texture><Color>0x45212C</Color>
 	</Ground>
 	<Ground type="0xEA26" id="Elder shtrs broken stair 8 Lit 1">
-		<Texture><File>elderTiles16x16</File><Index>5553</Index></Texture><Light>1.075,1.057,1.019</Light><Color>0x45212C</Color>
+		<Texture><File>elderTiles16x16</File><Index>5425</Index></Texture><Light>1.075,1.057,1.019</Light><Color>0x45212C</Color>
 	</Ground>
 	<Ground type="0xEA27" id="Elder shtrs broken stair 8 Lit 2">
-		<Texture><File>elderTiles16x16</File><Index>5553</Index></Texture><Light>1.150,1.112,1.031</Light><Color>0x45212C</Color>
+		<Texture><File>elderTiles16x16</File><Index>5425</Index></Texture><Light>1.150,1.112,1.031</Light><Color>0x45212C</Color>
 	</Ground>
 	<Ground type="0xEA28" id="Elder shtrs broken stair 8 Lit 3">
-		<Texture><File>elderTiles16x16</File><Index>5553</Index></Texture><Light>1.225,1.164,1.035</Light><Color>0x45212C</Color>
+		<Texture><File>elderTiles16x16</File><Index>5425</Index></Texture><Light>1.225,1.164,1.035</Light><Color>0x45212C</Color>
 	</Ground>
 	<Ground type="0xEA29" id="Elder shtrs broken stair 8 Lit 4">
-		<Texture><File>elderTiles16x16</File><Index>5553</Index></Texture><Light>1.300,1.213,1.031</Light><Color>0x45212C</Color>
+		<Texture><File>elderTiles16x16</File><Index>5425</Index></Texture><Light>1.300,1.213,1.031</Light><Color>0x45212C</Color>
 	</Ground>
 	<Ground type="0xEA2A" id="Elder shtrs broken stair 8 Lit 5">
-		<Texture><File>elderTiles16x16</File><Index>5553</Index></Texture><Light>1.375,1.260,1.019</Light><Color>0x45212C</Color>
+		<Texture><File>elderTiles16x16</File><Index>5425</Index></Texture><Light>1.375,1.260,1.019</Light><Color>0x45212C</Color>
 	</Ground>
 	<Ground type="0xEA2B" id="Elder shtrs broken stair 8 Lit 6">
-		<Texture><File>elderTiles16x16</File><Index>5553</Index></Texture><Light>1.450,1.305,1.000</Light><Color>0x45212C</Color>
+		<Texture><File>elderTiles16x16</File><Index>5425</Index></Texture><Light>1.450,1.305,1.000</Light><Color>0x45212C</Color>
 	</Ground>
 	<Ground type="0xEA2C" id="Elder shtrs broken stair 9">
-		<Texture><File>elderTiles16x16</File><Index>5554</Index></Texture><Color>0x521B24</Color>
+		<Texture><File>elderTiles16x16</File><Index>5426</Index></Texture><Color>0x521B24</Color>
 	</Ground>
 	<Ground type="0xEA2D" id="Elder shtrs broken stair 9 Lit 1">
-		<Texture><File>elderTiles16x16</File><Index>5554</Index></Texture><Light>1.075,1.057,1.019</Light><Color>0x521B24</Color>
+		<Texture><File>elderTiles16x16</File><Index>5426</Index></Texture><Light>1.075,1.057,1.019</Light><Color>0x521B24</Color>
 	</Ground>
 	<Ground type="0xEA2E" id="Elder shtrs broken stair 9 Lit 2">
-		<Texture><File>elderTiles16x16</File><Index>5554</Index></Texture><Light>1.150,1.112,1.031</Light><Color>0x521B24</Color>
+		<Texture><File>elderTiles16x16</File><Index>5426</Index></Texture><Light>1.150,1.112,1.031</Light><Color>0x521B24</Color>
 	</Ground>
 	<Ground type="0xEA2F" id="Elder shtrs broken stair 9 Lit 3">
-		<Texture><File>elderTiles16x16</File><Index>5554</Index></Texture><Light>1.225,1.164,1.035</Light><Color>0x521B24</Color>
+		<Texture><File>elderTiles16x16</File><Index>5426</Index></Texture><Light>1.225,1.164,1.035</Light><Color>0x521B24</Color>
 	</Ground>
 	<Ground type="0xEA30" id="Elder shtrs broken stair 9 Lit 4">
-		<Texture><File>elderTiles16x16</File><Index>5554</Index></Texture><Light>1.300,1.213,1.031</Light><Color>0x521B24</Color>
+		<Texture><File>elderTiles16x16</File><Index>5426</Index></Texture><Light>1.300,1.213,1.031</Light><Color>0x521B24</Color>
 	</Ground>
 	<Ground type="0xEA31" id="Elder shtrs broken stair 9 Lit 5">
-		<Texture><File>elderTiles16x16</File><Index>5554</Index></Texture><Light>1.375,1.260,1.019</Light><Color>0x521B24</Color>
+		<Texture><File>elderTiles16x16</File><Index>5426</Index></Texture><Light>1.375,1.260,1.019</Light><Color>0x521B24</Color>
 	</Ground>
 	<Ground type="0xEA32" id="Elder shtrs broken stair 9 Lit 6">
-		<Texture><File>elderTiles16x16</File><Index>5554</Index></Texture><Light>1.450,1.305,1.000</Light><Color>0x521B24</Color>
+		<Texture><File>elderTiles16x16</File><Index>5426</Index></Texture><Light>1.450,1.305,1.000</Light><Color>0x521B24</Color>
 	</Ground>
 	<Ground type="0xE8F6" id="Elder Brown Closed">
-		<Texture><File>elderTiles16x16</File><Index>5555</Index></Texture><Mosaic w="8" h="8" run="true"/><Color>0x2B4738</Color>
+		<Texture><File>elderTiles16x16</File><Index>5427</Index></Texture><Mosaic w="8" h="8" run="true"/><Color>0x2B4738</Color>
 	</Ground>
 	<Ground type="0xE8F7" id="Elder Brown Closed Lit 1">
-		<Texture><File>elderTiles16x16</File><Index>5555</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.075,1.057,1.019</Light><Color>0x2B4738</Color>
+		<Texture><File>elderTiles16x16</File><Index>5427</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.075,1.057,1.019</Light><Color>0x2B4738</Color>
 	</Ground>
 	<Ground type="0xE8F8" id="Elder Brown Closed Lit 2">
-		<Texture><File>elderTiles16x16</File><Index>5555</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.150,1.112,1.031</Light><Color>0x2B4738</Color>
+		<Texture><File>elderTiles16x16</File><Index>5427</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.150,1.112,1.031</Light><Color>0x2B4738</Color>
 	</Ground>
 	<Ground type="0xE8F9" id="Elder Brown Closed Lit 3">
-		<Texture><File>elderTiles16x16</File><Index>5555</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.225,1.164,1.035</Light><Color>0x2B4738</Color>
+		<Texture><File>elderTiles16x16</File><Index>5427</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.225,1.164,1.035</Light><Color>0x2B4738</Color>
 	</Ground>
 	<Ground type="0xE8FA" id="Elder Brown Closed Lit 4">
-		<Texture><File>elderTiles16x16</File><Index>5555</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.300,1.213,1.031</Light><Color>0x2B4738</Color>
+		<Texture><File>elderTiles16x16</File><Index>5427</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.300,1.213,1.031</Light><Color>0x2B4738</Color>
 	</Ground>
 	<Ground type="0xE8FB" id="Elder Brown Closed Lit 5">
-		<Texture><File>elderTiles16x16</File><Index>5555</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.375,1.260,1.019</Light><Color>0x2B4738</Color>
+		<Texture><File>elderTiles16x16</File><Index>5427</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.375,1.260,1.019</Light><Color>0x2B4738</Color>
 	</Ground>
 	<Ground type="0xE8FC" id="Elder Brown Closed Lit 6">
-		<Texture><File>elderTiles16x16</File><Index>5555</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.450,1.305,1.000</Light><Color>0x2B4738</Color>
+		<Texture><File>elderTiles16x16</File><Index>5427</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.450,1.305,1.000</Light><Color>0x2B4738</Color>
 	</Ground>
 	<Ground type="0xE8FD" id="Elder Brown Closed Broken 1">
-		<Texture><File>elderTiles16x16</File><Index>5619</Index></Texture><Mosaic w="8" h="8" run="true"/><Color>0x294436</Color>
+		<Texture><File>elderTiles16x16</File><Index>5491</Index></Texture><Mosaic w="8" h="8" run="true"/><Color>0x294436</Color>
 	</Ground>
 	<Ground type="0xE8FE" id="Elder Brown Closed Broken 1 Lit 1">
-		<Texture><File>elderTiles16x16</File><Index>5619</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.075,1.057,1.019</Light><Color>0x294436</Color>
+		<Texture><File>elderTiles16x16</File><Index>5491</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.075,1.057,1.019</Light><Color>0x294436</Color>
 	</Ground>
 	<Ground type="0xE8FF" id="Elder Brown Closed Broken 1 Lit 2">
-		<Texture><File>elderTiles16x16</File><Index>5619</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.150,1.112,1.031</Light><Color>0x294436</Color>
+		<Texture><File>elderTiles16x16</File><Index>5491</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.150,1.112,1.031</Light><Color>0x294436</Color>
 	</Ground>
 	<Ground type="0xE900" id="Elder Brown Closed Broken 1 Lit 3">
-		<Texture><File>elderTiles16x16</File><Index>5619</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.225,1.164,1.035</Light><Color>0x294436</Color>
+		<Texture><File>elderTiles16x16</File><Index>5491</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.225,1.164,1.035</Light><Color>0x294436</Color>
 	</Ground>
 	<Ground type="0xE901" id="Elder Brown Closed Broken 1 Lit 4">
-		<Texture><File>elderTiles16x16</File><Index>5619</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.300,1.213,1.031</Light><Color>0x294436</Color>
+		<Texture><File>elderTiles16x16</File><Index>5491</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.300,1.213,1.031</Light><Color>0x294436</Color>
 	</Ground>
 	<Ground type="0xE902" id="Elder Brown Closed Broken 1 Lit 5">
-		<Texture><File>elderTiles16x16</File><Index>5619</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.375,1.260,1.019</Light><Color>0x294436</Color>
+		<Texture><File>elderTiles16x16</File><Index>5491</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.375,1.260,1.019</Light><Color>0x294436</Color>
 	</Ground>
 	<Ground type="0xE903" id="Elder Brown Closed Broken 1 Lit 6">
-		<Texture><File>elderTiles16x16</File><Index>5619</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.450,1.305,1.000</Light><Color>0x294436</Color>
+		<Texture><File>elderTiles16x16</File><Index>5491</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.450,1.305,1.000</Light><Color>0x294436</Color>
 	</Ground>
 	<Ground type="0xE904" id="Elder Brown Closed Broken 2">
-		<Texture><File>elderTiles16x16</File><Index>5683</Index></Texture><Mosaic w="8" h="8" run="true"/><Color>0x32542F</Color>
+		<Texture><File>elderTiles16x16</File><Index>5555</Index></Texture><Mosaic w="8" h="8" run="true"/><Color>0x32542F</Color>
 	</Ground>
 	<Ground type="0xE905" id="Elder Brown Closed Broken 2 Lit 1">
-		<Texture><File>elderTiles16x16</File><Index>5683</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.075,1.057,1.019</Light><Color>0x32542F</Color>
+		<Texture><File>elderTiles16x16</File><Index>5555</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.075,1.057,1.019</Light><Color>0x32542F</Color>
 	</Ground>
 	<Ground type="0xE906" id="Elder Brown Closed Broken 2 Lit 2">
-		<Texture><File>elderTiles16x16</File><Index>5683</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.150,1.112,1.031</Light><Color>0x32542F</Color>
+		<Texture><File>elderTiles16x16</File><Index>5555</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.150,1.112,1.031</Light><Color>0x32542F</Color>
 	</Ground>
 	<Ground type="0xE907" id="Elder Brown Closed Broken 2 Lit 3">
-		<Texture><File>elderTiles16x16</File><Index>5683</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.225,1.164,1.035</Light><Color>0x32542F</Color>
+		<Texture><File>elderTiles16x16</File><Index>5555</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.225,1.164,1.035</Light><Color>0x32542F</Color>
 	</Ground>
 	<Ground type="0xE908" id="Elder Brown Closed Broken 2 Lit 4">
-		<Texture><File>elderTiles16x16</File><Index>5683</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.300,1.213,1.031</Light><Color>0x32542F</Color>
+		<Texture><File>elderTiles16x16</File><Index>5555</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.300,1.213,1.031</Light><Color>0x32542F</Color>
 	</Ground>
 	<Ground type="0xE909" id="Elder Brown Closed Broken 2 Lit 5">
-		<Texture><File>elderTiles16x16</File><Index>5683</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.375,1.260,1.019</Light><Color>0x32542F</Color>
+		<Texture><File>elderTiles16x16</File><Index>5555</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.375,1.260,1.019</Light><Color>0x32542F</Color>
 	</Ground>
 	<Ground type="0xE90A" id="Elder Brown Closed Broken 2 Lit 6">
-		<Texture><File>elderTiles16x16</File><Index>5683</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.450,1.305,1.000</Light><Color>0x32542F</Color>
+		<Texture><File>elderTiles16x16</File><Index>5555</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.450,1.305,1.000</Light><Color>0x32542F</Color>
 	</Ground>
 	<Ground type="0xE90B" id="Elder Brown Quad">
-		<Texture><File>elderTiles16x16</File><Index>5555</Index></Texture><Mosaic w="8" h="8" run="true"/><Color>0x2B4738</Color>
+		<Texture><File>elderTiles16x16</File><Index>5427</Index></Texture><Mosaic w="8" h="8" run="true"/><Color>0x2B4738</Color>
 	</Ground>
 	<Ground type="0xE90C" id="Elder Brown Quad Lit 1">
-		<Texture><File>elderTiles16x16</File><Index>5555</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.075,1.057,1.019</Light><Color>0x2B4738</Color>
+		<Texture><File>elderTiles16x16</File><Index>5427</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.075,1.057,1.019</Light><Color>0x2B4738</Color>
 	</Ground>
 	<Ground type="0xE90D" id="Elder Brown Quad Lit 2">
-		<Texture><File>elderTiles16x16</File><Index>5555</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.150,1.112,1.031</Light><Color>0x2B4738</Color>
+		<Texture><File>elderTiles16x16</File><Index>5427</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.150,1.112,1.031</Light><Color>0x2B4738</Color>
 	</Ground>
 	<Ground type="0xE90E" id="Elder Brown Quad Lit 3">
-		<Texture><File>elderTiles16x16</File><Index>5555</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.225,1.164,1.035</Light><Color>0x2B4738</Color>
+		<Texture><File>elderTiles16x16</File><Index>5427</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.225,1.164,1.035</Light><Color>0x2B4738</Color>
 	</Ground>
 	<Ground type="0xE90F" id="Elder Brown Quad Lit 4">
-		<Texture><File>elderTiles16x16</File><Index>5555</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.300,1.213,1.031</Light><Color>0x2B4738</Color>
+		<Texture><File>elderTiles16x16</File><Index>5427</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.300,1.213,1.031</Light><Color>0x2B4738</Color>
 	</Ground>
 	<Ground type="0xE910" id="Elder Brown Quad Lit 5">
-		<Texture><File>elderTiles16x16</File><Index>5555</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.375,1.260,1.019</Light><Color>0x2B4738</Color>
+		<Texture><File>elderTiles16x16</File><Index>5427</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.375,1.260,1.019</Light><Color>0x2B4738</Color>
 	</Ground>
 	<Ground type="0xE911" id="Elder Brown Quad Lit 6">
-		<Texture><File>elderTiles16x16</File><Index>5555</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.450,1.305,1.000</Light><Color>0x2B4738</Color>
+		<Texture><File>elderTiles16x16</File><Index>5427</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.450,1.305,1.000</Light><Color>0x2B4738</Color>
 	</Ground>
 	<Ground type="0xE912" id="Elder Metal Plate Stripes">
-		<Texture><File>elderTiles16x16</File><Index>5747</Index></Texture><Mosaic w="4" h="4" run="true"/><Color>0x524027</Color>
+		<Texture><File>elderTiles16x16</File><Index>5619</Index></Texture><Mosaic w="4" h="4" run="true"/><Color>0x524027</Color>
 	</Ground>
 	<Ground type="0xE913" id="Elder Metal Plate Stripes Lit 1">
-		<Texture><File>elderTiles16x16</File><Index>5747</Index></Texture><Mosaic w="4" h="4" run="true"/><Light>1.075,1.057,1.019</Light><Color>0x524027</Color>
+		<Texture><File>elderTiles16x16</File><Index>5619</Index></Texture><Mosaic w="4" h="4" run="true"/><Light>1.075,1.057,1.019</Light><Color>0x524027</Color>
 	</Ground>
 	<Ground type="0xE914" id="Elder Metal Plate Stripes Lit 2">
-		<Texture><File>elderTiles16x16</File><Index>5747</Index></Texture><Mosaic w="4" h="4" run="true"/><Light>1.150,1.112,1.031</Light><Color>0x524027</Color>
+		<Texture><File>elderTiles16x16</File><Index>5619</Index></Texture><Mosaic w="4" h="4" run="true"/><Light>1.150,1.112,1.031</Light><Color>0x524027</Color>
 	</Ground>
 	<Ground type="0xE915" id="Elder Metal Plate Stripes Lit 3">
-		<Texture><File>elderTiles16x16</File><Index>5747</Index></Texture><Mosaic w="4" h="4" run="true"/><Light>1.225,1.164,1.035</Light><Color>0x524027</Color>
+		<Texture><File>elderTiles16x16</File><Index>5619</Index></Texture><Mosaic w="4" h="4" run="true"/><Light>1.225,1.164,1.035</Light><Color>0x524027</Color>
 	</Ground>
 	<Ground type="0xE916" id="Elder Metal Plate Stripes Lit 4">
-		<Texture><File>elderTiles16x16</File><Index>5747</Index></Texture><Mosaic w="4" h="4" run="true"/><Light>1.300,1.213,1.031</Light><Color>0x524027</Color>
+		<Texture><File>elderTiles16x16</File><Index>5619</Index></Texture><Mosaic w="4" h="4" run="true"/><Light>1.300,1.213,1.031</Light><Color>0x524027</Color>
 	</Ground>
 	<Ground type="0xE917" id="Elder Metal Plate Stripes Lit 5">
-		<Texture><File>elderTiles16x16</File><Index>5747</Index></Texture><Mosaic w="4" h="4" run="true"/><Light>1.375,1.260,1.019</Light><Color>0x524027</Color>
+		<Texture><File>elderTiles16x16</File><Index>5619</Index></Texture><Mosaic w="4" h="4" run="true"/><Light>1.375,1.260,1.019</Light><Color>0x524027</Color>
 	</Ground>
 	<Ground type="0xE918" id="Elder Metal Plate Stripes Lit 6">
-		<Texture><File>elderTiles16x16</File><Index>5747</Index></Texture><Mosaic w="4" h="4" run="true"/><Light>1.450,1.305,1.000</Light><Color>0x524027</Color>
+		<Texture><File>elderTiles16x16</File><Index>5619</Index></Texture><Mosaic w="4" h="4" run="true"/><Light>1.450,1.305,1.000</Light><Color>0x524027</Color>
 	</Ground>
 	<Ground type="0xE920" id="Elder Dirt Hole">
-		<Texture><File>elderTiles16x16</File><Index>5763</Index></Texture><Mosaic w="8" h="8" run="true"/><Color>0x221914</Color>
+		<Texture><File>elderTiles16x16</File><Index>5635</Index></Texture><Mosaic w="8" h="8" run="true"/><Color>0x221914</Color>
 	</Ground>
 	<Ground type="0xE921" id="Elder Dirt Hole Lit 1">
-		<Texture><File>elderTiles16x16</File><Index>5763</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.075,1.057,1.019</Light><Color>0x221914</Color>
+		<Texture><File>elderTiles16x16</File><Index>5635</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.075,1.057,1.019</Light><Color>0x221914</Color>
 	</Ground>
 	<Ground type="0xE922" id="Elder Dirt Hole Lit 2">
-		<Texture><File>elderTiles16x16</File><Index>5763</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.150,1.112,1.031</Light><Color>0x221914</Color>
+		<Texture><File>elderTiles16x16</File><Index>5635</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.150,1.112,1.031</Light><Color>0x221914</Color>
 	</Ground>
 	<Ground type="0xE923" id="Elder Dirt Hole Lit 3">
-		<Texture><File>elderTiles16x16</File><Index>5763</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.225,1.164,1.035</Light><Color>0x221914</Color>
+		<Texture><File>elderTiles16x16</File><Index>5635</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.225,1.164,1.035</Light><Color>0x221914</Color>
 	</Ground>
 	<Ground type="0xE924" id="Elder Dirt Hole Lit 4">
-		<Texture><File>elderTiles16x16</File><Index>5763</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.300,1.213,1.031</Light><Color>0x221914</Color>
+		<Texture><File>elderTiles16x16</File><Index>5635</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.300,1.213,1.031</Light><Color>0x221914</Color>
 	</Ground>
 	<Ground type="0xE925" id="Elder Dirt Hole Lit 5">
-		<Texture><File>elderTiles16x16</File><Index>5763</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.375,1.260,1.019</Light><Color>0x221914</Color>
+		<Texture><File>elderTiles16x16</File><Index>5635</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.375,1.260,1.019</Light><Color>0x221914</Color>
 	</Ground>
 	<Ground type="0xE926" id="Elder Dirt Hole Lit 6">
-		<Texture><File>elderTiles16x16</File><Index>5763</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.450,1.305,1.000</Light><Color>0x221914</Color>
+		<Texture><File>elderTiles16x16</File><Index>5635</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.450,1.305,1.000</Light><Color>0x221914</Color>
 	</Ground>
 	<Ground type="0xE927" id="Elder Blue Alpha Square">
-		<Texture><File>elderTiles16x16</File><Index>5827</Index></Texture><Color>0x304B81</Color>
+		<Texture><File>elderTiles16x16</File><Index>5699</Index></Texture><Color>0x304B81</Color>
 		<Animate dy="2.5">Flow</Animate>
 		<Alpha />
 		<Push />
@@ -2903,7 +3267,7 @@
 		<YOffset>.0625</YOffset>
 	</Ground>
 	<Ground type="0xE928" id="Elder Blue Alpha Square Lit 1">
-		<Texture><File>elderTiles16x16</File><Index>5827</Index></Texture><Light>1.075,1.057,1.019</Light><Color>0x304B81</Color>
+		<Texture><File>elderTiles16x16</File><Index>5699</Index></Texture><Light>1.075,1.057,1.019</Light><Color>0x304B81</Color>
 		<Animate dy="2.5">Flow</Animate>
 		<Alpha />
 		<Push />
@@ -2911,7 +3275,7 @@
 		<YOffset>.0625</YOffset>
 	</Ground>
 	<Ground type="0xE929" id="Elder Blue Alpha Square Lit 2">
-		<Texture><File>elderTiles16x16</File><Index>5827</Index></Texture><Light>1.150,1.112,1.031</Light><Color>0x304B81</Color>
+		<Texture><File>elderTiles16x16</File><Index>5699</Index></Texture><Light>1.150,1.112,1.031</Light><Color>0x304B81</Color>
 		<Animate dy="2.5">Flow</Animate>
 		<Alpha />
 		<Push />
@@ -2919,7 +3283,7 @@
 		<YOffset>.0625</YOffset>
 	</Ground>
 	<Ground type="0xE92A" id="Elder Blue Alpha Square Lit 3">
-		<Texture><File>elderTiles16x16</File><Index>5827</Index></Texture><Light>1.225,1.164,1.035</Light><Color>0x304B81</Color>
+		<Texture><File>elderTiles16x16</File><Index>5699</Index></Texture><Light>1.225,1.164,1.035</Light><Color>0x304B81</Color>
 		<Animate dy="2.5">Flow</Animate>
 		<Alpha />
 		<Push />
@@ -2927,7 +3291,7 @@
 		<YOffset>.0625</YOffset>
 	</Ground>
 	<Ground type="0xE92B" id="Elder Blue Alpha Square Lit 4">
-		<Texture><File>elderTiles16x16</File><Index>5827</Index></Texture><Light>1.300,1.213,1.031</Light><Color>0x304B81</Color>
+		<Texture><File>elderTiles16x16</File><Index>5699</Index></Texture><Light>1.300,1.213,1.031</Light><Color>0x304B81</Color>
 		<Animate dy="2.5">Flow</Animate>
 		<Alpha />
 		<Push />
@@ -2935,7 +3299,7 @@
 		<YOffset>.0625</YOffset>
 	</Ground>
 	<Ground type="0xE92C" id="Elder Blue Alpha Square Lit 5">
-		<Texture><File>elderTiles16x16</File><Index>5827</Index></Texture><Light>1.375,1.260,1.019</Light><Color>0x304B81</Color>
+		<Texture><File>elderTiles16x16</File><Index>5699</Index></Texture><Light>1.375,1.260,1.019</Light><Color>0x304B81</Color>
 		<Animate dy="2.5">Flow</Animate>
 		<Alpha />
 		<Push />
@@ -2943,7 +3307,7 @@
 		<YOffset>.0625</YOffset>
 	</Ground>
 	<Ground type="0xE92D" id="Elder Blue Alpha Square Lit 6">
-		<Texture><File>elderTiles16x16</File><Index>5827</Index></Texture><Light>1.450,1.305,1.000</Light><Color>0x304B81</Color>
+		<Texture><File>elderTiles16x16</File><Index>5699</Index></Texture><Light>1.450,1.305,1.000</Light><Color>0x304B81</Color>
 		<Animate dy="2.5">Flow</Animate>
 		<Alpha />
 		<Push />
@@ -2951,7 +3315,7 @@
 		<YOffset>.0625</YOffset>
 	</Ground>
 	<Ground type="0xE92E" id="Elder Green Alpha Square">
-		<Texture><File>elderTiles16x16</File><Index>5828</Index></Texture><Color>0x306B45</Color>
+		<Texture><File>elderTiles16x16</File><Index>5700</Index></Texture><Color>0x306B45</Color>
 		<Animate dy="-2.5">Flow</Animate>
 		<Alpha />
 		<Push />
@@ -2959,7 +3323,7 @@
 		<YOffset>.0625</YOffset>
 	</Ground>
 	<Ground type="0xE92F" id="Elder Green Alpha Square Lit 1">
-		<Texture><File>elderTiles16x16</File><Index>5828</Index></Texture><Light>1.075,1.057,1.019</Light><Color>0x306B45</Color>
+		<Texture><File>elderTiles16x16</File><Index>5700</Index></Texture><Light>1.075,1.057,1.019</Light><Color>0x306B45</Color>
 		<Animate dy="-2.5">Flow</Animate>
 		<Alpha />
 		<Push />
@@ -2967,7 +3331,7 @@
 		<YOffset>.0625</YOffset>
 	</Ground>
 	<Ground type="0xE930" id="Elder Green Alpha Square Lit 2">
-		<Texture><File>elderTiles16x16</File><Index>5828</Index></Texture><Light>1.150,1.112,1.031</Light><Color>0x306B45</Color>
+		<Texture><File>elderTiles16x16</File><Index>5700</Index></Texture><Light>1.150,1.112,1.031</Light><Color>0x306B45</Color>
 		<Animate dy="-2.5">Flow</Animate>
 		<Alpha />
 		<Push />
@@ -2975,7 +3339,7 @@
 		<YOffset>.0625</YOffset>
 	</Ground>
 	<Ground type="0xE931" id="Elder Green Alpha Square Lit 3">
-		<Texture><File>elderTiles16x16</File><Index>5828</Index></Texture><Light>1.225,1.164,1.035</Light><Color>0x306B45</Color>
+		<Texture><File>elderTiles16x16</File><Index>5700</Index></Texture><Light>1.225,1.164,1.035</Light><Color>0x306B45</Color>
 		<Animate dy="-2.5">Flow</Animate>
 		<Alpha />
 		<Push />
@@ -2983,7 +3347,7 @@
 		<YOffset>.0625</YOffset>
 	</Ground>
 	<Ground type="0xE932" id="Elder Green Alpha Square Lit 4">
-		<Texture><File>elderTiles16x16</File><Index>5828</Index></Texture><Light>1.300,1.213,1.031</Light><Color>0x306B45</Color>
+		<Texture><File>elderTiles16x16</File><Index>5700</Index></Texture><Light>1.300,1.213,1.031</Light><Color>0x306B45</Color>
 		<Animate dy="-2.5">Flow</Animate>
 		<Alpha />
 		<Push />
@@ -2991,7 +3355,7 @@
 		<YOffset>.0625</YOffset>
 	</Ground>
 	<Ground type="0xE933" id="Elder Green Alpha Square Lit 5">
-		<Texture><File>elderTiles16x16</File><Index>5828</Index></Texture><Light>1.375,1.260,1.019</Light><Color>0x306B45</Color>
+		<Texture><File>elderTiles16x16</File><Index>5700</Index></Texture><Light>1.375,1.260,1.019</Light><Color>0x306B45</Color>
 		<Animate dy="-2.5">Flow</Animate>
 		<Alpha />
 		<Push />
@@ -2999,7 +3363,7 @@
 		<YOffset>.0625</YOffset>
 	</Ground>
 	<Ground type="0xE934" id="Elder Green Alpha Square Lit 6">
-		<Texture><File>elderTiles16x16</File><Index>5828</Index></Texture><Light>1.450,1.305,1.000</Light><Color>0x306B45</Color>
+		<Texture><File>elderTiles16x16</File><Index>5700</Index></Texture><Light>1.450,1.305,1.000</Light><Color>0x306B45</Color>
 		<Animate dy="-2.5">Flow</Animate>
 		<Alpha />
 		<Push />
@@ -3007,7 +3371,7 @@
 		<YOffset>.0625</YOffset>
 	</Ground>
 	<Ground type="0xE935" id="Elder Purple Alpha Square">
-		<Texture><File>elderTiles16x16</File><Index>5829</Index></Texture><Color>0x603881</Color>
+		<Texture><File>elderTiles16x16</File><Index>5701</Index></Texture><Color>0x603881</Color>
 		<Animate dx="2.5">Flow</Animate>
 		<Alpha />
 		<Push />
@@ -3015,7 +3379,7 @@
 		<YOffset>.0625</YOffset>
 	</Ground>
 	<Ground type="0xE936" id="Elder Purple Alpha Square Lit 1">
-		<Texture><File>elderTiles16x16</File><Index>5829</Index></Texture><Light>1.075,1.057,1.019</Light><Color>0x603881</Color>
+		<Texture><File>elderTiles16x16</File><Index>5701</Index></Texture><Light>1.075,1.057,1.019</Light><Color>0x603881</Color>
 		<Animate dx="2.5">Flow</Animate>
 		<Alpha />
 		<Push />
@@ -3023,7 +3387,7 @@
 		<YOffset>.0625</YOffset>
 	</Ground>
 	<Ground type="0xE937" id="Elder Purple Alpha Square Lit 2">
-		<Texture><File>elderTiles16x16</File><Index>5829</Index></Texture><Light>1.150,1.112,1.031</Light><Color>0x603881</Color>
+		<Texture><File>elderTiles16x16</File><Index>5701</Index></Texture><Light>1.150,1.112,1.031</Light><Color>0x603881</Color>
 		<Animate dx="2.5">Flow</Animate>
 		<Alpha />
 		<Push />
@@ -3031,7 +3395,7 @@
 		<YOffset>.0625</YOffset>
 	</Ground>
 	<Ground type="0xE938" id="Elder Purple Alpha Square Lit 3">
-		<Texture><File>elderTiles16x16</File><Index>5829</Index></Texture><Light>1.225,1.164,1.035</Light><Color>0x603881</Color>
+		<Texture><File>elderTiles16x16</File><Index>5701</Index></Texture><Light>1.225,1.164,1.035</Light><Color>0x603881</Color>
 		<Animate dx="2.5">Flow</Animate>
 		<Alpha />
 		<Push />
@@ -3039,7 +3403,7 @@
 		<YOffset>.0625</YOffset>
 	</Ground>
 	<Ground type="0xE939" id="Elder Purple Alpha Square Lit 4">
-		<Texture><File>elderTiles16x16</File><Index>5829</Index></Texture><Light>1.300,1.213,1.031</Light><Color>0x603881</Color>
+		<Texture><File>elderTiles16x16</File><Index>5701</Index></Texture><Light>1.300,1.213,1.031</Light><Color>0x603881</Color>
 		<Animate dx="2.5">Flow</Animate>
 		<Alpha />
 		<Push />
@@ -3047,7 +3411,7 @@
 		<YOffset>.0625</YOffset>
 	</Ground>
 	<Ground type="0xE93A" id="Elder Purple Alpha Square Lit 5">
-		<Texture><File>elderTiles16x16</File><Index>5829</Index></Texture><Light>1.375,1.260,1.019</Light><Color>0x603881</Color>
+		<Texture><File>elderTiles16x16</File><Index>5701</Index></Texture><Light>1.375,1.260,1.019</Light><Color>0x603881</Color>
 		<Animate dx="2.5">Flow</Animate>
 		<Alpha />
 		<Push />
@@ -3055,7 +3419,7 @@
 		<YOffset>.0625</YOffset>
 	</Ground>
 	<Ground type="0xE93B" id="Elder Purple Alpha Square Lit 6">
-		<Texture><File>elderTiles16x16</File><Index>5829</Index></Texture><Light>1.450,1.305,1.000</Light><Color>0x603881</Color>
+		<Texture><File>elderTiles16x16</File><Index>5701</Index></Texture><Light>1.450,1.305,1.000</Light><Color>0x603881</Color>
 		<Animate dx="2.5">Flow</Animate>
 		<Alpha />
 		<Push />
@@ -3063,7 +3427,7 @@
 		<YOffset>.0625</YOffset>
 	</Ground>
 	<Ground type="0xE93C" id="Elder Red Alpha Square">
-		<Texture><File>elderTiles16x16</File><Index>5830</Index></Texture><Color>0x7F3641</Color>
+		<Texture><File>elderTiles16x16</File><Index>5702</Index></Texture><Color>0x7F3641</Color>
 		<Animate dx="-2.5">Flow</Animate>
 		<Alpha />
 		<Push />
@@ -3071,7 +3435,7 @@
 		<YOffset>.0625</YOffset>
 	</Ground>
 	<Ground type="0xE93D" id="Elder Red Alpha Square Lit 1">
-		<Texture><File>elderTiles16x16</File><Index>5830</Index></Texture><Light>1.075,1.057,1.019</Light><Color>0x7F3641</Color>
+		<Texture><File>elderTiles16x16</File><Index>5702</Index></Texture><Light>1.075,1.057,1.019</Light><Color>0x7F3641</Color>
 		<Animate dx="-2.5">Flow</Animate>
 		<Alpha />
 		<Push />
@@ -3079,7 +3443,7 @@
 		<YOffset>.0625</YOffset>
 	</Ground>
 	<Ground type="0xE93E" id="Elder Red Alpha Square Lit 2">
-		<Texture><File>elderTiles16x16</File><Index>5830</Index></Texture><Light>1.150,1.112,1.031</Light><Color>0x7F3641</Color>
+		<Texture><File>elderTiles16x16</File><Index>5702</Index></Texture><Light>1.150,1.112,1.031</Light><Color>0x7F3641</Color>
 		<Animate dx="-2.5">Flow</Animate>
 		<Alpha />
 		<Push />
@@ -3087,7 +3451,7 @@
 		<YOffset>.0625</YOffset>
 	</Ground>
 	<Ground type="0xE93F" id="Elder Red Alpha Square Lit 3">
-		<Texture><File>elderTiles16x16</File><Index>5830</Index></Texture><Light>1.225,1.164,1.035</Light><Color>0x7F3641</Color>
+		<Texture><File>elderTiles16x16</File><Index>5702</Index></Texture><Light>1.225,1.164,1.035</Light><Color>0x7F3641</Color>
 		<Animate dx="-2.5">Flow</Animate>
 		<Alpha />
 		<Push />
@@ -3095,7 +3459,7 @@
 		<YOffset>.0625</YOffset>
 	</Ground>
 	<Ground type="0xE940" id="Elder Red Alpha Square Lit 4">
-		<Texture><File>elderTiles16x16</File><Index>5830</Index></Texture><Light>1.300,1.213,1.031</Light><Color>0x7F3641</Color>
+		<Texture><File>elderTiles16x16</File><Index>5702</Index></Texture><Light>1.300,1.213,1.031</Light><Color>0x7F3641</Color>
 		<Animate dx="-2.5">Flow</Animate>
 		<Alpha />
 		<Push />
@@ -3103,7 +3467,7 @@
 		<YOffset>.0625</YOffset>
 	</Ground>
 	<Ground type="0xE941" id="Elder Red Alpha Square Lit 5">
-		<Texture><File>elderTiles16x16</File><Index>5830</Index></Texture><Light>1.375,1.260,1.019</Light><Color>0x7F3641</Color>
+		<Texture><File>elderTiles16x16</File><Index>5702</Index></Texture><Light>1.375,1.260,1.019</Light><Color>0x7F3641</Color>
 		<Animate dx="-2.5">Flow</Animate>
 		<Alpha />
 		<Push />
@@ -3111,7 +3475,7 @@
 		<YOffset>.0625</YOffset>
 	</Ground>
 	<Ground type="0xE942" id="Elder Red Alpha Square Lit 6">
-		<Texture><File>elderTiles16x16</File><Index>5830</Index></Texture><Light>1.450,1.305,1.000</Light><Color>0x7F3641</Color>
+		<Texture><File>elderTiles16x16</File><Index>5702</Index></Texture><Light>1.450,1.305,1.000</Light><Color>0x7F3641</Color>
 		<Animate dx="-2.5">Flow</Animate>
 		<Alpha />
 		<Push />
@@ -3119,217 +3483,833 @@
 		<YOffset>.0625</YOffset>
 	</Ground>
 	<Ground type="0xE944" id="Elder White Alpha Square">
-		<Texture><File>elderTiles16x16</File><Index>5831</Index></Texture><Mosaic w="4" h="4" run="true"/><Color>0x525771</Color>
+		<Texture><File>elderTiles16x16</File><Index>5703</Index></Texture><Mosaic w="4" h="4" run="true"/><Color>0x525771</Color>
 		<XOffset>.0625</XOffset>
 		<YOffset>.0625</YOffset>
 		<Alpha />
 	</Ground>
 	<Ground type="0xE945" id="Elder White Alpha Square Lit 1">
-		<Texture><File>elderTiles16x16</File><Index>5831</Index></Texture><Mosaic w="4" h="4" run="true"/><Light>1.075,1.057,1.019</Light><Color>0x525771</Color>
+		<Texture><File>elderTiles16x16</File><Index>5703</Index></Texture><Mosaic w="4" h="4" run="true"/><Light>1.075,1.057,1.019</Light><Color>0x525771</Color>
 		<XOffset>.0625</XOffset>
 		<YOffset>.0625</YOffset>
 		<Alpha />
 	</Ground>
 	<Ground type="0xE946" id="Elder White Alpha Square Lit 2">
-		<Texture><File>elderTiles16x16</File><Index>5831</Index></Texture><Mosaic w="4" h="4" run="true"/><Light>1.150,1.112,1.031</Light><Color>0x525771</Color>
+		<Texture><File>elderTiles16x16</File><Index>5703</Index></Texture><Mosaic w="4" h="4" run="true"/><Light>1.150,1.112,1.031</Light><Color>0x525771</Color>
 		<XOffset>.0625</XOffset>
 		<YOffset>.0625</YOffset>
 		<Alpha />
 	</Ground>
 	<Ground type="0xE947" id="Elder White Alpha Square Lit 3">
-		<Texture><File>elderTiles16x16</File><Index>5831</Index></Texture><Mosaic w="4" h="4" run="true"/><Light>1.225,1.164,1.035</Light><Color>0x525771</Color>
+		<Texture><File>elderTiles16x16</File><Index>5703</Index></Texture><Mosaic w="4" h="4" run="true"/><Light>1.225,1.164,1.035</Light><Color>0x525771</Color>
 		<XOffset>.0625</XOffset>
 		<YOffset>.0625</YOffset>
 		<Alpha />
 	</Ground>
 	<Ground type="0xE948" id="Elder White Alpha Square Lit 4">
-		<Texture><File>elderTiles16x16</File><Index>5831</Index></Texture><Mosaic w="4" h="4" run="true"/><Light>1.300,1.213,1.031</Light><Color>0x525771</Color>
+		<Texture><File>elderTiles16x16</File><Index>5703</Index></Texture><Mosaic w="4" h="4" run="true"/><Light>1.300,1.213,1.031</Light><Color>0x525771</Color>
 		<XOffset>.0625</XOffset>
 		<YOffset>.0625</YOffset>
 		<Alpha />
 	</Ground>
 	<Ground type="0xE949" id="Elder White Alpha Square Lit 5">
-		<Texture><File>elderTiles16x16</File><Index>5831</Index></Texture><Mosaic w="4" h="4" run="true"/><Light>1.375,1.260,1.019</Light><Color>0x525771</Color>
+		<Texture><File>elderTiles16x16</File><Index>5703</Index></Texture><Mosaic w="4" h="4" run="true"/><Light>1.375,1.260,1.019</Light><Color>0x525771</Color>
 		<XOffset>.0625</XOffset>
 		<YOffset>.0625</YOffset>
 		<Alpha />
 	</Ground>
 	<Ground type="0xE94A" id="Elder White Alpha Square Lit 6">
-		<Texture><File>elderTiles16x16</File><Index>5831</Index></Texture><Mosaic w="4" h="4" run="true"/><Light>1.450,1.305,1.000</Light><Color>0x525771</Color>
+		<Texture><File>elderTiles16x16</File><Index>5703</Index></Texture><Mosaic w="4" h="4" run="true"/><Light>1.450,1.305,1.000</Light><Color>0x525771</Color>
 		<XOffset>.0625</XOffset>
 		<YOffset>.0625</YOffset>
 		<Alpha />
 	</Ground>
 	<Ground type="0xE800" id="Elder Cracked Sandstone Tile">
-		<Texture><File>elderTiles16x16</File><Index>5847</Index></Texture><Mosaic w="8" h="8" run="true"/><Color>0x534126</Color>
+		<Texture><File>elderTiles16x16</File><Index>5719</Index></Texture><Mosaic w="8" h="8" run="true"/><Color>0x534126</Color>
 	</Ground>
 	<Ground type="0xE801" id="Elder Cracked Sandstone Tile Lit 1">
-		<Texture><File>elderTiles16x16</File><Index>5847</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.075,1.057,1.019</Light><Color>0x534126</Color>
+		<Texture><File>elderTiles16x16</File><Index>5719</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.075,1.057,1.019</Light><Color>0x534126</Color>
 	</Ground>
 	<Ground type="0xE802" id="Elder Cracked Sandstone Tile Lit 2">
-		<Texture><File>elderTiles16x16</File><Index>5847</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.150,1.112,1.031</Light><Color>0x534126</Color>
+		<Texture><File>elderTiles16x16</File><Index>5719</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.150,1.112,1.031</Light><Color>0x534126</Color>
 	</Ground>
 	<Ground type="0xE803" id="Elder Cracked Sandstone Tile Lit 3">
-		<Texture><File>elderTiles16x16</File><Index>5847</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.225,1.164,1.035</Light><Color>0x534126</Color>
+		<Texture><File>elderTiles16x16</File><Index>5719</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.225,1.164,1.035</Light><Color>0x534126</Color>
 	</Ground>
 	<Ground type="0xE804" id="Elder Cracked Sandstone Tile Lit 4">
-		<Texture><File>elderTiles16x16</File><Index>5847</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.300,1.213,1.031</Light><Color>0x534126</Color>
+		<Texture><File>elderTiles16x16</File><Index>5719</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.300,1.213,1.031</Light><Color>0x534126</Color>
 	</Ground>
 	<Ground type="0xE805" id="Elder Cracked Sandstone Tile Lit 5">
-		<Texture><File>elderTiles16x16</File><Index>5847</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.375,1.260,1.019</Light><Color>0x534126</Color>
+		<Texture><File>elderTiles16x16</File><Index>5719</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.375,1.260,1.019</Light><Color>0x534126</Color>
 	</Ground>
 	<Ground type="0xE806" id="Elder Cracked Sandstone Tile Lit 6">
-		<Texture><File>elderTiles16x16</File><Index>5847</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.450,1.305,1.000</Light><Color>0x534126</Color>
+		<Texture><File>elderTiles16x16</File><Index>5719</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.450,1.305,1.000</Light><Color>0x534126</Color>
 	</Ground>
 	<Ground type="0xE80E" id="Elder Missing Tile">
-		<Texture><File>elderTiles16x16</File><Index>5911</Index></Texture><Mosaic w="8" h="8" run="true"/><Color>0x735830</Color>
+		<Texture><File>elderTiles16x16</File><Index>5783</Index></Texture><Mosaic w="8" h="8" run="true"/><Color>0x735830</Color>
 		<Speed>0.9</Speed>
 	</Ground>
 	<Ground type="0xE80F" id="Elder Missing Tile Lit 1">
-		<Texture><File>elderTiles16x16</File><Index>5911</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.075,1.057,1.019</Light><Color>0x735830</Color>
+		<Texture><File>elderTiles16x16</File><Index>5783</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.075,1.057,1.019</Light><Color>0x735830</Color>
 		<Speed>0.9</Speed>
 	</Ground>
 	<Ground type="0xE810" id="Elder Missing Tile Lit 2">
-		<Texture><File>elderTiles16x16</File><Index>5911</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.150,1.112,1.031</Light><Color>0x735830</Color>
+		<Texture><File>elderTiles16x16</File><Index>5783</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.150,1.112,1.031</Light><Color>0x735830</Color>
 		<Speed>0.9</Speed>
 	</Ground>
 	<Ground type="0xE811" id="Elder Missing Tile Lit 3">
-		<Texture><File>elderTiles16x16</File><Index>5911</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.225,1.164,1.035</Light><Color>0x735830</Color>
+		<Texture><File>elderTiles16x16</File><Index>5783</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.225,1.164,1.035</Light><Color>0x735830</Color>
 		<Speed>0.9</Speed>
 	</Ground>
 	<Ground type="0xE812" id="Elder Missing Tile Lit 4">
-		<Texture><File>elderTiles16x16</File><Index>5911</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.300,1.213,1.031</Light><Color>0x735830</Color>
+		<Texture><File>elderTiles16x16</File><Index>5783</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.300,1.213,1.031</Light><Color>0x735830</Color>
 		<Speed>0.9</Speed>
 	</Ground>
 	<Ground type="0xE813" id="Elder Missing Tile Lit 5">
-		<Texture><File>elderTiles16x16</File><Index>5911</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.375,1.260,1.019</Light><Color>0x735830</Color>
+		<Texture><File>elderTiles16x16</File><Index>5783</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.375,1.260,1.019</Light><Color>0x735830</Color>
 		<Speed>0.9</Speed>
 	</Ground>
 	<Ground type="0xE814" id="Elder Missing Tile Lit 6">
-		<Texture><File>elderTiles16x16</File><Index>5911</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.450,1.305,1.000</Light><Color>0x735830</Color>
+		<Texture><File>elderTiles16x16</File><Index>5783</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.450,1.305,1.000</Light><Color>0x735830</Color>
 		<Speed>0.9</Speed>
 	</Ground>
 	<Ground type="0xE815" id="Elder Sand Covered Tile">
-		<Texture><File>elderTiles16x16</File><Index>5975</Index></Texture><Mosaic w="8" h="8" run="true"/><Color>0x665130</Color>
+		<Texture><File>elderTiles16x16</File><Index>5847</Index></Texture><Mosaic w="8" h="8" run="true"/><Color>0x665130</Color>
 		<BlendPriority>3</BlendPriority>
 	</Ground>
 	<Ground type="0xE816" id="Elder Sand Covered Tile Lit 1">
-		<Texture><File>elderTiles16x16</File><Index>5975</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.075,1.057,1.019</Light><Color>0x665130</Color>
+		<Texture><File>elderTiles16x16</File><Index>5847</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.075,1.057,1.019</Light><Color>0x665130</Color>
 		<BlendPriority>3</BlendPriority>
 	</Ground>
 	<Ground type="0xE817" id="Elder Sand Covered Tile Lit 2">
-		<Texture><File>elderTiles16x16</File><Index>5975</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.150,1.112,1.031</Light><Color>0x665130</Color>
+		<Texture><File>elderTiles16x16</File><Index>5847</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.150,1.112,1.031</Light><Color>0x665130</Color>
 		<BlendPriority>3</BlendPriority>
 	</Ground>
 	<Ground type="0xE818" id="Elder Sand Covered Tile Lit 3">
-		<Texture><File>elderTiles16x16</File><Index>5975</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.225,1.164,1.035</Light><Color>0x665130</Color>
+		<Texture><File>elderTiles16x16</File><Index>5847</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.225,1.164,1.035</Light><Color>0x665130</Color>
 		<BlendPriority>3</BlendPriority>
 	</Ground>
 	<Ground type="0xE819" id="Elder Sand Covered Tile Lit 4">
-		<Texture><File>elderTiles16x16</File><Index>5975</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.300,1.213,1.031</Light><Color>0x665130</Color>
+		<Texture><File>elderTiles16x16</File><Index>5847</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.300,1.213,1.031</Light><Color>0x665130</Color>
 		<BlendPriority>3</BlendPriority>
 	</Ground>
 	<Ground type="0xE81A" id="Elder Sand Covered Tile Lit 5">
-		<Texture><File>elderTiles16x16</File><Index>5975</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.375,1.260,1.019</Light><Color>0x665130</Color>
+		<Texture><File>elderTiles16x16</File><Index>5847</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.375,1.260,1.019</Light><Color>0x665130</Color>
 		<BlendPriority>3</BlendPriority>
 	</Ground>
 	<Ground type="0xE81B" id="Elder Sand Covered Tile Lit 6">
-		<Texture><File>elderTiles16x16</File><Index>5975</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.450,1.305,1.000</Light><Color>0x665130</Color>
+		<Texture><File>elderTiles16x16</File><Index>5847</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.450,1.305,1.000</Light><Color>0x665130</Color>
 		<BlendPriority>3</BlendPriority>
 	</Ground>
 	<Ground type="0xE81C" id="Elder Sandstone Tile">
-		<Texture><File>elderTiles16x16</File><Index>6039</Index></Texture><Mosaic w="8" h="8" run="true"/><Color>0x574528</Color>
+		<Texture><File>elderTiles16x16</File><Index>5911</Index></Texture><Mosaic w="8" h="8" run="true"/><Color>0x574528</Color>
 		<BlendPriority>1</BlendPriority>
 	</Ground>
 	<Ground type="0xE81D" id="Elder Sandstone Tile Lit 1">
-		<Texture><File>elderTiles16x16</File><Index>6039</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.075,1.057,1.019</Light><Color>0x574528</Color>
+		<Texture><File>elderTiles16x16</File><Index>5911</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.075,1.057,1.019</Light><Color>0x574528</Color>
 		<BlendPriority>1</BlendPriority>
 	</Ground>
 	<Ground type="0xE81E" id="Elder Sandstone Tile Lit 2">
-		<Texture><File>elderTiles16x16</File><Index>6039</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.150,1.112,1.031</Light><Color>0x574528</Color>
+		<Texture><File>elderTiles16x16</File><Index>5911</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.150,1.112,1.031</Light><Color>0x574528</Color>
 		<BlendPriority>1</BlendPriority>
 	</Ground>
 	<Ground type="0xE81F" id="Elder Sandstone Tile Lit 3">
-		<Texture><File>elderTiles16x16</File><Index>6039</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.225,1.164,1.035</Light><Color>0x574528</Color>
+		<Texture><File>elderTiles16x16</File><Index>5911</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.225,1.164,1.035</Light><Color>0x574528</Color>
 		<BlendPriority>1</BlendPriority>
 	</Ground>
 	<Ground type="0xE820" id="Elder Sandstone Tile Lit 4">
-		<Texture><File>elderTiles16x16</File><Index>6039</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.300,1.213,1.031</Light><Color>0x574528</Color>
+		<Texture><File>elderTiles16x16</File><Index>5911</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.300,1.213,1.031</Light><Color>0x574528</Color>
 		<BlendPriority>1</BlendPriority>
 	</Ground>
 	<Ground type="0xE821" id="Elder Sandstone Tile Lit 5">
-		<Texture><File>elderTiles16x16</File><Index>6039</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.375,1.260,1.019</Light><Color>0x574528</Color>
+		<Texture><File>elderTiles16x16</File><Index>5911</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.375,1.260,1.019</Light><Color>0x574528</Color>
 		<BlendPriority>1</BlendPriority>
 	</Ground>
 	<Ground type="0xE822" id="Elder Sandstone Tile Lit 6">
-		<Texture><File>elderTiles16x16</File><Index>6039</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.450,1.305,1.000</Light><Color>0x574528</Color>
+		<Texture><File>elderTiles16x16</File><Index>5911</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.450,1.305,1.000</Light><Color>0x574528</Color>
 		<BlendPriority>1</BlendPriority>
 	</Ground>
 	<Ground type="0xE94B" id="Elder Grey Circle">
-		<Texture><File>elderTiles16x16</File><Index>6103</Index></Texture><Mosaic w="4" h="4" run="true"/><Color>0x313C45</Color>
+		<Texture><File>elderTiles16x16</File><Index>5975</Index></Texture><Mosaic w="4" h="4" run="true"/><Color>0x313C45</Color>
 	</Ground>
 	<Ground type="0xE94C" id="Elder Grey Circle Lit 1">
-		<Texture><File>elderTiles16x16</File><Index>6103</Index></Texture><Mosaic w="4" h="4" run="true"/><Light>1.075,1.057,1.019</Light><Color>0x313C45</Color>
+		<Texture><File>elderTiles16x16</File><Index>5975</Index></Texture><Mosaic w="4" h="4" run="true"/><Light>1.075,1.057,1.019</Light><Color>0x313C45</Color>
 	</Ground>
 	<Ground type="0xE94D" id="Elder Grey Circle Lit 2">
-		<Texture><File>elderTiles16x16</File><Index>6103</Index></Texture><Mosaic w="4" h="4" run="true"/><Light>1.150,1.112,1.031</Light><Color>0x313C45</Color>
+		<Texture><File>elderTiles16x16</File><Index>5975</Index></Texture><Mosaic w="4" h="4" run="true"/><Light>1.150,1.112,1.031</Light><Color>0x313C45</Color>
 	</Ground>
 	<Ground type="0xE94E" id="Elder Grey Circle Lit 3">
-		<Texture><File>elderTiles16x16</File><Index>6103</Index></Texture><Mosaic w="4" h="4" run="true"/><Light>1.225,1.164,1.035</Light><Color>0x313C45</Color>
+		<Texture><File>elderTiles16x16</File><Index>5975</Index></Texture><Mosaic w="4" h="4" run="true"/><Light>1.225,1.164,1.035</Light><Color>0x313C45</Color>
 	</Ground>
 	<Ground type="0xE94F" id="Elder Grey Circle Lit 4">
-		<Texture><File>elderTiles16x16</File><Index>6103</Index></Texture><Mosaic w="4" h="4" run="true"/><Light>1.300,1.213,1.031</Light><Color>0x313C45</Color>
+		<Texture><File>elderTiles16x16</File><Index>5975</Index></Texture><Mosaic w="4" h="4" run="true"/><Light>1.300,1.213,1.031</Light><Color>0x313C45</Color>
 	</Ground>
 	<Ground type="0xE950" id="Elder Grey Circle Lit 5">
-		<Texture><File>elderTiles16x16</File><Index>6103</Index></Texture><Mosaic w="4" h="4" run="true"/><Light>1.375,1.260,1.019</Light><Color>0x313C45</Color>
+		<Texture><File>elderTiles16x16</File><Index>5975</Index></Texture><Mosaic w="4" h="4" run="true"/><Light>1.375,1.260,1.019</Light><Color>0x313C45</Color>
 	</Ground>
 	<Ground type="0xE951" id="Elder Grey Circle Lit 6">
-		<Texture><File>elderTiles16x16</File><Index>6103</Index></Texture><Mosaic w="4" h="4" run="true"/><Light>1.450,1.305,1.000</Light><Color>0x313C45</Color>
+		<Texture><File>elderTiles16x16</File><Index>5975</Index></Texture><Mosaic w="4" h="4" run="true"/><Light>1.450,1.305,1.000</Light><Color>0x313C45</Color>
 	</Ground>
 	<Ground type="0xE952" id="Elder Grey Closed">
-		<Texture><File>elderTiles16x16</File><Index>6119</Index></Texture><Mosaic w="8" h="8" run="true"/><Color>0x343C45</Color>
+		<Texture><File>elderTiles16x16</File><Index>5991</Index></Texture><Mosaic w="8" h="8" run="true"/><Color>0x343C45</Color>
 	</Ground>
 	<Ground type="0xE953" id="Elder Grey Closed Lit 1">
-		<Texture><File>elderTiles16x16</File><Index>6119</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.075,1.057,1.019</Light><Color>0x343C45</Color>
+		<Texture><File>elderTiles16x16</File><Index>5991</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.075,1.057,1.019</Light><Color>0x343C45</Color>
 	</Ground>
 	<Ground type="0xE954" id="Elder Grey Closed Lit 2">
-		<Texture><File>elderTiles16x16</File><Index>6119</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.150,1.112,1.031</Light><Color>0x343C45</Color>
+		<Texture><File>elderTiles16x16</File><Index>5991</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.150,1.112,1.031</Light><Color>0x343C45</Color>
 	</Ground>
 	<Ground type="0xE955" id="Elder Grey Closed Lit 3">
-		<Texture><File>elderTiles16x16</File><Index>6119</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.225,1.164,1.035</Light><Color>0x343C45</Color>
+		<Texture><File>elderTiles16x16</File><Index>5991</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.225,1.164,1.035</Light><Color>0x343C45</Color>
 	</Ground>
 	<Ground type="0xE956" id="Elder Grey Closed Lit 4">
-		<Texture><File>elderTiles16x16</File><Index>6119</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.300,1.213,1.031</Light><Color>0x343C45</Color>
+		<Texture><File>elderTiles16x16</File><Index>5991</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.300,1.213,1.031</Light><Color>0x343C45</Color>
 	</Ground>
 	<Ground type="0xE957" id="Elder Grey Closed Lit 5">
-		<Texture><File>elderTiles16x16</File><Index>6119</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.375,1.260,1.019</Light><Color>0x343C45</Color>
+		<Texture><File>elderTiles16x16</File><Index>5991</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.375,1.260,1.019</Light><Color>0x343C45</Color>
 	</Ground>
 	<Ground type="0xE958" id="Elder Grey Closed Lit 6">
-		<Texture><File>elderTiles16x16</File><Index>6119</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.450,1.305,1.000</Light><Color>0x343C45</Color>
+		<Texture><File>elderTiles16x16</File><Index>5991</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.450,1.305,1.000</Light><Color>0x343C45</Color>
 	</Ground>
 	<Ground type="0xE959" id="Elder Grey Quad">
-		<Texture><File>elderTiles16x16</File><Index>6183</Index></Texture><Mosaic w="8" h="8" run="true"/><Color>0x2F4441</Color>
+		<Texture><File>elderTiles16x16</File><Index>6055</Index></Texture><Mosaic w="8" h="8" run="true"/><Color>0x2F4441</Color>
 	</Ground>
 	<Ground type="0xE95A" id="Elder Grey Quad Lit 1">
-		<Texture><File>elderTiles16x16</File><Index>6183</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.075,1.057,1.019</Light><Color>0x2F4441</Color>
+		<Texture><File>elderTiles16x16</File><Index>6055</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.075,1.057,1.019</Light><Color>0x2F4441</Color>
 	</Ground>
 	<Ground type="0xE95B" id="Elder Grey Quad Lit 2">
-		<Texture><File>elderTiles16x16</File><Index>6183</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.150,1.112,1.031</Light><Color>0x2F4441</Color>
+		<Texture><File>elderTiles16x16</File><Index>6055</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.150,1.112,1.031</Light><Color>0x2F4441</Color>
 	</Ground>
 	<Ground type="0xE95C" id="Elder Grey Quad Lit 3">
-		<Texture><File>elderTiles16x16</File><Index>6183</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.225,1.164,1.035</Light><Color>0x2F4441</Color>
+		<Texture><File>elderTiles16x16</File><Index>6055</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.225,1.164,1.035</Light><Color>0x2F4441</Color>
 	</Ground>
 	<Ground type="0xE95D" id="Elder Grey Quad Lit 4">
-		<Texture><File>elderTiles16x16</File><Index>6183</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.300,1.213,1.031</Light><Color>0x2F4441</Color>
+		<Texture><File>elderTiles16x16</File><Index>6055</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.300,1.213,1.031</Light><Color>0x2F4441</Color>
 	</Ground>
 	<Ground type="0xE95E" id="Elder Grey Quad Lit 5">
-		<Texture><File>elderTiles16x16</File><Index>6183</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.375,1.260,1.019</Light><Color>0x2F4441</Color>
+		<Texture><File>elderTiles16x16</File><Index>6055</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.375,1.260,1.019</Light><Color>0x2F4441</Color>
 	</Ground>
 	<Ground type="0xE95F" id="Elder Grey Quad Lit 6">
-		<Texture><File>elderTiles16x16</File><Index>6183</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.450,1.305,1.000</Light><Color>0x2F4441</Color>
+		<Texture><File>elderTiles16x16</File><Index>6055</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.450,1.305,1.000</Light><Color>0x2F4441</Color>
+	</Ground>
+	<Ground type="0xEBA6" id="Elder Blue Open">
+		<Texture>
+			<File>elderAssets8x8</File>
+			<Index>0x67b</Index>
+		</Texture>
+	</Ground>
+	<Ground type="0xEBA7" id="Elder Blue Open Lit 1">
+		<Texture>
+			<File>elderAssets8x8</File>
+			<Index>0x67c</Index>
+		</Texture>
+	</Ground>
+	<Ground type="0xEBA8" id="Elder Blue Open Lit 2">
+		<Texture>
+			<File>elderAssets8x8</File>
+			<Index>0x67d</Index>
+		</Texture>
+	</Ground>
+	<Ground type="0xEBA9" id="Elder Blue Open Lit 3">
+		<Texture>
+			<File>elderAssets8x8</File>
+			<Index>0x67e</Index>
+		</Texture>
+	</Ground>
+	<Ground type="0xEBAA" id="Elder Blue Open Lit 4">
+		<Texture>
+			<File>elderAssets8x8</File>
+			<Index>0x67f</Index>
+		</Texture>
+	</Ground>
+	<Ground type="0xEBAB" id="Elder Blue Open Lit 5">
+		<Texture>
+			<File>elderAssets8x8</File>
+			<Index>0x680</Index>
+		</Texture>
+	</Ground>
+	<Ground type="0xEBAC" id="Elder Blue Open Lit 6">
+		<Texture>
+			<File>elderAssets8x8</File>
+			<Index>0x681</Index>
+		</Texture>
+	</Ground>
+	<Ground type="0xEBAD" id="Elder EH Floor">
+		<Texture>
+			<File>elderAssets8x8</File>
+			<Index>0x682</Index>
+		</Texture>
+		<BlendPriority>7</BlendPriority>
+	</Ground>
+	<Ground type="0xEBAE" id="Elder EH Floor Lit 1">
+		<Texture>
+			<File>elderAssets8x8</File>
+			<Index>0x683</Index>
+		</Texture>
+		<BlendPriority>7</BlendPriority>
+	</Ground>
+	<Ground type="0xEBAF" id="Elder EH Floor Lit 2">
+		<Texture>
+			<File>elderAssets8x8</File>
+			<Index>0x684</Index>
+		</Texture>
+		<BlendPriority>7</BlendPriority>
+	</Ground>
+	<Ground type="0xEBB0" id="Elder EH Floor Lit 3">
+		<Texture>
+			<File>elderAssets8x8</File>
+			<Index>0x685</Index>
+		</Texture>
+		<BlendPriority>7</BlendPriority>
+	</Ground>
+	<Ground type="0xEBB1" id="Elder EH Floor Lit 4">
+		<Texture>
+			<File>elderAssets8x8</File>
+			<Index>0x686</Index>
+		</Texture>
+		<BlendPriority>7</BlendPriority>
+	</Ground>
+	<Ground type="0xEBB2" id="Elder EH Floor Lit 5">
+		<Texture>
+			<File>elderAssets8x8</File>
+			<Index>0x687</Index>
+		</Texture>
+		<BlendPriority>7</BlendPriority>
+	</Ground>
+	<Ground type="0xEBB3" id="Elder EH Floor Lit 6">
+		<Texture>
+			<File>elderAssets8x8</File>
+			<Index>0x688</Index>
+		</Texture>
+		<BlendPriority>7</BlendPriority>
+	</Ground>
+	<Ground type="0xEBB4" id="Elder EH UnderPartialFloor Venom">
+		<Texture>
+			<File>elderAssets8x8</File>
+			<Index>0x689</Index>
+		</Texture>
+		<Speed>0.75</Speed>
+		<Animate dx=".2" dy=".2">Flow</Animate>
+		<BlendPriority>3</BlendPriority>
+		<DisplayId>Killer Honey</DisplayId>
+	</Ground>
+	<Ground type="0xEBB5" id="Elder EH UnderPartialFloor Venom Lit 1">
+		<Texture>
+			<File>elderAssets8x8</File>
+			<Index>0x68a</Index>
+		</Texture>
+		<Speed>0.75</Speed>
+		<Animate dx=".2" dy=".2">Flow</Animate>
+		<BlendPriority>3</BlendPriority>
+		<DisplayId>Killer Honey</DisplayId>
+	</Ground>
+	<Ground type="0xEBB6" id="Elder EH UnderPartialFloor Venom Lit 2">
+		<Texture>
+			<File>elderAssets8x8</File>
+			<Index>0x68b</Index>
+		</Texture>
+		<Speed>0.75</Speed>
+		<Animate dx=".2" dy=".2">Flow</Animate>
+		<BlendPriority>3</BlendPriority>
+		<DisplayId>Killer Honey</DisplayId>
+	</Ground>
+	<Ground type="0xEBB7" id="Elder EH UnderPartialFloor Venom Lit 3">
+		<Texture>
+			<File>elderAssets8x8</File>
+			<Index>0x68c</Index>
+		</Texture>
+		<Speed>0.75</Speed>
+		<Animate dx=".2" dy=".2">Flow</Animate>
+		<BlendPriority>3</BlendPriority>
+		<DisplayId>Killer Honey</DisplayId>
+	</Ground>
+	<Ground type="0xEBB8" id="Elder EH UnderPartialFloor Venom Lit 4">
+		<Texture>
+			<File>elderAssets8x8</File>
+			<Index>0x68d</Index>
+		</Texture>
+		<Speed>0.75</Speed>
+		<Animate dx=".2" dy=".2">Flow</Animate>
+		<BlendPriority>3</BlendPriority>
+		<DisplayId>Killer Honey</DisplayId>
+	</Ground>
+	<Ground type="0xEBB9" id="Elder EH UnderPartialFloor Venom Lit 5">
+		<Texture>
+			<File>elderAssets8x8</File>
+			<Index>0x68e</Index>
+		</Texture>
+		<Speed>0.75</Speed>
+		<Animate dx=".2" dy=".2">Flow</Animate>
+		<BlendPriority>3</BlendPriority>
+		<DisplayId>Killer Honey</DisplayId>
+	</Ground>
+	<Ground type="0xEBBA" id="Elder EH UnderPartialFloor Venom Lit 6">
+		<Texture>
+			<File>elderAssets8x8</File>
+			<Index>0x68f</Index>
+		</Texture>
+		<Speed>0.75</Speed>
+		<Animate dx=".2" dy=".2">Flow</Animate>
+		<BlendPriority>3</BlendPriority>
+		<DisplayId>Killer Honey</DisplayId>
+	</Ground>
+	<Ground type="0xEBBB" id="Elder Ice Slide Dark">
+		<RandomTexture>
+			<Texture>
+				<File>d3LofiObjEmbed</File>
+				<Index>0x140</Index>
+			</Texture>
+			<Texture>
+				<File>d3LofiObjEmbed</File>
+				<Index>0x141</Index>
+			</Texture>
+			<Texture>
+				<File>d3LofiObjEmbed</File>
+				<Index>0x142</Index>
+			</Texture>
+			<Texture>
+				<File>d3LofiObjEmbed</File>
+				<Index>0x143</Index>
+			</Texture>
+			<Texture>
+				<File>d3LofiObjEmbed</File>
+				<Index>0x144</Index>
+			</Texture>
+			<Texture>
+				<File>d3LofiObjEmbed</File>
+				<Index>0x145</Index>
+			</Texture>
+			<Texture>
+				<File>d3LofiObjEmbed</File>
+				<Index>0x145</Index>
+			</Texture>
+			<Texture>
+				<File>d3LofiObjEmbed</File>
+				<Index>0x145</Index>
+			</Texture>
+			<Texture>
+				<File>d3LofiObjEmbed</File>
+				<Index>0x145</Index>
+			</Texture>
+			<Texture>
+				<File>d3LofiObjEmbed</File>
+				<Index>0x146</Index>
+			</Texture>
+			<Texture>
+				<File>d3LofiObjEmbed</File>
+				<Index>0x147</Index>
+			</Texture>
+		</RandomTexture>
+		<SlideAmount>0.95</SlideAmount>
+		<BlendPriority>16</BlendPriority>
+		<Speed>1</Speed>
+	</Ground>
+	<Ground type="0xEBBC" id="Elder Ice Slide Dark Lit 1">
+		<RandomTexture>
+			<Texture>
+				<File>d3LofiObjEmbed</File>
+				<Index>0x140</Index>
+			</Texture>
+			<Texture>
+				<File>d3LofiObjEmbed</File>
+				<Index>0x141</Index>
+			</Texture>
+			<Texture>
+				<File>d3LofiObjEmbed</File>
+				<Index>0x142</Index>
+			</Texture>
+			<Texture>
+				<File>d3LofiObjEmbed</File>
+				<Index>0x143</Index>
+			</Texture>
+			<Texture>
+				<File>d3LofiObjEmbed</File>
+				<Index>0x144</Index>
+			</Texture>
+			<Texture>
+				<File>d3LofiObjEmbed</File>
+				<Index>0x145</Index>
+			</Texture>
+			<Texture>
+				<File>d3LofiObjEmbed</File>
+				<Index>0x145</Index>
+			</Texture>
+			<Texture>
+				<File>d3LofiObjEmbed</File>
+				<Index>0x145</Index>
+			</Texture>
+			<Texture>
+				<File>d3LofiObjEmbed</File>
+				<Index>0x145</Index>
+			</Texture>
+			<Texture>
+				<File>d3LofiObjEmbed</File>
+				<Index>0x146</Index>
+			</Texture>
+			<Texture>
+				<File>d3LofiObjEmbed</File>
+				<Index>0x147</Index>
+			</Texture>
+		</RandomTexture>
+		<SlideAmount>0.95</SlideAmount>
+		<BlendPriority>16</BlendPriority>
+		<Speed>1</Speed>
+	</Ground>
+	<Ground type="0xEBBD" id="Elder Ice Slide Dark Lit 2">
+		<RandomTexture>
+			<Texture>
+				<File>d3LofiObjEmbed</File>
+				<Index>0x140</Index>
+			</Texture>
+			<Texture>
+				<File>d3LofiObjEmbed</File>
+				<Index>0x141</Index>
+			</Texture>
+			<Texture>
+				<File>d3LofiObjEmbed</File>
+				<Index>0x142</Index>
+			</Texture>
+			<Texture>
+				<File>d3LofiObjEmbed</File>
+				<Index>0x143</Index>
+			</Texture>
+			<Texture>
+				<File>d3LofiObjEmbed</File>
+				<Index>0x144</Index>
+			</Texture>
+			<Texture>
+				<File>d3LofiObjEmbed</File>
+				<Index>0x145</Index>
+			</Texture>
+			<Texture>
+				<File>d3LofiObjEmbed</File>
+				<Index>0x145</Index>
+			</Texture>
+			<Texture>
+				<File>d3LofiObjEmbed</File>
+				<Index>0x145</Index>
+			</Texture>
+			<Texture>
+				<File>d3LofiObjEmbed</File>
+				<Index>0x145</Index>
+			</Texture>
+			<Texture>
+				<File>d3LofiObjEmbed</File>
+				<Index>0x146</Index>
+			</Texture>
+			<Texture>
+				<File>d3LofiObjEmbed</File>
+				<Index>0x147</Index>
+			</Texture>
+		</RandomTexture>
+		<SlideAmount>0.95</SlideAmount>
+		<BlendPriority>16</BlendPriority>
+		<Speed>1</Speed>
+	</Ground>
+	<Ground type="0xEBBE" id="Elder Ice Slide Dark Lit 3">
+		<RandomTexture>
+			<Texture>
+				<File>d3LofiObjEmbed</File>
+				<Index>0x140</Index>
+			</Texture>
+			<Texture>
+				<File>d3LofiObjEmbed</File>
+				<Index>0x141</Index>
+			</Texture>
+			<Texture>
+				<File>d3LofiObjEmbed</File>
+				<Index>0x142</Index>
+			</Texture>
+			<Texture>
+				<File>d3LofiObjEmbed</File>
+				<Index>0x143</Index>
+			</Texture>
+			<Texture>
+				<File>d3LofiObjEmbed</File>
+				<Index>0x144</Index>
+			</Texture>
+			<Texture>
+				<File>d3LofiObjEmbed</File>
+				<Index>0x145</Index>
+			</Texture>
+			<Texture>
+				<File>d3LofiObjEmbed</File>
+				<Index>0x145</Index>
+			</Texture>
+			<Texture>
+				<File>d3LofiObjEmbed</File>
+				<Index>0x145</Index>
+			</Texture>
+			<Texture>
+				<File>d3LofiObjEmbed</File>
+				<Index>0x145</Index>
+			</Texture>
+			<Texture>
+				<File>d3LofiObjEmbed</File>
+				<Index>0x146</Index>
+			</Texture>
+			<Texture>
+				<File>d3LofiObjEmbed</File>
+				<Index>0x147</Index>
+			</Texture>
+		</RandomTexture>
+		<SlideAmount>0.95</SlideAmount>
+		<BlendPriority>16</BlendPriority>
+		<Speed>1</Speed>
+	</Ground>
+	<Ground type="0xEBBF" id="Elder Ice Slide Dark Lit 4">
+		<RandomTexture>
+			<Texture>
+				<File>d3LofiObjEmbed</File>
+				<Index>0x140</Index>
+			</Texture>
+			<Texture>
+				<File>d3LofiObjEmbed</File>
+				<Index>0x141</Index>
+			</Texture>
+			<Texture>
+				<File>d3LofiObjEmbed</File>
+				<Index>0x142</Index>
+			</Texture>
+			<Texture>
+				<File>d3LofiObjEmbed</File>
+				<Index>0x143</Index>
+			</Texture>
+			<Texture>
+				<File>d3LofiObjEmbed</File>
+				<Index>0x144</Index>
+			</Texture>
+			<Texture>
+				<File>d3LofiObjEmbed</File>
+				<Index>0x145</Index>
+			</Texture>
+			<Texture>
+				<File>d3LofiObjEmbed</File>
+				<Index>0x145</Index>
+			</Texture>
+			<Texture>
+				<File>d3LofiObjEmbed</File>
+				<Index>0x145</Index>
+			</Texture>
+			<Texture>
+				<File>d3LofiObjEmbed</File>
+				<Index>0x145</Index>
+			</Texture>
+			<Texture>
+				<File>d3LofiObjEmbed</File>
+				<Index>0x146</Index>
+			</Texture>
+			<Texture>
+				<File>d3LofiObjEmbed</File>
+				<Index>0x147</Index>
+			</Texture>
+		</RandomTexture>
+		<SlideAmount>0.95</SlideAmount>
+		<BlendPriority>16</BlendPriority>
+		<Speed>1</Speed>
+	</Ground>
+	<Ground type="0xEBC0" id="Elder Ice Slide Dark Lit 5">
+		<RandomTexture>
+			<Texture>
+				<File>d3LofiObjEmbed</File>
+				<Index>0x140</Index>
+			</Texture>
+			<Texture>
+				<File>d3LofiObjEmbed</File>
+				<Index>0x141</Index>
+			</Texture>
+			<Texture>
+				<File>d3LofiObjEmbed</File>
+				<Index>0x142</Index>
+			</Texture>
+			<Texture>
+				<File>d3LofiObjEmbed</File>
+				<Index>0x143</Index>
+			</Texture>
+			<Texture>
+				<File>d3LofiObjEmbed</File>
+				<Index>0x144</Index>
+			</Texture>
+			<Texture>
+				<File>d3LofiObjEmbed</File>
+				<Index>0x145</Index>
+			</Texture>
+			<Texture>
+				<File>d3LofiObjEmbed</File>
+				<Index>0x145</Index>
+			</Texture>
+			<Texture>
+				<File>d3LofiObjEmbed</File>
+				<Index>0x145</Index>
+			</Texture>
+			<Texture>
+				<File>d3LofiObjEmbed</File>
+				<Index>0x145</Index>
+			</Texture>
+			<Texture>
+				<File>d3LofiObjEmbed</File>
+				<Index>0x146</Index>
+			</Texture>
+			<Texture>
+				<File>d3LofiObjEmbed</File>
+				<Index>0x147</Index>
+			</Texture>
+		</RandomTexture>
+		<SlideAmount>0.95</SlideAmount>
+		<BlendPriority>16</BlendPriority>
+		<Speed>1</Speed>
+	</Ground>
+	<Ground type="0xEBC1" id="Elder Ice Slide Dark Lit 6">
+		<RandomTexture>
+			<Texture>
+				<File>d3LofiObjEmbed</File>
+				<Index>0x140</Index>
+			</Texture>
+			<Texture>
+				<File>d3LofiObjEmbed</File>
+				<Index>0x141</Index>
+			</Texture>
+			<Texture>
+				<File>d3LofiObjEmbed</File>
+				<Index>0x142</Index>
+			</Texture>
+			<Texture>
+				<File>d3LofiObjEmbed</File>
+				<Index>0x143</Index>
+			</Texture>
+			<Texture>
+				<File>d3LofiObjEmbed</File>
+				<Index>0x144</Index>
+			</Texture>
+			<Texture>
+				<File>d3LofiObjEmbed</File>
+				<Index>0x145</Index>
+			</Texture>
+			<Texture>
+				<File>d3LofiObjEmbed</File>
+				<Index>0x145</Index>
+			</Texture>
+			<Texture>
+				<File>d3LofiObjEmbed</File>
+				<Index>0x145</Index>
+			</Texture>
+			<Texture>
+				<File>d3LofiObjEmbed</File>
+				<Index>0x145</Index>
+			</Texture>
+			<Texture>
+				<File>d3LofiObjEmbed</File>
+				<Index>0x146</Index>
+			</Texture>
+			<Texture>
+				<File>d3LofiObjEmbed</File>
+				<Index>0x147</Index>
+			</Texture>
+		</RandomTexture>
+		<SlideAmount>0.95</SlideAmount>
+		<BlendPriority>16</BlendPriority>
+		<Speed>1</Speed>
+	</Ground>
+	<Ground type="0xEBC2" id="Elder LH Void Landmark C">
+		<Texture>
+			<File>elderAssets8x8</File>
+			<Index>0x361</Index>
+		</Texture>
+		<DisplayId>Pure Evil</DisplayId>
+		<MinDamage>75</MinDamage>
+		<MaxDamage>75</MaxDamage>
+		<Animate dx=".35">Flow</Animate>
+		<Sink />
+		<RandomOffset />
+		<Speed>.333</Speed>
+		<BlendPriority>1</BlendPriority>
+	</Ground>
+	<Ground type="0xEBC3" id="Elder LH Void Landmark C Lit 1">
+		<Texture>
+			<File>elderAssets8x8</File>
+			<Index>0x362</Index>
+		</Texture>
+		<DisplayId>Pure Evil</DisplayId>
+		<MinDamage>75</MinDamage>
+		<MaxDamage>75</MaxDamage>
+		<Animate dx=".35">Flow</Animate>
+		<Sink />
+		<RandomOffset />
+		<Speed>.333</Speed>
+		<BlendPriority>1</BlendPriority>
+	</Ground>
+	<Ground type="0xEBC4" id="Elder LH Void Landmark C Lit 2">
+		<Texture>
+			<File>elderAssets8x8</File>
+			<Index>0x363</Index>
+		</Texture>
+		<DisplayId>Pure Evil</DisplayId>
+		<MinDamage>75</MinDamage>
+		<MaxDamage>75</MaxDamage>
+		<Animate dx=".35">Flow</Animate>
+		<Sink />
+		<RandomOffset />
+		<Speed>.333</Speed>
+		<BlendPriority>1</BlendPriority>
+	</Ground>
+	<Ground type="0xEBC5" id="Elder LH Void Landmark C Lit 3">
+		<Texture>
+			<File>elderAssets8x8</File>
+			<Index>0x364</Index>
+		</Texture>
+		<DisplayId>Pure Evil</DisplayId>
+		<MinDamage>75</MinDamage>
+		<MaxDamage>75</MaxDamage>
+		<Animate dx=".35">Flow</Animate>
+		<Sink />
+		<RandomOffset />
+		<Speed>.333</Speed>
+		<BlendPriority>1</BlendPriority>
+	</Ground>
+	<Ground type="0xEBC6" id="Elder LH Void Landmark C Lit 4">
+		<Texture>
+			<File>elderAssets8x8</File>
+			<Index>0x365</Index>
+		</Texture>
+		<DisplayId>Pure Evil</DisplayId>
+		<MinDamage>75</MinDamage>
+		<MaxDamage>75</MaxDamage>
+		<Animate dx=".35">Flow</Animate>
+		<Sink />
+		<RandomOffset />
+		<Speed>.333</Speed>
+		<BlendPriority>1</BlendPriority>
+	</Ground>
+	<Ground type="0xEBC7" id="Elder LH Void Landmark C Lit 5">
+		<Texture>
+			<File>elderAssets8x8</File>
+			<Index>0x366</Index>
+		</Texture>
+		<DisplayId>Pure Evil</DisplayId>
+		<MinDamage>75</MinDamage>
+		<MaxDamage>75</MaxDamage>
+		<Animate dx=".35">Flow</Animate>
+		<Sink />
+		<RandomOffset />
+		<Speed>.333</Speed>
+		<BlendPriority>1</BlendPriority>
+	</Ground>
+	<Ground type="0xEBC8" id="Elder LH Void Landmark C Lit 6">
+		<Texture>
+			<File>elderAssets8x8</File>
+			<Index>0x367</Index>
+		</Texture>
+		<DisplayId>Pure Evil</DisplayId>
+		<MinDamage>75</MinDamage>
+		<MaxDamage>75</MaxDamage>
+		<Animate dx=".35">Flow</Animate>
+		<Sink />
+		<RandomOffset />
+		<Speed>.333</Speed>
+		<BlendPriority>1</BlendPriority>
 	</Ground>
 	<Ground type="0xEAAB" id="Elder LH Void Landmark E">
-		<Texture><File>elderTiles16x16</File><Index>5354</Index></Texture><Mosaic w="8" h="8" run="true"/><Top><Texture><File>elderTiles16x16</File><Index>5418</Index></Texture><Mosaic w="8" h="8" run="true"/></Top><TopOnGround/><TopAnimate dx="-0.112" dy="0.07">Flow</TopAnimate><Color>0x230E4A</Color>
+		<Texture><File>elderTiles16x16</File><Index>3510</Index></Texture><Mosaic w="8" h="8" run="true"/><Top><Texture><File>elderTiles16x16</File><Index>3574</Index></Texture><Mosaic w="8" h="8" run="true"/></Top><TopOnGround/><TopAnimate dx="-0.112" dy="0.07">Flow</TopAnimate><Color>0x230E4A</Color>
 		<DisplayId>Pure Evil</DisplayId>
 		<MinDamage>75</MinDamage>
 		<MaxDamage>75</MaxDamage>
@@ -3340,7 +4320,7 @@
 		<BlendPriority>1</BlendPriority>
 	</Ground>
 	<Ground type="0xEAAC" id="Elder LH Void Landmark E Lit 1">
-		<Texture><File>elderTiles16x16</File><Index>5354</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.075,1.057,1.019</Light><Top><Texture><File>elderTiles16x16</File><Index>5418</Index></Texture><Mosaic w="8" h="8" run="true"/></Top><TopOnGround/><TopAnimate dx="-0.112" dy="0.07">Flow</TopAnimate><Color>0x230E4A</Color>
+		<Texture><File>elderTiles16x16</File><Index>3510</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.075,1.057,1.019</Light><Top><Texture><File>elderTiles16x16</File><Index>3574</Index></Texture><Mosaic w="8" h="8" run="true"/></Top><TopOnGround/><TopAnimate dx="-0.112" dy="0.07">Flow</TopAnimate><Color>0x230E4A</Color>
 		<DisplayId>Pure Evil</DisplayId>
 		<MinDamage>75</MinDamage>
 		<MaxDamage>75</MaxDamage>
@@ -3351,7 +4331,7 @@
 		<BlendPriority>1</BlendPriority>
 	</Ground>
 	<Ground type="0xEAAD" id="Elder LH Void Landmark E Lit 2">
-		<Texture><File>elderTiles16x16</File><Index>5354</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.150,1.112,1.031</Light><Top><Texture><File>elderTiles16x16</File><Index>5418</Index></Texture><Mosaic w="8" h="8" run="true"/></Top><TopOnGround/><TopAnimate dx="-0.112" dy="0.07">Flow</TopAnimate><Color>0x230E4A</Color>
+		<Texture><File>elderTiles16x16</File><Index>3510</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.150,1.112,1.031</Light><Top><Texture><File>elderTiles16x16</File><Index>3574</Index></Texture><Mosaic w="8" h="8" run="true"/></Top><TopOnGround/><TopAnimate dx="-0.112" dy="0.07">Flow</TopAnimate><Color>0x230E4A</Color>
 		<DisplayId>Pure Evil</DisplayId>
 		<MinDamage>75</MinDamage>
 		<MaxDamage>75</MaxDamage>
@@ -3362,7 +4342,7 @@
 		<BlendPriority>1</BlendPriority>
 	</Ground>
 	<Ground type="0xEAAE" id="Elder LH Void Landmark E Lit 3">
-		<Texture><File>elderTiles16x16</File><Index>5354</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.225,1.164,1.035</Light><Top><Texture><File>elderTiles16x16</File><Index>5418</Index></Texture><Mosaic w="8" h="8" run="true"/></Top><TopOnGround/><TopAnimate dx="-0.112" dy="0.07">Flow</TopAnimate><Color>0x230E4A</Color>
+		<Texture><File>elderTiles16x16</File><Index>3510</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.225,1.164,1.035</Light><Top><Texture><File>elderTiles16x16</File><Index>3574</Index></Texture><Mosaic w="8" h="8" run="true"/></Top><TopOnGround/><TopAnimate dx="-0.112" dy="0.07">Flow</TopAnimate><Color>0x230E4A</Color>
 		<DisplayId>Pure Evil</DisplayId>
 		<MinDamage>75</MinDamage>
 		<MaxDamage>75</MaxDamage>
@@ -3373,7 +4353,7 @@
 		<BlendPriority>1</BlendPriority>
 	</Ground>
 	<Ground type="0xEAAF" id="Elder LH Void Landmark E Lit 4">
-		<Texture><File>elderTiles16x16</File><Index>5354</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.300,1.213,1.031</Light><Top><Texture><File>elderTiles16x16</File><Index>5418</Index></Texture><Mosaic w="8" h="8" run="true"/></Top><TopOnGround/><TopAnimate dx="-0.112" dy="0.07">Flow</TopAnimate><Color>0x230E4A</Color>
+		<Texture><File>elderTiles16x16</File><Index>3510</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.300,1.213,1.031</Light><Top><Texture><File>elderTiles16x16</File><Index>3574</Index></Texture><Mosaic w="8" h="8" run="true"/></Top><TopOnGround/><TopAnimate dx="-0.112" dy="0.07">Flow</TopAnimate><Color>0x230E4A</Color>
 		<DisplayId>Pure Evil</DisplayId>
 		<MinDamage>75</MinDamage>
 		<MaxDamage>75</MaxDamage>
@@ -3384,7 +4364,7 @@
 		<BlendPriority>1</BlendPriority>
 	</Ground>
 	<Ground type="0xEAB0" id="Elder LH Void Landmark E Lit 5">
-		<Texture><File>elderTiles16x16</File><Index>5354</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.375,1.260,1.019</Light><Top><Texture><File>elderTiles16x16</File><Index>5418</Index></Texture><Mosaic w="8" h="8" run="true"/></Top><TopOnGround/><TopAnimate dx="-0.112" dy="0.07">Flow</TopAnimate><Color>0x230E4A</Color>
+		<Texture><File>elderTiles16x16</File><Index>3510</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.375,1.260,1.019</Light><Top><Texture><File>elderTiles16x16</File><Index>3574</Index></Texture><Mosaic w="8" h="8" run="true"/></Top><TopOnGround/><TopAnimate dx="-0.112" dy="0.07">Flow</TopAnimate><Color>0x230E4A</Color>
 		<DisplayId>Pure Evil</DisplayId>
 		<MinDamage>75</MinDamage>
 		<MaxDamage>75</MaxDamage>
@@ -3395,7 +4375,7 @@
 		<BlendPriority>1</BlendPriority>
 	</Ground>
 	<Ground type="0xEAB1" id="Elder LH Void Landmark E Lit 6">
-		<Texture><File>elderTiles16x16</File><Index>5354</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.450,1.305,1.000</Light><Top><Texture><File>elderTiles16x16</File><Index>5418</Index></Texture><Mosaic w="8" h="8" run="true"/></Top><TopOnGround/><TopAnimate dx="-0.112" dy="0.07">Flow</TopAnimate><Color>0x230E4A</Color>
+		<Texture><File>elderTiles16x16</File><Index>3510</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.450,1.305,1.000</Light><Top><Texture><File>elderTiles16x16</File><Index>3574</Index></Texture><Mosaic w="8" h="8" run="true"/></Top><TopOnGround/><TopAnimate dx="-0.112" dy="0.07">Flow</TopAnimate><Color>0x230E4A</Color>
 		<DisplayId>Pure Evil</DisplayId>
 		<MinDamage>75</MinDamage>
 		<MaxDamage>75</MaxDamage>
@@ -3406,7 +4386,7 @@
 		<BlendPriority>1</BlendPriority>
 	</Ground>
 	<Ground type="0xEAB2" id="Elder LH Void Landmark N">
-		<Texture><File>elderTiles16x16</File><Index>5354</Index></Texture><Mosaic w="8" h="8" run="true"/><Top><Texture><File>elderTiles16x16</File><Index>5418</Index></Texture><Mosaic w="8" h="8" run="true"/></Top><TopOnGround/><TopAnimate dx="-0.112" dy="0.07">Flow</TopAnimate><Color>0x230E4A</Color>
+		<Texture><File>elderTiles16x16</File><Index>3510</Index></Texture><Mosaic w="8" h="8" run="true"/><Top><Texture><File>elderTiles16x16</File><Index>3574</Index></Texture><Mosaic w="8" h="8" run="true"/></Top><TopOnGround/><TopAnimate dx="-0.112" dy="0.07">Flow</TopAnimate><Color>0x230E4A</Color>
 		<DisplayId>Pure Evil</DisplayId>
 		<MinDamage>75</MinDamage>
 		<MaxDamage>75</MaxDamage>
@@ -3417,7 +4397,7 @@
 		<BlendPriority>1</BlendPriority>
 	</Ground>
 	<Ground type="0xEAB3" id="Elder LH Void Landmark N Lit 1">
-		<Texture><File>elderTiles16x16</File><Index>5354</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.075,1.057,1.019</Light><Top><Texture><File>elderTiles16x16</File><Index>5418</Index></Texture><Mosaic w="8" h="8" run="true"/></Top><TopOnGround/><TopAnimate dx="-0.112" dy="0.07">Flow</TopAnimate><Color>0x230E4A</Color>
+		<Texture><File>elderTiles16x16</File><Index>3510</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.075,1.057,1.019</Light><Top><Texture><File>elderTiles16x16</File><Index>3574</Index></Texture><Mosaic w="8" h="8" run="true"/></Top><TopOnGround/><TopAnimate dx="-0.112" dy="0.07">Flow</TopAnimate><Color>0x230E4A</Color>
 		<DisplayId>Pure Evil</DisplayId>
 		<MinDamage>75</MinDamage>
 		<MaxDamage>75</MaxDamage>
@@ -3428,7 +4408,7 @@
 		<BlendPriority>1</BlendPriority>
 	</Ground>
 	<Ground type="0xEAB4" id="Elder LH Void Landmark N Lit 2">
-		<Texture><File>elderTiles16x16</File><Index>5354</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.150,1.112,1.031</Light><Top><Texture><File>elderTiles16x16</File><Index>5418</Index></Texture><Mosaic w="8" h="8" run="true"/></Top><TopOnGround/><TopAnimate dx="-0.112" dy="0.07">Flow</TopAnimate><Color>0x230E4A</Color>
+		<Texture><File>elderTiles16x16</File><Index>3510</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.150,1.112,1.031</Light><Top><Texture><File>elderTiles16x16</File><Index>3574</Index></Texture><Mosaic w="8" h="8" run="true"/></Top><TopOnGround/><TopAnimate dx="-0.112" dy="0.07">Flow</TopAnimate><Color>0x230E4A</Color>
 		<DisplayId>Pure Evil</DisplayId>
 		<MinDamage>75</MinDamage>
 		<MaxDamage>75</MaxDamage>
@@ -3439,7 +4419,7 @@
 		<BlendPriority>1</BlendPriority>
 	</Ground>
 	<Ground type="0xEAB5" id="Elder LH Void Landmark N Lit 3">
-		<Texture><File>elderTiles16x16</File><Index>5354</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.225,1.164,1.035</Light><Top><Texture><File>elderTiles16x16</File><Index>5418</Index></Texture><Mosaic w="8" h="8" run="true"/></Top><TopOnGround/><TopAnimate dx="-0.112" dy="0.07">Flow</TopAnimate><Color>0x230E4A</Color>
+		<Texture><File>elderTiles16x16</File><Index>3510</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.225,1.164,1.035</Light><Top><Texture><File>elderTiles16x16</File><Index>3574</Index></Texture><Mosaic w="8" h="8" run="true"/></Top><TopOnGround/><TopAnimate dx="-0.112" dy="0.07">Flow</TopAnimate><Color>0x230E4A</Color>
 		<DisplayId>Pure Evil</DisplayId>
 		<MinDamage>75</MinDamage>
 		<MaxDamage>75</MaxDamage>
@@ -3450,7 +4430,7 @@
 		<BlendPriority>1</BlendPriority>
 	</Ground>
 	<Ground type="0xEAB6" id="Elder LH Void Landmark N Lit 4">
-		<Texture><File>elderTiles16x16</File><Index>5354</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.300,1.213,1.031</Light><Top><Texture><File>elderTiles16x16</File><Index>5418</Index></Texture><Mosaic w="8" h="8" run="true"/></Top><TopOnGround/><TopAnimate dx="-0.112" dy="0.07">Flow</TopAnimate><Color>0x230E4A</Color>
+		<Texture><File>elderTiles16x16</File><Index>3510</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.300,1.213,1.031</Light><Top><Texture><File>elderTiles16x16</File><Index>3574</Index></Texture><Mosaic w="8" h="8" run="true"/></Top><TopOnGround/><TopAnimate dx="-0.112" dy="0.07">Flow</TopAnimate><Color>0x230E4A</Color>
 		<DisplayId>Pure Evil</DisplayId>
 		<MinDamage>75</MinDamage>
 		<MaxDamage>75</MaxDamage>
@@ -3461,7 +4441,7 @@
 		<BlendPriority>1</BlendPriority>
 	</Ground>
 	<Ground type="0xEAB7" id="Elder LH Void Landmark N Lit 5">
-		<Texture><File>elderTiles16x16</File><Index>5354</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.375,1.260,1.019</Light><Top><Texture><File>elderTiles16x16</File><Index>5418</Index></Texture><Mosaic w="8" h="8" run="true"/></Top><TopOnGround/><TopAnimate dx="-0.112" dy="0.07">Flow</TopAnimate><Color>0x230E4A</Color>
+		<Texture><File>elderTiles16x16</File><Index>3510</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.375,1.260,1.019</Light><Top><Texture><File>elderTiles16x16</File><Index>3574</Index></Texture><Mosaic w="8" h="8" run="true"/></Top><TopOnGround/><TopAnimate dx="-0.112" dy="0.07">Flow</TopAnimate><Color>0x230E4A</Color>
 		<DisplayId>Pure Evil</DisplayId>
 		<MinDamage>75</MinDamage>
 		<MaxDamage>75</MaxDamage>
@@ -3472,7 +4452,7 @@
 		<BlendPriority>1</BlendPriority>
 	</Ground>
 	<Ground type="0xEAB8" id="Elder LH Void Landmark N Lit 6">
-		<Texture><File>elderTiles16x16</File><Index>5354</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.450,1.305,1.000</Light><Top><Texture><File>elderTiles16x16</File><Index>5418</Index></Texture><Mosaic w="8" h="8" run="true"/></Top><TopOnGround/><TopAnimate dx="-0.112" dy="0.07">Flow</TopAnimate><Color>0x230E4A</Color>
+		<Texture><File>elderTiles16x16</File><Index>3510</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.450,1.305,1.000</Light><Top><Texture><File>elderTiles16x16</File><Index>3574</Index></Texture><Mosaic w="8" h="8" run="true"/></Top><TopOnGround/><TopAnimate dx="-0.112" dy="0.07">Flow</TopAnimate><Color>0x230E4A</Color>
 		<DisplayId>Pure Evil</DisplayId>
 		<MinDamage>75</MinDamage>
 		<MaxDamage>75</MaxDamage>
@@ -3483,7 +4463,7 @@
 		<BlendPriority>1</BlendPriority>
 	</Ground>
 	<Ground type="0xEAB9" id="Elder LH Void Landmark S">
-		<Texture><File>elderTiles16x16</File><Index>5354</Index></Texture><Mosaic w="8" h="8" run="true"/><Top><Texture><File>elderTiles16x16</File><Index>5418</Index></Texture><Mosaic w="8" h="8" run="true"/></Top><TopOnGround/><TopAnimate dx="-0.112" dy="0.07">Flow</TopAnimate><Color>0x230E4A</Color>
+		<Texture><File>elderTiles16x16</File><Index>3510</Index></Texture><Mosaic w="8" h="8" run="true"/><Top><Texture><File>elderTiles16x16</File><Index>3574</Index></Texture><Mosaic w="8" h="8" run="true"/></Top><TopOnGround/><TopAnimate dx="-0.112" dy="0.07">Flow</TopAnimate><Color>0x230E4A</Color>
 		<DisplayId>Pure Evil</DisplayId>
 		<MinDamage>75</MinDamage>
 		<MaxDamage>75</MaxDamage>
@@ -3494,7 +4474,7 @@
 		<BlendPriority>1</BlendPriority>
 	</Ground>
 	<Ground type="0xEABA" id="Elder LH Void Landmark S Lit 1">
-		<Texture><File>elderTiles16x16</File><Index>5354</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.075,1.057,1.019</Light><Top><Texture><File>elderTiles16x16</File><Index>5418</Index></Texture><Mosaic w="8" h="8" run="true"/></Top><TopOnGround/><TopAnimate dx="-0.112" dy="0.07">Flow</TopAnimate><Color>0x230E4A</Color>
+		<Texture><File>elderTiles16x16</File><Index>3510</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.075,1.057,1.019</Light><Top><Texture><File>elderTiles16x16</File><Index>3574</Index></Texture><Mosaic w="8" h="8" run="true"/></Top><TopOnGround/><TopAnimate dx="-0.112" dy="0.07">Flow</TopAnimate><Color>0x230E4A</Color>
 		<DisplayId>Pure Evil</DisplayId>
 		<MinDamage>75</MinDamage>
 		<MaxDamage>75</MaxDamage>
@@ -3505,7 +4485,7 @@
 		<BlendPriority>1</BlendPriority>
 	</Ground>
 	<Ground type="0xEABB" id="Elder LH Void Landmark S Lit 2">
-		<Texture><File>elderTiles16x16</File><Index>5354</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.150,1.112,1.031</Light><Top><Texture><File>elderTiles16x16</File><Index>5418</Index></Texture><Mosaic w="8" h="8" run="true"/></Top><TopOnGround/><TopAnimate dx="-0.112" dy="0.07">Flow</TopAnimate><Color>0x230E4A</Color>
+		<Texture><File>elderTiles16x16</File><Index>3510</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.150,1.112,1.031</Light><Top><Texture><File>elderTiles16x16</File><Index>3574</Index></Texture><Mosaic w="8" h="8" run="true"/></Top><TopOnGround/><TopAnimate dx="-0.112" dy="0.07">Flow</TopAnimate><Color>0x230E4A</Color>
 		<DisplayId>Pure Evil</DisplayId>
 		<MinDamage>75</MinDamage>
 		<MaxDamage>75</MaxDamage>
@@ -3516,7 +4496,7 @@
 		<BlendPriority>1</BlendPriority>
 	</Ground>
 	<Ground type="0xEABC" id="Elder LH Void Landmark S Lit 3">
-		<Texture><File>elderTiles16x16</File><Index>5354</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.225,1.164,1.035</Light><Top><Texture><File>elderTiles16x16</File><Index>5418</Index></Texture><Mosaic w="8" h="8" run="true"/></Top><TopOnGround/><TopAnimate dx="-0.112" dy="0.07">Flow</TopAnimate><Color>0x230E4A</Color>
+		<Texture><File>elderTiles16x16</File><Index>3510</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.225,1.164,1.035</Light><Top><Texture><File>elderTiles16x16</File><Index>3574</Index></Texture><Mosaic w="8" h="8" run="true"/></Top><TopOnGround/><TopAnimate dx="-0.112" dy="0.07">Flow</TopAnimate><Color>0x230E4A</Color>
 		<DisplayId>Pure Evil</DisplayId>
 		<MinDamage>75</MinDamage>
 		<MaxDamage>75</MaxDamage>
@@ -3527,7 +4507,7 @@
 		<BlendPriority>1</BlendPriority>
 	</Ground>
 	<Ground type="0xEABD" id="Elder LH Void Landmark S Lit 4">
-		<Texture><File>elderTiles16x16</File><Index>5354</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.300,1.213,1.031</Light><Top><Texture><File>elderTiles16x16</File><Index>5418</Index></Texture><Mosaic w="8" h="8" run="true"/></Top><TopOnGround/><TopAnimate dx="-0.112" dy="0.07">Flow</TopAnimate><Color>0x230E4A</Color>
+		<Texture><File>elderTiles16x16</File><Index>3510</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.300,1.213,1.031</Light><Top><Texture><File>elderTiles16x16</File><Index>3574</Index></Texture><Mosaic w="8" h="8" run="true"/></Top><TopOnGround/><TopAnimate dx="-0.112" dy="0.07">Flow</TopAnimate><Color>0x230E4A</Color>
 		<DisplayId>Pure Evil</DisplayId>
 		<MinDamage>75</MinDamage>
 		<MaxDamage>75</MaxDamage>
@@ -3538,7 +4518,7 @@
 		<BlendPriority>1</BlendPriority>
 	</Ground>
 	<Ground type="0xEABE" id="Elder LH Void Landmark S Lit 5">
-		<Texture><File>elderTiles16x16</File><Index>5354</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.375,1.260,1.019</Light><Top><Texture><File>elderTiles16x16</File><Index>5418</Index></Texture><Mosaic w="8" h="8" run="true"/></Top><TopOnGround/><TopAnimate dx="-0.112" dy="0.07">Flow</TopAnimate><Color>0x230E4A</Color>
+		<Texture><File>elderTiles16x16</File><Index>3510</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.375,1.260,1.019</Light><Top><Texture><File>elderTiles16x16</File><Index>3574</Index></Texture><Mosaic w="8" h="8" run="true"/></Top><TopOnGround/><TopAnimate dx="-0.112" dy="0.07">Flow</TopAnimate><Color>0x230E4A</Color>
 		<DisplayId>Pure Evil</DisplayId>
 		<MinDamage>75</MinDamage>
 		<MaxDamage>75</MaxDamage>
@@ -3549,7 +4529,7 @@
 		<BlendPriority>1</BlendPriority>
 	</Ground>
 	<Ground type="0xEABF" id="Elder LH Void Landmark S Lit 6">
-		<Texture><File>elderTiles16x16</File><Index>5354</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.450,1.305,1.000</Light><Top><Texture><File>elderTiles16x16</File><Index>5418</Index></Texture><Mosaic w="8" h="8" run="true"/></Top><TopOnGround/><TopAnimate dx="-0.112" dy="0.07">Flow</TopAnimate><Color>0x230E4A</Color>
+		<Texture><File>elderTiles16x16</File><Index>3510</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.450,1.305,1.000</Light><Top><Texture><File>elderTiles16x16</File><Index>3574</Index></Texture><Mosaic w="8" h="8" run="true"/></Top><TopOnGround/><TopAnimate dx="-0.112" dy="0.07">Flow</TopAnimate><Color>0x230E4A</Color>
 		<DisplayId>Pure Evil</DisplayId>
 		<MinDamage>75</MinDamage>
 		<MaxDamage>75</MaxDamage>
@@ -3560,7 +4540,7 @@
 		<BlendPriority>1</BlendPriority>
 	</Ground>
 	<Ground type="0xEAC0" id="Elder LH Void Landmark Stop">
-		<Texture><File>elderTiles16x16</File><Index>5354</Index></Texture><Mosaic w="8" h="8" run="true"/><Top><Texture><File>elderTiles16x16</File><Index>5418</Index></Texture><Mosaic w="8" h="8" run="true"/></Top><TopOnGround/><TopAnimate dx="-0.112" dy="0.07">Flow</TopAnimate><Color>0x230E4A</Color>
+		<Texture><File>elderTiles16x16</File><Index>3510</Index></Texture><Mosaic w="8" h="8" run="true"/><Top><Texture><File>elderTiles16x16</File><Index>3574</Index></Texture><Mosaic w="8" h="8" run="true"/></Top><TopOnGround/><TopAnimate dx="-0.112" dy="0.07">Flow</TopAnimate><Color>0x230E4A</Color>
 		<DisplayId>Pure Evil</DisplayId>
 		<MinDamage>75</MinDamage>
 		<MaxDamage>75</MaxDamage>
@@ -3571,7 +4551,7 @@
 		<BlendPriority>1</BlendPriority>
 	</Ground>
 	<Ground type="0xEAC1" id="Elder LH Void Landmark Stop Lit 1">
-		<Texture><File>elderTiles16x16</File><Index>5354</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.075,1.057,1.019</Light><Top><Texture><File>elderTiles16x16</File><Index>5418</Index></Texture><Mosaic w="8" h="8" run="true"/></Top><TopOnGround/><TopAnimate dx="-0.112" dy="0.07">Flow</TopAnimate><Color>0x230E4A</Color>
+		<Texture><File>elderTiles16x16</File><Index>3510</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.075,1.057,1.019</Light><Top><Texture><File>elderTiles16x16</File><Index>3574</Index></Texture><Mosaic w="8" h="8" run="true"/></Top><TopOnGround/><TopAnimate dx="-0.112" dy="0.07">Flow</TopAnimate><Color>0x230E4A</Color>
 		<DisplayId>Pure Evil</DisplayId>
 		<MinDamage>75</MinDamage>
 		<MaxDamage>75</MaxDamage>
@@ -3582,7 +4562,7 @@
 		<BlendPriority>1</BlendPriority>
 	</Ground>
 	<Ground type="0xEAC2" id="Elder LH Void Landmark Stop Lit 2">
-		<Texture><File>elderTiles16x16</File><Index>5354</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.150,1.112,1.031</Light><Top><Texture><File>elderTiles16x16</File><Index>5418</Index></Texture><Mosaic w="8" h="8" run="true"/></Top><TopOnGround/><TopAnimate dx="-0.112" dy="0.07">Flow</TopAnimate><Color>0x230E4A</Color>
+		<Texture><File>elderTiles16x16</File><Index>3510</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.150,1.112,1.031</Light><Top><Texture><File>elderTiles16x16</File><Index>3574</Index></Texture><Mosaic w="8" h="8" run="true"/></Top><TopOnGround/><TopAnimate dx="-0.112" dy="0.07">Flow</TopAnimate><Color>0x230E4A</Color>
 		<DisplayId>Pure Evil</DisplayId>
 		<MinDamage>75</MinDamage>
 		<MaxDamage>75</MaxDamage>
@@ -3593,7 +4573,7 @@
 		<BlendPriority>1</BlendPriority>
 	</Ground>
 	<Ground type="0xEAC3" id="Elder LH Void Landmark Stop Lit 3">
-		<Texture><File>elderTiles16x16</File><Index>5354</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.225,1.164,1.035</Light><Top><Texture><File>elderTiles16x16</File><Index>5418</Index></Texture><Mosaic w="8" h="8" run="true"/></Top><TopOnGround/><TopAnimate dx="-0.112" dy="0.07">Flow</TopAnimate><Color>0x230E4A</Color>
+		<Texture><File>elderTiles16x16</File><Index>3510</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.225,1.164,1.035</Light><Top><Texture><File>elderTiles16x16</File><Index>3574</Index></Texture><Mosaic w="8" h="8" run="true"/></Top><TopOnGround/><TopAnimate dx="-0.112" dy="0.07">Flow</TopAnimate><Color>0x230E4A</Color>
 		<DisplayId>Pure Evil</DisplayId>
 		<MinDamage>75</MinDamage>
 		<MaxDamage>75</MaxDamage>
@@ -3604,7 +4584,7 @@
 		<BlendPriority>1</BlendPriority>
 	</Ground>
 	<Ground type="0xEAC4" id="Elder LH Void Landmark Stop Lit 4">
-		<Texture><File>elderTiles16x16</File><Index>5354</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.300,1.213,1.031</Light><Top><Texture><File>elderTiles16x16</File><Index>5418</Index></Texture><Mosaic w="8" h="8" run="true"/></Top><TopOnGround/><TopAnimate dx="-0.112" dy="0.07">Flow</TopAnimate><Color>0x230E4A</Color>
+		<Texture><File>elderTiles16x16</File><Index>3510</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.300,1.213,1.031</Light><Top><Texture><File>elderTiles16x16</File><Index>3574</Index></Texture><Mosaic w="8" h="8" run="true"/></Top><TopOnGround/><TopAnimate dx="-0.112" dy="0.07">Flow</TopAnimate><Color>0x230E4A</Color>
 		<DisplayId>Pure Evil</DisplayId>
 		<MinDamage>75</MinDamage>
 		<MaxDamage>75</MaxDamage>
@@ -3615,7 +4595,7 @@
 		<BlendPriority>1</BlendPriority>
 	</Ground>
 	<Ground type="0xEAC5" id="Elder LH Void Landmark Stop Lit 5">
-		<Texture><File>elderTiles16x16</File><Index>5354</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.375,1.260,1.019</Light><Top><Texture><File>elderTiles16x16</File><Index>5418</Index></Texture><Mosaic w="8" h="8" run="true"/></Top><TopOnGround/><TopAnimate dx="-0.112" dy="0.07">Flow</TopAnimate><Color>0x230E4A</Color>
+		<Texture><File>elderTiles16x16</File><Index>3510</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.375,1.260,1.019</Light><Top><Texture><File>elderTiles16x16</File><Index>3574</Index></Texture><Mosaic w="8" h="8" run="true"/></Top><TopOnGround/><TopAnimate dx="-0.112" dy="0.07">Flow</TopAnimate><Color>0x230E4A</Color>
 		<DisplayId>Pure Evil</DisplayId>
 		<MinDamage>75</MinDamage>
 		<MaxDamage>75</MaxDamage>
@@ -3626,7 +4606,7 @@
 		<BlendPriority>1</BlendPriority>
 	</Ground>
 	<Ground type="0xEAC6" id="Elder LH Void Landmark Stop Lit 6">
-		<Texture><File>elderTiles16x16</File><Index>5354</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.450,1.305,1.000</Light><Top><Texture><File>elderTiles16x16</File><Index>5418</Index></Texture><Mosaic w="8" h="8" run="true"/></Top><TopOnGround/><TopAnimate dx="-0.112" dy="0.07">Flow</TopAnimate><Color>0x230E4A</Color>
+		<Texture><File>elderTiles16x16</File><Index>3510</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.450,1.305,1.000</Light><Top><Texture><File>elderTiles16x16</File><Index>3574</Index></Texture><Mosaic w="8" h="8" run="true"/></Top><TopOnGround/><TopAnimate dx="-0.112" dy="0.07">Flow</TopAnimate><Color>0x230E4A</Color>
 		<DisplayId>Pure Evil</DisplayId>
 		<MinDamage>75</MinDamage>
 		<MaxDamage>75</MaxDamage>
@@ -3637,7 +4617,7 @@
 		<BlendPriority>1</BlendPriority>
 	</Ground>
 	<Ground type="0xEAC7" id="Elder LH Void Landmark W">
-		<Texture><File>elderTiles16x16</File><Index>5354</Index></Texture><Mosaic w="8" h="8" run="true"/><Top><Texture><File>elderTiles16x16</File><Index>5418</Index></Texture><Mosaic w="8" h="8" run="true"/></Top><TopOnGround/><TopAnimate dx="-0.112" dy="0.07">Flow</TopAnimate><Color>0x230E4A</Color>
+		<Texture><File>elderTiles16x16</File><Index>3510</Index></Texture><Mosaic w="8" h="8" run="true"/><Top><Texture><File>elderTiles16x16</File><Index>3574</Index></Texture><Mosaic w="8" h="8" run="true"/></Top><TopOnGround/><TopAnimate dx="-0.112" dy="0.07">Flow</TopAnimate><Color>0x230E4A</Color>
 		<DisplayId>Pure Evil</DisplayId>
 		<MinDamage>75</MinDamage>
 		<MaxDamage>75</MaxDamage>
@@ -3648,7 +4628,7 @@
 		<BlendPriority>1</BlendPriority>
 	</Ground>
 	<Ground type="0xEAC8" id="Elder LH Void Landmark W Lit 1">
-		<Texture><File>elderTiles16x16</File><Index>5354</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.075,1.057,1.019</Light><Top><Texture><File>elderTiles16x16</File><Index>5418</Index></Texture><Mosaic w="8" h="8" run="true"/></Top><TopOnGround/><TopAnimate dx="-0.112" dy="0.07">Flow</TopAnimate><Color>0x230E4A</Color>
+		<Texture><File>elderTiles16x16</File><Index>3510</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.075,1.057,1.019</Light><Top><Texture><File>elderTiles16x16</File><Index>3574</Index></Texture><Mosaic w="8" h="8" run="true"/></Top><TopOnGround/><TopAnimate dx="-0.112" dy="0.07">Flow</TopAnimate><Color>0x230E4A</Color>
 		<DisplayId>Pure Evil</DisplayId>
 		<MinDamage>75</MinDamage>
 		<MaxDamage>75</MaxDamage>
@@ -3659,7 +4639,7 @@
 		<BlendPriority>1</BlendPriority>
 	</Ground>
 	<Ground type="0xEAC9" id="Elder LH Void Landmark W Lit 2">
-		<Texture><File>elderTiles16x16</File><Index>5354</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.150,1.112,1.031</Light><Top><Texture><File>elderTiles16x16</File><Index>5418</Index></Texture><Mosaic w="8" h="8" run="true"/></Top><TopOnGround/><TopAnimate dx="-0.112" dy="0.07">Flow</TopAnimate><Color>0x230E4A</Color>
+		<Texture><File>elderTiles16x16</File><Index>3510</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.150,1.112,1.031</Light><Top><Texture><File>elderTiles16x16</File><Index>3574</Index></Texture><Mosaic w="8" h="8" run="true"/></Top><TopOnGround/><TopAnimate dx="-0.112" dy="0.07">Flow</TopAnimate><Color>0x230E4A</Color>
 		<DisplayId>Pure Evil</DisplayId>
 		<MinDamage>75</MinDamage>
 		<MaxDamage>75</MaxDamage>
@@ -3670,7 +4650,7 @@
 		<BlendPriority>1</BlendPriority>
 	</Ground>
 	<Ground type="0xEACA" id="Elder LH Void Landmark W Lit 3">
-		<Texture><File>elderTiles16x16</File><Index>5354</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.225,1.164,1.035</Light><Top><Texture><File>elderTiles16x16</File><Index>5418</Index></Texture><Mosaic w="8" h="8" run="true"/></Top><TopOnGround/><TopAnimate dx="-0.112" dy="0.07">Flow</TopAnimate><Color>0x230E4A</Color>
+		<Texture><File>elderTiles16x16</File><Index>3510</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.225,1.164,1.035</Light><Top><Texture><File>elderTiles16x16</File><Index>3574</Index></Texture><Mosaic w="8" h="8" run="true"/></Top><TopOnGround/><TopAnimate dx="-0.112" dy="0.07">Flow</TopAnimate><Color>0x230E4A</Color>
 		<DisplayId>Pure Evil</DisplayId>
 		<MinDamage>75</MinDamage>
 		<MaxDamage>75</MaxDamage>
@@ -3681,7 +4661,7 @@
 		<BlendPriority>1</BlendPriority>
 	</Ground>
 	<Ground type="0xEACB" id="Elder LH Void Landmark W Lit 4">
-		<Texture><File>elderTiles16x16</File><Index>5354</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.300,1.213,1.031</Light><Top><Texture><File>elderTiles16x16</File><Index>5418</Index></Texture><Mosaic w="8" h="8" run="true"/></Top><TopOnGround/><TopAnimate dx="-0.112" dy="0.07">Flow</TopAnimate><Color>0x230E4A</Color>
+		<Texture><File>elderTiles16x16</File><Index>3510</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.300,1.213,1.031</Light><Top><Texture><File>elderTiles16x16</File><Index>3574</Index></Texture><Mosaic w="8" h="8" run="true"/></Top><TopOnGround/><TopAnimate dx="-0.112" dy="0.07">Flow</TopAnimate><Color>0x230E4A</Color>
 		<DisplayId>Pure Evil</DisplayId>
 		<MinDamage>75</MinDamage>
 		<MaxDamage>75</MaxDamage>
@@ -3692,7 +4672,7 @@
 		<BlendPriority>1</BlendPriority>
 	</Ground>
 	<Ground type="0xEACC" id="Elder LH Void Landmark W Lit 5">
-		<Texture><File>elderTiles16x16</File><Index>5354</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.375,1.260,1.019</Light><Top><Texture><File>elderTiles16x16</File><Index>5418</Index></Texture><Mosaic w="8" h="8" run="true"/></Top><TopOnGround/><TopAnimate dx="-0.112" dy="0.07">Flow</TopAnimate><Color>0x230E4A</Color>
+		<Texture><File>elderTiles16x16</File><Index>3510</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.375,1.260,1.019</Light><Top><Texture><File>elderTiles16x16</File><Index>3574</Index></Texture><Mosaic w="8" h="8" run="true"/></Top><TopOnGround/><TopAnimate dx="-0.112" dy="0.07">Flow</TopAnimate><Color>0x230E4A</Color>
 		<DisplayId>Pure Evil</DisplayId>
 		<MinDamage>75</MinDamage>
 		<MaxDamage>75</MaxDamage>
@@ -3703,7 +4683,7 @@
 		<BlendPriority>1</BlendPriority>
 	</Ground>
 	<Ground type="0xEACD" id="Elder LH Void Landmark W Lit 6">
-		<Texture><File>elderTiles16x16</File><Index>5354</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.450,1.305,1.000</Light><Top><Texture><File>elderTiles16x16</File><Index>5418</Index></Texture><Mosaic w="8" h="8" run="true"/></Top><TopOnGround/><TopAnimate dx="-0.112" dy="0.07">Flow</TopAnimate><Color>0x230E4A</Color>
+		<Texture><File>elderTiles16x16</File><Index>3510</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.450,1.305,1.000</Light><Top><Texture><File>elderTiles16x16</File><Index>3574</Index></Texture><Mosaic w="8" h="8" run="true"/></Top><TopOnGround/><TopAnimate dx="-0.112" dy="0.07">Flow</TopAnimate><Color>0x230E4A</Color>
 		<DisplayId>Pure Evil</DisplayId>
 		<MinDamage>75</MinDamage>
 		<MaxDamage>75</MaxDamage>
@@ -3714,35 +4694,35 @@
 		<BlendPriority>1</BlendPriority>
 	</Ground>
 	<Ground type="0xEACE" id="Elder LH Void Platform">
-		<Texture><File>elderTiles16x16</File><Index>6247</Index></Texture><Mosaic w="8" h="8" run="true"/><Color>0x2D1E54</Color>
+		<Texture><File>elderTiles16x16</File><Index>6119</Index></Texture><Mosaic w="8" h="8" run="true"/><Color>0x2D1E54</Color>
 		<BlendPriority>3</BlendPriority>
 	</Ground>
 	<Ground type="0xEACF" id="Elder LH Void Platform Lit 1">
-		<Texture><File>elderTiles16x16</File><Index>6247</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.075,1.057,1.019</Light><Color>0x2D1E54</Color>
+		<Texture><File>elderTiles16x16</File><Index>6119</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.075,1.057,1.019</Light><Color>0x2D1E54</Color>
 		<BlendPriority>3</BlendPriority>
 	</Ground>
 	<Ground type="0xEAD0" id="Elder LH Void Platform Lit 2">
-		<Texture><File>elderTiles16x16</File><Index>6247</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.150,1.112,1.031</Light><Color>0x2D1E54</Color>
+		<Texture><File>elderTiles16x16</File><Index>6119</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.150,1.112,1.031</Light><Color>0x2D1E54</Color>
 		<BlendPriority>3</BlendPriority>
 	</Ground>
 	<Ground type="0xEAD1" id="Elder LH Void Platform Lit 3">
-		<Texture><File>elderTiles16x16</File><Index>6247</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.225,1.164,1.035</Light><Color>0x2D1E54</Color>
+		<Texture><File>elderTiles16x16</File><Index>6119</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.225,1.164,1.035</Light><Color>0x2D1E54</Color>
 		<BlendPriority>3</BlendPriority>
 	</Ground>
 	<Ground type="0xEAD2" id="Elder LH Void Platform Lit 4">
-		<Texture><File>elderTiles16x16</File><Index>6247</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.300,1.213,1.031</Light><Color>0x2D1E54</Color>
+		<Texture><File>elderTiles16x16</File><Index>6119</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.300,1.213,1.031</Light><Color>0x2D1E54</Color>
 		<BlendPriority>3</BlendPriority>
 	</Ground>
 	<Ground type="0xEAD3" id="Elder LH Void Platform Lit 5">
-		<Texture><File>elderTiles16x16</File><Index>6247</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.375,1.260,1.019</Light><Color>0x2D1E54</Color>
+		<Texture><File>elderTiles16x16</File><Index>6119</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.375,1.260,1.019</Light><Color>0x2D1E54</Color>
 		<BlendPriority>3</BlendPriority>
 	</Ground>
 	<Ground type="0xEAD4" id="Elder LH Void Platform Lit 6">
-		<Texture><File>elderTiles16x16</File><Index>6247</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.450,1.305,1.000</Light><Color>0x2D1E54</Color>
+		<Texture><File>elderTiles16x16</File><Index>6119</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.450,1.305,1.000</Light><Color>0x2D1E54</Color>
 		<BlendPriority>3</BlendPriority>
 	</Ground>
 	<Ground type="0xEAD5" id="Elder LH Void Pure Evil Deep">
-		<Texture><File>elderTiles16x16</File><Index>5354</Index></Texture><Mosaic w="8" h="8" run="true"/><Top><Texture><File>elderTiles16x16</File><Index>5418</Index></Texture><Mosaic w="8" h="8" run="true"/></Top><TopOnGround/><TopAnimate dx="-0.112" dy="0.07">Flow</TopAnimate><Color>0x230E4A</Color>
+		<Texture><File>elderTiles16x16</File><Index>3510</Index></Texture><Mosaic w="8" h="8" run="true"/><Top><Texture><File>elderTiles16x16</File><Index>3574</Index></Texture><Mosaic w="8" h="8" run="true"/></Top><TopOnGround/><TopAnimate dx="-0.112" dy="0.07">Flow</TopAnimate><Color>0x230E4A</Color>
 		<DisplayId>Pure Evil</DisplayId>
 		<MinDamage>90</MinDamage>
 		<MaxDamage>90</MaxDamage>
@@ -3753,7 +4733,7 @@
 		<BlendPriority>1</BlendPriority>
 	</Ground>
 	<Ground type="0xEAD6" id="Elder LH Void Pure Evil Deep Lit 1">
-		<Texture><File>elderTiles16x16</File><Index>5354</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.075,1.057,1.019</Light><Top><Texture><File>elderTiles16x16</File><Index>5418</Index></Texture><Mosaic w="8" h="8" run="true"/></Top><TopOnGround/><TopAnimate dx="-0.112" dy="0.07">Flow</TopAnimate><Color>0x230E4A</Color>
+		<Texture><File>elderTiles16x16</File><Index>3510</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.075,1.057,1.019</Light><Top><Texture><File>elderTiles16x16</File><Index>3574</Index></Texture><Mosaic w="8" h="8" run="true"/></Top><TopOnGround/><TopAnimate dx="-0.112" dy="0.07">Flow</TopAnimate><Color>0x230E4A</Color>
 		<DisplayId>Pure Evil</DisplayId>
 		<MinDamage>90</MinDamage>
 		<MaxDamage>90</MaxDamage>
@@ -3764,7 +4744,7 @@
 		<BlendPriority>1</BlendPriority>
 	</Ground>
 	<Ground type="0xEAD7" id="Elder LH Void Pure Evil Deep Lit 2">
-		<Texture><File>elderTiles16x16</File><Index>5354</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.150,1.112,1.031</Light><Top><Texture><File>elderTiles16x16</File><Index>5418</Index></Texture><Mosaic w="8" h="8" run="true"/></Top><TopOnGround/><TopAnimate dx="-0.112" dy="0.07">Flow</TopAnimate><Color>0x230E4A</Color>
+		<Texture><File>elderTiles16x16</File><Index>3510</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.150,1.112,1.031</Light><Top><Texture><File>elderTiles16x16</File><Index>3574</Index></Texture><Mosaic w="8" h="8" run="true"/></Top><TopOnGround/><TopAnimate dx="-0.112" dy="0.07">Flow</TopAnimate><Color>0x230E4A</Color>
 		<DisplayId>Pure Evil</DisplayId>
 		<MinDamage>90</MinDamage>
 		<MaxDamage>90</MaxDamage>
@@ -3775,7 +4755,7 @@
 		<BlendPriority>1</BlendPriority>
 	</Ground>
 	<Ground type="0xEAD8" id="Elder LH Void Pure Evil Deep Lit 3">
-		<Texture><File>elderTiles16x16</File><Index>5354</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.225,1.164,1.035</Light><Top><Texture><File>elderTiles16x16</File><Index>5418</Index></Texture><Mosaic w="8" h="8" run="true"/></Top><TopOnGround/><TopAnimate dx="-0.112" dy="0.07">Flow</TopAnimate><Color>0x230E4A</Color>
+		<Texture><File>elderTiles16x16</File><Index>3510</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.225,1.164,1.035</Light><Top><Texture><File>elderTiles16x16</File><Index>3574</Index></Texture><Mosaic w="8" h="8" run="true"/></Top><TopOnGround/><TopAnimate dx="-0.112" dy="0.07">Flow</TopAnimate><Color>0x230E4A</Color>
 		<DisplayId>Pure Evil</DisplayId>
 		<MinDamage>90</MinDamage>
 		<MaxDamage>90</MaxDamage>
@@ -3786,7 +4766,7 @@
 		<BlendPriority>1</BlendPriority>
 	</Ground>
 	<Ground type="0xEAD9" id="Elder LH Void Pure Evil Deep Lit 4">
-		<Texture><File>elderTiles16x16</File><Index>5354</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.300,1.213,1.031</Light><Top><Texture><File>elderTiles16x16</File><Index>5418</Index></Texture><Mosaic w="8" h="8" run="true"/></Top><TopOnGround/><TopAnimate dx="-0.112" dy="0.07">Flow</TopAnimate><Color>0x230E4A</Color>
+		<Texture><File>elderTiles16x16</File><Index>3510</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.300,1.213,1.031</Light><Top><Texture><File>elderTiles16x16</File><Index>3574</Index></Texture><Mosaic w="8" h="8" run="true"/></Top><TopOnGround/><TopAnimate dx="-0.112" dy="0.07">Flow</TopAnimate><Color>0x230E4A</Color>
 		<DisplayId>Pure Evil</DisplayId>
 		<MinDamage>90</MinDamage>
 		<MaxDamage>90</MaxDamage>
@@ -3797,7 +4777,7 @@
 		<BlendPriority>1</BlendPriority>
 	</Ground>
 	<Ground type="0xEADA" id="Elder LH Void Pure Evil Deep Lit 5">
-		<Texture><File>elderTiles16x16</File><Index>5354</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.375,1.260,1.019</Light><Top><Texture><File>elderTiles16x16</File><Index>5418</Index></Texture><Mosaic w="8" h="8" run="true"/></Top><TopOnGround/><TopAnimate dx="-0.112" dy="0.07">Flow</TopAnimate><Color>0x230E4A</Color>
+		<Texture><File>elderTiles16x16</File><Index>3510</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.375,1.260,1.019</Light><Top><Texture><File>elderTiles16x16</File><Index>3574</Index></Texture><Mosaic w="8" h="8" run="true"/></Top><TopOnGround/><TopAnimate dx="-0.112" dy="0.07">Flow</TopAnimate><Color>0x230E4A</Color>
 		<DisplayId>Pure Evil</DisplayId>
 		<MinDamage>90</MinDamage>
 		<MaxDamage>90</MaxDamage>
@@ -3808,7 +4788,7 @@
 		<BlendPriority>1</BlendPriority>
 	</Ground>
 	<Ground type="0xEADB" id="Elder LH Void Pure Evil Deep Lit 6">
-		<Texture><File>elderTiles16x16</File><Index>5354</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.450,1.305,1.000</Light><Top><Texture><File>elderTiles16x16</File><Index>5418</Index></Texture><Mosaic w="8" h="8" run="true"/></Top><TopOnGround/><TopAnimate dx="-0.112" dy="0.07">Flow</TopAnimate><Color>0x230E4A</Color>
+		<Texture><File>elderTiles16x16</File><Index>3510</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.450,1.305,1.000</Light><Top><Texture><File>elderTiles16x16</File><Index>3574</Index></Texture><Mosaic w="8" h="8" run="true"/></Top><TopOnGround/><TopAnimate dx="-0.112" dy="0.07">Flow</TopAnimate><Color>0x230E4A</Color>
 		<DisplayId>Pure Evil</DisplayId>
 		<MinDamage>90</MinDamage>
 		<MaxDamage>90</MaxDamage>
@@ -3819,7 +4799,7 @@
 		<BlendPriority>1</BlendPriority>
 	</Ground>
 	<Ground type="0xEADC" id="Elder LH Void Pure Evil Depths">
-		<Texture><File>elderTiles16x16</File><Index>5354</Index></Texture><Mosaic w="8" h="8" run="true"/><Top><Texture><File>elderTiles16x16</File><Index>5418</Index></Texture><Mosaic w="8" h="8" run="true"/></Top><TopOnGround/><TopAnimate dx="-0.112" dy="0.07">Flow</TopAnimate><Color>0x230E4A</Color>
+		<Texture><File>elderTiles16x16</File><Index>3510</Index></Texture><Mosaic w="8" h="8" run="true"/><Top><Texture><File>elderTiles16x16</File><Index>3574</Index></Texture><Mosaic w="8" h="8" run="true"/></Top><TopOnGround/><TopAnimate dx="-0.112" dy="0.07">Flow</TopAnimate><Color>0x230E4A</Color>
 		<DisplayId>Pure Evil</DisplayId>
 		<MinDamage>115</MinDamage>
 		<MaxDamage>115</MaxDamage>
@@ -3830,7 +4810,7 @@
 		<BlendPriority>1</BlendPriority>
 	</Ground>
 	<Ground type="0xEADD" id="Elder LH Void Pure Evil Depths Lit 1">
-		<Texture><File>elderTiles16x16</File><Index>5354</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.075,1.057,1.019</Light><Top><Texture><File>elderTiles16x16</File><Index>5418</Index></Texture><Mosaic w="8" h="8" run="true"/></Top><TopOnGround/><TopAnimate dx="-0.112" dy="0.07">Flow</TopAnimate><Color>0x230E4A</Color>
+		<Texture><File>elderTiles16x16</File><Index>3510</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.075,1.057,1.019</Light><Top><Texture><File>elderTiles16x16</File><Index>3574</Index></Texture><Mosaic w="8" h="8" run="true"/></Top><TopOnGround/><TopAnimate dx="-0.112" dy="0.07">Flow</TopAnimate><Color>0x230E4A</Color>
 		<DisplayId>Pure Evil</DisplayId>
 		<MinDamage>115</MinDamage>
 		<MaxDamage>115</MaxDamage>
@@ -3841,7 +4821,7 @@
 		<BlendPriority>1</BlendPriority>
 	</Ground>
 	<Ground type="0xEADE" id="Elder LH Void Pure Evil Depths Lit 2">
-		<Texture><File>elderTiles16x16</File><Index>5354</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.150,1.112,1.031</Light><Top><Texture><File>elderTiles16x16</File><Index>5418</Index></Texture><Mosaic w="8" h="8" run="true"/></Top><TopOnGround/><TopAnimate dx="-0.112" dy="0.07">Flow</TopAnimate><Color>0x230E4A</Color>
+		<Texture><File>elderTiles16x16</File><Index>3510</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.150,1.112,1.031</Light><Top><Texture><File>elderTiles16x16</File><Index>3574</Index></Texture><Mosaic w="8" h="8" run="true"/></Top><TopOnGround/><TopAnimate dx="-0.112" dy="0.07">Flow</TopAnimate><Color>0x230E4A</Color>
 		<DisplayId>Pure Evil</DisplayId>
 		<MinDamage>115</MinDamage>
 		<MaxDamage>115</MaxDamage>
@@ -3852,7 +4832,7 @@
 		<BlendPriority>1</BlendPriority>
 	</Ground>
 	<Ground type="0xEADF" id="Elder LH Void Pure Evil Depths Lit 3">
-		<Texture><File>elderTiles16x16</File><Index>5354</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.225,1.164,1.035</Light><Top><Texture><File>elderTiles16x16</File><Index>5418</Index></Texture><Mosaic w="8" h="8" run="true"/></Top><TopOnGround/><TopAnimate dx="-0.112" dy="0.07">Flow</TopAnimate><Color>0x230E4A</Color>
+		<Texture><File>elderTiles16x16</File><Index>3510</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.225,1.164,1.035</Light><Top><Texture><File>elderTiles16x16</File><Index>3574</Index></Texture><Mosaic w="8" h="8" run="true"/></Top><TopOnGround/><TopAnimate dx="-0.112" dy="0.07">Flow</TopAnimate><Color>0x230E4A</Color>
 		<DisplayId>Pure Evil</DisplayId>
 		<MinDamage>115</MinDamage>
 		<MaxDamage>115</MaxDamage>
@@ -3863,7 +4843,7 @@
 		<BlendPriority>1</BlendPriority>
 	</Ground>
 	<Ground type="0xEAE0" id="Elder LH Void Pure Evil Depths Lit 4">
-		<Texture><File>elderTiles16x16</File><Index>5354</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.300,1.213,1.031</Light><Top><Texture><File>elderTiles16x16</File><Index>5418</Index></Texture><Mosaic w="8" h="8" run="true"/></Top><TopOnGround/><TopAnimate dx="-0.112" dy="0.07">Flow</TopAnimate><Color>0x230E4A</Color>
+		<Texture><File>elderTiles16x16</File><Index>3510</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.300,1.213,1.031</Light><Top><Texture><File>elderTiles16x16</File><Index>3574</Index></Texture><Mosaic w="8" h="8" run="true"/></Top><TopOnGround/><TopAnimate dx="-0.112" dy="0.07">Flow</TopAnimate><Color>0x230E4A</Color>
 		<DisplayId>Pure Evil</DisplayId>
 		<MinDamage>115</MinDamage>
 		<MaxDamage>115</MaxDamage>
@@ -3874,7 +4854,7 @@
 		<BlendPriority>1</BlendPriority>
 	</Ground>
 	<Ground type="0xEAE1" id="Elder LH Void Pure Evil Depths Lit 5">
-		<Texture><File>elderTiles16x16</File><Index>5354</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.375,1.260,1.019</Light><Top><Texture><File>elderTiles16x16</File><Index>5418</Index></Texture><Mosaic w="8" h="8" run="true"/></Top><TopOnGround/><TopAnimate dx="-0.112" dy="0.07">Flow</TopAnimate><Color>0x230E4A</Color>
+		<Texture><File>elderTiles16x16</File><Index>3510</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.375,1.260,1.019</Light><Top><Texture><File>elderTiles16x16</File><Index>3574</Index></Texture><Mosaic w="8" h="8" run="true"/></Top><TopOnGround/><TopAnimate dx="-0.112" dy="0.07">Flow</TopAnimate><Color>0x230E4A</Color>
 		<DisplayId>Pure Evil</DisplayId>
 		<MinDamage>115</MinDamage>
 		<MaxDamage>115</MaxDamage>
@@ -3885,80 +4865,10 @@
 		<BlendPriority>1</BlendPriority>
 	</Ground>
 	<Ground type="0xEAE2" id="Elder LH Void Pure Evil Depths Lit 6">
-		<Texture><File>elderTiles16x16</File><Index>5354</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.450,1.305,1.000</Light><Top><Texture><File>elderTiles16x16</File><Index>5418</Index></Texture><Mosaic w="8" h="8" run="true"/></Top><TopOnGround/><TopAnimate dx="-0.112" dy="0.07">Flow</TopAnimate><Color>0x230E4A</Color>
+		<Texture><File>elderTiles16x16</File><Index>3510</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.450,1.305,1.000</Light><Top><Texture><File>elderTiles16x16</File><Index>3574</Index></Texture><Mosaic w="8" h="8" run="true"/></Top><TopOnGround/><TopAnimate dx="-0.112" dy="0.07">Flow</TopAnimate><Color>0x230E4A</Color>
 		<DisplayId>Pure Evil</DisplayId>
 		<MinDamage>115</MinDamage>
 		<MaxDamage>115</MaxDamage>
-		<Animate dx=".35">Flow</Animate>
-		<Sink />
-		<RandomOffset />
-		<Speed>.333</Speed>
-		<BlendPriority>1</BlendPriority>
-	</Ground>
-	<Ground type="0xEAE3" id="Elder Pure Evil">
-		<Texture><File>elderTiles16x16</File><Index>5354</Index></Texture><Mosaic w="8" h="8" run="true"/><Top><Texture><File>elderTiles16x16</File><Index>5418</Index></Texture><Mosaic w="8" h="8" run="true"/></Top><TopOnGround/><TopAnimate dx="-0.112" dy="0.07">Flow</TopAnimate><Color>0x230E4A</Color>
-		<MinDamage>75</MinDamage>
-		<MaxDamage>75</MaxDamage>
-		<Animate dx=".35">Flow</Animate>
-		<Sink />
-		<RandomOffset />
-		<Speed>.333</Speed>
-		<BlendPriority>1</BlendPriority>
-	</Ground>
-	<Ground type="0xEAE4" id="Elder Pure Evil Lit 1">
-		<Texture><File>elderTiles16x16</File><Index>5354</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.075,1.057,1.019</Light><Top><Texture><File>elderTiles16x16</File><Index>5418</Index></Texture><Mosaic w="8" h="8" run="true"/></Top><TopOnGround/><TopAnimate dx="-0.112" dy="0.07">Flow</TopAnimate><Color>0x230E4A</Color>
-		<MinDamage>75</MinDamage>
-		<MaxDamage>75</MaxDamage>
-		<Animate dx=".35">Flow</Animate>
-		<Sink />
-		<RandomOffset />
-		<Speed>.333</Speed>
-		<BlendPriority>1</BlendPriority>
-	</Ground>
-	<Ground type="0xEAE5" id="Elder Pure Evil Lit 2">
-		<Texture><File>elderTiles16x16</File><Index>5354</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.150,1.112,1.031</Light><Top><Texture><File>elderTiles16x16</File><Index>5418</Index></Texture><Mosaic w="8" h="8" run="true"/></Top><TopOnGround/><TopAnimate dx="-0.112" dy="0.07">Flow</TopAnimate><Color>0x230E4A</Color>
-		<MinDamage>75</MinDamage>
-		<MaxDamage>75</MaxDamage>
-		<Animate dx=".35">Flow</Animate>
-		<Sink />
-		<RandomOffset />
-		<Speed>.333</Speed>
-		<BlendPriority>1</BlendPriority>
-	</Ground>
-	<Ground type="0xEAE6" id="Elder Pure Evil Lit 3">
-		<Texture><File>elderTiles16x16</File><Index>5354</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.225,1.164,1.035</Light><Top><Texture><File>elderTiles16x16</File><Index>5418</Index></Texture><Mosaic w="8" h="8" run="true"/></Top><TopOnGround/><TopAnimate dx="-0.112" dy="0.07">Flow</TopAnimate><Color>0x230E4A</Color>
-		<MinDamage>75</MinDamage>
-		<MaxDamage>75</MaxDamage>
-		<Animate dx=".35">Flow</Animate>
-		<Sink />
-		<RandomOffset />
-		<Speed>.333</Speed>
-		<BlendPriority>1</BlendPriority>
-	</Ground>
-	<Ground type="0xEAE7" id="Elder Pure Evil Lit 4">
-		<Texture><File>elderTiles16x16</File><Index>5354</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.300,1.213,1.031</Light><Top><Texture><File>elderTiles16x16</File><Index>5418</Index></Texture><Mosaic w="8" h="8" run="true"/></Top><TopOnGround/><TopAnimate dx="-0.112" dy="0.07">Flow</TopAnimate><Color>0x230E4A</Color>
-		<MinDamage>75</MinDamage>
-		<MaxDamage>75</MaxDamage>
-		<Animate dx=".35">Flow</Animate>
-		<Sink />
-		<RandomOffset />
-		<Speed>.333</Speed>
-		<BlendPriority>1</BlendPriority>
-	</Ground>
-	<Ground type="0xEAE8" id="Elder Pure Evil Lit 5">
-		<Texture><File>elderTiles16x16</File><Index>5354</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.375,1.260,1.019</Light><Top><Texture><File>elderTiles16x16</File><Index>5418</Index></Texture><Mosaic w="8" h="8" run="true"/></Top><TopOnGround/><TopAnimate dx="-0.112" dy="0.07">Flow</TopAnimate><Color>0x230E4A</Color>
-		<MinDamage>75</MinDamage>
-		<MaxDamage>75</MaxDamage>
-		<Animate dx=".35">Flow</Animate>
-		<Sink />
-		<RandomOffset />
-		<Speed>.333</Speed>
-		<BlendPriority>1</BlendPriority>
-	</Ground>
-	<Ground type="0xEAE9" id="Elder Pure Evil Lit 6">
-		<Texture><File>elderTiles16x16</File><Index>5354</Index></Texture><Mosaic w="8" h="8" run="true"/><Light>1.450,1.305,1.000</Light><Top><Texture><File>elderTiles16x16</File><Index>5418</Index></Texture><Mosaic w="8" h="8" run="true"/></Top><TopOnGround/><TopAnimate dx="-0.112" dy="0.07">Flow</TopAnimate><Color>0x230E4A</Color>
-		<MinDamage>75</MinDamage>
-		<MaxDamage>75</MaxDamage>
 		<Animate dx=".35">Flow</Animate>
 		<Sink />
 		<RandomOffset />

@@ -394,8 +394,9 @@ DIFFICULTY_WORDS = ["Beginner", "Easy", "Medium", "Hard", "Very hard", "Endgame"
 # Elder Lost Halls' controller places the hideout's portal; the vial's ChangeObject works on the
 # Elder mark there, Player.UseItem.Items.cs ChangeObjectTarget)
 OPENS_FROM = {
-    "Elder Cultist Hideout": "One run in four the Elder Lost Halls' Colossus room opens it, in place of the Elder "
-                             "Marble Colossus.",
+    "Cultist Hideout": "The Agonized Titan's death in the Lost Halls opens it. Break three flame pots there to wake him.",
+    "Elder Cultist Hideout": "The Elder Agonized Titan's death in the Elder Lost Halls opens it. Break three flame pots "
+                             "there to wake him.",
     "The Elder Void": "Use a Vial of Pure Darkness in the Elder Lost Halls, where the Elder Marble Colossus fell, to "
                       "open it (it drops from Malus and the Elder Malus).",
     # RealmManager.OpenHive, not a drop
@@ -669,17 +670,31 @@ DUNGEON_FIGHT_NOTES = {
     "Mad Lab": LAB_NOTE,
     "Woodland Labyrinth": LABYRINTH_NOTE,
     "Elder Davy Jones' Locker": LOCKER_NOTE,
+    "Lost Halls": "Each pillar round the room you arrive in holds a way shut: break one to go that way. Flame pots stand in "
+                  "five of the rooms, and the third flame set free wakes the Agonized Titan, whose death opens the "
+                  "Cultist Hideout. The Marble Defender's death opens the door to the Marble Colossus. As the "
+                  "Colossus wakes he walls up the way back, until he falls or nobody is left inside. Break his Marble "
+                  "Cores when they come, as nothing hurts him while one stands. He lives twice: whole again after his "
+                  "first death, he uses one of four attacks at a time.",
+    "Cultist Hideout": "Malus and his four lieutenants fight together. They share three rounds, each over once all five are "
+                       "worn down far enough, and the demons Molek and Balaam come between them. After the third "
+                       "the five become one: Malus, with the powers of all of them.",
+    "The Void": "The Void Entity circles its platform. At 70% and 40% of its health rivers cut the floor into four, and about "
+                "every 76 seconds the outer ring of the platform goes under, so a slow fight ends with nothing to "
+                "stand on. At a tenth of its health it heals and sends out four copies: wear each down to half. Then "
+                "it can be hurt for 10 seconds in every 20.",
     "Elder Lost Halls": "Late in his second life, below two fifths of it, the Elder Marble Colossus goes back to "
                         "the heart of his hall for his Reckoning: wheels of marble turning one way round him, "
                         "spikes the other, slow bullets rolling out between them. Walk with the wheels, between "
-                        "their arms. One run in four his room opens the Elder Cultist Hideout instead, and a Vial "
-                        "of Pure Darkness used where he fell opens the Elder Void.",
-    "Elder Cultist Hideout": "Once Malus has taken his cultists' powers, he goes back to the centre of the star "
-                             "after his own fire each time round and draws the Pentagram: Molek's flames land on its "
+                        "their arms. The Elder Agonized Titan, woken by the third flame pot broken, opens the Elder "
+                        "Cultist Hideout as he dies, and a Vial of Pure Darkness used where the Colossus fell opens "
+                        "the Elder Void.",
+    "Elder Cultist Hideout": "Malus's last form goes back to the middle of the star at three fifths of his health, and after "
+                             "every third colour from then on, and draws the Pentagram: Molek's flames land on its "
                              "five points and the five between them, and two five-armed spirals turn through them.",
-    "The Elder Void": "At a tenth of its health the Elder Void Entity becomes a Singularity: back at the centre, "
-                      "it throws its projections onto the four marks a third time and turns two spirals against "
-                      "each other until it falls.",
+    "The Elder Void": "At the end, when the regular Void Entity would begin to die, the Elder one becomes a Singularity: "
+                      "it stays in the middle with its four copies circling and turns two spirals against each other, "
+                      "its laser on whoever stands still, until a thirtieth of its health is left.",
     "The Elder Shatters": "Each of its three bosses has a phase the regular Shatters doesn't. Below 45% the Bridge "
                           "Sentinel turns armoured and spins two spirals round itself, slowing blades one way and "
                           "heavy bolts the other, throwing Blobombs between its swarms. The Twilight Archmage "

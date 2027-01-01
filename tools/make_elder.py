@@ -148,6 +148,9 @@ ROOM_SOURCES = {
     "ElderDavy": ("rooms/LockerRooms.cs", "LockerLayout.cs"),
     "ElderJungle": ("rooms/JungleRooms.cs", "JungleLayout.cs"),
     "ElderMadLab": ("rooms/MadLabRooms.cs", "MadLabLayout.cs"),
+    "ElderLostHalls": ("rooms/LostHallsRooms.cs", "LostHallsLayout.cs"),
+    "ElderCultistHideout": ("rooms/CultRooms.cs", "CultLayout.cs"),
+    "ElderVoid": ("rooms/VoidFloors.cs", "VoidLayout.cs"),
 }
 # Dungeons whose floor is as much what's painted on it (catwalks, cables, warning lines): every such
 # object gets an Elder copy, or it would lie on the darker floor in its old colours
