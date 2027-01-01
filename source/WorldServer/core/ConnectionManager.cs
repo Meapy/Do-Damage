@@ -20,7 +20,6 @@ namespace WorldServer.core
     public sealed class ConnectionManager
     {
         private const int CONNECTING_TTL = 15;
-        private const int RECON_TTL = 15;
 
         private readonly GameServer GameServer;
 
@@ -74,8 +73,8 @@ namespace WorldServer.core
             if (rcp == null)
                 return;
 
-            var rInfo = new ReconnectInfo(rcp.GameId, rcp.Key, DateTime.Now.AddSeconds(RECON_TTL));
-            ReconnectInfo[accountId] = rInfo; // the last one is where they were sent
+            // over one left from an earlier connection; this one sends its client off once (Departure)
+            ReconnectInfo[accountId] = new ReconnectInfo(rcp.GameId, rcp.Key, DateTime.Now + Departure.KeyLasts);
         }
 
         // A ticket for a player coming from another world server (RemoteVisits): their client
@@ -83,7 +82,7 @@ namespace WorldServer.core
         public byte[] AddTicket(int accountId, int gameId)
         {
             var key = Guid.NewGuid().ToByteArray();
-            ReconnectInfo[accountId] = new ReconnectInfo(gameId, key, DateTime.Now.AddSeconds(RECON_TTL));
+            ReconnectInfo[accountId] = new ReconnectInfo(gameId, key, DateTime.Now + Departure.KeyLasts);
             return key;
         }
 

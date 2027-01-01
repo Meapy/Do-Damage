@@ -30,6 +30,7 @@ namespace WorldServer.networking
         private NetworkHandler _handler;
         private ConnectionListener _server;
         private volatile ProtocolState _state;
+        private readonly Departure _departure = new Departure();
 
         public Client(ConnectionListener server, GameServer gameServer, SocketAsyncEventArgs send, SocketAsyncEventArgs receive)
         {
@@ -154,6 +155,8 @@ namespace WorldServer.networking
             // the world proxy, when they go to the Nexus or a realm
             if (GameServer.Draining && GameServer.HandsOver(pkt.GameId))
             {
+                if (!_departure.Take(Environment.TickCount64))
+                    return;
                 pkt.GameId = World.NEXUS_ID;
                 pkt.Name = "Nexus";
                 pkt.Host = "";
@@ -172,9 +175,19 @@ namespace WorldServer.networking
                 return;
             }
 
+            if (!_departure.Take(Environment.TickCount64))
+                return;
+
             //Log.Trace("Reconnecting client ({0}) @ {1} to {2}...", Account.Name, IP, pkt.Name);
             GameServer.ConnectionManager.AddReconnect(Account.AccountId, pkt);
             SendPacket(pkt);
+        }
+
+        /// <summary>To a world on another server, which keeps the key itself (RemoteVisits).</summary>
+        public void ReconnectElsewhere(Reconnect pkt)
+        {
+            if (_departure.Take(Environment.TickCount64))
+                SendPacket(pkt);
         }
 
         public void Disconnect(string reason = "", bool forceShow = false)
@@ -218,6 +231,7 @@ namespace WorldServer.networking
         public void Reset()
         {
             PacketSpamAmount = 0;
+            _departure.Reset();
             Account = null;
             Character = null;
             IpAddress = null;

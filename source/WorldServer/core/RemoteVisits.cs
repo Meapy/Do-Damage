@@ -322,7 +322,7 @@ namespace WorldServer.core
                         {
                             if (!string.IsNullOrEmpty(m.Text))
                                 p.SendInfo(m.Text);
-                            p.Client.SendPacket(reconnect);
+                            p.Client.ReconnectElsewhere(reconnect);
                         });
                         return;
                     }

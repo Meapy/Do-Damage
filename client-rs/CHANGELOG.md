@@ -52,6 +52,7 @@ details). Add to a group's line when a change adds to it, rather than adding ano
 - **Clearer about resurrection:** the rules shown when you make a Hard Mode character now say that resurrection rings and amulets don't work.
 
 ### Game
+- **Portals pressed twice let you in:** since 2.7.10, pressing a portal again before you had left could throw you out with "Invalid reconnect key." Now only the first press counts.
 - **The browser's loading screen tells the truth:** it said "Downloading" and 68 MB on every visit, though your browser keeps the game and only fetches what changed. Now it says how far it is, and how much it really downloaded, if anything.
 - **Guests can always register:** once the game had updated itself, a guest had no Register button and was offered Link Discord, which refuses guests. Register now stays. A guest who starts the game with no connection no longer loses their characters either.
 - **Low health shows round the screen:** below 40% health, blood creeps in from the sides and corners of the view, further and beating faster the less you have left. It draws back as you heal.

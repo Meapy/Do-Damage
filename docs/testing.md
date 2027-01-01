@@ -56,7 +56,7 @@ the gaps between ticks every 10 s, and exits non-zero if disconnected.
 | `--say "/god;;/arena"` | Lines split by `;;`, 3 s apart, after each join. The first can be lost: start with a harmless one |
 | `--fight` | Play like a player: circle the nearest enemy, shoot, use the ability, avoid hurting ground. `--view <tiles>` for its sight |
 | `--wander <tiles>` | Walk a circle, for load tests |
-| `--enter "<portal id>;;<portal id>"` | Take the first portal with each id, once each |
+| `--enter "<portal id>;;<portal id>"` | Take the first portal with each id, once each, when it comes into sight. For one that isn't near the spawn: `--say "hi;;/spawn Realm Portal"` |
 | `--shots` | Log every enemy volley. Thrown bombs show only as `Aoe` in the counts at the end |
 | `--vault "<moves>"` | Below |
 | `--arena-vote "5;0"` | Vote at each Arena break (1-5 a combine pick, 0 Next) |

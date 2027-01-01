@@ -40,6 +40,7 @@ Release 2.7.11: players can track any dungeon, monster or land of the realm, who
 - **Clearer about resurrection:** the rules shown when you make a Hard Mode character now say that resurrection rings and amulets don't work.
 
 ### Game
+- **Portals pressed twice let you in:** since 2.7.10, pressing a portal again before you had left could throw you out with "Invalid reconnect key." Now only the first press counts.
 - **The browser's loading screen tells the truth:** it said "Downloading" and 68 MB on every visit, though your browser keeps the game and only fetches what changed. Now it says how far it is, and how much it really downloaded, if anything.
 - **Guests can always register:** once the game had updated itself, a guest had no Register button and was offered Link Discord, which refuses guests. Register now stays. A guest who starts the game with no connection no longer loses their characters either.
 - **Low health shows round the screen:** below 40% health, blood creeps in from the sides and corners of the view, further and beating faster the less you have left. It draws back as you heal.
@@ -251,8 +252,14 @@ Release 2.7.11: players can track any dungeon, monster or land of the realm, who
 - Asked for by the owner. The 50 gold (weight 6 of 117, about 1 cache in 20) is out of the cache's table and not replaced. The other 13 rewards keep their weights, now of 111. The pass tiers' gold is the same.
 - File: `pass.json`. Redis: nothing. Redeploys: the world server.
 
+### A portal pressed twice
+- 2.7.10 made a second Reconnect's key replace the first (`ConnectionManager.AddReconnect`), to get over one left from an earlier connection. The client goes with the first it reads, so a second press before it had left refused it: 107 times to 25 players from 29 December to 1 January, against 9 in the seven weeks before.
+- A connection now sends its client off once, and again only if it's still there when the key runs out after 15 seconds. A key left from an earlier connection is still replaced. Visits between servers go by the same rule.
+- Files: `networking/Departure.cs` (new), `Client.cs`, `ConnectionManager.cs`, `RemoteVisits.cs`. Redis: nothing. Redeploys: the world server, which disconnects nobody.
+
 ## Checks
 
+- **A portal pressed twice:** all 1,337 server tests, three of them new. A bot that pressed each portal twice was refused by the released code on an isolated stack, with "Invalid reconnect key." at a Realm Portal and "Invalid reconnect destination." at the Vault's, and got into both with the fix. Not tried: a visit between two servers, or a hand-over during a deploy.
 - **The Palemaster:** all 1,334 server tests, new ones among them for the hand's pick, where a soul stands, half defense, a piercing shot counting once, tearing and swapping old skulls, and all client tests pass; the browser client compiles; no line missing in any language, and the fonts have every new letter; the wiki's Palemaster and Graft pages read. On an isolated stack: souls ripped, dragged, shot and torn on the Training Dummy, a Red Demon and a Cube God, Septavius refusing while invulnerable, and all five skins walking about. Damage a second on the dummy sits between the Adept's and the Vaelith's. Not tried in the game: another player shooting a soul, two Palemasters on one enemy, the hand going on to a next soul (no test covers it either, nor a soul snapping back), an old character's skull swapped, the untiered Grafts' drops, a browser, or an older client.
 - **A Hard Mode character's own rewards:** all 2,284 server tests, new ones among them for who earned what, claims, the reward chest's list and freeing it to the account, and the client's 262 and the protocol's 36; no line missing in any language; the wiki's three pages built and read. On an isolated stack: First Steps, weekly quests, their bonus and two community goal tiers claimed into the reward chest, nine rewards taken in one visit with the chest refilling and closing, and what was left moved to the gift chest on death. Both windows and the vault looked at in the client, also in German, Russian and Japanese, and a normal character's vault. Not tried: the top 3's prize, deleting a character with rewards waiting, a real week of play, or an older client.
 - **Hard Mode's rules:** all client tests pass, the language checks among them, and the wiki's page is built and read. Looked at on the class page in English, German, Vietnamese and Thai: every line fits.
