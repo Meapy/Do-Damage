@@ -45,8 +45,10 @@
 //!
 //! `--vault <moves>` moves items to and from the first Vault Chest it has seen, the top one then
 //! the left (the guild vault's first in a guild hall), split by `;`: `put <inventory slot> <chest slot>` or
-//! `take <chest slot> <inventory slot>`. It walks up to the chest, swaps the two slots, logs the
-//! server's InvResult (0 done, 1 refused) and goes on to the next a second later. `upgrade` buys
+//! `take <chest slot> <inventory slot>` (`hardput`, `hardtake` the first Hard Mode chest's, `rewardtake`
+//! the Hard Mode court's reward chest's). It walks up to the chest, swaps the two slots, logs the
+//! server's InvResult (0 done, 1 refused) and goes on to the next a second later. `usechest <chest slot>`
+//! uses the item where it lies in the chest. `upgrade` buys
 //! the Guild Hall Upgrade in the hall instead (and logs the BuyResult), `buychest` buys the
 //! nearest closed chest in the vault with fame (`buychest gold` with gold; the BuyResult and
 //! each closed chest's prices are logged), `goto <x> <y>` walks to a tile (to bring something out
@@ -102,10 +104,15 @@ enum VaultMove {
     /// the same with the vault's first Hard Mode chest
     HardPut(u8, u8),
     HardTake(u8, u8),
+    /// Out of (into, refused) the Hard Mode court's reward chest.
+    RewardTake(u8, u8),
+    RewardPut(u8, u8),
     /// one of our own slots to another (254 and 255 are the potion stacks)
     Swap(u8, u8),
     /// use the item in one of our own slots
     Use(u8),
+    /// use the item in one of the chest's slots where it lies
+    UseChest(u8),
     /// move an empty chest (its number, from 0) to the Hard Mode section (1) or back (0)
     MoveChest(u8, u8),
     Upgrade,
@@ -179,8 +186,11 @@ fn parse_args() -> Result<Args, String> {
                         "take" => VaultMove::Take(n(1)?, n(2)?),
                         "hardput" => VaultMove::HardPut(n(1)?, n(2)?),
                         "hardtake" => VaultMove::HardTake(n(1)?, n(2)?),
+                        "rewardtake" => VaultMove::RewardTake(n(1)?, n(2)?),
+                        "rewardput" => VaultMove::RewardPut(n(1)?, n(2)?),
                         "swap" => VaultMove::Swap(n(1)?, n(2)?),
                         "use" => VaultMove::Use(n(1)?),
+                        "usechest" => VaultMove::UseChest(n(1)?),
                         "movechest" => VaultMove::MoveChest(n(1)?, n(2)?),
                         "upgrade" => VaultMove::Upgrade,
                         "buychest" => VaultMove::BuyChest(if p.get(1) == Some(&"gold") { 0 } else { 1 }),
@@ -314,6 +324,9 @@ fn run(args: Args) -> Result<(), String> {
     let mut closed: Vec<(i32, WorldPos)> = Vec::new();
     let mut vault_at: Option<Instant> = None;
     let mut hard_chest: Option<(i32, WorldPos)> = None;
+    let mut reward_chest: Option<(i32, WorldPos)> = None;
+    // the quests' ids, in the quest log's order (`!quest <n>`)
+    let mut quests: Vec<String> = Vec::new();
     // --ping: the kinds still to send in this world, and when the next may go (once the server answered)
     let mut pings: Vec<u8> = Vec::new();
     let mut next_ping: Option<Instant> = None;
@@ -329,7 +342,9 @@ fn run(args: Args) -> Result<(), String> {
                 log::info!("saying {line}");
                 // the Marketplace's messages, as its window sends them: `!browse`, `!buy <id>`,
                 // `!takeback <id>` (our listing), `!collect` (all that fits out of our box),
-                // `!sellvault <chest> <slot> <price>` (for fame, a day)
+                // `!sellvault <chest> <slot> <price>` (for fame, a day). The quest log's and the
+                // Warcaller's: `!quests`, then `!quest <its place, from 0>`, `!bonus daily`, and
+                // `!goal <tier> [run]` (254 all). `!vault`: the vault window's contents.
                 if line == "!browse" {
                     socket.send(&bsk_proto::MarketBrowse { version: -1, gold: Some(1), tax_totals: Some(1), deals: Some(1) }.into());
                 } else if let Some(id) = line.strip_prefix("!buy ").and_then(|v| v.trim().parse().ok()) {
@@ -347,6 +362,18 @@ fn run(args: Args) -> Result<(), String> {
                         ),
                         _ => log::warn!("!sellvault <chest> <slot> <price>, not {v}"),
                     }
+                } else if line == "!quests" {
+                    socket.send(&bsk_proto::QuestsRequest {}.into());
+                } else if let Some(id) = line.strip_prefix("!quest ").and_then(|v| v.trim().parse::<usize>().ok()).and_then(|n| quests.get(n)) {
+                    socket.send(&bsk_proto::QuestClaim { kind: 0, id: id.clone() }.into());
+                } else if let Some(period) = line.strip_prefix("!bonus ") {
+                    socket.send(&bsk_proto::QuestClaim { kind: 1, id: period.trim().into() }.into());
+                } else if let Some(v) = line.strip_prefix("!goal ") {
+                    let mut p = v.split_whitespace();
+                    let tier = p.next().and_then(|t| t.parse().ok()).unwrap_or(254);
+                    socket.send(&bsk_proto::CommunityClaim { key: p.next().unwrap_or("").into(), tier }.into());
+                } else if line == "!vault" {
+                    socket.send(&bsk_proto::VaultContentsRequest {}.into());
                 } else if line == "!collect" {
                     socket.send(&bsk_proto::MarketAct { action: 3, id: 0, price: 0 }.into());
                 } else if let Some(v) = line.strip_prefix("!forge ") {
@@ -403,6 +430,7 @@ fn run(args: Args) -> Result<(), String> {
                 closed.iter().min_by(|a, b| d(a.1).total_cmp(&d(b.1))).map(|&(id, at)| (id, WorldPos { x: at.x, y: at.y + 0.8 }))
             }),
             Some(VaultMove::HardPut(..) | VaultMove::HardTake(..)) => hard_chest.map(|(id, at)| (id, WorldPos { x: at.x, y: at.y + 0.8 })),
+            Some(VaultMove::RewardTake(..) | VaultMove::RewardPut(..)) => reward_chest.map(|(id, at)| (id, WorldPos { x: at.x, y: at.y + 0.8 })),
             Some(VaultMove::MoveChest(..) | VaultMove::Swap(..) | VaultMove::Use(_)) => session.position.map(|p| (0, p)),
             Some(&VaultMove::Goto(x, y)) => Some((0, WorldPos { x, y })),
             Some(VaultMove::Wait(_)) => Some((0, WorldPos { x: -1.0, y: -1.0 })),
@@ -446,8 +474,13 @@ fn run(args: Args) -> Result<(), String> {
                             let slot_object = bsk_proto::SlotObject { object_id: me, slot_id, object_type: 0 };
                             socket.send(&bsk_proto::UseItem { time: now(), slot_object, item_use_pos: p, use_type: 1 }.into());
                         }
-                        VaultMove::Put(a, b) | VaultMove::Take(a, b) | VaultMove::HardPut(a, b) | VaultMove::HardTake(a, b) => {
-                            let put = matches!(mv, VaultMove::Put(..) | VaultMove::HardPut(..));
+                        VaultMove::UseChest(slot_id) => {
+                            log::info!("vault: using slot {slot_id} of chest {target}");
+                            let slot_object = bsk_proto::SlotObject { object_id: target, slot_id, object_type: 0 };
+                            socket.send(&bsk_proto::UseItem { time: now(), slot_object, item_use_pos: p, use_type: 1 }.into());
+                        }
+                        VaultMove::Put(a, b) | VaultMove::Take(a, b) | VaultMove::HardPut(a, b) | VaultMove::HardTake(a, b) | VaultMove::RewardTake(a, b) | VaultMove::RewardPut(a, b) => {
+                            let put = matches!(mv, VaultMove::Put(..) | VaultMove::HardPut(..) | VaultMove::RewardPut(..));
                             let mine = bsk_proto::SlotObject { object_id: me, slot_id: if put { a } else { b }, object_type: 0 };
                             let theirs = bsk_proto::SlotObject { object_id: target, slot_id: if put { b } else { a }, object_type: 0 };
                             let (from, to) = if put { (mine, theirs) } else { (theirs, mine) };
@@ -545,6 +578,10 @@ fn run(args: Args) -> Result<(), String> {
                             log::info!("Hard Mode chest {} at ({}, {})", o.status.object_id, o.status.pos.x, o.status.pos.y);
                             hard_chest.get_or_insert((o.status.object_id, o.status.pos));
                         }
+                        if let Some(o) = u.new_objs.iter().find(|o| o.object_type == 0x0745 || o.object_type == 0x0746) {
+                            log::info!("reward chest {} ({}) at ({}, {})", o.status.object_id, if o.object_type == 0x0745 { "open" } else { "closed" }, o.status.pos.x, o.status.pos.y);
+                            reward_chest = Some((o.status.object_id, o.status.pos));
+                        }
                         for o in u.new_objs.iter().filter(|o| o.object_type == 0x0504) {
                             let key = |p: WorldPos| (p.y as i32, p.x as i32);
                             if chest.is_none_or(|(_, at)| key(o.status.pos) < key(at)) {
@@ -599,6 +636,15 @@ fn run(args: Args) -> Result<(), String> {
                     ServerMessage::Text(t) if !t.text.is_empty() => {
                         log::info!("chat <{}> {}", t.name, t.text)
                     }
+                    ServerMessage::QuestsData(d) => {
+                        quests = d.quests.iter().map(|q| q.id.clone()).collect();
+                        for (i, q) in d.quests.iter().enumerate() {
+                            log::info!("quest {i}: {} {}/{}{}", q.id, q.progress, q.goal, if q.claimed { " claimed" } else { "" });
+                        }
+                    }
+                    ServerMessage::QuestResult(r) => log::info!("quest claim {}: {}", if r.success { "done" } else { "refused" }, r.message),
+                    ServerMessage::QuestNotice(n) => log::info!("quest notice: {} {}", n.title, n.text),
+                    ServerMessage::CommunityNotice(n) => log::info!("community notice {}: {} {}", n.kind, n.title, n.text),
                     // what shows over a player or monster: heals ("+40"), "Lucky!" and the rest
                     ServerMessage::Notification(n) => log::info!("notification over {}: {}", n.object_id, n.text),
                     ServerMessage::GraveInfo(g) => log::info!("lingering at the grave for {} ms", g.ms),

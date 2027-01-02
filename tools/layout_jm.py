@@ -4,7 +4,7 @@ each visit (source/Shared/terrain/LibraryLayout.cs, TombLayout.cs); this takes o
 tests dumped:
 
     set BSK_LAYOUT_DUMP=<folder>
-    dotnet test source/Tests --filter "CursedLibraryTests|TombTests|ParasiteTests|MagicWoodsTests|MadLabTests|WoodlandLabyrinthTests|ForestMazeTests"
+    dotnet test source/Tests --filter "CursedLibraryTests|TombTests|ParasiteTests|MagicWoodsTests|MadLabTests|WoodlandLabyrinthTests|ForestMazeTests|LostHallsTests|CultistHideoutTests"
     python tools/layout_jm.py <folder>/library0.json "Cursed Library" [--png <out.png>]
     python tools/layout_jm.py <folder>/tomb0.json "Tomb of the Ancients"
     python tools/layout_jm.py <folder>/parasite0.json "Parasite Chambers"
@@ -12,6 +12,10 @@ tests dumped:
     python tools/layout_jm.py <folder>/lab0.json "Mad Lab"
     python tools/layout_jm.py <folder>/labyrinth0.json "Woodland Labyrinth"
     python tools/layout_jm.py <folder>/forest0.json "Forest Maze"
+    python tools/layout_jm.py <folder>/halls0.json "Lost Halls"
+    python tools/layout_jm.py <folder>/elderhalls0.json "Elder Lost Halls" --out "source/Shared/resources/worlds/Doomed/Elder Lost Halls.jm"
+    python tools/layout_jm.py <folder>/hideout0.json "Cultist Hideout"
+    python tools/layout_jm.py <folder>/elderhideout0.json "Elder Cultist Hideout" --out "source/Shared/resources/worlds/Doomed/Elder Cultist Hideout.jm"
 
 What a layout places as monsters between squares (the Tomb's) goes in at the square it stands on.
 """

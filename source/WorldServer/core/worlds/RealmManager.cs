@@ -387,6 +387,7 @@ namespace WorldServer.core.worlds
                         {
                             ScaleEventHealth();
                             EmpoweredTick();
+                            TrackTick();
                             _lastScale = time.TotalElapsedMs;
                         }
 

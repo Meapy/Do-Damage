@@ -7,16 +7,15 @@ using WorldServer.core.structures;
 namespace WorldServer.core.worlds.realm2
 {
     /// <summary>
-    /// Draws an event's land when its event comes (RealmManager.Realm2.cs): a blob of its own
-    /// grounds, scenery and ruined walls over the Godlands (or out in the sea, joined by a bridge or
-    /// a pool), with an arena at its heart dressed for its boss. What it doesn't draw is left unset,
-    /// so the world keeps it.
+    /// Draws an event's land (Realm2Generator.Land): a blob of its own grounds, scenery and ruined
+    /// walls over the Godlands, with an arena at its heart dressed for its boss, who comes later
+    /// (RealmManager.Realm2.cs). What it doesn't draw is left unset, so the map keeps it.
     /// </summary>
     public sealed class Realm2EventPainter
     {
         public const int ArenaRadius = 14;
         private const int ArenaClear = 19;          // no scenery or walls this close to the arena's centre
-        private const int Pad = 36;                 // room round the land for a crossing
+        private const int Pad = 3;
 
         private readonly Realm2Canvas _c;
         private readonly Realm2Theme _theme;
@@ -45,10 +44,9 @@ namespace WorldServer.core.worlds.realm2
         private bool Own(int x, int y) => _c.Inside(x, y) && _own[x - _c.X0, y - _c.Y0];
 
         /// <summary>
-        /// Draws the land. `land` says which world tiles are land already; `link` is the land to cross
-        /// to when this one is out in the sea (bridge or pool), or null.
+        /// Draws the land, on the tiles `free` lets it have.
         /// </summary>
-        public void Paint(Func<int, int, bool> land, IntPoint? linkTo, bool pool)
+        public void Paint(Func<int, int, bool> free)
         {
             var edge = Realm2Generator.Edge(_c.Rand, _radius);
             var reach = (int)(_radius * 1.25) + 2;
@@ -60,15 +58,12 @@ namespace WorldServer.core.worlds.realm2
                     var dx = x - _at.X;
                     var dy = y - _at.Y;
                     var d = Math.Sqrt(dx * dx + dy * dy) + (_c.Noise(x, y, 0.25, 9) - 0.5) * 4;
-                    if (d >= edge(Math.Atan2(dy, dx)))
+                    if (d >= edge(Math.Atan2(dy, dx)) || !free(x, y))
                         continue;
                     _own[x - _c.X0, y - _c.Y0] = true;
                     Tiles.Add(new IntPoint(x, y));
                     PaintTile(x, y);
                 }
-
-            if (linkTo is IntPoint to)
-                _c.Crossing(_at.X, _at.Y, to.X, to.Y, pool, (x, y) => !Own(x, y) && !land(x, y));
 
             Arena();
             MakeLairs();

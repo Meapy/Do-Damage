@@ -181,7 +181,8 @@ namespace WorldServer.logic
                     new TierLoot(5, ItemType.Ability, 0.07),
                     new ItemLoot("Potion of Wisdom", 1),
                     new ItemLoot("Doom Bow", 0.01),
-                    new ItemLoot("Undead Lair Key", 0.009, 0, 0.03)
+                    new ItemLoot("Undead Lair Key", 0.009, 0, 0.03),
+                    new ItemLoot("The Ghost God's Grasp", elder ? 0.006 : 0.003)
                     ), Elder("Septavius the Ghost God"),
                 ElderLoot(0.01, new ItemLoot("Elder Undead Lair Key", 0.009)))
             .Init(elder ? SeptaviusOrb : null, SpiritOrb())

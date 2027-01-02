@@ -31,6 +31,13 @@ and installs it. To look at it here, `.claude/launch.json` has `site`, which ser
   pets, `wiki_quests.py`, `wiki_pass.py`, `wiki_dps.py` and `wiki_loot.py` theirs, and `wiki_site.py`
   lays the pages out. Item and monster sprites are crops of the client's sheets, found through
   `assets/manifest.json`.
+- **Where pets drop** (`tools/wiki_pets.py`, on the dungeon pages and the Pets page) leaves out monsters that leave
+  no loot: a `Spawn`'s own after the first ones, `KeepMinions` and `KeepChildren`. A dungeon whose code brings in a
+  monster with a pet goes in its `CODE_PLACES`.
+- **Lands** (`tools/wiki_lands.py`): who lives where in the realm and what opens there, from the tables the server's
+  finder uses (`RealmFinder.cs`). It finds them by their shape in the C#, so after changing how `Realm2Themes`,
+  `Realm2Camps`, `Rares` or `LuckyEvents` are written, compare the Lands page with
+  `dotnet test source/Tests --filter FullyQualifiedName~RealmFinderTests.ListThem`.
 - **Fights and ways through** come from the behaviours (`tools/wiki_behave.py`): it parses each
   monster's `.Init` block, groups its states into phases and words what each does. So:
   - a boss whose fight is in its own C# class (`RuthvenFight`, the Duat's keepers) reads as nothing:
@@ -91,14 +98,33 @@ eight-hour, sliding, HttpOnly, Secure, SameSite=Strict cookie.
 
 | View | From | Shows |
 |---|---|---|
-| Overview | `StaffCountry`, `FoundUsPoll`, the weekly counters | health, players, the week's activity, dungeons, countries, how players found us, gold store totals |
+| Overview | `StaffCountry`, `FoundUsPoll`, the weekly counters | health, players, the week's activity, dungeons, countries, how players found us (an answer opens who gave it: `#found/<id>`, `found-us`), gold store totals |
 | Online | `online` (`StaffOnline`) | who's in the game now, refreshed every 15 s |
+| Chat | `chat`, `chat/conversations` (`ChatArchive`) | what's said in the game, PMs included, asked for every 2 s; writes in it too |
 | Economy | `economy-players` (`AdminAnalytics`) | fame and gold earned and spent by day, source and player |
 | Guilds, Players | `StaffDirectory` | members, characters, balances, activity, purchases, the Realm Pass |
 
-- **It changes only two things:** reviving a dead character while its account is offline, and giving pass
+- **It changes only four things:** what it writes in the chat and who is muted (below), reviving a dead character while its account is offline, and giving pass
   tiers or XP (`POST admin-dashboard/pass`; it waits in `pass.given.<account>` until the world server puts
-  it on, and can't be taken back). The account server's log names the admin for a pass, not for a revive.
+  it on, and can't be taken back). The account server's log names the admin for a pass and for a revive.
+- **What a revive takes back:** a character's first revival leaves the account the fame its death paid and the items it
+  gave back; every later one takes the last death's back: fame as far as the account still has it, items from the Gift
+  Chest or the Marketplace box, else off the character, and the spin's prize if the chest still has it (`CharacterRevival`; the page says what first).
+- **Chat:** the world servers put every line on the Redis list `chat.queue` (`ChatManager.Log`, `ChatLog`:
+  Local, All, Guild, Party, PMs, the Scrying Glass, help calls; no NPCs, market listings, commands or IPs).
+  The account server takes them off each second into `logs/chat/<yyyy-MM-dd>.jsonl` (`ChatService`,
+  `ChatArchive`), kept 30 days. Never keep chat in Redis: its backups' git history is for good. PMs aren't in
+  the world servers' log files either.
+  - `POST admin-dashboard/chat/send` says a line as the admin signed in, to All, their guild, a player in the
+    game or one world with players in it (`ChatType.Local`), one a second. It's marked in the archive.
+  - `/tell` refuses somebody out of the game, but a player staff wrote to from here can answer them for 24 hours
+    (`chat.answer.<staff>.<player>`). The Chat tab's number counts conversations with an answer not yet read in
+    that browser.
+  - **Mute** beside a line (`chat/mute`, `chat/unmute`, as `/mute` and `/unmute` in the game; `Mutes`): the key
+    `mutes:<ip>`, for up to a year or until it's lifted, for everyone at that address but admins. `Channel.Mute`
+    tells the world servers (`MuteNews`). Both ends' logs name the admin.
+- **The Watch tab** (`watch`, `watched`, `watchSet`, `watchOwn`, `watchMark`, `watchClear`) shows only when the
+  account server has the private part, which sends all its words and controls: `admin.js` draws them by kind.
 - **It never shows** emails, IPs, notes, PayPal addresses or payment ids.
 - **Admins are left out** of its totals: their fame, gold and dungeon clears aren't logged, and the world
   servers leave them out of `WeeklyStats`. They're listed among players and those online, marked.

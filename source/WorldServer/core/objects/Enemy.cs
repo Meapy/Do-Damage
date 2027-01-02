@@ -307,11 +307,17 @@ namespace WorldServer.core.objects
         /// <summary>Whose loot this drops, when it isn't its own.</summary>
         public Enemy PaysFor { get; private set; }
 
+        // its soul, while a Palemaster has it out of its body (PaleSoul.cs)
+        public PaleSoul Soul { get; set; }
+
         // how many times it's been hurt by a player (Mirabel's Blackjack counts them: Wager.cs)
         public int HitsTaken { get; private set; }
 
         public int Damage(Player from, ref TickTime time, int dmg, bool noDef, bool itsPoison = false, params ConditionEffect[] effs)
         {
+            if (from is { Deals: false })
+                return 0;
+
             // the Empowered Forgotten King can always be hurt: his Elder fight's hiding and crystal
             // phases (Invincible, Stasis) and the phases' shields don't hold against players
             var open = Empowered?.AlwaysVulnerable ?? false;
@@ -500,6 +506,10 @@ namespace WorldServer.core.objects
                     loot.Item2?.Handle(this, time);
                 if (ObjectDesc.Quest)
                     World?.BossDied(this);
+                if (ObjectDesc.Quest || ObjectDesc.HealthBarBoss)
+                    foreach (var p in DamageCounter.GetHitters().Keys)
+                        if (p != null && p.World == World)
+                            p.BossFell(this);
                 ClearOwnSquare();
                 // an Elder dungeon's boss leaves its remains, for a Necromantic Relic
                 resurrection.BossResurrection.BossDied(this);

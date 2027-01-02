@@ -88,6 +88,9 @@ What it does for players is in SETUP-LOCAL.md, "Updating the world server withou
   `BSK_TEST_HANG_NEXUS=<seconds>` tries it on an isolated rolling stack; never on the VPS.
 - **Realms carry over** in the Redis hash `realms` (SETUP-LOCAL.md, "Realm state across restarts"). New realm
   state worth keeping goes in the snapshot; what it can't redo leaves the realm as it was.
+- **Tracking** (`/track`, the Track window): `RealmFinder` lists what's in a realm from its own tables and the
+  behaviours' portals, `RealmManager.Track.cs` says where it is. A monster the realm brings from code of its own needs
+  a `Put` in `RealmFinder`, and the wiki's `tools/wiki_lands.py` the same.
 - **Client addresses:** the proxy and the gateway send message 250 (`PROXY_INFO`) before the Hello, taken only
   as a connection's first message.
 - **Testing:** `iso_stack.py --slot N start --rolling`, then `rolling_restart.py --iso N deploy` (front 2052+N,
@@ -179,9 +182,10 @@ What it does for players is in SETUP-LOCAL.md, "Updating the world server withou
 - **Classes:** Mechanic, Ascendant, Summoner, Druid, Sharklord, Blademaster, King, Palemaster, Father, Adept,
   Monk, Pirate, Snowman (ids "Pirate (Doomed)", "Snowman (Doomed)") and the Vaelith (`Players.xml`). Abilities
   are in `Player.UseItem.Doomed.cs`, but for `Player.Judgement.cs` (Vaelith), `Player.Glyph.cs` (Adept),
-  `Player.Ballad.cs` (Bard), `Player.Ward.cs` (Father), `Player.Flow.cs` (Monk), `Player.Turrets.cs` and
-  `Turret.cs` (Mechanic), `Forcefield.cs`. Summons are in `BehaviorDb.DoomedAllies.cs`, sprites in
-  `tools/draw_<class>.py`. Slot types 126 and 128 are 26 and 28 elsewhere (pet eggs and lutes here).
+  `Player.Ballad.cs` (Bard), `Player.Ward.cs` (Father), `Player.PaleHand.cs` (Palemaster),
+  `Player.Flow.cs` (Monk), `Player.Turrets.cs` and `Turret.cs` (Mechanic), `Forcefield.cs`. Summons are in
+  `BehaviorDb.DoomedAllies.cs`, sprites in `tools/draw_<class>.py`. Slot types 126 and 128 are 26 and 28
+  elsewhere (pet eggs and lutes here).
 - **Pets:** `BehaviorDb.DoomedPets.cs`. A pet's size sets its healing (`Player.PetPen.cs`) and its `<Size>`; the
   generator's `PermaPet` carries what the tooltip and the wiki show (`petSize`, `petDps`, `petHp`...): change
   them with its attacks.

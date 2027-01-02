@@ -7330,7 +7330,7 @@
 		<Sound>spell/light_heal</Sound>
 		<Consumable/>
 		<BagType>2</BagType>
-		<Activate objectId="Purple Drake">Pet</Activate>
+		<Activate objectId="Purple Drake" noStack="true">Pet</Activate>
 		<OldSound>use_potion</OldSound>
 		<feedPower>35</feedPower>
 		<DropTradable/>
@@ -7347,7 +7347,7 @@
 		<Sound>spell/light_heal</Sound>
 		<Consumable/>
 		<BagType>2</BagType>
-		<Activate objectId="White Drake">Pet</Activate>
+		<Activate objectId="White Drake" noStack="true">Pet</Activate>
 		<OldSound>use_potion</OldSound>
 		<feedPower>50</feedPower>
 		<DropTradable/>
@@ -7364,7 +7364,7 @@
 		<Sound>spell/light_heal</Sound>
 		<Consumable/>
 		<BagType>2</BagType>
-		<Activate objectId="Blue Drake">Pet</Activate>
+		<Activate objectId="Blue Drake" noStack="true">Pet</Activate>
 		<OldSound>use_potion</OldSound>
 		<feedPower>45</feedPower>
 		<DropTradable/>
@@ -7381,7 +7381,7 @@
 		<Sound>spell/light_heal</Sound>
 		<Consumable/>
 		<BagType>2</BagType>
-		<Activate objectId="Orange Drake">Pet</Activate>
+		<Activate objectId="Orange Drake" noStack="true">Pet</Activate>
 		<OldSound>use_potion</OldSound>
 		<feedPower>35</feedPower>
 		<DropTradable/>
@@ -7398,7 +7398,7 @@
 		<Sound>spell/light_heal</Sound>
 		<Consumable/>
 		<BagType>2</BagType>
-		<Activate objectId="Green Drake">Pet</Activate>
+		<Activate objectId="Green Drake" noStack="true">Pet</Activate>
 		<OldSound>use_potion</OldSound>
 		<feedPower>35</feedPower>
 		<DropTradable/>
@@ -7415,7 +7415,7 @@
 		<Sound>spell/light_heal</Sound>
 		<Consumable/>
 		<BagType>2</BagType>
-		<Activate objectId="Yellow Drake">Pet</Activate>
+		<Activate objectId="Yellow Drake" noStack="true">Pet</Activate>
 		<OldSound>use_potion</OldSound>
 		<feedPower>35</feedPower>
 		<DropTradable/>
@@ -18151,7 +18151,7 @@
 		<SpriteBy>Piggby</SpriteBy>
 		<SlotType>9</SlotType>
 		<ExtraTooltipData>
-			<EffectInfo name="When Hit" when="10% chance · 45s cooldown" description="Summons an Easter Bunny."/>
+			<EffectInfo name="When Hit" when="10% chance · 45s cooldown" description="Summons an Easter Bunny for 10s: every 2s it heals up to 4 players within 4 tiles for 30."/>
 		</ExtraTooltipData>
 		<Description>This tiara grants really good defense.</Description>
 		<ActivateOnEquip stat="21" amount="10">IncrementStat</ActivateOnEquip>
@@ -18938,6 +18938,7 @@
 		<ExtraTooltipData>
 			<EffectInfo name="Slows" description="within 4.5 tiles"/>
 			<EffectInfo name="Paralyzes" description="within 2.5 tiles"/>
+			<EffectInfo name="Duration" description="4s"/>
 		</ExtraTooltipData>
 		<Usable/>
 		<BagType>6</BagType>
@@ -22536,6 +22537,7 @@
 		<Sound>spell/fire_spray</Sound>
 		<ExtraTooltipData>
 			<EffectInfo name="On Use" description="Grows a Healing Mushroom for 3s that heals up to 10 allies within 6.5 tiles, up to 165 HP."/>
+			<EffectInfo name="Details" description="Wisdom raises its heal."/>
 		</ExtraTooltipData>
 		<Usable/>
 		<BagType>6</BagType>
@@ -22733,7 +22735,7 @@
 		<SlotType>27</SlotType>
 		<Description>Carved from the unblemished minerals deep beneath the realm, this unconventional wakizashi fractures itself when swung to release a strange supernatural energy.</Description>
 		<ExtraTooltipData>
-			<EffectInfo name="On Use" description="Summons a crystal star that orbits you for 5s, striking for 350 a hit and Exposing for 4s."/>
+			<EffectInfo name="On Use" description="Summons a crystal star that orbits you for 5s, striking the nearest enemy within 5 tiles for 350 every 0.8s and Exposing it for 4s."/>
 		</ExtraTooltipData>
 		<Activate objectId="Friendly Neighborhood Gemstone">Pet</Activate>
 		<ActivateOnEquip amount="5" stat="21">IncrementStat</ActivateOnEquip>
@@ -22953,7 +22955,7 @@
 		<SlotType>20</SlotType>
 		<Description>A crystal trap with a built-in luring mechanism. The perimeter of the trap reflects light toward the center to create an illusionary mimic.</Description>
 		<ExtraTooltipData>
-			<EffectInfo name="On Use" description="Leaves a decoy at its centre for 1s."/>
+			<EffectInfo name="On Use" description="Leaves a decoy at its centre for 3s."/>
 		</ExtraTooltipData>
 		<MpCost>80</MpCost>
 		<Cooldown>5</Cooldown>
@@ -24349,13 +24351,12 @@
 		<SlotType>20</SlotType>
 		<Description>Sprouted and plucked from an ancient, enchanted riverbank, this flower's spores weaken the roots of evil and strengthen righteous hearts.</Description>
 		<ExtraTooltipData>
-			<EffectInfo name="On Use" when="Woodland Blessing" description="Players in the trap are Healing and Berserk for 4s."/>
+			<EffectInfo name="On Use" when="Woodland Blessing" description="Players within 3 tiles of it are Healing and Berserk for 4s."/>
 		</ExtraTooltipData>
 		<ActivateOnEquip amount="40" stat="3">IncrementStat</ActivateOnEquip>
 		<ActivateOnEquip amount="5" stat="28">IncrementStat</ActivateOnEquip>
 		<Usable/>
 		<MpCost>110</MpCost>
-		<Activate color="0x7FFF00" condEffect="Nothing" condDuration="4" duration="0" radius="3" sensitivity="1" throwTime="1" totalDamage="0">Trap</Activate>
 		<Activate color="-1" throwTime="1" objectId="ST Huntress Trap">ObjectToss</Activate>
 		<FameBonus>4</FameBonus>
 		<feedPower>700</feedPower>
@@ -25397,7 +25398,7 @@
 		<FameBonus>5</FameBonus>
 		<MpCost>105</MpCost>
 		<Activate color="0xADC718" impactDamage="1170" radius="3.75" throwTime="0.8" totalDamage="0" throwRange="28">PoisonGrenade</Activate>
-		<OnPlayerHitActivate proc="1" cooldown="6" duration="0" impactDamage="780" radius="3" throwTime="0.8" totalDamage="650" color="0xADC718">PoisonGrenade</OnPlayerHitActivate>
+		<OnPlayerHitActivate proc="1" cooldown="6" duration="0" impactDamage="780" radius="3" throwTime="0.8" totalDamage="0" color="0xADC718">PoisonGrenade</OnPlayerHitActivate>
 		<feedPower>900</feedPower>
 		<Soulbound/>
 	</Object>
@@ -25745,7 +25746,7 @@
 		<SlotType>20</SlotType>
 		<Description>A trap of solid light, pummeling your foes more vividly than ever before!</Description>
 		<ExtraTooltipData>
-			<EffectInfo name="Damage" description="10–60"/>
+			<EffectInfo name="Damage" description="70–130 within 4 tiles"/>
 			<EffectInfo name="Triggers" description="every 0.6s for 7.2s"/>
 		</ExtraTooltipData>
 		<MpCost>110</MpCost>
@@ -26398,7 +26399,7 @@
 		<SlotType>11</SlotType>
 		<Description>An enchanted parchment, written in the Slurpian dialect. Its magic commands the tides, allowing one to propel their own movement.</Description>
 		<ExtraTooltipData>
-			<EffectInfo name="Blast" description="650–950 within 3 tiles"/>
+			<EffectInfo name="Blast" description="650–950 within 3 tiles, twice"/>
 		</ExtraTooltipData>
 		<Sound>spell/magic_nova</Sound>
 		<Usable/>
@@ -27680,7 +27681,7 @@
 		<SlotType>28</SlotType>
 		<Description>An unusually crafted lute with an ancient style of construction, meant to produce soothing sounds of deep sleep and keep wrathful gods dormant.</Description>
 		<ExtraTooltipData>
-			<EffectInfo name="On Use" when="Pharaoh's Wrath" description="Summons a Pharaoh's mask that makes enemies within 2.5 tiles Weak for 3s, every 1s."/>
+			<EffectInfo name="On Use" when="Pharaoh's Wrath" description="Raises a Pharaoh's mask where you aim for 5s: enemies within 2.5 tiles are Weak for 3s, every 1s."/>
 			<EffectInfo name="When Hit" when="Pharaoh's Ward · 50+ damage · 15s cooldown" description="You're Armored for 3s, and enemies within 5 tiles are Weak for 5s."/>
 		</ExtraTooltipData>
 		<Sound>spell/fire_spray</Sound>
@@ -27689,7 +27690,7 @@
 		<Usable/>
 		<Activate duration="7.5" range="7.5" radius="3.25" pulseDamage="150" noteDamage="380" maxDistance="8" harmony="3" impactDamage="900" amount="160" condDuration="3.5">Ballad</Activate>
 		<Activate duration="5" effect="Inspired" range="7">ConditionEffectAura</Activate>
-		<Activate objectId="Lullaby Pharaoh Mask">Pet</Activate>
+		<Activate objectId="Lullaby Pharaoh Mask" throwTime="0" color="0xE0A800">ObjectToss</Activate>
 		<OnPlayerHitActivate proc="1" damageThreshold="50" cooldown="15" effect="Weak" duration="5" range="5" color="0x808080" target="enemy" center="player">GenericActivate</OnPlayerHitActivate>
 		<OnPlayerHitActivate proc="1" damageThreshold="50" cooldown="15" effect="Armored" duration="3">ConditionEffectSelf</OnPlayerHitActivate>
 		<BagType>6</BagType>
@@ -27895,23 +27896,13 @@
 		<SlotType>20</SlotType>
 		<Description>An alluring entanglement forged with razor-like black iron. Oryx's most adept hunters use this device to severely wound their prey before executing them.</Description>
 		<ExtraTooltipData>
-			<EffectInfo name="Trap" description="700 damage within 4 tiles"/>
-			<EffectInfo name="" description="Deploys where you stand."/>
 			<EffectInfo name="On Hit" when="Lasting Damage · 33% chance" description="Wounds the enemies caught in it for 750 over 5s."/>
 		</ExtraTooltipData>
-		<Projectile id="0">
-			<ObjectId>Invisible</ObjectId>
-			<Damage>1</Damage>
-			<Speed>0</Speed>
-			<Size>1</Size>
-			<LifetimeMS>1</LifetimeMS>
-		</Projectile>
 		<Usable/>
 		<BagType>6</BagType>
 		<FameBonus>5</FameBonus>
 		<MpCost>110</MpCost>
-		<Activate ignoreOnTooltip="true">Shoot</Activate>
-		<OnPlayerAbilityActivate color="0x1D1E29" condEffect="Nothing" duration="30" radius="8" throwTime="0" totalDamage="700" proc="1">Trap</OnPlayerAbilityActivate>
+		<Activate color="0x1D1E29" condEffect="Nothing" radius="6" throwTime="0" totalDamage="700">Trap</Activate>
 		<OnPlayerAbilityActivate objectId="AoO Trap Snare" color="0x1D1E29" throwTime="0" proc="0.33">ObjectToss</OnPlayerAbilityActivate>
 		<Cooldown>3</Cooldown>
 		<feedPower>700</feedPower>
@@ -27981,8 +27972,8 @@
 		<OnPlayerAbilityActivate proc="1" hpRequired="400" objectId="AoOTomeHelperTwo" cooldown="4">Pet</OnPlayerAbilityActivate>
 		<OnPlayerAbilityActivate proc="1" hpMinThreshold="400" objectId="AoOTomeHelper" cooldown="4">Pet</OnPlayerAbilityActivate>
 		<ExtraTooltipData>
-			<EffectInfo name="On Use" when="Light Energy · below 400 HP · 4s cooldown" description="A Holy Orb for 6s heals up to 15 allies for 60 HP."/>
-			<EffectInfo name="On Use" when="Dark Energy · above 400 HP · 4s cooldown" description="A Darkness Orb for 6s deals 350 damage within 6 tiles."/>
+			<EffectInfo name="On Use" when="Light Energy · below 400 HP · 4s cooldown" description="A Holy Orb by you for 6s heals up to 15 players within 6.5 tiles for 60 every 2s."/>
+			<EffectInfo name="On Use" when="Dark Energy · above 400 HP · 4s cooldown" description="A Darkness Orb by you for 6s deals 350 damage within 6 tiles every 1.5s."/>
 		</ExtraTooltipData>
 		<ActivateOnEquip stat="3" amount="45">IncrementStat</ActivateOnEquip>
 		<ActivateOnEquip stat="27" amount="7">IncrementStat</ActivateOnEquip>
@@ -28555,7 +28546,7 @@
 		<SlotType>14</SlotType>
 		<Description>The diplomacy of Chancellor Dammah goes as far as his limited patience. The true purpose of this robe is its deeply woven enchantment to bolster arcane powers.</Description>
 		<ExtraTooltipData>
-			<EffectInfo name="When Hit" when="over 50 damage · 4s cooldown" description="Opens a portal for 4s that zaps enemies within 5 tiles for 250 every 0.4s."/>
+			<EffectInfo name="When Hit" when="over 50 damage · 4s cooldown" description="Opens a portal for 4s that zaps the nearest enemy within 5 tiles for 125 every 0.4s."/>
 		</ExtraTooltipData>
 		<ActivateOnEquip stat="21" amount="11">IncrementStat</ActivateOnEquip>
 		<ActivateOnEquip stat="0" amount="50">IncrementStat</ActivateOnEquip>

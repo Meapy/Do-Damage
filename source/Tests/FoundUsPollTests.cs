@@ -72,6 +72,21 @@ namespace Tests
             Assert.Equal(1, skipped);
         }
 
+        [Fact]
+        public void WhoGaveAnAnswerIsListedTheLatestFirstWithoutAdmins()
+        {
+            FoundUsPoll.Answer(_db, 1, "youtube", Now);              // an admin
+            FoundUsPoll.Answer(_db, 2, "youtube", Now.AddDays(-20));
+            FoundUsPoll.Answer(_db, 3, "youtube", Now.AddDays(-1));
+            FoundUsPoll.Answer(_db, 4, "friends", Now);
+            FoundUsPoll.Answer(_db, 5, FoundUsPoll.Skipped, Now);
+
+            var who = FoundUsPoll.Who(_db, "youtube", new[] { 1 });
+            Assert.Equal(new[] { 3, 2 }, who.Select(entry => entry.AccountId));
+            Assert.Equal(Now.AddDays(-1), who[0].At.Value, TimeSpan.FromSeconds(1));   // kept to the second
+            Assert.Empty(FoundUsPoll.Who(_db, "reddit", Array.Empty<int>()));
+        }
+
         // The client's card sends these ids: one the server doesn't know would be lost without a word.
         [Fact]
         public void TheClientsCardHasTheSameAnswers()

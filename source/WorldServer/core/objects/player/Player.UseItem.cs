@@ -6,6 +6,7 @@ using System.Collections.Generic;
 using System.Linq;
 using WorldServer.core.commands.doomed;
 using WorldServer.core.net.datas;
+using WorldServer.core.net.handlers;
 using WorldServer.core.objects.containers;
 using WorldServer.core.objects.inventory;
 using WorldServer.core.structures;
@@ -95,11 +96,17 @@ namespace WorldServer.core.objects
                 return;
             }
 
-            // using an item straight from a Nexus vault chest takes it out too: not for guests
-            if (NexusWorld.IsVaultChest(entity) && !NexusWorld.MayTakeFromVault(this))
+            // using an item straight from a bag or chest takes it out too, so the same rules as taking it;
+            // and a guild vault chest another world server changed takes its new items first
+            var vault = GuildHallWorld.IsVaultChest(entity) ? (GuildHallWorld)entity.World : null;
+            var notTheirs = entity is Container chest ? IMessageHandler.TakeRefusal(this, chest) : null;
+            if (notTheirs == null && vault != null && this.DistTo(entity) <= 3 && !vault.Fresh((Container)entity))
+                notTheirs = GuildHallWorld.VaultChanged;
+            if (notTheirs != null)
             {
                 entity.ForceUpdate(slot);
-                SendError(NexusWorld.GUEST_VAULT_REFUSAL);
+                if (notTheirs != "")
+                    SendError(notTheirs);
                 Client.SendPacket(new InvResult() { Result = 1 });
                 return;
             }
@@ -424,6 +431,8 @@ namespace WorldServer.core.objects
                         entity.ForceUpdate(slot);
                         return;
                     }
+                    if (item.Consumable && containerInventory[slot] == null)
+                        vault?.Log(this, false, item);
                     if (dosesLeft > 0)
                     {
                         container.Inventory.Data[slot] = ItemData.WithDoses(item, container.Inventory.Data[slot], dosesLeft - 1);
@@ -661,6 +670,14 @@ namespace WorldServer.core.objects
                 case ActivateEffects.BulletCreate:
                     AEBulletCreate(item, target, eff);
                     break;
+                case ActivateEffects.Decoy:
+                    AEDecoy(item, target, eff);
+                    break;
+                // at the nearest enemy: a proc has nowhere it's aimed
+                case ActivateEffects.PoisonGrenade:
+                    var near = this.GetNearestEntity(MAX_ABILITY_DIST, false, logic.behaviors.AllyTargets.Hostile);
+                    AEPoisonGrenade(item, near == null ? target : new Position(near.X, near.Y), eff);
+                    break;
                 default:
                     StaticLogger.Instance.Warn("Activate effect {0} not implemented.", eff.Effect);
                     break;
@@ -680,7 +697,7 @@ namespace WorldServer.core.objects
             }
 
             // OBSŁUGA NOWEGO POLA EXP
-            if (item.Exp > 0)
+            if (item.Exp > 0 && Earns)
             {
                 Experience += item.Exp;
                 // Pętla sprawdzająca, czy obecne XP pozwala na awans (maksymalnie do 20 poziomu)
@@ -785,7 +802,7 @@ namespace WorldServer.core.objects
                         AETeleport(time, item, target, eff);
                         break;
                     case ActivateEffects.PoisonGrenade:
-                        AEPoisonGrenade(time, item, target, eff);
+                        AEPoisonGrenade(item, target, eff);
                         break;
                     case ActivateEffects.VampireBlast:
                         AEVampireBlast(time, item, target, eff);
@@ -876,6 +893,9 @@ namespace WorldServer.core.objects
                         break;
                     case ActivateEffects.DeepMaw:
                         AEDeepMaw(time, item, target, eff);
+                        break;
+                    case ActivateEffects.RipSoul:
+                        AERipSoul(time, item, target, eff);
                         break;
                     case ActivateEffects.FlowStrike:
                         AEFlowStrike(time, item, target, eff);

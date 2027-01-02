@@ -721,17 +721,28 @@ class Gear:
                     "last; the first three of each decree also restore %s MP to you. Others' hits on the "
                     "Condemned, and those of players carrying your Tribute, earn you assist damage"
                     % (n("maxDistance", "9"), n("impactDamage"), n("radius"), n("duration"), slowed, n("tributeMp")))
+        if e == "RipSoul":
+            # a Palemaster's graft (Player.PaleHand.cs): HandReach, HandGrip, HandLeap
+            return ("a pale hand strikes the enemy you aim at (up to %s tiles away) for %s damage and drags its soul "
+                    "%s tiles towards you, where it stands for %ss. Anyone's shots at the soul wound the body, against "
+                    "half its defense. %s damage to it in that time tears it: a burst of %s damage on the body and "
+                    "everything within %s tiles of it. Cast again while it's out, the hand strikes again, drags the soul to you and "
+                    "starts its time over. If the body dies first, the hand goes on to the nearest enemy's soul (up to %s times a cast)%s%s"
+                    % (n("maxDistance", "9"), n("impactDamage"), n("pull", "4"), n("duration"), n("brim"), n("totalDamage"),
+                       n("radius", "3"), n("hops", "2"),
+                       "; it goes on from a torn soul too" if g("onward") == "true" else "",
+                       "; each soul torn gives back %s MP" % n("tearMp") if g("tearMp") else ""))
         if e == "DeepMaw":
-            # a Sharklord's oceanic spell (Player.Maw.cs): FinPathWidth, BiteDamage, FeedMax,
+            # a Sharklord's oceanic spell (Player.Maw.cs): FinPathWidth, BiteDamage,
             # BiteFrenzyMax, FrenzyMax, FrenzySpeed/FrenzyDex, MegalodonPercent, MegalodonBleedPercent
             return ("sends a fin through the ground to where you aim (up to %s tiles), %s damage to each enemy in "
                     "its way; there a shark bursts up and bites everything within %s tiles for %s damage, twice that "
-                    "to the Bloodied (under half their health); you heal %s for each enemy bitten (up to 3) and gain "
-                    "a stack of Frenzy for each (up to 2). Frenzy (up to 5, also from kills and every fourth shot on "
+                    "to the Bloodied (under half their health); you gain "
+                    "a stack of Frenzy for each enemy bitten (up to 2). Frenzy (up to 5, also from kills and every fourth shot on "
                     "the Bloodied) gives +4 Speed and Dexterity a stack; cast at full Frenzy, it is all spent on a "
-                    "Megalodon: half again the reach and bite, twice the healing, and everything bitten bleeds for "
+                    "Megalodon: half again the reach and bite, and everything bitten bleeds for "
                     "half the bite more and is Slowed%s"
-                    % (n("maxDistance", "8"), n("totalDamage"), n("radius"), n("impactDamage"), n("amount"),
+                    % (n("maxDistance", "8"), n("totalDamage"), n("radius"), n("impactDamage"),
                        # the Ice Tomb's Rimejaw (Player.Frozen): `condEffect` on all it bites, `frostbite` ms
                        # of Paralyzed on the Bloodied, on all of them from a Megalodon
                        ("; Frostbite: everything bitten is Slowed for %ss, and the Bloodied are frozen solid "

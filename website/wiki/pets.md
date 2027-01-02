@@ -39,9 +39,15 @@ Your first can be a **lantern of your own**, for finishing your
 [First Steps](getting-started.html#your-first-steps) as a new player.
 
 Pets drop in white bags from the monster they belong with, and some are sold in the Nexus Bazaar or
-come from the [Realm Pass](realm-pass.html). The biggest are the Lil' Oryxes and the boss pets: the
-Black Between's three bosses, the Frozen Court and the
-[Crucible](arena.html#the-crucible)'s champions drop theirs 1 time in 200. Point at a pet below for its numbers.
+come from the [Realm Pass](realm-pass.html). A dungeon boss's pet is mostly a 1 in 200 or 1 in 133
+drop, and many Elder bosses drop theirs twice as often. The biggest are the Lil' Oryxes and the
+boss pets: the Black Between's three bosses, the Frozen Court and the
+[Crucible](arena.html#the-crucible)'s champions.
+
+Each pet below says how often it drops, from what and where, and each [dungeon's page](dungeons.html)
+lists the pets that drop in it. The chances are for each player who did enough damage, before boosts:
+the [loot calculator](loot-calculator.html) works out your own. In the Arena pets drop at most half
+as often. Point at a pet for its numbers.
 
 ## Every pet
 

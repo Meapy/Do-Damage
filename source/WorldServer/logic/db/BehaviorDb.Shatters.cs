@@ -2251,6 +2251,10 @@ namespace WorldServer.logic
                 new State("WADAFAK",
                     new TransformOnDeath(N("shtrs The Forgotten King")),
                     new Suicide()
+                    ),
+                // on the floor the dying Void Entity paints (VoidWorld): a picture, no more
+                new State("Shown",
+                    new ConditionEffectBehavior(ConditionEffectIndex.Invincible, true)
                     )
                 )
             )

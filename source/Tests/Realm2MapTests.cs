@@ -83,43 +83,76 @@ namespace Tests
             if (!string.IsNullOrEmpty(dir))
             {
                 Picture(data, c, Path.Combine(dir, $"realm2-{seed}.ppm"));
-                DrawLands(data, c, layout, seed);
-                Picture(data, c, Path.Combine(dir, $"realm2-{seed}-lands.ppm"));
             }
         }
 
-        // for the picture: eleven event lands drawn in, roughly where the realm puts them (spread
-        // along the Godlands, apart, off the stretches kept as they are)
-        private static void DrawLands(XmlData data, Realm2Canvas c, Realm2Layout layout, int seed)
+        // Every event's land is there from the start, whole: its arena, both its quests' lairs, the
+        // Lost Lands' shrine, none over another, with Godlands left between them for the gods.
+        [Theory]
+        [InlineData(1)]
+        [InlineData(2)]
+        [InlineData(3)]
+        [InlineData(7)]
+        [InlineData(42)]
+        [InlineData(1234)]
+        [InlineData(99991)]
+        [InlineData(555001)]
+        [InlineData(555002)]
+        [InlineData(555003)]
+        [InlineData(555004)]
+        [InlineData(555005)]
+        [InlineData(555006)]
+        public void EveryLandIsThereFromTheStart(int seed)
         {
-            var rand = new Random(seed);
-            var placed = new List<WorldServer.core.structures.IntPoint>();
-            var span = layout.GodlandsTo - layout.GodlandsFrom;
-            for (var n = 0; n < Realm2Themes.LandsToClose; n++)
+            var (_, layout) = new Realm2Generator(Res.Value.GameData, seed).Generate();
+            var lands = layout.Areas.Where(a => a.Theme != null).ToList();
+            Assert.Equal(Realm2Themes.Events.Select(t => t.Key).OrderBy(k => k), lands.Select(a => a.Kind).OrderBy(k => k));
+            foreach (var land in lands)
             {
-                var target = layout.GodlandsFrom + span * (n + 0.6) / Realm2Themes.LandsToClose;
-                for (var tries = 0; tries < 4000; tries++)
-                {
-                    int x = rand.Next(68, layout.Width - 68), y = rand.Next(68, layout.Height - 68);
-                    var slack = 45 + tries / 100 * 10;
-                    if (Math.Abs(layout.Along(x, y) - target) > slack || layout.AreaAt(x, y)?.Kind != Realm2Themes.Godlands)
-                        continue;
-                    if (placed.Any(p => Realm2Canvas.Dist(p, x, y) < (tries < 2000 ? 90 : 60))
-                        || layout.Untouched.Any(u => Realm2Canvas.Dist(u.At, x, y) < 62 + u.R))
-                        continue;
-                    var at = new WorldServer.core.structures.IntPoint(x, y);
-                    placed.Add(at);
-                    var theme = Realm2Themes.Events[n % Realm2Themes.Events.Length];
-                    var painter = new Realm2EventPainter(data, rand.Next(), theme, at, 50);
-                    painter.Paint((px, py) => layout.AreaAt(px, py) != null, null, false);
-                    var pc = painter.Canvas;
-                    for (var px = pc.X0; px < pc.X0 + pc.W; px++)
-                        for (var py = pc.Y0; py < pc.Y0 + pc.H; py++)
-                            if (c.Inside(px, py) && pc.IsSet(px, py))
-                                c.At(px, py) = pc.At(px, py);
-                    break;
-                }
+                Assert.True(land.Tiles > 4500, $"seed {seed}: {land.Kind} has only {land.Tiles} tiles");
+                Assert.True(land.Theme.Quests.Length == land.Lairs.Count, $"seed {seed}: {land.Kind} has {land.Lairs.Count} lairs");
+                Assert.Equal(land.Kind == "lost", land.Shrine != null);
+                Assert.All(land.Lairs, l => Assert.Same(land, layout.AreaAt(l.X, l.Y)));
+                for (var a = 0; a < 16; a++)
+                    Assert.Same(land, layout.AreaAt((int)(land.Center.X + Math.Cos(a * Math.PI / 8) * 20), (int)(land.Center.Y + Math.Sin(a * Math.PI / 8) * 20)));
+                Assert.Equal((land.Theme.Event, land.Center), land.Events.Single());
             }
+            var apart = lands.SelectMany(a => lands.Where(b => b.Index < a.Index).Select(b => Realm2Canvas.Dist(a.Center, b.Center.X, b.Center.Y))).Min();
+            _out.WriteLine($"seed {seed}: Godlands left {layout.Godlands.Tiles}, lands {lands.Min(l => l.Tiles)} to {lands.Max(l => l.Tiles)}, {apart:0} apart");
+            Assert.True(apart > 84, $"seed {seed}: two lands only {apart:0} apart");
+
+            // and the Godlands are still the Godlands: wide, all but the odd corner in one piece, with
+            // nothing else in the belt beyond the midlands
+            var (whole, belt) = (0, 0);
+            var seen = new bool[layout.Width, layout.Height];
+            for (var x0 = 0; x0 < layout.Width; x0++)
+                for (var y0 = 0; y0 < layout.Height; y0++)
+                {
+                    if (layout.AreaAt(x0, y0) is { Theme: null, Kind: Realm2Themes.Godlands } && layout.Along(x0, y0) < 150 + 64)
+                        belt++;
+                    if (seen[x0, y0] || layout.AreaAt(x0, y0)?.Kind != Realm2Themes.Godlands)
+                        continue;
+                    var size = 0;
+                    var queue = new Queue<(int X, int Y)>();
+                    queue.Enqueue((x0, y0));
+                    seen[x0, y0] = true;
+                    while (queue.Count > 0)
+                    {
+                        var (x, y) = queue.Dequeue();
+                        size++;
+                        foreach (var (nx, ny) in new[] { (x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1) })
+                            if (layout.AreaAt(nx, ny)?.Kind == Realm2Themes.Godlands && !seen[nx, ny])
+                            {
+                                seen[nx, ny] = true;
+                                queue.Enqueue((nx, ny));
+                            }
+                    }
+                    whole = Math.Max(whole, size);
+                }
+            _out.WriteLine($"seed {seed}: the Godlands' largest piece {whole}, the belt {belt}");
+            Assert.True(whole > 90000, $"seed {seed}: only {whole} tiles of the Godlands in one piece");
+            Assert.True(belt > 12000, $"seed {seed}: only {belt} tiles of the Godlands before the first land");
+            Assert.All(lands, l => Assert.True(layout.Along(l.Center.X, l.Center.Y) > 150 + 64 + 40, $"seed {seed}: {l.Kind} stands in the Godlands' belt"));
         }
 
         private static bool Walk(XmlData data, ushort id) =>

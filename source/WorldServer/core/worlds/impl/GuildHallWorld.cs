@@ -137,6 +137,14 @@ namespace WorldServer.core.worlds.impl
 
         public bool MayPut(Player player) => player.Client?.Account != null && player.Client.Account.GuildId == GuildId;
 
+        // Why this player may not use the vault's chests, or take out of them; null when they may.
+        public string Refusal(Player player, bool takes) =>
+            !MayPut(player) ? "Only the guild's members can use its vault."
+            : takes && !MayTake(player) ? "Initiates can put items into the guild vault, not take them out. Ask an officer to promote you."
+            : null;
+
+        public const string VaultChanged = "The vault had just changed. Try again.";
+
         // Whether the chest still holds what Redis has; if not, it takes Redis's and says no.
         public bool Fresh(Container chest)
         {

@@ -25,7 +25,7 @@ namespace Tests
                 Key = "k1", Name = "Zenith", Realm2 = true, At = 1000, By = "a", Events = 7, Seed = 42,
                 Running = { new RealmSnapshotEvent { Name = "Cube God", X = 10, Y = 20 } },
                 Upcoming = new List<string> { "Pentaract", "Ghost Ship" },
-                Lands = new List<RealmSnapshotLand> { new RealmSnapshotLand { Key = "cube", X = 300, Y = 200, Radius = 52, Seed = 9, LinkX = 1, LinkY = 2, Pool = true, Sentry = true } },
+                Sentry = true,
                 Waystones = new List<RealmSnapshotPoint> { new RealmSnapshotPoint { X = 301, Y = 201 } },
                 SinceBeacon = 1, Voiced = true,
                 Helped = new Dictionary<int, List<string>> { [12] = new List<string> { "Cube Fragment", null, "Spectral Plank" } },
@@ -33,11 +33,12 @@ namespace Tests
             var back = RealmSnapshots.Read(RealmSnapshots.Write(s));
             Assert.Equal(RealmSnapshots.Write(s), RealmSnapshots.Write(back));
             Assert.Equal(7, back.Events);
-            Assert.Equal("cube", back.Lands.Single().Key);
-            Assert.Equal(2, back.Lands.Single().LinkY);
+            Assert.True(back.Sentry);
             Assert.Equal(new[] { "Cube Fragment", null, "Spectral Plank" }, back.Helped[12]);
             // one written before the close's cache was kept: no one has helped yet
             Assert.Null(RealmSnapshots.Read("{\"Key\":\"k\",\"Events\":3}").Helped);
+            // nor when the lands came with their events, and were kept each by itself
+            Assert.Equal(3, RealmSnapshots.Read("{\"Key\":\"k\",\"Events\":3,\"Lands\":[{\"Key\":\"cube\",\"X\":300,\"Sentry\":true}]}").Events);
         }
 
         [Theory]
@@ -72,17 +73,7 @@ namespace Tests
             var (a, layoutA) = new Realm2Generator(data, 1234).Generate();
             var (b, layoutB) = new Realm2Generator(data, 1234).Generate();
             Assert.Equal(a.Export(), b.Export());
-            Assert.Equal(layoutA.Areas.Count, layoutB.Areas.Count);
-
-            var theme = Realm2Themes.Events.First();
-            var at = layoutA.Areas.First(x => x.Kind == Realm2Themes.Godlands).Center;
-            byte[] Land()
-            {
-                var painter = new Realm2EventPainter(data, 77, theme, at, 51);
-                painter.Paint((x, y) => layoutA.AreaAt(x, y) != null, null, false);
-                return painter.Canvas.Export();
-            }
-            Assert.Equal(Land(), Land());
+            Assert.Equal(layoutA.Areas.Select(x => (x.Kind, x.Center, x.Tiles)), layoutB.Areas.Select(x => (x.Kind, x.Center, x.Tiles)));
         }
     }
 }

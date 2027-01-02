@@ -40,10 +40,10 @@ namespace Tests
             {
                 var eff = Assert.Single(s.ActivateEffects);
                 Assert.Equal(ActivateEffects.DeepMaw, eff.Effect);
-                Assert.True(eff.Radius > 0 && eff.MaximumDistance > 0 && eff.Amount > 0, s.ObjectId);
+                Assert.True(eff.Radius > 0 && eff.MaximumDistance > 0, s.ObjectId);
                 if (before != null)
                     Assert.True(eff.ImpactDamage > before.ImpactDamage && eff.TotalDamage > before.TotalDamage
-                        && eff.Radius >= before.Radius && eff.Amount >= before.Amount, s.ObjectId);
+                        && eff.Radius >= before.Radius, s.ObjectId);
                 before = eff;
             }
             Assert.Equal(9, Player.MawColors.Length);
@@ -64,17 +64,6 @@ namespace Tests
             Assert.Equal(0, Player.BloodiedDamage(0, 300, 1000));
             Assert.Equal(200, Player.BiteDamage(200, 900, 1000));
             Assert.Equal(400, Player.BiteDamage(200, 100, 1000));
-        }
-
-        // the bite feeds the Sharklord for at most FeedMax enemies, twice over for a Megalodon
-        [Fact]
-        public void FeedingIsCapped()
-        {
-            Assert.Equal(0, Player.FeedHeal(40, 0, false));
-            Assert.Equal(80, Player.FeedHeal(40, 2, false));
-            Assert.Equal(40 * Player.FeedMax, Player.FeedHeal(40, 12, false));
-            Assert.Equal(80 * Player.FeedMax, Player.FeedHeal(40, 12, true));
-            Assert.Equal(0, Player.FeedHeal(-5, 3, false));
         }
 
         // the fin is quick over a short way and never slower than FinMaxMs

@@ -39,6 +39,7 @@ namespace WorldServer.core.objects
         {
             if (World == null || World.Map == null)
                 return;
+            OnGroundTold();
 
             var tile = World.Map[(int)pos.X, (int)pos.Y];
             if (!tile.Exists)
@@ -68,7 +69,7 @@ namespace WorldServer.core.objects
                 dmg = FrontlineDamage(dmg);
                 dmg = WingsGuard(dmg);
                 dmg = WardAbsorb(dmg);
-                dmg = VowedDamage(dmg);
+                dmg = Taken(VowedDamage(dmg));
                 Health -= dmg;
                 Replay.Hurt(replay.ReplayRecorder.FromGround, tile.TileId, 0, rolled, dmg);
 
@@ -120,7 +121,7 @@ namespace WorldServer.core.objects
                     dmg = FrontlineDamage(dmg);
                     dmg = WingsGuard(dmg);
                     dmg = WardAbsorb(dmg);
-                    dmg = VowedDamage(dmg);
+                    dmg = Taken(VowedDamage(dmg));
 
                     Health -= dmg;
                     Replay.Hurt(replay.ReplayRecorder.FromGround, tile.TileId, 0, rolled, dmg);

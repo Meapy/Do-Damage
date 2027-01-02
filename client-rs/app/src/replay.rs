@@ -1150,7 +1150,7 @@ fn apply(world: &mut World, particles: &mut crate::particles::Particles, floater
         ServerMessage::Damage(d) if !quiet => {
             particles.damaged(world, d.target_id, d.kill);
             if d.damage_amount > 0 {
-                floaters.push(Floater { others: true, ..Floater::hit(d.target_id, d.damage_amount, d.pierce, now) });
+                floaters.push(Floater { others: true, ..Floater::told(d, world, data, now) });
             }
         }
         ServerMessage::Notification(n) if !quiet => {

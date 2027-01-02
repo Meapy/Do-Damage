@@ -23,6 +23,8 @@ namespace App
         public readonly ISManager ISManager;
         public readonly ServerConfig Config;
         public readonly StatusHistory Status;
+        // the game's chat, for the staff dashboard
+        public readonly ChatService Chat;
         private readonly Timer LegendSweeper = new Timer(60000);
         public readonly ChampionsService Champions;
         // the gold store's PayPal (Controllers/GoldController.cs); sells nothing without its keys
@@ -89,6 +91,7 @@ namespace App
             }
 
             Status = new StatusHistory(this);
+            Chat = new ChatService(this);
 
             PlayerClasses = Resources.GameData.ObjectDescs.Values.Where(objDesc => objDesc.Player).Select(objDesc => objDesc.ObjectType).ToList();
             _classes = Resources.GameData.ObjectDescs.Values.Where(objDesc => objDesc.Player).ToDictionary(objDesc => objDesc.ObjectType, objDesc => objDesc.IdName);

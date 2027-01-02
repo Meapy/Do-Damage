@@ -71,7 +71,9 @@ namespace WorldServer.logic.behaviors
     // second and bursts where it stops or hits a monster, for 900 to 1,100 damage (the roller's)
     // within 3.5 tiles; that takes away any monster's shield until its next phase and breaks its
     // armour for 3 s (and, with `breaksPlayers`, players' too). A new one stands in its place after
-    // `respawnMs`.
+    // `respawnMs`, whatever became of it: without barrels a shield can't be broken. It has no health,
+    // so it's Invincible from the moment it's made (Stand), not from its first tick: a trap lying
+    // there, or a summon's zap, went off in between and it was gone for good.
     internal class RollingBarrel : Behavior
     {
         private const float TouchRange = 1.1f, Blast = 3.5f;
@@ -83,7 +85,7 @@ namespace WorldServer.logic.behaviors
 
         private sealed class Roll
         {
-            public float SpawnX, SpawnY, Dx, Dy, Rolled;
+            public float Dx, Dy, Rolled;
             public bool Rolling, Flashed, Stopped;
             public int Ms;
             public Player By;
@@ -103,7 +105,10 @@ namespace WorldServer.logic.behaviors
             _lateBlast = lateBlast;
         }
 
-        protected override void OnStateEntry(Entity host, TickTime time, ref object state) => state = new Roll { SpawnX = host.X, SpawnY = host.Y };
+        protected override void OnStateEntry(Entity host, TickTime time, ref object state) => state = new Roll();
+
+        // killed rather than burst: it comes back all the same
+        public override void OnDeath(Entity host, ref TickTime time) => StandAgain(host);
 
         protected override void TickCore(Entity host, TickTime time, ref object state)
         {
@@ -221,14 +226,22 @@ namespace WorldServer.logic.behaviors
                 if (e.World != null)
                     e.ApplyConditionEffect(new ConditionEffect(ConditionEffectIndex.ArmorBroken, BreakMs));
             }
-            var name = host.ObjectDesc.IdName;
-            float sx = r.SpawnX, sy = r.SpawnY;
+            StandAgain(host);
             world.LeaveWorld(host);
-            world.StartNewTimer(_respawnMs, (w, t) =>
-            {
-                if (!w.Deleted)
-                    NestFire.Make(w, name, sx, sy);
-            });
+        }
+
+        private void StandAgain(Entity host)
+        {
+            var name = host.ObjectDesc.IdName;
+            if (host.SpawnPoint is { } at)
+                host.World?.StartNewTimer(_respawnMs, (w, t) => Stand(w, name, at.X, at.Y));
+        }
+
+        private static void Stand(World w, string name, double x, double y)
+        {
+            var barrel = NestFire.Make(w, name, x, y);
+            if (barrel != null)
+                NestFire.On(barrel, ConditionEffectIndex.Invincible, true);
         }
     }
 
@@ -492,9 +505,9 @@ namespace WorldServer.logic.behaviors
 
     // The Nightmare Colony, part of the north wall of its room. Asleep and shielded, flashing, until
     // a barrel bursts on it. Its phases end at 90, 75, 65, 50, 40, 25 and 15% of its health, and it
-    // can't be taken past one (a big hit stops at it):
+    // can't be taken past one (a big hit stops at it, HpFloor):
     // - spreads: fans of seven from it, and from the second on slow fans of six; shielded again at
-    //   the start of each, until the next barrel;
+    //   the start of each, until the next barrel, flashing as it does asleep;
     // - streams (at 90% and 15%): the maws beside it pour rays that sweep, and bombs fall in threes
     //   on a player; a second's shield to start;
     // - walls (at 65% and 40%): the maws open and rows of shots march down from the wall.
@@ -560,29 +573,28 @@ namespace WorldServer.logic.behaviors
                 NestFire.On(host, ConditionEffectIndex.Invulnerable, false);
                 Wake(host, f);
             }
-            if (f.Phase == Phase.Asleep)
+            // it wants a barrel: a flash, asleep and from a second into each later shield
+            if (f.Held && (f.Phase == Phase.Asleep || f.PhaseMs >= 1000) && f.Ms >= f.FlashNext)
             {
-                if (f.Ms >= f.FlashNext)
-                {
-                    f.FlashNext = f.Ms + 800;
-                    NestFire.Flash(host, 0x2b47fe, 0.8, 1);
-                }
-                return;
+                f.FlashNext = f.Ms + 800;
+                NestFire.Flash(host, 0x2b47fe, 0.8, 1);
             }
-            var end = Ends[(int)f.Phase];
-            if (end > 0)
+            boss.HpFloor = Floor(boss, f.Phase);
+            if (f.Phase == Phase.Asleep)
+                return;
+            if (boss.HpFloor > 0 && boss.Health <= boss.HpFloor)
             {
-                var floor = (int)Math.Ceiling(boss.MaxHealth * end);
-                if (boss.Health <= floor)
-                {
-                    boss.Health = floor;
-                    Next(host, f);
-                }
+                Next(host, f);
+                boss.HpFloor = Floor(boss, f.Phase);
             }
             SupportTick(host, f);
             for (var i = 0; i < f.Rhythms.Count; i++)
                 f.Rhythms[i].Run(f.PhaseMs);
         }
+
+        // where the phase ends (asleep, where its first one will)
+        private static int Floor(Enemy boss, Phase phase) =>
+            (int)Math.Ceiling(boss.MaxHealth * Ends[(int)(phase == Phase.Asleep ? Phase.Spreads1 : phase)]);
 
         private static bool Barrels(Entity host) => host.World is ParasiteWorld;
 

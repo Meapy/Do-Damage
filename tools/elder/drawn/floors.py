@@ -754,7 +754,7 @@ FLOORS = {
     "Oryx Room": _signs(c("#262d50"), c("#0c1024"), c("#90a0f0"), 108, (s_crown, s_skull, None, s_compass)), "Green BigSmall Squares": _signs(c("#1e402e"), c("#08160f"), c("#60dc94"), 109, (s_crown, None, s_skull, s_compass)),
     "Arena Dirt": lambda: _den((c("#4c3b2a"), c("#1e140e"), c("#7c6244")), 110, True), "Dark Grass": _courtyard, "Tutorial Wood Floor": lambda: _decking((c("#4e3021"), c("#160b08"), c("#865638")), 112).image(), "shtrs Pure Evil": _void_floor,
     # the Lost Halls
-    "LH Hall Tile": _hall, "LH Main Tile": lambda: _marble(), "LH Titan Tile": lambda: _marble("", c("#b83c54")), "LH Gem Tile": lambda: _marble("", c("#4ca4e8")), "LH Water Tile": _sea("#222e4c", "#4c6c98", "#c4dcf4", 119),
+    "LH Hall Tile": _hall, "LH Main Tile": lambda: _marble(), "LH Titan Tile": lambda: _marble("", c("#b83c54")), "LH Gem Tile": lambda: _marble("", c("#4ca4e8")),
     # the Cultist Hideout
     "LH Cult Main Tile": _cult0, "LH Cult Bloody Tile": lambda: _altar(.46, True), "LH Cult Top Tile H": _cult0, "LH Cult Top Tile V": _cult0,
     # the Void

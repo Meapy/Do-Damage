@@ -41,6 +41,7 @@ Lil' Oryx.
   connection. Take the next slot.
 - **"The connection dropped" again and again,** with `!AcquireLock(acc)` in `ws.out`: two clients are signed
   in to one account. Run them one after another, or move to a slot far from the low ones.
+- **Start stacks one at a time** when they build: two builds at once fail over the same files in `obj`.
 - **Logs:** `build/iso<N>/ws/ws.out` and `build/iso<N>/ws/logs/`.
 - **Git Bash:** `MSYS_NO_PATHCONV=1` before any slash command, and `C:/Users/...` paths for
   `--credentials` and `--shot`: a `/c/Users/...` one stays on the sign-in screen or saves nothing.
@@ -56,7 +57,7 @@ the gaps between ticks every 10 s, and exits non-zero if disconnected.
 | `--say "/god;;/arena"` | Lines split by `;;`, 3 s apart, after each join. The first can be lost: start with a harmless one |
 | `--fight` | Play like a player: circle the nearest enemy, shoot, use the ability, avoid hurting ground. `--view <tiles>` for its sight |
 | `--wander <tiles>` | Walk a circle, for load tests |
-| `--enter "<portal id>;;<portal id>"` | Take the first portal with each id, once each |
+| `--enter "<portal id>;;<portal id>"` | Take the first portal with each id, once each, when it comes into sight. For one that isn't near the spawn: `--say "hi;;/spawn Realm Portal"` |
 | `--shots` | Log every enemy volley. Thrown bombs show only as `Aoe` in the counts at the end |
 | `--vault "<moves>"` | Below |
 | `--arena-vote "5;0"` | Vote at each Arena break (1-5 a combine pick, 0 Next) |
@@ -64,11 +65,15 @@ the gaps between ticks every 10 s, and exits non-zero if disconnected.
 | `--death-fame`, `--linger` | Log the Records' Death fame every 3 s; stay as a ghost on dying |
 
 - **`--vault` moves**, split by `;`: `put <inv> <chest>`, `take <chest> <inv>`, `hardput`, `hardtake`,
-  `movechest <n> <1 Hard Mode, 0 garden>`, `swap <inv> <inv>`, `use <inv>`, `upgrade`, `buychest [gold]`,
+  `movechest <n> <1 Hard Mode, 0 garden>`, `rewardtake <chest> <inv>` and `rewardput <inv> <chest>` (the reward chest;
+  `<inv>` counts the four equipment slots, so the bag starts at 4, and Tester, an admin, isn't refused a wrong slot), `swap <inv> <inv>`, `use <inv>`, `usechest <chest>` (used where it lies), `upgrade`, `buychest [gold]`,
   `goto x y`, `wait <s>`. `swap` (254 and 255 are the potion stacks) and `use` work in any world. Item moves
   log `InvResult` (0 done, 1 refused), `use` only when refused, `upgrade` and `buychest` a `BuyResult`. The
   chests are out of sight of the vault's spawn: start with `wait 5;goto 47 62;goto 47 50;goto 47 40`, or for
-  the Hard Mode court `goto 47 62;goto 47 54;goto 72 54`.
+  the Hard Mode court `goto 47 62;goto 47 54;goto 72 54` and, for the reward chest, `goto 86 54`
+  (whole tiles only).
+- **Quests and community goals** through `--say`: `!quests` lists them, `!quest <n>` claims one, `!bonus <daily|weekly|monthly>`,
+  `!goal <tier> [run]` (254 for all), `!vault` lists the reward chest.
 - **The Marketplace** through `--say`: `!browse`, `!buy <id>`, `!takeback <id>`, `!collect`,
   `!sellvault <chest> <slot> <price>`; `/sell` lists from the inventory.
 - **To fight with a given item**, write it into the character's `items` while it's offline: `/give` drops a
@@ -99,6 +104,7 @@ Desktop only. `client-rs/app/src/args.rs` lists them all.
 | `--mouse x,y` | Put the mouse there and ignore the real one |
 | `--mouse-script "down@ms:x,y;up@ms:x,y;right@ms:x,y"` | Mouse steps from the first world joined (also `move`, `middle`, `mdown`, `mup`); with `--stay`, on the character list, the main menu or a class's page |
 | `--say <text>` | Lines split by `;;`, each once another world is joined or 3 s after the last |
+| `--track <text>` | Open the Track window with that in its search (closed again by its X; the box stays under it) |
 | `--npc <class>` | Open that NPC's window in the game: `GuildBoard`, `PotionStorage`, `KeyPetStorage` and `Vault` (both in a vault), `ScryingGlass`, `CommunityGoals`, `Enchanter`, `PetPen`, `MarketNPC:<tab>` (`browse`, `wanted`, `sell`, `mine`, `offers`, `box`, `history`), `Forge:<tab>` (`shards`, `sell`, `realmforge`) |
 | `--champions <board>`, `--chat <channel>[:text]` | The Champions board; the chat box on `all`, `local`, `guild` or `party` |
 | `--quests <tab>` | `daily`, `weekly`, `monthly`, `login`, `achievements`, `first`, `customize` |
@@ -122,6 +128,8 @@ first) and saves its own window at each of those seconds after it joins, for a w
   sent, and `music:` and `sound:` what played.
 - **What a language lacks:** `BSK_UNTRANSLATED=<file>` with `--lang` writes each line no table has there.
 - **An unknown flag** leaves the run on the main menu, with nothing in the log.
+- **An update's hand-over** without publishing one: `--resume --account <url> --no-update --shot ...` with one line
+  of JSON (`update::Resume`; `game` null for the menu) on its input.
 - **No server is needed** for the menus (`--account http://127.0.0.1:1 --shot ...`) or a replay (start
   `--shot-after` at 20 or later).
 - **Run a worktree's client from the worktree's root:** its XML and art come from the checkout it's started
@@ -150,7 +158,8 @@ first) and saves its own window at each of those seconds after it joins, for a w
 - **Abilities:** `--hold space:<ms>` doesn't always send one, and it's one cast however long it's held: look
   for `UseItem` under `sent:`. The server refuses inside a halo's, ward's, wings' or turret's cooldown
   without a word, across item swaps too. Test an ability's logic in a unit test, and its look with
-  `--effect` (which overlaps itself: judge how heavy it is from a real cast). To use an inventory item, put
+  `--effect` (which overlaps itself: judge how heavy it is from a real cast). One that lands at the mouse can be
+  out of its own reach of you: at `--size 1280x720` 316 pixels off was past 6.5 tiles. To use an inventory item, put
   it in slot 2 and `--hold 2:100`: the owner's settings leave slot 1 unbound.
 - **`/smite <radius> <damage>`** hits everything in its radius, a boss's shields and parts included, but not
   breakable objects or `Static` things. One big enough to cross two marks at once skips the phase between,
@@ -164,7 +173,8 @@ first) and saves its own window at each of those seconds after it joins, for a w
   it's for admins. Pad `--say` with `/nothing` to wait 3 s.
 - **`/empower <name> [health %]`** raises a boss as a relic does. Spawned Empowered bosses have no soul
   attacks. Raise one in a vault: with its helpers still standing its fight begins as if new.
-- **Health and mana:** `/hp <n>` raises your most health without healing; `/mp <n>` lowers your most mana,
+- **Health and mana:** `/hp <n>` (10000 at most) raises your most health without healing, so
+  a big one leaves you at low health; `/mp <n>` lowers your most mana,
   applied at the next recalculation.
 - **Attack pictures** are up for 150 ms: take frames 0.09 s apart. For a sprite's look alone, render the
   sheet with an outline (`outlined` in `tools/crucible/forge.py`).
@@ -180,8 +190,9 @@ slots full. Never change Meapy's (account 2) or its characters.
 
 - **Binary values** go in whole, through `redis-cli -x` (the last argument from stdin) or a socket from
   Python. A quoted `"\x01"` argument doesn't match, and reading with `--raw` and writing back shifts every
-  slot, as Windows turns each 0x0A byte into CR LF. The old Redis takes one field per `hset`. Edit a
-  character only while it's offline, or its next save puts it back.
+  slot, as Windows turns each 0x0A byte into CR LF. `-x` stops at a 0x1A byte, an end of file there: a
+  bow's 0xA1A left `items` empty, so use the socket for those. The old Redis takes one field per `hset`.
+  Edit a character only while it's offline, or its next save puts it back.
 - **Items:** `items` is 28 little-endian ushorts (0xFFFF empty), slots 0-3 weapon, ability, armour, ring:
   `python -c "import sys,struct; sys.stdout.buffer.write(b''.join(struct.pack('<H', i & 0xffff) for i in
   [0x5810, 0x581b] + [-1] * 26))" | redis-cli -p <port> -x hset char.1.<id> items`.
@@ -208,13 +219,15 @@ slots full. Never change Meapy's (account 2) or its characters.
 
 **In a vault:** `/vault`, `/god`, `/spawn <boss>` and its helpers a step away, then `/smite` lines through its
 phases. A spawned monster stays there across runs. The bot may fight the Training Dummy instead (it has the
-most health of anything), and Tester's Mechanic turrets and pet kill what you spawn within seconds.
+most health of anything), and Tester's Mechanic turrets and pet kill what you spawn within seconds. Say
+`/god` after `/vault`: a spawned god kills a character in seconds, for good, and the next run plays another
+one, of another class. Septavius comes in invulnerable, so try what needs a hit on a Cube God.
 
 **Commands that jump ahead** can hide a phase that never ends: let phases end by themselves once.
 
 | Place | How |
 |---|---|
-| Realm 2 | `/realm` or `/godlands`. `/realm2 next <land> [empowered]`, then `/realm2 last` to stand by its arena; hold `d` 2.5 s, `w` 1.3 s to walk in. It closes after 11 lands: test at most 10 a run. `/realm2 camp <name>` stops at the camp's edge. `/realmevent ... here` does nothing there |
+| Realm 2 | `/realm` or `/godlands`. `/realm2 next <land> [empowered]`, then `/realm2 last` to stand by its arena; hold `d` 2.5 s, `w` 1.3 s to walk in. It closes after 11 lands: test at most 10 a run. `/realm2 camp <name>` stops at the camp's edge. `/realmevent ... here` does nothing there. `/killall <id>` is a real death from any distance, so it opens portals and sealed waystones (`/killall R2 Iron Marshal`): good for trying `/track` |
 | Classic realms | `/realm classic` (admins only) |
 | The Arena | Its portal is north-west of the spawn: `--walk-to "62.5,56;62.5,40;52,40;36,40;34.5,31.5"`, or `/arena`. Monsters come 60 s in. `/arenatest wave <n>;;GO` for a wave, `stage <name>` before the game starts (the shift takes 6.5 s), `probe 70 <names, by commas>` for fights (then read `ArenaProbe:` in the logs, about 25 s a boss). Players arrive outside the walls: `--walk-to 62.5,66.5` sees the middle, which the bot (and its `--shots`) doesn't |
 | The Crucible | `/crucible;;/god;;/crucible floor 6;;/nothing;;/nothing;;/smite 40 140000`: the champion comes about 8 s after `floor` and can't be hurt for 3 s. A whole climb: `/crucible;;/god;;GO;;/crucible up` and a `/smite 60 9999999` every line. An admin's climb never counts: for the leaderboard, build with `CrucibleWorld.Begin` leaving `_staff` alone |
@@ -222,11 +235,15 @@ most health of anything), and Tester's Mechanic turrets and pet kill what you sp
 | Lair of Draconis | `/dungeon Lair of Draconis`, `/god`, `/lod` twice while the Altar speaks, `/lod pyyr` (counts it slain), `/lod fight limoz`, `/lod go`, `/lod hp 0.9` wakes the dragon. Smite shards and shields with a few thousand: a second big one takes the dragon too |
 | Ice Tomb | In the tomb, `/spawn` the (Elder) Court Heart, which turns the floor, and any of the three. The real way in: `/tq` each seal, `/smite 40 300000` twice 6 s apart, then `/tq Court Gate`; the hall rises only with somebody at the Sealed Door, and `/tq Court Heart` works some 15 s later |
 | Tomb | `/tq Inactive Sarcophagus`, `/smite 15 99999` (its priests), `/smite 6 99999` once it opens, three times. Logs `[Tomb <id>]` |
+| Elder Tomb | `/killall Elder` kills all three gods and their sarcophagi; the anchor goes with them (`/tq Elder Tomb Boss Anchor` finds none). Then `/empower Elder Tomb Attacker`: the hall is up in 8 s, the god there in about 20 |
+| Lost Halls | `/killall LH Pot 3` (and 4, 5) breaks flame pots; `/tq LH Agonized Titan`, who fights 50 s after the third. `/tq LH Marble Defender`, and only once he is dead `/tq LH Marble Colossus`. Logs `[Halls <id>]`, each phase named |
+| Cultist Hideout | `/tq LH Malus` starts it (in the Elder one each id starts with `Elder `, or nothing happens); each smite stops at the round's mark. Logs `[Hideout <id>]` |
+| The Void | `/dungeon The Void`: the Entity rises 33 s in. `/smite 40 30000` every 3 s takes it to its death in about 5 minutes. Logs `[Void <id>]` |
 | The Nest | `/nest` gives its spots, `/nest lab` opens the laboratory, `/nest seals` breaks the seals. Logs `[Nest <id>]` |
 | Candyland | `/killall Unicorn` and the other kin call bosses quickly. Logs `[Candyland <id>]` |
 | Cursed Library | `/tq Library Corruption Trigger` again and again presses every switch in turn; `/tq Library Avalon the Archivist`. Logs `[Cursed Library <id>]` |
 | Docks, Theatre | Log `[Docks <id>]` and `[Theatre <id>]`. Not every Theatre has an Oryx Puppet: `/spawn` one in a vault |
-| Parasite Chambers | `/spawn pD Boss` then `/spawn pD Barrel` on the bot, which touches the barrel; it wakes the boss and breaks each new shield |
+| Parasite Chambers | `/spawn pD Boss` then `/spawn pD Barrel` on the bot, which touches the barrel; it wakes the boss and breaks each new shield. For the real room, pin `seed` in `ParasiteWorld` to one from a log (`[Parasite <id>] seed`) while testing: its barrels stand 3 tiles to each side of the boss and 6 below, and `/tppos` a tile below one rolls it into the wall beside the boss |
 | Son of Arachna | Smiting it also breaks her egg sacs, which moves her fight on; `/tppos 27 45` stands by her |
 | Horrific Creation | Hurt only as a pet, by its leap into a green vat: a smite "hits" it for nothing |
 | Black Between | `/spawn the black between portal` |
@@ -272,6 +289,7 @@ joining leaves an empty replay. The amulet is used up each time.
   `/smite` does nothing to him while he rises (about 20 s). Try such a fight with a player who never shoots
   too: a kill nobody had a hand in counts for no quest.
 - **Quests and the pass:** `/questadmin time <hours>`, `add <event> [n] [flags]`, `done`, `reset`, `step`;
+  on a Hard Mode character `done` and `step` count as its own doing, with `others` as another character's;
   `/passadmin xp <n>`, `tier <n>`, `gilded`, `reset [all]`, `time <hours>`, `look <aura> [skin]`,
   `petfx <id>`. `time` moves the clock for the whole server until it restarts.
 - **Shiny items:** `/shiny weapon` (or `ability`, `armor`, `ring`, a slot 1-16) rolls the one there,
@@ -284,6 +302,8 @@ joining leaves an empty replay. The amulet is used up each time.
   scripted mouse: check its clicks in `market.rs`'s tests.
 - **The "how did you find us" card** comes once an account: `HDEL poll.foundUs <account>`,
   `DEL poll.foundUs.asked.<account>`, then enter the Nexus.
+- **Bots logging in at the same moment:** now and then one joins but never gets a tick (its log says
+  `0 ticks`): run it again.
 - **Two players** (a card, the Scrying Glass): register a second account for the bot. The glass's big view
   takes clicks about 5 s after joining.
 - **The XP ducks:** `/smite 13 999999` from the spawn kills the nearer ones, `/smite 60 1` counts those alive.
@@ -301,6 +321,11 @@ joining leaves an empty replay. The amulet is used up each time.
 - **Serve a web build with the gateway**, not `http.server`, which drops some of the hundreds of downloads:
   `cargo run -p bsk-gateway -- --web build/client-rs/web --account http://127.0.0.1:8082 --allow
   127.0.0.1:2053`. `.claude/launch.json` has `client-rs-web`, one on 8095 for slot 1.
+- **The staff dashboard** (`build_site.py`'s site with the stack's account server) signs in and says at once that the
+  session ended: its cookie is `Secure`, and the built-in browser pane doesn't keep it over http. Serve the site
+  through a small proxy that passes `/api/` on and takes `secure` off `Set-Cookie`.
+- **Caching** can't be tried in the built-in browser pane on a local address: it keeps nothing there, so a refresh
+  fetches every file again. Use a headless Edge or Chrome with a `--user-data-dir` of its own, or the live site.
 - **The built-in browser pane** draws about two frames a second in the background: wait a second between
   steps. It leaves `code` empty for some keys and can't go fullscreen. Dispatch `KeyboardEvent`s (with
   `code`, Control first) and `ClipboardEvent`s on the canvas.

@@ -28,20 +28,29 @@ namespace WorldServer.core.net.handlers
                 return true;
             if (!(entity is Container container))
                 return false;
-            if (container.BagOwners.Length > 0 && !container.BagOwners.Contains(player.AccountId))
+            if (TakeRefusal(player, container) != null)
                 return false;
             // Hard Mode: its own bags only, and a bag tied to one is its alone (HardModeRules)
             if (!HardModeRules.MayOpen(player, container, out _))
                 return false;
-            // the guild vault: members and up (GuildHallWorld.MayTake)
-            if (GuildHallWorld.IsVaultChest(container) && !((GuildHallWorld)container.World).MayTake(player))
-                return false;
-            // the Nexus's shared vault chests: registered accounts only (NexusWorld.MayTakeFromVault)
-            if (NexusWorld.IsVaultChest(container) && !NexusWorld.MayTakeFromVault(player))
-                return false;
             var dx = entity.X - player.X;
             var dy = entity.Y - player.Y;
             return dx * dx + dy * dy <= 1;
+        }
+
+        // Why what's in this bag or chest isn't the player's to take or use, wherever they stand (Hard
+        // Mode's rules aside): "" for no words, null when it is.
+        public static string TakeRefusal(Player player, Container container)
+        {
+            if (container.BagOwners.Length > 0 && !container.BagOwners.Contains(player.AccountId))
+                return "";
+            // the guild vault: members and up
+            if (GuildHallWorld.IsVaultChest(container))
+                return ((GuildHallWorld)container.World).Refusal(player, takes: true);
+            // the Nexus's shared vault chests: registered accounts only
+            if (NexusWorld.IsVaultChest(container) && !NexusWorld.MayTakeFromVault(player))
+                return NexusWorld.GUEST_VAULT_REFUSAL;
+            return null;
         }
     }
 

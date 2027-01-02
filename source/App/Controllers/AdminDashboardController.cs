@@ -158,6 +158,44 @@ namespace App.Controllers
             });
         }
 
+        // Who gave one of the answers to "How did you find Do Damage?": those the Overview counts, so no admins.
+        [HttpGet("found-us")]
+        public IActionResult FoundUs([FromQuery] string answer = null)
+        {
+            NoStore();
+            if (CurrentAdmin() == null)
+                return Unauthorized(new { error = "Admin sign-in required." });
+            var option = FoundUsPoll.Options.FirstOrDefault(option => option.Id == answer);
+            if (option.Id == null)
+                return NotFound(new { error = "The card has no such answer." });
+
+            var db = _core.Database.Conn;
+            var living = LivingFame();
+            var who = FoundUsPoll.Who(db, option.Id, AdminAnalytics.AdminAccounts(db));
+            var accounts = StaffDirectory.Accounts(db, who.Select(entry => entry.AccountId)).ToDictionary(account => account.Id);
+            return Ok(new
+            {
+                id = option.Id,
+                name = option.Label,
+                players = who.Where(entry => accounts.ContainsKey(entry.AccountId)).Select(entry =>
+                {
+                    var account = accounts[entry.AccountId];
+                    return new
+                    {
+                        id = account.Id,
+                        name = account.Name,
+                        answered = entry.At,
+                        joined = account.Joined,
+                        online = account.Online,
+                        lastSeen = account.LastSeen,
+                        living = Living(living, account.Id),
+                        guest = account.Guest,
+                        banned = account.Banned
+                    };
+                })
+            });
+        }
+
         // Who is behind the Economy tab's numbers: the players who earned and spent most, a day at a
         // time and over the window, with what on. Apart from the overview, as it reads every
         // account's records: the page asks for it when the Economy tab is open.
@@ -621,7 +659,8 @@ namespace App.Controllers
         public IActionResult Revive([FromForm] int accountId, [FromForm] int charId)
         {
             NoStore();
-            if (CurrentAdmin() == null)
+            var admin = CurrentAdmin();
+            if (admin == null)
                 return Unauthorized(new { error = "Admin sign-in required." });
             if (accountId <= 0 || charId <= 0)
                 return BadRequest(new { error = "Choose a valid character." });
@@ -630,6 +669,7 @@ namespace App.Controllers
             if (account == null)
                 return NotFound(new { error = "That account no longer exists." });
 
+            RevivalTaken taken;
             using (var accountLock = _core.Database.LockAccount(account))
             {
                 if (!accountLock.HasLock)
@@ -638,11 +678,13 @@ namespace App.Controllers
                 var character = _core.Database.LoadCharacter(account, charId);
                 if (character == null || !character.Dead)
                     return Conflict(new { error = "That character is no longer dead. Refresh the player record." });
-                if (!_core.Database.ReviveCharacter(account, character))
+                if (!_core.Database.ReviveCharacter(account, character, out taken))
                     return Conflict(new { error = "The character could not be revived. Refresh the player record and try again." });
             }
 
-            return Ok(new { ok = true });
+            var itemsTaken = taken.Items.Select(type => GoldItemName("item", type)).ToArray();
+            _core.Logger.Info($"Revival: <{admin.Name}> revived <{account.Name}>'s character {charId} on the dashboard; taken back: {taken.Fame} fame, {(itemsTaken.Length > 0 ? string.Join(", ", itemsTaken) : "no items")}");
+            return Ok(new { ok = true, fameTaken = taken.Fame, itemsTaken });
         }
 
         private string ClassName(ushort type) => _core.Resources.GameData.ObjectDescs.TryGetValue(type, out var desc)
@@ -678,7 +720,11 @@ namespace App.Controllers
                 character.CharId,
                 @class = className,
                 character.Level,
-                fame = character.Fame
+                fame = character.Fame,
+                // what reviving it takes off the account (nothing the first time)
+                fameOwed = CharacterRevival.FameOwed(character),
+                itemsOwed = CharacterRevival.ItemsOwed(character).Select(type => GoldItemName("item", type)).ToArray(),
+                prizeOwed = CharacterRevival.PrizeOwed(character) is > 0 and var prize ? GoldItemName("item", prize) : null
             };
         }
 

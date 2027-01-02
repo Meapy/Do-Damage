@@ -1263,4 +1263,17 @@
 		</Projectile>
 		<NoMiniMap/>
 	</Object>
+	<!-- an enemy's soul out of its body, a Palemaster's (PaleSoul.cs): drawn as its body by the client -->
+	<Object type="0x5921" id="Pale Soul">
+		<Class>Character</Class>
+		<Texture>
+			<File>invisible</File>
+			<Index>0</Index>
+		</Texture>
+		<Size>100</Size>
+		<Enemy/>
+		<PaleSoul/>
+		<NoMiniMap/>
+		<ShadowSize>0</ShadowSize>
+	</Object>
 </Objects>

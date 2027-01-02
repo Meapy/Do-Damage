@@ -359,6 +359,8 @@ pub struct ObjectDesc {
     pub reflection: bool,
     /// `<KaClone/>`: one of the Scroll of the Ka's clones, a pale violet ghost of its player.
     pub ka_clone: bool,
+    /// `<PaleSoul/>`: an enemy's soul out of its body, drawn as a ghost of it (a Palemaster's).
+    pub pale_soul: bool,
     pub xml: Element,
 }
 
@@ -567,6 +569,7 @@ impl ObjectDesc {
             company: xml.has("Company"),
             reflection: xml.has("Reflection"),
             ka_clone: xml.has("KaClone"),
+            pale_soul: xml.has("PaleSoul"),
             xml: xml.clone(),
         }
     }

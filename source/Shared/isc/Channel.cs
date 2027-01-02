@@ -45,6 +45,11 @@ namespace Shared.isc
         // staff gave an account Realm Pass tiers or XP (App AdminDashboardController): the server
         // it plays on puts them on its pass (WorldServer PassGiftNews)
         [Description("Pass")]
-        Pass
+        Pass,
+
+        // somebody was muted or unmuted (Shared.database.Mutes): each world server tells the players
+        // it has at that address, and holds it (WorldServer MuteNews)
+        [Description("Mute")]
+        Mute
     }
 }

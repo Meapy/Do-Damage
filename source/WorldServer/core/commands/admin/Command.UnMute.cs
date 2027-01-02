@@ -1,7 +1,7 @@
-﻿using Shared;
-using System;
+using Shared;
 using WorldServer.core.objects;
 using WorldServer.core.worlds;
+using WorldServer.utils;
 
 namespace WorldServer.core.commands
 {
@@ -14,49 +14,29 @@ namespace WorldServer.core.commands
 
             protected override bool Process(Player player, TickTime time, string name)
             {
-                if (string.IsNullOrWhiteSpace(name))
+                name = name?.Trim();
+                if (string.IsNullOrEmpty(name))
                 {
                     player.SendError("Usage: /unmute <player name>");
                     return false;
                 }
 
-                // gather needed info
-                var id = player.GameServer.Database.ResolveId(name);
-                var acc = player.GameServer.Database.GetAccount(id);
-
-                // run checks
-                if (id == 0 || acc == null)
+                var db = player.GameServer.Database;
+                var id = db.ResolveId(name);
+                var account = id == 0 ? null : db.GetAccount(id);
+                if (account == null)
                 {
                     player.SendError("Account not found!");
                     return false;
                 }
-                if (acc.IP == null)
+
+                if (!player.GameServer.MuteNews.Unmute(account.IP, player.Name))
                 {
-                    player.SendError("Account has no associated IP address. Player must login at least once before being unmuted.");
-                    return false;
+                    player.SendInfo($"{account.Name} wasn't muted.");
+                    return true;
                 }
-
-                // unmute ip address
-                player.GameServer.Database.IsMuted(acc.IP).ContinueWith(t =>
-                {
-                    if (!t.IsCompleted)
-                    {
-                        player.SendInfo("Db access error while trying to unmute.");
-                        return;
-                    }
-
-                    if (t.Result)
-                    {
-                        player.GameServer.Database.Mute(acc.IP, TimeSpan.FromSeconds(1));
-                        player.SendInfo(name + " successfully unmuted.");
-                    }
-                    else
-                    {
-                        player.SendInfo(name + " wasn't muted...");
-                    }
-                });
-
-                // expire event will handle unmuting of connected players
+                player.SendInfo($"{account.Name} is no longer muted.");
+                StaticLogger.Instance.Info($"<{player.Name}> unmuted <{account.Name}>");
                 return true;
             }
         }

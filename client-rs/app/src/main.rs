@@ -38,6 +38,7 @@ mod i18n;
 mod islands;
 mod itemtip;
 mod login;
+mod lowhp;
 mod lute;
 mod forge;
 mod foundus;
@@ -76,6 +77,7 @@ mod text;
 mod textedit;
 mod theme;
 mod touch;
+mod track;
 #[cfg(not(target_arch = "wasm32"))]
 mod update;
 mod vault;
@@ -376,6 +378,9 @@ struct App {
     pet_pen: petpen::PetPen,
     key_pets: keypets::KeyPets,
     keeper_acts: Vec<KeeperAct>,
+    /// The Track window and the box of what's tracked, and what they ask of the server.
+    track: track::Track,
+    track_acts: Vec<track::Act>,
     /// Key bindings, graphics and sound settings, and their window.
     settings: options::Settings,
     options_ui: options::OptionsUi,
@@ -392,6 +397,8 @@ struct App {
     /// `--pass <tab>` (tests): open the Realm Pass at that tab (rewards, earn, looks) once its
     /// data has come.
     pass_test: Option<String>,
+    /// `--track <text>` (tests): open the Track window with that searched for.
+    track_test: Option<String>,
     /// `--champions <board>` (tests): open the Hall of Champions at that board (its id or name)
     /// once in the game, wherever we stand.
     champions_test: Option<String>,
@@ -938,7 +945,7 @@ fn apply_action(game: &mut Game, panel: &hud::Panel, action: hud::Action, now: i
         Action::Button(Button::VisitYes) => game.answer_visit(true),
         Action::Button(Button::VisitNo) => game.answer_visit(false),
         Action::Button(Button::Member(_)) => {}
-        Action::Button(Button::Page(_) | Button::Npc(_) | Button::GuideOff | Button::Quests | Button::Pass | Button::Vault | Button::Zoom(_) | Button::CardTab(_) | Button::Card | Button::DeathFame | Button::History | Button::HistoryBoss(_)) => {}
+        Action::Button(Button::Page(_) | Button::Npc(_) | Button::GuideOff | Button::Quests | Button::Pass | Button::Vault | Button::Track | Button::Zoom(_) | Button::CardTab(_) | Button::Card | Button::DeathFame | Button::History | Button::HistoryBoss(_)) => {}
     }
     None
 }
@@ -1422,6 +1429,8 @@ impl App {
                 self.front.set_field(screens::PASSWORD, r.password.clone());
             }
             self.account = Some((r.email.clone(), r.password.clone()));
+            // Still a guest, who has registering to do before anything an account can.
+            self.guest = login::is_guest(&r.email);
             // The remembered login is the old version's business: left as it is.
             self.test_login = true;
         }
@@ -1465,7 +1474,12 @@ impl App {
                 // The character list behind the game, for the screens and the NPCs.
                 self.refresh();
             }
-            (_, _, Some(_)) => self.sign_in(false),
+            // With what was handed over: the form has no password for a sign-in token.
+            (_, _, Some(_)) => {
+                self.refresh();
+                self.front.busy = tr("Signing in…").into();
+                self.front.show(screens::Screen::Busy);
+            }
             _ => self.front.show(screens::Screen::Home),
         }
     }
@@ -1915,6 +1929,7 @@ impl App {
         self.collection.reset();
         self.pet_pen.reset();
         self.key_pets.reset();
+        self.track.reset();
         self.npc_request = None;
     }
 
@@ -2316,9 +2331,12 @@ impl App {
                 }
                 Err(mut e) => {
                     // A guest login the server no longer knows (its data was reset): forget it,
-                    // and Play makes a new one.
+                    // and Play makes a new one. Any other failure (no connection, a restart) keeps
+                    // it: it's the only way back to the guest's characters.
                     if self.guest && self.front.list.is_none() {
-                        login::keep_guest(None);
+                        if login::is_unknown_login(&e) {
+                            login::keep_guest(None);
+                        }
                         self.guest = false;
                     }
                     if self.front.list.is_none() {
@@ -2345,6 +2363,8 @@ impl App {
                     // A guest's progress is the new account's now.
                     if self.guest {
                         login::keep_guest(None);
+                        // a guest from before an update (`resume_from`) is remembered from here on
+                        self.test_login = false;
                     }
                     self.sign_in(false);
                 }
@@ -2686,6 +2706,7 @@ impl App {
                 Win::Market => self.market.scroll(-notches),
                 Win::Collection => self.collection.scroll(-notches),
                 Win::KeyPets => self.key_pets.scroll(-notches),
+                Win::Track => self.track.scroll(-notches, self.mouse),
                 Win::Replay => {
                     if let Some(v) = self.replay.as_mut() {
                         v.wheel(notches);
@@ -2745,6 +2766,7 @@ impl App {
             (Win::KeyPets, _) => {
                 self.key_pets.key(code, typed);
             }
+            (Win::Track, _) => self.track_acts.extend(self.track.key(code, typed)),
             // (they share their keys)
             (Win::Collection | Win::PetPen, _) => {
                 self.collection.key(code);
@@ -3668,6 +3690,8 @@ fn main() {
         collection: Default::default(),
         pet_pen: Default::default(),
         key_pets: Default::default(),
+        track: Default::default(),
+        track_acts: Vec::new(),
         keeper_acts: Vec::new(),
         forge_acts: Vec::new(),
         vault: Default::default(),
@@ -3678,6 +3702,7 @@ fn main() {
         npc_test: text_arg("--npc"),
         chat_test: text_arg("--chat"),
         quests_test: text_arg("--quests"),
+        track_test: text_arg("--track"),
         pass_test: text_arg("--pass"),
         champions_test: text_arg("--champions"),
         effect_test: text_arg("--effect").and_then(|t| t.parse().ok()).map(|t| (t, i32::MIN / 2)),

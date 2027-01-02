@@ -10,14 +10,15 @@ blurb: What lives in the realm, from the shore to the Godlands.
 ---
 The realm gets harder the further you go from the shore. **HP** is health, **DEF** is taken off each
 of your hits, and **Hits for** is the damage of its shots before your defense. Each dungeon's own
-enemies are on [its page](dungeons.html).
+enemies are on [its page](dungeons.html), and [Lands](lands.html) has the realm land by land, with the
+dungeons that open in each.
 
 {{gen:realm}}
 
 ## Realm events
 
-Events appear in the realm and are announced to everyone. Each brings a land of its own, with its
-own monsters. Beat enough of them and the realm closes.
+Events appear in the realm and are announced to everyone. Each comes to a [land of its own](lands.html),
+with its own monsters. Beat enough of them and the realm closes.
 
 {{gen:events}}
 
@@ -36,6 +37,6 @@ Three [sealed waystones](endgame.html#realm-2) stand in every Realm 2's Godlands
 
 ## The lands' quests
 
-Every event in a [Realm 2](endgame.html#realm-2) brings a land, and two of these live in it, each asleep in its lair.
+Two of these live in every event's [land](lands.html), each asleep in its lair. They're there from the start.
 
 {{gen:lairs}}

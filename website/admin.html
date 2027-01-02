@@ -48,6 +48,7 @@
         <div class="admin-tabs" role="tablist" aria-label="Dashboard sections">
           <button class="admin-tab active" role="tab" aria-selected="true" data-view="overview">Overview</button>
           <button class="admin-tab" role="tab" aria-selected="false" data-view="online">Online</button>
+          <button class="admin-tab" role="tab" aria-selected="false" data-view="chat">Chat<span class="admin-unread" id="chat-unread" hidden></span></button>
           <button class="admin-tab" role="tab" aria-selected="false" data-view="economy">Economy</button>
           <button class="admin-tab" role="tab" aria-selected="false" data-view="guilds">Guilds</button>
           <button class="admin-tab" role="tab" aria-selected="false" data-view="players">Players</button>
@@ -124,6 +125,14 @@
           </article>
         </section>
         <p class="admin-footnote">Player-level economy and dungeon tracking, weekly unique-player counts and daily activity start when this build is deployed. Older activity cannot be reconstructed from current records; no historical values are guessed. A player's country is that of their latest game sign-in, worked out on the server from its address; a VPN shows its own country. Private Testing worlds are excluded from live-world health.</p>
+      </div>
+
+      <div class="admin-view" id="view-found" role="tabpanel" hidden>
+        <p class="admin-back"><a class="admin-link" href="#overview">← Overview</a></p>
+        <section class="admin-panel" id="found-page" hidden>
+          <div class="admin-panel-head"><div><p class="eyebrow">How they found us · all time</p><h2 id="found-name"></h2></div><span class="admin-panel-meta" id="found-players"></span></div>
+          <div class="admin-table-wrap"><table class="admin-table admin-browse" id="found-table"><thead></thead><tbody></tbody></table></div>
+        </section>
       </div>
 
       <div class="admin-view" id="view-economy" role="tabpanel" hidden>
@@ -220,37 +229,98 @@
         </section>
       </div>
 
+      <div class="admin-view" id="view-chat" role="tabpanel" hidden>
+        <div class="admin-grid admin-grid-chat">
+          <section class="admin-panel">
+            <div class="admin-panel-head"><div><p class="eyebrow" id="chat-eyebrow">Live from the game</p><h2 id="chat-title">Chat</h2></div><a class="admin-link" id="chat-back" href="#chat" hidden>← All chat</a></div>
+            <div class="admin-chat-channels" id="chat-channels" role="group" aria-label="Channels shown"></div>
+            <div class="admin-find">
+              <label class="sr-only" for="chat-query">Part of a line, or of a player's, guild's or world's name</label>
+              <input id="chat-query" type="search" autocomplete="off" maxlength="64" placeholder="Search the last 30 days by words, player, guild or world">
+            </div>
+            <div class="admin-chat-box">
+              <div class="admin-chat-lines" id="chat-lines" role="log" aria-label="Chat" tabindex="0">
+                <button class="btn btn-ghost admin-more" id="chat-older" type="button" hidden>Older lines</button>
+                <p class="admin-empty" id="chat-empty" hidden></p>
+                <div id="chat-rows"></div>
+              </div>
+              <button class="btn btn-ghost admin-chat-newer" id="chat-newer" type="button" hidden>New lines ↓</button>
+            </div>
+            <form class="admin-chat-mute" id="chat-mute" hidden>
+              <p><strong id="mute-who"></strong> <span id="mute-state" role="status"></span></p>
+              <div class="admin-chat-write">
+                <label class="sr-only" for="mute-for">For how long</label>
+                <select id="mute-for">
+                  <option value="10">10 minutes</option><option value="60">1 hour</option><option value="1440">1 day</option>
+                  <option value="10080">7 days</option><option value="43200">30 days</option><option value="0">Until lifted</option>
+                </select>
+                <button class="btn btn-ember" type="submit" id="mute-set">Mute</button>
+                <button class="btn btn-ghost" type="button" id="mute-lift">Unmute</button>
+                <button class="btn btn-ghost" type="button" id="mute-close">Close</button>
+              </div>
+              <small>They can't chat anywhere in the game, and are told who muted them. It goes for everyone playing from their address, except admins.</small>
+            </form>
+            <form class="admin-chat-write" id="chat-write">
+              <label class="sr-only" for="chat-to">Where to write</label>
+              <select id="chat-to"></select>
+              <label class="sr-only" for="chat-player">The player's name</label>
+              <input id="chat-player" autocomplete="off" maxlength="32" placeholder="Player" hidden>
+              <label class="sr-only" for="chat-text">Your message</label>
+              <input id="chat-text" autocomplete="off" maxlength="512" placeholder="Write in the game">
+              <button class="btn btn-ember" type="submit" id="chat-send">Send</button>
+            </form>
+            <p class="admin-error" id="chat-error" role="alert" hidden></p>
+            <p class="admin-footnote" id="chat-note">You write as yourself. A player you send a PM can answer it for 24 hours, even while you're out of the game. Lines are kept for 30 days.</p>
+          </section>
+          <section class="admin-panel">
+            <div class="admin-panel-head"><div><p class="eyebrow">Private messages</p><h2>Conversations</h2></div><span class="admin-panel-meta" id="talks-count"></span></div>
+            <div class="admin-find">
+              <label class="sr-only" for="talks-query">Part of a player's name</label>
+              <input id="talks-query" type="search" autocomplete="off" maxlength="32" placeholder="Search by player">
+            </div>
+            <div class="admin-talks" id="talks"></div>
+            <p class="admin-empty" id="talks-empty" hidden></p>
+          </section>
+        </div>
+      </div>
+
       <!-- only on servers with the private part (source/Directory.Build.targets), which says all that's in it -->
       <div class="admin-view" id="view-watch" role="tabpanel" hidden>
         <div id="watch-list">
-          <section class="admin-panel">
-            <div class="admin-panel-head"><div><p class="eyebrow">For staff only</p><h2>Watch</h2></div><span class="admin-panel-meta" id="watch-count"></span></div>
+          <div class="admin-parts" id="watch-parts" role="group" aria-label="Parts of the Watch tab"></div>
+          <p class="admin-error" id="watch-error" role="alert" hidden></p>
+          <section class="admin-panel" id="watch-players">
+            <div class="admin-panel-head"><div><p class="eyebrow">For staff only</p><h2>Players</h2></div><span class="admin-panel-meta" id="watch-count"></span></div>
             <p class="admin-empty" id="watch-intro"></p>
+            <div class="admin-parts admin-parts-small" id="watch-filters" role="group" aria-label="Which players"></div>
+            <div class="admin-find"><input id="watch-query" type="search" placeholder="Find a player by name" aria-label="Find a player by name" autocomplete="off"></div>
             <div class="admin-table-wrap"><table class="admin-table admin-browse" id="watch-table"><thead></thead><tbody></tbody></table></div>
           </section>
-          <section class="admin-grid admin-grid-health">
-            <article class="admin-panel">
-              <div class="admin-panel-head"><div><p class="eyebrow">Takes effect within 15 seconds</p><h2>Switches</h2></div></div>
-              <p class="admin-error" id="watch-error" role="alert" hidden></p>
-              <div class="admin-watch-set" id="watch-switches"></div>
-            </article>
-            <article class="admin-panel">
-              <div class="admin-panel-head"><div><p class="eyebrow">Everyone, flagged or not</p><h2>Nearest the limits</h2></div><span class="admin-panel-meta">100% is at the limit</span></div>
-              <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>What</th><th>Who</th></tr></thead><tbody id="watch-nearest"></tbody></table></div>
-            </article>
-          </section>
-          <section class="admin-panel admin-watch-limits">
-            <div class="admin-panel-head"><div><p class="eyebrow">Takes effect within 15 seconds</p><h2>Limits</h2></div></div>
-            <div class="admin-watch-set" id="watch-numbers"></div>
+          <div id="watch-sections"></div>
+          <section class="admin-panel" id="watch-changes" hidden>
+            <div class="admin-panel-head"><div><p class="eyebrow">Who set what</p><h2>Recent changes</h2></div></div>
+            <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>When</th><th>By</th><th>What</th></tr></thead><tbody id="watch-changed"></tbody></table></div>
           </section>
         </div>
-        <section class="admin-panel" id="watched-page" hidden>
-          <p><a class="admin-link" href="#watch">← Watch</a></p>
-          <div class="admin-panel-head"><div><p class="eyebrow">What was noticed</p><h2 id="watched-name"></h2></div><a class="admin-link" id="watched-player">Player record</a></div>
-          <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>What</th><th>Times</th><th>Last</th><th>Furthest</th><th>Meaning</th></tr></thead><tbody id="watched-found"></tbody></table></div>
-          <div class="admin-table-wrap admin-tall"><table class="admin-table"><thead><tr><th>When</th><th>What</th><th>Seen</th><th>World</th><th>Acted on</th></tr></thead><tbody id="watched-log"></tbody></table></div>
-          <p><button class="btn btn-ghost" type="button" id="watched-clear">Clear this record</button></p>
-        </section>
+        <div id="watched-page" hidden>
+          <p class="admin-back"><a class="admin-link" href="#watch">← Watch</a></p>
+          <p class="admin-error" id="watched-error" role="alert" hidden></p>
+          <section class="admin-panel">
+            <div class="admin-panel-head"><div><p class="eyebrow">What the game does to them</p><h2 id="watched-name"></h2></div><a class="admin-link" id="watched-player">Player record</a></div>
+            <p class="admin-tags" id="watched-tags"></p>
+            <div class="admin-watch-mark" id="watched-mark" hidden><p id="watched-mark-words"></p><button class="btn btn-ghost" type="button" id="watched-mark-set"></button></div>
+            <div class="admin-parts admin-parts-small" id="watched-all"></div>
+            <div id="watched-treatment"></div>
+          </section>
+          <section class="admin-panel">
+            <div class="admin-panel-head"><div><p class="eyebrow">90 days</p><h2>What was noticed</h2></div><button class="btn btn-ghost" type="button" id="watched-clear">Clear this record</button></div>
+            <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>What</th><th>Times</th><th>Last</th><th>Furthest</th><th>Meaning</th></tr></thead><tbody id="watched-found"></tbody></table></div>
+          </section>
+          <section class="admin-panel">
+            <div class="admin-panel-head"><div><p class="eyebrow">Newest first</p><h2>As it happened</h2></div><select id="watched-kind" aria-label="Which lines"></select></div>
+            <div class="admin-table-wrap admin-tall"><table class="admin-table"><thead><tr><th>When</th><th>What</th><th>Seen</th><th>World</th><th>Acted on</th></tr></thead><tbody id="watched-log"></tbody></table></div>
+          </section>
+        </div>
       </div>
 
       <div class="admin-view" id="view-players" role="tabpanel" hidden>
@@ -277,7 +347,7 @@
         <section class="admin-player-result" id="player-result" hidden>
           <header class="admin-player-head">
             <div><p class="eyebrow">Account <span id="player-id"></span></p><h2 id="player-title"></h2><p class="admin-player-meta" id="player-guild"></p><p class="admin-player-meta" id="player-meta"></p><p class="admin-player-meta" id="player-countries"></p></div>
-            <span class="admin-status" id="player-online"></span>
+            <div class="admin-tags"><a class="btn btn-ghost admin-more" id="player-watch" hidden>Watch page</a><span class="admin-status" id="player-online"></span></div>
           </header>
           <div class="admin-kpis admin-player-kpis" id="player-kpis"></div>
           <article class="admin-panel admin-pass">

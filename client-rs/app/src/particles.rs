@@ -28,6 +28,7 @@ mod between;
 mod flow;
 mod realm;
 mod ink;
+pub(crate) mod soul;
 mod storm;
 mod summit;
 mod wager;
@@ -241,8 +242,11 @@ pub struct Particles {
     /// 67 to 69).
     seals: Vec<decree::SealLook>,
     crowns: Vec<decree::Crown>,
-    /// The Sharklords' Maws of the Deep: their fins and jaws (`maw.rs`, looks 70 and 71).
+    /// The Sharklords' Maws of the Deep: their fins and jaws (`maw.rs`, look 70).
     maws: Vec<maw::MawLook>,
+    /// The Palemasters' hands on their way, and the souls they have out (`soul.rs`, look 138).
+    hands: Vec<soul::HandLook>,
+    rips: Vec<soul::Rip>,
     /// The Vaelith's Wings of Judgement (`judgement.rs`, looks 74 to 76): when each one's wings
     /// began to fold, and the stars where they opened.
     folds: Vec<judgement::FoldLook>,
@@ -404,6 +408,8 @@ impl Particles {
     pub fn clear(&mut self) {
         self.marks.clear();
         self.conductors.clear();
+        self.hands.clear();
+        self.rips.clear();
         self.bolts.clear();
         self.sweeps.clear();
         self.bites.clear();
@@ -472,8 +478,9 @@ impl Particles {
     /// Projectiles struck something (the world's `impacts`): sparks once the colours are known.
     pub fn impacts(&mut self, world: &mut World) {
         self.floor = world.my_z();
-        for impact in world.impacts.drain(..) {
-            let target = impact.target.and_then(|id| world.objects.get(&id)).map(|o| (o.object_type, o.stat_int(2).unwrap_or(100)));
+        for impact in std::mem::take(&mut world.impacts) {
+            // (a soul's are its body's)
+            let target = impact.target.and_then(|id| world.objects.get(&id)).map(|o| world.soul_body(o).unwrap_or(o)).map(|o| (o.object_type, o.stat_int(2).unwrap_or(100)));
             if impact.target.is_some() && target.is_none() {
                 continue;
             }
@@ -493,6 +500,7 @@ impl Particles {
     pub fn damaged(&mut self, world: &World, target_id: i32, kill: bool) {
         let Some(o) = world.objects.get(&target_id) else { return };
         let impact = Impact { x: o.x, y: o.y, target: Some(target_id), kill, look: String::new(), angle: 0.0, speed: 0, pet_owner: None, others: false };
+        let o = world.soul_body(o).unwrap_or(o);
         self.pending.push(Pending { impact, target: Some((o.object_type, o.stat_int(2).unwrap_or(100))), alpha: 1.0 });
     }
 
@@ -848,6 +856,7 @@ impl Particles {
         self.realm_update(world, now);
         self.decree_update(now);
         self.maw_update(now);
+        self.soul_update(world, now);
         self.between_update(world, now);
         self.judgement_update(now);
         self.glyph_update(world, now);
@@ -1833,8 +1842,9 @@ mod tests {
     fn relic_looks_show_then_go() {
         let world = World::new(10, 10, "test", 1);
         let mut p = Particles::default();
-        // (118 to 121: the Arena's pickups, drawn by `arenapowers.rs`, not here; 126 only fades a line)
-        for look in (1..=relic::look::LAST).filter(|l| !(118..=121).contains(l) && *l != relic::look::GLYPH_FADE) {
+        // (118 to 121: the Arena's pickups, drawn by `arenapowers.rs`, not here; 126 only fades a line;
+        // 71 is retired)
+        for look in (1..=relic::look::LAST).filter(|l| !(118..=121).contains(l) && *l != relic::look::GLYPH_FADE && *l != relic::look::RETIRED_FEED && *l != relic::look::HEARD) {
             let mut e = effect(41, 99, (5.0, 5.0), (2.0, look as f32));
             e.duration = 1500;
             p.show_effect(&e, &world, 0);
@@ -1844,7 +1854,7 @@ mod tests {
                 now += 50;
                 p.update(&world, now, 50);
             }
-            assert!(p.list.is_empty() && p.decals.is_empty() && p.auras.is_empty() && p.turrets.is_empty() && p.pools.is_empty() && p.flows.is_empty() && p.seals.is_empty() && p.crowns.is_empty() && p.maws.is_empty() && p.realms.is_empty() && p.betweens.is_empty() && p.blades.is_empty(), "look {look} stays");
+            assert!(p.list.is_empty() && p.decals.is_empty() && p.auras.is_empty() && p.turrets.is_empty() && p.pools.is_empty() && p.flows.is_empty() && p.seals.is_empty() && p.crowns.is_empty() && p.maws.is_empty() && p.realms.is_empty() && p.betweens.is_empty() && p.blades.is_empty() && p.hands.is_empty() && p.rips.is_empty(), "look {look} stays");
         }
         // an unknown look does nothing, and particles off shows nothing
         p.show_effect(&effect(41, 99, (5.0, 5.0), (2.0, 250.0)), &world, 0);

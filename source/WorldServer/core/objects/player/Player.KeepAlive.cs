@@ -40,7 +40,11 @@ namespace WorldServer.core.objects
 
         public void AwaitGotoAck(long serverTime) => _gotoAckTimeout.Enqueue(serverTime + DcThresold);
 
-        public void AwaitMove(int tickId) => _move.Enqueue(tickId);
+        public void AwaitMove(int tickId)
+        {
+            _move.Enqueue(tickId);
+            OnTickSent(tickId);
+        }
 
         public long C2STime(int clientTime) => clientTime + TimeMap;
         public int GotoAckCount() => _gotoAckTimeout.Count;
@@ -72,6 +76,8 @@ namespace WorldServer.core.objects
                 Client.Disconnect("[NewTick -> Move] Invalid tickId");
                 return;
             }
+
+            OnTickAnswered(tickId);
 
             var lastClientTime = LastClientTime;
             var lastServerTime = LastServerTime;

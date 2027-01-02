@@ -90,6 +90,9 @@ namespace WorldServer.core.worlds
         public adventurers.Band Band { get; set; }
         public Dictionary<int, Container> Containers { get; private set; } = new Dictionary<int, Container>();
         public Dictionary<int, Portal> Portals { get; private set; } = new Dictionary<int, Portal>();
+
+        /// <summary>What every player has on the map wherever they stand (the Lost Halls' flames).</summary>
+        public readonly HashSet<Entity> SeenEverywhere = new HashSet<Entity>();
         public Dictionary<int, Pet> Pets { get; private set; } = new Dictionary<int, Pet>();
         public Dictionary<int, SellableObject> SellableObjects { get; private set; } = new Dictionary<int, SellableObject>();
         // the Empowered bosses raised here (core/resurrection), alive or not: see InEmpoweredFight
@@ -1175,6 +1178,9 @@ namespace WorldServer.core.worlds
                 return;
             // the Beachzone: the three games' hosts only open the way to the Party God
             if (this is impl.BeachzoneWorld beach && impl.BeachzoneWorld.Hosts.Contains(impl.BeachzoneWorld.Plain(boss.ObjectDesc.IdName)) && !beach.PartyGod.Dead)
+                return;
+            // the Lost Halls: the Marble Defender only opens the way to the Colossus
+            if (this is impl.LostHallsWorld && !boss.ObjectDesc.IdName.EndsWith(Shared.terrain.LostHallsLayout.Colossus))
                 return;
             // the Hidden Interregnum: the four only open the way to the Wanderer
             if (this is impl.InterregnumWorld && boss.ObjectDesc.IdName != impl.InterregnumWorld.Boss)

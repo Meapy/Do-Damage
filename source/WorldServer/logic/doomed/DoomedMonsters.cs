@@ -1039,8 +1039,8 @@ namespace WorldServer.logic.doomed
         public static readonly Definition M_Elder_Arachna_the_Spider_Queen = new Definition(null, null,
             new LootBehavior(LootDef.Empty,
                         Tuple.Create(100, new LootDef(0, 5, 0, 10,
-                        Tuple.Create(0.5, (ILoot)new ItemLoot("Sword Shield")),
-                        Tuple.Create(0.5, (ILoot)new ItemLoot("Log Slog"))
+                        Tuple.Create(0.1, (ILoot)new ItemLoot("Sword Shield")),
+                        Tuple.Create(0.1, (ILoot)new ItemLoot("Log Slog"))
                             ))));
 
         // Elder Archdemon Malphas

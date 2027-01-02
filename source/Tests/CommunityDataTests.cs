@@ -215,6 +215,29 @@ namespace Tests
             Assert.Equal("Defeat Oryx the Mad God 20 times as a realm, in any of his forms.", oryx.Describe(20));
         }
 
+        // A Hard Mode character's own share: enough of it for the tiers, and a place of its own for
+        // the top's prize.
+        [Fact]
+        public void AHardModeCharacterEarnsItsOwnShare()
+        {
+            var goal = Data.Goals.First(g => g.Minimum > 1 && g.Top.Count > 0);
+            foreach (var tier in new[] { 0, 3, CommunityData.BONUS_TIER, CommunityData.BONUS_TIER + 7 })
+            {
+                Assert.False(CommunityData.HardEarned(goal, tier, goal.Minimum - 1, true));
+                Assert.True(CommunityData.HardEarned(goal, tier, goal.Minimum, false));
+            }
+            Assert.False(CommunityData.HardEarned(goal, CommunityData.TOP_TIER, goal.Minimum * 10, false));
+            Assert.True(CommunityData.HardEarned(goal, CommunityData.TOP_TIER, goal.Minimum, true));
+            Assert.False(CommunityData.HardEarned(new CommunityGoalDef { Minimum = 0 }, 0, 0, true));
+
+            // third behind two others, or level with them; fourth behind three
+            Assert.True(CommunityData.WouldPlace(50, new long[] { 90, 60, 40 }, 3));
+            Assert.True(CommunityData.WouldPlace(50, new long[] { 90, 60, 50 }, 3));
+            Assert.False(CommunityData.WouldPlace(50, new long[] { 90, 60, 51 }, 3));
+            Assert.True(CommunityData.WouldPlace(1, Array.Empty<long>(), 3));
+            Assert.False(CommunityData.WouldPlace(0, Array.Empty<long>(), 3));
+        }
+
         [Fact]
         public void OverdriveGoesPastTheGoal()
         {

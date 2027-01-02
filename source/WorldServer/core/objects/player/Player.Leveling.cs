@@ -114,7 +114,7 @@ namespace WorldServer.core.objects
                 Quest = null;
             }
 
-            if (exp != 0)
+            if (exp != 0 && Earns)
             {
                 Experience += exp;
             }
@@ -365,6 +365,9 @@ namespace WorldServer.core.objects
                     continue;
                 // the Beachzone's god while he can't be fought yet: the arrow leads to the games
                 if (World is BeachzoneWorld beach && beach.Waits(quest))
+                    continue;
+                // the Marble Defender sleeps somewhere in the halls, for the players to find
+                if (World is LostHallsWorld halls && halls.Waits(quest))
                     continue;
 
                 var maxVisibleLevel = Math.Min(quest.ObjectDesc.Level + 5, 20);

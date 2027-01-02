@@ -417,7 +417,7 @@
 		<Projectile id="0">
 			<ObjectId>Wereblast</ObjectId>
 			<Speed>55</Speed>
-			<Damage>50</Damage>
+			<Damage>15</Damage>
 			<Size>110</Size>
 			<LifetimeMS>1600</LifetimeMS>
 			<ArmorPiercing/>

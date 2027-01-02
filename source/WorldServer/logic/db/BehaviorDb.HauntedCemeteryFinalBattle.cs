@@ -67,8 +67,8 @@ namespace WorldServer.logic
             )
             .Init(E("Werewolf"),
                 new State(
-                    new Spawn(children: N("Mini Werewolf"), maxChildren: 2, initialSpawn: 0, coolDown: 5400, givesNoXp: false),
-                    new Spawn(children: N("Mini Werewolf"), maxChildren: 3, initialSpawn: 0, coolDown: 5400, givesNoXp: false),
+                    new Spawn(children: N("Mini Werewolf"), maxChildren: 2, initialSpawn: 0, coolDown: 5400, givesNoXp: false, spawnedByBehav: false),
+                    new Spawn(children: N("Mini Werewolf"), maxChildren: 3, initialSpawn: 0, coolDown: 5400, givesNoXp: false, spawnedByBehav: false),
                     new StayCloseToSpawn(speed: 0.8, range: 6),
                     new State("Circling",
                         new Shoot(radius: 10, count: 3, shootAngle: 20, projectileIndex: 0, coolDown: 1600),

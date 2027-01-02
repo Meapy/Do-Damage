@@ -337,6 +337,8 @@ namespace WorldServer.core.spectate
             if (player.CompareAndCheckSpam(text, time.TotalElapsedMs))
                 return;
             StaticLogger.Instance.Info($"[Scrying Glass] {player.Name}: {text}");
+            var watched = s.Target == 0 ? null : _server.ConnectionManager.FindClient(s.Target)?.Player;
+            _server.ChatManager.Log(Shared.database.ChatLog.Glass, player, text, watched?.AccountId ?? 0, watched?.Name);
             Say(new SpectateChat { Kind = 0, Name = player.Name, Stars = player.Stars, NameColor = NameColor(player), Text = text });
             Tell(player, s.Target, text);
         }

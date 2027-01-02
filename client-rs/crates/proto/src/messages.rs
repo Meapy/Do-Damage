@@ -200,7 +200,8 @@ messages! {
         // account came first in an ended Arena season, the hot pink glow (which older servers
         // leave out). Then (a server from before them leaves it out) a new account's First Steps
         // (none once they're done), which one it's at, that one's progress, and whether the
-        // rewards wait until we register.
+        // rewards wait until we register. Then (a 2.7.10 server leaves it out) whether we play a
+        // Hard Mode character, and what's its own of each quest, in the quests' order.
         104 => QuestsData {
             now: i32, rank: u8, points: i32, color_rank: u8, ranks: List8<QuestRankInfo>,
             periods: List8<QuestPeriodInfo>, quests: List8<QuestInfo>, login_day: u8, login_ready: bool,
@@ -208,14 +209,15 @@ messages! {
             achievements: List8<AchievementInfo>, gifts: Option<List8<QuestGiftInfo>>,
             looks: Option<QuestLooks>, arena_first: Option<bool>, arena_glows: Option<List8<ArenaGlowInfo>>,
             first_steps: Option<List8<FirstStepInfo>>, first_step_at: Option<u8>, first_step_progress: Option<i32>,
-            first_steps_held: Option<bool>,
+            first_steps_held: Option<bool>, hard: Option<bool>, hard_quests: Option<List8<HardQuest>>,
         },
         // The answer to QuestClaim.
         106 => QuestResult { success: bool, message: String },
         // A popup: a quest done (0), an achievement earned (1), a new rank (3), a bonus (4).
         107 => QuestNotice { kind: u8, title: String, text: String },
         // Progress that changed since QuestsData, by place in its lists: a quest's (0), an
-        // achievement's (1) or the current First Step's (2, at 65535).
+        // achievement's (1), the current First Step's (2, at 65535) or what our Hard Mode
+        // character did of a quest itself (3, the quests' places from 0x8000).
         108 => QuestProgress { changes: List16<QuestChange> },
         // The answer to Imprint: whether it worked, the inventory slot, what went wrong.
         111 => ImprintResult { success: bool, slot: u8, message: String },
@@ -300,11 +302,12 @@ messages! {
         // After the goals (a server before the Gilded rally leaves them out): whether we hold a
         // Gilded pass and can rally a goal, how long a rally lasts (minutes) and what it
         // multiplies by, and each goal's rally. Then (a 2.7.2 server leaves it out) whether we
-        // have spent the week's one rally: the next comes at `week_ends_at`.
+        // have spent the week's one rally: the next comes at `week_ends_at`. Then (a 2.7.10 server
+        // leaves it out) whether we play a Hard Mode character, and its own part of each goal.
         129 => CommunityData {
             now: i32, week_ends_at: i32, tier_names: List8<String>, bonus_name: String, rarities: List8<String>, goals: List8<CommunityGoal>,
             can_rally: Option<bool>, rally_minutes: Option<u8>, rally_multiplier: Option<u8>, rallies: Option<List8<CommunityRally>>,
-            rally_spent: Option<bool>,
+            rally_spent: Option<bool>, hard: Option<bool>, hard_shares: Option<List8<HardShare>>,
         },
         // A claim's answer (kind 0 paid, 1 refused) or a popup: a tier or Overdrive level the
         // server reached (2), a goal completed (3), the week's new goals (4), someone's rare loot
@@ -410,6 +413,18 @@ messages! {
         // (empty for a plain ask), what each half holds and what one more costs, and every copy kept,
         // an item's together, in the order KeyPetsAct 2 counts them by.
         190 => KeyPets { ok: bool, message: String, keys: StorageHalf, pets: StorageHalf, items: List16<KeptItem> },
+        // Everything there is to track in the realm (after Track 0): its lands, the dungeons its
+        // monsters open, and the monsters, with how each stands here now.
+        192 => TrackList { in_realm: bool, lands: List8<TrackLand>, dungeons: List8<TrackDungeon>, sources: List16<TrackSource> },
+        // Where what we track is, when that changes (kind and id as Track's): 0 nothing's tracked, 1 a
+        // monster stands at x, y, 2 it's somewhere in `land` and nobody has found it, 3 its event comes
+        // to `land` after `wait` others, 4 none is here now, 5 we aren't in a realm, 6 the way to a
+        // land, 7 the dungeon's portal is open at x, y. `source`: the monster to go to (0 none), with
+        // the chance it opens the dungeon (tenths of a percent). x, y -1: nowhere in particular; land
+        // 255: none; `waystone`: one worth teleporting to first (0 none).
+        193 => TrackState { status: u8, kind: u8, id: u16, source: u16, object_id: i32, x: f32, y: f32, land: u8, chance: u16, wait: u8, waystone: i32 },
+        // The land we've walked into, by its place in TrackList.
+        194 => LandHere { land: u8 },
         // The answer to DeathFameAsk: what our death would pay now (the fame, the total, and every
         // bonus with what it would add, met or not).
         185 => DeathFame { base_fame: i32, total: i32, lines: List8<FameBonusLine> },
@@ -613,6 +628,11 @@ messages! {
         // more of each key or pet (`at`), for fame and for gold, at the price seen. Answered by
         // KeyPets. An older server doesn't know it (`keypets.rs` stops waiting).
         189 => KeyPetsAct { action: u8, item: u16, at: u16, price: i32 },
+        // Tracking in the realm (`track.rs`): 0 asks for TrackList and says we know what comes of it, 1
+        // tracks something from now on (kind 1 a dungeon by its portal, 2 a monster by its type, 3 a
+        // land by its place in the list), 2 no more. Sent anew in each world. An older server doesn't
+        // know it (one unknown message per world, and no answer).
+        191 => Track { action: u8, kind: u8, id: u16 },
         // Ask what our death would pay now (the Records' Death fame), answered by DeathFame. An
         // older server ignores it.
         185 => DeathFameAsk {},

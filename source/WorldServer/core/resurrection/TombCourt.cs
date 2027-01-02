@@ -125,11 +125,13 @@ namespace WorldServer.core.resurrection
                     if (!data.IdToTileType.TryGetValue($"{FloorId} Lit {i}", out light[i]))
                         return court;
 
-                // the room: round the tomb's own anchor (where the gods orbit), nearest the god
-                var anchor = world.Enemies.Values.Where(e => e.ObjectType == anchorType).OrderBy(e => e.DistTo(boss)).FirstOrDefault();
-                if (anchor == null)
-                    return court;
+                // the room: round where the map put the tomb's own anchor (where the gods orbit), not
+                // the anchor itself, which is gone once all three gods are dead (it leaves the portal)
                 var map = world.Map;
+                var anchors = map.PlacesOf(anchorType).OrderBy(p => boss.DistTo(p.X + 0.5f, p.Y + 0.5f)).ToList();
+                if (anchors.Count == 0)
+                    return court;
+                var anchor = anchors[0];
                 CourtCell Cell(int x, int y)
                 {
                     var t = map[x, y];
@@ -139,7 +141,7 @@ namespace WorldServer.core.resurrection
                         return CourtCell.Void;
                     return data.Tiles.TryGetValue(t.TileId, out var desc) && !desc.NoWalk ? CourtCell.Floor : CourtCell.Solid;
                 }
-                var plan = TombCourtPlan.Make(map.Width, map.Height, Cell, (int)anchor.X, (int)anchor.Y, out var why);
+                var plan = TombCourtPlan.Make(map.Width, map.Height, Cell, anchor.X, anchor.Y, out var why);
                 if (plan == null)
                 {
                     StaticLogger.Instance.Info($"No Hall of Judgement in {world.IdName}: {why}. The god fights where it rose.");

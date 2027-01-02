@@ -10,7 +10,8 @@ blurb: Daily, weekly and monthly quests, the login reward, achievements and comm
 ---
 Press <kbd>J</kbd> for the **quest log**. Everything in it is for your whole account: progress on
 one character counts for all of them. Fame goes straight to your account, items to your vault's
-gift chest.
+gift chest. A [Hard Mode](hard-mode.html#its-own-rewards) character keeps the items of what it did all
+by itself.
 
 Two keepers walk about the market square: **the Tinkerer** keeps your quests, **the Chronicler**
 your daily reward and achievements. You can claim from anywhere, though.
@@ -81,4 +82,5 @@ island, or type `/goals`.
 
 Add a small share yourself and you can claim every tier the server reaches, even ones reached while
 you were offline. The {{v:community_top}} players who added the most get the top prize. A Gilded
-[Realm Pass](realm-pass.html) can **rally** one goal a week, and the server is told it's on.
+[Realm Pass](realm-pass.html) can **rally** one goal a week, and the server is told it's on. What a
+Hard Mode character added itself can earn it [rewards of its own](hard-mode.html#its-own-rewards).

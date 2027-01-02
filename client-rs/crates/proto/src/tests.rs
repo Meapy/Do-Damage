@@ -540,6 +540,12 @@ fn quest_messages_match_quest_handlers() {
     let step = &d.first_steps.as_ref().unwrap()[0];
     assert_eq!((step.id.as_str(), step.title.as_str(), step.goal, step.rewards[0].amount), ("gear", "Gear up", 1, 50));
     assert_eq!((d.first_step_at, d.first_step_progress, d.first_steps_held), (Some(0), Some(7), Some(true)));
+    assert_eq!((d.hard, d.hard_quests.as_ref()), (None, None));
+    // then whether we play a Hard Mode character, and for each quest what it did itself, whether
+    // it's its own, and the class of another that could claim it
+    let b = b.u8(1).u8(1).i32(9).u8(1).u16(0x030e);
+    let ServerMessage::QuestsData(d) = ServerMessage::decode(104, &b.0).unwrap() else { panic!() };
+    assert_eq!((d.hard, d.hard_quests.as_ref().unwrap()[0]), (Some(true), HardQuest { own: 9, ours: true, other: 0x030e }));
     assert_eq!((d.now, d.rank, d.points, d.color_rank), (1_800_000_000, 1, 120, 255));
     assert_eq!((d.ranks[0].name.as_str(), d.ranks[0].color), ("Adventurer", 0xCD8A4E));
     assert_eq!((d.periods[0].rerolls_left, d.periods[0].bonus[0].item), (1, 0x0c69));
@@ -684,6 +690,33 @@ fn realm_event_messages_match_realm_events() {
 }
 
 #[test]
+fn track_messages_match_track_messages() {
+    // TrackHandler: act, kind, id
+    assert_eq!(ClientMessage::from(Track { action: 1, kind: 2, id: 0xb030 }).to_frame(), B::default().u8(1).u8(2).i16(0xb030u16 as i16).frame(191));
+    // TrackList.Write: in a realm, the lands, the dungeons, the monsters with their lands and drops
+    let body = B::default()
+        .u8(1)
+        .u8(1).utf("the Tidepools").i16(0x0d61).f32(300.0).f32(200.0).u8(1).u8(4)
+        .u8(1).i16(0x0717).utf("Beachzone")
+        .i16(1).i16(0x0d61).u8(2).u8(3).i16(4).i16(120).u8(1).u8(0).u8(1).i16(0x0717).i16(300)
+        .0;
+    let ServerMessage::TrackList(l) = ServerMessage::decode(192, &body).unwrap() else { panic!() };
+    assert!(l.in_realm);
+    assert_eq!((l.lands[0].name.as_str(), l.lands[0].event_type, l.lands[0].x, l.lands[0].event, l.lands[0].wait), ("the Tidepools", 0x0d61, 300.0, 1, 4));
+    assert_eq!((l.dungeons[0].portal, l.dungeons[0].name.as_str()), (0x0717, "Beachzone"));
+    let m = &l.sources[0];
+    assert_eq!((m.object_type, m.kind, m.state, m.count, m.distance), (0x0d61, 2, 3, 4, 120));
+    assert_eq!((m.lands[0], m.portals[0].portal, m.portals[0].chance), (0, 0x0717, 300));
+    // TrackState.Write
+    let body = B::default().u8(1).u8(1).i16(0x0717).i16(0x0d61).i32(77).f32(12.5).f32(-1.0).u8(255).i16(300).u8(2).i32(9).0;
+    let ServerMessage::TrackState(t) = ServerMessage::decode(193, &body).unwrap() else { panic!() };
+    assert_eq!((t.status, t.kind, t.id, t.source, t.object_id, t.x, t.y), (1, 1, 0x0717, 0x0d61, 77, 12.5, -1.0));
+    assert_eq!((t.land, t.chance, t.wait, t.waystone), (255, 300, 2, 9));
+    let ServerMessage::LandHere(h) = ServerMessage::decode(194, &[3]).unwrap() else { panic!() };
+    assert_eq!(h.land, 3);
+}
+
+#[test]
 fn community_messages_match_community_goals() {
     // CommunityRequestHandler reads nothing; CommunityClaimHandler the key, then the tier.
     assert_eq!(ClientMessage::from(CommunityRequest {}).to_frame(), B::default().frame(128));
@@ -751,7 +784,12 @@ fn rally_and_guide_match_server() {
     let mut spent = body;
     spent.push(1);
     let ServerMessage::CommunityData(d) = ServerMessage::decode(129, &spent).unwrap() else { panic!() };
-    assert_eq!(d.rally_spent, Some(true));
+    assert_eq!((d.rally_spent, d.hard), (Some(true), None));
+    // then whether we play a Hard Mode character, and its own part of each goal: how much, and
+    // whether that places
+    let hard = B(spent).u8(1).u8(1).i32(40).u8(1).0;
+    let ServerMessage::CommunityData(d) = ServerMessage::decode(129, &hard).unwrap() else { panic!() };
+    assert_eq!((d.hard, d.hard_shares.as_ref().unwrap()[0]), (Some(true), HardShare { own: 40, top: true }));
     // a server before the rally stops after the goals
     let old = B::default().i32(1_800_000_000).i32(1_800_300_000).u8(0).utf("Overdrive").u8(0).u8(0).0;
     let ServerMessage::CommunityData(d) = ServerMessage::decode(129, &old).unwrap() else { panic!() };

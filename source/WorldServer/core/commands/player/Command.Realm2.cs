@@ -11,13 +11,13 @@ namespace WorldServer.core.commands
     {
         // /realm2, for everyone: go into the Nexus's Realm 2, the one its portal leads to (never a new
         // one, so there's only ever the one; not those a Realm 2 Key opens). In a Realm 2, admins can
-        // list its lands so far, /realm2 next to bring its next event (and land) now (/realm2 next
+        // list its lands, /realm2 next to bring its next event now (/realm2 next
         // <land> for that land's: thief, star, blight...; `empowered` after it brings it Empowered,
         // RealmManager.Empowered.cs), or
         // /realm2 <land> (its key or a word of its name: midlands, godlands, cube, penta, garden...;
-        // last for the newest) to go there; /realm2 camp lists its camps, and /realm2 camp <camp>
+        // last for the last event's) to go there; /realm2 camp lists its camps, and /realm2 camp <camp>
         // (tavern, wolves, dragon, sword, merchant, smith, brood, rebels) goes to one; /realm2 lair
-        // [land] [1 or 2] goes to a quest's lair in a land (the newest by default).
+        // [land] [1 or 2] goes to a quest's lair in a land (the last event's by default).
         internal class Realm2 : Command
         {
             public override string CommandName => "realm2";
@@ -77,7 +77,9 @@ namespace WorldServer.core.commands
                 {
                     var words = args.Split(' ', System.StringSplitOptions.RemoveEmptyEntries).Skip(1).ToList();
                     var n = words.Count > 0 && int.TryParse(words[^1], out var last) ? last : 1;
-                    var land = areas.LastOrDefault(a => a.Lairs.Count > 0 && (words.Count == 0 || char.IsDigit(words[0][0]) || a.Kind.StartsWith(words[0])));
+                    var land = words.Count == 0 || char.IsDigit(words[0][0])
+                        ? realm.RealmManager.NewestLand is { Lairs.Count: > 0 } newest ? newest : areas.FirstOrDefault(a => a.Lairs.Count > 0)
+                        : areas.FirstOrDefault(a => a.Lairs.Count > 0 && a.Kind.StartsWith(words[0]));
                     if (land == null || n < 1 || n > land.Lairs.Count)
                     {
                         player.SendError("No such lair.");
@@ -94,7 +96,7 @@ namespace WorldServer.core.commands
                 }
 
                 var word = args.ToLowerInvariant();
-                var area = args == "last" ? areas[^1] : areas.FirstOrDefault(a => a.Kind == word)
+                var area = args == "last" ? realm.RealmManager.NewestLand ?? areas[^1] : areas.FirstOrDefault(a => a.Kind == word)
                     ?? areas.FirstOrDefault(a => a.Kind.StartsWith(word))
                     ?? areas.FirstOrDefault(a => a.Name.Contains(word));
                 if (area == null)

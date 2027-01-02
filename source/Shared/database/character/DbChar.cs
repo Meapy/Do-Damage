@@ -14,6 +14,8 @@ namespace Shared.database.character
         public int Experience { get => GetValue<int>("exp"); set => SetValue("exp", value); }
         public int Fame { get => GetValue<int>("fame"); set => SetValue("fame", value); }
         public byte[] FameStats { get => GetValue<byte[]>("fameStats"); set => SetValue("fameStats", value); }
+        // how often staff have brought it back (CharacterRevival), counted since 2.7.11
+        public int Revivals { get => GetValue<int>("revivals"); set => SetValue("revivals", value); }
         public int FinalFame { get => GetValue<int>("finalFame"); set => SetValue("finalFame", value); }
         public bool HasBackpack { get => GetValue<bool>("hasBackpack"); set => SetValue("hasBackpack", value); }
         public int HealthStackCount { get => GetValue<int>("hpPotCount"); set => SetValue("hpPotCount", value); }
@@ -49,6 +51,9 @@ namespace Shared.database.character
         public int XPBoostTime { get => GetValue<int>("xpBoost"); set => SetValue("xpBoost", value); }
         // Hard Mode (Shared.resources.HardMode): chosen at creation, never changed
         public bool HardMode { get => GetValue<bool>("hard"); set => SetValue("hard", value); }
+        // the rewards a Hard Mode character earned itself and hasn't taken yet, by item type, for its
+        // reward chest in the vault: read only, changed through HardGifts
+        public ushort[] HardGifts => GetValue<ushort[]>("hardGifts") ?? Array.Empty<ushort>();
         public bool CompletedTrialOfSouls { get => GetValue<bool>("completedTrialOfSouls"); set => SetValue("completedTrialOfSouls", value); }
 
         public DbChar(DbAccount account, int charId, bool isAsync = false)

@@ -167,4 +167,6 @@ glow red and get a 1% loot boost while they stay there. Every death has a **repl
 seconds as the player saw them, with every hit marked on its timeline and the killing blow
 outlined, and a **Comments** tab for what others made of it. Deaths that an amulet or Guardian
 Angel undid are kept too, under **Deaths Saved**. A character that staff revive comes off the
-Legends and out of your graveyard.
+Legends and out of your graveyard. The first time, you keep the fame its death paid
+and the items it gave back; from the second revival on, both are taken back,
+and so is the death spin's prize if it's still in your Gift Chest.

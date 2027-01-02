@@ -88,33 +88,33 @@ namespace Tests
         [Fact]
         public void EachHalfIsUpgradedByItself()
         {
-            _db.HashSet("account.1", new[] { new HashEntry("fame", 6600), new HashEntry("credits", 150) });
+            _db.HashSet("account.1", new[] { new HashEntry("fame", 11600), new HashEntry("credits", 150) });
             DbAccount Acc() => new DbAccount(_db, 1);
             Assert.Equal((1, 1), (Acc().StorageCapacity(KeyPetKind.Key), Acc().StorageCapacity(KeyPetKind.Pet)));
             for (var i = 0; i < 5; i++)
             {
-                Assert.Equal(1000, Acc().StorageFamePrice(KeyPetKind.Key));
-                Assert.Equal((KeyPetStore.Result.Ok, 5600 - 1000 * i), _store.Upgrade(1, KeyPetKind.Key, i, i, 1000, false));
+                Assert.Equal(2000, Acc().StorageFamePrice(KeyPetKind.Key));
+                Assert.Equal((KeyPetStore.Result.Ok, 9600 - 2000 * i), _store.Upgrade(1, KeyPetKind.Key, i, i, 2000, false));
             }
             // the sixth bought with fame costs twice as much; the pets' price hasn't moved
-            Assert.Equal(2000, Acc().StorageFamePrice(KeyPetKind.Key));
-            Assert.Equal(1000, Acc().StorageFamePrice(KeyPetKind.Pet));
+            Assert.Equal(4000, Acc().StorageFamePrice(KeyPetKind.Key));
+            Assert.Equal(2000, Acc().StorageFamePrice(KeyPetKind.Pet));
             Assert.Equal((6, 1), (Acc().StorageCapacity(KeyPetKind.Key), Acc().StorageCapacity(KeyPetKind.Pet)));
 
             // gold doesn't count towards the fame price
             Assert.Equal((KeyPetStore.Result.Ok, 50), _store.Upgrade(1, KeyPetKind.Pet, 0, 0, UnlockPrices.StorageGold, true));
-            Assert.Equal((2, 1000), (Acc().StorageCapacity(KeyPetKind.Pet), Acc().StorageFamePrice(KeyPetKind.Pet)));
+            Assert.Equal((2, 2000), (Acc().StorageCapacity(KeyPetKind.Pet), Acc().StorageFamePrice(KeyPetKind.Pet)));
             Assert.Equal(1600, Acc().Fame);
         }
 
         [Fact]
         public void AnUpgradeIsPaidOnceAndOnlyWhenThereIsEnough()
         {
-            _db.HashSet("account.1", new[] { new HashEntry("fame", 1400), new HashEntry("credits", 99) });
-            Assert.Equal((KeyPetStore.Result.Ok, 400), _store.Upgrade(1, KeyPetKind.Key, 0, 0, 1000, false));
+            _db.HashSet("account.1", new[] { new HashEntry("fame", 2400), new HashEntry("credits", 99) });
+            Assert.Equal((KeyPetStore.Result.Ok, 400), _store.Upgrade(1, KeyPetKind.Key, 0, 0, 2000, false));
             // a second press with the first one's reading
-            Assert.Equal((KeyPetStore.Result.Changed, 400), _store.Upgrade(1, KeyPetKind.Key, 0, 0, 1000, false));
-            Assert.Equal((KeyPetStore.Result.NotEnough, 400), _store.Upgrade(1, KeyPetKind.Key, 1, 1, 1000, false));
+            Assert.Equal((KeyPetStore.Result.Changed, 400), _store.Upgrade(1, KeyPetKind.Key, 0, 0, 2000, false));
+            Assert.Equal((KeyPetStore.Result.NotEnough, 400), _store.Upgrade(1, KeyPetKind.Key, 1, 1, 2000, false));
             Assert.Equal((KeyPetStore.Result.NotEnough, 99), _store.Upgrade(1, KeyPetKind.Pet, 0, 0, 100, true));
             Assert.Equal(2, new DbAccount(_db, 1).StorageCapacity(KeyPetKind.Key));
         }

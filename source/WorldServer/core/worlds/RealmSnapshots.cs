@@ -36,7 +36,7 @@ namespace WorldServer.core.worlds
         public int Seed;
         public int Map;             // the map its seed made (Realm2Generator.Version; 0 for the first)
         public List<string> Upcoming;
-        public List<RealmSnapshotLand> Lands;
+        public bool Sentry;                         // the Lost Sentry stands in the Lost Lands
         public List<RealmSnapshotPoint> Waystones;
         public List<RealmSnapshotCamp> Camps;       // null in one written before there were camps
         public List<string> Opened;                 // the sealed waystones opened; null before there were any
@@ -49,17 +49,6 @@ namespace WorldServer.core.worlds
         public string Name;
         public int X, Y;
         public bool Empowered;      // it came Empowered (RealmManager.Empowered.cs), and comes back so
-    }
-
-    public sealed class RealmSnapshotLand
-    {
-        public string Key;          // its theme
-        public int X, Y;
-        public double Radius;
-        public int Seed;            // its painter's
-        public int? LinkX, LinkY;   // out in the void: where its bridge or pool joins the rest
-        public bool Pool;
-        public bool Sentry;         // its Lost Sentry still stands
     }
 
     public sealed class RealmSnapshotCamp

@@ -480,6 +480,71 @@ fn a_kings_tribute_adds_to_our_hits() {
     assert!(matches!(hits[..], [combat::Hit::Enemy { damage: 10, .. }]), "{hits:?}");
 }
 
+/// A Palemaster's hand has a pirate's soul out (the server's `PaleSoul.cs`): our shots at the soul
+/// wound the pirate against half its defense, and tear the soul once they've done enough.
+#[test]
+fn a_shot_at_a_soul_wounds_its_body() {
+    let mut d = data();
+    d.add_objects(
+        r#"<Objects>
+            <Object type="0x30" id="Pirate"><Class>Character</Class><Enemy/><Defense>20</Defense></Object>
+            <Object type="0x31" id="Pale Soul"><Class>Character</Class><Enemy/><PaleSoul/></Object>
+            <Object type="0x40" id="Slasher"><Projectile id="0"><ObjectId>Blade</ObjectId><Speed>100</Speed><LifetimeMS>1000</LifetimeMS><Damage>30</Damage></Projectile></Object>
+            <Object type="0x41" id="Piercer"><Projectile id="0"><ObjectId>Blade</ObjectId><Speed>100</Speed><LifetimeMS>1000</LifetimeMS><Damage>30</Damage><MultiHit/></Projectile></Object>
+        </Objects>"#,
+    )
+    .unwrap();
+    let mut w = world(&d);
+    let int = |id: u8, v: i32| StatData { id, value: StatValue::Int(v) };
+    // the soul at (5.5, 3.5) stands between us and its body, a tile and a half behind it
+    let mut pirate = obj(3, 0x30, 5.5, 2.0, 0);
+    pirate.status.stats = vec![int(1, 1000)].into();
+    let mut soul = obj(4, 0x31, 5.5, 3.5, 0);
+    soul.status.stats = vec![int(1, 50), int(stat::SOUL_OF, 3), int(21, 7)].into();
+    w.apply_update(&Update { new_objs: vec![pirate, soul].into(), ..Default::default() }, &d, 0);
+    let shoot = |w: &mut World, id: i32, at: i32, weapon: u16| {
+        w.add_projectile(combat::Projectile::new(2, id, weapon, 0, -std::f64::consts::FRAC_PI_2, at, 5.5, 5.5, 1.0, 30, false));
+        let mut hits = Vec::new();
+        for t in (at..at + 600).step_by(10) {
+            hits.extend(w.update_projectiles(t, &d));
+        }
+        hits
+    };
+    // half the pirate's 20 defense, not the 7 the soul says for when the pirate's out of sight
+    let hits = shoot(&mut w, 1, 0, 0x40);
+    assert!(matches!(hits[..], [combat::Hit::Enemy { target_id: 4, damage: 20, kill: false, .. }]), "{hits:?}");
+    // a shot that pierces goes on through it, and past the body it has already wounded
+    let hits = shoot(&mut w, 2, 1000, 0x41);
+    assert!(matches!(hits[..], [combat::Hit::Enemy { target_id: 4, damage: 20, .. }]), "{hits:?}");
+    // its body invulnerable, nothing gets through; in stasis, shots pass both
+    w.objects.get_mut(&3).unwrap().stats.insert(29, StatValue::Int(1 << (condition::INVULNERABLE - 1)));
+    let hits = shoot(&mut w, 3, 2000, 0x40);
+    assert!(matches!(hits[..], [combat::Hit::Enemy { target_id: 4, damage: 0, kill: false, .. }]), "{hits:?}");
+    w.objects.get_mut(&3).unwrap().stats.insert(29, StatValue::Int(1 << (condition::STASIS - 1)));
+    assert!(shoot(&mut w, 4, 3000, 0x40).is_empty());
+    w.objects.get_mut(&3).unwrap().stats.insert(29, StatValue::Int(0));
+    // 20 left to tear it: it does, killing nobody, and the next shot goes on to the body
+    w.objects.get_mut(&4).unwrap().stats.insert(1, StatValue::Int(20));
+    let hits = shoot(&mut w, 5, 4000, 0x40);
+    assert!(matches!(hits[..], [combat::Hit::Enemy { target_id: 4, damage: 20, kill: false, .. }]), "{hits:?}");
+    assert!(w.objects[&4].dead && !w.objects[&3].dead);
+    let hits = shoot(&mut w, 6, 4600, 0x40);
+    assert!(matches!(hits[..], [combat::Hit::Enemy { target_id: 3, damage: 10, .. }]), "{hits:?}");
+    // the body on its last legs, a shot at its soul kills it
+    w.objects.get_mut(&4).unwrap().dead = false;
+    w.objects.get_mut(&4).unwrap().stats.insert(1, StatValue::Int(50));
+    w.objects.get_mut(&3).unwrap().stats.insert(1, StatValue::Int(15));
+    let hits = shoot(&mut w, 7, 6000, 0x40);
+    assert!(matches!(hits[..], [combat::Hit::Enemy { target_id: 4, damage: 20, kill: true, .. }]), "{hits:?}");
+    assert!(w.objects[&3].dead);
+    // and with its body out of sight, by the defense the soul says
+    w.objects.remove(&3);
+    w.objects.get_mut(&4).unwrap().dead = false;
+    w.objects.get_mut(&4).unwrap().stats.insert(1, StatValue::Int(10));
+    let hits = shoot(&mut w, 8, 8000, 0x40);
+    assert!(matches!(hits[..], [combat::Hit::Enemy { target_id: 4, damage: 23, kill: false, .. }]), "{hits:?}");
+}
+
 #[test]
 fn a_condemned_enemy_takes_a_little_more() {
     let mut d = data();
@@ -500,6 +565,39 @@ fn a_condemned_enemy_takes_a_little_more() {
         hits.extend(w.update_projectiles(t, &d));
     }
     assert!(matches!(hits[..], [combat::Hit::Enemy { damage: 210, .. }]), "{hits:?}");
+}
+
+#[test]
+fn hits_on_a_broken_armor_count_as_pierced() {
+    let mut d = data();
+    d.add_objects(
+        r#"<Objects>
+            <Object type="0x30" id="Pirate"><Class>Character</Class><Enemy/><Defense>20</Defense></Object>
+            <Object type="0x40" id="Slasher"><Projectile id="0"><ObjectId>Blade</ObjectId><Speed>100</Speed><LifetimeMS>1000</LifetimeMS><Damage>30</Damage></Projectile></Object>
+        </Objects>"#,
+    )
+    .unwrap();
+    let mut w = world(&d);
+    let mut pirate = obj(3, 0x30, 5.5, 3.5, 0);
+    pirate.status.stats = vec![StatData { id: 1, value: StatValue::Int(1000) }].into();
+    w.apply_update(&Update { new_objs: vec![pirate].into(), ..Default::default() }, &d, 0);
+    let shoot = |w: &mut World, id: i32, at: i32, effects: &[u32]| {
+        let bits = effects.iter().fold(0, |b, e| b | 1i32 << (e - 1));
+        w.objects.get_mut(&3).unwrap().stats.insert(29, StatValue::Int(bits));
+        w.add_projectile(combat::Projectile::new(2, id, 0x40, 0, -std::f64::consts::FRAC_PI_2, at, 5.5, 5.5, 1.0, 30, false));
+        let mut hits = Vec::new();
+        for t in (at..at + 400).step_by(10) {
+            hits.extend(w.update_projectiles(t, &d));
+        }
+        hits
+    };
+    let hits = shoot(&mut w, 1, 0, &[]);
+    assert!(matches!(hits[..], [combat::Hit::Enemy { damage: 10, pierced: false, .. }]), "{hits:?}");
+    let hits = shoot(&mut w, 2, 1000, &[condition::ARMOR_BROKEN]);
+    assert!(matches!(hits[..], [combat::Hit::Enemy { damage: 30, pierced: true, .. }]), "{hits:?}");
+    // Armored too: it keeps its defense, doubled
+    let hits = shoot(&mut w, 3, 2000, &[condition::ARMOR_BROKEN, condition::ARMORED]);
+    assert!(matches!(hits[..], [combat::Hit::Enemy { damage: 3, pierced: false, .. }]), "{hits:?}");
 }
 
 #[test]

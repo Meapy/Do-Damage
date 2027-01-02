@@ -12,12 +12,10 @@ namespace WorldServer.core.worlds
     // Realm 2's camps (Realm2Camps.cs): small bosses in places of their own, from the lowlands to the
     // Godlands, so there's something to find between the events' lands. They stand from the start,
     // each coming onto the map and the events list (as a side quest) once someone is near enough to
-    // see it. No land rises over a camp being fought; one nobody is at goes when a land covers it.
-    // Cleared ones make way for new ones, out of sight, after a while. The snapshot keeps them.
+    // see it. Cleared ones make way for new ones, out of sight, after a while. The snapshot keeps them.
     //
     // The sealed waystones (Realm2Camps.Waystones) are camps as well: three in the Godlands from the
-    // start, each opening as a waystone (RealmManager.Realm2.cs) when its guardian falls. One a land
-    // covers comes up again elsewhere; one opened stays open.
+    // start, each opening as a waystone (RealmManager.Realm2.cs) when its guardian falls.
     public sealed partial class RealmManager
     {
         private sealed class Camp
@@ -136,32 +134,6 @@ namespace WorldServer.core.worlds
             _camps.Add(camp);
             _snapshotDirty = true;
             return camp;
-        }
-
-        private static bool CampBusy(Camp camp) =>
-            camp.Standing && camp.Boss.DamageCounter.TotalDamage > 0 || camp.Others.Any(o => o is Enemy e && e.DamageCounter.TotalDamage > 0);
-
-        // PickSite: whether a land here would rise over a camp someone is fighting, or stands at
-        private bool OverBusyCamp(int x, int y, double reach) => _camps.Any(c =>
-            Realm2Canvas.Dist(c.At, x, y) < reach + c.Kind.Radius
-            && (c.Standing && World.Players.Values.Any(p => p.DistTo(c.At.X, c.At.Y) < c.Kind.Radius + 22)
-                || CampBusy(c) && World.Players.Values.Any(p => p.DistTo(c.At.X, c.At.Y) < 60)));
-
-        // DrawLand: the camps a new land lies over go, with everyone in them
-        private void ClearCampsUnder(HashSet<IntPoint> land)
-        {
-            foreach (var camp in _camps.ToArray())
-            {
-                var under = false;
-                for (var a = 0; a < 16 && !under; a++)
-                    under = land.Contains(new IntPoint((int)(camp.At.X + Math.Cos(a * Math.PI / 8) * camp.Kind.Radius), (int)(camp.At.Y + Math.Sin(a * Math.PI / 8) * camp.Kind.Radius)));
-                if (!under && !land.Contains(camp.At))
-                    continue;
-                _camps.Remove(camp);
-                _snapshotDirty = true;
-                foreach (var e in camp.Others.Append(camp.Boss).Where(e => e != null && e.World == World))
-                    World.LeaveWorld(e);
-            }
         }
 
         // OnEnemyKilled: a camp's boss fell

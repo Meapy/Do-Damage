@@ -27,8 +27,10 @@ namespace Shared.quests
     {
         // Newcomer: the current First Step, always at NewcomerIndex: clients from before it take
         // any kind but 0 for an achievement's, and have none at that place
-        public const byte Quest = 0, Achievement = 1, Newcomer = 2;
-        public const int NewcomerIndex = ushort.MaxValue;
+        // HardQuest: what the Hard Mode character playing did of a quest itself, at the quest's place
+        // from HardIndex on, out of the achievements' way for the same reason
+        public const byte Quest = 0, Achievement = 1, Newcomer = 2, HardQuest = 3;
+        public const int NewcomerIndex = ushort.MaxValue, HardIndex = 0x8000;
 
         public readonly byte Kind;
         public readonly int Index;
@@ -47,6 +49,8 @@ namespace Shared.quests
         public bool Ok;
         public string Message;
         public List<RewardDef> Rewards = new List<RewardDef>();
+        // the items are the Hard Mode character's that claimed (QuestBook.HardChar), which earned them itself
+        public bool ForHard;
         public List<QuestNotice> Notices = new List<QuestNotice>();
 
         public static ClaimResult Fail(string message) => new ClaimResult { Ok = false, Message = message };
@@ -63,6 +67,10 @@ namespace Shared.quests
         // the account plays Hard Mode (a mark, or playing a Hard Mode character): its Hard Mode
         // quests can be drawn; for any other account they never are
         public bool HardMode { get; set; }
+        // The Hard Mode character playing, by id; null when it's an ordinary one. What it does counts
+        // for the account as anyone's, and for itself: a quest whose whole goal it did itself pays
+        // it, when it claims. The account's other characters can't earn anything for it.
+        public int? HardChar { get; set; }
 
         public QuestBook(QuestData data, QuestState state, int seed)
         {
@@ -176,14 +184,29 @@ namespace Shared.quests
                 var index = i++;
                 if (slot.Claimed || !def.Counts(e))
                     continue;
+                // its own count first: it goes on after the account's is full, until the quest is claimed
+                var ownDone = false;
+                if (HardChar is int hard)
+                {
+                    var own = slot.DoneBy(hard);
+                    var ownAfter = Counted(def, own, e);
+                    if (ownAfter != own)
+                    {
+                        slot.Hard = HardCounts.With(slot.Hard, hard, ownAfter);
+                        changes.Add(new QuestChange(QuestChange.HardQuest, QuestChange.HardIndex + index, ownAfter));
+                        ownDone = own < def.Goal && ownAfter >= def.Goal;
+                    }
+                }
                 var before = slot.Progress;
-                var after = def.IsMax ? Math.Max(before, e.Value) : (int)Math.Min((long)before + e.Amount, def.Goal);
-                after = Math.Min(after, def.Goal);
-                if (after == before)
-                    continue;
-                slot.Progress = after;
-                changes.Add(new QuestChange(QuestChange.Quest, index, after));
-                if (before < def.Goal && after >= def.Goal)
+                var after = Counted(def, before, e);
+                if (after != before)
+                {
+                    slot.Progress = after;
+                    changes.Add(new QuestChange(QuestChange.Quest, index, after));
+                }
+                if (ownDone)
+                    notices?.Add(new QuestNotice(QuestNotice.QuestDone, "Quest complete!", $"{def.Title}: claim it in the quest log, and the reward is this character's own."));
+                else if (before < def.Goal && after >= def.Goal)
                     notices?.Add(new QuestNotice(QuestNotice.QuestDone, "Quest complete!", $"{def.Title}: claim your reward in the quest log."));
             }
             for (var k = 0; k < Data.Achievements.Count; k++)
@@ -213,6 +236,30 @@ namespace Shared.quests
                     notices?.Add(new QuestNotice(QuestNotice.AchievementEarned, "Achievement earned!", $"{def.Title} ({Data.TierName(t)}): {def.Describe(def.Tiers[t])}"));
             }
             return changes;
+        }
+
+        // Progress after an event that counts, never past the goal.
+        private static int Counted(QuestDef def, int before, in QuestEvent e) =>
+            Math.Min(def.Goal, def.IsMax ? Math.Max(before, e.Value) : (int)Math.Min((long)before + e.Amount, def.Goal));
+
+        // Whether claiming this quest now would pay the Hard Mode character playing, or paid it.
+        public bool IsHards(QuestSlot slot, QuestDef def) =>
+            HardChar is int hard && (slot.Claimed ? slot.ClaimedFor == hard : slot.DoneBy(hard) >= def.Goal);
+
+        // Whether the period's bonus is that character's: every quest of it claimed for it.
+        public bool IsHardsBonus(QuestPeriod p) =>
+            HardChar is int hard && State.Of(p).Quests.All(s => s.Claimed && s.ClaimedFor == hard);
+
+        // A Hard Mode character other than the one playing, of those `lives` says live, that did the
+        // whole of a quest nobody has claimed: claimed on it, the rewards would be its own.
+        public int? WaitsFor(QuestSlot slot, QuestDef def, Func<int, bool> lives)
+        {
+            if (slot.Claimed || slot.Hard == null || IsHards(slot, def))
+                return null;
+            foreach (var (charId, n) in slot.Hard)
+                if (n >= def.Goal && lives(charId))
+                    return charId;
+            return null;
         }
 
         // An achievement's progress from before achievements existed (QuestTracker reads it from
@@ -286,8 +333,11 @@ namespace Shared.quests
                 return ClaimResult.Fail("You already claimed that quest.");
             if (found.Slot.Progress < found.Def.Goal)
                 return ClaimResult.Fail("That quest isn't finished yet.");
+            var forHard = IsHards(found.Slot, found.Def);
             found.Slot.Claimed = true;
-            var result = new ClaimResult { Ok = true, Message = $"{found.Def.Title} complete!", Rewards = found.Def.Rewards.ToList() };
+            found.Slot.ClaimedFor = forHard ? HardChar : null;
+            found.Slot.Hard = null;
+            var result = new ClaimResult { Ok = true, Message = $"{found.Def.Title} complete!", Rewards = found.Def.Rewards.ToList(), ForHard = forHard };
             WithRank(result, () => Apply(new QuestEvent(QuestEvents.Quest), result.Notices));
             if (BonusReady(found.Period))
                 result.Notices.Add(new QuestNotice(QuestNotice.BonusReady, "Bonus unlocked!", $"Every {QuestData.Name(found.Period)} quest is done: claim the bonus in the quest log."));
@@ -303,7 +353,7 @@ namespace Shared.quests
             if (!BonusReady(p))
                 return ClaimResult.Fail($"Claim every {QuestData.Name(p)} quest first.");
             ps.BonusClaimed = true;
-            return new ClaimResult { Ok = true, Message = $"{Capital(QuestData.Name(p))} bonus claimed!", Rewards = Data.BonusOf(p).ToList() };
+            return new ClaimResult { Ok = true, Message = $"{Capital(QuestData.Name(p))} bonus claimed!", Rewards = Data.BonusOf(p).ToList(), ForHard = IsHardsBonus(p) };
         }
 
         public ClaimResult ClaimLogin(DateTime now)
@@ -378,8 +428,15 @@ namespace Shared.quests
             if (step == null || !step.Counts(e))
                 return false;
             var st = State.Newcomer;
+            if (HardChar is int hard)
+            {
+                var own = HardCounts.Of(st.Hard, hard);
+                var ownAfter = Counted(step, own, e);
+                if (ownAfter != own)
+                    st.Hard = HardCounts.With(st.Hard, hard, ownAfter);
+            }
             var before = st.Progress;
-            st.Progress = Math.Min(step.Goal, step.IsMax ? Math.Max(before, e.Value) : (int)Math.Min((long)before + e.Amount, int.MaxValue));
+            st.Progress = Counted(step, before, e);
             return st.Progress != before;
         }
 
@@ -393,6 +450,9 @@ namespace Shared.quests
                 return null;
             st.Done.Add(step.Id);
             st.Owed.Add(step.Id);
+            if (HardChar is int hard && HardCounts.Of(st.Hard, hard) >= step.Goal)
+                (st.OwedTo ??= new Dictionary<string, int>())[step.Id] = hard;
+            st.Hard = null;
             st.Progress = 0;
             if (NewcomerStep == null)
                 st.Over = true;
@@ -400,20 +460,30 @@ namespace Shared.quests
         }
 
         // The rewards owed for the steps done, each given out once. A guest's wait, but for those
-        // it can have at once (RewardDef.Now).
-        public List<RewardDef> TakeNewcomerRewards(bool guest = false)
+        // it can have at once (RewardDef.Now). forHard: those of the steps the Hard Mode character
+        // playing did itself, which are its own; all the others go to the account.
+        public List<RewardDef> TakeNewcomerRewards(bool guest = false) => TakeNewcomerRewards(guest, out _);
+
+        public List<RewardDef> TakeNewcomerRewards(bool guest, out List<RewardDef> forHard)
         {
+            forHard = new List<RewardDef>();
             var st = State.Newcomer;
             if (st == null || st.Owed.Count == 0)
                 return new List<RewardDef>();
             var owed = Data.Newcomer.Where(q => st.Owed.Contains(q.Id)).ToList();
-            var rewards = owed.SelectMany(q => q.Rewards.Where(r => guest ? r.Now && !st.Given.Contains(q.Id) : !(r.Now && st.Given.Contains(q.Id)))).ToList();
+            var rewards = new List<RewardDef>();
+            foreach (var q in owed)
+            {
+                var own = HardChar is int hard && st.OwedTo != null && st.OwedTo.TryGetValue(q.Id, out var to) && to == hard;
+                (own ? forHard : rewards).AddRange(q.Rewards.Where(r => guest ? r.Now && !st.Given.Contains(q.Id) : !(r.Now && st.Given.Contains(q.Id))));
+            }
             if (guest)
                 st.Given.AddRange(owed.Where(q => !st.Given.Contains(q.Id) && q.Rewards.Any(r => r.Now)).Select(q => q.Id));
             else
             {
                 st.Owed.Clear();
                 st.Given.Clear();
+                st.OwedTo = null;
             }
             return rewards;
         }

@@ -16,7 +16,9 @@ namespace WorldServer.logic
         // An area's controller: it waits for a player and their "ready", then sends five waves, blinking
         // for three seconds before each but the first, and opens the next area once the last is dead.
         // `stage` is the gate spawners' first; a wave has begun when its first monster is there.
-        private static State CemeteryArea(Func<string, string> n, string portal, int stage, int helloMs, string hello, string[] wave, string[] last)
+        // `beasts` are the spawners of the first area's Werewolves, Zombie Hulks and ghosts, whose stages
+        // are its waves.
+        private static State CemeteryArea(Func<string, string> n, string portal, int stage, int helloMs, string hello, string[] wave, string[] last, params string[] beasts)
         {
             const int blink = 150;
             PlayerTextTransition Ready() => new("7", "ready");
@@ -44,14 +46,15 @@ namespace WorldServer.logic
                 // wave 1 is states 7 and Check 1, the breath before wave 2 is 8 to 26, and so on
                 var at = 7 + i * 20;
                 var foes = Array.ConvertAll(i < 4 ? wave : last, id => n(id));
-                area.Add(new State($"{at}",
+                area.Add(new State($"{at}", [
                     new SetAltTexture(0),
+                    .. Array.ConvertAll(beasts, id => new OrderOnce(100, n(id), $"Stage {stage + i}")),
                     new OrderOnce(100, n("Arena South Gate Spawner"), $"Stage {stage + i}"),
                     new OrderOnce(100, n("Arena West Gate Spawner"), $"Stage {stage + i}"),
                     new OrderOnce(100, n("Arena East Gate Spawner"), $"Stage {stage + i}"),
                     new OrderOnce(100, n("Arena North Gate Spawner"), $"Stage {stage + i}"),
                     new EntityExistsTransition(foes[0], 999, $"Check {i + 1}")
-                    ));
+                    ]));
                 area.Add(new State($"Check {i + 1}", new EntitiesNotExistsTransition(100, $"{at + 1}", foes)));
                 if (i == 4)
                 {
@@ -93,8 +96,8 @@ namespace WorldServer.logic
                         new Spawn(N("Classic Ghost"), maxChildren: 2)
                     ),
                     new State("Stage 4",
-                        new Spawn(N("Werewolf"), maxChildren: 1),
-                        new Spawn(N("Zombie Hulk"), maxChildren: 1)
+                        new Spawn(N("Werewolf"), maxChildren: 1, spawnedByBehav: false),
+                        new Spawn(N("Zombie Hulk"), maxChildren: 1, spawnedByBehav: false)
                     ),
                     new State("Stage 5",
                         new Suicide()
@@ -110,7 +113,7 @@ namespace WorldServer.logic
                         new Spawn(N("Classic Ghost"), maxChildren: 1)
                     ),
                     new State("Stage 2",
-                        new Spawn(N("Werewolf"), maxChildren: 1)
+                        new Spawn(N("Werewolf"), maxChildren: 1, spawnedByBehav: false)
                     ),
                     new State("Stage 3",
                         new Spawn(N("Classic Ghost"), maxChildren: 2)
@@ -129,19 +132,19 @@ namespace WorldServer.logic
                     new State("Leech"
                     ),
                     new State("Stage 1",
-                        new Spawn(N("Zombie Hulk"), maxChildren: 1)
+                        new Spawn(N("Zombie Hulk"), maxChildren: 1, spawnedByBehav: false)
                     ),
                     new State("Stage 2",
-                        new Spawn(N("Werewolf"), maxChildren: 1),
+                        new Spawn(N("Werewolf"), maxChildren: 1, spawnedByBehav: false),
                         new Spawn(N("Classic Ghost"), maxChildren: 1)
                     ),
                     new State("Stage 3",
                         new Spawn(N("Classic Ghost"), maxChildren: 1),
-                        new Spawn(N("Werewolf"), maxChildren: 1)
+                        new Spawn(N("Werewolf"), maxChildren: 1, spawnedByBehav: false)
                     ),
                     new State("Stage 4",
-                        new Spawn(N("Werewolf"), maxChildren: 1),
-                        new Spawn(N("Zombie Hulk"), maxChildren: 1)
+                        new Spawn(N("Werewolf"), maxChildren: 1, spawnedByBehav: false),
+                        new Spawn(N("Zombie Hulk"), maxChildren: 1, spawnedByBehav: false)
                     ),
                     new State("Stage 5",
                         new Suicide()
@@ -154,10 +157,10 @@ namespace WorldServer.logic
                     new State("Leech"
                     ),
                     new State("Stage 1",
-                        new Spawn(N("Zombie Hulk"), maxChildren: 1)
+                        new Spawn(N("Zombie Hulk"), maxChildren: 1, spawnedByBehav: false)
                     ),
                     new State("Stage 2",
-                        new Spawn(N("Werewolf"), maxChildren: 1)
+                        new Spawn(N("Werewolf"), maxChildren: 1, spawnedByBehav: false)
                     ),
                     new State("Stage 3",
                         new Spawn(N("Classic Ghost"), maxChildren: 2)
@@ -172,7 +175,8 @@ namespace WorldServer.logic
             )
             .Init(E("Area 1 Controller"), CemeteryArea(N, "Haunted Cemetery Gates Portal", 1, 2000,
                 "Welcome to my domain. l challenge you, warrior, to defeat my undead hordes and claim your prize....",
-                wave: ["Arena Skeleton", "Troll 1", "Troll 2"], last: ["Troll 3"]))
+                wave: ["Arena Skeleton", "Troll 1", "Troll 2", "Werewolf", "Mini Werewolf", "Zombie Hulk", "Classic Ghost"], last: ["Troll 3"],
+                "Arena Lf Spawner", "Arena Dn Spawner"))
         .Init(E("Arena South Gate Spawner"),
             new State(
                 new ConditionEffectBehavior(ConditionEffectIndex.Invincible),

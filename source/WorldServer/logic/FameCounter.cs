@@ -25,6 +25,8 @@ namespace WorldServer.logic
         // Tunnel Rat-like bonuses ask for (kept once: FameStats.MarkCleared) for those.
         public void CompleteDungeon(string name)
         {
+            if (!Host.Earns)
+                return;
             Stats.DungeonsCompleted++;
             if (name.Contains("Elder"))
                 Stats.ElderDungeonsCompleted++;
@@ -78,10 +80,18 @@ namespace WorldServer.logic
         }
 
         // An Oryx chain completed: Oryx the Ascended God fell with the player in his Elysium (World.BossDied).
-        public void CompleteChain() => Stats.ChainsCompleted++;
+        public void CompleteChain()
+        {
+            if (Host.Earns)
+                Stats.ChainsCompleted++;
+        }
 
         // A realm event's boss defeated near the player, as the quests count it (DamageCounter.Death).
-        public void EventBossHelped() => Stats.EventBossesHelped++;
+        public void EventBossHelped()
+        {
+            if (Host.Earns)
+                Stats.EventBossesHelped++;
+        }
 
         public void DrinkPot(int count = 1)
         {
@@ -89,10 +99,19 @@ namespace WorldServer.logic
             WorldServer.core.WeeklyStats.Count(Host, Shared.database.leaderboard.DbWeeklyStats.Potions, count);
         }
 
-        public void Hit() => Stats.ShotsThatDamage++;
+        public void Hit()
+        {
+            if (Host.Earns)
+                Stats.ShotsThatDamage++;
+        }
 
         public void Killed(Enemy enemy, bool killer)
         {
+            // (a cube's death only ever costs a bonus, so it always counts)
+            if (killer && enemy.ObjectDesc.Cube)
+                Stats.CubeKills++;
+            if (!Host.Earns)
+                return;
             if (enemy.ObjectDesc.God)
                 Stats.GodAssists++;
             else
@@ -106,16 +125,22 @@ namespace WorldServer.logic
                 else
                     Stats.MonsterKills++;
 
-                if (enemy.ObjectDesc.Cube)
-                    Stats.CubeKills++;
                 if (enemy.ObjectDesc.Oryx)
                     Stats.OryxKills++;
             }
         }
 
-        public void LevelUpAssist(int count) => Stats.LevelUpAssists += count;
+        public void LevelUpAssist(int count)
+        {
+            if (Host.Earns)
+                Stats.LevelUpAssists += count;
+        }
 
-        public void Shoot() => Stats.Shots++;
+        public void Shoot()
+        {
+            if (Host.Earns)
+                Stats.Shots++;
+        }
 
         public void Teleport() => Stats.Teleports++;
 
@@ -133,7 +158,11 @@ namespace WorldServer.logic
             }
         }
 
-        public void TileSent(int num) => Stats.TilesUncovered += num;
+        public void TileSent(int num)
+        {
+            if (Host.Earns)
+                Stats.TilesUncovered += num;
+        }
 
         public void UseAbility() => Stats.SpecialAbilityUses++;
     }

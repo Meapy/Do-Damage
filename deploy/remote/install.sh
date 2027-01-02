@@ -100,6 +100,8 @@ if [ -z "$(swapon --noheadings 2>/dev/null)" ] && [ ! -e /swapfile ] && ! grep -
     grep -q '^/swapfile ' /etc/fstab || echo '/swapfile none swap sw 0 0' >> /etc/fstab
 fi
 
+bash $IN/deploy/keys-only-ssh.sh
+
 # Redis forks to save: without overcommit a save can fail when memory is short
 if [ "$(sysctl -n vm.overcommit_memory 2>/dev/null)" != 1 ]; then
     echo 'vm.overcommit_memory = 1' > /etc/sysctl.d/90-bsk-redis.conf

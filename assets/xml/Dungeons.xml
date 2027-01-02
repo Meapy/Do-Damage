@@ -52,6 +52,7 @@
 		<Width>256</Width>
 		<Height>256</Height>
 		<MapJM>Dungeons/Cultist Hideout.jm</MapJM>
+		<!-- laid out anew each visit (CultistHideoutWorld, CultLayout.cs): the .jm is a sample of one, for the wiki -->
 		<VisibilityType>1</VisibilityType>
 		<Dungeon/>
 	</World>
@@ -60,8 +61,8 @@
 		<Height>65</Height>
 		<MapJM>Dungeons/The Void/The Void.jm</MapJM>
 		<!-- the Rust client's starry void sky (voidsky.rs SKY_VOID) round the platform, and the
-		     whole platform in view: the projections fire from its landmarks, 18.5 tiles out
-		     (25.5 once the Empowered Entity has widened it, VoidArena.cs) -->
+		     whole platform in view: the Entity and its copies circle 18.5 tiles out
+		     (24.5 once the Empowered Entity has widened it, VoidArena.cs) -->
 		<Background>8</Background>
 		<MinSightRadius>28</MinSightRadius>
 		<VisibilityType>1</VisibilityType>
@@ -222,10 +223,7 @@
 		<Width>256</Width>
 		<Height>256</Height>
 		<MapJM>Dungeons/Lost Halls.jm</MapJM>
-		<!-- tools/build_lost_halls.py: the marble rooms joined anew each visit, the Colossus room (its controller) at the end of a branch -->
-		<RandomLayout passage="7" corridor="5" minGap="5" maxGap="12" small="0.5" medium="0.75">
-			<Goal>LH Monster Spawner</Goal>
-		</RandomLayout>
+		<!-- laid out anew each visit (LostHallsWorld, LostHallsLayout.cs): the .jm is a sample of one, for the wiki -->
 		<VisibilityType>1</VisibilityType>
 		<Dungeon/>
 	</World>

@@ -16,7 +16,7 @@ use crate::hud::{Layout, SlotKind, Ui};
 use crate::i18n::{mark, tf, tn, tr};
 use crate::quests::{card, check, countdown, done_chip, glow, inside, locked, reward_row, rewards_width, LOOT_ROLL, TIER_COLORS};
 use crate::theme::{self, color, Kind};
-use bsk_proto::{CommunityData, CommunityGoal, CommunityRally, CommunityRoll};
+use bsk_proto::{CommunityData, CommunityGoal, CommunityRally, CommunityRoll, HardShare};
 use bsk_world::GameObj;
 use std::collections::HashMap;
 use winit::keyboard::KeyCode;
@@ -172,6 +172,20 @@ fn waiting(d: &CommunityData, g: &CommunityGoal) -> Vec<u8> {
     claimable(g, rallied(d, &g.key))
 }
 
+/// The Hard Mode character we play's own part of a goal: none for an ordinary character, or from
+/// an older server.
+fn hard_share(d: &CommunityData, key: &str) -> Option<HardShare> {
+    let at = d.goals.iter().position(|g| g.key == key)?;
+    d.hard_shares.as_ref().filter(|_| d.hard == Some(true))?.get(at).copied()
+}
+
+/// Whether a tier, an Overdrive level or the top's prize pays the character we play, not the
+/// account's gift chest as another's would: always for an ordinary one, and for a Hard Mode one
+/// what its own part earned (`CommunityData.HardEarned`).
+fn ours(d: &CommunityData, g: &CommunityGoal, tier: u8) -> bool {
+    hard_share(d, &g.key).is_none_or(|h| h.own >= g.minimum.max(1) && (tier != TOP || h.top))
+}
+
 /// Tiers the server has reached on a goal.
 fn reached(g: &CommunityGoal) -> usize {
     g.tiers.iter().take_while(|t| g.total >= t.at).count()
@@ -294,6 +308,9 @@ pub struct Community {
     drawn: i32,
     /// The server's last word on a claim: (text, is it an error, when).
     message: Option<(String, bool, i32)>,
+    /// The claim (goal, tier) that waits for a second click: a Hard Mode character didn't earn it
+    /// itself, and its items would go to the account's gift chest.
+    sure: Option<(String, u8)>,
     hits: Vec<(Hit, [f32; 4])>,
     rect: Option<[f32; 4]>,
     banners: Vec<Banner>,
@@ -316,6 +333,7 @@ impl Community {
     pub fn show(&mut self) -> Option<Act> {
         self.open = true;
         self.message = None;
+        self.sure = None;
         if let Some(d) = &self.data {
             let best = d.goals.iter().find(|g| !waiting(d, g).is_empty()).or(d.goals.first());
             self.selected = best.map(|g| g.key.clone());
@@ -338,9 +356,33 @@ impl Community {
         self.shown.clear();
     }
 
-    /// Rewards waiting to be claimed, on every goal.
-    pub fn ready(&self) -> usize {
-        self.data.as_ref().map_or(0, |d| d.goals.iter().map(|g| waiting(d, g).len()).sum())
+    /// Rewards a Claim all would take, on every goal: a Hard Mode character's own alone.
+    fn ready(&self) -> usize {
+        self.data.as_ref().map_or(0, |d| d.goals.iter().map(|g| waiting(d, g).into_iter().filter(|&t| ours(d, g, t)).count()).sum())
+    }
+
+    /// What the claim waiting for its second click would do.
+    fn asking(&self) -> Option<String> {
+        let ((key, tier), d) = (self.sure.as_ref()?, self.data.as_ref()?);
+        let g = d.goals.iter().find(|g| &g.key == key)?;
+        let left = g.minimum.max(1) - hard_share(d, key)?.own;
+        Some(if g.running && *tier != TOP && left > 0 {
+            tf!("{n} more on this character and the items are its own. Click again to send them to your gift chest.", n = crate::hud::group_digits(left))
+        } else {
+            tr("Others on your account earned this. Click again to send its items to your gift chest.").to_owned()
+        })
+    }
+
+    /// A claim's button: how it looks, and glowing when it's ours to take.
+    fn claim_kind(&self, ui: &mut Ui, r: [f32; 4], d: &CommunityData, g: &CommunityGoal, tier: u8, pulse: f32, s: f32) -> Kind {
+        if ours(d, g, tier) {
+            glow(ui, r, pulse, s);
+            Kind::Primary
+        } else if self.sure.as_ref().is_some_and(|(k, t)| *k == g.key && *t == tier) {
+            Kind::Danger
+        } else {
+            Kind::Secondary
+        }
     }
 
     /// The server's time now, in Unix seconds.
@@ -390,6 +432,9 @@ impl Community {
                     self.selected = d.goals.iter().find(|g| !waiting(&d, g).is_empty()).or(d.goals.first()).map(|g| g.key.clone());
                 }
                 self.data = Some(*d);
+                if self.sure.as_ref().is_some_and(|(k, t)| self.data.as_ref().is_some_and(|d| d.goals.iter().find(|g| &g.key == k).is_none_or(|g| ours(d, g, *t)))) {
+                    self.sure = None;
+                }
             }
             Event::Notice(kind, title, text) => match kind {
                 CLAIMED | RALLIED => self.message = Some((if title.is_empty() { text } else { format!("{title} {text}") }, false, now)),
@@ -482,11 +527,18 @@ impl Community {
             }
             return None;
         }
+        let sure = self.sure.take();
         match hit? {
             Hit::RollNext | Hit::RollSkip => {}
             Hit::Close => self.close(),
             Hit::Goal(key) => {
                 self.selected = Some(key);
+                self.message = None;
+            }
+            Hit::Tier(key, tier)
+                if sure.as_ref() != Some(&(key.clone(), tier)) && self.data.as_ref().is_some_and(|d| d.goals.iter().any(|g| g.key == key && !ours(d, g, tier))) =>
+            {
+                self.sure = Some((key, tier));
                 self.message = None;
             }
             Hit::Tier(key, tier) => return Some(Act::Claim(key, tier)),
@@ -848,12 +900,18 @@ impl Community {
         if let Some(h) = &self.hint {
             let h = crate::npc::fit(ui, h, font(12.0), room);
             ui.label(&h, r[0] + 22.0 * s, foot_y, font(12.0), true, color::GOLD);
+        } else if let Some(t) = self.asking() {
+            ui.label_fit(&t, r[0] + 22.0 * s, foot_y, room, font(13.0), true, color::ACCENT_HI);
         } else if let Some((m, err, _)) = &self.message {
             let m = crate::npc::fit(ui, m, font(13.0), room);
             ui.label(&m, r[0] + 22.0 * s, foot_y, font(13.0), true, if *err { color::DANGER } else { color::GOOD });
         } else {
-            let hint = tr("Rewards: fame to your account, items to the gift chest in your vault.");
-            ui.label(hint, r[0] + 22.0 * s, foot_y, font(12.0), false, color::TEXT_MUTED);
+            let hint = if d.hard == Some(true) {
+                tr("What this character earns itself goes to its own reward chest, the rest to your gift chest.")
+            } else {
+                tr("Rewards: fame to your account, items to the gift chest in your vault.")
+            };
+            ui.label_fit(hint, r[0] + 22.0 * s, foot_y, room, font(12.0), false, color::TEXT_MUTED);
         }
         if let Some(item) = self.hover_item.filter(|&i| i >= 0) {
             let lines = crate::hud::item_tooltip(ui.data, item, me, SlotKind::Shop);
@@ -1074,8 +1132,8 @@ impl Community {
             if tier.claimed {
                 done_chip(ui, bb, tr("Claimed"), s * 0.9);
             } else if ready {
-                glow(ui, bb, pulse, s);
-                ui.button(bb, tr("Claim"), Kind::Primary, inside(bb, mouse), s * 0.9);
+                let kind = self.claim_kind(ui, bb, d, g, t as u8, pulse, s);
+                ui.button(bb, tr("Claim"), kind, inside(bb, mouse), s * 0.9);
                 self.hits.push((Hit::Tier(g.key.clone(), t as u8), bb));
             } else if got {
                 // reached, but we haven't helped enough
@@ -1106,9 +1164,9 @@ impl Community {
             }
             let bb = [cr[0] + 10.0 * s, cr[1] + ch - 38.0 * s, cw - 20.0 * s, 28.0 * s];
             if waiting > 0 {
-                glow(ui, bb, pulse, s);
+                let kind = self.claim_kind(ui, bb, d, g, BONUS_ALL, pulse, s);
                 let label = if waiting == 1 { tr("Claim").to_owned() } else { tf!("Claim x{waiting}", waiting) };
-                ui.button(bb, &label, Kind::Primary, inside(bb, mouse), s * 0.9);
+                ui.button(bb, &label, kind, inside(bb, mouse), s * 0.9);
                 self.hits.push((Hit::Tier(g.key.clone(), BONUS_ALL), bb));
             } else if !done {
                 note(ui, bb, tr("Past the goal"), color::TEXT_MUTED, s);
@@ -1140,8 +1198,28 @@ impl Community {
             let rank = tf!("#{rank} of {all}", rank = g.rank, all = crate::hud::group_digits(g.participants));
             ui.label(&rank, yr[0] + 14.0 * s, yr[1] + 66.0 * s, font(13.0), true, color::TEXT_DIM);
         }
-        let ly = yr[1] + 94.0 * s;
-        if mine_ok {
+        // a Hard Mode character's own part of it, and what that makes its own
+        let hard = hard_share(d, &g.key);
+        if let Some(h) = hard {
+            let t = tf!("This character: {n}", n = crate::hud::group_digits(h.own));
+            ui.label_fit(&t, yr[0] + 14.0 * s, yr[1] + 82.0 * s, yw - 28.0 * s, font(12.0), true, crate::screens::HARD_RED);
+        }
+        let ly = yr[1] + if hard.is_some() { 104.0 } else { 94.0 } * s;
+        if let Some(h) = hard.filter(|_| mine_ok) {
+            let own = h.own >= g.minimum.max(1);
+            let (head, more) = if own {
+                (tr("This character earned it.").to_owned(), tr("The items it claims are its own, in its reward chest."))
+            } else if g.running {
+                (tf!("{n} more to earn it.", n = crate::hud::group_digits(g.minimum.max(1) - h.own)), tr("Until then the items go to your gift chest."))
+            } else {
+                (tr("Your others earned it.").to_owned(), tr("The items go to your gift chest."))
+            };
+            ui.label_fit(&head, yr[0] + 14.0 * s, ly, yw - 28.0 * s, font(12.0), true, if own { color::GOOD } else { color::ACCENT_HI });
+            let more = crate::npc::wrap(ui, more, font(11.0), yw - 28.0 * s);
+            for (i, line) in more.iter().take(3).enumerate() {
+                ui.label(line, yr[0] + 14.0 * s, ly + 20.0 * s + i as f32 * font(11.0) * 1.3, font(11.0), false, color::TEXT_MUTED);
+            }
+        } else if mine_ok {
             check(ui, yr[0] + 20.0 * s, ly + 7.0 * s, 6.0 * s, s);
             let l = crate::npc::fit(ui, tr("You share it all."), font(12.0), yw - 44.0 * s);
             ui.label(&l, yr[0] + 32.0 * s, ly, font(12.0), true, color::GOOD);
@@ -1214,8 +1292,8 @@ impl Community {
         if g.top_claimed {
             done_chip(ui, zb, crate::i18n::tr("Claimed"), s * 0.85);
         } else if !g.running && ours {
-            glow(ui, zb, pulse, s);
-            ui.button(zb, crate::i18n::tr("Claim"), Kind::Primary, inside(zb, mouse), s * 0.85);
+            let kind = self.claim_kind(ui, zb, d, g, TOP, pulse, s);
+            ui.button(zb, crate::i18n::tr("Claim"), kind, inside(zb, mouse), s * 0.85);
             self.hits.push((Hit::Tier(g.key.clone(), TOP), zb));
         } else {
             let l = if g.running && ours && !in_top {
@@ -1538,6 +1616,25 @@ mod tests {
         // ended, but fourth
         assert_eq!(claimable(&goal(4, 5, &[false; 4], false, 4), false), vec![0]);
         assert_eq!(reached(&goal(12, 0, &[false; 4], true, 0)), 3);
+    }
+
+    /// A Hard Mode character takes at once what its own part earned, and asks before the rest.
+    #[test]
+    fn a_hard_mode_characters_own_part() {
+        let with = |own, top| {
+            let mut d = data(vec![goal(16, 5, &[false; 4], false, 2)]);
+            d.hard = Some(true);
+            d.hard_shares = Some(vec![HardShare { own, top }].into());
+            let hit = |tier, x: f32| (Hit::Tier("oryx@20261019".into(), tier), [x, 0.0, 10.0, 10.0]);
+            Community { data: Some(d), hits: vec![hit(0, 0.0), hit(TOP, 20.0)], ..Default::default() }
+        };
+        let claim = |tier| Some(Act::Claim("oryx@20261019".into(), tier));
+        // all four tiers and the top's prize wait; its own are what a Claim all takes
+        assert_eq!([with(5, true).ready(), with(2, false).ready(), with(1, false).ready()], [5, 4, 0]);
+        let mut c = with(2, false);
+        assert_eq!((c.click((5.0, 5.0)), c.click((25.0, 5.0)), c.click((25.0, 5.0))), (claim(0), None, claim(TOP)));
+        let mut c = with(1, false);
+        assert_eq!((c.click((5.0, 5.0)), c.click((25.0, 5.0)), c.click((5.0, 5.0)), c.click((5.0, 5.0))), (None, None, None, claim(0)));
     }
 
     #[test]

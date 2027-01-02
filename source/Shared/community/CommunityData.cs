@@ -359,6 +359,16 @@ namespace Shared.community
             return reel;
         }
 
+        // Whether a tier (or Overdrive level, or the top's prize) claimed on a Hard Mode character is
+        // its own, to go to its own reward chest: `own`, what it did itself of its account's share,
+        // meets the goal's minimum. The top's prize needs that alone to place (`ownTop`, WouldPlace):
+        // a rally's share of it, or a place the account's others made, is the account's.
+        public static bool HardEarned(CommunityGoalDef def, int tier, long own, bool ownTop) =>
+            own >= Math.Max(1, def.Minimum) && (tier != TOP_TIER || ownTop);
+
+        // Whether a share would be among the best `count`, beside the other accounts' best.
+        public static bool WouldPlace(long share, IEnumerable<long> others, int count) => share > 0 && others.Count(o => o > share) < count;
+
         // Rewards with their rolls made: each {"roll": n} becomes n items of the goal's loot; the
         // rolls made are listed in `rolled`.
         public List<RewardDef> Resolve(CommunityGoalDef def, IEnumerable<RewardDef> rewards, int level, Random rng, List<LootEntry> rolled = null)

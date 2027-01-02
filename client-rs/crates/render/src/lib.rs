@@ -163,6 +163,21 @@ pub struct Look {
     pub bright: f32,
 }
 
+/// Blood creeping in from the edges of the world (low health), over its colours and any filter.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct Hurt {
+    /// How badly (0 to 1): how far in it reaches, and how thick it is.
+    pub strength: f32,
+    /// The heartbeat it swells with (0 to 1).
+    pub beat: f32,
+    /// Where the world's right edge shows, in pixels (the HUD's bar covers what's past it).
+    pub right: f32,
+    /// How big its pixels are, in the window's.
+    pub cell: f32,
+    /// Seconds, for its edge to move.
+    pub time: f32,
+}
+
 impl Default for Look {
     fn default() -> Self {
         Look { glow: 0.0, vivid: 0.0, bright: 1.0 }
@@ -187,7 +202,11 @@ struct PostParams {
     paper: f32,
     headroom: f32,
     bright: f32,
-    _pad: f32,
+    hurt: f32,
+    beat: f32,
+    right: f32,
+    cell: f32,
+    time: f32,
 }
 
 /// HDR output: SDR white in scRGB units (1.0 is 80 nits) and how many times brighter than that
@@ -273,6 +292,7 @@ pub struct Renderer {
     /// drawn after the glow is picked out).
     glow_split: Option<usize>,
     screen_filter: Option<ScreenFilter>,
+    hurt: Option<Hurt>,
     /// What's drawn now is cut to this rectangle (`set_clip`).
     clip: Option<[u32; 4]>,
     /// Added to every point drawn from now on (`set_offset`): a page scrolled on a phone.
@@ -593,6 +613,7 @@ impl Renderer {
             split: None,
             glow_split: None,
             screen_filter: None,
+            hurt: None,
             clip: None,
             offset: [0.0, 0.0],
         };
@@ -719,6 +740,7 @@ impl Renderer {
         self.split = None;
         self.glow_split = None;
         self.screen_filter = None;
+        self.hurt = None;
         self.clip = None;
         self.offset = [0.0, 0.0];
     }
@@ -766,6 +788,11 @@ impl Renderer {
     pub fn world_done(&mut self, filter: Option<ScreenFilter>) {
         self.split = Some(self.runs.len());
         self.screen_filter = filter;
+    }
+
+    /// Draw this frame's world with blood round its edges (`None`: without).
+    pub fn set_hurt(&mut self, hurt: Option<Hurt>) {
+        self.hurt = hurt.filter(|h| h.strength > 0.0);
     }
 
     fn extend_run(&mut self, kind: Kind, page: u16, start: u32, end: u32) {
@@ -920,7 +947,7 @@ impl Renderer {
         let [r, g, b] = rgb_f32(clear_rgb);
         let clear = wgpu::Color { r: r as f64, g: g as f64, b: b as f64, a: 1.0 };
         let filtered = match (self.split, self.screen_filter) {
-            (Some(split), filter) if filter.is_some() || self.look.on() => Some((split.min(self.runs.len()), filter)),
+            (Some(split), filter) if filter.is_some() || self.look.on() || self.hurt.is_some() => Some((split.min(self.runs.len()), filter)),
             _ => None,
         };
         if filtered.is_some() || self.hdr.is_some() {
@@ -938,7 +965,8 @@ impl Renderer {
         let (paper, headroom) = self.hdr.map_or((0.0, 0.0), |h| (h.paper, h.headroom));
         // Without the world (the menus) there's nothing to glow.
         let glow = if self.split.is_some() { self.look.glow } else { 0.0 };
-        let params = PostParams { mode, radius, texel, dir: [0.0; 2], glow, vivid: self.look.vivid, paper, headroom, bright: self.look.bright, _pad: 0.0 };
+        let Hurt { strength, beat, right, cell, time } = self.hurt.unwrap_or(Hurt { strength: 0.0, beat: 0.0, right: w, cell: 1.0, time: 0.0 });
+        let params = PostParams { mode, radius, texel, dir: [0.0; 2], glow, vivid: self.look.vivid, paper, headroom, bright: self.look.bright, hurt: strength, beat, right, cell, time };
         self.queue.write_buffer(&self.post_params, 0, bytemuck::bytes_of(&params));
         // With HDR the frame goes to `frame` first, then through `fs_hdr` to the screen.
         let target = match (&self.offscreen, self.hdr) {

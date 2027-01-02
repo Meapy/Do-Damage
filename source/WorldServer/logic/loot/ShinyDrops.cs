@@ -80,6 +80,7 @@ namespace WorldServer.logic.loot
             msg.Append('!');
             player.GameServer.ChatManager.AnnounceLoot(msg.ToString());
             player.Quests?.Event(new QuestEvent(QuestEvents.WhiteBag) { Name = item.ObjectId });
+            player.WhiteBagFor(item);
         }
     }
 }

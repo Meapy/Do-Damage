@@ -286,8 +286,8 @@ namespace Tests
 
         // The Elder Lost Halls, and the Elder Cultist Hideout and Elder Void it leads to: every object
         // of the three whose behaviour the regular dungeons define has its Elder copy with a
-        // behaviour (the Colossus room's controller, the pillar summoners, the rocks, the Void's
-        // controller), or the Elder Colossus would never rise, or rise without its fight.
+        // behaviour (the Colossus room's controller, the pillar summoners, the rocks, the Void Entity's
+        // copies), or the Elder Colossus would never rise, or rise without its fight.
         [Fact]
         public void EveryLostHallsObjectHasItsElderVersion()
         {
@@ -323,12 +323,8 @@ namespace Tests
                 Assert.False(Leads("Elder " + boss), $"Elder {boss} leads back into the Elder Lost Halls");
             }
 
-            // the Elder controller raises the Elder Colossus or opens the Elder hideout, and leaves
-            // the Elder Void's mark, which the Vial of Pure Darkness turns into the Elder Void's
+            // the Vial of Pure Darkness turns the tear the Elder Colossus leaves into the Elder Void's
             // portal (Player.UseItem.Items.cs, ChangeObjectTarget)
-            var spawns = All(a.States[data.IdToObjectType["Elder LH Monster Spawner"]]).SelectMany(s => s.Behaviors)
-                .Where(b => b.GetType().Name == "Spawn").Select(b => data.ObjectTypeToId[Field<ushort>(b, "_children")]).ToList();
-            Assert.Equal(new[] { "Elder LH Cult Portal", "Elder LH Marble Colossus", "Elder LH Vial Effect" }, spawns.OrderBy(s => s));
             var vial = data.Items.Values.Single(i => i.ObjectId == "Vial of Pure Darkness").ActivateEffects.Single(e => e.Effect == ActivateEffects.ChangeObject);
             Assert.Equal("Lost Halls", vial.OnlyInArea);
             Assert.True(data.IdToObjectType.ContainsKey("Elder " + vial.TargetId) && data.IdToObjectType.ContainsKey("Elder " + vial.NewId));
@@ -564,174 +560,6 @@ namespace Tests
             Assert.Equal(2 * data.ObjectDescs[data.IdToObjectType["Dr Terrible"]].MaxHP, data.ObjectDescs[data.IdToObjectType["Elder Dr Terrible"]].MaxHP);
         }
 
-        // The Elder Lost Halls is laid out anew each visit, as the regular one: every layout builds
-        // and its Colossus room (the Elder controller) is there.
-        [Fact]
-        public void ElderLostHallsLayoutsHoldTheColossusRoom()
-        {
-            var data = Data.Value.Data;
-            var world = data.GetWorld("Elder Lost Halls");
-            Assert.NotNull(world.RandomLayout);
-            var map = world.MapJM[0];
-            var source = data.GetWorldData(map);
-            for (var seed = 0; seed < 20; seed++)
-            {
-                var layout = Shared.terrain.DungeonGenerator.Generate(data, map, source, world.RandomLayout, new Random(seed));
-                Assert.True(layout != null, $"seed {seed}: no layout");
-                var tiles = Shared.terrain.DungeonGenerator.Import(layout);
-                var objs = tiles.Cast<Shared.terrain.TerrainTile>().Select(t => t.TileObj).Where(o => !string.IsNullOrEmpty(o)).ToList();
-                Assert.Single(objs.Where(o => o == "Elder LH Monster Spawner"));
-                Assert.Equal(4, objs.Count(o => o.StartsWith("Elder LH Marble Defender Activator")));
-                Assert.Contains("Elder Brazier", objs);
-                Assert.DoesNotContain(objs, o => data.IdToObjectType.TryGetValue(o, out var t) && data.ObjectDescs[t].Enemy && !o.StartsWith("Elder "));
-                Assert.Contains(tiles.Cast<Shared.terrain.TerrainTile>(), t => t.Region == TileRegion.Spawn);
-            }
-        }
-
-        // The Manor, the Locker and the Jungle are laid out anew each visit from their own rooms
-        // (terrain/ManorLayout.cs, LockerLayout.cs, JungleLayout.cs). Every layout builds, names only objects and
-        // grounds the game has, holds its boss once, and lets players reach every monster: in the
-        // Manor without breaking a shelf, but for what the shelves wall in; in the Locker each key
-        // with the keys before it (purple, in the start room, opens the purple doors, and so on;
-        // barrels break),
-        // and Davy Jones with all four; in the Jungle past its plants, which break. The Elder versions hold the Elder monsters and braziers.
-        [Theory]
-        [InlineData("Manor", false)]
-        [InlineData("Manor", true)]
-        [InlineData("Locker", false)]
-        [InlineData("Locker", true)]
-        [InlineData("Jungle", false)]
-        [InlineData("Jungle", true)]
-        public void GeneratedLayoutsAreWhole(string generator, bool elder)
-        {
-            var data = Data.Value.Data;
-            var prefix = elder ? "Elder " : "";
-            var dump = Environment.GetEnvironmentVariable("BSK_LAYOUT_DUMP");
-            int treasures = 0, coffins = 0, sunken = 0, tribe = 0;
-            for (var seed = 0; seed < 40; seed++)
-            {
-                var grid = generator switch
-                {
-                    "Manor" => Shared.terrain.ManorLayout.Generate(seed),
-                    "Locker" => Shared.terrain.LockerLayout.Generate(seed),
-                    _ => Shared.terrain.JungleLayout.Generate(seed)
-                };
-                Assert.True(grid != null, $"seed {seed}: no layout");
-                for (var x = 0; x < grid.W; x++)
-                    for (var y = 0; y < grid.H; y++)
-                    {
-                        var g = grid.Ground[x, y];
-                        var o = grid.Object[x, y];
-                        Assert.True(g == null || data.IdToTileType.ContainsKey(g), $"no ground {g}");
-                        Assert.True(o == null || data.IdToObjectType.ContainsKey(o), $"no object {o}");
-                    }
-                var tiles = Shared.terrain.RoomLayouts.Tiles(data, generator, elder, seed);
-                var objs = tiles.Cast<Shared.terrain.TerrainTile>().Select(t => t.TileObj).Where(o => !string.IsNullOrEmpty(o)).ToList();
-                // BSK_LAYOUT_DUMP=<folder>: the first layouts as JSON (each square's ground, object
-                // and region), to look at them without playing
-                if (!string.IsNullOrEmpty(dump) && seed < 6)
-                {
-                    int w = tiles.GetLength(0), h = tiles.GetLength(1);
-                    Directory.CreateDirectory(dump);
-                    var ground = Enumerable.Range(0, h).Select(y => Enumerable.Range(0, w).Select(x =>
-                        data.Tiles.TryGetValue(tiles[x, y].TileId, out var td) ? td.ObjectId : "").ToArray()).ToArray();
-                    var objects = Enumerable.Range(0, h).Select(y => Enumerable.Range(0, w).Select(x => tiles[x, y].TileObj ?? "").ToArray()).ToArray();
-                    var regions = Enumerable.Range(0, h).Select(y => Enumerable.Range(0, w).Select(x => tiles[x, y].Region.ToString()).ToArray()).ToArray();
-                    File.WriteAllText(Path.Combine(dump, $"{prefix}{generator}-{seed}.json"),
-                        System.Text.Json.JsonSerializer.Serialize(new { width = w, height = h, ground, objs = objects, regions }));
-                }
-                if (elder)
-                    Assert.Contains("Elder Brazier", objs);
-                if (generator == "Manor")
-                {
-                    Assert.Single(objs.Where(o => o == prefix + "Lord Ruthven"));
-                    Assert.DoesNotContain(Unreached(data, tiles, _ => false), id => id == prefix + "Lord Ruthven");
-                    Assert.Empty(Unreached(data, tiles, id => id.EndsWith("Bookshelf Destructible")));
-                    if (objs.Contains(prefix + "Coffin"))
-                        treasures++;
-                    coffins += objs.Count(o => o == prefix + "Coffin Deux");
-                }
-                else if (generator == "Jungle")
-                {
-                    Assert.Single(objs.Where(o => o == prefix + "Mixcoatl the Masked God"));
-                    Assert.Equal(4, objs.Count(o => o == prefix + "Boss Totem"));
-                    Assert.Empty(Unreached(data, tiles, id => id.EndsWith("Jungle Plant Solid")));
-                    tribe += objs.Count(o => o.StartsWith(prefix + "Mask ") || o.StartsWith(prefix + "Basilisk"));
-                }
-                else
-                {
-                    Assert.Single(objs.Where(o => o == prefix + "Davy Jones"));
-                    Assert.Equal(8, objs.Count(o => o == prefix + "Ghost Lanturn Off"));
-                    sunken += objs.Count(o => o == "Sunken Treasure" || o == "Elder Sunken Treasure");
-                    var colours = new[] { "Purple", "Green", "Red", "Yellow" };
-                    for (var k = 0; k <= 4; k++)
-                    {
-                        // the doors the keys before this one opened (and the barrels, which break)
-                        var open = colours.Take(k).Select(c => $"GhostShip {c}Door").ToArray();
-                        var cut = Unreached(data, tiles, id => open.Any(id.StartsWith) || id.EndsWith("GhostShip Barrel")).ToList();
-                        var wanted = k < 4 ? prefix + colours[k] + " Key" : prefix + "Davy Jones";
-                        Assert.Single(objs.Where(o => o == wanted));
-                        Assert.True(!cut.Contains(wanted), $"seed {seed}: {wanted} out of reach with {k} keys");
-                        if (k == 4)
-                            Assert.Empty(cut);
-                    }
-                }
-            }
-            _out.WriteLine($"{prefix}{generator}: {treasures} treasure rooms, {coffins} Coffin Deux, {sunken} Sunken Treasures, {tribe} Mask men and Basilisks in 40 layouts");
-            if (generator == "Manor")
-                Assert.InRange(treasures, 4, 30);
-            else if (generator == "Jungle")
-                Assert.InRange(tribe, 40 * 25, 40 * 150);
-            else
-                Assert.True(sunken > 0, "no Sunken Treasure in 40 layouts");
-        }
-
-        // the monsters and keys a player can't walk up to from the spawn; objects `open` names are walked through
-        private static IEnumerable<string> Unreached(Shared.resources.XmlData data, Shared.terrain.TerrainTile[,] tiles, Func<string, bool> open)
-        {
-            int w = tiles.GetLength(0), h = tiles.GetLength(1);
-            bool Blocks(string id) => !string.IsNullOrEmpty(id) && data.IdToObjectType.TryGetValue(id, out var type)
-                && data.ObjectDescs.TryGetValue(type, out var od)
-                && (od.Class is "Wall" or "ConnectedWall" or "CaveWall" || od.FullOccupy || od.OccupySquare || od.EnemyOccupySquare);
-            bool Walk(int x, int y) => tiles[x, y].TileId != 0xFF && !(data.Tiles.TryGetValue(tiles[x, y].TileId, out var td) && td.NoWalk)
-                && (!Blocks(tiles[x, y].TileObj) || open(tiles[x, y].TileObj));
-            var seen = new bool[w, h];
-            var queue = new Queue<(int x, int y)>();
-            for (var x = 0; x < w; x++)
-                for (var y = 0; y < h; y++)
-                    if (tiles[x, y].Region == TileRegion.Spawn)
-                    {
-                        seen[x, y] = true;
-                        queue.Enqueue((x, y));
-                    }
-            while (queue.Count > 0)
-            {
-                var (x, y) = queue.Dequeue();
-                foreach (var (a, b) in new[] { (x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1) })
-                    if (a >= 0 && b >= 0 && a < w && b < h && !seen[a, b] && Walk(a, b))
-                    {
-                        seen[a, b] = true;
-                        queue.Enqueue((a, b));
-                    }
-            }
-            for (var x = 1; x < w - 1; x++)
-                for (var y = 1; y < h - 1; y++)
-                {
-                    var id = tiles[x, y].TileObj;
-                    if (string.IsNullOrEmpty(id) || Blocks(id) || !data.IdToObjectType.TryGetValue(id, out var type)
-                        || !data.ObjectDescs.TryGetValue(type, out var od) || !(od.Enemy || id.EndsWith(" Key")))
-                        continue;
-                    var near = false;
-                    for (var i = -1; i <= 1 && !near; i++)
-                        for (var j = -1; j <= 1 && !near; j++)
-                            near = seen[x + i, y + j];
-                    if (!near)
-                        yield return id;
-                }
-        }
-
-        // Raised by a Necromantic Relic, each of the three drops its Elder loot again and an item
-        // of its own, and each of the six items has its power.
         [Theory]
         [InlineData("Elder LH Marble Colossus", "Potion of Max Defense", "Seal of the Risen Colossus", "Lodestone of the Halls")]
         [InlineData("Elder LH Malus 2", "Potion of Max Attack", "Skull of the Final Ritual", "Ring of the Blood Pact")]
@@ -750,28 +578,17 @@ namespace Tests
             Assert.DoesNotContain(a.Loot[boss.Substring("Elder ".Length)], d => d.Item == ring || d.Item == potion || d.Item == "Elder Lost Halls Key");
         }
 
-        // Each of the three has a phase the regular one doesn't, entered from a state the regular
-        // one has too. The Colossus's and Malus' lead back into the fight (the Colossus's, burnt
-        // below 5% there, on to its death: its helpers went only from there); the Void Entity's is its
-        // last.
+        // (each of the three bosses has a phase the regular one doesn't, in their coded fights: the Colossus's
+        // Reckoning, Malus's Pentagram and the Void Entity's Singularity, in ColossusFights.cs, CultFights.cs and
+        // VoidFights.cs) The Empowered form fights as the Elder one does.
         [Theory]
-        [InlineData("LH Marble Colossus", "Reckoning", "PR-D C-3")]
-        [InlineData("LH Malus 2", "Pentagram", "Argus")]
-        [InlineData("LH Void Entity", "Singularity", null)]
-        public void TheElderLostHallsBossesHaveTheirOwnPhase(string boss, string phase, string next)
+        [InlineData("LH Marble Colossus")]
+        [InlineData("LH Malus 2")]
+        [InlineData("LH Void Entity")]
+        public void TheEmpoweredLostHallsBossesFightAsTheElderOnes(string boss)
         {
             var a = Data.Value;
-            static IEnumerable<string> Targets(State s) => s.Transitions.SelectMany(t => t.TargetState).Select(t => t.Name);
-            var regular = a.States[a.Data.IdToObjectType[boss]];
-            var elder = a.States[a.Data.IdToObjectType["Elder " + boss]];
-            // (the regular one holds the state too, with nothing leading to it)
-            Assert.DoesNotContain(phase, All(regular).SelectMany(Targets));
-            Assert.Contains(phase, All(elder).SelectMany(Targets));
-            var state = All(elder).Single(s => s.Name == phase);
-            Assert.Empty(state.States);
-            Assert.Equal(next == null ? Array.Empty<string>() : next.Split(' '), Targets(state));
-            // the Empowered form fights as the Elder one does
-            Assert.Same(elder, a.States[a.Data.IdToObjectType["Empowered Elder " + boss]]);
+            Assert.Same(a.States[a.Data.IdToObjectType["Elder " + boss]], a.States[a.Data.IdToObjectType["Empowered Elder " + boss]]);
         }
 
         // The Elder Cemetery: four worlds, as the Haunted Cemetery has, every monster and spawner
@@ -815,6 +632,86 @@ namespace Tests
                     && Field<float>(b, "_probability") > 0);
             Assert.True(Leads("Ghost of Skuld"), "the Ghost of Skuld doesn't lead to the Elder Cemetery");
             Assert.False(Leads("Elder Ghost of Skuld"), "the Elder Ghost of Skuld leads back into the Elder Cemetery");
+        }
+
+        // The first area's Werewolves, Zombie Hulks and ghosts, in both versions: their spawners stand on
+        // the map, its controller sends them out with each wave and waits for them to die, and what has a
+        // pet leaves its loot (a Spawn's monsters do only when told to).
+        [Theory]
+        [InlineData("", "Haunted Cemetery")]
+        [InlineData("Elder ", "Elder Cemetery")]
+        public void TheCemeterysWerewolvesCome(string elder, string world)
+        {
+            var a = Data.Value;
+            var data = a.Data;
+            State Root(string id) => a.States[data.IdToObjectType[elder + id]];
+            var map = Shared.terrain.DungeonGenerator.Import(data.GetWorldData(data.AllWorlds.Single(w => w.IdName == world).MapJM[0]));
+            var placed = map.Cast<Shared.terrain.TerrainTile>().Select(t => t.TileObj).ToHashSet();
+            var controller = All(Root("Area 1 Controller")).ToList();
+            var sent = new HashSet<string>();
+            foreach (var spawner in new[] { "Arena Lf Spawner", "Arena Dn Spawner" })
+            {
+                Assert.Contains(elder + spawner, placed);
+                for (var wave = 1; wave <= 5; wave++)
+                    Assert.Contains(controller.SelectMany(s => s.Behaviors), b => b.GetType().Name == "OrderOnce"
+                        && Field<ushort>(b, "_children") == data.IdToObjectType[elder + spawner] && Field<string>(b, "_targetStateName") == $"Stage {wave}");
+                foreach (var spawn in All(Root(spawner)).Append(Root("Werewolf")).SelectMany(s => s.Behaviors).Where(b => b.GetType().Name == "Spawn"))
+                {
+                    var id = data.ObjectTypeToId[Field<ushort>(spawn, "_children")];
+                    sent.Add(id);
+                    Assert.StartsWith(elder, id);
+                    if (a.Loot.ContainsKey(id))
+                        Assert.False(Field<bool>(spawn, "_spawnedByBehav"), id + " leaves no loot");
+                }
+            }
+            Assert.Equal(new[] { "Classic Ghost", "Mini Werewolf", "Werewolf", "Zombie Hulk" }.Select(m => elder + m), sent.OrderBy(m => m, StringComparer.Ordinal));
+            foreach (var wave in new[] { "Check 1", "Check 2", "Check 3", "Check 4" })
+            {
+                var waits = controller.Single(s => s.Name == wave).Transitions.Single();
+                var foes = (ushort[])waits.GetType().GetField("_targets", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(waits);
+                Assert.All(sent, id => Assert.Contains(data.IdToObjectType[id], foes));
+            }
+        }
+
+        // The Toxic Sewers' Master Rat: in some layouts, never more than one, with floor all round him for
+        // the turtles he throws in; what the wiki says to answer is right, with or without its stops.
+        [Fact]
+        public void TheMasterRatAsksHisRiddles()
+        {
+            var a = Data.Value;
+            var data = a.Data;
+            var world = data.AllWorlds.Single(w => w.IdName == "Toxic Sewers");
+            var with = 0;
+            const int seeds = 40;
+            for (var seed = 0; seed < seeds; seed++)
+            {
+                var tiles = Shared.terrain.DungeonGenerator.Import(Shared.terrain.DungeonGenerator.Generate(data, world.MapJM[0], data.GetWorldData(world.MapJM[0]), world.RandomLayout, new Random(seed)));
+                var rats = (from x in Enumerable.Range(0, tiles.GetLength(0)) from y in Enumerable.Range(0, tiles.GetLength(1))
+                            where tiles[x, y].TileObj == "DS Master Rat" select (x, y)).ToList();
+                Assert.True(rats.Count <= 1);
+                foreach (var (x, y) in rats)
+                {
+                    with++;
+                    for (var angle = 0; angle < 360; angle++)
+                    {
+                        var at = tiles[(int)(x + 0.5 + 3 * Math.Cos(angle * Math.PI / 180)), (int)(y + 0.5 + 3 * Math.Sin(angle * Math.PI / 180))];
+                        Assert.True((data.IdToTileType["DS Floor Tile"] == at.TileId || data.IdToTileType["DS Sludge Tile"] == at.TileId) && !(at.TileObj ?? "").StartsWith("DS Wall") && at.TileObj != "DS Pillar", $"seed {seed}: a turtle lands in {at.TileObj}");
+                    }
+                }
+            }
+            _out.WriteLine($"the Master Rat is in {with} of {seeds} layouts");
+            Assert.InRange(with, seeds / 3, seeds);
+
+            foreach (var (state, answers) in new[] { ("First", "It's pizza time!|its pizza time"), ("Second", "Inside my shell.|inside my shell"),
+                ("Third", "A ninja of course!|a ninja, of course"), ("Four", "Extra cheese, hold the anchovies.|extra cheese hold the anchovies"),
+                ("Five", "Dr. Terrible, the mad scientist.|dr terrible") })
+            {
+                var said = All(a.States[data.IdToObjectType["DS Master Rat"]]).Single(s => s.Name == state).Transitions.Single(t => t.GetType().Name == "PlayerTextTransition");
+                var regex = (System.Text.RegularExpressions.Regex)said.GetType().GetField("_regex", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(said);
+                Assert.All(answers.Split('|'), t => Assert.Matches(regex, t));
+            }
+            Assert.Contains(a.Loot["DS Red Turtle"], d => d.Item == "Skunk Generator");
+            Assert.Contains(a.Loot["DS Blue Turtle"], d => d.Item == "Turtle Generator");
         }
 
         // Raised by a Necromantic Relic, each of the three drops its Elder loot again and an item

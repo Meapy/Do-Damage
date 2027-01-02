@@ -12,6 +12,65 @@ Keep each version short: changes go under `### ` group headings (Oryx 5, Arena, 
 on), one line per change players notice, summed up rather than item by item (the wiki has the
 details). Add to a group's line when a change adds to it, rather than adding another line.
 
+## 2.7.11 (2027-01-02)
+
+### The realm
+- **Track what you want to find:** the new Track button by the map (or T) lists every dungeon, monster and land of the realm. Pick a dungeon to see who opens it, the best chance first, and whether they're in your realm now. Track it and an arrow leads you to the nearest, then to the portal once it's open, with a Teleport button when a waystone is closer. It goes with you from realm to realm, and `/track beachzone` in the chat does it too.
+- **Every land is there from the start:** all eighteen lands of Realm 2, with their monsters, quests and dungeons, before their events come. The island is bigger for it, and the Godlands still lie between them. Each event now comes to its own land.
+- **Lands have their names on:** you see a land's name and its dungeons as you walk in, and the map names them.
+- **The wiki says where to go:** a new Lands page has each land's event, quests, monsters and dungeons, every dungeon's page names the land of whoever drops it, and a Track button copies the command for you.
+
+### Dungeons
+- **The Lost Halls made whole:** new halls every visit, some 25 rooms of Crusaders, Oryx's army, golems and the Grotto. Break the flame pots: the third flame wakes the Agonized Titan, and his death opens the Cultist Hideout. The Marble Defender guards the way to the Marble Colossus, who walls the room up behind you. He has over twenty phases, with pillars, lasers and Marble Cores to break, and then a second life in which the Void takes him piece by piece.
+- **The Cultist Hideout made whole:** new corridors every visit, now and then with two graves off them. Malus, Argus, Gaius, Basaran and Dirge fight you together for three rounds, call the demons Molek and Balaam between them, and at the end become one.
+- **The Void made whole:** the Void Entity circles its platform while rivers cut the floor in four and its rim sinks ring by ring, so don't take too long. At a tenth of its health it heals and sends out four copies of itself, and it dies through the shapes of five other bosses.
+- **Their Elder versions too**, faster and with the Elder bosses' own phases: the Reckoning, the Pentagram and the Singularity. Health and drop chances are as they were; the three bosses' Marks, a pile of Gravel and a Mini Malus skin for the Sorcerer are new drops.
+- **The Elder Tomb's last god goes to its hall:** a god raised with a Necromantic Relic once all three were dead stayed in the tomb. Now it opens the way to the Hall of Judgement as the others do.
+- **The Nightmare Colony can always be beaten:** in the Parasite Chambers a trap or a summon could destroy a barrel as it came back, and with both of the boss's barrels gone its shield never opened again. Barrels now always return. The boss flashes blue whenever it takes a barrel to hurt it, and no hit skips a phase.
+- **Bigger Oryxes in the Sanctuary and the Inferno:** Oryx the Celestial Mad God and Oryx the Infernal Mad God stand a fifth larger. Their fights are the same.
+
+### Palemaster
+- **A class of its own:** it no longer plays like the Necromancer. In place of a skull it wears a **Graft**, a dead hand: aim at an enemy up to 9 tiles away and the hand drags its soul out, towards you. Everyone's shots at the soul hurt the body, against only half its defense. Hurt it enough in time and it tears, bursting on the body and all around it. If the body dies first, the hand goes on to the next enemy's soul. There's no cooldown, only the MP cost, and it doesn't heal.
+- **Twelve Grafts:** nine tiers, and three untiered ones from Septavius the Ghost God, Davy Jones and the Void. The skull your Palemaster wears moves to its inventory, and it gets a Graft of the same tier.
+- **A new look, and five skins in the Armoire:** the Plague Physician, the Pale Bride, the Old Gravedigger and the Moonmoth Priest, and the larger Soulreaver.
+
+### Sharklord
+- **The Sharklord's spells no longer heal:** the Maw of the Deep, the Megalodon and Rimejaw give no health for what they bite. Their damage and Frenzy are the same.
+
+### Items
+- **Log Slog and Sword Shield:** the Elder Spider Queen drops each a fifth as often, and the Divine Forge pays 100 fame for one instead of 500.
+- **The Tome of the Mushroom Tribes works:** its Healing Mushroom only stood there and never healed anyone. Now it heals up to 10 players within 6.5 tiles, the most hurt first, for 55 health at once and twice more over the next two seconds. The Priest's Wisdom raises it, as with other tomes. Plant it where your party needs it.
+- **Three more items work:** what each of these throws never did anything. The **Orb of Aether** opens a rift for 4 seconds that paralyzes enemies near its middle and slows those further out. The **Perennial Cranium** grows a flower that hurts enemies and heals your party for 5 seconds. **Hanagasaku**'s star plants a bud that bursts for 900 after a second and a half.
+- **Many more items do what they say:** what these threw or summoned only stood there, or never came.
+  - **Traps:** the Honeytomb Snare, Mimicry Trap (its decoy lasts 3 seconds), Lifebringing Lotus, Painbow (much stronger: 70 to 130 damage twelve times) and Blacklight Artifice, which now lands where you aim and reaches 6 tiles.
+  - **Other abilities:** the Slurpian Sea Scroll (it bursts twice), Wavecrest Concertina, Pharaoh's Requiem (its mask rises where you aim), Chief's War Horn, Orb of Conquest, Tyrant's Toxin, Demon Lord's Skull, Tome of the Tarnished Gods and Fractured Gemstone Wakizashi.
+  - **Worn:** Soul's Guidance, the Tiara of Eggscellent Sturdiness, the Oryxmas Ornaments and Ornaments of Unity, the Performer's Hat, the Diplomatic Robe (125 damage a zap, not 250), the decoys and poisons of the Alien Cores and the Entropy Reactor, and Toxic Terror.
+  - **Used up:** a Drake Egg's drake fights by you for 30 seconds, one of each colour at a time, and Rock Candy explodes.
+
+### Realm Pass
+- **No more gold in the Wayfarer's Cache:** the 50 gold is out of it, so everything else in it comes a little more often.
+
+### Hard Mode
+- **Twice the vault with a Gilded Realm Pass:** while your pass is Gilded, each of your Hard Mode characters can keep 16 items in your vault instead of 8. When the season ends they keep what's there, and can put more in once they're back under 8. A second chest's worth needs a second Hard Mode chest: turn any empty one into it from the vault window.
+- **Rewards it can use:** what a Hard Mode character earns all by itself is its own: quests, First Steps, period bonuses and the Warcaller's community goals. Claim it on that character and the items wait in its own **reward chest**, in the Hard Mode court of your vault. The rest goes to your gift chest as before. The quest log and the Warcaller show what this character did itself, and ask before a reward goes where it can't use it. If it dies, what's left in its reward chest goes to your gift chest. Its own count starts with this version.
+- **Clearer about resurrection:** the rules shown when you make a Hard Mode character now say that resurrection rings and amulets don't work.
+
+### Game
+- **Portals pressed twice let you in:** since 2.7.10, pressing a portal again before you had left could throw you out with "Invalid reconnect key." Now only the first press counts.
+- **The browser's loading screen tells the truth:** it said "Downloading" and 68 MB on every visit, though your browser keeps the game and only fetches what changed. Now it says how far it is, and how much it really downloaded, if anything.
+- **Guests can always register:** once the game had updated itself, a guest had no Register button and was offered Link Discord, which refuses guests. Register now stays. A guest who starts the game with no connection no longer loses their characters either.
+- **Low health shows round the screen:** below 40% health, blood creeps in from the sides and corners of the view, further and beating faster the less you have left. It draws back as you heal.
+- **Purple damage on broken armor:** every hit on an Armor Broken enemy shows its damage in purple, as armor piercing shots do, so you can see when its defense is gone.
+- **Fame and items go back when a character is revived again:** the first time staff bring a character back, you keep the fame its death paid and the items it gave back. From the second time on, both are taken back, and so is the death spin's prize if it's still in your Gift Chest.
+
+### Pets
+- **The Lil' Oryxes redrawn:** all six look like the Oryx they come from again. The Celestial, Infernal and Ascended ones are small copies of the new Oryx 3, 4 and 5; Lil' Oryx, the Wine Cellar one and Christmas Oryx are drawn as finely, and the Wine Cellar one moves now. Their generators have finer icons, and Christmas Oryx has his own. What they do hasn't changed.
+- **Pet drop rates on the wiki:** each dungeon's page lists the pets that drop in it, from which monster and how often, and the Pets page says it for every pet, in the realm and the Crucible too.
+- **Six pets that never dropped now do:** Werewolves, Mini Werewolves and Zombie Hulks join the first area of the Haunted Cemetery and the Elder Cemetery, with the Black Wolf, Lil' Werewolf, Grey Wolf and Kythal the Skull. In the Toxic Sewers you may find the Master Rat: answer his riddle and he throws in four turtles, which can drop the Skunk and the Turtle.
+
+### Key & Pet Storage
+- **Storage upgrades cost twice the fame again:** 2,000 instead of 1,000, for the Potion Storage and for each half of the Key & Pet Storage. The Key & Pet Storage's price in gold is still 100.
+
 ## 2.7.10 (2026-12-29)
 
 ### Events

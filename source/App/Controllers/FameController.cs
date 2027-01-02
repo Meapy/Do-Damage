@@ -190,7 +190,7 @@ namespace App.Controllers
                 Response.CreateError("Make an account to comment");
                 return;
             }
-            if (acc.IP != null && _core.Database.IsMuted(acc.IP).Result)
+            if (!acc.IsAdmin && Mutes.Until(_core.Database.Conn, acc.IP, DateTime.UtcNow) != null)
             {
                 Response.CreateError("You are muted");
                 return;

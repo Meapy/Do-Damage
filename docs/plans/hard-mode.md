@@ -32,7 +32,8 @@ Tick a box when it is built and tested.
       No character but it takes from them.
 - [x] Storage: nothing taken out of the vault chests, the vault window, gift chests, the Nexus
       vault chests, the guild vault or the special chest, but what it sealed itself in its own
-      vault chests (since 2026-12-16). Putting in: its own vault chests only.
+      vault chests (since 2026-12-16) and the rewards it earned itself in its reward chest (since
+      2.7.11). Putting in: its own vault chests only.
 - [x] Sealing: an item a Hard Mode character puts in the vault is sealed to it
       (`ItemData.Sealed = charId`). No other character takes a sealed item out while that
       character lives; once it dies the seal is gone (checked on taking, so nothing scans Redis).
@@ -47,7 +48,11 @@ Tick a box when it is built and tested.
       Mode characters put in, and an empty one moves in or out (`HardVault.cs`). Locked items say
       which character locked them.
 - [x] One chest of vault space: at most 8 items sealed to a Hard Mode character at once
-  (`HardMode.VaultSpace`, `HardModeRules.SealedCount`); `/hardmode` shows how many.
+  (`HardMode.VaultSpace`, `HardModeRules.SealedCount`), two chests' (16) while the account's Realm
+  Pass is Gilded (since 2.7.11); `/hardmode` shows how many.
+- [x] Rewards of its own (since 2.7.11): what it did all of itself, of quests, First Steps and community
+  goals, pays into its reward chest when it claims it (`HardGifts.cs`, `QuestBook.HardChar`,
+  `CommunityData.HardEarned`); the rest goes to the account's gift chest.
 - [x] The weekly top 10: the Hard Mode characters that earn the most base fame in the champions'
   week (`DbHardModeWeek`, `hardmode:week:<week>`) are paid 100, 75, 75, 50, 50, 40, 30, 20, 10, 10
   gold (10th place given 10 too) by the account server's `ChampionsService`, once

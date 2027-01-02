@@ -304,6 +304,11 @@ def names_of(d):
     for w in d.worlds.values():
         if w["name"] and not w["name"].startswith("{"):
             names.setdefault(w["name"], "place")
+    # the realm's lands, "The Tidepools" by itself and "the Tidepools" in a line
+    for file in ("Realm2Themes.cs", "Realm2Generator.cs"):
+        with open(os.path.join(ROOT, "source", "WorldServer", "core", "worlds", "realm2", file), encoding="utf-8-sig") as f:
+            for land in re.findall(r'(?:\bName = |=> )"(the [A-Za-z\' ]+)"', f.read()):
+                names[land] = names["T" + land[1:]] = "place"
     # the new players' guides, who say their names over their heads
     for oid, x in d.elements.items():
         if x.find("Company") is not None:

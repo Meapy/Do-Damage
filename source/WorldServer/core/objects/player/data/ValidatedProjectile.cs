@@ -57,6 +57,20 @@ namespace WorldServer.core.objects
             public bool Disabled { get; set; }
             public List<int> HitObjects = new List<int>();
 
+            // the bodies it has wounded, itself or through their souls (PaleSoul.cs)
+            private HashSet<int> _wounded;
+
+            /// <summary>Whether this shot may wound the body `id`, by its soul or not: a piercing one
+            /// that has struck one of the two doesn't count on the other as well.</summary>
+            public bool Wounds(int id, bool bySoul)
+            {
+                _wounded ??= new HashSet<int>();
+                if (_wounded.Contains(bySoul ? id : -id - 1))
+                    return false;
+                _wounded.Add(bySoul ? -id - 1 : id);
+                return true;
+            }
+
             public static Position GetPosition(long elapsedTicks, int projId, ProjectileDesc desc, float angle, float speedMult)
             {
                 var x = 0.0;

@@ -8,6 +8,10 @@
 //! rank. Gifts for a while (a free item for every account) sit on the Daily Rewards tab. The
 //! server checks every claim (`QuestClaim`); the window only asks.
 //!
+//! A Hard Mode character's rewards are its own when it did the whole quest itself (`HardQuest`): the
+//! window shows its own progress and whose each reward is, and asks for a second click before a
+//! claim that would send to the account what a Hard Mode character did or could still do.
+//!
 //! The same data drives the Customize window (the Escape menu's Customize): where the chat name
 //! colour comes from (an achievement rank's, or the Hall of Champions' while a place is held) and
 //! the glow (the Hall of Champions' Stars board, the Legends', the player's own `/glow`, or none).
@@ -17,7 +21,7 @@ use crate::hud::{Layout, SlotKind, Ui};
 use crate::i18n::{mark, tf, tn, tr};
 use crate::newcomer;
 use crate::theme::{self, color, Kind};
-use bsk_proto::{QuestChange, QuestReward, QuestsData};
+use bsk_proto::{HardQuest, QuestChange, QuestReward, QuestsData};
 use bsk_world::GameObj;
 use winit::keyboard::KeyCode;
 
@@ -56,6 +60,13 @@ fn arena_glows(d: &bsk_proto::QuestsData) -> Vec<(u8, u32, bool)> {
 const CHAMPION_GOLD: u32 = 0xFFD24A;
 const LEGEND_RED: u32 = 0xFF0000;
 const ARENA_PINK: u32 = 0xFF69B4;
+
+/// `QuestProgress`: a quest by its place, the First Step, and our Hard Mode character's own of a
+/// quest, by its place from `HARD_INDEX` (`QuestChange`).
+const PROGRESS_QUEST: u8 = 0;
+const PROGRESS_STEP: u8 = 2;
+const PROGRESS_HARD: u8 = 3;
+const HARD_INDEX: u16 = 0x8000;
 
 /// `QuestNotice` kinds.
 const NOTICE_QUEST: u8 = 0;
@@ -184,6 +195,23 @@ pub(crate) fn inside(r: [f32; 4], (x, y): (f64, f64)) -> bool {
     x >= r[0] && y >= r[1] && x < r[0] + r[2] && y < r[1] + r[3]
 }
 
+/// What's a Hard Mode character's of a quest, by its place (none from an older server).
+fn hard_quest(d: &QuestsData, i: usize) -> Option<HardQuest> {
+    d.hard_quests.as_ref().and_then(|h| h.get(i)).copied()
+}
+
+/// Whether claiming a quest pays the Hard Mode character we play (or paid it).
+fn ours(d: &QuestsData, i: usize) -> bool {
+    let (Some(q), Some(h)) = (d.quests.get(i), hard_quest(d, i)) else { return false };
+    d.hard == Some(true) && if q.claimed { h.ours } else { h.own >= q.goal }
+}
+
+/// Whether a claim asks for a second click: it would send to the account what our Hard Mode
+/// character hasn't finished itself, or what another did.
+fn asks(d: &QuestsData, i: usize) -> bool {
+    !ours(d, i) && hard_quest(d, i).is_some_and(|h| d.hard == Some(true) || h.other != 0)
+}
+
 /// The quest log, and the popups.
 #[derive(Default)]
 pub struct Quests {
@@ -196,6 +224,8 @@ pub struct Quests {
     received: i32,
     /// The server's last word: (text, is it an error, when).
     message: Option<(String, bool, i32)>,
+    /// The quest whose claim waits for a second click (`asks`).
+    asked: Option<usize>,
     hits: Vec<(Hit, [f32; 4])>,
     rect: Option<[f32; 4]>,
     toasts: Vec<Toast>,
@@ -224,6 +254,7 @@ impl Quests {
         self.open = true;
         self.customize = false;
         self.message = None;
+        self.asked = None;
         if let Some(t) = tab {
             self.tab = t;
         }
@@ -273,6 +304,7 @@ impl Quests {
             Some(is) if is.at == was.at => return,
             Some(is) => (tf!("{step}: done!", step = done), tf!("Next: {step}", step = newcomer::title(&is.all[is.at]))),
             None if was.held => (tr("First Steps complete!").to_owned(), tr("Register, and your rewards and your pet are yours.").to_owned()),
+            None if new.hard == Some(true) => (tr("First Steps complete!").to_owned(), tr("Your pet waits in your vault: type /vault.").to_owned()),
             None => (tr("First Steps complete!").to_owned(), tr("Your pet is in your vault's gift chest: type /vault.").to_owned()),
         };
         self.toast(NOTICE_STEP, title, text, now);
@@ -349,6 +381,7 @@ impl Quests {
                     self.toast(NOTICE_GIFT, tf!("A gift: {title}!", title = g.title), tr("Claim it on the Daily Rewards tab: press J.").into(), now);
                 }
                 self.say_steps(&d, now);
+                self.asked = None;
                 self.data = Some(*d);
                 if self.tab == Tab::First && self.first_steps().is_none() {
                     self.tab = Tab::Daily;
@@ -360,12 +393,18 @@ impl Quests {
                 let Some(d) = &mut self.data else { return };
                 for c in changes {
                     match c.kind {
-                        0 => {
+                        PROGRESS_QUEST => {
                             if let Some(q) = d.quests.get_mut(c.index as usize) {
                                 q.progress = c.progress;
                             }
                         }
-                        2 => d.first_step_progress = Some(c.progress),
+                        PROGRESS_STEP => d.first_step_progress = Some(c.progress),
+                        PROGRESS_HARD => {
+                            let at = c.index.checked_sub(HARD_INDEX).map(usize::from);
+                            if let Some(h) = d.hard_quests.as_mut().zip(at).and_then(|(h, at)| h.get_mut(at)) {
+                                h.own = c.progress;
+                            }
+                        }
                         _ => {
                             if let Some(a) = d.achievements.get_mut(c.index as usize) {
                                 a.progress = c.progress;
@@ -456,6 +495,7 @@ impl Quests {
             self.close();
             return None;
         }
+        let asked = self.asked.take();
         let hit = self.hits.iter().find(|(_, r)| inside(*r, pos)).map(|(h, _)| *h)?;
         let d = self.data.as_ref();
         match hit {
@@ -464,6 +504,10 @@ impl Quests {
                 self.message = None;
             }
             Hit::Close => self.close(),
+            Hit::Claim(i) if asked != Some(i) && d.is_some_and(|d| asks(d, i)) => {
+                self.asked = Some(i);
+                self.message = None;
+            }
             Hit::Claim(i) => return d.and_then(|d| d.quests.get(i)).map(|q| Act::Claim(CLAIM_QUEST, q.id.clone())),
             Hit::Swap(i) => return d.and_then(|d| d.quests.get(i)).map(|q| Act::Claim(SWAP, q.id.clone())),
             Hit::Bonus(p) => return Some(Act::Claim(CLAIM_BONUS, PERIOD_NAMES[p as usize % 3].to_owned())),
@@ -581,16 +625,38 @@ impl Quests {
             }
         }
         let foot_y = r[1] + r[3] - 34.0 * s;
-        if let Some((m, err, _)) = &self.message {
+        let room = r[2] - 44.0 * s;
+        if let Some(t) = self.asking(ui.data) {
+            ui.label_fit(&t, r[0] + 22.0 * s, foot_y, room, font(13.0), true, color::ACCENT_HI);
+        } else if let Some((m, err, _)) = &self.message {
             ui.label(m, r[0] + 22.0 * s, foot_y, font(13.0), true, if *err { color::DANGER } else { color::GOOD });
         } else {
-            let hint = tr("Rewards: fame to your account, items to the gift chest in your vault.");
-            ui.label(hint, r[0] + 22.0 * s, foot_y, font(12.0), false, color::TEXT_MUTED);
+            ui.label_fit(self.rewards_hint(), r[0] + 22.0 * s, foot_y, room, font(12.0), false, color::TEXT_MUTED);
         }
         if let Some(item) = self.hover_item {
             let lines = crate::hud::item_tooltip(ui.data, item, me, SlotKind::Shop);
             crate::hud::draw_tooltip(ui, lay, &lines, Some(item), crate::screens::tier_edge(ui.data, item), mouse);
         }
+    }
+
+    /// Where rewards go, for the window's foot.
+    fn rewards_hint(&self) -> &'static str {
+        let quests = matches!(self.tab, Tab::Daily | Tab::Weekly | Tab::Monthly | Tab::First);
+        if quests && self.data.as_ref().is_some_and(|d| d.hard == Some(true)) {
+            tr("Quests this character does all by itself pay into its own reward chest, the rest into your gift chest.")
+        } else {
+            tr("Rewards: fame to your account, items to the gift chest in your vault.")
+        }
+    }
+
+    /// What the claim waiting for its second click would do.
+    fn asking(&self, data: &bsk_data::GameData) -> Option<String> {
+        let (i, d) = (self.asked?, self.data.as_ref()?);
+        let (q, h) = (d.quests.get(i)?, hard_quest(d, i)?);
+        Some(match data.objects.get(&h.other).filter(|_| h.other != 0) {
+            Some(c) => tf!("Your Hard Mode {class} did all of this: claim it there to use the reward there, or click again to claim it here.", class = c.display_id),
+            None => tf!("This character did {own} of {goal} itself: finish it to use the reward, or click again to send it to your account.", own = h.own, goal = q.goal),
+        })
     }
 
     #[allow(clippy::too_many_arguments)]
@@ -634,20 +700,56 @@ impl Quests {
             ui.label(&q.title, tx, cr[1] + 12.0 * s, font(17.0), true, title_c);
             ui.label(&q.text, tx, cr[1] + 36.0 * s, font(13.0), false, color::TEXT_DIM);
             // the progress
-            let bar = [tx, cr[1] + 62.0 * s, 300.0 * s, 16.0 * s];
+            let hard = hard_quest(&d, *i).filter(|_| d.hard == Some(true));
+            let other = hard_quest(&d, *i).filter(|h| h.other != 0 && !q.claimed).and_then(|h| ui.data.objects.get(&h.other)).map(|c| c.display_id.clone());
+            let bar = [tx, cr[1] + 62.0 * s, if hard.is_some() || other.is_some() { 190.0 } else { 300.0 } * s, 16.0 * s];
             progress_bar(ui, bar, q.progress, q.goal, q.claimed, s);
             // the rewards, then the button
             let bw = 104.0 * s;
             let br = [cr[0] + cr[2] - bw - 16.0 * s, cr[1] + (card_h - 36.0 * s) / 2.0, bw, 36.0 * s];
             let rw = Self::rewards_width(ui, &q.rewards, s);
             let rx = br[0] - 18.0 * s - rw;
-            ui.label(tr("Reward"), rx, cr[1] + 12.0 * s, font(11.0), true, color::TEXT_MUTED);
+            // beside the progress: what a Hard Mode character did of it itself
+            let count = format!("{} / {}", crate::hud::group_digits(q.progress), crate::hud::group_digits(q.goal));
+            let nx = bar[0] + bar[2] + 24.0 * s + ui.measure(&count, font(13.0), true);
+            let note = match (&other, hard) {
+                (Some(class), _) => Some(tf!("Your Hard Mode {class} did it all", class)),
+                (None, Some(h)) if !q.claimed => {
+                    // its own part, along the foot of the bar
+                    let k = (h.own as f32 / q.goal.max(1) as f32).clamp(0.0, 1.0);
+                    if k > 0.0 {
+                        theme::fill(ui.renderer, [bar[0] + 4.0 * s, bar[1] + bar[3] - 5.0 * s, (bar[2] - 8.0 * s) * k, 3.0 * s], 1.5 * s, crate::screens::HARD_RED, 1.0);
+                    }
+                    Some(tf!("This character: {own} / {goal}", own = crate::hud::group_digits(h.own), goal = crate::hud::group_digits(q.goal)))
+                }
+                _ => None,
+            };
+            if let Some(t) = note {
+                ui.label_fit(&t, nx, bar[1] + (bar[3] - font(12.0) * 1.22) / 2.0, rx - 14.0 * s - nx, font(12.0), true, crate::screens::HARD_RED);
+            }
+            // whose the reward is, for a Hard Mode character
+            let items = q.rewards.iter().any(|r| r.kind != 0);
+            let own = ours(&d, *i);
+            let (whose, whose_c) = match hard {
+                Some(_) if items && own => (tr("For this character"), crate::screens::HARD_RED),
+                Some(_) if items && (ready || q.claimed) => (tr("To your gift chest"), color::TEXT_MUTED),
+                _ => (tr("Reward"), color::TEXT_MUTED),
+            };
+            let wx = rx.min(cr[0] + cr[2] - 16.0 * s - ui.measure(whose, font(11.0), true));
+            ui.label(whose, wx, cr[1] + 12.0 * s, font(11.0), true, whose_c);
             self.rewards(ui, &q.rewards.clone(), rx, cr[1] + 52.0 * s, s, mouse, q.claimed);
             if q.claimed {
                 done_chip(ui, br, tr("Claimed"), s);
             } else if ready {
-                glow(ui, br, pulse, s);
-                ui.button(br, tr("Claim"), Kind::Primary, inside(br, mouse), s);
+                let kind = if !asks(&d, *i) {
+                    glow(ui, br, pulse, s);
+                    Kind::Primary
+                } else if self.asked == Some(*i) {
+                    Kind::Danger
+                } else {
+                    Kind::Secondary
+                };
+                ui.button(br, tr("Claim"), kind, inside(br, mouse), s);
                 self.hits.push((Hit::Claim(*i), br));
             } else if swaps > 0 {
                 let sr = [br[0] + 14.0 * s, br[1] + 4.0 * s, br[2] - 28.0 * s, br[3] - 8.0 * s];
@@ -683,7 +785,19 @@ impl Quests {
                 _ => tf!("Claim all {all} monthly quests ({claimed_n}/{all})", all, claimed_n),
             }
         };
-        ui.label(&sub, br[0] + 46.0 * s, br[1] + 36.0 * s, font(12.0), false, color::TEXT_DIM);
+        // whose it is, for a Hard Mode character: its own while every quest claimed was
+        let whose = (d.hard == Some(true) && !info.bonus_claimed).then(|| {
+            if quests.iter().any(|(i, q)| q.claimed && !ours(&d, *i)) {
+                tr("To your gift chest")
+            } else if ready {
+                tr("For this character")
+            } else {
+                tr("Do them all on this character to use it there")
+            }
+        });
+        let sub = whose.map_or(sub.clone(), |w| format!("{sub} · {w}"));
+        let sub_w = br[2] - 46.0 * s - 104.0 * s - 48.0 * s - Self::rewards_width(ui, &info.bonus, s);
+        ui.label_fit(&sub, br[0] + 46.0 * s, br[1] + 36.0 * s, sub_w, font(12.0), false, color::TEXT_DIM);
         let bw = 104.0 * s;
         let bb = [br[0] + br[2] - bw - 16.0 * s, br[1] + (br[3] - 34.0 * s) / 2.0, bw, 34.0 * s];
         let rw = Self::rewards_width(ui, &info.bonus, s);
@@ -1376,6 +1490,8 @@ mod tests {
             first_step_at: None,
             first_step_progress: None,
             first_steps_held: None,
+            hard: None,
+            hard_quests: None,
         }
     }
 
@@ -1438,6 +1554,32 @@ mod tests {
         assert_eq!(q.ready_in(Tab::Daily), 1);
         // the login toast comes once a day
         assert_eq!(q.toasts.iter().filter(|t| t.kind == NOTICE_LOGIN).count(), 1);
+    }
+
+    /// A Hard Mode character claims at once what it did itself, and twice what it didn't; an
+    /// ordinary one twice what a Hard Mode one did.
+    #[test]
+    fn a_hard_mode_characters_own_quests() {
+        let claim = Some(Act::Claim(CLAIM_QUEST, "q0400".into()));
+        let at = |hard, own, other| {
+            let mut d = data();
+            d.hard = Some(hard);
+            d.hard_quests = Some(vec![HardQuest { own, ours: own >= 400, other }, HardQuest { own: 0, ours: false, other: 0 }, HardQuest { own: 0, ours: false, other: 0 }].into());
+            Quests { data: Some(d), hits: vec![(Hit::Claim(0), [0.0, 0.0, 10.0, 10.0]), (Hit::Tab(Tab::Weekly), [20.0, 0.0, 10.0, 10.0])], ..Quests::default() }
+        };
+        assert_eq!(at(true, 400, 0).click((5.0, 5.0)), claim);
+        assert_eq!(at(false, 0, 0).click((5.0, 5.0)), claim);
+        for mut q in [at(true, 12, 0), at(false, 0, 0x030e)] {
+            assert_eq!(q.click((5.0, 5.0)), None);
+            // another click elsewhere, and it asks again
+            q.click((25.0, 5.0));
+            assert_eq!(q.click((5.0, 5.0)), None);
+            assert_eq!(q.click((5.0, 5.0)), claim);
+        }
+        // its own part counts up on its own, and past the goal the claim is its own
+        let mut q = at(true, 12, 0);
+        q.event(Event::Progress(vec![QuestChange { kind: 3, index: HARD_INDEX, progress: 400 }]), 0);
+        assert_eq!((q.click((5.0, 5.0)), q.data.as_ref().unwrap().achievements[0].progress), (claim, 5000));
     }
 
     #[test]

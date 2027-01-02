@@ -37,6 +37,7 @@ pub const VALUED: &[&str] = &[
     "--chat",
     "--quests",
     "--pass",
+    "--track",
     "--champions",
     "--effect",
 ];

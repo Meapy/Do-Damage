@@ -84,7 +84,7 @@ namespace WorldServer.core.net.handlers
             // Hard Mode: nothing leaves storage for it, and a sealed item stays while its character
             // lives (HardModeRules)
             if (con is Entity store && HardModeRules.IsStorage(store) &&
-                (player.IsHardMode || HardModeRules.SealHolds(player, data)))
+                (player.IsHardMode && !HardModeRules.IsOwnRewardChest(player, store) || HardModeRules.SealHolds(player, data)))
             {
                 player.SendError(player.IsHardMode ? HardModeRules.NoTake : HardModeRules.Sealed);
                 player.Client.SendPacket(new InvResult() { Result = 1 });
@@ -93,13 +93,11 @@ namespace WorldServer.core.net.handlers
             if (con is Entity dropStore && HardModeRules.IsStorage(dropStore))
                 data = HardModeRules.Unseal(data);
 
-            if (con is GiftChest)
+            if (con is GiftChest gifts)
             {
                 var trans = player.GameServer.Database.Conn.CreateTransaction();
 
-                player.GameServer.Database.RemoveGift(player.Client.Account, item.ObjectType, trans);
-
-                if (!trans.Execute())
+                if (!gifts.Release(player, item, trans) || !trans.Execute())
                 {
                     player.Client.SendPacket(new InvResult() { Result = 1 });
                     return;

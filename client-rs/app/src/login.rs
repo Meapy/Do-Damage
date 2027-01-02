@@ -297,6 +297,18 @@ pub fn is_wrong_login(text: &str) -> bool {
     text == tr("Wrong password. Check it and try again.") || text == tr("Wrong email or password.")
 }
 
+/// Whether `explain`'s text says the server doesn't know the login: no such account, or not its password.
+pub fn is_unknown_login(text: &str) -> bool {
+    is_wrong_login(text) || text == tr("No account uses that email. Check it, or create an account.")
+}
+
+/// Whether a login is a guest's made-up one (`/account/guest`: "guest-" and letters and digits),
+/// not a registered account's email.
+#[cfg(not(target_arch = "wasm32"))]
+pub fn is_guest(guid: &str) -> bool {
+    guid.starts_with("guest-") && !guid.contains('@')
+}
+
 /// Open a web address in the player's browser (a new tab, in a browser).
 pub fn open_link(url: &str) {
     #[cfg(target_arch = "wasm32")]
@@ -478,6 +490,28 @@ mod tests {
         let ok = Ok("<Guest><GUID>guest-ab</GUID><Password>pw</Password><Name>Darq</Name></Guest>".to_owned());
         assert_eq!(parse_guest(ok), Ok(("guest-ab".into(), "pw".into())));
         assert!(parse_guest(Ok("<Error>Too many new guests from here.</Error>".into())).unwrap_err().starts_with("Too many"));
+    }
+
+    #[test]
+    fn a_guests_login_is_told_from_an_email() {
+        assert!(is_guest("guest-0123456789abcdef0123456789abcdef"));
+        assert!(!is_guest("guest-house@example.com"));
+        assert!(!is_guest("someone@example.com"));
+        assert!(!is_guest(""));
+    }
+
+    /// Only the server not knowing a login forgets a guest's: it's all they have of their account.
+    #[test]
+    fn only_an_unknown_login_is_forgotten() {
+        let error = |r: http::Response| parse_char_list(r).unwrap_err();
+        for unknown in ["No account uses that email", "Wrong password", "Bad Login"] {
+            assert!(is_unknown_login(&error(Ok(format!("<Error>{unknown}</Error>")))), "{unknown}");
+        }
+        for other in ["Account in use", "Account banned", "Too many attempts", ""] {
+            assert!(!is_unknown_login(&error(Ok(format!("<Error>{other}</Error>")))), "{other}");
+        }
+        assert!(!is_unknown_login(&error(Err("https://x/char/list: status code 503".into()))));
+        assert!(!is_unknown_login(&error(Err("Connection refused".into()))));
     }
 }
 

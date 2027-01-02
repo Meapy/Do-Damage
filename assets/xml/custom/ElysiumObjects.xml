@@ -660,10 +660,10 @@
 			<AnimatedTexture><File>oryxWorldsGod64x64</File><Index>0x00</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="4">
-			<AnimatedTexture><File>oryxWorldsGodsDown80x80</File><Index>0x03</Index></AnimatedTexture>
+			<AnimatedTexture><File>oryxWorldsGodsDown80x80</File><Index>0x04</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="5">
-			<AnimatedTexture><File>oryxWorldsGodsDown80x80</File><Index>0x04</Index></AnimatedTexture>
+			<AnimatedTexture><File>oryxWorldsGodsDown80x80</File><Index>0x03</Index></AnimatedTexture>
 		</AltTexture>
 		<HitSound>monster/oryx_hit</HitSound>
 		<DeathSound>monster/oryx_death</DeathSound>

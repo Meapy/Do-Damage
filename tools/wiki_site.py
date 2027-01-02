@@ -17,6 +17,7 @@
   (wiki_gear.Gear).
 - The DPS calculator (dps-calculator.md): its form, tables and dps-data.js are tools/wiki_dps.py's.
 - The loot calculator (loot-calculator.md): its form, tables and loot-data.js are tools/wiki_loot.py's.
+- Where pets drop and how often, on the dungeon pages and the Pets page: tools/wiki_pets.py.
 - Sprites are cut from the client's sheets (assets) by CSS: the sheets are copied to
   wiki/sheets/ and wiki/sprites.css names them; each sprite is drawn at a whole multiple of its
   pixels, so it stays sharp.
@@ -37,7 +38,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build_wiki as bw  # noqa: E402
 import wiki_data as wd  # noqa: E402
 import wiki_dps  # noqa: E402
+import wiki_lands  # noqa: E402
 import wiki_loot  # noqa: E402
+import wiki_pets  # noqa: E402
 import wiki_gear  # noqa: E402
 import wiki_behave as wb  # noqa: E402
 
@@ -230,8 +233,11 @@ class Wiki:
                 if it["group"] in SHOWN:
                     self.item_href[it["id"]] = "equipment/%s#%s" % (self.kind_file(slot), it["anchor"])
         self.index = []
+        self._enemy_page = None
+        self.lands = wiki_lands.Lands(self)
         self.dps = wiki_dps.Calculator(self)
         self.loot = wiki_loot.Calculator(self)
+        self.pets = wiki_pets.Pets(self)
 
     # --- monsters -----------------------------------------------------------------------------
     def mon(self, m):
@@ -308,9 +314,42 @@ class Wiki:
             chips.append('<span class="chip-fx pierce">Armor piercing</span>')
         return "".join(chips)
 
-    def enemy_card(self, m, anchor=True, note=""):
+    @staticmethod
+    def track_button(name, long=False):
+        """Copies the command that tracks a dungeon, monster or land in the realm (wiki.js, "Copy")."""
+        return '<button type="button" class="track" data-copy="/track %s" title="Copy /track %s, to paste in the game\'s chat">%s</button>' % (
+            esc(name), esc(name), "Copy <code>/track %s</code>" % esc(name) if long else "Track")
+
+    def land_links(self, m, up=""):
+        """The lands a monster lives in, each linked to its place on the Lands page; "" for one that isn't the realm's."""
+        return bw.joined(['<a href="%s%s">%s</a>' % (up, land["href"], esc(land["name"])) for land in self.lands.lands_of(m)])
+
+    @property
+    def enemy_page(self):
+        """{monster of the realm: its card}: on the Enemies page, or among its land's on the Lands page."""
+        if self._enemy_page is None:
+            zones = [m for ms in wd.realm()["zones"].values() for m in ms]
+            self._enemy_page = out = {}
+            for land in self.lands.lands:
+                event = [land["event"]] if land["event"] else []
+                for m in event + land["quests"] + land["camps"] + land["mobs"] + land["rare"]:
+                    page = "enemies" if m in event + land["quests"] + land["camps"] or m in zones else "lands"
+                    href = "%s.html#e-%s" % (page, slugify(self.mon(m)["name"]))
+                    # (two are called Lost Sentry)
+                    out.setdefault(m, href if m in out or href not in out.values() else href + "-2")
+        return self._enemy_page
+
+    def source_chip(self, m, chance, up=""):
+        """Who drops a dungeon's portal: the monster, its chance and the land it lives in."""
+        name, href, lands = esc(bw.who(self.d, m)), self.enemy_page.get(m), self.land_links(m, up)
+        return '<span class="who">%s%s%s%s</span>' % (
+            self.mon_sprite(m, 24), '<a href="%s%s">%s</a>' % (up, href, name) if href and lands else name,
+            "<small> %s</small>" % bw.pct(chance) if chance and chance < 1 else "",
+            '<small class="who-land">%s</small>' % lands if lands else "")
+
+    def enemy_card(self, m, anchor=True, note="", track=False):
         info = self.mon(m)
-        ident = "e-" + slugify(info["name"])
+        ident = self.enemy_page[m].split("#")[1] if m in self.enemy_page else "e-" + slugify(info["name"])
         stats = ['<span><b>%s</b> HP</span>' % "{:,}".format(info["hp"]), '<span><b>%d</b> DEF</span>' % info["def"]]
         if info["xp"]:
             stats.append('<span><b>%s</b> XP</span>' % "{:,}".format(info["xp"]))
@@ -318,9 +357,9 @@ class Wiki:
         fx = self.effect_chips(info)
         does = self.beh.describe(m)["line"]
         return ('<article class="foe"%s data-search="%s"><div class="foe-art">%s</div><div class="foe-text">'
-                '<h3>%s</h3><p class="nums">%s</p>%s%s%s%s</div></article>' % (
+                '<h3>%s%s</h3><p class="nums">%s</p>%s%s%s%s</div></article>' % (
                     ' id="%s"' % ident if anchor else "", esc(info["name"].lower()), self.mon_sprite(m, 48),
-                    esc(info["name"]), "".join(stats), '<p class="does">%s</p>' % esc(does) if does else "",
+                    esc(info["name"]), self.track_button(info["name"]) if track else "", "".join(stats), '<p class="does">%s</p>' % esc(does) if does else "",
                     '<p class="hits">Hits for <b>%s</b></p>' % hit if hit else "",
                     '<p class="fx">%s</p>' % fx if fx else "", '<p class="foe-note">%s</p>' % note if note else ""))
 
@@ -393,8 +432,11 @@ class Wiki:
         if fx:
             more.append('<p><span class="lab">On use</span>%s</p>' % esc(fx[0].upper() + fx[1:]))
         # its powers, as the tooltip leads them: "On Use · Stormcall" and what it does
-        for trigger, when, what in wiki_gear.tooltip_rows(it["el"])["powers"]:
+        tip = wiki_gear.tooltip_rows(it["el"])
+        for trigger, when, what in tip["powers"]:
             more.append('<p><span class="lab">%s</span>%s</p>' % (esc(wiki_gear.power_head(trigger, when)), esc(what)))
+        for line in tip["details"]:
+            more.append('<p><span class="lab">Details</span>%s</p>' % esc(line))
         eq = g.on_equip(it)
         if eq:
             more.append('<p class="good"><span class="lab">On equip</span>%s</p>' % esc(eq))
@@ -646,10 +688,12 @@ class Wiki:
         rows = []
         srcs = bw.unique(x["sources"], d)
         if srcs:
-            chips = "".join('<span class="who">%s%s<small>%s</small></span>' % (
-                self.mon_sprite(m, 24), esc(bw.who(d, m)), " " + bw.pct(c) if c and c < 1 else "") for m, c in srcs[:8])
+            # those of the realm first: they're who you can go and look for
+            srcs.sort(key=lambda s: not self.lands.lands_of(s[0]))
+            chips = [self.source_chip(m, c, up) for m, c in srcs]
             rows.append(("Dropped by", '<div class="whos">%s</div>%s' % (
-                chips, '<p class="muted">and %d more.</p>' % (len(srcs) - 8) if len(srcs) > 8 else "")))
+                "".join(chips[:8]), '<details class="more"><summary>and %d more</summary><div class="whos">%s</div></details>' % (
+                    len(chips) - 8, "".join(chips[8:])) if len(chips) > 8 else "")))
         for k, kd, price, shop, gold in x["keys"]:
             bits = []
             if gold:
@@ -670,6 +714,9 @@ class Wiki:
                 '<span class="who">%s%s</span>' % (self.item_sprite(item, 24), esc(d.name(item))))))
         if x["bot"]:
             rows.append(("Nexus", "The Support Bot opens one now and then."))
+        if any(self.lands.lands_of(m) for m, _ in srcs) or x["id"] == "The Machine":
+            rows.append(("Find it", "%s <p class=\"muted\">In the realm, the Track button by the map (or <kbd>T</kbd>) shows you the way to "
+                         "whoever drops it. Or paste this in the chat.</p>" % self.track_button(x["name"], long=True)))
         if rows:
             parts.append('<h2 id="getting-in">Getting in</h2><dl class="rows">%s</dl>' % "".join(
                 '<div><dt>%s</dt><dd>%s</dd></div>' % r for r in rows))
@@ -735,6 +782,13 @@ class Wiki:
         raised = self.raised_loot(x, up)
         if raised:
             parts.append(raised)
+        pets = self.pets.of_dungeon(x["id"])
+        if pets:
+            parts.append('<h2 id="pets">Pets <span class="count">%d</span></h2><p class="muted">The <a href="%spets.html">pets</a> '
+                         'that drop here, and how often: for each player who did enough damage, before boosts.</p>'
+                         '<div class="pets">%s</div>' % (len(pets), up, "".join(
+                             '<div class="pet">%s<span><b><a href="%spets.html#%s">%s</a></b>%s</span></div>' % (
+                                 self.pet_sprite(p), up, self.pet_anchor(p), esc(p["name"]), self.pets.lines(rows)) for p, rows in pets)))
         # the regular and Elder versions
         twin = ("Elder " + x["id"]) if ("Elder " + x["id"]) in by_id else x["id"][len("Elder "):] if x["id"].startswith("Elder ") else None
         if twin and twin in by_id:
@@ -924,7 +978,7 @@ class Wiki:
                 if portals:
                     notes[m] = "Drops a portal to " + bw.joined(sorted(set(portals))[:3])
             parts.append('<section class="band"><h2 id="%s">%s</h2><p class="muted">%s</p><div class="foes">%s</div></section>' % (
-                ident, esc(title), esc(blurb), "".join(self.enemy_card(m, note=esc(notes.get(m, ""))) for m in ms)))
+                ident, esc(title), esc(blurb), "".join(self.enemy_card(m, note=esc(notes.get(m, "")), track=True) for m in ms)))
             for m in ms:
                 info = self.mon(m)
                 self.index.append({"p": "Enemies", "h": info["name"], "u": "enemies.html#e-" + slugify(info["name"]),
@@ -946,14 +1000,62 @@ class Wiki:
             used.add(ident)
             crew_html = "".join('<span title="%s">%s</span>' % (esc(bw.who(self.d, c)), self.mon_sprite(c, 32)) for c in crew[:7])
             cards.append('<article class="ev" id="%s" data-search="%s"><div class="ev-art">%s</div><div class="ev-text"><h3>%s</h3>'
-                         '<p class="muted">Brings %s with it.</p>%s<div class="crew">%s</div></div></article>' % (
-                             ident, esc(info["name"].lower()), self.mon_sprite(event, 72), esc(info["name"]), esc(name),
+                         '<p class="muted">Comes to %s. %s</p>%s<div class="crew">%s</div></div></article>' % (
+                             ident, esc((info["name"] + " " + name).lower()), self.mon_sprite(event, 72), esc(info["name"]),
+                             self.land_links(event), self.track_button(info["name"]),
                              # an event whose health is in its parts (the Pentaract's towers) shows none
                              '<p class="nums"><span><b>%s</b> HP</span><span><b>%d</b> DEF</span></p>' % (
                                  "{:,}".format(info["hp"]), info["def"]) if info["hp"] > 1 else "", crew_html))
             self.index.append({"p": "Enemies", "h": info["name"], "u": "enemies.html#" + ident,
-                               "t": "A realm event. It brings %s with it." % name})
+                               "t": "A realm event. It comes to %s." % name})
         return '<div class="evs">%s</div>' % "".join(cards)
+
+    def gen_lands(self, used):
+        """The realm's lands (wiki_lands.py): each with its event, who lives in it and the dungeons that open there."""
+        parts = ['<div class="find"><input type="search" placeholder="Find a land, monster or dungeon" data-filter=".land" '
+                 'aria-label="Find a land"></div>']
+        for land in self.lands.lands:
+            ident = slugify(land["title"])
+            used.add(ident)
+            chip = lambda m: self.who_link(m)
+            rows, names = [], [land["title"]]
+            if land["event"]:
+                rows.append(("Its event", '<div class="whos">%s</div>' % chip(land["event"])))
+            if land["quests"]:
+                rows.append(("Its quests", '<div class="whos">%s</div>' % "".join(map(chip, land["quests"]))))
+            # those with a card on the Enemies page, then cards for the rest
+            there = [m for m in land["mobs"] + land["camps"] if self.enemy_page[m].startswith("enemies")]
+            for title, kind in (("Lives here", "mobs"), ("Camps", "camps")):
+                ms = [m for m in land[kind] if m in there]
+                if ms:
+                    rows.append((title, '<div class="whos">%s</div>' % "".join(map(chip, ms))))
+            opens = self.lands.dungeons_in(land)
+            if opens:
+                rows.append(("Dungeons", '<div class="whos">%s</div>' % "".join(
+                    '<span class="who">%s<a href="%s">%s</a><small> %s</small></span>' % (
+                        self.mon_sprite(x["boss"], 24), self.dungeon_pages[x["id"]], esc(x["name"]),
+                        esc(bw.joined(["%s%s" % (bw.who(self.d, m), " " + bw.pct(c) if c and c < 1 else "") for m, c in here[:3]]
+                                      + (["%d more" % (len(here) - 3)] if len(here) > 3 else []))))
+                    for x, here in opens)))
+            rows.append(("Find it", self.track_button(land["title"], long=True)))
+            cards = [m for m in dict.fromkeys(land["mobs"] + land["rare"]) if m not in there]
+            for m in dict.fromkeys(([land["event"]] if land["event"] else []) + land["quests"] + there + cards):
+                names.append(self.mon(m)["name"])
+            names += [x["name"] for x, _ in opens]
+            blurb = land["blurb"] or "One of the realm's lands, there from the start. Its event comes to the middle of it."
+            parts.append('<section class="band land" data-search="%s"><h2 id="%s">%s</h2><p class="muted">%s</p><dl class="rows">%s</dl>%s</section>' % (
+                esc(" ".join(names).lower()), ident, esc(land["title"]), esc(blurb),
+                "".join("<div><dt>%s</dt><dd>%s</dd></div>" % r for r in rows),
+                '<div class="foes">%s</div>' % "".join(
+                    self.enemy_card(m, note="Comes now and then." if m in land["rare"] else "", track=True) for m in cards) if cards else ""))
+            for m in cards:
+                info = self.mon(m)
+                self.index.append({"p": "Lands", "h": info["name"], "u": self.enemy_page[m], "t": "Lives in %s: %s health." % (
+                    land["name"], "{:,}".format(info["hp"]))})
+        return "\n".join(parts)
+
+    def who_link(self, m):
+        return '<a class="who" href="%s">%s%s</a>' % (self.enemy_page[m], self.mon_sprite(m, 24), esc(bw.who(self.d, m)))
 
     # each camp's fight in a line: the one thing to work out
     CAMP_NOTES = {
@@ -1021,8 +1123,8 @@ class Wiki:
                 used.add(ident)
                 note = self.LAIR_NOTES[boss]
                 cards.append('<article class="ev" id="%s" data-search="%s"><div class="ev-art">%s</div><div class="ev-text"><h3>%s</h3>'
-                             '<p class="muted">In %s.</p><p class="nums"><span><b>%s</b> HP</span><span><b>%d</b> DEF</span></p><p>%s</p></div></article>' % (
-                                 ident, esc((info["name"] + " " + land).lower()), self.mon_sprite(boss, 72), esc(info["name"]), esc(land),
+                             '<p class="muted">In %s. %s</p><p class="nums"><span><b>%s</b> HP</span><span><b>%d</b> DEF</span></p><p>%s</p></div></article>' % (
+                                 ident, esc((info["name"] + " " + land).lower()), self.mon_sprite(boss, 72), esc(info["name"]), self.land_links(boss), self.track_button(info["name"]),
                                  "{:,}".format(info["hp"]), info["def"], esc(note)))
                 self.index.append({"p": "Enemies", "h": info["name"], "u": "enemies.html#" + ident, "t": "A quest of %s. %s" % (land, note)})
         return '<div class="evs">%s</div>' % "".join(cards)
@@ -1048,8 +1150,8 @@ class Wiki:
             used.add(ident)
             title = name[4:] if name.startswith("the ") else name
             cards.append('<article class="ev" id="%s" data-search="%s"><div class="ev-art">%s</div><div class="ev-text"><h3>%s</h3>'
-                         '<p class="muted">%s.</p><p class="nums"><span><b>%s</b> HP</span><span><b>%d</b> DEF</span></p><p>%s</p></div></article>' % (
-                             ident, esc((title + " " + info["name"]).lower()), self.mon_sprite(boss, 72), esc(title), where[on],
+                         '<p class="muted">%s. %s</p><p class="nums"><span><b>%s</b> HP</span><span><b>%d</b> DEF</span></p><p>%s</p></div></article>' % (
+                             ident, esc((title + " " + info["name"]).lower()), self.mon_sprite(boss, 72), esc(title), where[on], self.track_button(info["name"]),
                              "{:,}".format(info["hp"]), info["def"], esc(self.CAMP_NOTES[key])))
             self.index.append({"p": "Enemies", "h": title, "u": "enemies.html#" + ident, "t": ("A sealed waystone's guardian. " if guards else "A Realm 2 camp. ") + self.CAMP_NOTES[key]})
         return '<div class="evs">%s</div>' % "".join(cards)
@@ -1087,6 +1189,13 @@ class Wiki:
                          '<span>%s</span></span></a>' % (page, self.sp.html(pic, 56, name), esc(name), esc(what)))
         return '<div class="places">%s</div>' % "".join(cards)
 
+    def pet_sprite(self, p):
+        return self.sp.html(self.d.texture(p["pet"]) or self.d.texture(p["item"]), 40, p["name"])
+
+    @staticmethod
+    def pet_anchor(p):
+        return "pet-" + slugify(p["item"].replace(" Generator", ""))
+
     def pet_tip(self, p):
         """A pet's numbers, shown when the pointer is on its card: its damage from level 1 to its last,
         its healing and what else it does, worked out as the game does (wiki_gear's pet math)."""
@@ -1122,25 +1231,28 @@ class Wiki:
             '<span class="pt-row"><span class="pt-k">%s</span><span class="pt-v">%s</span></span>' % (k, v) for k, v in rows))
 
     def gen_pet_gallery(self, used):
-        """Every pet, by size: its sprite, its name and where its generator comes from."""
-        d, parts = self.d, ['<div class="find"><input type="search" placeholder="Find a pet, or where it drops" '
-                            'data-filter=".pet" aria-label="Find a pet"></div>']
-        pets = [p for p in d.pets() if p["size"] and p["pet"] in d.objects]
+        """Every pet, by size: its sprite, its name, and where its generator comes from and how often."""
+        parts = ['<div class="find"><input type="search" placeholder="Find a pet, or where it drops" '
+                 'data-filter=".pet" aria-label="Find a pet"></div>']
+        pets = list(self.pets.pets.values())
         for size in ("Huge", "Large", "Medium", "Small", "Tiny"):
             group = sorted([p for p in pets if p["size"] == size], key=lambda p: p["name"].lower())
             if not group:
                 continue
             cards = []
             for p in group:
-                drops = bw.unique([(m, c) for m, c in self.gen.idx.get(p["item"], []) if c and not bw.HIDDEN_MONSTER.search(m)], d)
-                where = "Drops from " + bw.who(d, drops[0][0]) if drops else (
-                    "Nexus Bazaar, %d fame" % self.gen.bazaar[p["item"]][0] if p["item"] in self.gen.bazaar
-                    else self.gen.realm_pass.pet_source(p["item"]) or "")
-                if not where:
+                rows = self.pets.sources(p["item"])
+                if rows:
+                    where = self.pets.lines(rows)
+                    words = " ".join(" ".join(names) + " " + place for _, names, place, _ in rows)
+                else:
+                    words = self.pets.otherwise(p["item"])
+                    where = '<small class="pet-src">%s</small>' % words
+                    words = re.sub(r"<[^>]+>|&middot;", "", words)
+                if not words:
                     continue  # nothing gives it now
-                cards.append('<div class="pet" tabindex="0" data-search="%s">%s<span><b>%s</b><small>%s</small></span>%s</div>' % (
-                    esc((p["name"] + " " + where).lower()), self.sp.html(d.texture(p["pet"]) or d.texture(p["item"]), 40, p["name"]),
-                    esc(p["name"]), esc(where), self.pet_tip(p)))
+                cards.append('<div class="pet" id="%s" tabindex="0" data-search="%s">%s<span><b>%s</b>%s</span>%s</div>' % (
+                    self.pet_anchor(p), esc((p["name"] + " " + words).lower()), self.pet_sprite(p), esc(p["name"]), where, self.pet_tip(p)))
             ident = slugify(size + " pets")
             used.add(ident)
             parts.append('<section><h3 id="%s">%s <span class="count">%d</span></h3><div class="pets">%s</div></section>' % (
@@ -1171,7 +1283,7 @@ class Wiki:
 
     GEN = {"home-tiles": gen_home_tiles, "nexus": gen_nexus, "pet-gallery": gen_pet_gallery, "classes": gen_classes, "class-picker": gen_class_picker,
            "potions": gen_potions, "bags": gen_bags, "tiers": gen_tiers, "dungeons": gen_dungeons,
-           "bosses": gen_bosses, "realm": gen_realm, "events": gen_events, "camps": gen_camps, "guardians": gen_guardians, "lairs": gen_lairs, "equipment": gen_equipment,
+           "bosses": gen_bosses, "realm": gen_realm, "lands": gen_lands, "events": gen_events, "camps": gen_camps, "guardians": gen_guardians, "lairs": gen_lairs, "equipment": gen_equipment,
            "empowered-items": gen_empowered_items,
            "dps-calculator": lambda self, used: self.dps.form(used), "dps-weapons": lambda self, used: self.dps.weapons_table(used),
            "dps-best": lambda self, used: self.dps.best(used), "dps-example": lambda self, used: self.dps.example(used),

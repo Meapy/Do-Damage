@@ -162,7 +162,7 @@ redis-cli -p 6379 hget names MEAPY
 ```
 
 - **Logs:** `/opt/bsk/build/live/<slot>/logs/wServer/`, `/opt/bsk/build/live/proxy.log` and
-  `deploy.log`, `/opt/bsk/app/logs/`, and the journal.
+  `deploy.log`, `/opt/bsk/app/logs/` (`chat/` in it is the dashboard's, docs/website.md), and the journal.
 - **Deploys inside the service:** the world servers belong to `bsk-world`, so a deploy starts the new
   one through the proxy (`rolling_restart.py request update`, `deploy.request` in
   `/opt/bsk/build/live`).
@@ -207,7 +207,8 @@ redis-cli -p 6379 hget names MEAPY
 ## Setting up a new VPS
 
 1. Ubuntu 24.04 with a domain whose A record points at it, TCP 22, 80, 443, 8080 and 2051 open, and ssh
-   by key as a user with passwordless `sudo`. 4 GB of RAM is enough, 8 GB comfortable.
+   by key as a user with passwordless `sudo` (the first deploy turns password sign-ins off,
+   `keys-only-ssh.sh`). 4 GB of RAM is enough, 8 GB comfortable.
 2. On the PC: the .NET 8 SDK, Rust with `wasm32-unknown-unknown` and `wasm-bindgen-cli`, and WSL Ubuntu
    24.04 with Rust and `build-essential`, which builds the Linux gateway.
 3. Copy `deploy/vps.example.json` to `deploy/vps.local.json` and fill it in.

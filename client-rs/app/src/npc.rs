@@ -28,7 +28,7 @@ pub mod stat {
 /// (`DbAccount.PotionStorageUpgradeCost`, fame).
 pub const NAME_CHANGE_PRICE: i32 = 50_000;
 pub const GUILD_PRICE: i32 = 1000;
-pub const STORAGE_UPGRADE_PRICE: i32 = 1000;
+pub const STORAGE_UPGRADE_PRICE: i32 = 2000;
 
 /// An NPC with a panel, by its object class.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]

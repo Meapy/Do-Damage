@@ -38,7 +38,7 @@ class Calculator:
             self.tables = json.load(f)
         self.gear = {it["id"]: it for it in wiki.equip.items}
         self.item_slug, self.monster_slug = {}, {}
-        self._monsters = self._data = None
+        self._monsters = self._data = self._places = None
 
     # --- what's in it ---------------------------------------------------------------------------
     @staticmethod
@@ -75,6 +75,11 @@ class Calculator:
     def places(self):
         """{monster: (where it's found, its page or None)}: its dungeon, else its part of the realm, else
         the Arena. A monster that's nowhere isn't in it."""
+        if self._places is None:
+            self._places = self._find_places()
+        return self._places
+
+    def _find_places(self):
         w, d = self.w, self.w.d
         out = {}
 
@@ -93,12 +98,15 @@ class Calculator:
             out[b["empowered"]] = (out[b["boss"]][0] + ", raised with a Necromantic Relic", "endgame.html#raising-an-elder-boss")
         put(["Christmas Oryx"], "Oryx's Chamber, in December", None)
         realm, sets = wd.realm(), os.listdir(os.path.join(CORE, "setpieces"))
+        import wiki_lands
         import wiki_site
         for title, _, keys in wiki_site.REALM_BANDS:
             put([m for k in keys for m in realm["zones"].get(k, [])], title, "enemies.html#" + bw.slugify(title))
         put(realm["gods"], "The Godlands", "enemies.html#the-godlands")
         put(list(self.tables["realm"]) + realm["events"], "A realm event", "enemies.html")
         lands = enemies("worlds/realm2/Realm2Themes.cs") + enemies("worlds/realm2/Realm2Camps.cs")
+        for land in w.lands.lands[len(wiki_lands.BASE):]:
+            put([land["event"]] + land["quests"] + land["mobs"] + land["rare"], land["title"], land["href"])
         put(lands, "Realm 2", "endgame.html#realm-2")
         floors = wd._read(os.path.join(wd.SRC, "Shared", "crucible", "CrucibleRules.cs"))
         tower = re.findall(r'new CrucibleFloor\(\d+, "[^"]+", "[^"]+", "([^"]+)"', floors)

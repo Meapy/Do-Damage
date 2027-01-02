@@ -44,6 +44,24 @@
       </Texture>
       <SlotTypes>0, 0, 0, 0, 0, 0, 0, 0</SlotTypes>
    </Object>
+   <Object type="0x0745" id="Hard Mode Reward Chest">
+      <Class>OneWayContainer</Class>
+      <Container/>
+      <Texture>
+         <File>hardVault8x8</File>
+         <Index>1</Index>
+      </Texture>
+      <Size>120</Size>
+      <SlotTypes>0, 0, 0, 0, 0, 0, 0, 0</SlotTypes>
+   </Object>
+   <Object type="0x0746" id="Hard Mode Reward Chest Closed">
+      <Class>ClosedGiftChest</Class>
+      <Texture>
+         <File>hardVault8x8</File>
+         <Index>2</Index>
+      </Texture>
+      <Size>120</Size>
+   </Object>
    <Object type="0x0505" id="Closed Vault Chest">
       <Class>ClosedVaultChest</Class>
       <Texture>

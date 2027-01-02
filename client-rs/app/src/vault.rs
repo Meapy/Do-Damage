@@ -15,7 +15,8 @@
 //! in the world (`draw_marker`).
 //!
 //! The Hard Mode chests (`HardVault.cs`) are a section of their own after the others, in red (first
-//! for a Hard Mode character, whose items go only there, and which takes out only those). An empty chest's button moves it to the
+//! for a Hard Mode character, whose items go only there, and which takes out only those). Before
+//! them comes that character's reward chest, a gift chest of its own (both flags: `HardGiftChest`). An empty chest's button moves it to the
 //! other section; the chest then stands in the other court, and the marker shows where.
 
 use crate::forge::Category;
@@ -72,6 +73,9 @@ enum Hit {
     /// The sorted grid's space around its items: a drop there goes into the first free chest slot.
     Grid,
 }
+
+/// Rewards past the reward chest's room.
+const REWARDS_WAIT: &str = mark("These rewards wait for room: empty the reward chest to bring them out.");
 
 /// The slots of a vault chest.
 const SLOTS: usize = 8;
@@ -256,19 +260,19 @@ impl Vault {
         self.row = 0;
     }
 
-    /// Which section a chest shows in: 0 ours to fill, 1 the other, 2 the gifts. A Hard Mode
-    /// character's own are the Hard Mode chests.
+    /// Which section a chest shows in: 0 the Hard Mode character's rewards, 1 ours to fill, 2 the
+    /// other, 3 the gifts. A Hard Mode character's own are the Hard Mode chests.
     fn section(&self, c: usize) -> usize {
         match self.chests[c] {
-            Chest { gift: true, .. } => 2,
-            Chest { hard, .. } => usize::from(hard != self.hard),
+            Chest { gift: true, hard, .. } => if hard { 0 } else { 3 },
+            Chest { hard, .. } => 1 + usize::from(hard != self.hard),
         }
     }
 
     /// The chests shown laid out `cols` across, each section from a new row (`None`: a space).
     fn grid(&self, cols: usize) -> Vec<Option<usize>> {
         let mut grid: Vec<Option<usize>> = Vec::new();
-        for section in 0..3 {
+        for section in 0..4 {
             if self.sections && self.chests.iter().any(|c| c.hard) {
                 grid.resize(grid.len().next_multiple_of(cols), None);
             }
@@ -293,8 +297,9 @@ impl Vault {
         let vault = |p: Place| matches!(p, Place::Chest(..)) && !self.gift(p);
         let own = matches!(from, Place::Chest(c, s) if self.own.contains(&(c, s)));
         let locked = !own && matches!(from, Place::Chest(c, s) if self.seals.get(&(c, s)).is_some_and(|s| s.3));
-        if self.hard && vault(from) && !(vault(to) && a == b) && !(own && !vault(to)) {
-            Some(tr("Hard Mode: this character takes out of the vault only what it put in."))
+        let gift = self.gift(from) && !a;
+        if self.hard && (gift || vault(from) && !(vault(to) && a == b) && !(own && !vault(to))) {
+            Some(tr("Hard Mode: this character takes out of the vault only what it put in and the rewards it earned itself."))
         } else if self.hard && vault(to) && !b {
             Some(tr("Hard Mode: this character's items go in the Hard Mode chests."))
         } else if locked && a != b {
@@ -313,7 +318,7 @@ impl Vault {
             && self.chests[c].pos.is_some()
             && !self.chests[c].gift
             && self.items[c].iter().all(Option::is_none)
-            && (!self.chests[c].hard || self.chests.iter().filter(|c| c.hard).count() > 1)
+            && (!self.chests[c].hard || self.chests.iter().filter(|c| c.hard && !c.gift).count() > 1)
     }
 
     /// The sorted grid's items: those matching the search, in the chosen order, the chest and
@@ -375,41 +380,35 @@ impl Vault {
         self.movable() && self.chests.get(c).is_some_and(|c| c.gift && c.pos.is_none())
     }
 
-    /// A chest's name: "Chest 3", "Gift chest 1" (the gift chests come after the vault's), or
-    /// "Waiting gifts 1" (after the gift chests).
+    /// A chest's name: "Chest 3", "Gift chest 1", "Waiting gifts 1", or a Hard Mode character's
+    /// "Reward chest" and "Waiting rewards 1".
     fn name(&self, c: usize) -> String {
-        let vault = self.chests.iter().filter(|c| !c.gift).count();
-        if self.waiting(c) {
-            let first = (0..self.chests.len()).find(|&k| self.waiting(k)).unwrap_or(c);
-            tf!("Waiting gifts {n}", n = c - first + 1)
-        } else if c >= vault {
-            tf!("Gift chest {n}", n = c - vault + 1)
-        } else if self.chests[c].hard {
-            tf!("Hard Mode chest {n}", n = self.number(c))
-        } else {
-            tf!("Chest {n}", n = self.number(c))
+        let n = self.number(c);
+        match (self.chests[c].gift, self.chests[c].hard, self.waiting(c)) {
+            (true, true, true) => tf!("Waiting rewards {n}", n),
+            (true, true, false) => tr("Reward chest").to_owned(),
+            (true, false, true) => tf!("Waiting gifts {n}", n),
+            (true, false, false) => tf!("Gift chest {n}", n),
+            (false, true, _) => tf!("Hard Mode chest {n}", n),
+            (false, false, _) => tf!("Chest {n}", n),
         }
     }
 
-    /// A chest's mark on the sorted grid's items: its number, G and its number, or W and its
-    /// number for waiting gifts.
+    /// A chest's mark on the sorted grid's items: its number, after H for a Hard Mode chest, G for
+    /// a gift chest, R for the reward chest and W for what waits for room in either.
     fn badge(&self, c: usize) -> String {
-        let vault = self.chests.iter().filter(|c| !c.gift).count();
-        if self.waiting(c) {
-            let first = (0..self.chests.len()).find(|&k| self.waiting(k)).unwrap_or(c);
-            format!("W{}", c - first + 1)
-        } else if c >= vault {
-            format!("G{}", c - vault + 1)
-        } else if self.chests[c].hard {
-            format!("H{}", self.number(c))
-        } else {
-            self.number(c).to_string()
-        }
+        let kind = match (self.chests[c].gift, self.chests[c].hard, self.waiting(c)) {
+            (true, _, true) => "W",
+            (true, hard, false) => if hard { "R" } else { "G" },
+            (false, hard, _) => if hard { "H" } else { "" },
+        };
+        format!("{kind}{}", self.number(c))
     }
 
-    /// A vault chest's number in its section, from 1.
+    /// A chest's number among those of its kind, from 1.
     fn number(&self, c: usize) -> usize {
-        self.chests[..=c].iter().filter(|o| o.hard == self.chests[c].hard).count()
+        let kind = |k: usize| (self.chests[k].gift, self.chests[k].hard, self.waiting(k));
+        (0..=c).filter(|&k| kind(k) == kind(c)).count()
     }
 
     fn waiting_place(&self, p: Place) -> bool {
@@ -421,7 +420,8 @@ impl Vault {
     fn swap(&mut self, a: Place, b: Place) -> Vec<Act> {
         let (Some((ida, ia)), Some((idb, ib))) = (self.at(a), self.at(b)) else { return Vec::new() };
         if a != b && (self.waiting_place(a) || self.waiting_place(b)) {
-            self.message = Some(tr("These gifts wait for room: empty a gift chest to bring them out.").into());
+            let rewards = self.in_hard(a) || self.in_hard(b);
+            self.message = Some(if rewards { tr(REWARDS_WAIT) } else { tr("These gifts wait for room: empty a gift chest to bring them out.") }.into());
             return Vec::new();
         }
         if a == b || (ia < 0 && ib < 0) || ida < 0 || idb < 0 {
@@ -430,7 +430,8 @@ impl Vault {
         let gives = |from: Place, to: Place, to_item: i32| !self.gift(from) || (matches!(to, Place::Inv(_)) && to_item < 0);
         let takes = |p: Place, item: i32| !self.gift(p) || item < 0;
         if (self.gift(a) || self.gift(b)) && !(gives(a, b, ib) && gives(b, a, ia) && takes(a, ib) && takes(b, ia)) {
-            self.message = Some(tr("Gift chests only give: take their items into an empty inventory slot.").into());
+            let rewards = self.gift(a) && self.in_hard(a) || self.gift(b) && self.in_hard(b);
+            self.message = Some(if rewards { tr("The reward chest only gives: take its items into an empty inventory slot.") } else { tr("Gift chests only give: take their items into an empty inventory slot.") }.into());
             return Vec::new();
         }
         if let Some(why) = self.held(a, b).or_else(|| self.held(b, a)) {
@@ -797,7 +798,7 @@ impl Vault {
             for (n, &c) in grid.iter().skip(self.row * self.cols).take(self.cols * self.rows).enumerate() {
                 let Some(c) = c else { continue };
                 let cr = [gx + (n % self.cols) as f32 * (card_w + cgap), gy + (n / self.cols) as f32 * (card_h + rgap), card_w, card_h];
-                let title_color = if marked == Some(c) || self.chests[c].gift { color::GOLD } else if self.chests[c].hard { crate::screens::HARD_RED } else { color::TEXT };
+                let title_color = if marked == Some(c) || self.chests[c].gift && !self.chests[c].hard { color::GOLD } else if self.chests[c].hard { crate::screens::HARD_RED } else { color::TEXT };
                 self.card(ui, cr, c, title_color, s);
             }
         } else {
@@ -884,8 +885,9 @@ impl Vault {
                 lines.push(crate::hud::Line::gap());
                 lines.push(crate::hud::Line::new(&tf!("In {found}", found = self.name(chest)), 12.0, true, color::GOOD));
                 if self.waiting_place(place) {
-                    lines.push(crate::hud::Line::new(tr("These gifts wait for room: empty a gift chest to bring them out."), 12.0, false, color::TEXT_DIM));
-                } else if self.movable() && self.gift(place) {
+                    let why = if self.in_hard(place) { tr(REWARDS_WAIT) } else { tr("These gifts wait for room: empty a gift chest to bring them out.") };
+                    lines.push(crate::hud::Line::new(why, 12.0, false, color::TEXT_DIM));
+                } else if self.movable() && self.gift(place) && self.held(place, Place::Inv(4)).is_none() {
                     lines.push(crate::hud::Line::new(tr("Click: to your inventory"), 12.0, false, color::TEXT_DIM));
                 } else if self.movable() && self.held(place, Place::Inv(4)).is_some() {
                     lines.push(crate::hud::Line::new(tr("Right-click: mark the chest"), 12.0, false, color::TEXT_DIM));
@@ -1001,6 +1003,30 @@ mod tests {
         // a click sends an item to the right one
         assert_eq!(vault(true).send_across(inv)[0], Act::Swap((9, 4, 103), (2, 2, -1)));
         assert_eq!(vault(false).send_across(inv)[0], Act::Swap((9, 4, 103), (1, 1, -1)));
+    }
+
+    /// The reward chest comes first, gives to its character alone and takes nothing; the account's
+    /// gifts stay out of a Hard Mode character's reach.
+    #[test]
+    fn a_hard_mode_characters_rewards() {
+        let with = || {
+            let mut v = vault(true);
+            for (id, hard) in [(4, true), (5, false), (-1, true), (-1, false)] {
+                v.chests.push(Chest { id, pos: (id >= 0).then_some((0.0, 0.0)), gift: true, hard });
+                v.items.push([Some((200, [0; 4])); SLOTS]);
+                v.shown.push(v.shown.len());
+            }
+            v
+        };
+        let v = with();
+        assert_eq!(v.grid(2), [Some(3), Some(5), Some(1), None, Some(0), Some(2), Some(4), Some(6)]);
+        assert_eq!([3, 4, 5, 6].map(|c| v.name(c)), ["Reward chest", "Gift chest 1", "Waiting rewards 1", "Waiting gifts 1"]);
+        assert_eq!([1, 3, 4, 5].map(|c| v.badge(c)), ["H1", "R1", "G1", "W1"]);
+        assert!(!v.can_move(1));
+        let (inv, free) = (Place::Inv(4), Place::Inv(5));
+        let moved = |a, b| !with().swap(a, b).is_empty();
+        assert!(moved(Place::Chest(3, 0), free) && !moved(Place::Chest(3, 0), inv) && !moved(inv, Place::Chest(3, 0)));
+        assert!(!moved(Place::Chest(4, 0), free) && !moved(Place::Chest(5, 0), free) && !moved(Place::Chest(3, 0), Place::Chest(1, 5)));
     }
 
     #[test]

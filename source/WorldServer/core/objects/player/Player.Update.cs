@@ -99,7 +99,7 @@ namespace WorldServer.core.objects
             if (entity.Dead)
                 return false;
             // players, and the Lantern Company as they are, stay on the map wherever they stand
-            if (entity == Quest || entity is Player)
+            if (entity == Quest || entity is Player || World.SeenEverywhere.Contains(entity))
                 return true;
             return (entity is adventurers.Adventurer || StaysInSight((int)entity.X, (int)entity.Y)) && entity.CanBeSeenBy(this);
         }
@@ -459,6 +459,10 @@ namespace WorldServer.core.objects
                 if (_activeTiles.Contains(intPoint.X, intPoint.Y) && _newObjects.Add(entity))
                     update.NewObjs.Add(entity.ToDefinition());
             }
+
+            foreach (var entity in World.SeenEverywhere)
+                if (!entity.Dead && entity.Id != -1 && _newObjects.Add(entity))
+                    update.NewObjs.Add(entity.ToDefinition());
 
             if (Quest != null && _newObjects.Add(Quest))
                 update.NewObjs.Add(Quest.ToDefinition());

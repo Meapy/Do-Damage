@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Linq;
 using Shared;
+using Shared.database;
 using Shared.isc;
 using Shared.isc.data;
 using WorldServer.core.objects;
@@ -15,6 +16,22 @@ namespace WorldServer.core.miscfile
         private readonly GameServer GameServer;
 
         public ChatManager(GameServer gameServer) => GameServer = gameServer;
+
+        /// <summary>Records a line for the staff dashboard's Chat tab.</summary>
+        public void Log(string channel, Player src, string text, int to = 0, string toName = null, int group = 0, string groupName = null) =>
+            ChatLog.Add(GameServer.Database.Conn, new ChatLine
+            {
+                Channel = channel,
+                From = src.AccountId,
+                Name = src.Name,
+                To = to,
+                ToName = toName,
+                Group = group,
+                GroupName = groupName,
+                World = src.World?.GetDisplayName(),
+                Server = GameServer.Configuration.serverInfo.name,
+                Text = text
+            });
 
         private static string NameTag(string title)
         {
@@ -73,6 +90,7 @@ namespace WorldServer.core.miscfile
             if (string.IsNullOrWhiteSpace(text))
                 return true;
 
+            Log(ChatLog.Guild, src, text, group: src.Client.Account.GuildId, groupName: src.Guild);
             GameServer.InterServerManager.Publish(Channel.Chat, new ChatMsg()
             {
                 Type = ChatType.Guild,
@@ -94,6 +112,7 @@ namespace WorldServer.core.miscfile
             if (string.IsNullOrWhiteSpace(text))
                 return true;
 
+            Log(ChatLog.All, src, text);
             GameServer.InterServerManager.Publish(Channel.Chat, new ChatMsg()
             {
                 Type = ChatType.All,
@@ -122,6 +141,7 @@ namespace WorldServer.core.miscfile
 
         public void HelpCall(Player src)
         {
+            Log(ChatLog.Help, src, src.World.GetDisplayName());
             GameServer.InterServerManager.Publish(Channel.Chat, new ChatMsg()
             {
                 Type = ChatType.HelpCall,
@@ -161,6 +181,7 @@ namespace WorldServer.core.miscfile
             if (string.IsNullOrWhiteSpace(text))
                 return true;
 
+            Log(ChatLog.Party, src, text, group: src.Client.Account.PartyId);
             GameServer.InterServerManager.Publish(Channel.Chat, new ChatMsg()
             {
                 Type = ChatType.Party,
@@ -229,6 +250,7 @@ namespace WorldServer.core.miscfile
                 Title = player.Pass != null && player.Pass.ShowsTitle ? Text.TitleGilded : (byte)0
             };
 
+            Log(ChatLog.Local, player, text);
             // a player who is leaving has no account any more: skip them
             SendTextPacket(player, tp, p => p.Client.Account is { } account && !account.IgnoreList.Contains(player.AccountId));
         }
@@ -265,14 +287,16 @@ namespace WorldServer.core.miscfile
             if (id == 0)
                 return false;
 
-            if (!GameServer.Database.AccountLockExists(id))
+            // staff who wrote to them on the dashboard read the answer there, in the game or not
+            var answer = ChatLog.MayAnswer(GameServer.Database.Conn, id, src.AccountId);
+            if (!answer && !GameServer.Database.AccountLockExists(id))
                 return false;
 
             var acc = GameServer.Database.GetAccount(id);
             if (acc == null)
                 return false;
 
-            if (acc.Hidden)
+            if (acc.Hidden && !answer)
                 return false;
 
             GameServer.InterServerManager.Publish(Channel.Chat, new ChatMsg()
@@ -288,8 +312,8 @@ namespace WorldServer.core.miscfile
                 SrcIP = src.Client.IpAddress
             });
 
-            var world = src.World;
-            StaticLogger.Instance.Info($"[{world.IdName}({world.Id})] <{src.Name}> -> <{acc.Name}> | {text}");
+            // not in the server's log file, which is never cleared
+            Log(ChatLog.Tell, src, text, id, acc.Name);
             return true;
         }
 
@@ -405,6 +429,31 @@ namespace WorldServer.core.miscfile
                                 && !client.Account.IgnoreList.Contains(e.Content.From));
                         foreach (var client in clients)
                             client.Player.AllReceived(e.Content.Stars, from, e.Content.Text, e.Content.Hard);
+                    }
+                    break;
+
+                case ChatType.Local:
+                    {
+                        var account = GameServer.Database.GetAccount(e.Content.From);
+                        var world = GameServer.WorldManager.GetWorld(e.Content.To);
+                        if (account == null || world == null)
+                            return;
+                        var line = new Text()
+                        {
+                            Name = NameTag(account.Title) + account.Name,
+                            ObjectId = -1,
+                            NumStars = e.Content.Stars,
+                            Recipient = "",
+                            Txt = e.Content.Text,
+                            // staff's pink, as Say has it
+                            NameColor = 0xF52476,
+                            TextColor = 0xDF63FD
+                        };
+                        world.Post(() => world.ForeachPlayer(player =>
+                        {
+                            if (player?.Client?.Account is { } to && !to.IgnoreList.Contains(account.AccountId))
+                                player.Client.SendPacket(line);
+                        }));
                     }
                     break;
 

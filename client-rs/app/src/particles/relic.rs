@@ -169,8 +169,9 @@ pub mod look {
     /// Sharklord) a fin to pos1 over `duration` ms, and jaws there pos2.x across;
     /// `object_type` the spell's tier, 16 more for a Megalodon.
     pub const MAW: u8 = 70;
-    /// The Sharklord (the target) feeding on pos2.x enemies bitten round pos1.
-    pub const FEED: u8 = 71;
+    /// Retired: the Sharklord healing off its bites. It draws nothing; the number isn't used again.
+    #[cfg(test)]
+    pub const RETIRED_FEED: u8 = 71;
     /// The Scroll of the Unwilling (`Player.Unwilling.cs`): an enemy that fell near a Summoner's
     /// summons rising at pos1 as a frozen thrall (the target) for `duration` ms: frost spreading,
     /// ice climbing up out of the ground, its soul pulled back in; mist round it while it lasts.
@@ -293,8 +294,10 @@ pub mod look {
     /// The Crucible's first five champions heard, with nothing to see (`ChampionSounds.cs`;
     /// `bosssound.rs`).
     pub const HEARD: u8 = 137;
+    /// A Palemaster's pale hand and the souls it drags out (`Player.PaleHand.cs`; drawn by `soul.rs`).
+    pub const SOUL: u8 = 138;
     /// (the last that's drawn)
-    pub const LAST: u8 = 136;
+    pub const LAST: u8 = 138;
 }
 
 /// Falling, tiles a millisecond each millisecond (12 tiles a second each second).
@@ -1007,9 +1010,14 @@ impl Particles {
             self.decree_look(e, look, world, now);
             return;
         }
+        // and the Palemaster's hand
+        if look == look::SOUL {
+            self.soul_look(e, world, now);
+            return;
+        }
         // and the Sharklord's Maw of the Deep
-        if (look::MAW..=look::FEED).contains(&look) {
-            self.maw_look(e, look, world, now);
+        if look == look::MAW {
+            self.maw_look(e, world, now);
             return;
         }
         // and the Vaelith's Descent
@@ -2534,8 +2542,12 @@ impl Particles {
                 self.test_decree(which, world, now);
                 return;
             }
-            look::MAW..=look::FEED => {
-                self.test_maw(which, world, now);
+            look::MAW => {
+                self.test_maw(world, now);
+                return;
+            }
+            look::SOUL => {
+                self.test_soul(world, now);
                 return;
             }
             look::FOLD..=look::LANCES => {

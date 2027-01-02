@@ -2,6 +2,7 @@
 using Shared.resources;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using WorldServer.core.objects.containers;
 using WorldServer.core.objects.inventory;
 using WorldServer.core.structures;
@@ -22,7 +23,25 @@ namespace WorldServer.core.objects
             entity.ApplyConditionEffect(ConditionEffectIndex.Invincible, -1);
             entity.Move(X, Y);
             entity.Z = Z;
+            // (a second Drake Egg brings a fresh drake, not a second one)
+            if (eff.NoStack)
+                foreach (var old in World.StaticObjects.Values.Where(e => e.AllyOwnerId == Id && e.ObjectType == entity.ObjectType).ToList())
+                    World.LeaveWorld(old);
             World.EnterWorld(entity);
+            LeavesInTime(entity, eff);
+        }
+
+        // What an item puts down does its work, and goes, by its behaviour (BehaviorDb.Allies). One without
+        // any (some old toys) stood there for as long as the world did: it goes after its duration, or 30 s.
+        private void LeavesInTime(Entity helper, ActivateEffect eff)
+        {
+            if (GameServer.BehaviorDb.Definitions.ContainsKey(helper.ObjectType))
+                return;
+            World.StartNewTimer(eff.DurationMS > 0 ? eff.DurationMS : 30000, (world, t) =>
+            {
+                if (helper.World == world)
+                    world.LeaveWorld(helper);
+            });
         }
 
         // On a test stack (serverSettings.testStack), each world entered: the character maxed as

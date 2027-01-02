@@ -12,7 +12,8 @@ namespace WorldServer.core
     // Shared.resources.HardMode). Self-found: nothing from another player, nothing out of any vault,
     // no public bag; its own loot bags and the bags it drops are tied to it (Container.BagChar).
     // Anything it puts in its vault is sealed to it (ItemData.Sealed) until it dies: it can take it
-    // back out, and nobody else can.
+    // back out, and nobody else can. The quest and community goal rewards it earned itself wait in a
+    // reward chest of its own there (HardGiftChest).
     // On the Marketplace it sells and doesn't buy, and the Broker keeps Marketplace.HardModeTaxPercent.
     public static class HardModeRules
     {
@@ -24,7 +25,7 @@ namespace WorldServer.core
         public const string NoShop = "Hard Mode: the only items this character can buy are Backpacks and Loot Drop Potions.";
         public const string OneLootBoost = "Hard Mode: only one loot boost at a time. Use this when the one running ends.";
         public const string NoForge = "Hard Mode: this character forges and imprints only with what it carries.";
-        public const string NoTake = "Hard Mode: this character takes out of the vault only what it put in.";
+        public const string NoTake = "Hard Mode: this character takes out of the vault only what it put in and the rewards it earned itself.";
         public const string TakeFirst = "Hard Mode: take it out of the vault before using it.";
         public const string NoBag = "Hard Mode: this character uses only the bags it found or dropped.";
         public const string NoStorage = "Hard Mode: this character can put things in, not take them out.";
@@ -59,7 +60,11 @@ namespace WorldServer.core
             : item.ObjectId == resurrection.BossResurrection.RelicId ? Shared.resources.HardMode.RelicMultiplier
             : 1;
 
-        public static readonly string VaultFull = $"Hard Mode: this character's vault space is full ({Shared.resources.HardMode.VaultSpace} items).";
+        // The items this character may have sealed at once: twice as many while its pass is Gilded.
+        // Once that season ends, what's over stays its own, and nothing more goes in until there's room.
+        public static int VaultSpace(Player player) => Shared.resources.HardMode.VaultSpaceFor(player.Pass?.IsGilded == true);
+
+        private static string VaultFull(int space) => $"Hard Mode: this character's vault space is full ({space} items).";
 
         // the items sealed to this character in its vault's chests
         public static int SealedCount(Player player)
@@ -86,6 +91,10 @@ namespace WorldServer.core
         // one of those in the vault's Hard Mode section
         public static bool IsHardChest(Entity e) => e is Container c && c.ObjectType == HardVault.ChestType;
 
+        // the reward chest of the very character playing (its BagChar)
+        public static bool IsOwnRewardChest(Player player, Entity e) =>
+            player.IsHardMode && e is HardGiftChest c && c.BagChar == player.Client.Character.CharId;
+
         // any storage: vault chests (own or the Nexus's), gift chests, the special chest, the guild
         // vault; not a loot bag, nor the player
         public static bool IsStorage(Entity e) =>
@@ -94,7 +103,7 @@ namespace WorldServer.core
         // May this player take from this container (or use what's in it)? A bag tied to a Hard Mode
         // character is that character's alone; a Hard Mode character takes only from its own bags.
         // putting: a swap, where a Hard Mode character may reach its own vault chests to put things
-        // in and take its own back (CheckSwap refuses the rest).
+        // in and take its own back (CheckSwap refuses the rest), and its reward chest to empty it.
         public static bool MayOpen(Player player, Entity e, out string why, bool putting = false)
         {
             why = null;
@@ -107,7 +116,7 @@ namespace WorldServer.core
             }
             if (!player.IsHardMode)
                 return true;
-            if (putting && IsOwnVaultChest(player, c))
+            if (putting && (IsOwnVaultChest(player, c) || IsOwnRewardChest(player, c)))
                 return true;
             if (IsStorage(c))
             {
@@ -132,7 +141,7 @@ namespace WorldServer.core
             }
             if (!MayOpen(player, e, out why))
             {
-                if (IsOwnVaultChest(player, e) && Own(player, DataIn(((IContainer)e).Inventory, slot)))
+                if (IsOwnRewardChest(player, e) || IsOwnVaultChest(player, e) && Own(player, DataIn(((IContainer)e).Inventory, slot)))
                     why = TakeFirst;
                 return false;
             }
@@ -243,10 +252,10 @@ namespace WorldServer.core
                 sealInto = true;
             else if (ownFrom && itemTo != null)
                 sealInto = true;
-            // one chest's worth of the vault: HardMode.VaultSpace items sealed at once (changing one
-            // of its own for another takes no more room)
-            if (sealInto && (itemFrom == null || itemTo == null) && SealedCount(player) >= Shared.resources.HardMode.VaultSpace)
-                return VaultFull;
+            // so many items sealed at once (changing one of its own for another takes no more room)
+            var space = VaultSpace(player);
+            if (sealInto && (itemFrom == null || itemTo == null) && SealedCount(player) >= space)
+                return VaultFull(space);
             return null;
         }
 

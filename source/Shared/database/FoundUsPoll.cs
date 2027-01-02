@@ -61,17 +61,32 @@ namespace Shared.database
             return true;
         }
 
+        // every account's answer and when it gave it (unix seconds, 0 when that isn't known), but `leaveOut`'s
+        private static IEnumerable<(int AccountId, string Answer, long At)> Given(IDatabase db, IReadOnlyCollection<int> leaveOut)
+        {
+            var skip = leaveOut.ToHashSet();
+            foreach (var entry in db.HashGetAll(Key))
+            {
+                if (!entry.Name.TryParse(out int id) || skip.Contains(id))
+                    continue;
+                var parts = entry.Value.ToString().Split('|');
+                yield return (id, parts[0], parts.Length > 1 && long.TryParse(parts[1], out var at) ? at : 0);
+            }
+        }
+
+        /// <summary>Who gave an answer and when (null when that isn't known), the latest first, without `leaveOut`.</summary>
+        public static (int AccountId, DateTime? At)[] Who(IDatabase db, string answer, IReadOnlyCollection<int> leaveOut) =>
+            Given(db, leaveOut).Where(entry => entry.Answer == answer)
+                .OrderByDescending(entry => entry.At).ThenByDescending(entry => entry.AccountId)
+                .Select(entry => (entry.AccountId, entry.At > 0 ? DateTimeOffset.FromUnixTimeSeconds(entry.At).UtcDateTime : (DateTime?)null))
+                .ToArray();
+
         /// <summary>Every answer with how many gave it, ever and since `since`, in the card's order; and how
         /// many closed the card instead. `leaveOut` aren't counted.</summary>
         public static (FoundUsCount[] Answers, int Skipped) Read(IDatabase db, DateTime since, IReadOnlyCollection<int> leaveOut)
         {
             var from = new DateTimeOffset(since.ToUniversalTime()).ToUnixTimeSeconds();
-            var skip = leaveOut.ToHashSet();
-            var given = db.HashGetAll(Key)
-                .Where(entry => !(entry.Name.TryParse(out int id) && skip.Contains(id)))
-                .Select(entry => entry.Value.ToString().Split('|'))
-                .Select(parts => (Answer: parts[0], At: parts.Length > 1 && long.TryParse(parts[1], out var at) ? at : 0))
-                .ToLookup(entry => entry.Answer, entry => entry.At);
+            var given = Given(db, leaveOut).ToLookup(entry => entry.Answer, entry => entry.At);
             return (Options.Select(option => new FoundUsCount(option.Id, option.Label, given[option.Id].Count(), given[option.Id].Count(at => at >= from))).ToArray(),
                 given[Skipped].Count());
         }

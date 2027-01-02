@@ -472,6 +472,8 @@ namespace WorldServer.logic
 
         #region Treasure
 
+        // He asks one of five riddles (the wiki has the answers) and throws in four turtles for the right
+        // answer. Nothing can hurt him, so he leaves no loot: his Skunk is on the Red Turtle.
         .Init("DS Master Rat",
             new State(
                 new ConditionEffectBehavior(ConditionEffectIndex.Invincible, true),
@@ -485,27 +487,27 @@ namespace WorldServer.logic
                     ),
                 new State("First",
                     new Taunt("What time is it?"),
-                    new PlayerTextTransition("Correct!", "Its pizza time!", 20, true, true),
+                    new PlayerTextTransition("Correct!", @"\bit['’]?s pizza time", 20, true, true),
                     new TimedTransition(10000, "Incorrect")
                     ),
                 new State("Second",
                     new Taunt("Where is the safest place in the world?"),
-                    new PlayerTextTransition("Correct!", "Inside my shell.", 20, true, true),
+                    new PlayerTextTransition("Correct!", "inside my shell", 20, true, true),
                     new TimedTransition(10000, "Incorrect")
                     ),
                 new State("Third",
                     new Taunt("What is fast, quiet and hidden by the night?"),
-                    new PlayerTextTransition("Correct!", "A ninja of course!", 20, true, true),
+                    new PlayerTextTransition("Correct!", "a ninja,? of course", 20, true, true),
                     new TimedTransition(10000, "Incorrect")
                     ),
                 new State("Four",
                     new Taunt("How do you like your pizza?"),
-                    new PlayerTextTransition("Correct!", "Extra cheese, hold the anchovies.", 20, true, true),
+                    new PlayerTextTransition("Correct!", "extra cheese,? hold the anchovies", 20, true, true),
                     new TimedTransition(10000, "Incorrect")
                     ),
                 new State("Five",
                     new Taunt("Who did this to me?"),
-                    new PlayerTextTransition("Correct!", "Dr. Terrible, the mad scientist.", 20, true, true),
+                    new PlayerTextTransition("Correct!", @"\b(dr|doctor)\.? terrible", 20, true, true),
                     new TimedTransition(10000, "Incorrect")
                     ),
                 new State("Correct!",
@@ -527,8 +529,7 @@ namespace WorldServer.logic
                     new Shoot(20, 16, projectileIndex: 0, fixedAngle: 0, coolDown: 100000),
                     new Suicide()
                     )
-                ),
-            new ItemLoot("Skunk Generator", 0.01)
+                )
             )
         .Init("DS Blue Turtle",
             new State(
@@ -573,7 +574,8 @@ namespace WorldServer.logic
                 new ItemLoot("Potion of Defense", 0.09),
                 new ItemLoot("Void Blade", 0.01, threshold: 0.03),
                 new ItemLoot("Murky Toxin", 0.025)
-                )
+                ),
+            new ItemLoot("Skunk Generator", 0.01)
             )
 
         #endregion Treasure

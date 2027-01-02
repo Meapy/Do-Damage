@@ -22,6 +22,8 @@ pub enum Button {
     Pass,
     /// Open the vault window.
     Vault,
+    /// Open the Track window.
+    Track,
     Page(Page),
     /// Enter the portal.
     Enter(i32),
@@ -318,6 +320,10 @@ pub struct HudState {
     /// The Realm Pass while a season runs (its tier, what waits), and its key.
     pub pass: Option<crate::pass::HudPass>,
     pub pass_key: String,
+    /// The key bound to the Track window, for its button's hint, and the land we're in, named at
+    /// the minimap's foot.
+    pub track_key: String,
+    pub land: Option<String>,
     /// We're in a vault: the vault window's button shows.
     pub in_vault: bool,
     /// The key bound to Interact, for the portal's Enter button.
@@ -553,9 +559,11 @@ impl Panel {
             let [out, into] = lay.zoom_under();
             panel.buttons.push((Button::Zoom(-1), out));
             panel.buttons.push((Button::Zoom(1), into));
+            panel.buttons.push((Button::Track, lay.track_under()));
         } else {
             panel.buttons.push((Button::Zoom(-1), [mb[0] + mb[2] - 29.0 * s, mb[1] + 11.0 * s, 18.0 * s, 18.0 * s]));
             panel.buttons.push((Button::Zoom(1), [mb[0] + mb[2] - 29.0 * s, mb[1] + 31.0 * s, 18.0 * s, 18.0 * s]));
+            panel.buttons.push((Button::Track, [mb[0] + mb[2] - 29.0 * s, mb[1] + 53.0 * s, 18.0 * s, 18.0 * s]));
         }
         for o in world.objects.values().filter(|_| !covered) {
             let Some(desc) = data.objects.get(&o.object_type) else { continue };
@@ -708,9 +716,9 @@ impl Panel {
         lay.hud_boxes().chain(self.history.iter().copied()).chain(self.zoom_rects()).collect()
     }
 
-    /// The minimap's zoom buttons (under it, beside the compact bar, off the panel).
+    /// The minimap's zoom and Track buttons (under it, beside the compact bar, off the panel).
     fn zoom_rects(&self) -> impl Iterator<Item = [f32; 4]> + '_ {
-        self.buttons.iter().filter(|(b, _)| matches!(b, Button::Zoom(_))).map(|(_, r)| *r)
+        self.buttons.iter().filter(|(b, _)| matches!(b, Button::Zoom(_) | Button::Track)).map(|(_, r)| *r)
     }
 
     /// Whether a screen point is on the HUD (not the world).
@@ -934,11 +942,12 @@ pub fn draw_panel(ui: &mut Ui, lay: &Layout, world: &World, colors: &mut MapColo
     let line = s.max(1.0);
     ui.rect(mini.rect[0], mini.rect[1], line, mini.rect[3], color::BORDER_HI, 1.0);
     ui.rect(mini.rect[0], mini.rect[1] + mini.rect[3] - line, mini.rect[2], line, color::BORDER_HI, 1.0);
-    // Where we are, at the minimap's foot: the realm's (or map's) name.
+    // Where we are, at the minimap's foot: the land's name in the realm, else the map's.
     if !world.name.is_empty() {
         let size = lay.font(11.0);
-        let [mx, my, _, mh] = mini.rect;
-        ui.label(&crate::content::object_name(&world.name), mx + 5.0 * s, my + mh - size * 1.3 - 2.0 * s, size, true, color::TEXT);
+        let [mx, my, mw, mh] = mini.rect;
+        let name = state.land.clone().unwrap_or_else(|| crate::content::object_name(&world.name));
+        ui.label_fit(&name, mx + 5.0 * s, my + mh - size * 1.3 - 2.0 * s, mw - 10.0 * s, size, true, color::TEXT);
     }
     // Zoom in and out, in the corner.
     let levels = minimap_levels(world).len();
@@ -950,6 +959,11 @@ pub fn draw_panel(ui: &mut Ui, lay: &Layout, world: &World, colors: &mut MapColo
         let label = if *d < 0 { "+" } else { "-" };
         let size = lay.font(if lay.compact { 20.0 } else { 13.0 });
         ui.label_mid(*r, label, size, true, if usable { color::TEXT } else { color::TEXT_MUTED });
+    }
+    // The Track window's, under them.
+    for (_, r) in panel.buttons.iter().filter(|(b, _)| *b == Button::Track) {
+        theme::fill(ui.renderer, *r, 4.0 * s, if inside(*r, mouse) { color::CHIP_HI } else { color::CHIP }, 0.9);
+        crate::track::target(ui, r[0] + r[2] / 2.0, r[1] + r[3] / 2.0, r[3] * 0.3, 0.0, color::TEXT);
     }
 
     // The bars under it, and the character card under them.

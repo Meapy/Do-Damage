@@ -206,7 +206,8 @@ pub struct Floater {
     pub others: bool,
 }
 
-/// Damage numbers: red, or purple for a hit that ignored defense (an `ArmorPiercing` shot).
+/// Damage numbers: red, or purple for a hit that ignored defense (an `ArmorPiercing` shot, or any
+/// on an Armor Broken enemy).
 pub const DAMAGE_COLOR: u32 = 0xFF0000;
 pub const PIERCED_COLOR: u32 = 0xC060FF;
 /// A hit the Father's ward took whole: grey (`ward.rs`).
@@ -234,6 +235,13 @@ impl Floater {
     pub fn hit(object_id: i32, amount: i32, pierced: bool, at: i32) -> Self {
         let color = if pierced { PIERCED_COLOR } else { DAMAGE_COLOR };
         Floater { object_id, text: format!("-{amount}"), color, at, life: 1000, others: false }
+    }
+
+    /// A hit the server tells of (`Damage`): purple when it ignored defense, or struck an Armor
+    /// Broken enemy.
+    pub fn told(d: &bsk_proto::messages::Damage, world: &World, data: &GameData, at: i32) -> Self {
+        let broken = world.objects.get(&d.target_id).is_some_and(|o| bsk_world::combat::armor_broken(o.conditions()) && data.objects.get(&o.object_type).is_some_and(|t| t.enemy));
+        Floater::hit(d.target_id, d.damage_amount, d.pierce || broken, at)
     }
 
     /// A hit our ward took whole: its number grey.
@@ -324,6 +332,15 @@ impl Scene<'_> {
     /// Where an object stands on the screen: its ground point, raised by its height.
     pub fn stand(&self, obj: &GameObj) -> [f32; 2] {
         self.camera.to_screen(obj.x, obj.y, self.height(obj))
+    }
+
+    /// Where an enemy's soul stands: just taken, still on its way from its body.
+    fn soul_stand(&self, soul: &GameObj) -> [f32; 2] {
+        let [x, y] = self.stand(soul);
+        let Some(body) = self.world.soul_body(soul) else { return [x, y] };
+        let t = crate::particles::soul::dragged(self.particles.rip(body.id), self.time) as f32;
+        let [bx, by] = self.stand(body);
+        [bx + (x - bx) * t, by + (y - by) * t]
     }
 }
 
@@ -1553,6 +1570,15 @@ pub fn draw(scene: &Scene, renderer: &mut Renderer, redrawer: &mut Redrawer, gro
                 crate::petfx::ground(renderer, &w, &scene.particles.trails, &|x, y| cam.to_screen(x, y, z), scene.time);
             }
         }
+        // the cords from bodies to their souls (`particles/soul.rs`), under both
+        for (_, item) in items.iter().filter(|(_, i)| here(i)) {
+            let Item::Sprite { obj, desc } = item else { continue };
+            let Some(body) = scene.world.soul_body(obj).filter(|b| desc.pale_soul && !hidden(b)) else { continue };
+            let (rip, color) = (scene.particles.rip(body.id), soul_color(obj));
+            let ([sx, sy], [bx, by]) = (scene.soul_stand(obj), scene.stand(body));
+            let up = 0.4 * cam.scale as f32;
+            crate::particles::soul::draw_cord(renderer, [bx, by - up], [sx, sy - up], cam.scale as f32, color, rip.map(|r| r.until - scene.time), scene.time, fade(scene, obj, desc));
+        }
         if let Some(shadow) = redrawer.shadow(renderer).filter(|_| scene.show.shadows) {
             for (_, item) in items.iter().filter(|(_, i)| !under(i) && here(i)) {
                 let Item::Sprite { obj, desc } = item else { continue };
@@ -1623,6 +1649,8 @@ pub fn draw(scene: &Scene, renderer: &mut Renderer, redrawer: &mut Redrawer, gro
     scene.particles.draw_between_air(&cam, renderer);
     // and the Blademasters' cuts
     scene.particles.draw_blades_air(&cam, renderer);
+    // and the Palemasters' hands
+    scene.particles.draw_hands(world, &cam, renderer);
     // and the Stormspire's lightning
     scene.particles.draw_bolts(&cam, renderer);
     crate::prof::mark("v.particles");
@@ -1836,10 +1864,11 @@ pub fn draw(scene: &Scene, renderer: &mut Renderer, redrawer: &mut Redrawer, gro
         let Item::Sprite { obj, desc } = item else { continue };
         let turret = desc.turret_head.is_some();
         // a ghost has no health to show
-        if !(desc.enemy || desc.player || turret) || (desc.no_mini_map && !turret) || fade(scene, obj, desc) <= 0.0 || hidden(obj) || is_ghost(scene, obj, desc) {
+        if !(desc.enemy || desc.player || turret) || (desc.no_mini_map && !turret && !desc.pale_soul) || fade(scene, obj, desc) <= 0.0 || hidden(obj) || is_ghost(scene, obj, desc) {
             continue;
         }
-        let c = obj.conditions();
+        // (a soul's bar is what's left to do to tear it, and it's shut while its body is)
+        let c = scene.world.soul_body(obj).unwrap_or(obj).conditions();
         if bsk_world::condition::has(c, bsk_world::condition::INVINCIBLE)
             || (!desc.player && bsk_world::condition::has(c, bsk_world::condition::INVULNERABLE))
         {
@@ -1854,7 +1883,7 @@ pub fn draw(scene: &Scene, renderer: &mut Renderer, redrawer: &mut Redrawer, gro
         renderer.fill(px - half - border, top - border, 2.0 * (half + border), tall + 2.0 * border, 0x111111, 1.0);
         if hp > 0 && max > 0 {
             let f = hp as f32 / max as f32;
-            let color = if f < 0.2 { 0xE01010 } else if f < 0.5 { 0xFF8010 } else { 0x10FF00 };
+            let color = if desc.pale_soul { soul_color(obj) } else if f < 0.2 { 0xE01010 } else if f < 0.5 { 0xFF8010 } else { 0x10FF00 };
             renderer.fill(px - half, top, 2.0 * half * f.min(1.0), tall, color, 1.0);
         }
         // the Father's ward: a grey layer over the top of the health (`ward.rs`)
@@ -1924,7 +1953,7 @@ pub fn draw(scene: &Scene, renderer: &mut Renderer, redrawer: &mut Redrawer, gro
         let size_pct = obj.stat_int(2).unwrap_or(100) as f32 / 100.0;
         let above = |head: f32| py - head * size_pct * k - 20.0 * k - h - 12.0 * k;
         // over a finer-drawn boss's head, not its face, but on the screen while the boss is
-        let by = match scene.data.objects.get(&obj.object_type).and_then(|d| head_of(scene.sprites, d)) {
+        let by = match scene.data.objects.get(&obj.object_type).and_then(|d| head_of(scene.sprites, d, 4)) {
             Some(head) => above(head.max(40.0)).max(4.0 * k).min(above(40.0)),
             None => above(40.0),
         };
@@ -2115,8 +2144,9 @@ fn pet_wearer(scene: &Scene, obj: &GameObj, desc: &ObjectDesc, k: f32) -> Option
     if alpha <= 0.0 {
         return None;
     }
-    // as tall as it's drawn: a 16-pixel pet (the boss pets, the Lil' Oryxes) twice an 8-pixel one
-    let px = scene.look(obj, desc).map_or(8.0, |l| l.src.w as f32);
+    // as tall as it's drawn: a 16-pixel pet (the boss pets) twice an 8-pixel one, a finer-drawn one (the
+    // Lil' Oryxes) by how high it stands
+    let px = pet_height(scene.sprites, desc).or_else(|| scene.look(obj, desc).map(|l| l.src.w as f32)).unwrap_or(8.0);
     let size = obj.stat_int(2).unwrap_or(desc.min_size) as f32 / 100.0 * (px / 8.0);
     let [x, y] = scene.stand(obj);
     Some(crate::petfx::PetWearer { id: obj.id, x, y, tile: crate::auras::TILE * k, size, fx: fx as u8, alpha })
@@ -2145,15 +2175,21 @@ fn expiry_flash(time: i32, remaining_ms: i32, warning_ms: i32) -> f32 {
     }
 }
 
+/// How many of the old pixels tall a finer-drawn pet is, to the tips of its horns.
+fn pet_height(sprites: &Sprites, desc: &ObjectDesc) -> Option<f32> {
+    Some(head_of(sprites, desc, 20)? / 5.0)
+}
+
 /// How high a finer-drawn creature (`<Detail>`) stands at size 100, in pixels at 1x: up to the first row
-/// of its picture that more than a wisp of it reaches (its fire and sparks go higher).
-fn head_of(sprites: &Sprites, desc: &ObjectDesc) -> Option<f32> {
+/// of its picture that more than a wisp of it reaches (its fire and sparks go higher), one part in
+/// `share` of the picture's width.
+fn head_of(sprites: &Sprites, desc: &ObjectDesc, share: u32) -> Option<f32> {
     let TextureRef::Animated { set, index } = &desc.texture.main else { return None };
     if desc.detail <= 1.0 {
         return None;
     }
     let im = sprites.pixels(sprites.char_src(set, *index, 0, 0)?);
-    let top = im.rows().position(|row| row.filter(|p| p[3] > 0).count() as u32 * 4 > im.width())?;
+    let top = im.rows().position(|row| row.filter(|p| p[3] > 0).count() as u32 * share > im.width())?;
     Some((im.height() - top as u32) as f32 * 5.0 / desc.detail)
 }
 
@@ -2167,6 +2203,9 @@ fn draw_sprite_faded(scene: &Scene, renderer: &mut Renderer, redrawer: &mut Redr
     let alpha = fade(scene, obj, desc) * faded;
     if alpha <= 0.0 {
         return None;
+    }
+    if desc.pale_soul {
+        return draw_soul(scene, renderer, redrawer, obj, alpha);
     }
     let mut look = scene.look(obj, desc)?;
     if headed(obj, desc) {
@@ -2290,6 +2329,60 @@ fn draw_sprite_faded(scene: &Scene, renderer: &mut Renderer, redrawer: &mut Redr
     // Centred on where it stands, not on the canvas: a wide attack frame's canvas is shifted, and
     // the condition icons above would jump to and fro while it shoots.
     Some([px.round(), quad.origin[1]])
+}
+
+/// The colour of the graft that has this soul out (the SOUL_LOOK stat).
+fn soul_color(soul: &GameObj) -> u32 {
+    soul.stat_int(bsk_proto::stat::SOUL_LOOK).filter(|&c| c > 0).unwrap_or(0xE8F4FF) as u32 & 0xFF_FFFF
+}
+
+/// An enemy's soul out of its body (`<PaleSoul/>`, the server's `PaleSoul.cs`): its body as it looks now,
+/// a little smaller, see-through and all in the graft's colour, floating; its two halves come apart as
+/// it nears tearing. One whose body can't be drawn is a wisp. Returns where its bars go.
+fn draw_soul(scene: &Scene, renderer: &mut Renderer, redrawer: &mut Redrawer, obj: &GameObj, alpha: f32) -> Option<[f32; 2]> {
+    const SMALLER: f32 = 0.85;
+    // however big its body, a soul is no taller than this many tiles, or it hides the fight
+    const TALLEST: f32 = 1.9;
+    let cam = scene.camera;
+    let (tile, color) = (cam.scale as f32, soul_color(obj));
+    let [px, py] = scene.soul_stand(obj);
+    let phase = scene.time as f32 / 380.0 + (obj.id % 97) as f32;
+    let py = py - (0.07 + 0.05 * phase.sin()) * tile;
+    let look = scene.world.soul_body(obj).and_then(|b| {
+        let d = scene.data.objects.get(&b.object_type)?;
+        d.model.is_none().then(|| Some((scene.look(b, d)?, (b.stat_int(2).unwrap_or(d.min_size) as f32 / d.detail).round() as i32)))?
+    });
+    let Some((look, size)) = look else {
+        crate::particles::soul::draw_wisp(renderer, px, py, tile, color, scene.time, alpha);
+        return Some([px, py - tile]);
+    };
+    let sprite = redrawer.get_glowing(scene.sprites, renderer, look.src, look.mirror, size, None, color)?;
+    let tall = (sprite.h - 2 * PAD) as f32 / TILE_PX as f32;
+    let k = tile / TILE_PX as f32 * SMALLER.min(TALLEST / tall.max(0.1));
+    let (sw, sh) = (sprite.w as f32 * k, sprite.h as f32 * k);
+    // (a wide attack frame: its body is centred, as in `draw_sprite`)
+    let body = if look.wide { (sprite.w - 2 * PAD) as f32 / 4.0 * k } else { 0.0 };
+    let shift = if look.mirror { -body } else { body };
+    let torn = crate::particles::soul::torn(obj.stat_int(1).unwrap_or(1), obj.stat_int(0).unwrap_or(1));
+    let shiver = if torn > 0.6 { (scene.time as f32 * 0.05).sin() * 0.03 * tile * torn } else { 0.0 };
+    let gap = 0.16 * tile * torn * torn;
+    let part = |c: u32, s: u32| ((c >> s) & 0xFF) as f32 / 255.0;
+    let flicker = 0.92 + 0.08 * (scene.time as f32 / 120.0 + phase).sin();
+    let tint = Tint {
+        mul: [0.45 + 0.55 * part(color, 16), 0.45 + 0.55 * part(color, 8), 0.45 + 0.55 * part(color, 0), 0.72 * flicker * alpha],
+        add: [0.22 * part(color, 16), 0.22 * part(color, 8), 0.22 * part(color, 0)],
+    };
+    let (left, top) = (px + shift - sw / 2.0 + shiver, py - sh);
+    // whole until it starts to come apart: two halves side by side would show the seam
+    if gap < 1.0 {
+        renderer.sprite_filtered(sprite.rect, [0.0, 0.0, 1.0, 1.0], Quad::rect(left, top, sw, sh), tint, Filter::Grey);
+        return Some([px.round(), top]);
+    }
+    for (u, side) in [(0.0, -1.0), (0.5, 1.0)] {
+        let quad = Quad::rect(left + u * sw + side * gap / 2.0, top, sw / 2.0, sh);
+        renderer.sprite_filtered(sprite.rect, [u, 0.0, u + 0.5, 1.0], quad, tint, Filter::Grey);
+    }
+    Some([px.round(), top])
 }
 
 /// Whether it's drawn turned the way it's going now (`<Heading/>`), by its look.

@@ -63,7 +63,7 @@
       <NoMiniMap/>
    </Object>
    <Object type="0x1400" id="Purple Drake">
-      <Class>Character</Class>
+      <Class>GameObject</Class>
       <Texture>
          <File>lofiChar216x8</File>
          <Index>0x30</Index>
@@ -73,7 +73,7 @@
       <NoMiniMap/>
    </Object>
    <Object type="0x1401" id="White Drake">
-      <Class>Character</Class>
+      <Class>GameObject</Class>
       <Texture>
          <File>lofiChar216x8</File>
          <Index>0x31</Index>
@@ -83,7 +83,7 @@
       <NoMiniMap/>
    </Object>
    <Object type="0x1402" id="Blue Drake">
-      <Class>Character</Class>
+      <Class>GameObject</Class>
       <Texture>
          <File>lofiChar216x8</File>
          <Index>0x32</Index>
@@ -93,7 +93,7 @@
       <NoMiniMap/>
    </Object>
    <Object type="0x1403" id="Orange Drake">
-      <Class>Character</Class>
+      <Class>GameObject</Class>
       <Texture>
          <File>lofiChar216x8</File>
          <Index>0x33</Index>
@@ -103,7 +103,7 @@
       <NoMiniMap/>
    </Object>
    <Object type="0x1404" id="Green Drake">
-      <Class>Character</Class>
+      <Class>GameObject</Class>
       <Texture>
          <File>lofiChar216x8</File>
          <Index>0x34</Index>
@@ -113,7 +113,7 @@
       <NoMiniMap/>
    </Object>
    <Object type="0x1405" id="Yellow Drake">
-      <Class>Character</Class>
+      <Class>GameObject</Class>
       <Texture>
          <File>lofiChar216x8</File>
          <Index>0x35</Index>
@@ -231,7 +231,7 @@
       <MaxSize>120</MaxSize>
    </Object>
    <Object type="0x140b" id="Rock Candy Grenade">
-      <Class>Character</Class>
+      <Class>GameObject</Class>
       <Texture>
          <File>invisible</File>
          <Index>0</Index>
@@ -544,11 +544,9 @@
       <NoMiniMap/>
    </Object>
    <Object type="0x20c3" id="Aether Trap">
-      <Class>Character</Class>
-      <Size>-1</Size>
+      <Class>GameObject</Class>
+      <Size>100</Size>
       <ShadowSize>100</ShadowSize>
-	   <Enemy/>
-	   <MaxHitPoints>1000</MaxHitPoints>
       <Texture>
          <File>mountainTempleObjects16x16</File>
          <Index>0x60</Index>
@@ -585,7 +583,7 @@
       </AltTexture>
    </Object>
    <Object type="0x6227" id="Easter Bunny">
-      <Class>Character</Class>
+      <Class>GameObject</Class>
       <AnimatedTexture>
          <File>chars8x8rPets1</File>
          <Index>157</Index>
@@ -603,7 +601,7 @@
       <ShadowColor>0xFFC300</ShadowColor>
    </Object>
    <Object type="0x0480" id="Healing Shroom">
-      <Class>Character</Class>
+      <Class>GameObject</Class>
       <Texture>
          <File>d2LofiObjEmbed</File>
          <Index>0x142</Index>
@@ -685,7 +683,7 @@
       <Z>0.3</Z>
    </Object>
    <Object type="0x4b35" id="Mimicry Decoy">
-      <Class>Character</Class>
+      <Class>GameObject</Class>
       <AnimatedTexture>
          <File>chars16x16rEncounters</File>
          <Index>137</Index>
@@ -720,7 +718,7 @@
       <Friendly/>
    </Object>
    <Object type="0x6101" id="Guided Forgotten Soul">
-      <Class>Character</Class>
+      <Class>GameObject</Class>
       <AnimatedTexture>
          <File>chars8x8rEncounters</File>
          <Index>78</Index>
@@ -734,11 +732,11 @@
    </Object>
    <Object id="ST Huntress Trap" type="0x1848">
       <Class>GameObject</Class>
-      <AnimatedTexture>
-         <File>chars16x16rEncounters</File>
-         <Index>137</Index>
-      </AnimatedTexture>
-      <Size>0</Size>
+      <Texture>
+         <File>d2LofiObjEmbed</File>
+         <Index>0x1d1</Index>
+      </Texture>
+      <Size>100</Size>
    </Object>
    <Object type="0x64c0" id="Energized Tree">
       <Class>GameObject</Class>
@@ -801,7 +799,7 @@
       <Size>100</Size>
    </Object>
    <Object type="0x4b99" id="Hanagasaku Bud Bomb">
-      <Class>Character</Class>
+      <Class>GameObject</Class>
       <Texture>
          <File>invisible</File>
          <Index>0</Index>
@@ -1028,7 +1026,7 @@
       <NoMiniMap/>
    </Object>
    <Object type="0x5211" id="AoO Trap Snare">
-      <Class>Character</Class>
+      <Class>GameObject</Class>
       <NoMiniMap/>
       <Texture>
          <File>invisible</File>
@@ -1047,7 +1045,7 @@
       <Size>100</Size>
    </Object>
    <Object id="AoOTomeHelper" type="0x52ee">
-      <Class>Character</Class>
+      <Class>GameObject</Class>
       <Texture>
          <File>archbishopObjects16x16</File>
          <Index>0x50</Index>
@@ -1107,7 +1105,7 @@
       <Z>0.2</Z>
    </Object>
    <Object id="AoOTomeHelperTwo" type="0x52ef">
-      <Class>Character</Class>
+      <Class>GameObject</Class>
       <Texture>
          <File>archbishopObjects16x16</File>
          <Index>0x60</Index>
@@ -1239,8 +1237,8 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x284</Index>
       </Texture>
-      <Size>-1</Size>
-      <ShadowSize>-1</ShadowSize>
+      <Size>70</Size>
+      <ShadowSize>60</ShadowSize>
    </Object>
    <Object type="0x5f0" id="AoOPoison Cluster 2">
       <Class>GameObject</Class>
@@ -1248,8 +1246,8 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x284</Index>
       </Texture>
-      <Size>-1</Size>
-      <ShadowSize>-1</ShadowSize>
+      <Size>70</Size>
+      <ShadowSize>60</ShadowSize>
    </Object>
    <Object type="0x52c8" id="AoOPoison Cluster 3">
       <Class>GameObject</Class>
@@ -1257,8 +1255,8 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x284</Index>
       </Texture>
-      <Size>-1</Size>
-      <ShadowSize>-1</ShadowSize>
+      <Size>70</Size>
+      <ShadowSize>60</ShadowSize>
    </Object>
    <Object type="0x709f" id="Gambler's Fate Effect">
       <NoMiniMap/>
@@ -1378,10 +1376,10 @@
    <Object type="0x6dc3" id="Genesis Spell Portal Rand">
       <Class>GameObject</Class>
       <Texture>
-         <File>invisible</File>
-         <Index>0</Index>
+         <File>d2LofiObjEmbed</File>
+         <Index>0x2a1</Index>
       </Texture>
-      <Size>0</Size>
+      <Size>80</Size>
       <ShadowSize>0</ShadowSize>
    </Object>
    <Object type="0x70ad" id="Cranium Effect">
