@@ -12,7 +12,7 @@ Keep each version short: changes go under `### ` group headings (Oryx 5, Arena, 
 on), one line per change players notice, summed up rather than item by item (the wiki has the
 details). Add to a group's line when a change adds to it, rather than adding another line.
 
-## 2.7.11 (2026-12-29)
+## 2.7.11 (2027-01-02)
 
 ### The realm
 - **Track what you want to find:** the new Track button by the map (or T) lists every dungeon, monster and land of the realm. Pick a dungeon to see who opens it, the best chance first, and whether they're in your realm now. Track it and an arrow leads you to the nearest, then to the portal once it's open, with a Teleport button when a waystone is closer. It goes with you from realm to realm, and `/track beachzone` in the chat does it too.
